@@ -1,8 +1,12 @@
 # CASC — current resume pointer
 
-The native source **899b8ac5ebb04846ad000d3fe9f085180d71cbe1** has now been replayed from L1 and all **95 actions / 285 fields** have been read chronologically. The result, same-action comparisons, separate proposed Observed judgments, audit proofs, limited score and next exact action are in [casc-899-review.md](casc-899-review.md) and [casc-899-review.json](casc-899-review.json).
+The verified native source is **7f8293b2ffd15077414e98a827f1f7c50bc97ba4**, run **48476838310**. Six levels and all **95 actions** remain identical to F; **35/35 CI tests and the full typecheck pass**. The updated source-bound review of all 285 fields, 92 immediate typed returns and the separate A2 deferred acquisition is in [casc-7f-review.md](casc-7f-review.md) and [casc-7f-review.json](casc-7f-review.json). The earlier [source899 review](casc-899-review.md) stays unchanged as the comparison baseline.
 
-Verified: six levels, 95 actions and the complete F path unchanged. Editorial eligibility at that SHA: Why 20/95, Check 91/95, rendered Observed 0/95; separate proposed Observed 78/95. Actual dynamic score 2.9/5; hypothetical result-candidate score 3.6/5; neither credits the unreplayed follow-up. Current follow-up source blobs are listed in that review and await the coordinator's new branch SHA, full gates and serial CASC replay.
+At source7f: Why 61/95 eligible, Check 93/95, rendered Observed 0/95; all 93 own typed results pass independently (92 immediate + 1 deferred). Actual dynamic score **3.3/5**; hypothetical score with typed results **4.0/5**, without viewer credit. Existing decisive coverage is 33/35, 32 variants, score4.7. No qualification or global rating registry changed.
+
+The two remaining own links are now prepared in [casc-control-followup.md](casc-control-followup.md) and [casc-control-followup.json](casc-control-followup.json): exactly 32 Why clauses change in offline composition; 93 Checks and 93 typed returns remain identical. Seventeen family tests and the strict targeted production typecheck pass. This unreplayed source receives no score credit.
+
+**Next exact action:** coordinator freezes the three family source/test blobs on the dedicated branch, records the new SHA, runs full gates and replays CASC from L1. Recheck A7–17, A33–37, A43–54, A63–64 and A82–83 against source7f and the same inherited actions. Keep the 32 outstanding own Why fields orange until that receipt. A67/A68 and the typed Observed hook remain common integration work.
 
 The following note is the preserved initial source preparation, before the native source899 review. Its historical F anchors remain useful; its earlier “pending replay” status is superseded by the current review above.
 

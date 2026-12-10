@@ -9,12 +9,12 @@ Branche `codex/sic-clarity-lot-5`, issue de main/PR318 `966661d1a2537918c5bb9be2
 | MOTO, VALV, GLOB | MOTO/VALV **b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36**, run48471166084 ; GLOB confirmé **7f8293b2ffd15077414e98a827f1f7c50bc97ba4**, run48476838310.18 niveaux/193 actions exactsF au total. |579 champs prioritaires relus ; MOTO3,9/5, VALV3,0/5, GLOB3,2/5. La portée des6 Check GLOB est corrigée ; revoir ce delta7f.|
 | CASC, DICO, GMAP | **7f8293b2ffd15077414e98a827f1f7c50bc97ba4**, run48476838310 ; CASC6/95 et GMAP6/69 exactsF. Avec GLOB :35 tests+typage réussis. |CASC/GMAP : revues intégrales899 conservées, delta7f en relecture. Notes8992,9/5 chacune. DICO dossier commun.|
 | GRAV, KATA, LS20 | **efef857a2c3e5262a097c8e59e67a1f1099460f9**, run48474888179 ;12 niveaux/224 actions exactsF,16 tests+typage. |Tous les retours propres sont présents : GRAV17 immédiats+15 différés, KATA52+92. Relecture complète, corrections finales de contact/préparation/rotation/proof dans le présent gel ; nouveau rejeu GRAV,KATA,ONDE. LS20 dossier commun.|
-| ONDE, REWI, RSWP | **02450a0b3317f906996c48ea1f7df912b9d814ac**, run48474123801 ; ONDE6/44 exactF,15 tests+typage. |44 actions relues. Le présent gel corrige l'ordre des propriétés du layout et les jauges vides ;21 records natifs testés,7 tests. REWI/RSWP dossiers communs.|
+| ONDE, REWI, RSWP | **02450a0b3317f906996c48ea1f7df912b9d814ac**, run48474123801 ; ONDE6/44 exactF,15 tests+typage. |44 actions relues. **599f4c6785c1e1cefb8dbe58b7fac452e008109e**, run48478941113 :ONDE6/44 exactF,21 retours propres disponibles. Le layout et les jauges vides sont corrigés ;21 records natifs testés,7 tests. REWI/RSWP dossiers communs.|
 | SS06, SS08, SS09 |12 pairesF et4 contrats de tests conservés. |Intégration commune avecSS07 ; aucune modification active ni hausse de note.|
 | TEQU, TR87, TRCP | **5816893f05203f89f96ed6cbf6d56ae3f9e5a780**, run48475743095 ;18 niveaux/545 actions exactsF ; typage/tests réussis. |TEQU106,TR87199,TRCP240 en relecture ;102/187/186 retours propres disponibles, dont95 différésTR87. Corrections de suivi propres TEQU en préparation ; notes non relevées avant relecture.|
-| TRIA, VC33, VOIS |Sources TRIA/VC33/VOIS dans le présent gel ;9 tests TRIA et11 tests VC33/VOIS ciblés. |Geler les trois jeux puis rejouer depuisL1 ; ancragesF déjà lus.|
+| TRIA, VC33, VOIS |**9b66471fdae9020a0db9c597f8833c41bc6ca8e6**, run48479033426 :19 niveaux/507 actions exactsF ;23 tests+typage. |Relecture intégrale native en cours ; notesF non augmentées avant verdict.|
 
-**Prochaine action exacte :** le run48478380765 de f4e5ec7c a échoué au typage, avant le natif : deux accès à un tableau déjà validé demandaient une annotation. La correction est publiée sur599f4c6785c1e1cefb8dbe58b7fac452e008109e, run48478941113 en cours (18 niveaux/268 actions attendus). Le gel TRIA/VC33/VOIS 2ab03fcaa225ba44df3294f9805445248602b683, run48478551000, hérite du même défaut de typage ; Le présent gel relance cette série après correction (19 niveaux/507 actions attendus). En parallèle, finir les deltas CASC/GMAP/GLOB sur7f, la revue TEQU/TR87/TRCP sur581 et le gel TRIA/VC33/VOIS. Aucun résultat n'est transféré à un SHA qui ne l'a pas produit.
+**Prochaine action exacte :** vérifier le rejeu KATA/CASC/GMAP de ce gel depuisL1 :18 niveaux/308 actions attendus. KATA599f4c67 a échoué àA2 sur une valeur `skippedProbe: undefined` refusée par le graphe natif ; émission conditionnelle corrigée et test natif A2→A3 reproduisant l'échec puis passant. CASC :32 Why rétablissent le contrôle→inspection/relais. GMAP :5 révélations indiquent que le niveau continue, les salles/connexions ajoutées et la prochaine exploration permise. Les deux revues7f exactes restent conservées.
 
 Les journaux complets restent dans les artefacts. Pour libérer l'espace local, seules les copies extraites audit-events ont été retirées ; ZIP originaux, audits d'action et reçus sont conservés.
 
@@ -35,7 +35,7 @@ Les notes concernent les textes effectivement composés, avec la portée et les 
 - **MOTO** : «Move it» devient la pièce sélectionnée et sa couleur. Pour de grandes dispositions, «the other pieces of the planned layout» évite une liste répétée tout en conservant chaque position dans les faits. Le test exige la préservation mesurée des autres plots ; le véhicule n’appartient pas à ce groupe.
 - **VALV A2–4** : les variations sont reliées à la première direction mesurée puis aux apparences de référence retrouvées. Le lecteur voit pourquoi SIC tente l’inversion, puis le contrôle aligné.
 - **VALV A26/A42/A57** : une comparaison début/fin voyait le stockage vide deux fois et parlait à tort de la source. Les frames6→7,6→7 et7→8 montrent le stockage0→9 pixels vides et les récepteurs81→63. Phrase et image utilisent cette même paire. Sans stockage plein suivi d’un gain récepteur, aucun transfert stockage→récepteurs n’est affirmé.
-- **GLOB placements** : «instructions unchanged» devient «instruction shapes unchanged», car le surlignage change. La coordination avec «and the other nodes» doit encore être séparée en deux phrases pour supprimer une ambiguïté de portée ; les6 Check restent orange.
+- **GLOB placements** : «instructions unchanged» devient «instruction shapes unchanged», car le surlignage change. Les deux phrases séparant les formes des instructions et les autres nœuds sont vérifiées sur7f ; six Check et six candidats Observed passent séparément.
 
 Les fichiers `moto-b60b274e-*`, `valv-b60-review.*` et `glob-b60b274e-*` conservent les textes exacts, verdicts séparés, offsets, empreintes et nouvelles ancres. Les revues aaba/b458 restent distinctes ; aucun résultat ultérieur ne leur est attribué.
 
@@ -65,3 +65,7 @@ Démarrer en mode SIC depuis L1. A désigne le compteur global de la session ; g
 - **CASC/GMAP** : fournir les repères définitifs après la revue899 ; parcours natifs déjà vérifiés, notes inchangées à ce stade.
 
 Après chaque série, sauvegarder le SHA réellement rejoué, le résultat, les exemples avant/après avec preuves et la prochaine action exacte. Seule une relecture explicite peut faire progresser la note.
+
+## Complément natif vérifié
+
+GRAV599f4c67 :6 niveaux/80 actions exactsF, nouveaux faits et cadrages à relire contre efef. ONDE599f4c67 :6/44 exactF. KATA du même gel ne vaut aucun résultat complet ; le fichier `kata-599f4c67-regression.md` conserve cause et test. Reçus condensés : `series-34-599f4c67-receipts.json` et `series-7-9b66471f-receipts.json`.

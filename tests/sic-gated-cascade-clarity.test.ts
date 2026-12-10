@@ -146,6 +146,50 @@ test('covered-link approach keeps the measured incoming edge and distinguishes i
   assert.doesNotMatch(renderSentence(reveal.clause), /cursor covers the connection/);
 });
 
+test('control of the covered piece is linked to inspecting its possible direction, not to an already confirmed link', () => {
+  const intent: CascadeIntent = { ...base, kind: 'contact', goal: { kind: 'contact', at: guard },
+    covered: { at: guard, incoming: next, next: [6, 10] }, shortestApproach: true };
+  const why = renderSentence(gatedCascadeChoice(intent, {}, [beforeRef]).clause);
+  assert.match(why, /needs the control of the piece with an outline at pixel \(3, 11\) to move it away to test the direction of the possible connection at pixel \(3, 11\)/);
+  assert.match(why, /shortest approach uses 2 commands on the measured grid/);
+  assert.doesNotMatch(why, /revealed the connection|connection points toward/);
+  const otherPiece = renderSentence(gatedCascadeChoice({ ...intent, goal: { kind: 'contact', at: next }, shortestApproach: false }, {}, [beforeRef]).clause);
+  assert.doesNotMatch(otherPiece, /move it away|shortest/);
+  assert.match(otherPiece, /planned approach uses 2 commands/);
+});
+
+test('only the selected measured relay identity links control to its gap or shared junction', () => {
+  const preparedRelay = { at: guard, incoming: [start], outgoing: [[6, 10] as NativePoint], shared: false };
+  const intent: CascadeIntent = { ...base, kind: 'contact', goal: { kind: 'contact', at: next }, preparedRelay,
+    relayPiece: { at: next, mark: 0, guardMark: 5 } };
+  const why = renderSentence(gatedCascadeChoice(intent, {}, [beforeRef]).clause);
+  assert.match(why, /control of the piece with an outline at pixel \(3, 7\) to move it to the gap at pixel \(3, 11\)/);
+  assert.match(why, /relay at pixel \(3, 11\) would carry the arrival from pixel \(3, 3\) to pixel \(7, 11\)/);
+  const shared = renderSentence(gatedCascadeChoice({ ...intent, kind: 'focus', command: 6,
+    preparedRelay: { ...preparedRelay, shared: true, outgoing: [start, [6, 10]] } }, {}, [beforeRef]).clause);
+  assert.match(shared, /move it to the junction at pixel \(3, 11\)/);
+  assert.match(shared, /may reach both branches/);
+  for (const relayPiece of [undefined, { at: start, mark: 0, guardMark: 5 }, { at: next, mark: 5, guardMark: 5 }]) {
+    const unknown = renderSentence(gatedCascadeChoice({ ...intent, relayPiece }, {}, [beforeRef]).clause);
+    assert.doesNotMatch(unknown, /move it to the gap|would carry the arrival/);
+  }
+});
+
+test('relay identity in a return must bind the chosen piece and its actually measured center', () => {
+  const first = board(), second = board(), inactive = [7, 7, 7, 7, 0, 7, 7, 7, 7];
+  draw(first, next, inactive); draw(second, start, inactive); draw(second, next, cursor);
+  const intent: CascadeIntent = { ...base, kind: 'contact', goal: { kind: 'contact', at: next },
+    preparedRelay: { at: guard, incoming: [start], outgoing: [[6, 10]], shared: false },
+    relayPiece: { at: next, mark: 0, guardMark: 5 } };
+  const measured = measureCascadeReturn(intent, layout, first, second, beforeRef, afterRef, true); assert.ok(measured);
+  assert.equal(readCascadeReturn({ ...measured, intent: { ...intent, relayPiece: { ...intent.relayPiece!, at: start } } }, beforeRef, afterRef), undefined);
+  assert.equal(readCascadeReturn({ ...measured, intent: { ...intent, relayPiece: { ...intent.relayPiece!, mark: 4 } } }, beforeRef, afterRef), undefined);
+  assert.equal(readCascadeReturn({ ...measured, intent: { ...intent, relayPiece: { ...intent.relayPiece!, mark: 5 } } }, beforeRef, afterRef), undefined);
+  const withoutOutline = { ...measured, samples: measured.samples.map(sample =>
+    sample.at[0] === next[0] && sample.at[1] === next[1] ? { ...sample, before: tile(0) } : sample) };
+  assert.equal(readCascadeReturn(withoutOutline, beforeRef, afterRef), undefined);
+});
+
 test('launch cites the actual reveal and keeps relay placement; a foreign reveal is not established', () => {
   const intent: CascadeIntent = { ...advance, revealed: { at: branch[0]!, next: branch[1]!, ref: beforeRef },
     preparedRelay: { at: guard, incoming: [start], outgoing: [next], shared: false } };

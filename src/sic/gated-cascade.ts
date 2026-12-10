@@ -418,7 +418,8 @@ function measureCascadeSetup(rows: NativeRows, known: CascadeMemory, previous: S
     ...(targets.length > 1 ? { targets: destinations } : {}) };
   const step = movement.step ? { ref: movement.step.index === null ? 'ACTION6' : moves[movement.step.index]![0],
     at: movement.step.at } : null;
-  return { scene: { cursor, layout }, step, milestone: movement.milestone, relayFocused: peers[active]!.mark !== blockerMark, relay: bridges[0]!.at };
+  return { scene: { cursor, layout }, step, milestone: movement.milestone, relayFocused: peers[active]!.mark !== blockerMark,
+    relay: bridges[0]!.at, relayMark: bridges[0]!.mark, guardMark: blockerMark };
 }
 
 function cursorPath(scene: Scene): CursorStep[] | null {
@@ -571,6 +572,9 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
               next: coveredIndex >= 0 ? coveredRoute[coveredIndex + 1] ?? null : null,
               exitOutsideRoute: coveredIndex >= 0 && !coveredRoute.some(point => same(point, at)) } : null,
             preparedRelay: cascadeRelayBasis(layout),
+            relayPiece: prepared && goal && (kind === 'focus' || kind === 'contact') && same(goal.at, prepared.relay)
+              && setup?.setup ? { at: prepared.relay, mark: prepared.relayMark, guardMark: prepared.guardMark } : null,
+            shortestApproach: !!layout.channel?.covered && !!path,
             contactGuard: parked && setup?.setup?.guards.some(guard => same(guard, parked)) ? parked : null,
             revealed: revealed ? { at: revealed.at, next: revealed.next, ref: revealed.evidence } : null,
             prior: continuation && earlier ? { ref: earlier.ref, branch: earlier.changedSites ?? [], other: earlier.otherSites ?? [] } : null };

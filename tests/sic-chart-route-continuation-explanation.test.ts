@@ -23,7 +23,7 @@ async function record(action: number) {
   const facts = readChartRouteReturn(result.resolutionObservation, before.observation_ref, after.observation_ref);
   assert.ok(facts, `native A${action} return must be readable`);
   const clause = composeChartRouteReturn(facts); assert.ok(isReasoningClause(clause));
-  return { s, before, after, proposal, result, facts, state: family.state().state as any, text: renderSentence(clause, s.before.palette) };
+  return { s, before, after, proposal, result, facts, family, state: family.state().state as any, text: renderSentence(clause, s.before.palette) };
 }
 
 test('all 22 retained native returns keep the original position, opened-link and visit state', async () => {
@@ -88,12 +88,71 @@ test('all eight registered charts preserve correspondence, unique current positi
     assert.equal(r.facts.sharedConnections.length, count);
     assert.deepEqual(r.state.positions, [r.facts.currentPosition]);
     assert.match(r.text, /returned position cue confirms the room/);
-    assert.match(r.text, /next route can begin from the room/);
+    assert.match(r.text, r.facts.revelation?.probes.length ? /can begin the route.*from the room/ : /next route can begin from the room/);
     if (n === 33) {
       assert.deepEqual(r.facts.earlierPosition, [38, 19]); assert.deepEqual(r.facts.currentPosition, [29, 22]);
       assert.match(r.text, /projected room at pixel \(39, 20\) on the earlier map/);
     }
     if (n === 66) { assert.equal(r.facts.retainedOpen.length, 2); assert.equal(r.facts.retainedVisits.length, 2); }
+  }
+});
+
+test('the five native map revelations answer the unfinished-level question and expose the test allowed next', async () => {
+  const cases = [
+    { action: 33, rooms: 6, connections: 8, mark: [35, 16], ink: 6, moves: 2, command: 'ACTION4' },
+    { action: 42, rooms: 5, connections: 6, mark: [32, 16], ink: 10, moves: 1, command: 'ACTION1' },
+    { action: 47, rooms: 6, connections: 8, mark: [38, 13], ink: 12, moves: 1, command: 'ACTION1' },
+    { action: 56, rooms: 10, connections: 12, mark: [23, 19], ink: 10, moves: 1, command: 'ACTION1' },
+    { action: 66, rooms: 6, connections: 10, mark: [47, 15], ink: 12, moves: 1, command: 'ACTION1' },
+  ];
+  for (const expected of cases) {
+    const r = await record(expected.action); assert.equal(r.facts.kind, 'registered_chart');
+    if (r.facts.kind !== 'registered_chart') continue;
+    const d = r.facts.revelation; assert.ok(d);
+    assert.equal(d.beforeCompleted, d.afterCompleted); assert.equal(d.level, r.s.level);
+    assert.equal(d.addedRooms.length, expected.rooms); assert.equal(d.addedConnections.length, expected.connections);
+    assert.equal(d.probes.length, 1); const probe = d.probes[0]!;
+    assert.deepEqual(probe.mark, expected.mark); assert.equal(probe.ink, expected.ink);
+    assert.equal(probe.route.length, expected.moves); assert.equal(probe.input, expected.command);
+    assert.equal(probe.provisional, expected.action === 66);
+    assert.match(r.text, new RegExp(`game did not record the completion of level ${r.s.level}`));
+    assert.match(r.text, new RegExp(`${expected.rooms} additional rooms and ${expected.connections} additional connections`));
+    assert.match(r.text, /visible slots do not contain/);
+    assert.match(r.text, /can begin the route of \d moves? from the room.*to test the/);
+    const nativeNext = await r.family.propose(r.after, r.s.after.frame, [], 100) as any;
+    assert.ok(nativeNext); assert.deepEqual(nativeNext.explanationTarget, { point: expected.mark, ink: expected.ink });
+    assert.equal(nativeNext.actions[0].action_ref, expected.command, 'The published possibility agrees with the actual next native choice, without importing future observations');
+    if (expected.action === 66) assert.match(r.text, /route includes an unconfirmed connection/);
+  }
+});
+
+test('ordinary registered views retain their sites without inventing an extension or a new exploration', async () => {
+  for (const action of [44, 49, 58]) {
+    const r = await record(action); assert.equal(r.facts.kind, 'registered_chart'); if (r.facts.kind !== 'registered_chart') continue;
+    assert.deepEqual(r.facts.revelation?.addedRooms, []); assert.deepEqual(r.facts.revelation?.addedConnections, []);
+    assert.deepEqual(r.facts.revelation?.probes, []);
+    assert.doesNotMatch(r.text, /additional room|additional connection|did not record|to test/);
+  }
+});
+
+test('revelation readers preserve structural facts through canonical serialization and reject invented continuation', async () => {
+  for (const action of [33, 66]) {
+    const r = await record(action); if (r.facts.kind !== 'registered_chart' || !r.facts.revelation) throw new Error('Missing native revelation');
+    const d = r.facts.revelation, read = (revelation: unknown) => readChartRouteReturn({ ...r.facts, revelation }, r.before.observation_ref, r.after.observation_ref);
+    const reorder = (value: any): any => Array.isArray(value) ? value.map(reorder) : value && typeof value === 'object'
+      ? Object.fromEntries(Object.keys(value).sort().reverse().map(key => [key, reorder(value[key])])) : value;
+    assert.ok(read(reorder(d)), 'Object key order must not change evidence qualification');
+    assert.equal(read({ ...d, afterCompleted: d.beforeCompleted + 1 }), undefined);
+    assert.equal(read({ ...d, addedRooms: [...d.addedRooms, r.facts.currentPosition] }), undefined);
+    assert.equal(read({ ...d, addedConnections: [...d.addedConnections, r.facts.sharedConnections[0]] }), undefined);
+    assert.equal(read({ ...d, probes: [{ ...d.probes[0], mark: [0, 0] }] }), undefined);
+    assert.equal(read({ ...d, probes: [{ ...d.probes[0], route: [] }] }), undefined);
+    assert.equal(read({ ...d, availableInputs: [] }), undefined);
+    assert.equal(read({ ...d, inventory: [d.probes[0]!.ink] }), undefined);
+    if (action === 66) {
+      assert.equal(read({ ...d, unconfirmed: [] }), undefined);
+      assert.equal(read({ ...d, probes: [{ ...d.probes[0], provisional: false }] }), undefined);
+    }
   }
 });
 

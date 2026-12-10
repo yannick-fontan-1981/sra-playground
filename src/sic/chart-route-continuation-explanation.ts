@@ -1,12 +1,22 @@
-import { chartEdgeKey, chartPointKey, measureChart, type ChartEdge, type ChartPoint, type MeasuredChart } from '../logos-engine/v6-chart-navigation-geometry.ts';
+import { chartEdgeKey, chartInventory, chartPointKey, measureChart, routeChart, type ChartEdge, type ChartPoint, type MeasuredChart } from '../logos-engine/v6-chart-navigation-geometry.ts';
 import type { NativeBox, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { measureCompactChart } from './compact-chart.ts';
-import { action, color, count, noun, pair, reference, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
+import { action, color, count, input, noun, pair, reference, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 
 interface Base { readonly [key: string]: unknown; readonly schema: 'sic.chart-route-return.v1'; readonly beforeRef: string;
   readonly afterRef: string; readonly input: string; readonly width: number; readonly height: number }
 interface Link { readonly from: ChartPoint; readonly to: ChartPoint }
 interface Slot { readonly box: NativeBox; readonly before: readonly number[]; readonly after: readonly number[] }
+interface ChartProbe { readonly mark: ChartPoint; readonly ink: number; readonly route: readonly ChartEdge[];
+  readonly input: string; readonly provisional: boolean }
+interface ChartRevelation {
+  readonly level: number; readonly beforeCompleted: number; readonly afterCompleted: number;
+  readonly earlierRooms: readonly ChartPoint[]; readonly returnedRooms: readonly ChartPoint[]; readonly addedRooms: readonly ChartPoint[];
+  readonly links: readonly ChartEdge[]; readonly addedConnections: readonly Link[];
+  readonly marks: readonly { readonly point: ChartPoint; readonly ink: number }[];
+  readonly goalInk: number; readonly inventory: readonly number[]; readonly chartRooms: readonly ChartPoint[];
+  readonly availableInputs: readonly string[]; readonly unconfirmed: readonly string[]; readonly probes: readonly ChartProbe[];
+}
 export interface ChartSlotConsumption extends Base {
   readonly kind: 'slot_consumption'; readonly ink: number; readonly fieldBottom: number; readonly slots: readonly Slot[];
   readonly beforeInventory: readonly number[]; readonly afterInventory: readonly number[]; readonly link: Link;
@@ -24,6 +34,7 @@ export interface ChartRegisteredView extends Base {
   readonly earlierPitch: number; readonly returnedPitch: number; readonly earlierCandidates: readonly ChartPoint[];
   readonly earlierPosition: ChartPoint; readonly currentPosition: ChartPoint; readonly currentBox: NativeBox;
   readonly sharedConnections: readonly Link[]; readonly retainedOpen: readonly Link[]; readonly retainedVisits: readonly ChartPoint[];
+  readonly revelation?: ChartRevelation;
 }
 export type ChartContinuationReturn = ChartSlotConsumption | ChartUnchangedRoom | ChartRegisteredView;
 const integer = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 0;
@@ -59,6 +70,26 @@ function earlierEvidence(ref: string, before: string) {
   const match = /^(.*):epoch:(\d+):revision:(\d+):frame:[^:]+$/;
   const a = match.exec(ref), b = match.exec(before);
   return !!a && !!b && a[1] === b[1] && a[2] === b[2] && Number(a[3]) <= Number(b[3]);
+}
+
+const directions: Readonly<Record<string, ChartPoint>> = { ACTION1: [0, -1], ACTION2: [0, 1], ACTION3: [-1, 0], ACTION4: [1, 0] };
+/** These routes describe tests allowed by the returned map; they never select or execute the next action. */
+function revealedProbes(f: Omit<ChartRevelation, 'probes'>, current: ChartPoint, origin: ChartPoint,
+  opened: readonly Link[], visited: readonly ChartPoint[]): ChartProbe[] {
+  const dependencies = f.marks.filter(mark => mark.ink !== f.goalInk && f.links.some(link => link.annotation === mark.ink));
+  const blocked = f.links.filter(link => !f.inventory.includes(link.annotation)
+    && !opened.some(known => linkKey(known) === linkKey(link)) && dependencies.some(mark => mark.ink === link.annotation)).map(chartEdgeKey);
+  return dependencies.flatMap(mark => {
+    if (!f.addedRooms.some(p => same(p, mark.point)) || f.inventory.includes(mark.ink) || visited.some(p => same(p, mark.point))) return [];
+    if (!f.links.some(link => link.annotation === mark.ink && !opened.some(known => linkKey(known) === linkKey(link)))) return [];
+    const excluded = new Set(f.marks.filter(other => !same(other.point, mark.point) && !same(other.point, origin)
+      && !same(other.point, current) && !f.chartRooms.some(p => same(p, other.point)) && !visited.some(p => same(p, other.point)))
+      .map(other => chartPointKey(other.point)));
+    const route = routeChart({ links: f.links }, current, mark.point, excluded, blocked);
+    const command = route?.length && Object.entries(directions).find(([name, delta]) => same(delta, route[0]!.delta) && f.availableInputs.includes(name));
+    return route?.length && command ? [{ mark: mark.point, ink: mark.ink, route, input: command[0],
+      provisional: route.some(edge => f.unconfirmed.includes(chartEdgeKey(edge))) }] : [];
+  }).sort((a, b) => a.route.length - b.route.length);
 }
 
 /** Inventory loss and the boundary reaction are measured independently before connecting them to the recorded passage. */
@@ -128,7 +159,7 @@ export function measureChartUnchangedRoom(args: { before: NativeObservation; aft
 export function measureChartRegisteredView(args: { before: NativeObservation; after: NativeObservation; input: string;
   first: NativeRows; second: NativeRows; sourceChart: MeasuredChart; returnedChart: MeasuredChart;
   earlierCandidates: readonly ChartPoint[]; previousOpen: readonly string[]; returnedOpen: readonly string[];
-  previousVisits: readonly string[]; returnedVisits: readonly string[] }): ChartRegisteredView | undefined {
+  previousVisits: readonly string[]; returnedVisits: readonly string[]; returnedChartRooms?: readonly string[] }): ChartRegisteredView | undefined {
   const { before, after, first, second, sourceChart, returnedChart, earlierCandidates } = args;
   if (!sameBoard(before, after) || !pairOfRasters(first, second) || !points(earlierCandidates) || !earlierCandidates.length
     || !integer(sourceChart.pitch) || sourceChart.pitch < 1 || !integer(returnedChart.pitch) || returnedChart.pitch < 1) return;
@@ -148,10 +179,22 @@ export function measureChartRegisteredView(args: { before: NativeObservation; af
   const retainedOpen = shared.filter(link => args.previousOpen.includes(chartEdgeKey(link.previous)) && args.returnedOpen.includes(chartEdgeKey(link)));
   const retainedVisits = sourceChart.nodes.filter(node => args.previousVisits.includes(chartPointKey(node.center))).map(node => transform(node.center))
     .filter(p => parsed!.nodes.some(node => same(node.center, p)) && args.returnedVisits.includes(chartPointKey(p)));
+  const earlierRooms = sourceChart.nodes.map(node => transform(node.center)), returnedRooms = parsed.nodes.map(node => node.center);
+  const addition: Omit<ChartRevelation, 'probes'> = {
+    level: after.level_epoch, beforeCompleted: before.levels_completed, afterCompleted: after.levels_completed,
+    earlierRooms, returnedRooms, addedRooms: returnedRooms.filter(p => !earlierRooms.some(old => same(old, p))),
+    links: parsed.links, addedConnections: uniqueLinks(parsed.links.filter(link => !shared.some(known => linkKey(known) === linkKey(link)))),
+    marks: parsed.nodes.flatMap(node => node.inside === null ? [] : [{ point: node.center, ink: node.inside }]),
+    goalInk: parsed.goal_annotation_hypothesis, inventory: chartInventory(second, parsed),
+    chartRooms: parsed.nodes.filter(node => args.returnedChartRooms?.includes(chartPointKey(node.center))).map(node => node.center),
+    availableInputs: after.available_action_refs.filter(name => Object.hasOwn(directions, name)),
+    unconfirmed: Array.isArray(returnedChart.unconfirmed) ? returnedChart.unconfirmed.filter((value: unknown): value is string => typeof value === 'string') : [],
+  };
   return { ...base(before, after, args.input, second), kind: 'registered_chart', earlierOrigin: sourceChart.origin,
     returnedOrigin: parsed.origin, earlierPitch: sourceChart.pitch, returnedPitch: parsed.pitch, earlierCandidates,
     earlierPosition: matching[0]!, currentPosition: parsed.current, currentBox: marker.bbox,
-    sharedConnections: uniqueLinks(shared), retainedOpen: uniqueLinks(retainedOpen), retainedVisits: uniquePoints(retainedVisits) };
+    sharedConnections: uniqueLinks(shared), retainedOpen: uniqueLinks(retainedOpen), retainedVisits: uniquePoints(retainedVisits),
+    revelation: { ...addition, probes: revealedProbes(addition, parsed.current, parsed.origin, retainedOpen, retainedVisits) } };
 }
 
 export function readChartContinuationReturn(value: unknown, beforeRef: string, afterRef: string): ChartContinuationReturn | undefined {
@@ -197,6 +240,38 @@ export function readChartContinuationReturn(value: unknown, beforeRef: string, a
     if (matches.length !== 1 || !same(matches[0]!, f.earlierPosition) || !same(transform(f.earlierPosition), f.currentPosition)
       || same(f.currentPosition, f.returnedOrigin) || !same(f.currentPosition,
         [Math.floor((f.currentBox[0] + f.currentBox[2]) / 2), Math.floor((f.currentBox[1] + f.currentBox[3]) / 2)])) return;
+    const d = f.revelation;
+    if (d !== undefined) {
+      if (!d || !integer(d.level) || d.level < 1 || !integer(d.beforeCompleted) || d.afterCompleted !== d.beforeCompleted
+        || !points(d.earlierRooms) || !points(d.returnedRooms) || !points(d.addedRooms) || !points(d.chartRooms)
+        || !d.returnedRooms.some(p => same(p, f.currentPosition)) || !d.returnedRooms.some(p => same(p, f.returnedOrigin))
+        || !identical(d.addedRooms, d.returnedRooms.filter(p => !d.earlierRooms.some(old => same(old, p))))
+        || !Array.isArray(d.links) || !d.links.length || !d.links.every((edge: ChartEdge) => link(edge) && Number.isSafeInteger(edge.annotation) && edge.annotation >= -1
+          && Array.isArray(edge.delta) && edge.delta.length === 2 && edge.delta.every(Number.isSafeInteger)
+          && Math.abs(edge.delta[0]) + Math.abs(edge.delta[1]) === 1
+          && edge.delta.every((v: number, i: number) => v === Math.sign(edge.to[i]! - edge.from[i]!))
+          && d.returnedRooms.some(p => same(p, edge.from)) && d.returnedRooms.some(p => same(p, edge.to)))
+        || !Array.isArray(d.addedConnections) || !d.addedConnections.every(link)
+        || !identical(d.addedConnections.map(linkKey).sort(), uniqueLinks(d.links.filter(edge => !f.sharedConnections.some(known => linkKey(known) === linkKey(edge)))).map(linkKey).sort())
+        || !f.sharedConnections.every(known => d.links.some(edge => linkKey(known) === linkKey(edge)))
+        || !Array.isArray(d.marks) || !d.marks.every(mark => mark && point(mark.point) && integer(mark.ink)
+          && d.returnedRooms.some(p => same(p, mark.point)))
+        || !points(d.marks.map(mark => mark.point)) || !integer(d.goalInk) || !inks(d.inventory)
+        || !d.chartRooms.every(p => d.returnedRooms.some(room => same(room, p)))
+        || !Array.isArray(d.availableInputs) || !d.availableInputs.every(name => typeof name === 'string' && Object.hasOwn(directions, name))
+        || !Array.isArray(d.unconfirmed) || !d.unconfirmed.every(key => typeof key === 'string' && d.links.some(edge => chartEdgeKey(edge) === key))
+        || !d.links.every(edge => edge.annotation !== -1 || d.unconfirmed.includes(chartEdgeKey(edge)))
+        || !Array.isArray(d.probes)) return;
+      const expected = revealedProbes(d, f.currentPosition, f.returnedOrigin, f.retainedOpen, f.retainedVisits);
+      if (d.probes.length !== expected.length || d.probes.some((probe: ChartProbe, index: number) => {
+        const match = expected[index]!;
+        return !probe || !point(probe.mark) || !same(probe.mark, match.mark) || probe.ink !== match.ink || probe.input !== match.input
+          || probe.provisional !== match.provisional || !Array.isArray(probe.route) || probe.route.length !== match.route.length
+          || probe.route.some((edge: ChartEdge, i: number) => !link(edge) || !Array.isArray(edge.delta)
+            || !same(edge.from, match.route[i]!.from) || !same(edge.to, match.route[i]!.to)
+            || !same(edge.delta, match.route[i]!.delta) || edge.annotation !== match.route[i]!.annotation);
+      })) return;
+    }
   } else return;
   return structuredClone(f);
 }
@@ -228,9 +303,24 @@ export function composeChartContinuationReturn(f: ChartContinuationReturn): Clau
     action('confirm', { subject: noun('positionCue', { modifier: 'returned' }), object: room(f.currentPosition) }),
     ...(same(f.currentPosition, f.earlierPosition) ? [] : [action('match', { subject: room(f.currentPosition), object: noun('room', { modifier: 'projected', location: pixel(f.earlierPosition) }),
       destination: { preposition: 'on' as const, term: noun('map', { modifier: 'earlier' }) } })])];
-  if (f.retainedOpen.length) clauses.push(action('keep', { subject: such('SIC'), object: count('connection', f.retainedOpen.length, undefined, 'open'),
+  if (f.retainedOpen.length || f.retainedVisits.length) clauses.push(action('keep', { subject: such('SIC'), object: termList(
+    ...(f.retainedOpen.length ? [count('connection', f.retainedOpen.length, undefined, 'open')] : []),
+    ...(f.retainedVisits.length ? [count('visit', f.retainedVisits.length, undefined, 'recorded')] : [])),
     destination: { preposition: 'for', term: noun('route', { modifier: 'next' }) } }));
-  if (f.retainedVisits.length) clauses.push(action('keep', { subject: such('SIC'), object: count('visit', f.retainedVisits.length, undefined, 'recorded') }));
-  clauses.push(action('begin', { subject: noun('route', { modifier: 'next' }), origin: room(f.currentPosition), tense: 'can' }));
+  const d = f.revelation;
+  if (d && (d.addedRooms.length || d.addedConnections.length)) {
+    clauses.unshift(action('record', { subject: noun('game'), object: noun('completion', { of: reference('level', d.level) }), tense: 'past', negative: true }),
+      action('show', { subject: noun('map', { modifier: 'returned' }), object: pair(count('room', d.addedRooms.length, undefined, 'additional'),
+        count('connection', d.addedConnections.length, undefined, 'additional')), tense: 'past' }));
+    for (const probe of d.probes) {
+      const mark = noun('mark', { ink: probe.ink, location: pixel(probe.mark) });
+      clauses.push(action('match', { subject: noun('color', { of: mark }), object: noun('color', { of: noun('connection', { modifier: 'unverified' }) }) }),
+        action('contain', { subject: noun('slot', { modifier: 'visible', plural: true }), object: color(probe.ink), negative: true }),
+        action('begin', { subject: input(Number(probe.input.slice(6))), object: noun('route', { of: count('move', probe.route.length) }),
+          origin: room(f.currentPosition), purpose: action('test', { object: mark }), tense: 'can' }));
+      if (probe.provisional) clauses.push(action('include', { subject: noun('route'), object: noun('connection', { modifier: 'unconfirmed', article: 'a' }) }));
+    }
+  }
+  if (!d?.probes.length) clauses.push(action('begin', { subject: noun('route', { modifier: 'next' }), origin: room(f.currentPosition), tense: 'can' }));
   return sentences(...clauses);
 }

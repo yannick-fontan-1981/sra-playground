@@ -18,6 +18,8 @@ export type CascadeIntent = {
   connection: CascadeConnection | null;
   covered: { at: NativePoint; next: NativePoint | null; incoming?: NativePoint | null; exitOutsideRoute?: boolean } | null;
   preparedRelay?: CascadeRelay | null;
+  relayPiece?: { at: NativePoint; mark: number; guardMark: number } | null;
+  shortestApproach?: boolean;
   contactGuard?: NativePoint | null;
   revealed?: { at: NativePoint; next: NativePoint; ref: string } | null;
   prior: { ref: string; branch: readonly NativePoint[]; other: readonly NativePoint[] } | null;
@@ -40,7 +42,8 @@ const use = (intent: CascadeIntent, purpose: Clause) => action('use', { subject:
 const activationCheck = (points: readonly { at: NativePoint }[]) => check(action('show', { subject: targets(points),
   object: noun('appearance', { modifier: 'active' }) }));
 const approachLength = (intent: CascadeIntent): Clause[] => intent.routeLength ? [action('use', {
-  subject: noun('approach', { modifier: 'planned' }), object: count('command', intent.routeLength) })] : [];
+  subject: noun('approach', { modifier: intent.shortestApproach ? 'shortest' : 'planned' }), object: count('command', intent.routeLength),
+  ...(intent.shortestApproach ? { destination: { preposition: 'on' as const, term: noun('grid', { modifier: 'measured' }) } } : {}) })] : [];
 const coveredBasis = (intent: CascadeIntent): Clause[] => intent.covered ? [
   ...(intent.covered.incoming ? [action('point', { subject: named('connection', intent.covered.incoming),
     destination: { preposition: 'into', term: named('square', intent.covered.at) } })] : []),
@@ -68,7 +71,16 @@ export function gatedCascadeChoice(intent: CascadeIntent, facts: Readonly<Record
   let why: Clause, expected: Clause;
   if (kind === 'focus' || kind === 'contact') {
     const piece = goal ? noun('piece', { with: noun('outline', { article: 'a' }), location: at(goal.at) }) : noun('piece', { modifier: 'other' });
-    why = sentences(...coveredBasis(intent), action('need', { subject: noun('preparation', { modifier: 'planned' }), object: noun('control', { of: piece }) }),
+    const covered = intent.covered && goal && same(goal.at, intent.covered.at) ? intent.covered : null;
+    const relay = intent.relayPiece && goal && same(goal.at, intent.relayPiece.at)
+      && intent.relayPiece.mark !== intent.relayPiece.guardMark ? intent.preparedRelay : null;
+    const control = covered ? action('need', { subject: such('SIC'), object: noun('control', { of: piece }),
+      purpose: action('move', { object: such('it'), manner: 'away', purpose: action('test', {
+        object: noun('direction', { of: noun('connection', { modifier: 'possible', location: at(covered.at) }) }) }) }) })
+      : relay ? action('need', { subject: such('SIC'), object: noun('control', { of: piece }),
+        purpose: action('move', { object: such('it'), destination: { preposition: 'to', term: named(relay.shared ? 'junction' : 'gap', relay.at) } }) })
+      : action('need', { subject: noun('preparation', { modifier: 'planned' }), object: noun('control', { of: piece }) });
+    why = sentences(...coveredBasis(intent), control, ...(relay ? relayBasis(relay) : []),
       ...(kind === 'contact' ? approachLength(intent) : []),
       use(intent, kind === 'focus' || goal && same(goal.at, intent.next)
         ? action('test', { object: noun('transfer', { of: noun('selection'), location: piece }) })
@@ -175,6 +187,10 @@ function readIntent(value: unknown): CascadeIntent | undefined {
     || v.covered.exitOutsideRoute !== undefined && typeof v.covered.exitOutsideRoute !== 'boolean')) return undefined;
   if (v.preparedRelay !== undefined && v.preparedRelay !== null && (!object(v.preparedRelay) || !point(v.preparedRelay.at)
     || !points(v.preparedRelay.incoming) || !points(v.preparedRelay.outgoing) || typeof v.preparedRelay.shared !== 'boolean')) return undefined;
+  if (v.relayPiece !== undefined && v.relayPiece !== null && (!object(v.relayPiece) || !point(v.relayPiece.at)
+    || !natural(v.relayPiece.mark) || !natural(v.relayPiece.guardMark) || v.relayPiece.mark === v.relayPiece.guardMark
+    || !v.preparedRelay || !v.goal || !['focus', 'contact'].includes(v.kind) || !same(v.goal.at, v.relayPiece.at))) return undefined;
+  if (v.shortestApproach !== undefined && typeof v.shortestApproach !== 'boolean') return undefined;
   if (v.contactGuard !== undefined && v.contactGuard !== null && (!point(v.contactGuard)
     || !v.guards.some((guard: NativePoint) => same(guard, v.contactGuard)))) return undefined;
   if (v.revealed !== undefined && v.revealed !== null && (!object(v.revealed) || !point(v.revealed.at) || !point(v.revealed.next)
@@ -237,6 +253,10 @@ export function readCascadeReturn(value: unknown, beforeRef: string, afterRef: s
     .some(at => !seen.has(at.join(',')))) return undefined;
   if (v.samples.length && intent.targets.some(target => target.state !== targetState(
     v.samples.find((sample: Sample) => same(sample.at, target.at)).before, v.roles))) return undefined;
+  if (v.samples.length && intent.relayPiece) {
+    const piece = v.samples.find((sample: Sample) => same(sample.at, intent.relayPiece!.at)) as Sample | undefined;
+    if (!piece || !outlined(piece.before) || piece.before[4] !== intent.relayPiece.mark) return undefined;
+  }
   return v as CascadeReturn;
 }
 

@@ -476,8 +476,8 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         bounds: opening.bounds, beforeFrameIndex: opening.beforeFrameIndex, frameIndex: opening.animation?.frameIndex ?? null,
         ...(acquiredMark ? { acquiredMarkRef: acquiredMark } : {}), recordedOpen: state.open })
         : registration && fragment ? measureChartRegisteredView({ before, after, input: command.action_ref, first, second,
-          sourceChart: local.chart, returnedChart: chart, earlierCandidates: plausible, previousOpen: local.open, returnedOpen: state.open,
-          previousVisits: local.visited, returnedVisits: state.visited })
+          sourceChart: local.chart, returnedChart: state.chart, earlierCandidates: plausible, previousOpen: local.open, returnedOpen: state.open,
+          previousVisits: local.visited, returnedVisits: state.visited, returnedChartRooms: state.chartRooms })
           : !reviewEvidence && !changed ? measureChartUnchangedRoom({ before, after, input: command.action_ref, first, second,
             fieldBottom: chart.field_bottom, previousRooms: local.positions, attemptedRooms: edges.map(edge => edge.to), possibleRooms: positions }) : undefined;
       return { events: [], reviewEvidence: observed, ...(resolutionObservation ? { resolutionObservation } : {}),

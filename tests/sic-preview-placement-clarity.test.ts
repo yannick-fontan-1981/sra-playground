@@ -9,6 +9,51 @@ import { readFileSync } from 'node:fs';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
 import { executeWorkflow } from '../src/logos-engine/interpreter.ts';
 import { createSicVerifyPreviewPlacement } from '../src/sic/preview-placement.ts';
+import { splitNativeState, hydrateNativeState } from '../src/logos-engine/v6-native-state-graph.ts';
+
+test('the first probe and its skipped successor survive the native state boundary', async () => {
+  const fixture = JSON.parse(readFileSync(new URL('./fixtures/sic-preview-placement-probe-boundary.json', import.meta.url), 'utf8'));
+  const family = createSicVerifyPreviewPlacement();
+  family.restore!({ state: fixture.state, transfer: null });
+  await family.attachPrograms!({ async registerProgram(workflowId, callbacks, module) {
+    assert.ok(module);
+    return { workflowId, async run(inputs) {
+      const result = await executeWorkflow(module, workflowId, inputs, callbacks);
+      const statements = result.trace.map(item => item.statementId);
+      return { result: result.value, receipt: { workflow: workflowId, src_hash: module.source_hash, src_status: 'completed' as const,
+        executed_statements: statements, all_executed_statements: statements, instruction_quantum: 128 as const,
+        instructions: result.instructions, trace: result.trace, execution_engine: 'logos-engine.typescript' as const,
+        reference_commit: fixture.sourceSha, reference_semantic_hash: module.semantic_hash } };
+    } };
+  } });
+  const observe = (packet: any, ref: string) => measureNativeObservation({ frame_rows: packet.frame,
+    frame_hash: ref.split(':frame:')[1]!, level: packet.level, levels_completed: packet.levelsCompleted,
+    available_action_refs: packet.availableActionIds.map((id: number) => 'ACTION' + id), state: packet.state, palette: packet.palette },
+    Number(ref.split(':revision:')[1]!.split(':')[0]), fixture.sessionId);
+  const persist = (value: unknown) => {
+    const graph = splitNativeState(value, 'preview-probe-regression');
+    const fragments = new Map(graph.fragments.map(fragment => [fragment.id, fragment.value]));
+    return hydrateNativeState(graph.root, id => fragments.get(id));
+  };
+  for (const row of fixture.rows) {
+    const before = await observe(row.before, row.evidence.beforeRef), after = await observe(row.after, row.evidence.afterRef);
+    const inputs = row.before.availableActionIds.map((id: number) => ({ action_ref: 'ACTION' + id, data: {} }));
+    const proposal = await family.propose(before, row.before.frame, inputs, 20);
+    assert.ok(proposal); assert.equal(proposal.strategy, 'test_preview_control');
+    const facts = proposal.clarityFacts![0]!;
+    assert.deepEqual(persist(facts), facts, 'facts must contain explicit JSON values before the action is acquired');
+    assert.equal(facts.input, row.action === 2 ? 'ACTION1' : 'ACTION2');
+    if (row.action === 2) assert.equal(Object.hasOwn(facts, 'skippedProbe'), false);
+    else assert.equal(facts.skippedProbe, 'ACTION1');
+    const choice = proposal.steps![0]!.resolutionExplanation!.choice!;
+    assert.ok(captureChoiceRationale(choice, { observationRef: before.observation_ref, sequence: row.action - 1, level: 1, stepIndex: 0 }));
+    const result = await family.record!(before, after, proposal.actions[0]!, row.before.frame, row.after.frame, proposal, 0, row.after.frames);
+    assert.deepEqual(persist(result.resolutionObservation), result.resolutionObservation);
+    assert.ok(readPreviewPlacementReturn(result.resolutionObservation, before.observation_ref, after.observation_ref));
+    // Resume through the same lossless state boundary used by the native runtime.
+    family.restore!(persist(family.state!()) as any);
+  }
+});
 
 const editorial = JSON.parse(readFileSync(new URL('./fixtures/sic-preview-placement-editorial.json', import.meta.url), 'utf8'));
 const recorded = (action: number) => editorial.cases.find((row: { action: number }) => row.action === action);

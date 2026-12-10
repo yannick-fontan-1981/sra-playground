@@ -1,0 +1,2559 @@
+{
+  "schema": "sic.lot5-casc-control-source-proposal.v1",
+  "nativeVerified": false,
+  "baseEvidenceSourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+  "notice": "Offline family composition using this exact old receipt and public before rasters; no new native replay or score credit. The unchanged common prefix on A3 is outside family composition.",
+  "checks": {
+    "sameIndependentCheck": 93,
+    "sameTypedObserved": 93,
+    "changedOwnWhy": 32
+  },
+  "examples": [
+    {
+      "action": 7,
+      "level": 2,
+      "inherited": "The visible link at column 53, row 18 points into the square covered by the piece at column 53, row 22. A link beneath the piece could point directly to the target at column 57, row 22. Approach the piece so SIC can move it aside and inspect the square. The shortest approach on the measured grid takes 11 moves.",
+      "before": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 11 commands. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "after": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 11 commands on the measured grid. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": null,
+        "shortestApproach": true,
+        "covered": {
+          "at": [
+            52,
+            21
+          ],
+          "incoming": [
+            52,
+            17
+          ],
+          "next": [
+            56,
+            21
+          ],
+          "exitOutsideRoute": true
+        },
+        "preparedRelay": null,
+        "routeLength": 11
+      },
+      "measuredPeers": [],
+      "guardMarkProof": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:d63180d798e9851f",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 1914385,
+        "bytes": 446451,
+        "sha256": "04eed24e63ca8f74bf74fc15a9faa69d3d8421f38fa010aac9df9ee47497e206"
+      }
+    },
+    {
+      "action": 8,
+      "level": 2,
+      "inherited": "The visible link at column 53, row 18 points into the square covered by the piece at column 53, row 22. A link beneath the piece could point directly to the target at column 57, row 22. Approach the piece so SIC can move it aside and inspect the square. The shortest approach on the measured grid takes 10 moves.",
+      "before": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 10 commands. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "after": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 10 commands on the measured grid. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": null,
+        "shortestApproach": true,
+        "covered": {
+          "at": [
+            52,
+            21
+          ],
+          "incoming": [
+            52,
+            17
+          ],
+          "next": [
+            56,
+            21
+          ],
+          "exitOutsideRoute": true
+        },
+        "preparedRelay": null,
+        "routeLength": 10
+      },
+      "measuredPeers": [],
+      "guardMarkProof": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:d63180d798e9851f",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:95f7bfb8873d5527",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:d63180d798e9851f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 2360836,
+        "bytes": 333347,
+        "sha256": "43cf9af87d459b0ff6592cf4ef6a39bbf3017c45afe02950b8c7f6a12428ad97"
+      }
+    },
+    {
+      "action": 9,
+      "level": 2,
+      "inherited": "The visible link at column 53, row 18 points into the square covered by the piece at column 53, row 22. A link beneath the piece could point directly to the target at column 57, row 22. Approach the piece so SIC can move it aside and inspect the square. The shortest approach on the measured grid takes 9 moves.",
+      "before": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 9 commands. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "after": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 9 commands on the measured grid. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": null,
+        "shortestApproach": true,
+        "covered": {
+          "at": [
+            52,
+            21
+          ],
+          "incoming": [
+            52,
+            17
+          ],
+          "next": [
+            56,
+            21
+          ],
+          "exitOutsideRoute": true
+        },
+        "preparedRelay": null,
+        "routeLength": 9
+      },
+      "measuredPeers": [],
+      "guardMarkProof": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:95f7bfb8873d5527",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:775582e0a8a274b5",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:95f7bfb8873d5527",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 2694183,
+        "bytes": 363920,
+        "sha256": "db9f90641d41b8650070bf1ab650497e11b2ee79698606ad0e403985482b29b0"
+      }
+    },
+    {
+      "action": 10,
+      "level": 2,
+      "inherited": "The visible link at column 53, row 18 points into the square covered by the piece at column 53, row 22. A link beneath the piece could point directly to the target at column 57, row 22. Approach the piece so SIC can move it aside and inspect the square. The shortest approach on the measured grid takes 8 moves.",
+      "before": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 8 commands. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "after": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 8 commands on the measured grid. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": null,
+        "shortestApproach": true,
+        "covered": {
+          "at": [
+            52,
+            21
+          ],
+          "incoming": [
+            52,
+            17
+          ],
+          "next": [
+            56,
+            21
+          ],
+          "exitOutsideRoute": true
+        },
+        "preparedRelay": null,
+        "routeLength": 8
+      },
+      "measuredPeers": [],
+      "guardMarkProof": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:775582e0a8a274b5",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:d762209a95170646",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:775582e0a8a274b5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 3058103,
+        "bytes": 394760,
+        "sha256": "1bcfc0fd9fae96d5a6bb06ceccc28b7a405d67aed9fb73bca4987a94b7bab6ad"
+      }
+    },
+    {
+      "action": 11,
+      "level": 2,
+      "inherited": "The visible link at column 53, row 18 points into the square covered by the piece at column 53, row 22. A link beneath the piece could point directly to the target at column 57, row 22. Approach the piece so SIC can move it aside and inspect the square. The shortest approach on the measured grid takes 7 moves.",
+      "before": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 7 commands. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "after": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 7 commands on the measured grid. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": null,
+        "shortestApproach": true,
+        "covered": {
+          "at": [
+            52,
+            21
+          ],
+          "incoming": [
+            52,
+            17
+          ],
+          "next": [
+            56,
+            21
+          ],
+          "exitOutsideRoute": true
+        },
+        "preparedRelay": null,
+        "routeLength": 7
+      },
+      "measuredPeers": [],
+      "guardMarkProof": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:d762209a95170646",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:75052a2cd20b63b3",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:d762209a95170646",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 3452863,
+        "bytes": 425387,
+        "sha256": "dda31c8b5e852388113e11935a5eae8423d236ca998651ab4de373b30a9c7c30"
+      }
+    },
+    {
+      "action": 12,
+      "level": 2,
+      "inherited": "The visible link at column 53, row 18 points into the square covered by the piece at column 53, row 22. A link beneath the piece could point directly to the target at column 57, row 22. Approach the piece so SIC can move it aside and inspect the square. The shortest approach on the measured grid takes 6 moves.",
+      "before": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 6 commands. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "after": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 6 commands on the measured grid. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": null,
+        "shortestApproach": true,
+        "covered": {
+          "at": [
+            52,
+            21
+          ],
+          "incoming": [
+            52,
+            17
+          ],
+          "next": [
+            56,
+            21
+          ],
+          "exitOutsideRoute": true
+        },
+        "preparedRelay": null,
+        "routeLength": 6
+      },
+      "measuredPeers": [],
+      "guardMarkProof": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:75052a2cd20b63b3",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:44542f8791d49091",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:75052a2cd20b63b3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 3878250,
+        "bytes": 455820,
+        "sha256": "11a6ee092ac1070797003b25a186bea5f17c316cad168797b78f208624d9cc8a"
+      }
+    },
+    {
+      "action": 13,
+      "level": 2,
+      "inherited": "The visible link at column 53, row 18 points into the square covered by the piece at column 53, row 22. A link beneath the piece could point directly to the target at column 57, row 22. Approach the piece so SIC can move it aside and inspect the square. The shortest approach on the measured grid takes 5 moves.",
+      "before": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 5 commands. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "after": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 5 commands on the measured grid. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": null,
+        "shortestApproach": true,
+        "covered": {
+          "at": [
+            52,
+            21
+          ],
+          "incoming": [
+            52,
+            17
+          ],
+          "next": [
+            56,
+            21
+          ],
+          "exitOutsideRoute": true
+        },
+        "preparedRelay": null,
+        "routeLength": 5
+      },
+      "measuredPeers": [],
+      "guardMarkProof": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:44542f8791d49091",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:643c854476d74838",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:44542f8791d49091",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 4334070,
+        "bytes": 486440,
+        "sha256": "7af669f00d223a82c523c89058154d603796a07583ef70bffb6e2c88e12d24ad"
+      }
+    },
+    {
+      "action": 14,
+      "level": 2,
+      "inherited": "The visible link at column 53, row 18 points into the square covered by the piece at column 53, row 22. A link beneath the piece could point directly to the target at column 57, row 22. Approach the piece so SIC can move it aside and inspect the square. The shortest approach on the measured grid takes 4 moves.",
+      "before": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 4 commands. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "after": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 4 commands on the measured grid. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": null,
+        "shortestApproach": true,
+        "covered": {
+          "at": [
+            52,
+            21
+          ],
+          "incoming": [
+            52,
+            17
+          ],
+          "next": [
+            56,
+            21
+          ],
+          "exitOutsideRoute": true
+        },
+        "preparedRelay": null,
+        "routeLength": 4
+      },
+      "measuredPeers": [],
+      "guardMarkProof": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:643c854476d74838",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:76b041492ea037bf",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:643c854476d74838",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 4820510,
+        "bytes": 516961,
+        "sha256": "49173ad6c426a840dd3c8bffab20e2beda9bc2a38579184fa09c08966754d8f2"
+      }
+    },
+    {
+      "action": 15,
+      "level": 2,
+      "inherited": "The visible link at column 53, row 18 points into the square covered by the piece at column 53, row 22. A link beneath the piece could point directly to the target at column 57, row 22. Approach the piece so SIC can move it aside and inspect the square. The shortest approach on the measured grid takes 3 moves.",
+      "before": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 3 commands. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "after": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 3 commands on the measured grid. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": null,
+        "shortestApproach": true,
+        "covered": {
+          "at": [
+            52,
+            21
+          ],
+          "incoming": [
+            52,
+            17
+          ],
+          "next": [
+            56,
+            21
+          ],
+          "exitOutsideRoute": true
+        },
+        "preparedRelay": null,
+        "routeLength": 3
+      },
+      "measuredPeers": [],
+      "guardMarkProof": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:76b041492ea037bf",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:88f7ce080e0bc145",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:76b041492ea037bf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 5337471,
+        "bytes": 547666,
+        "sha256": "eb570c3465e7dd6f46aa30ac5865d29bea3f828c0be2947bf53500bba3ace220"
+      }
+    },
+    {
+      "action": 16,
+      "level": 2,
+      "inherited": "The visible link at column 53, row 18 points into the square covered by the piece at column 53, row 22. A link beneath the piece could point directly to the target at column 57, row 22. Approach the piece so SIC can move it aside and inspect the square. The shortest approach on the measured grid takes 2 moves.",
+      "before": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 2 commands. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "after": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 2 commands on the measured grid. SIC uses Right to approach the piece with an outline at pixel (53, 22) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": null,
+        "shortestApproach": true,
+        "covered": {
+          "at": [
+            52,
+            21
+          ],
+          "incoming": [
+            52,
+            17
+          ],
+          "next": [
+            56,
+            21
+          ],
+          "exitOutsideRoute": true
+        },
+        "preparedRelay": null,
+        "routeLength": 2
+      },
+      "measuredPeers": [],
+      "guardMarkProof": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:88f7ce080e0bc145",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:09b8d14ac54d4c30",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:88f7ce080e0bc145",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 5885137,
+        "bytes": 578000,
+        "sha256": "0a7b4e474818ddf9f404a12c3127fcae8793c4c32bd36bc8ed58973288187c6d"
+      }
+    },
+    {
+      "action": 17,
+      "level": 2,
+      "inherited": "The visible link at column 53, row 18 points into the square covered by the piece at column 53, row 22. A link beneath the piece could point directly to the target at column 57, row 22. Approach the piece so SIC can move it aside and inspect the square. The shortest approach on the measured grid takes 1 move.",
+      "before": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). The planned preparation needs the control of the piece with an outline at pixel (53, 22). The planned approach uses 1 command. SIC uses Right to test the transfer of the selection at the piece with an outline at pixel (53, 22).",
+      "after": "The connection at pixel (53, 18) points into the square at pixel (53, 22). The piece at pixel (53, 22) may cover a connection. The possible connection at pixel (53, 22) may point toward the target at pixel (57, 22). SIC needs the control of the piece with an outline at pixel (53, 22) to move it away to test the direction of the possible connection at pixel (53, 22). The shortest approach uses 1 command on the measured grid. SIC uses Right to test the transfer of the selection at the piece with an outline at pixel (53, 22).",
+      "retainedFacts": {
+        "relayPiece": null,
+        "shortestApproach": true,
+        "covered": {
+          "at": [
+            52,
+            21
+          ],
+          "incoming": [
+            52,
+            17
+          ],
+          "next": [
+            56,
+            21
+          ],
+          "exitOutsideRoute": false
+        },
+        "preparedRelay": null,
+        "routeLength": 1
+      },
+      "measuredPeers": [],
+      "guardMarkProof": null,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:09b8d14ac54d4c30",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:509e5caeca5ff4df",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:09b8d14ac54d4c30",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:b5c73685d30a6076"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 6463137,
+        "bytes": 610755,
+        "sha256": "1a9f6c2dfe5ee48246e433eacce87616443bdf872910926ab3db9e17437f66dd"
+      }
+    },
+    {
+      "action": 33,
+      "level": 3,
+      "inherited": "Approach the outlined piece at column 37, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 5 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (37, 26). The planned approach uses 5 commands. SIC uses Down to approach the piece with an outline at pixel (37, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (37, 26) to move it to the gap at pixel (37, 22). The relay at pixel (37, 22) would carry the arrival from pixel (33, 22) to pixel (41, 22). The planned approach uses 5 commands. SIC uses Down to approach the piece with an outline at pixel (37, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            36,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            21
+          ],
+          "incoming": [
+            [
+              32,
+              21
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              21
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 5
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            24,
+            13
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            28,
+            13
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            36,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            20,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:ed6fd50fd27a91cf",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:0aff4901e7c13c9f",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:ed6fd50fd27a91cf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:5caf4e23f977a338",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:703c6c5c82dbe87e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 17796958,
+        "bytes": 686581,
+        "sha256": "fc0f4baa6e40100f9dacd85bed8cb9b033f2f9d7d0d74122dcda2cf23cc5410b"
+      }
+    },
+    {
+      "action": 34,
+      "level": 3,
+      "inherited": "Approach the outlined piece at column 37, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 4 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (37, 26). The planned approach uses 4 commands. SIC uses Down to approach the piece with an outline at pixel (37, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (37, 26) to move it to the gap at pixel (37, 22). The relay at pixel (37, 22) would carry the arrival from pixel (33, 22) to pixel (41, 22). The planned approach uses 4 commands. SIC uses Down to approach the piece with an outline at pixel (37, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            36,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            21
+          ],
+          "incoming": [
+            [
+              32,
+              21
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              21
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 4
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            24,
+            13
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            28,
+            17
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            36,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            20,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:0aff4901e7c13c9f",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:1bf12bbddedaea14",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:0aff4901e7c13c9f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:5caf4e23f977a338",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:703c6c5c82dbe87e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 18483539,
+        "bytes": 686963,
+        "sha256": "169a5e97d5f87ac8849b84cd6b16f391008e86741f510c25750cc3ca069d621b"
+      }
+    },
+    {
+      "action": 35,
+      "level": 3,
+      "inherited": "Approach the outlined piece at column 37, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 3 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (37, 26). The planned approach uses 3 commands. SIC uses Down to approach the piece with an outline at pixel (37, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (37, 26) to move it to the gap at pixel (37, 22). The relay at pixel (37, 22) would carry the arrival from pixel (33, 22) to pixel (41, 22). The planned approach uses 3 commands. SIC uses Down to approach the piece with an outline at pixel (37, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            36,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            21
+          ],
+          "incoming": [
+            [
+              32,
+              21
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              21
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 3
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            24,
+            13
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            28,
+            21
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            36,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            20,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:1bf12bbddedaea14",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:cf1511ac1e6d7a09",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:1bf12bbddedaea14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:5caf4e23f977a338",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:703c6c5c82dbe87e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 19170502,
+        "bytes": 687023,
+        "sha256": "6aeb1d977329ed01c471879aa58cd7a460fba6ea2216554e4f1cc25583314d17"
+      }
+    },
+    {
+      "action": 36,
+      "level": 3,
+      "inherited": "Approach the outlined piece at column 37, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 2 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (37, 26). The planned approach uses 2 commands. SIC uses Right to approach the piece with an outline at pixel (37, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (37, 26) to move it to the gap at pixel (37, 22). The relay at pixel (37, 22) would carry the arrival from pixel (33, 22) to pixel (41, 22). The planned approach uses 2 commands. SIC uses Right to approach the piece with an outline at pixel (37, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            36,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            21
+          ],
+          "incoming": [
+            [
+              32,
+              21
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              21
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 2
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            24,
+            13
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            28,
+            25
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            36,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            20,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:cf1511ac1e6d7a09",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:6f9907149ea522f9",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:cf1511ac1e6d7a09",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:5caf4e23f977a338",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:703c6c5c82dbe87e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 19857525,
+        "bytes": 686929,
+        "sha256": "1eda97ca44c4ec997fb296192237b5872fdd6411064d5f1a7aae8c76521ff56e"
+      }
+    },
+    {
+      "action": 37,
+      "level": 3,
+      "inherited": "Approach the outlined piece at column 37, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 1 move from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (37, 26). The planned approach uses 1 command. SIC uses Right to test the transfer of the selection at the piece with an outline at pixel (37, 26).",
+      "after": "SIC needs the control of the piece with an outline at pixel (37, 26) to move it to the gap at pixel (37, 22). The relay at pixel (37, 22) would carry the arrival from pixel (33, 22) to pixel (41, 22). The planned approach uses 1 command. SIC uses Right to test the transfer of the selection at the piece with an outline at pixel (37, 26).",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            36,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            21
+          ],
+          "incoming": [
+            [
+              32,
+              21
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              21
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 1
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            24,
+            13
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            32,
+            25
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            36,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            20,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:6f9907149ea522f9",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:05dc708f4f3d0cdd",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:6f9907149ea522f9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:5caf4e23f977a338",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:703c6c5c82dbe87e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 20544454,
+        "bytes": 689002,
+        "sha256": "9d8b24e61ee79b80638629e1db8e51e9d0707807021ada53469153c36f5e7ef6"
+      }
+    },
+    {
+      "action": 43,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 12 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 12 commands. SIC uses Down to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 12 commands. SIC uses Down to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 12
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            44,
+            13
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:126c00570f8494e6",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 25541973,
+        "bytes": 803499,
+        "sha256": "f0ff9ec2fc038709192330ec592cb05dcec0fa8b127626ca1f98a9858ab079ad"
+      }
+    },
+    {
+      "action": 44,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 11 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 11 commands. SIC uses Down to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 11 commands. SIC uses Down to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 11
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            44,
+            17
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:126c00570f8494e6",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:4284d20ef57c8c34",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:126c00570f8494e6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 26345472,
+        "bytes": 692769,
+        "sha256": "4b76bed4a87ae4f8e8912f0fc7af8f811024e3acb9401420821d6d101efcb28d"
+      }
+    },
+    {
+      "action": 45,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 10 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 10 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 10 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 10
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            44,
+            21
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:4284d20ef57c8c34",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:a8e1c38527f26684",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:4284d20ef57c8c34",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 27038241,
+        "bytes": 692447,
+        "sha256": "ed28d85df276ba6f8169046bbf1628e046ee85ec37b1e5d12ff4c8e908db7d7a"
+      }
+    },
+    {
+      "action": 46,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 9 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 9 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 9 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 9
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            40,
+            21
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:a8e1c38527f26684",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:997f13998b1b38cb",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:a8e1c38527f26684",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 27730688,
+        "bytes": 692331,
+        "sha256": "2d84fdf7a3d05bb9a27146a3354931986fd001d929b42d58cacbce9655a0e88c"
+      }
+    },
+    {
+      "action": 47,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 8 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 8 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 8 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 8
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            36,
+            21
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:997f13998b1b38cb",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:20766bb371319452",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:997f13998b1b38cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 28423019,
+        "bytes": 692229,
+        "sha256": "18ff54f4a15ebd09552ae21fdd9815bbb3c5d0462b1d0036fcaf8f062e176556"
+      }
+    },
+    {
+      "action": 48,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 7 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 7 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 7 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 7
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            32,
+            21
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:20766bb371319452",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:2084c64bcda93736",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:20766bb371319452",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 29115248,
+        "bytes": 692139,
+        "sha256": "9938776a7e2e9be93aed9df9c9a624ee9449c1c31ec8877e928d4cbdcd1a973a"
+      }
+    },
+    {
+      "action": 49,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 6 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 6 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 6 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 6
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            28,
+            21
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:2084c64bcda93736",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:50:frame:73a314db34975195",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:49:frame:2084c64bcda93736",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 29807387,
+        "bytes": 692057,
+        "sha256": "c82faa2a5174efb8b58e5e89fe3f05656dc3c4b46a0f903bf3ecd82042d2d95f"
+      }
+    },
+    {
+      "action": 50,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 5 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 5 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 5 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 5
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            24,
+            21
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:50:frame:73a314db34975195",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:7ef707e3e93bcc86",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:50:frame:73a314db34975195",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 30499444,
+        "bytes": 691732,
+        "sha256": "ad1e44588f1882d953653bfad2b7e670dbeec9df51eb6b563f7b85405cab0a5a"
+      }
+    },
+    {
+      "action": 51,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 4 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 4 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 4 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 4
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            20,
+            21
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:7ef707e3e93bcc86",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:52bf2782c8e27c30",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:7ef707e3e93bcc86",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 31191176,
+        "bytes": 691367,
+        "sha256": "dc5c699bb87eac221efbd0fc8e7d26b0df359fc0da912b5d237a0513d5cf27db"
+      }
+    },
+    {
+      "action": 52,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 3 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 3 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 3 commands. SIC uses Left to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 3
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            16,
+            21
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:52bf2782c8e27c30",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:8853aa0748c1e311",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:52bf2782c8e27c30",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 31882543,
+        "bytes": 691235,
+        "sha256": "fe0aeb7ebd840fa07c58384a635e8a00d588e98270b652d7effdf8f2c607cd9d"
+      }
+    },
+    {
+      "action": 53,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 2 moves from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 2 commands. SIC uses Down to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 2 commands. SIC uses Down to approach the piece with an outline at pixel (17, 26) to prepare the transfer of the selection.",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 2
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            12,
+            21
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:8853aa0748c1e311",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:f450ed244b027e49",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:8853aa0748c1e311",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 32573778,
+        "bytes": 691358,
+        "sha256": "3c827075cf4be58795bc22eb8c99adc073f613ca435bcea855695e58a11bdbe5"
+      }
+    },
+    {
+      "action": 54,
+      "level": 4,
+      "inherited": "Approach the outlined piece at column 17, row 26. Taking control of it is the next step of the preparation. This part of the plan takes 1 move from here.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (17, 26). The planned approach uses 1 command. SIC uses Right to test the transfer of the selection at the piece with an outline at pixel (17, 26).",
+      "after": "SIC needs the control of the piece with an outline at pixel (17, 26) to move it to the gap at pixel (37, 26). The relay at pixel (37, 26) would carry the arrival from pixel (33, 26) to pixel (41, 26). The planned approach uses 1 command. SIC uses Right to test the transfer of the selection at the piece with an outline at pixel (17, 26).",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            25
+          ],
+          "incoming": [
+            [
+              32,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              40,
+              25
+            ]
+          ],
+          "shared": false
+        },
+        "routeLength": 1
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            12,
+            25
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            16,
+            25
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:f450ed244b027e49",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:ac305b8b115138bc",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:f450ed244b027e49",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:42:frame:a4400ac13984775f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:05aa6c4d686cff22",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 33265136,
+        "bytes": 693310,
+        "sha256": "d5d0f06ed08dc271f4b55ea6991c9f75b9d71d3abff1deb4038e892e2d2b23cd"
+      }
+    },
+    {
+      "action": 63,
+      "level": 5,
+      "inherited": "The planned placement needs control of the outlined piece at column 33, row 42. SIC tests the next change of focus to reach that piece.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (33, 42). SIC uses Click to test the transfer of the selection at the piece with an outline at pixel (33, 42).",
+      "after": "SIC needs the control of the piece with an outline at pixel (33, 42) to move it to the junction at pixel (29, 30). The relay at pixel (29, 30) would occupy the junction at pixel (29, 30). The arrival may reach both branches through the connection at pixel (33, 30) and the connection at pixel (29, 34). SIC uses Click to test the transfer of the selection at the piece with an outline at pixel (33, 42).",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            32,
+            41
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            28,
+            29
+          ],
+          "incoming": [
+            [
+              28,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              32,
+              29
+            ],
+            [
+              28,
+              33
+            ]
+          ],
+          "shared": true
+        },
+        "routeLength": 11
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            24,
+            5
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            8,
+            41
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            32,
+            41
+          ],
+          "mark": 6
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:653ccaaee70688ac",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:5ecf4860da0a4077",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:653ccaaee70688ac",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:62:frame:1ad3840e4597e9d1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 40122947,
+        "bytes": 776394,
+        "sha256": "cc1ed764f164066f69647a436621ca7f7c7f31a8e6bbd94190407b6fc18a937a"
+      }
+    },
+    {
+      "action": 64,
+      "level": 5,
+      "inherited": "The planned placement needs control of the outlined piece at column 33, row 42. SIC tests the next change of focus to reach that piece.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (33, 42). SIC uses Click to test the transfer of the selection at the piece with an outline at pixel (33, 42).",
+      "after": "SIC needs the control of the piece with an outline at pixel (33, 42) to move it to the junction at pixel (29, 30). The relay at pixel (29, 30) would occupy the junction at pixel (29, 30). The arrival may reach both branches through the connection at pixel (33, 30) and the connection at pixel (29, 34). SIC uses Click to test the transfer of the selection at the piece with an outline at pixel (33, 42).",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            32,
+            41
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            28,
+            29
+          ],
+          "incoming": [
+            [
+              28,
+              25
+            ]
+          ],
+          "outgoing": [
+            [
+              32,
+              29
+            ],
+            [
+              28,
+              33
+            ]
+          ],
+          "shared": true
+        },
+        "routeLength": 6
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            24,
+            5
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            8,
+            41
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            32,
+            41
+          ],
+          "mark": 6
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:5ecf4860da0a4077",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:3b94d6d561c78d79",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:5ecf4860da0a4077",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:62:frame:1ad3840e4597e9d1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:653ccaaee70688ac",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 40899341,
+        "bytes": 697334,
+        "sha256": "efb5d8e02da04dde912b17f1e7b215816d83482048a14ac1c70e78f9529a6c67"
+      }
+    },
+    {
+      "action": 82,
+      "level": 6,
+      "inherited": "The planned placement needs control of the outlined piece at column 9, row 30. SIC tests the next change of focus to reach that piece.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (9, 30). SIC uses Click to test the transfer of the selection at the piece with an outline at pixel (9, 30).",
+      "after": "SIC needs the control of the piece with an outline at pixel (9, 30) to move it to the junction at pixel (37, 30). The relay at pixel (37, 30) would occupy the junction at pixel (37, 30). The arrival may reach both branches through the connection at pixel (37, 26) and the connection at pixel (41, 30). SIC uses Click to test the transfer of the selection at the piece with an outline at pixel (9, 30).",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            29
+          ],
+          "incoming": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              33
+            ]
+          ],
+          "outgoing": [
+            [
+              36,
+              25
+            ],
+            [
+              40,
+              29
+            ]
+          ],
+          "shared": true
+        },
+        "routeLength": 0
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            16,
+            29
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            40,
+            33
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:2d41dfd31b7c08d0",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:a7fa93f9d6df2b69",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:2d41dfd31b7c08d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:73:frame:09ecea503b2aa7b2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:b1be3fcbe29d43a1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 53499869,
+        "bytes": 658763,
+        "sha256": "fd35ee463b0f1d41bcf268edc8c4ff74654ff98968445433ea8b4d519bb65249"
+      }
+    },
+    {
+      "action": 83,
+      "level": 6,
+      "inherited": "The planned placement needs control of the outlined piece at column 9, row 30. SIC tests the next change of focus to reach that piece.",
+      "before": "The planned preparation needs the control of the piece with an outline at pixel (9, 30). SIC uses Click to test the transfer of the selection at the piece with an outline at pixel (9, 30).",
+      "after": "SIC needs the control of the piece with an outline at pixel (9, 30) to move it to the junction at pixel (37, 30). The relay at pixel (37, 30) would occupy the junction at pixel (37, 30). The arrival may reach both branches through the connection at pixel (37, 26) and the connection at pixel (41, 30). SIC uses Click to test the transfer of the selection at the piece with an outline at pixel (9, 30).",
+      "retainedFacts": {
+        "relayPiece": {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 6,
+          "guardMark": 13
+        },
+        "shortestApproach": false,
+        "covered": null,
+        "preparedRelay": {
+          "at": [
+            36,
+            29
+          ],
+          "incoming": [
+            [
+              32,
+              29
+            ],
+            [
+              36,
+              33
+            ]
+          ],
+          "outgoing": [
+            [
+              36,
+              25
+            ],
+            [
+              40,
+              29
+            ]
+          ],
+          "shared": true
+        },
+        "routeLength": 0
+      },
+      "measuredPeers": [
+        {
+          "at": [
+            8,
+            29
+          ],
+          "mark": 6
+        },
+        {
+          "at": [
+            16,
+            29
+          ],
+          "mark": 13
+        },
+        {
+          "at": [
+            40,
+            33
+          ],
+          "mark": 13
+        }
+      ],
+      "guardMarkProof": {
+        "value": 13,
+        "action": 6,
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de",
+        "location": [
+          20,
+          13
+        ],
+        "sample": [
+          10,
+          10,
+          10,
+          10,
+          13,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:a7fa93f9d6df2b69",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:5c9e28e7f62ee925",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:a7fa93f9d6df2b69",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:2d41dfd31b7c08d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:73:frame:09ecea503b2aa7b2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:b1be3fcbe29d43a1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:aa6e920a9a1257de"
+        ],
+        "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
+        "offset": 54158632,
+        "bytes": 662847,
+        "sha256": "c5ab014cb3d673babc477e241d89d625f6056ee59216bab156805327bd6db88e"
+      }
+    }
+  ]
+}

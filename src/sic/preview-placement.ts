@@ -302,6 +302,9 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
           const previous = index ? series![index - 1]!.pose : current;
           const predicted = series?.[index]?.pose ?? selectedRoute?.pose ?? null;
           const addressed = nextPiece?.piece ?? local.piece;
+          const skippedProbe = phase === 'test_preview_control'
+            ? commands.slice(0, commands.findIndex(input => input.action_ref === action.action_ref))
+              .find(input => !measured(input.action_ref) && triedHere(input.action_ref))?.action_ref : undefined;
           const facts: PreviewPlacementClarityFacts = { phase, cells: local.piece.mask.length, remainingPieces: local.pending?.length ?? 0,
             selectedFits: ready, predictedFits: !!predicted && poseKey(predicted) === poseKey(local.goal),
             stepsLeft: (path?.length ?? 1) - index - 1, controls: Object.keys(local.controls).length,
@@ -315,8 +318,7 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
             probeOptions: commands.filter(({ action_ref }) => !measured(action_ref) && !triedHere(action_ref)).map(command => command.action_ref),
             repeatedControl: local.tried.some(attempt => JSON.parse(attempt)[1] === action.action_ref),
             measuredControl: local.controls[action.action_ref] ?? null,
-            ...(phase === 'test_preview_control' ? { skippedProbe: commands.slice(0, commands.findIndex(input => input.action_ref === action.action_ref))
-              .find(input => !measured(input.action_ref) && triedHere(input.action_ref))?.action_ref } : {}),
+            ...(skippedProbe ? { skippedProbe } : {}),
             ...(phase === 'select_piece_for_partition' && local.count === 0 && local.pending !== undefined && learned
               && same(local.controls, learned.controls) ? { retainedControls: { completedLevel: learned.completed,
                 count: Object.keys(local.controls).length, evidence: [...new Set(Object.values(local.controls).flatMap(control => control.evidence))] } } : {}) };
