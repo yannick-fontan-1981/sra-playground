@@ -19,7 +19,9 @@ export interface RailChoiceFacts {
   transferTrace?: RailTransferEffect[];
   exposedSites?: Cell[];
   alternatives: (Rank & { move: Move })[];
-  continuation: { purpose: 'fill' | 'expose'; moves: Move[]; nextBefore: Train; nextAfter: Train; nextTransfers?: RailTransferEffect[]; terminalEffect: RailTransferEffect | null } | null;
+  continuation: { purpose: 'fill' | 'expose'; moves: Move[]; nextBefore: Train; nextAfter: Train; nextTransfers?: RailTransferEffect[];
+    firstRetainedReception?: { afterMoves: number; effect: RailTransferEffect } | null;
+    terminalEffect: RailTransferEffect | null } | null;
   retainedReturn: string | null;
 }
 
@@ -79,6 +81,9 @@ function transferClauses(grid: Grid, trace: readonly RailTransferEffect[], timin
     }));
   });
 }
+
+const sameTransfer = (a: RailTransferEffect, b: RailTransferEffect) => a.load === b.load && a.fills === b.fills && a.exposes === b.exposes
+  && (['source', 'arm', 'destination'] as const).every(part => a[part].row === b[part].row && a[part].col === b[part].col);
 
 function movement(grid: Grid, before: Train, after: Train, travel: number, command?: Term): Clause {
   return action('move', { subject: command, object: carrierAt(grid, before),
@@ -144,6 +149,10 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
     selectedBecause = ranked.clause;
   }
   const routeClauses: Clause[] = [];
+  // A next-step transfer already names its receiving point. Longer preparations
+  // need the first reception on this carrier, before that carrier moves again.
+  const preparedReception = continuation?.firstRetainedReception && continuation.firstRetainedReception.afterMoves > 1
+    ? continuation.firstRetainedReception : null;
   if (continuation?.moves[0]) {
     const next = continuation.moves[0];
     routeClauses.push(action('require', { subject: noun('route', { modifier: 'prepared' }),
@@ -152,7 +161,9 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
     routeClauses.push(movement(grid, continuation.nextBefore, continuation.nextAfter, next.travel,
       noun('move', { modifier: 'next' })));
     routeClauses.push(...transferClauses(grid, continuation.nextTransfers ?? [], 'next'));
-    if (continuation.terminalEffect && (continuation.moves.length > 1 || !continuation.nextTransfers?.length)) {
+    if (preparedReception) routeClauses.push(...transferClauses(grid, [preparedReception.effect], preparedReception.afterMoves));
+    if (continuation.terminalEffect && (continuation.moves.length > 1 || !continuation.nextTransfers?.length)
+      && !(preparedReception?.afterMoves === continuation.moves.length && sameTransfer(preparedReception.effect, continuation.terminalEffect))) {
       routeClauses.push(...transferClauses(grid, [continuation.terminalEffect], continuation.moves.length));
     }
   }
@@ -161,6 +172,9 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       destination: { preposition: 'after', term: noun('shift', { modifier: 'current' }) } })] : []),
     ...transferClauses(grid, trace),
     ...(emptied ? [action('be', { subject: noun('carrier', { location: carrierCenter(grid, after) }), state: 'empty', tense: 'should' })] : []),
+    ...(preparedReception ? [action('align', { subject: noun('shift', { modifier: 'current' }),
+      object: receiverAt(grid, preparedReception.effect),
+      destination: { preposition: 'with', term: noun('transfer', { modifier: 'projected', location: position(grid, preparedReception.effect.arm) }) } })] : []),
     ...routeClauses);
   const returnedLoad = trace.length ? sentences(
     ...transferPaths(trace).map(path => check(action('occupy', {
@@ -185,3 +199,4 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
     expected,
   });
 }
+

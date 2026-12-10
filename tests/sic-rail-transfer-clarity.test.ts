@@ -104,3 +104,65 @@ test('public A53 states the T pickup before reversing to deliver it', async () =
   assert.match(result.why, /from pixel \(35, 44\) to the receiving position at pixel \(35, 34\)/);
   assert.match(result.why, /from pixel \(40, 34\) to the matching slot at pixel \(40, 44\).*when the next move is complete/);
 });
+
+for (const sampleCase of [
+  { sequence: 39, horizon: 2, remaining: 4, source: [6, 4], destination: [6, 6], receiving: '(35, 34)', arm: '(35, 29)' },
+  { sequence: 44, horizon: 3, remaining: 6, source: [3, 2], destination: [3, 4], receiving: '(20, 24)', arm: '(20, 19)' },
+  { sequence: 46, horizon: 3, remaining: 4, source: [6, 4], destination: [6, 6], receiving: '(35, 34)', arm: '(35, 29)' },
+]) test(`public A${sampleCase.sequence} positions the receiver for its first retained reception after ${sampleCase.horizon} moves`, async () => {
+  const { row, observed, family } = await start(sampleCase.sequence);
+  // Only the public before-frame and retained route have entered the producer.
+  const proposal = await family.propose(observed, frame(row), [], 10);
+  assert.ok(proposal);
+  assert.deepEqual(proposal.move, row.move);
+  const result = text(proposal), route = result.facts.continuation;
+  assert.equal(route.moves.length, sampleCase.remaining);
+  assert.equal(route.firstRetainedReception.afterMoves, sampleCase.horizon);
+  assert.deepEqual(route.firstRetainedReception.effect.source,
+    { col: sampleCase.source[0], row: sampleCase.source[1] });
+  assert.deepEqual(route.firstRetainedReception.effect.destination,
+    { col: sampleCase.destination[0], row: sampleCase.destination[1] });
+  assert.equal(route.firstRetainedReception.effect.fills, false);
+  assert.ok(result.why.includes(`The current shift aligns the receiving position at pixel ${sampleCase.receiving} with the projected transfer at pixel ${sampleCase.arm}.`));
+  assert.ok(result.why.includes(`to the receiving position at pixel ${sampleCase.receiving} when ${sampleCase.horizon} remaining moves are complete.`));
+  assert.ok(result.why.includes(`to fill the matching slot when ${sampleCase.remaining} remaining moves are complete.`));
+  assert.doesNotMatch(result.check, /transferred load occupies/,
+    'a later reception must not become an immediate Check');
+});
+
+test('public A48 and A52 name the matching slot positioned now and do not repeat its final transfer', async () => {
+  for (const sequence of [48, 52]) {
+    const { row, observed, family } = await start(sequence);
+    const proposal = await family.propose(observed, frame(row), [], 10);
+    assert.ok(proposal);
+    assert.deepEqual(proposal.move, row.move);
+    const result = text(proposal), reception = result.facts.continuation.firstRetainedReception;
+    assert.equal(reception.afterMoves, 2);
+    assert.equal(reception.effect.fills, true);
+    assert.deepEqual(reception.effect.destination, { row: 8, col: 7 });
+    assert.match(result.why, /current shift aligns the matching slot at pixel \(40, 44\) with the projected transfer at pixel \(40, 39\)/);
+    assert.equal(result.why.split('to fill the matching slot when 2 remaining moves are complete.').length - 1, 1);
+    assert.doesNotMatch(result.check, /transferred load occupies/);
+  }
+});
+
+test('public A40 does not credit the current position with a reception after that carrier moves again', async () => {
+  const { row, observed, family } = await start(40);
+  const proposal = await family.propose(observed, frame(row), [], 10);
+  assert.ok(proposal);
+  const result = text(proposal);
+  assert.equal(result.facts.continuation.moves[0].train, row.move.train);
+  assert.equal(result.facts.continuation.firstRetainedReception, null);
+  assert.doesNotMatch(result.why, /The current shift aligns/);
+});
+
+test('public A32 does not call a transient cascade reception a load retained on this carrier', async () => {
+  const { row, observed, family } = await start(32);
+  const proposal = await family.propose(observed, frame(row), [], 10);
+  assert.ok(proposal);
+  const result = text(proposal);
+  assert.ok(result.facts.continuation.nextTransfers.some((event: any) => event.destination.row === 4 && event.destination.col === 8));
+  assert.equal(result.facts.continuation.firstRetainedReception, null);
+  assert.doesNotMatch(result.why, /The current shift aligns/);
+});
+

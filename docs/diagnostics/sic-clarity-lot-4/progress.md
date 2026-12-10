@@ -1,5 +1,11 @@
 # SIC clarté — lot 4
 
+## GRIL final vérifié ; GARE — première réception préparée
+
+- GRIL source `2c1678a3163b142d6ca0745f90e015c555adef61`, run `48470656875` : typecheck, **22 tests** et rejeu L1 réussis. **6/6 niveaux, 74 actions**, traces/effets/préfixes/plafonds identiques à F. Seuls les Check A57/A60/A63/A64 changent par rapport à822. A57/A60 deviennent éligibles ; A63/A64 gardent orange en raison de la couleur commune ambiguë. Revue finale : Why31 éligibles/42 orange/1 ouvert, Check48/26, Observed0/74 ; note3,3/5 sur74 actions.
+- GARE : la projection conserve désormais la première réception future sur le train positionné maintenant, **avant tout nouveau déplacement de ce train**. A39 :2 gestes vers pixel(35,34) ; A44 :3 vers(20,24) ; A46 :3 vers(35,34). Le Check reste limité au déplacement immédiat. Contre-épreuves A40 (position changée avant réception) et A32 (relais transitoire de cascade). A48/A52 nomment le logement préparé sans doubler le transfert terminal.
+- Prochaine action exacte : vérifier le rejeu GARE seul depuis L1 déclenché par ce commit, ses trois fichiers de tests, les effets publics et la revue des cinq Why modifiés. Le correctif ne change aucun producteur commun.
+
 ## Série 4 sauvegardée — HPDL, LS19, MIND
 
 - Source relue F `4f9d2632`, run `48395000648` ; **109 actions / 327 champs**. HPDL18/54 (1,6/5), LS1959/332 (1,9/5), MIND32/93 (2,1/5). Portées exactes et niveaux complets relus dans `series-04/README.md`.

@@ -1,0 +1,291 @@
+{
+  "series": {
+    "schema": "sic.clarity-lot-4.series.v1",
+    "sourceSha": "2c1678a3163b142d6ca0745f90e015c555adef61",
+    "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+    "runId": "48470656875",
+    "series": "gril-final-check-horizon",
+    "games": [
+      "GRIL"
+    ],
+    "request": {
+      "series": "gril-final-check-horizon",
+      "games": [
+        "GRIL"
+      ],
+      "replay": true,
+      "tests": [
+        "tests/sic-choice-catalogue-rationale.test.ts",
+        "tests/sic-joint-catalogue-views.test.ts",
+        "tests/sic-catalogue-view-transfer.test.ts",
+        "tests/sic-revealed-example-card.test.ts"
+      ],
+      "focus": {
+        "GRIL": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          56,
+          57,
+          58,
+          60,
+          63,
+          64,
+          65,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ]
+      }
+    },
+    "baseline": {
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648
+    },
+    "startedAt": "2026-12-10T04:17:08.670Z",
+    "validation": {
+      "typecheck": {
+        "exitCode": 0,
+        "signal": null
+      },
+      "targeted-tests": {
+        "exitCode": 0,
+        "signal": null
+      },
+      "native-replay": {
+        "exitCode": 0,
+        "signal": null
+      }
+    },
+    "results": [
+      {
+        "game": "GRIL",
+        "sourceSha": "2c1678a3163b142d6ca0745f90e015c555adef61",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 74,
+        "levels": 6,
+        "target": 6,
+        "reason": "target_levels_completed",
+        "trace": "dcd42dfed5d6c41635dfc75f4d738474033d15c316844fec2afd4ef1a3350256",
+        "sameTrace": true,
+        "sameEffects": true,
+        "sameLevelPrefixes": true,
+        "sameBudgets": true,
+        "nativeCounts": {
+          "actions": 74,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 74,
+          "qualified": 0,
+          "gaps": 74,
+          "operations": 74,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 74,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 5,
+              "timeline": 5,
+              "completedAt": 5
+            },
+            {
+              "level": 2,
+              "actions": 5,
+              "timeline": 5,
+              "completedAt": 10
+            },
+            {
+              "level": 3,
+              "actions": 8,
+              "timeline": 8,
+              "completedAt": 18
+            },
+            {
+              "level": 4,
+              "actions": 8,
+              "timeline": 8,
+              "completedAt": 26
+            },
+            {
+              "level": 5,
+              "actions": 13,
+              "timeline": 13,
+              "completedAt": 39
+            },
+            {
+              "level": 6,
+              "actions": 35,
+              "timeline": 35,
+              "completedAt": 74
+            }
+          ]
+        },
+        "perLevel": [
+          {
+            "level": 1,
+            "won": true,
+            "actions": 5,
+            "activeMs": 2116,
+            "prefixHash": "49a513dfb37eaa93918ae558e9f58e8805c02ba465d111877b1c5b9d49e4290e"
+          },
+          {
+            "level": 2,
+            "won": true,
+            "actions": 5,
+            "activeMs": 1134,
+            "prefixHash": "6ddf5b81c59b00bcc79da29779fa6b006a1d6e7fbf0716b27173ffae46152a60"
+          },
+          {
+            "level": 3,
+            "won": true,
+            "actions": 8,
+            "activeMs": 1962,
+            "prefixHash": "abc84989719856b7e0d1bb671577f69fc1c74432cef9845adfcc9ae892d15738"
+          },
+          {
+            "level": 4,
+            "won": true,
+            "actions": 8,
+            "activeMs": 2317,
+            "prefixHash": "70988d27983832f13fc1e87434cfbf26ef167971447d800e0a5098931686b81d"
+          },
+          {
+            "level": 5,
+            "won": true,
+            "actions": 13,
+            "activeMs": 4218,
+            "prefixHash": "53c7fb2dcd63ee2d51a0b88ec9c8cdda8866c968d746ac86a479f394ec14aad8"
+          },
+          {
+            "level": 6,
+            "won": true,
+            "actions": 35,
+            "activeMs": 15613,
+            "prefixHash": "dcd42dfed5d6c41635dfc75f4d738474033d15c316844fec2afd4ef1a3350256"
+          }
+        ]
+      }
+    ],
+    "qualification": "No automatic editorial admission or rating.",
+    "source": {
+      "sourceSha": "2c1678a3163b142d6ca0745f90e015c555adef61",
+      "sourceTreeFingerprint": "93290ec674bcc030a7e2cbf9e39e9ff1d111d0f7e20245da10a50463157d8e04",
+      "files": 1770,
+      "paths": [
+        "src",
+        "scripts",
+        "package.json",
+        "package-lock.json"
+      ]
+    },
+    "compositionCounts": {
+      "GRIL": {
+        "actions": 74,
+        "reason": 74,
+        "expectation": 74,
+        "result": 74,
+        "decisiveCoverage": {
+          "moments": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11,
+            18,
+            19,
+            26,
+            27,
+            39,
+            40,
+            43,
+            47,
+            48,
+            49,
+            52,
+            56,
+            57,
+            58,
+            60,
+            66,
+            67,
+            68,
+            72,
+            74
+          ],
+          "complete": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11,
+            18,
+            19,
+            26,
+            27,
+            39,
+            40,
+            43,
+            47,
+            48,
+            49,
+            52,
+            56,
+            57,
+            58,
+            60,
+            66,
+            67,
+            68,
+            72,
+            74
+          ],
+          "score": 5,
+          "qualification": "Mechanical content coverage only; no channel admission or human quality inferred."
+        }
+      }
+    },
+    "finishedAt": "2026-12-10T04:18:23.365Z",
+    "validationPassed": true
+  },
+  "artifact": {
+    "id": 16365247698,
+    "sha256": "92c781008a3c5cc29d67bd9a226841a09f2d0603928e23d9bc81f7f712c5e53d",
+    "bytes": 8953552
+  },
+  "testsPassed": 22
+}

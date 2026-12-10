@@ -333,13 +333,26 @@ function retainedRailChoiceFacts(choice: Choice, board: Board, selection: RailSe
     const nextTransfers: TransferEvidence[] = [];
     const nextPrediction = project(projected, next, nextTransfers);
     let terminalEffect: TransferEvidence | null = null;
-    for (const following of continuation.moves) {
-      const forecast = project(projected, following);
+    let firstRetainedReception: NonNullable<RailChoiceFacts['continuation']>['firstRetainedReception'] = null;
+    let currentPlacementRetained = true;
+    for (const [index, following] of continuation.moves.entries()) {
+      if (following.train === move.train) currentPlacementRetained = false;
+      const transfers: TransferEvidence[] = [];
+      const forecast = project(projected, following, transfers);
       if (!forecast) break;
+      if (currentPlacementRetained && !firstRetainedReception) {
+        const carrier = forecast.trains[move.train]!;
+        const reception = transfers.find((transfer, order) =>
+          projectedBay([carrier], transfer.destination)?.box === transfer.load
+          && !transfers.slice(order + 1).some(later => key(later.source) === key(transfer.destination)));
+        // This is a reception retained at the end of the projected command on
+        // the carrier positioned now, not an intermediate wave or a later pose.
+        if (reception) firstRetainedReception = { afterMoves: index + 1, effect: reception };
+      }
       terminalEffect = railTransferEvidence(projected, { move: following, prediction: forecast }) ?? terminalEffect;
       projected = { ...projected, trains: forecast.trains, stock: forecast.stock };
     }
-    if (nextPrediction) rest = { ...continuation, nextBefore, nextAfter: nextPrediction.trains[next.train]!, nextTransfers, terminalEffect };
+    if (nextPrediction) rest = { ...continuation, nextBefore, nextAfter: nextPrediction.trains[next.train]!, nextTransfers, firstRetainedReception, terminalEffect };
   }
   return {
     grid: board.grid, sourceBoard: { trains: board.trains, arms: board.arms, rails: board.rails, stock: board.stock },
@@ -552,3 +565,4 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
     },
   };
 }
+

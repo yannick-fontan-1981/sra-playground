@@ -1,22 +1,40 @@
 {
-  "series": "gril-final-check-horizon",
+  "series": "gare-final-first-reception",
   "games": [
-    "GRIL"
+    "GARE"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-choice-catalogue-rationale.test.ts",
-    "tests/sic-joint-catalogue-views.test.ts",
-    "tests/sic-catalogue-view-transfer.test.ts",
-    "tests/sic-revealed-example-card.test.ts"
+    "tests/sic-choice-rail-transfer-rationale.test.ts",
+    "tests/sic-observed-rail-transfers.test.ts",
+    "tests/sic-rail-transfer-clarity.test.ts"
   ],
   "focus": {
-    "GRIL": [
+    "GARE": [
       1,
-      2,
-      3,
-      4,
-      5,
+      10,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
       39,
       40,
       41,
@@ -29,19 +47,12 @@
       48,
       49,
       50,
-      56,
-      57,
-      58,
-      60,
-      63,
-      64,
-      65,
-      69,
-      70,
-      71,
-      72,
-      73,
-      74
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
     ]
   }
 }
