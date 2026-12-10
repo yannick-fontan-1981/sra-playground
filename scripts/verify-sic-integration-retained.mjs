@@ -163,15 +163,42 @@ const replacements = {
   'src/sic/resolution-reasoning.ts': ['759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f',
     '0d907b0c0455303e9ac645f834c0ad8faa6d46d2624a06ee7b4aa59f01e4be26'],
 };
+// The fourth campaign leaves the archived review files byte-identical.
+// Bind both the reviewed C3 input and the new source. Do not refresh these
+// into the historical catalogues. The native sentences are checked above.
+const fourth = {
+  'src/sic/resolution-reasoning.ts': ['0d907b0c0455303e9ac645f834c0ad8faa6d46d2624a06ee7b4aa59f01e4be26',
+    '0415099dc382a0ba46a81f87dcbf15c9d76665d5af82a9893ef86702cb3c1985'],
+  'src/sic/reasoning-english.ts': ['2c2dd1ecc9cc2a9191315ad8e7dc62d24fee46d2d0aeb14ec6645283198ddd59',
+    '0911c1730cef44bb5ca0430d87f1b165d62434ee69d501cb2d95f5088cf03206'],
+  'src/sic/public-input-exploration.ts': ['768357ef18c9fbb0822242d87cebca1eaddaffda3211ff6f3b196cf0763c48e6',
+    '4ec18e210797fd3c47a22468aa13204ed54764b3c78a2794ba7f3975f3db0a5f'],
+  'src/sic/observed-actor-composition.ts': ['56ed329c9966017bc7c9b620c6bf3dba601c0ca8291212aeadf90d4aeac5ca4b',
+    '74d41a30eb717809cedc0a5bc5dfafdcc504f50d9f164e81d0a397d1aec6497f'],
+  'src/sic/choice-rationale.ts': ['a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db',
+    'aef92e408405bc0bd32c68b09c7e386975440e217e1e093b20aa013430a1c1a3'],
+  'src/sic/choice-input-rationale.ts': ['8123d70c552832b507a90d6104464e0e0a4fb1a56cdd9f01474903482ccb591a',
+    '4cb68e1e5b2a33211603a425f71f1ce2b399a84f5830021de3a60530343463b6'],
+  'src/sic/choice-actor-rationales.ts': ['06c8dc3a3fd32cb9e9c66a82a3c68896ddc80f775e7be3079a45b9ff63cf1266',
+    '75af8968bd54c3b9592516ff28fb6f535a208c0f03f34d9495982de8563274a2'],
+};
+const checkedFourth = new Set();
 const refresh = process.argv.includes('--refresh'), updates = new Map();
 for (const [key, original] of Object.entries(originals)) {
   const name = directory + 'review-' + key + '.json', raw = bytes(name).toString();
   let previous = raw, current = raw;
   for (const source of JSON.parse(raw).sourceFingerprints) {
-    const pair = replacements[source.path], actual = digest(bytes(source.path));
-    if (!pair) { assert.equal(actual, source.sha256, source.path); continue; }
+    const pair = replacements[source.path], update = fourth[source.path];
+    const actual = digest(bytes(source.path));
+    if (update) {
+      assert.equal(actual, update[1], source.path + ' campaign 4 source');
+      assert.equal(update[0], pair?.[1] ?? source.sha256, source.path + ' campaign 3 source');
+      assert.equal(source.sha256, refresh && pair ? pair[0] : update[0], name);
+      checkedFourth.add(source.path);
+    }
+    if (!pair) { if (!update) assert.equal(actual, source.sha256, source.path); continue; }
     const [from, to] = pair;
-    assert.equal(actual, to, source.path);
+    assert.equal(update?.[0] ?? actual, to, source.path);
     assert.equal(source.sha256, refresh ? from : to, name);
     previous = previous.replace(to, from);
     current = current.replace(from, to);
@@ -179,5 +206,6 @@ for (const [key, original] of Object.entries(originals)) {
   assert.equal(digest(previous), original, name + ' historical catalogue');
   updates.set(name, current);
 }
+assert.equal(checkedFourth.size, Object.keys(fourth).length, 'Every C4 fingerprint must match a source record');
 if (refresh) for (const [name, content] of updates) writeFileSync(path(name), content);
 console.log(JSON.stringify({ games, resets, refreshed: refresh }));
