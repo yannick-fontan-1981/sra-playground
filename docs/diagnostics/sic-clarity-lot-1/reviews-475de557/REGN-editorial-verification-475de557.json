@@ -1,0 +1,809 @@
+{
+  "schema": "sic.clarity-lot-1-editorial-verification.v1",
+  "sourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+  "nativeProofSha256": "4442b630c57c7aff1790e89136620c90caa60e16139e25cb62f733add0099d7a",
+  "comparisonSha256": "9212a596a869f2409721bea00f258bac2fe02f59016784d82ac7f937d4bbabbf",
+  "actionsReviewed": 132,
+  "fieldsReviewed": 396,
+  "counts": {
+    "reason": {
+      "approved": 1,
+      "rejected": 131
+    },
+    "expectation": {
+      "approved": 18,
+      "rejected": 114
+    },
+    "result": {
+      "approved": 2,
+      "rejected": 130
+    }
+  },
+  "allApprovedIndependentlyRebuilt": true,
+  "rebuilt": [
+    {
+      "sequence": 3,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 3,
+      "exactObservedReturnRebuilt": true,
+      "channels": [
+        "result"
+      ],
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:3c24552084e73c3a",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:e55ec336ecab8e04"
+    },
+    {
+      "sequence": 26,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 27,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 29,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 30,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 34,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 35,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 37,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 41,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 41,
+      "exactObservedReturnRebuilt": true,
+      "channels": [
+        "result"
+      ],
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:c200bb6081c6a72c",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:9abc6019e419aff8"
+    },
+    {
+      "sequence": 44,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 46,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 47,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 48,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 49,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 50,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 52,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 53,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 54,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 55,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 56,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 57,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 66,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 67,
+      "criterion": "prepared.comparison_confirmA",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason"
+      ]
+    },
+    {
+      "sequence": 69,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 72,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    },
+    {
+      "sequence": 73,
+      "criterion": "prepared.recheck_witnessed_preview",
+      "exactChoiceRebuilt": true,
+      "channels": [
+        "reason",
+        "expectation"
+      ]
+    }
+  ],
+  "sourceChecks": [
+    {
+      "path": "src/sic/choice-prepared-rationale.ts",
+      "sha256": "c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890",
+      "equalNativeSource": true
+    },
+    {
+      "path": "src/sic/choice-input-rationale.ts",
+      "sha256": "fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca",
+      "equalNativeSource": true
+    },
+    {
+      "path": "src/sic/choice-rationale.ts",
+      "sha256": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db",
+      "equalNativeSource": true
+    },
+    {
+      "path": "src/sic/reasoning-english.ts",
+      "sha256": "d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7",
+      "equalNativeSource": true
+    },
+    {
+      "path": "src/sic/prepared-return.ts",
+      "sha256": "f5b53901b070ab9a1b0afeccd0647e4beafb5ab44b207b2365621e4bc260dda1",
+      "equalNativeSource": true
+    },
+    {
+      "path": "src/sic/resolution-language-en.ts",
+      "sha256": "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715",
+      "equalNativeSource": true
+    },
+    {
+      "path": "scripts/sic-explainability-rating.mjs",
+      "sha256": "988943eaec43e51ca410f2194aefd965b8d3abe7b3577916d192e97822bb09c3",
+      "equalNativeSource": true
+    }
+  ],
+  "decisiveCoverage": {
+    "numerator": 13,
+    "denominator": 37,
+    "score": 1.8
+  },
+  "decisiveMoments": [
+    {
+      "id": "REGN:L1:action:1",
+      "level": 1,
+      "sequence": 1,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant",
+        "level_entry"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L1:action:2",
+      "level": 1,
+      "sequence": 2,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant",
+        "level_completion"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L2:action:3",
+      "level": 2,
+      "sequence": 3,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant",
+        "adverse_return",
+        "level_entry"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L2:action:5",
+      "level": 2,
+      "sequence": 5,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L2:action:6",
+      "level": 2,
+      "sequence": 6,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L2:action:7",
+      "level": 2,
+      "sequence": 7,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L2:action:9",
+      "level": 2,
+      "sequence": 9,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant",
+        "level_completion"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L3:action:16",
+      "level": 3,
+      "sequence": 16,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:31",
+      "level": 4,
+      "sequence": 31,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:32",
+      "level": 4,
+      "sequence": 32,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:33",
+      "level": 4,
+      "sequence": 33,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:38",
+      "level": 4,
+      "sequence": 38,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:41",
+      "level": 4,
+      "sequence": 41,
+      "kind": "action",
+      "reasons": [
+        "adverse_return"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:42",
+      "level": 4,
+      "sequence": 42,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:45",
+      "level": 4,
+      "sequence": 45,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:46",
+      "level": 4,
+      "sequence": 46,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:51",
+      "level": 4,
+      "sequence": 51,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:56",
+      "level": 4,
+      "sequence": 56,
+      "kind": "action",
+      "reasons": [
+        "adverse_return"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:57",
+      "level": 4,
+      "sequence": 57,
+      "kind": "action",
+      "reasons": [
+        "adverse_return"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:59",
+      "level": 4,
+      "sequence": 59,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:62",
+      "level": 4,
+      "sequence": 62,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:65",
+      "level": 4,
+      "sequence": 65,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant",
+        "adverse_return"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:67",
+      "level": 4,
+      "sequence": 67,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:68",
+      "level": 4,
+      "sequence": 68,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L5:action:83",
+      "level": 5,
+      "sequence": 83,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": false,
+      "priorEvidenceLinked": false,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L5:action:89",
+      "level": 5,
+      "sequence": 89,
+      "kind": "action",
+      "reasons": [
+        "adverse_return"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L5:action:90",
+      "level": 5,
+      "sequence": 90,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L5:action:91",
+      "level": 5,
+      "sequence": 91,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant",
+        "adverse_return"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L5:action:92",
+      "level": 5,
+      "sequence": 92,
+      "kind": "action",
+      "reasons": [
+        "first_observed_decision_variant"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L3:action:10",
+      "level": 3,
+      "sequence": 10,
+      "kind": "action",
+      "reasons": [
+        "level_entry"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L3:action:19",
+      "level": 3,
+      "sequence": 19,
+      "kind": "action",
+      "reasons": [
+        "level_completion"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:20",
+      "level": 4,
+      "sequence": 20,
+      "kind": "action",
+      "reasons": [
+        "level_entry"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L4:action:78",
+      "level": 4,
+      "sequence": 78,
+      "kind": "action",
+      "reasons": [
+        "level_completion"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L5:action:79",
+      "level": 5,
+      "sequence": 79,
+      "kind": "action",
+      "reasons": [
+        "level_entry"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L5:action:104",
+      "level": 5,
+      "sequence": 104,
+      "kind": "action",
+      "reasons": [
+        "level_completion"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L6:action:105",
+      "level": 6,
+      "sequence": 105,
+      "kind": "action",
+      "reasons": [
+        "level_entry"
+      ],
+      "hasDynamicTriplet": false,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    },
+    {
+      "id": "REGN:L6:action:132",
+      "level": 6,
+      "sequence": 132,
+      "kind": "action",
+      "reasons": [
+        "level_completion"
+      ],
+      "hasDynamicTriplet": true,
+      "sourceChoiceRetained": true,
+      "priorEvidenceLinked": true,
+      "allChannelsQualified": false
+    }
+  ],
+  "limitations": "Exact retained textual and source-fact checks only. No game rerun, no new native source, no visual browser review, no shared registry admission."
+}

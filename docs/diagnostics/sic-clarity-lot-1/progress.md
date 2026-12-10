@@ -1,10 +1,18 @@
 # SIC clarity — lot 1 — point de reprise
 
-## État vérifié et source
+## Dernier résultat sauvegardé
+
+**Série 02 vérifiée : `0ebd49b4aefc387a5780fe588c8c496f89b006fc`, [run 48468687513](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48468687513).** KLOT 6/6 et 100 actions ; GORI 6/6 et 46 actions. Les 12 préfixes et les deux traces complètes sont identiques à F, sans changement de plafonds. TypeScript et 68 tests réussis. Preuves dans `native-0ebd49b4/` ; archive vérifiée par SHA-256. REGN conserve son reçu natif inchangé sur `475de557`, sans rejeu inutile.
+
+Les revues historiques sont sauvegardées séparément : KLOT 300 champs relus, 113 admissibles (24 Why, 89 Check), note 3,1/5 ; GORI 138 champs, 54 admissibles (28 Why, 24 Check, 2 Observed), note 3,0/5 ; REGN 396 champs, 21 admissibles (1 Why, 18 Check, 2 Observed), note 2,0/5. Ces nombres concernent uniquement le texte exact de `475de557`. Les deux catalogues actualisés sur `0ebd49b4` sont en cours ; aucune propagation automatique des admissions ou des notes. Les notes F restent intactes.
+
+**Prochaine action immédiate :** terminer les catalogues KLOT/GORI de `0ebd49b4`, contrôler les actions dans le viewer et sauvegarder leurs verdicts exacts. La série CD82/DC22/ETAG est préparée à partir des reçus F existants ; ses changements n'ont pas encore de reçu natif.
+
+## Première série vérifiée et source
 
 Branche `codex/sic-clarity-lot-1`, issue de `main` `966661d1a2537918c5bb9be20f980efafdabd2ef` (PR #318). Aucun rapprochement sur main ni publication.
 
-Dernière source native vérifiée : **`475de557a0086129a9bf0c3bd9283dd24c66c830`**, [run 48466663429](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466663429). TypeScript et 66 tests réussis. Un seul worker, trois parcours consécutifs depuis L1, budgets F inchangés.
+Première source native vérifiée : **`475de557a0086129a9bf0c3bd9283dd24c66c830`**, [run 48466663429](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466663429). TypeScript et 66 tests réussis. Un seul worker, trois parcours consécutifs depuis L1, budgets F inchangés.
 
 | Jeu | Niveaux | Actions | Préfixes publics identiques à F | Why composés absents |
 | --- | ---: | ---: | --- | ---: |
@@ -30,7 +38,7 @@ Les deux producteurs et leurs tests sont sauvegardés avec la demande `priority-
 
 ## Périmètre restant et prochaine action exacte
 
-1. Lire le run déclenché par `priority-series-02-goal-and-gauge-check` avant toute relance ; vérifier KLOT/GORI depuis L1 et tous leurs préfixes contre F.
+1. Le run `48468687513` a été lu et vérifié ; ne pas relancer les mêmes sources. Conserver les preuves sous leur propre SHA.
 2. Achever les catalogues exacts Why/Check/Observed pour KLOT, GORI, REGN, avec preuves avant/après et verdicts séparés ; reporter seulement le périmètre effectivement relu dans les notes.
 3. Installer les preuves et catalogues dans le viewer du lot, ouvrir les actions décisives et vérifier leurs images, liens et la continuité de lecture par niveau.
 4. Passer à CD82, DC22, ETAG à partir de l'inventaire et des reçus déjà relus, puis EVAS, FITE, FUIT, G50T, GIGO, HOLE, ISOS, KEYD, SB26, SP80, SS03, SS04, SWCH, THER, TU93 par petites séries. Les 54 actions historiques de l'inventaire sont des échantillons, pas une revue intégrale des 18 jeux.

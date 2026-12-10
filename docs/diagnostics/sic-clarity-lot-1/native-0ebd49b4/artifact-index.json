@@ -1,0 +1,23 @@
+{
+  "schema": "sic.clarity-lot-1-artifact-index.v1",
+  "sourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+  "runId": 48468687513,
+  "jobId": 148887121049,
+  "artifactId": 16364548405,
+  "artifactUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48468687513/artifacts/16364548405",
+  "archiveSha256": "63d8cffa2634a4f2baf2bf19e3bdf7c1869ec056c0125f697b18fa9bc2f36990",
+  "verifiedGames": [
+    "KLOT",
+    "GORI"
+  ],
+  "levels": 12,
+  "actions": 146,
+  "sameAllPublicPrefixesAsF": true,
+  "FSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "missingWhy": {
+    "KLOT": 0,
+    "GORI": 0
+  },
+  "editorialApproval": false,
+  "logStorage": "Complete execution logs retained in the Actions artifact; exact per-action source proofs and receipts archived beside this index."
+}

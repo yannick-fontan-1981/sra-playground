@@ -169,3 +169,41 @@ Les changements physiques et la limite de connaissance sur la condition gagnante
 Why, Check et Observed ont chacun leur propre comparaison avec l’ancien texte, leur propre texte exact et leur propre preuve. Les nouveaux Why/Check GORI ne doivent pas donner du blanc aux Observed génériques. La présence d’un AST, sa recompilation exacte et un parcours inchangé sont des contrôles techniques ; ils ne remplacent pas le jugement de clarté.
 
 Prochaine action commune : reprendre ces quatre dossiers sur le SHA d’intégration des cinq lots, produire les reçus typés manquants, revoir les actions dans l’ordre depuis L1, comparer séparément les trois champs, puis seulement régénérer le registre d’admission et les projections. Les notes évoluent uniquement sur le périmètre réellement relu.
+
+## Complément GORI après revue des 46 actions natives — source `475de557`
+
+Source exacte : `475de557a0086129a9bf0c3bd9283dd24c66c830`, run `48466663429`, job `148880312237`. Le fichier `reviews-475de557/GORI-editorial-475de557.json` conserve les 138 comparaisons exactes avec verdict par canal. La preuve est `native-475de557/GORI-source-proof.json.gz` ; chaque entrée donne la séquence, les trois emplacements dans les journaux et leurs empreintes. Les 46 actions et les six préfixes de niveau reproduisent F. Cette égalité de parcours ne vaut pas admission éditoriale.
+
+### Distinguer une vérification manquée d’une contradiction
+
+À **L5 A29**, le retour natif contient `matched=false`, `reason=magnitude_adjustment_unconfirmed` et l’observation héritée “The return did not isolate a change to the same gauge and stationary pieces.” Le candidat dit “3 pixels changed. The return contradicted the prediction after Right.” Le garde n’a pas isolé la même jauge ; il n’a pas établi une contradiction physique du modèle. Le lecteur n’apprend donc pas pourquoi A30 revient à un test d’entrée générique.
+
+À **L2 A7**, le garde garde même `experimentVerdict=undecided`. Le retour précise que la pièce suivie est à la ligne 34, colonne 47, à 9,2 pixels des anciens pixels de la cible. Le résultat composé remplace cette mesure et cette incertitude par un compteur et une contradiction générique. À **L5 A21/A22**, l’hérité conserve du mouvement observé et un contact non vérifié, détails également perdus.
+
+**Demande commune :** composer le statut à partir du verdict expérimental et de la nature du garde, pas de `matched=false` seul. Conserver les observations physiques qui permettent de comprendre le constat et la décision suivante.
+
+**Test proposé :** trois reçus de même commande, l’un confirmant une hypothèse, l’autre ne permettant pas de la vérifier, le troisième apportant une contradiction mesurée. Le second ne doit pas produire “contradicted”. Ajouter le cas A7 avec distance suivie et verdict `undecided`, et A29 avec association de jauge non isolée. Changer le booléen de garde sans ajouter de preuve physique ne doit pas créer de connaissance supplémentaire.
+
+### Le passage A29 → A30 → A32 doit rester intelligible
+
+**A30/A31 Why** disent que l’effet de Left/Right est inconnu dans cet arrangement, après une longue série utilisant Right pour augmenter la jauge. Les comptes de la comparaison publique sont exacts ; le résumé ne rapporte pas la portée de l’échec d’association à A29. Le lecteur doit deviner le passage de la famille de trajectoire à l’exploration générale.
+
+**A32–A43 Why** conservent la forme choisie, l’alternative, les comptes et le rang. La finalité héritée — tester si le clic provoque une réponse locale ou un effet ailleurs — disparaît derrière “effect ... unknown” et l’ordre des essais. Les Check de ces clics sont meilleurs : ils nomment la forme, sa position, l’animation et les commandes disponibles. Leur admission séparée ne justifie pas d’admettre les Why.
+
+**Demande commune :** conserver dans le certificat du passage la limite de l’association précédente réellement constatée, puis la question concrète du nouvel essai. Ne pas prétendre que le moteur a oublié un effet, qu’il a appris une nouvelle règle ou qu’il prévoit la victoire lorsque ces faits ne sont pas retenus.
+
+**Test proposé :** garder le même jeu de comptes publics zéro/zéro, avec puis sans le retour `magnitude_adjustment_unconfirmed`. Seul le cas doté de cette preuve peut expliquer la réouverture de l’exploration. Le motif local/ailleurs et le départage doivent rester présents dans les deux cas. Vérifier aussi le Check directionnel, qui ne doit pas perdre la distinction position/apparence dans “changes the board”.
+
+### A42 : ne pas réduire un changement à la couleur sélectionnée
+
+À **L5 A42**, l’hérité décrit un patch de cinq pixels dans la forme et une autre région. Le candidat nomme correctement quatre pixels violets devenus gris et deux régions au total, mais il omet le centre noir devenu gris. La preuve conserve `observationFacts.target.regionChanges=5`, `replacements=[[3,4]]`, six pixels changés au total et un autre pixel en ligne 63, colonne 5. Le total des remplacements de la couleur sélectionnée n’est donc pas le total des changements de la région.
+
+**Demande commune :** conserver les autres changements utiles de la forme ciblée ou qualifier explicitement le sous-ensemble décrit. Les compteurs de régions ne remplacent pas le changement manquant.
+
+**Test proposé :** une forme avec quatre pixels de sa couleur propre et un centre d’une autre couleur passent à la même couleur, plus un changement séparé. Le résultat ne doit pas donner l’impression que les quatre remplacements rendent compte de tout le patch ; il garde le centre ou le total complet, ainsi que l’autre région.
+
+### A32/A40 : alléger le retour sans réponse
+
+Les deux résultats sont fidèles, mais répètent que la forme, le plateau final et l’unique image sont inchangés, avant de réannoncer l’absence de réponse et le nombre d’entrées restantes. L’hérité dit plus clairement que le plateau et les commandes sont restés identiques. Garder en commun une seule observation négative avec sa portée d’une image et les commandes inchangées. Le catalogue garde ces deux résultats orange pour clarté ; une information vraie n’est pas automatiquement une amélioration.
+
+Ces demandes ne modifient aucun producteur partagé dans le lot 1. Les corrections du Check numérique GORI, de la condition de projection inférieure, du lien au précédent essai, de la première recherche de mouvement et de l’ambiguïté des sources sont propres au producteur du lot et sont suivies séparément sur leur prochain reçu natif.
