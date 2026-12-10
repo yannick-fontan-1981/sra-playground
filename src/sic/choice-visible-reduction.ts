@@ -57,10 +57,10 @@ export function visibleReductionChoiceRationale(facts: VisibleReductionChoiceFac
   const crossed = noun('piece', { ink: facts.pieceInk, location: at(jump.crossed) });
   const landing = noun('landing', { modifier: 'open', location: at(jump.landing) });
   const modeledJump = action('move', { subject: noun('jump', { modifier: 'modeled' }), object: piece,
-    destination: { preposition: 'to', term: landing }, extent: crossed, tense: 'can' });
+    destination: { preposition: 'to', term: landing }, extent: crossed, tense: 'may' });
   const clause = sentences(modeledJump, selecting
     ? action('select', { object: piece, purpose: action('prepare', { object: noun('jump', { modifier: 'next' }) }) })
-    : action('remove', { subject: noun('jump', { modifier: 'modeled' }), object: crossed,
+    : action('remove', { subject: noun('jump', { modifier: 'modeled' }), object: crossed, tense: 'may',
       purpose: action('reduce', { object: count('piece', facts.occupiedBefore.length),
         destination: { preposition: 'to', term: count('piece', facts.expectedOccupied.length) } }) }),
     action('use', { subject: noun('route', { modifier: 'shortest' }), object: count('jump', facts.route.length, undefined, 'modeled'),

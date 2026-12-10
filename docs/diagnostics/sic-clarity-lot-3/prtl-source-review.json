@@ -1,0 +1,1022 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "game": "PRTL",
+  "lot": 3,
+  "branch": "codex/sic-clarity-lot-3",
+  "reviewer": "/root/review_prtl",
+  "reviewDate": "2026-12-10",
+  "status": "second_slice_local_source_and_fixture_review_pending_native_replay",
+  "scope": {
+    "baseSourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+    "localSourceIdentity": [
+      {
+        "path": "src/sic/linked-support-route.ts",
+        "sha256": "76b212771d09e192e0060ceb4fc8bc3ec1562eaffa959146d2d4811af6281132",
+        "gitBlobSha": "6722f0d0d3f6efcce79e4c7f40c5c99f01d2e8ad"
+      },
+      {
+        "path": "src/sic/choice-support-link-rationale.ts",
+        "sha256": "4fc36bf498fab0e318d50d1c1bf8606289bc9a8194c984f9662f21118d6f4030",
+        "gitBlobSha": "88d9442ea91bca5e6922f004c8d25d4a836b1b64"
+      },
+      {
+        "path": "src/sic/link-openings.ts",
+        "sha256": "358140d49f2a80c7e0bae8aadf3c3dde770dac9e9b53f7e7f65689575429d2ff",
+        "gitBlobSha": "f1043091f82bbafb9b359429c92301696a8bd33a"
+      },
+      {
+        "path": "tests/sic-choice-support-link-rationale.test.ts",
+        "sha256": "6d067b3a51ff8063dfc7a03f8737662fb8a29fccd8e99456a7500c63564af28c",
+        "gitBlobSha": "358a83080672476b825c913cb634a15f82cb7f51"
+      }
+    ],
+    "nativeRunIncludesThisSlice": false,
+    "fullRenderedCasesRead": 6,
+    "positiveRenderedCases": 5,
+    "rejectionCase": 1,
+    "fixturePalette": "Omitted: coordinates and retained ink indexes are checked, native color wording remains to be reviewed.",
+    "whiteAdmissionsAdded": 0,
+    "nativeRatingChanged": false
+  },
+  "decisionFactsRetained": [
+    {
+      "source": "src/sic/linked-support-route.ts:151-224",
+      "facts": [
+        "actorRoom",
+        "destinationRoom",
+        "carried",
+        "freeLoad",
+        "emptyPlates",
+        "occupiedPlates",
+        "selected",
+        "buttons",
+        "links",
+        "entry",
+        "exit",
+        "pending",
+        "routeCost",
+        "eligibleRoutes"
+      ],
+      "basis": "Existing chooseLinkedSupport selection, destination, visible candidate routes and selected lowest cost route. Metadata is attached only after selection; command, filtering, ordering, costs and guards are unchanged."
+    },
+    {
+      "source": "src/sic/linked-support-route.ts:40-74",
+      "facts": [
+        "cubes",
+        "occupied",
+        "open",
+        "carried"
+      ],
+      "basis": "occupied checks detected load boxes against each plate; actor alone is not the occupancy predicate. open is observed at the gate. This does not by itself establish a universal causal law."
+    },
+    {
+      "source": "src/sic/choice-support-link-rationale.ts:21-121",
+      "facts": [
+        "pending placements equal missing endpoints",
+        "active slot",
+        "actual symbol positions",
+        "correct action target and point",
+        "correct approach direction"
+      ],
+      "basis": "A clause is withheld when a retained premise contradicts the proposed action, or evidence is empty. A pending selection predicts a selection change, not a transfer."
+    }
+  ],
+  "fixedEditorialDefects": [
+    {
+      "id": "empty_plate_load_causal_need",
+      "before": "The plan uses the free load at pixel (35, 51) for an empty plate.",
+      "after": "The empty plate at pixel (51, 55) needs a load, so the plan uses the free load at pixel (35, 51).",
+      "proof": [
+        "fixtures/select_next_control/facts/plan/emptyPlates",
+        "fixtures/select_next_control/facts/plan/freeLoad",
+        "src/sic/linked-support-route.ts:164-183"
+      ],
+      "reason": "Names the unsatisfied support requirement before introducing the chosen cargo; gives both locations. Held-load case uses the same need without inventing a free load."
+    },
+    {
+      "id": "compartment_landmark_not_center_arrival",
+      "before": "Check whether the moving piece approaches the opening at pixel (4, 51) or the moving piece reaches the compartment at pixel (43, 33).",
+      "after": "Check whether the moving piece approaches the opening at pixel (4, 51) or the moving piece reaches the compartment containing the free load at pixel (35, 51).",
+      "proof": [
+        "fixtures/enter_prepared_link/facts/plan/destinationRoom",
+        "fixtures/enter_prepared_link/facts/plan/freeLoad",
+        "src/sic/linked-support-route.ts:181-187"
+      ],
+      "reason": "Arrival is a room change, not arrival at the center of its bounding box. A carried load instead names the room containing the empty plate."
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "select_next_control",
+      "before": {
+        "criterion": "openings.select_control_for_retained_link",
+        "why": "The plan uses the free load at pixel (35, 51) for an empty plate. The planned transfer connects the opening at pixel (4, 51) to the opening at pixel (31, 51). Select the control at pixel (21, 4) to prepare the placement of the symbol at pixel (31, 51). Leave the placed load on the occupied plate at pixel (43, 55).",
+        "check": "Check whether the selection mark moves to the control at pixel (21, 4). Check whether the symbol stays at pixel (4, 51). Check whether the symbol stays at pixel (56, 39). Check whether the moving piece stays at pixel (11, 53). Check whether the occupied plate at pixel (43, 55) stays occupied."
+      },
+      "after": {
+        "criterion": "openings.select_control_for_retained_link",
+        "why": "The empty plate at pixel (51, 55) needs a load, so the plan uses the free load at pixel (35, 51). The planned transfer connects the opening at pixel (4, 51) to the opening at pixel (31, 51). Select the control at pixel (21, 4) to prepare the placement of the symbol at pixel (31, 51). Leave the placed load on the occupied plate at pixel (43, 55).",
+        "check": "Check whether the selection mark moves to the control at pixel (21, 4). Check whether the symbol stays at pixel (4, 51). Check whether the symbol stays at pixel (56, 39). Check whether the moving piece stays at pixel (11, 53). Check whether the occupied plate at pixel (43, 55) stays occupied."
+      },
+      "facts": {
+        "kind": "select",
+        "actor": [
+          9,
+          51,
+          11,
+          54
+        ],
+        "target": [
+          17,
+          2,
+          24,
+          4
+        ],
+        "command": 6,
+        "point": [
+          20,
+          3
+        ],
+        "plan": {
+          "actorRoom": [
+            1,
+            10,
+            25,
+            54
+          ],
+          "destinationRoom": [
+            30,
+            10,
+            55,
+            54
+          ],
+          "carried": false,
+          "freeLoad": [
+            33,
+            49,
+            35,
+            51
+          ],
+          "emptyPlates": [
+            [
+              48,
+              54,
+              52,
+              54
+            ]
+          ],
+          "occupiedPlates": [
+            [
+              40,
+              54,
+              44,
+              54
+            ]
+          ],
+          "selected": 0,
+          "buttons": [
+            {
+              "button": [
+                4,
+                2,
+                11,
+                4
+              ],
+              "color": 9
+            },
+            {
+              "button": [
+                17,
+                2,
+                24,
+                4
+              ],
+              "color": 12
+            }
+          ],
+          "links": [
+            [
+              3,
+              47,
+              3,
+              54
+            ],
+            [
+              55,
+              35,
+              55,
+              42
+            ]
+          ],
+          "entry": {
+            "box": [
+              3,
+              47,
+              3,
+              54
+            ],
+            "normal": [
+              1,
+              0
+            ],
+            "slot": 0,
+            "index": 2
+          },
+          "exit": {
+            "box": [
+              30,
+              47,
+              30,
+              54
+            ],
+            "slot": 1,
+            "index": 4
+          },
+          "pending": [
+            {
+              "slot": 1,
+              "index": 4,
+              "box": [
+                30,
+                47,
+                30,
+                54
+              ],
+              "point": [
+                30,
+                50
+              ]
+            }
+          ],
+          "routeCost": 11.25,
+          "eligibleRoutes": 4
+        }
+      },
+      "evidence": [
+        "support-link-test:epoch:6:revision:85:frame:abc"
+      ],
+      "evidenceScope": "Synthetic fixture reference, not a native PRTL observation or admission."
+    },
+    {
+      "id": "restore_one_opening",
+      "before": {
+        "criterion": "openings.reposition_end_for_retained_link",
+        "why": "The plan uses the free load at pixel (35, 51) for an empty plate. The planned transfer connects the opening at pixel (4, 51) to the opening at pixel (31, 51). Test the repositioning of the symbol from pixel (56, 39) to pixel (31, 51). The opening at pixel (4, 51) matches the planned position. Leave the placed load on the occupied plate at pixel (43, 55).",
+        "check": "Check whether the symbol appears on the marked surface at pixel (31, 51). Check whether the symbol stays at pixel (4, 51). Check whether the moving piece stays at pixel (11, 53). Check whether the occupied plate at pixel (43, 55) stays occupied."
+      },
+      "after": {
+        "criterion": "openings.reposition_end_for_retained_link",
+        "why": "The empty plate at pixel (51, 55) needs a load, so the plan uses the free load at pixel (35, 51). The planned transfer connects the opening at pixel (4, 51) to the opening at pixel (31, 51). Test the repositioning of the symbol from pixel (56, 39) to pixel (31, 51). The opening at pixel (4, 51) matches the planned position. Leave the placed load on the occupied plate at pixel (43, 55).",
+        "check": "Check whether the symbol appears on the marked surface at pixel (31, 51). Check whether the symbol stays at pixel (4, 51). Check whether the moving piece stays at pixel (11, 53). Check whether the occupied plate at pixel (43, 55) stays occupied."
+      },
+      "facts": {
+        "kind": "place",
+        "actor": [
+          9,
+          51,
+          11,
+          54
+        ],
+        "target": [
+          30,
+          47,
+          30,
+          54
+        ],
+        "command": 6,
+        "point": [
+          30,
+          50
+        ],
+        "plan": {
+          "actorRoom": [
+            1,
+            10,
+            25,
+            54
+          ],
+          "destinationRoom": [
+            30,
+            10,
+            55,
+            54
+          ],
+          "carried": false,
+          "freeLoad": [
+            33,
+            49,
+            35,
+            51
+          ],
+          "emptyPlates": [
+            [
+              48,
+              54,
+              52,
+              54
+            ]
+          ],
+          "occupiedPlates": [
+            [
+              40,
+              54,
+              44,
+              54
+            ]
+          ],
+          "selected": 1,
+          "buttons": [
+            {
+              "button": [
+                4,
+                2,
+                11,
+                4
+              ],
+              "color": 9
+            },
+            {
+              "button": [
+                17,
+                2,
+                24,
+                4
+              ],
+              "color": 12
+            }
+          ],
+          "links": [
+            [
+              3,
+              47,
+              3,
+              54
+            ],
+            [
+              55,
+              35,
+              55,
+              42
+            ]
+          ],
+          "entry": {
+            "box": [
+              3,
+              47,
+              3,
+              54
+            ],
+            "normal": [
+              1,
+              0
+            ],
+            "slot": 0,
+            "index": 2
+          },
+          "exit": {
+            "box": [
+              30,
+              47,
+              30,
+              54
+            ],
+            "slot": 1,
+            "index": 4
+          },
+          "pending": [
+            {
+              "slot": 1,
+              "index": 4,
+              "box": [
+                30,
+                47,
+                30,
+                54
+              ],
+              "point": [
+                30,
+                50
+              ]
+            }
+          ],
+          "routeCost": 11.25,
+          "eligibleRoutes": 4
+        }
+      },
+      "evidence": [
+        "support-link-test:epoch:6:revision:85:frame:abc"
+      ],
+      "evidenceScope": "Synthetic fixture reference, not a native PRTL observation or admission."
+    },
+    {
+      "id": "two_missing_openings",
+      "before": {
+        "criterion": "openings.reposition_end_for_retained_link",
+        "why": "The plan uses the free load at pixel (35, 51) for an empty plate. The planned transfer connects the opening at pixel (4, 51) to the opening at pixel (31, 51). Test the repositioning of the symbol from pixel (23, 51) to pixel (4, 51). The planned route requires 2 placements. Leave the placed load on the occupied plate at pixel (43, 55).",
+        "check": "Check whether the symbol appears on the marked surface at pixel (4, 51). Check whether the symbol stays at pixel (56, 39). Check whether the moving piece stays at pixel (11, 53). Check whether the occupied plate at pixel (43, 55) stays occupied."
+      },
+      "after": {
+        "criterion": "openings.reposition_end_for_retained_link",
+        "why": "The empty plate at pixel (51, 55) needs a load, so the plan uses the free load at pixel (35, 51). The planned transfer connects the opening at pixel (4, 51) to the opening at pixel (31, 51). Test the repositioning of the symbol from pixel (23, 51) to pixel (4, 51). The planned route requires 2 placements. Leave the placed load on the occupied plate at pixel (43, 55).",
+        "check": "Check whether the symbol appears on the marked surface at pixel (4, 51). Check whether the symbol stays at pixel (56, 39). Check whether the moving piece stays at pixel (11, 53). Check whether the occupied plate at pixel (43, 55) stays occupied."
+      },
+      "facts": {
+        "kind": "place",
+        "actor": [
+          9,
+          51,
+          11,
+          54
+        ],
+        "target": [
+          3,
+          47,
+          3,
+          54
+        ],
+        "command": 6,
+        "point": [
+          3,
+          50
+        ],
+        "plan": {
+          "actorRoom": [
+            1,
+            10,
+            25,
+            54
+          ],
+          "destinationRoom": [
+            30,
+            10,
+            55,
+            54
+          ],
+          "carried": false,
+          "freeLoad": [
+            33,
+            49,
+            35,
+            51
+          ],
+          "emptyPlates": [
+            [
+              48,
+              54,
+              52,
+              54
+            ]
+          ],
+          "occupiedPlates": [
+            [
+              40,
+              54,
+              44,
+              54
+            ]
+          ],
+          "selected": 0,
+          "buttons": [
+            {
+              "button": [
+                4,
+                2,
+                11,
+                4
+              ],
+              "color": 9
+            },
+            {
+              "button": [
+                17,
+                2,
+                24,
+                4
+              ],
+              "color": 12
+            }
+          ],
+          "links": [
+            [
+              22,
+              47,
+              22,
+              54
+            ],
+            [
+              55,
+              35,
+              55,
+              42
+            ]
+          ],
+          "entry": {
+            "box": [
+              3,
+              47,
+              3,
+              54
+            ],
+            "normal": [
+              1,
+              0
+            ],
+            "slot": 0,
+            "index": 2
+          },
+          "exit": {
+            "box": [
+              30,
+              47,
+              30,
+              54
+            ],
+            "slot": 1,
+            "index": 4
+          },
+          "pending": [
+            {
+              "slot": 0,
+              "index": 2,
+              "box": [
+                3,
+                47,
+                3,
+                54
+              ],
+              "point": [
+                3,
+                50
+              ]
+            },
+            {
+              "slot": 1,
+              "index": 4,
+              "box": [
+                30,
+                47,
+                30,
+                54
+              ],
+              "point": [
+                30,
+                50
+              ]
+            }
+          ],
+          "routeCost": 11.25,
+          "eligibleRoutes": 4
+        }
+      },
+      "evidence": [
+        "support-link-test:epoch:6:revision:85:frame:abc"
+      ],
+      "evidenceScope": "Synthetic fixture reference, not a native PRTL observation or admission."
+    },
+    {
+      "id": "enter_prepared_link",
+      "before": {
+        "criterion": "openings.enter_prepared_link_for_support",
+        "why": "The plan uses the free load at pixel (35, 51) for an empty plate. The planned transfer connects the opening at pixel (4, 51) to the opening at pixel (31, 51). Use Left to approach the opening at pixel (4, 51). Leave the placed load on the occupied plate at pixel (43, 55).",
+        "check": "Check whether the moving piece approaches the opening at pixel (4, 51) or the moving piece reaches the compartment at pixel (43, 33). Check whether the symbol stays at pixel (4, 51). Check whether the symbol stays at pixel (31, 51). Check whether the occupied plate at pixel (43, 55) stays occupied."
+      },
+      "after": {
+        "criterion": "openings.enter_prepared_link_for_support",
+        "why": "The empty plate at pixel (51, 55) needs a load, so the plan uses the free load at pixel (35, 51). The planned transfer connects the opening at pixel (4, 51) to the opening at pixel (31, 51). Use Left to approach the opening at pixel (4, 51). Leave the placed load on the occupied plate at pixel (43, 55).",
+        "check": "Check whether the moving piece approaches the opening at pixel (4, 51) or the moving piece reaches the compartment containing the free load at pixel (35, 51). Check whether the symbol stays at pixel (4, 51). Check whether the symbol stays at pixel (31, 51). Check whether the occupied plate at pixel (43, 55) stays occupied."
+      },
+      "facts": {
+        "kind": "walk",
+        "actor": [
+          9,
+          51,
+          11,
+          54
+        ],
+        "target": [
+          3,
+          47,
+          3,
+          54
+        ],
+        "command": 3,
+        "plan": {
+          "actorRoom": [
+            1,
+            10,
+            25,
+            54
+          ],
+          "destinationRoom": [
+            30,
+            10,
+            55,
+            54
+          ],
+          "carried": false,
+          "freeLoad": [
+            33,
+            49,
+            35,
+            51
+          ],
+          "emptyPlates": [
+            [
+              48,
+              54,
+              52,
+              54
+            ]
+          ],
+          "occupiedPlates": [
+            [
+              40,
+              54,
+              44,
+              54
+            ]
+          ],
+          "selected": 0,
+          "buttons": [
+            {
+              "button": [
+                4,
+                2,
+                11,
+                4
+              ],
+              "color": 9
+            },
+            {
+              "button": [
+                17,
+                2,
+                24,
+                4
+              ],
+              "color": 12
+            }
+          ],
+          "links": [
+            [
+              3,
+              47,
+              3,
+              54
+            ],
+            [
+              30,
+              47,
+              30,
+              54
+            ]
+          ],
+          "entry": {
+            "box": [
+              3,
+              47,
+              3,
+              54
+            ],
+            "normal": [
+              1,
+              0
+            ],
+            "slot": 0,
+            "index": 2
+          },
+          "exit": {
+            "box": [
+              30,
+              47,
+              30,
+              54
+            ],
+            "slot": 1,
+            "index": 4
+          },
+          "pending": [],
+          "routeCost": 11.25,
+          "eligibleRoutes": 4
+        }
+      },
+      "evidence": [
+        "support-link-test:epoch:6:revision:85:frame:abc"
+      ],
+      "evidenceScope": "Synthetic fixture reference, not a native PRTL observation or admission."
+    },
+    {
+      "id": "refuse_inactive_premise",
+      "before": null,
+      "after": null,
+      "facts": {
+        "kind": "select",
+        "actor": [
+          9,
+          51,
+          11,
+          54
+        ],
+        "target": [
+          17,
+          2,
+          24,
+          4
+        ],
+        "command": 6,
+        "point": [
+          20,
+          3
+        ],
+        "plan": {
+          "actorRoom": [
+            1,
+            10,
+            25,
+            54
+          ],
+          "destinationRoom": [
+            30,
+            10,
+            55,
+            54
+          ],
+          "carried": false,
+          "freeLoad": [
+            33,
+            49,
+            35,
+            51
+          ],
+          "emptyPlates": [
+            [
+              48,
+              54,
+              52,
+              54
+            ]
+          ],
+          "occupiedPlates": [
+            [
+              40,
+              54,
+              44,
+              54
+            ]
+          ],
+          "selected": 1,
+          "buttons": [
+            {
+              "button": [
+                4,
+                2,
+                11,
+                4
+              ],
+              "color": 9
+            },
+            {
+              "button": [
+                17,
+                2,
+                24,
+                4
+              ],
+              "color": 12
+            }
+          ],
+          "links": [
+            [
+              3,
+              47,
+              3,
+              54
+            ],
+            [
+              55,
+              35,
+              55,
+              42
+            ]
+          ],
+          "entry": {
+            "box": [
+              3,
+              47,
+              3,
+              54
+            ],
+            "normal": [
+              1,
+              0
+            ],
+            "slot": 0,
+            "index": 2
+          },
+          "exit": {
+            "box": [
+              30,
+              47,
+              30,
+              54
+            ],
+            "slot": 1,
+            "index": 4
+          },
+          "pending": [
+            {
+              "slot": 1,
+              "index": 4,
+              "box": [
+                30,
+                47,
+                30,
+                54
+              ],
+              "point": [
+                30,
+                50
+              ]
+            }
+          ],
+          "routeCost": 11.25,
+          "eligibleRoutes": 4
+        }
+      },
+      "evidence": [
+        "support-link-test:epoch:6:revision:85:frame:abc"
+      ],
+      "evidenceScope": "Synthetic fixture reference, not a native PRTL observation or admission."
+    },
+    {
+      "id": "deliver_held_load",
+      "before": {
+        "criterion": "openings.select_control_for_retained_link",
+        "why": "The held load needs an empty plate at pixel (51, 55). The planned transfer connects the opening at pixel (4, 51) to the opening at pixel (31, 51). Select the control at pixel (21, 4) to prepare the placement of the symbol at pixel (31, 51). Leave the placed load on the occupied plate at pixel (43, 55).",
+        "check": "Check whether the selection mark moves to the control at pixel (21, 4). Check whether the symbol stays at pixel (4, 51). Check whether the symbol stays at pixel (56, 39). Check whether the moving piece stays at pixel (11, 53). Check whether the load stays held. Check whether the occupied plate at pixel (43, 55) stays occupied."
+      },
+      "after": {
+        "criterion": "openings.select_control_for_retained_link",
+        "why": "The empty plate at pixel (51, 55) needs a load, so the plan uses the held load. The planned transfer connects the opening at pixel (4, 51) to the opening at pixel (31, 51). Select the control at pixel (21, 4) to prepare the placement of the symbol at pixel (31, 51). Leave the placed load on the occupied plate at pixel (43, 55).",
+        "check": "Check whether the selection mark moves to the control at pixel (21, 4). Check whether the symbol stays at pixel (4, 51). Check whether the symbol stays at pixel (56, 39). Check whether the moving piece stays at pixel (11, 53). Check whether the load stays held. Check whether the occupied plate at pixel (43, 55) stays occupied."
+      },
+      "facts": {
+        "kind": "select",
+        "actor": [
+          9,
+          51,
+          11,
+          54
+        ],
+        "target": [
+          17,
+          2,
+          24,
+          4
+        ],
+        "command": 6,
+        "point": [
+          20,
+          3
+        ],
+        "plan": {
+          "actorRoom": [
+            1,
+            10,
+            25,
+            54
+          ],
+          "destinationRoom": [
+            30,
+            10,
+            55,
+            54
+          ],
+          "carried": true,
+          "freeLoad": null,
+          "emptyPlates": [
+            [
+              48,
+              54,
+              52,
+              54
+            ]
+          ],
+          "occupiedPlates": [
+            [
+              40,
+              54,
+              44,
+              54
+            ]
+          ],
+          "selected": 0,
+          "buttons": [
+            {
+              "button": [
+                4,
+                2,
+                11,
+                4
+              ],
+              "color": 9
+            },
+            {
+              "button": [
+                17,
+                2,
+                24,
+                4
+              ],
+              "color": 12
+            }
+          ],
+          "links": [
+            [
+              3,
+              47,
+              3,
+              54
+            ],
+            [
+              55,
+              35,
+              55,
+              42
+            ]
+          ],
+          "entry": {
+            "box": [
+              3,
+              47,
+              3,
+              54
+            ],
+            "normal": [
+              1,
+              0
+            ],
+            "slot": 0,
+            "index": 2
+          },
+          "exit": {
+            "box": [
+              30,
+              47,
+              30,
+              54
+            ],
+            "slot": 1,
+            "index": 4
+          },
+          "pending": [
+            {
+              "slot": 1,
+              "index": 4,
+              "box": [
+                30,
+                47,
+                30,
+                54
+              ],
+              "point": [
+                30,
+                50
+              ]
+            }
+          ],
+          "routeCost": 11.25,
+          "eligibleRoutes": 4
+        }
+      },
+      "evidence": [
+        "support-link-test:epoch:6:revision:85:frame:abc"
+      ],
+      "evidenceScope": "Synthetic fixture reference, not a native PRTL observation or admission."
+    }
+  ],
+  "channelReview": {
+    "Why": "Names empty support need, cargo, planned entry and exit, pending symbol relocation or approach input, and loads already placed. Selection and replacement remain preparatory; the planned transfer is not described as an observed return.",
+    "Check": "Selection tests selection plus stable actor/symbols. Placement tests the chosen end plus the unchanged other end and actor. Entry allows approach or arrival in the target room. Held load and occupied plates are explicit invariants.",
+    "Observed": "Not produced by this helper. Native shared fallback losses are listed in prtl-native-review-51b3.json; fixture prose cannot validate a physical return."
+  },
+  "validation": {
+    "command": "node --experimental-strip-types --test tests/sic-choice-linked-opening-rationale.test.ts tests/sic-choice-support-link-rationale.test.ts tests/sic-plate-link.test.ts",
+    "result": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0
+    },
+    "log": "/tmp/sic-lot3-tests/prtl-targeted-tests-final.log",
+    "typecheck": "No successful complete typecheck claimed. An initial run exposed own unsupported modifier carried, corrected to held; it also hit incomplete sparse imports. Parent reports the later full run was killed with exit 137. CI verification pending.",
+    "localDiffCheck": "CRLF source link-openings.ts requires core.whitespace=cr-at-eol; no behavior diff was introduced."
+  },
+  "limits": [
+    "This slice is absent from native source 51b3. No native action count or coverage gain is claimed for it.",
+    "Route ranking cost and eligible candidate count are retained but not turned into an explanation of why this route outranks every alternative.",
+    "Same-room approach, load take/drop, generic airborne settling, and simple L1 selection/entry are outside this slice.",
+    "Actual palette color names need the common palette review; palette-free fixture wording does not certify them.",
+    "No channel admission or shared grammar/render change was made."
+  ],
+  "nextAction": "Freeze this slice on the lot branch, replay PRTL from level 1, compare action trace and budgets to F/51b3, then read all changed selection/placement/entry actions with their preceding and following returns. Revisit L6 A85-A100 and compare Why, Check and Observed separately."
+}

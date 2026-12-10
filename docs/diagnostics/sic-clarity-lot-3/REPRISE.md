@@ -70,6 +70,14 @@ Ordre : AMZE/CAVA/CLRS ; DAME/ELAS/LIFE ; LKEY/LP85/POLA ; SIGN/SMLP/SS01 ; SS05
 4. Préparer admissions et notes limitées aux périmètres relus. Consigner grammaire, palette, rendu et producteurs communs pour le rapprochement.
 5. Continuer AMZE/CAVA/CLRS depuis leurs comparaisons conservées.
 
+## Gel suivant — priorité-02
+
+La requête priorité-02 porte sur PRTL/KA59/LF52 depuis L1. PRTL conserve les dépendances de transport entre compartiments ; LF52 garde la modalité “may”; KA59 retient neuf approches de contact futur et deux détours multicomposants. Le certificat KA59 vérifie les poses, sélections publiques, phases et consommations futures du chemin déjà choisi. Son Check porte seulement sur le mouvement immédiat et les autres corps préservés. Le coût de cette vérification devra rester dans les budgets du reçu natif.
+
+Les tests ciblés de cette tranche réussissent localement. Le CI de la source gelée doit encore confirmer TypeScript et les trois parcours. Les rapports prtl-native-review-51b3.json et lf52-native-review-51b3.json conservent les jugements distincts et les images. Notes limitées : PRTL 2,3/5 sur 16 actions précisées (L1, A7, fin L6) ; LF52 3,5/5 sur les huit actions L1, uniquement sur 51b3. Les notes historiques par jeu restent inchangées. Aucun registre commun ni champ blanc activé.
+
+Après ce rejeu, relire d'abord les nouveaux Why/Check de PRTL L6 et des onze actions KA59 L7 ; vérifier le may de LF52 sur le texte réellement exécuté. AMZE/CAVA/CLRS sont préparés dans une série séparée.
+
 ## Actions exactes à ouvrir dans Playground
 
 Numéros A globaux depuis L1 ; numéro local entre parenthèses.

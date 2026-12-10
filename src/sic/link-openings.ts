@@ -7,6 +7,7 @@ import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-
 import { sicNeedId } from './need-identity.ts';
 import { checkLinkedSupport, chooseLinkedSupport, measureLinkedSupports, type LinkedSupports } from './linked-support-route.ts';
 import { linkedOpeningChoiceRationale } from './choice-linked-opening-rationale.ts';
+import { supportLinkChoiceRationale } from './choice-support-link-rationale.ts';
 
 export const linkOpeningsId = 'sic_link_openings';
 export const learnLinkOpeningsId = 'sic_test_visible_opening_controls';
@@ -1001,6 +1002,11 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
       const id = linkOpeningsId + ':' + need.id;
       const action: NativeCommand = { action_ref: choice.input, data: choice.point ? { x: choice.point[0], y: choice.point[1] } : {} };
       const exitStep = sameBounds(choice.target, scene.goal);
+      const supportLinkChoice = support?.choice.linkPlan
+        && (choice.kind === 'select' || choice.kind === 'place' || choice.kind === 'walk' || choice.kind === 'settle')
+        ? supportLinkChoiceRationale({ kind: choice.kind, actor: controlled, target: choice.target,
+          command: Number(choice.input.slice(6)), point: choice.point, plan: support.choice.linkPlan }, evidence)
+        : undefined;
       const openingChoice = choice.kind === 'place' && !scene.supports && !scene.plateLink && !scene.load && !scene.relay && !scene.flight
         ? linkedOpeningChoiceRationale({ kind: 'placement', actor: controlled, target: choice.target,
           command: Number(choice.input.slice(6)), point: choice.point, selectedIndex: local.selected, chosenIndex: choice.index,
@@ -1011,7 +1017,7 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
           ? linkedOpeningChoiceRationale({ kind: 'supported_exit', actor: controlled, target: choice.target,
             command: Number(choice.input.slice(6)), plates: scene.supports.plates, occupied: support.occupied,
             passage: scene.supports.gate, passageOpen: support.open }, evidence)
-          : undefined;
+          : supportLinkChoice;
       return {
         status: 'proposed', kind: family, local, choice, actor: controlled, needId: need.id, attempt,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],

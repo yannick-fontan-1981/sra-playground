@@ -26,7 +26,7 @@ test('selection and the ensuing jump retain different immediate checks and the s
     assert.ok(captured);
     const why = renderSentence(captured.clause), expected = renderSentence(choice.expected);
     assert.match(why, /pixel \(20, 21\).*pixel \(32, 21\).*pixel \(26, 21\)/);
-    assert.match(why, /modeled jump/);
+    assert.match(why, /modeled jump may move/);
     assert.equal(resolutionSentence(captured.clause, [], captured), why);
     if (stage === 'select') {
       assert.match(why, /Select the piece.*prepare the next jump/);
@@ -34,6 +34,7 @@ test('selection and the ensuing jump retain different immediate checks and the s
       assert.doesNotMatch(expected, /disappear/);
     } else {
       assert.match(why, /selected piece/);
+      assert.match(why, /modeled jump may remove/);
       assert.match(expected, /selected piece.*pixel \(32, 21\)/);
       assert.match(expected, /piece at pixel \(26, 21\) disappears/);
     }

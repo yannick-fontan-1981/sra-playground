@@ -28,7 +28,7 @@ jobs:
       - name: Check the source and targeted producer contracts
         run: |
           npm run typecheck
-          node --test tests/sic-choice-linked-opening-rationale.test.ts tests/sic-visible-reduction-clarity.test.ts tests/sic-contact-prefix-causality.test.ts tests/sic-choice-route-rationales.test.ts
+          node --test tests/sic-choice-linked-opening-rationale.test.ts tests/sic-choice-support-link-rationale.test.ts tests/sic-visible-reduction-clarity.test.ts tests/sic-contact-prefix-causality.test.ts tests/sic-periodic-relay-dependency.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-plate-link.test.ts
       - name: Prepare the game backends
         run: node scripts/prepare-python.mjs
       - name: Replay the three requested games serially from L1 and preserve every comparison
