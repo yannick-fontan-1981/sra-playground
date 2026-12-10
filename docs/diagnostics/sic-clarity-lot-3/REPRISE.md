@@ -1,5 +1,17 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Continuité du code 15
+
+Dernière tête de revue vérifiée `475307cd1cdfd8fe09fd87d6ae782d76541dbdd2`. Sur `aea79f56df23b8ebee47fa3c8ecae87effccc519`, le [run 48613893894](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613893894) réussit 30 jobs sur 30. Seul le déclencheur en lecture sur la branche diffère du gel 15. Les jobs du workflow de continuité sont repris à l’identique. La campagne comprend 26 cohortes, 27 jeux, 175 niveaux, 8 551 actions et les contrôles des tickets et des effets physiques. SS08 et SS09 ont en plus terminé leurs 16 niveaux en 1 202 gestes.
+
+Les [28 artefacts et leurs empreintes](continuity-15/index.json) sont conservés ici. `python3 docs/diagnostics/sic-clarity-lot-3/verify-continuity.py 15` vérifie les archives, les manifestes avec leur SHA et le run, les deux campagnes supplémentaires et lance `npm run test:sic-continuity` sur les 26 fichiers du même run. Ce contrôle local réussit. Le premier essai sur le code de 12 est resté incomplet après interruption des processus LS20, DC22 et LF52. Aucun résultat de cet essai ne remplace un jeu de la campagne 15.
+
+Temps du premier démarrage au dernier contrôle du run, 888,31 s. Les fenêtres des étapes de rejeu des 26 cohortes totalisent 2 666,88 s avec un pic de huit. Avec les deux campagnes d’acteurs et leurs vérifications, 3 044,76 s et un pic de neuf. Ces fenêtres des journaux incluent la transition entre deux étapes, indépendamment du temps actif compté par le jeu.
+
+Le bilan 03–15 reste de 1 154 propositions et 1 090 hérités. [Notes sur les 21 jeux](SCORES.md). Le dernier rapprochement sur main reste `8ba33093`. La branche de travail conserve ses propres preuves sans fusion ni publication.
+
+**Suite immédiate** — vérifier sur le natif les projections de déplacement, de réglage et de démonstration sur les trois jeux de la série suivante. Les données de continuité précédentes restent attachées au code 15.
+
 ## 10 décembre · SU15, revue 15
 
 Tête vérifiée `04ff656dbf6c19727694645d3d95720d41c784a3`, main vérifié `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. Le [run 48613611251](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613611251) sur `e8319a47af07d6eb563c94bac40d1a223e365f38` et son [artefact 16437303440](series-15-manifest.json) donnent neuf niveaux, 122 actions et 737 images depuis L1, en 39,558 secondes de rejeu. Les neuf contrôles de référence, TypeScript et les 130 tests du run passent. Aucune récupération. Les commandes et les images de 12 sont conservées.
