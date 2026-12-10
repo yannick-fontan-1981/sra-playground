@@ -9,7 +9,7 @@ type CueLandmarks = {
   coreInk?: number; barrierInk?: number; recovery?: NativeBox; gauge?: NativeBox;
   alignment?: { box: NativeBox; heading: string; moves: number };
   openings?: readonly { box: NativeBox; ref: string | null; moves: number | null }[];
-  candidateCount?: number;
+  candidateCount?: number; competingInset?: NativeBox; receivingSupply?: boolean;
 };
 export interface CueChoiceFacts {
   variant: 'plain' | 'remote' | 'linked'; kind: string; work: 'resize' | 'launch' | 'transfer' | null;
@@ -100,14 +100,27 @@ export function cuePreparationChoice(facts: CueChoiceFacts, evidence: readonly s
       const direction = heading(p.alignment.heading);
       if (direction) why.push(action('predict', { subject: noun('route'), content: action('have', { subject: piece, object: noun('heading', { of: direction }), location: at(center(p.alignment.box)) }) }));
     }
-    if (facts.alternateLength !== null && facts.pathLength !== null) why.push(compareTerms(count('move', facts.pathLength), facts.pathLength === facts.alternateLength ? 'equals' : 'is less than', count('move', facts.alternateLength, undefined, 'competing')),
-      ...(facts.pathLength === facts.alternateLength ? [action('rank', { subject: inset(facts), state: 'first', instrument: noun('order', { of: noun('search') }) })] : []));
+    if (facts.alternateLength !== null && facts.pathLength !== null) {
+      if (p.competingInset && p.alignment?.moves === facts.pathLength && evidence.length) {
+        why.push(action('require', { subject: placed('inset', p.competingInset, 'other'),
+          object: count('move', facts.alternateLength), destination: { preposition: 'for', term: noun('alignment') } }));
+        if (facts.pathLength < facts.alternateLength) why.push(action('select', {
+          subject: such('SIC'), object: noun('approach', { modifier: 'shorter' }) }));
+      } else if (facts.pathLength < facts.alternateLength) {
+        why.push(compareTerms(count('move', facts.pathLength), 'is less than', count('move', facts.alternateLength, undefined, 'competing')));
+      }
+      if (facts.pathLength === facts.alternateLength) why.push(
+        compareTerms(count('move', facts.pathLength), 'equals', count('move', facts.alternateLength, undefined, 'competing')),
+        action('rank', { subject: inset(facts), state: 'first', instrument: noun('order', { of: noun('search') }) }));
+    }
     else if (p.candidateCount === 1) why.push(action('be', { subject: inset(facts), object: noun('target', { modifier: 'unique', with: noun('route', { modifier: 'reachable' }) }),
       destination: { preposition: 'within', term: noun('move', { modifier: 'available', plural: true }) } }));
     expected.push(...landingCheck(facts));
   } else if (facts.kind === 'recover') {
     why.push(action('need', { subject: noun('route', { modifier: 'remaining' }), object: noun('reserve', { modifier: 'additional' }) }),
-      action('approach', { subject: piece, object: p.recovery ? placed('piece', p.recovery) : noun('supply'), purpose: check(action('restore', {
+      action('approach', { subject: piece, object: p.recovery ? placed('piece', p.recovery) : noun('supply'),
+        ...(p.receivingSupply && p.recovery ? { destination: { preposition: 'in' as const, term: noun('region', { modifier: 'receiving' }) } } : {}),
+        purpose: check(action('restore', {
         subject: noun('contact'), object: noun('reserve', { ...(p.gauge ? { of: placed('gauge', p.gauge) } : {}) }) })) }));
     expected.push(...landingCheck(facts), check(action('increase', { subject: p.gauge ? placed('gauge', p.gauge) : noun('reserve'),
       destination: { preposition: 'after', term: noun('contact', { ...(p.recovery ? { with: placed('piece', p.recovery) } : {}) }) } })));
@@ -133,6 +146,12 @@ export function cuePreparationChoice(facts: CueChoiceFacts, evidence: readonly s
     if (!facts.learnedMotion) expected.push(action('measure', { object: noun('displacement', { of: piece }) }),
       action('compare', { object: pair(noun('position', { modifier: 'new', of: piece }), placed('region', p.goal, 'matching')) }));
     if (facts.reaches) expected.push(check(action('open', { subject: noun('contact'), object: noun('access') })));
+  }
+  if (facts.variant === 'linked' && facts.work === 'resize' && facts.nextUse === 'transfer'
+    && (facts.kind === 'select' || facts.kind === 'copy' || facts.kind === 'apply')
+    && facts.nextSize !== null && facts.oldSize !== null && facts.nextSize !== facts.oldSize) {
+    why.push(action('use', { subject: noun('plan'), object: noun('footprint', { article: 'this' }),
+      destination: { preposition: 'for', term: noun('transfer', { modifier: 'next' }) } }));
   }
   if (finalCell && facts.work === 'resize') {
     if (facts.nextSize !== null) expected.push(check(action('have', { subject: noun('footprint', { of: piece }),

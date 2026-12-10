@@ -663,6 +663,8 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
             heading: pose.heading, nextHeading: expected?.heading, inset: target.target, barrier: target.barrier, insetCore: target.core,
             coreInk: rows[target.core[1]]?.[target.core[0]], barrierInk: rows[target.barrier[1]]?.[target.barrier[0]],
             recovery: route.recovery?.box ?? scene.supply, gauge: scene.gauge,
+            ...(step.kind === 'recover' && route.trips > 0 && (route.recovery?.box ?? scene.supply) ? { receivingSupply: true } : {}),
+            ...(step.alternative ? { competingInset: scene.routes[step.alternative.target]!.target } : {}),
             ...(step.kind === 'aim' && step.path?.length ? { alignment: { ...step.path.at(-1)!, moves: step.path.length - 1 },
               ...(!step.alternative ? { candidateCount: 1 } : {}) } : {}),
             openings: route.cleared.map(index => { const box = scene.routes[index]!.barrier;

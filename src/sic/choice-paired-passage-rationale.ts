@@ -1,6 +1,6 @@
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, noun, pair, reference, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, check, count, noun, pair, reference, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 
 type Frame = { box: NativeBox; point: NativePoint; color: number; area: number };
 type Crossing = { pair: { key: string; frames: readonly Frame[] }; from: Frame; to: Frame };
@@ -11,7 +11,8 @@ export interface PairedPassageChoiceFacts {
   switchDistances: readonly number[]; rejected: readonly string[]; route: readonly PassageStep[];
   pairs: unknown; markings: unknown;
   actor: { point: NativePoint; color: number; side: number }; goal: Frame;
-  switch?: { point: NativePoint; badge: NativeBox; color: number };
+  pairProof?: { key: string; beforeRef: string; afterRef: string };
+  switch?: { point: NativePoint; badge: NativeBox; color: number; start?: NativePoint; unpaired?: readonly NativePoint[] };
 }
 const at = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
@@ -37,36 +38,78 @@ export function pairedPassageChoice(facts: PairedPassageChoiceFacts, evidence: r
   if (!step) return undefined;
   const nextCrossing = facts.route.findIndex(item => !!item.crossing);
   const crossing = nextCrossing < 0 ? undefined : facts.route[nextCrossing]!.crossing;
+  const switchLanding = !!facts.switching && !!facts.switch && !!crossing && !facts.confirmedPair
+    && same(facts.route[nextCrossing]!.point, facts.switch.point);
   const why: Clause[] = [];
   const square = moving(facts);
   if (facts.switching && facts.switch) {
-    const tile = noun('tile', { modifier: 'marked', location: at(facts.switch.point) });
-    why.push(action('find', { subject: noun('search'), object: noun('route', { modifier: 'complete' }), negative: true, tense: 'past',
-      destination: { preposition: 'through', term: noun('pairing', { modifier: 'current' }) } }),
-    action('match', { subject: noun('border', { of: tile, ink: facts.switch.color }),
-      object: noun('color', { of: noun('bar', { location: at([facts.switch.badge[0], facts.switch.badge[1]]) }) }) }),
-    action('require', { subject: noun('approach', { of: tile }), object: count('move', facts.routeLength) }),
-    action('minimize', { subject: tile, object: noun('distance'), destination: { preposition: 'among', term: count('site', facts.switchDistances.length, undefined, 'untested') } }),
-    check(action('change', { subject: noun('contact', { location: at(facts.switch.point) }), object: noun('pairing', { modifier: 'current' }) })));
+    const { point, badge, color, start, unpaired } = facts.switch;
+    const tile = noun('tile', { modifier: 'marked', location: at(point) });
+    // planSwitchRoute skips coverage search entirely for an incomplete pairing.
+    if (unpaired?.length) why.push(action('have', { subject: noun('opening', {
+      ...(unpaired.length > 1 ? { plural: true as const } : {}), location: termList(...unpaired.map(at)) }),
+      object: noun('opening', { article: 'no', modifier: 'matching' }) }));
+    else why.push(action('find', { subject: noun('search'), object: noun('route', { article: 'a', modifier: 'complete' }),
+      negative: true, tense: 'past', destination: { preposition: 'through', term: noun('pairing', { modifier: 'current' }) } }));
+    why.push(action('match', { subject: noun('border', { of: tile, ink: color }),
+      object: noun('color', { of: noun('bar', { location: at([badge[0], badge[1]]) }) }) }));
+    // The comparison belongs to the start of the chosen prefix. Only routeLength
+    // counts down while SIC follows the already chosen approach.
+    const [best, other] = facts.switchDistances;
+    if (best !== undefined && facts.switchDistances.length > 1) {
+      why.push(action('compare', { subject: noun('search', { ...(start ? { location: at(start) } : {}) }),
+        object: count('site', facts.switchDistances.length, undefined, 'untested'), tense: 'past' }));
+      if (facts.switchDistances.length === 2 && other !== undefined) {
+        why.push(relate('and',
+          action('require', { subject: noun('tile', { modifier: 'marked' }), object: count('move', best), tense: 'past' }),
+          action('require', { subject: noun('site', { modifier: 'other' }), object: count('move', other), tense: 'past' })));
+      } else why.push(action('require', { subject: noun('approach', { modifier: 'shortest' }),
+        object: count('move', best), tense: 'past' }));
+    }
+    if (switchLanding && step.crossing) {
+      why.push(action('transfer', { subject: noun('entry', { location: at(step.crossing.from.point) }),
+        object: noun('square'), tense: 'would', destination: { preposition: 'beyond', term: opening(step.crossing.to) },
+        purpose: action('reach', { object: noun('tile', { modifier: 'marked' }) }) }));
+    } else if (facts.routeLength > 1 || !start || !same(start, facts.actor.point) || facts.switchDistances.length < 2) {
+      why.push(action('remain', { subject: count('move', facts.routeLength),
+        purpose: action('reach', { object: noun('tile', { modifier: 'marked' }),
+          ...(switchLanding && crossing ? { destination: { preposition: 'through' as const, term: opening(crossing.from) } } : {}) }) }));
+    }
+    why.push(check(action('change', { subject: noun('contact', { location: noun('tile', { modifier: 'marked' }) }),
+      object: noun('pairing', { modifier: 'current' }) })));
   } else if (!facts.remainingVisits) {
     why.push(action('confirm', { subject: noun('return', { modifier: 'earlier', plural: true }), object: noun('visit', { modifier: 'required', plural: true }), tense: 'past' }),
       action('require', { subject: noun('route', { modifier: 'shortest' }), object: count('move', facts.routeLength),
         purpose: action('reach', { object: exit(facts) }) }),
       action('preserve', { subject: noun('route', { modifier: 'selected' }), object: noun('connection', { modifier: 'current', plural: true }) }));
   }
-  if (step.crossing) {
+  if (step.crossing && !switchLanding) {
     const link = step.crossing;
-    why.push(facts.confirmedPair
-      ? action('confirm', { subject: noun('crossing', { modifier: 'earlier' }), object: pair(opening(link.from), opening(link.to)), tense: 'past' })
-      : pairing(facts, link));
-    why.push(facts.confirmedPair
-      ? action('use', { subject: noun('route'), object: noun('transfer', { modifier: 'verified' }), purpose: action('reach', {
-        object: facts.switching && facts.switch ? noun('tile', { modifier: 'marked', location: at(facts.switch.point) }) : noun('route', { modifier: 'remaining' }) }) })
-      : check(action('transfer', { subject: noun('entry', { location: at(link.from.point) }), object: square,
+    if (facts.confirmedPair) {
+      // A return can confirm a pair without having tested this direction. Bind
+      // the action number only through an actual, cited return for that pair.
+      const proof = facts.pairProof;
+      const pairedReturn = proof?.key === link.pair.key && proof.beforeRef !== proof.afterRef
+        && evidence.includes(proof.beforeRef) && evidence.includes(proof.afterRef) ? proof.afterRef : undefined;
+      if (pairedReturn) why.push(action('confirm', { subject: noun('crossing', { modifier: 'earlier',
+        evidenceActionRef: pairedReturn }), object: noun('connection'),
+        destination: { preposition: 'between', term: pair(opening(link.from), opening(link.to)) }, tense: 'past' }));
+      else why.push(pairing(facts, link));
+      const later = facts.route.slice(1).find(leg => !!leg.crossing)?.crossing;
+      const aim = facts.switching && facts.switch ? noun('tile', { modifier: 'marked', location: at(facts.switch.point) })
+        : later ? opening(later.from) : !facts.remainingVisits ? exit(facts) : undefined;
+      if (aim) why.push(action('allow', { subject: noun('landing', { modifier: 'planned', location: at(step.point) }),
+        tense: 'would', object: noun('square'), purpose: action('reach', { object: aim }) }));
+      else why.push(check(action('reach', { subject: square, object: at(step.point),
         destination: { preposition: 'beyond', term: opening(link.to) } })));
-  } else if (crossing) {
-    why.push(action('give', { subject: noun('floor', { modifier: 'visible' }), object: noun('access'),
-      destination: { preposition: 'to', term: opening(crossing.from) } }),
+    } else {
+      why.push(pairing(facts, link));
+      why.push(check(action('transfer', { subject: noun('entry', { location: at(link.from.point) }), object: square,
+        destination: { preposition: 'beyond', term: opening(link.to) } })));
+    }
+  } else if (crossing && !switchLanding) {
+    why.push(action('allow', { subject: noun('floor', { modifier: 'visible' }), object: square,
+      purpose: action('reach', { object: opening(crossing.from) }) }),
       action('require', { subject: noun('crossing', { modifier: 'next', location: at(crossing.from.point) }), object: count('move', nextCrossing + 1) }),
       pairing(facts, crossing), action('suggest', { subject: noun('appearance', { modifier: 'matching' }),
         object: noun('connection', { article: 'a' }), destination: { preposition: 'between', term: noun('opening', { plural: true }) } }));

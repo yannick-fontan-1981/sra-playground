@@ -21,4 +21,4 @@ Branche `codex/sic-clarity-lot-4`, issue du main de la PR #318 `966661d1a2537918
 
 ## Prochaine action précise
 
-PORT A26–27, A101–104, S5I5 A194–195 et SC25 A71–77 sur b525faab puis rejouer les trois correctifs privés depuis L1. Comparer les trois champs séparément. La projection des reçus F pour AS66, LS19, SKBN et SS02 est disponible sans nouveau rejeu. Les revoir après la série 12.
+Série 12 soumise. Les témoins b525faab ont été repris pour les trois jeux. Lire le reçu du push puis ouvrir PORT A26–27 et A101–104, S5I5 A194–195 et SC25 A71–77. Comparer les trois champs séparément. La projection des reçus F pour AS66, LS19, SKBN et SS02 est disponible sans nouveau rejeu. Les revoir après la série 12.

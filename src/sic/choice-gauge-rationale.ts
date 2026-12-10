@@ -77,6 +77,25 @@ const barAt = (facts: GaugeChoiceFacts, before: Projection, i: number) => noun('
 const markerAt = (facts: GaugeChoiceFacts, point: NativePoint) => noun('mark', { ink: facts.markerInk, location: at(point) });
 const targetAt = (point: NativePoint) => noun('target', { modifier: 'marked', location: at(point) });
 
+// A positive quarter-turn sends (x, y) to (y, -x) on the screen. For a
+// skipped orientation, check the retained direction and the parent pivot
+// before naming that bar. A folded direction need not be a pixel overlap.
+function foldedParent(facts: GaugeChoiceFacts, before: Projection): Term | undefined {
+  const segments = record(facts.projectionModel)?.segments, i = facts.selectedBody;
+  const parts = record(facts.before)?.parts;
+  if (!Array.isArray(segments) || !Array.isArray(parts)) return;
+  const part = record(segments[i]), parent = part?.parent, direction = part?.direction;
+  const turns = record(parts[i])?.turns, sign = facts.hypothesis;
+  if (typeof parent !== 'number' || !Number.isInteger(parent) || !numbers(direction, 2)
+    || typeof turns !== 'number' || !Number.isInteger(turns) || (sign !== 1 && sign !== -1)) return;
+  const pivot = before.pivots[i], other = before.pivots[parent];
+  if (!pivot || !other) return;
+  let [x, y] = direction;
+  for (let turn = 0; turn < ((turns + sign) & 3); turn++) [x, y] = [y, -x];
+  const dx = other[0] - pivot[0], dy = other[1] - pivot[1];
+  return x * dy === y * dx && x * dx + y * dy > 0 ? barAt(facts, before, parent) : undefined;
+}
+
 function targetPoints(facts: GaugeChoiceFacts): NativePoint[] {
   const values = [facts.target, ...(Array.isArray(facts.targets) ? facts.targets : [])];
   return values.flatMap(value => {
@@ -153,7 +172,8 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
   } else if (facts.kind === 'turning' && !facts.directionKnown && operation === 'turn') {
     criterion = 'gauges.distinguish_required_turn';
     const pivot = before.pivots[facts.selectedBody];
-    why.push(action('require', { subject: noun('route', { modifier: 'modeled' }), object: noun('rotation', { of: bar, ...(pivot ? { location: at(pivot) } : {}) }) }),
+    why.push(action('require', { subject: noun('route', { modifier: 'modeled' }), object: noun('rotation', { of: bar }),
+      ...(pivot ? { destination: { preposition: 'around', term: at(pivot) } } : {}) }),
       action('be', { subject: noun('direction', { of: noun('rotation') }), state: 'unknown' }),
       action('distinguish', { subject: noun('press', { of: button }), object: pair(noun('rotation', { modifier: 'clockwise' }), noun('rotation', { modifier: 'counterclockwise' })) }));
     const opposite = projection(facts.opposite);
@@ -179,7 +199,19 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
       : facts.receivers?.length ? 'gauges.preserve_shared_clearance' : facts.target ? 'gauges.advance_marker_on_clear_route' : 'gauges.clear_obstructing_bars';
     const receivers = facts.receivers?.length ? facts.receivers : [facts.selectedBody];
     const bars = receivers.filter(i => before.boxes[i]).map(i => barAt(facts, before, i));
-    if (operation) why.push(action(operation === 'turn' ? 'rotate' : operation === 'extend' ? 'extend' : 'shorten', {
+    const span = record(facts.move)?.quarterTurns ?? 1;
+    const knownTurn = facts.kind === 'turning' && operation === 'turn' && facts.directionKnown
+      && (facts.hypothesis === 1 || facts.hypothesis === -1) && (span === 1 || span === 2);
+    if (knownTurn) {
+      const pivot = before.pivots[facts.selectedBody];
+      const rotation = span === 2 ? noun('turn', { article: 'a', modifier: 'half', of: bar })
+        : noun('rotation', { article: 'a', modifier: facts.hypothesis === 1 ? 'counterclockwise' : 'clockwise', of: bar });
+      why.push(action('produce', { subject: button, object: rotation, tense: 'can',
+        ...(pivot ? { destination: { preposition: 'around', term: at(pivot) } } : {}) }));
+      const parent = span === 2 ? foldedParent(facts, before) : undefined;
+      if (parent) why.push(action('point', { subject: noun('turn', { article: 'a', modifier: 'quarter' }), object: bar,
+        destination: { preposition: 'toward', term: parent }, tense: 'would' }));
+    } else if (operation) why.push(action(operation === 'turn' ? 'rotate' : operation === 'extend' ? 'extend' : 'shorten', {
       subject: button, object: bars.length === 1 ? bars[0]! : termList(...bars), tense: 'can',
       ...(operation === 'turn' && before.pivots[facts.selectedBody] ? { destination: { preposition: 'around' as const, term: at(before.pivots[facts.selectedBody]!) } } : {}) }));
     if (facts.reopensTarget) why.push(action('release', { subject: noun('press', { modifier: 'current' }), object: noun('alignment', { modifier: 'earlier' }), manner: 'temporarily',
@@ -190,10 +222,11 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
     const dependency = facts.markerDependency;
     if (dependency) {
       const mark = markerAt(facts, dependency.before);
-      why.push(action('require', { subject: noun('alignment'), object: noun('arrival', { of: mark, location: at(dependency.target) }) }));
+      why.push(action('require', { subject: noun('alignment'), object: mark, purpose: action('reach', { object: targetAt(dependency.target) }) }));
       if (!same(dependency.before, dependency.after)) why.push(action('move', { subject: noun('press', { modifier: 'current' }), object: mark,
         destination: { preposition: 'to', term: at(dependency.after) }, tense: dependency.conditional ? 'may' : 'can' }));
-      if (dependency.operation === 'turn') why.push(action('change', { subject: noun('rotation'), object: noun('direction', { of: noun('extension', { modifier: 'later' }) }) }));
+      if (dependency.operation === 'turn') why.push(action('change', { subject: knownTurn ? noun('turn', { modifier: span === 2 ? 'half' : 'quarter' }) : noun('rotation'),
+        object: noun('direction', { of: noun('extension', { modifier: 'later' }) }) }));
       const omitted = action('issue', { subject: such('SIC'), object: noun('press', { modifier: 'current' }), negative: true });
       if (dependency.omission === 'misaligned') why.push(relate('if', action('leave', { subject: noun('route', { modifier: 'retained' }), object: mark,
         location: at(dependency.without), tense: 'would' }), omitted));
@@ -201,7 +234,7 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
         const obstruction = dependency.omission === 'divider' ? noun('separator') : dependency.omission === 'length' ? noun('limit', { of: noun('length') })
           : dependency.omission === 'field' ? noun('border', { of: noun('field') }) : dependency.omission === 'overlap' ? noun('overlap', { of: noun('bar', { plural: true }) })
             : dependency.omission === 'marker_support' ? noun('support', { modifier: 'missing', of: mark }) : noun('obstacle');
-        why.push(relate('if', action('block', { subject: obstruction, object: noun('route', { of: targetAt(dependency.target) }), tense: 'would',
+        why.push(relate('if', action('block', { subject: obstruction, object: noun('route', { modifier: 'modeled' }), tense: dependency.conditional ? 'may' : 'would',
           destination: { preposition: 'after', term: count('press', dependency.blockedAfter ?? 0) } }), omitted));
       }
     } else if (!facts.reopensTarget && !facts.restoresTarget && !facts.receivers?.length) why.push(action('give', { subject: noun('movement', { modifier: 'projected' }),

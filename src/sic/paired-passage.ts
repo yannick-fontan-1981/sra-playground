@@ -546,6 +546,7 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
           const leg = path[index]!, pair = leg.crossing?.pair;
           // Visiting both endpoints under older pairings does not verify this new transfer.
           const verifiedPair = !!pair && (!!memory.pairEvidence?.[pair.key]?.length || !memory.rewrite && memory.traversed.includes(pair.key));
+          const pairProof = pair && memory.pairEvidence?.[pair.key];
           const pending = memory.rewrite ? [...scene.pairs.flatMap(pair => pair.frames), ...(scene.unpaired ?? [])]
             .filter(frame => !memory.rewrite!.visited.includes(key(frame.point))).length
             : scene.pairs.filter(pair => !memory.traversed.includes(pair.key)).length;
@@ -556,8 +557,11 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
               switching: !!route.switchTest, remainingVisits: pending, routeLength: route.steps.length - index,
               switchDistances: route.switchDistances ?? [], rejected: memory.rejected, route: route.steps.slice(index),
               actor: { point: route.steps[index - 1]?.point ?? origin(scene.actor.bbox), color: scene.actor.color, side: width(scene.actor.bbox) },
+              ...(pair && pairProof?.length === 2 ? { pairProof: { key: pair.key,
+                beforeRef: pairProof[0]!, afterRef: pairProof[1]! } } : {}),
               goal: scene.goal, ...(route.switchTest && scene.switches ? { switch: { point: route.switchTest,
-                badge: scene.switches.badge, color: scene.switches.statusInk } } : {}),
+                badge: scene.switches.badge, color: scene.switches.statusInk, start: origin(scene.actor.bbox),
+                unpaired: scene.unpaired?.map(frame => frame.point) ?? [] } } : {}),
               pairs: scene.pairs, markings: { traversed: memory.traversed, rewrite: memory.rewrite ?? null,
                 flags: scene.flags.map(flag => ({ box: flag.bbox, color: flag.color, mask: flag.mask })), outlets: scene.outlets ?? null } }, evidence),
           } };
