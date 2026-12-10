@@ -346,3 +346,14 @@ Le complément `source-identity-1d433334.json` est vérifié : depuis le gel `78
 Les résultats ne sont pas réattribués globalement : WA30 utilise maintenant son reçu `1d433334` / run `48487371366`, les seize autres jeux rejoués gardent leurs SHAs natifs, et les quatre jeux communs restent sur F. La revue finale WA30 porte sur 28 Why modifiés ; les 182 autres champs sont comparés pour identité avant conservation des verdicts.
 
 **Prochaine action exacte :** recevoir et commettre cette dernière matrice WA30 et les deux matrices F AS66/LS19, puis consolider `progress.md` avec l’index complet, les notes bornées et les actions Playground. Aucun nouveau code ni rejeu supplémentaire n’est prévu.
+
+
+## AS66 / LS19 : 252 verdicts F terminés
+
+Les deux matrices complètes sont sauvegardées : AS66 25 actions / 75 champs, note 1,4/5 ; LS19 59 / 177, note 1,9/5. Les notes et portées restent inchangées. Les 84 Why, 84 Check et 84 Observed restent orange ; les Check sont explicitement absents, les autres champs perdent des mesures, qualifications ou liens utiles. Les verdicts sont individuels, pas déduits de la note.
+
+Les textes, faits, références et localisateurs proviennent exclusivement de F `4f9d2632`, run `48395000648`. La projection lisible a réussi sur `317f1362`, run `48486931521`, artefact `16372332825`, digest `5c03ff20433a66b3b83661d1cfc2a28692fd3372a0e8b355ce69608b42799515`. Aucun jeu n’a été réexécuté. Les 504 emplacements texte/empreinte ont été contrôlés : 420 empreintes et 84 absences de Check.
+
+LS19 L8 : A315 réserve 4→3, A316 3→2, A317 recharge 2→22 ; 19 reste une prévision à l’arrivée. A295 puis A324 perdent dans le composé l’acquisition du motif compatible. AS66 A147 perd l’horizon de quinze commandes, A153 ne prévoit encore qu’une ouverture occupée. Les matrices gardent ces pertes en orange.
+
+**Prochaine action exacte :** sauvegarder la revue WA30 `1d433334` puis corriger un dernier détail privé disponible à A596 (« directly in front », démontré par pose+face=goal), avec la formulation naturelle déjà permise par la grammaire. Rejouer uniquement WA30 après ce dernier delta, puis figer la remise. Les lacunes de preuve absente restent documentées ; aucun autre périmètre n’est ouvert.
