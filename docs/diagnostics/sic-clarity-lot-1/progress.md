@@ -23,7 +23,7 @@ Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/arti
 | [ETAG · 3,1/5](reviews-42e7cd34/ETAG-review-42e7cd34.md) | 5 | 226 | 0 | 591 |
 | **Total** | **64** | **313** | **6** | **2 662** |
 
-383 champs admissibles sur 3 045, aucun triplet. Les catalogues portent sur la session exacte et restent propres au viewer du lot. CD82 A88 situe le geste qui prépare la marque orange, mais le résultat perd l’effet physique. DC22 A553 et A570 ont le même Why, admis uniquement après le déplacement conjoint constaté à A569. ETAG A131 garde le Check du pas immédiat. Le Why généralise à plusieurs précédents à partir d’un témoin comparable.
+383 champs admissibles sur 3 045, aucun triplet. Les catalogues portent sur la session exacte et restent propres au viewer du lot. CD82 A88 situe le geste qui prépare la marque orange, mais le résultat perd l’effet physique. Le clic de DC22 A553 produit un premier déplacement conjoint. Seul le Why d’A570 est admis, car le mouvement d’A569 vient de confirmer l’effet requis pour le dernier pas vers (13, 9). ETAG A131 garde le Check du pas immédiat. Le Why généralise à plusieurs précédents à partir d’un témoin comparable.
 
 **Contrôle navigateur 03 terminé.** Le [run 48550766163](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550766163) a vérifié le viewer `e1545e657a9ec4716249ec9e7bef8017f582d6b2` sans rejeu. 15 actions, 45 textes et couleurs, 30 images comparées pixel par pixel, 12 liens, 15 ouvertures du résumé. Les [captures et le rapport](viewer-e1545e65/artifact-index.json) ont été contrôlés. La comparaison montre les deux versions, l’héritage en orange et les seuls candidats admis en blanc.
 
@@ -57,7 +57,24 @@ Les quatre archives natives 03 à 06 ont été téléchargées de nouveau et com
 
 Pour 04 et 05, les 102 verdicts du navigateur ont été rapprochés des demandes et des données de chaque SHA de rendu. Les 24 fichiers liés concordent avec les empreintes du transport et du dépôt. Les 68 cadrages avant/après des PNG coïncident pixel par pixel avec les matrices publiques agrandies six fois. Les index donnent les coordonnées de chaque cadrage. La comparaison du lot présente les candidats admis en blanc, les refusés en gris et le texte hérité en orange. L’ouverture du résumé commun ne signifie pas que les admissions du lot y sont intégrées.
 
-**Prochaine action exacte** — Terminer les 99 comparaisons ISOS, les 459 de KEYD et les 372 de SB26 sur `73aa8ed0`, installer les trois catalogues et contrôler leur rendu sans rejeu natif.
+### Série 06 relue sur chaque action
+
+Point de contrôle précédent `1788bf74734eaa9bbdee6ae7c7839d8379fe5e58`. Les verdicts portent sur les preuves natives `73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817` du [run 48550003121](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550003121).
+
+| Note et revue | Actions | Why blancs | Check blancs | Observed blancs | Orange |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [ISOS · 2,8/5](reviews-73aa8ed0/ISOS-review-73aa8ed0.md) | 33 | 5 | 1 | 0 | 93 |
+| [KEYD · 2,7/5](reviews-73aa8ed0/KEYD-review-73aa8ed0.md) | 153 | 2 | 89 | 0 | 368 |
+| [SB26 · 3,0/5](reviews-73aa8ed0/SB26-review-73aa8ed0.md) | 124 | 1 | 106 | 0 | 265 |
+| **Total** | **310** | **8** | **196** | **0** | **726** |
+
+[L’audit](reviews-73aa8ed0/audit.json) vérifie les 930 comparaisons et leur installation. **204 blancs, 726 orange, aucun triplet**. Les neuf tests locaux d’admission et de récupération passent. Les catalogues gardent les deux textes, leurs preuves et les raisons des décisions. Les quatre séries 03 à 06 totalisent 927 champs admis sur 6 342, dont 12 Observed. Les 5 415 autres gardent l’hérité. Les notes de F, le registre commun et le site restent inchangés.
+
+- **ISOS A2–3**. Les 89 pixels annoncés au retour ne disent pas que le sommet est monté de six lignes, ce qui motive la répétition. À A7 le Why nomme la face verte et le précédent A6, tandis que le Check indique un coin vide.
+- **KEYD A132–133**. Le porteur arrive bien à la case prévue. La disparition imprévue de l’objet orange libère la place. Le dépôt prévu devient inutile et SIC repart vers le jaune.
+- **SB26 A44–45 et A86–87**. Le Check de sélection montre la bordure. Le placement d’un anneau ne fait pas apparaître la rangée associée. Pour le doublon magenta, le Why perd le numéro de la case, alors que le Check localise les deux extrémités du transfert.
+
+**Prochaine action exacte** — Contrôler le run navigateur déclenché par [`series-06-exact-fields`](viewer-request.json), comparer les 31 actions aux 93 verdicts et les 62 cadrages aux matrices, puis conserver le rapport et les captures sous le SHA de rendu. Aucun rejeu natif.
 
 <details>
 <summary>Historique des séries 01 à 05 avant la reprise</summary>
