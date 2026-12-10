@@ -99,7 +99,15 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
       ? action('remain', { subject: count('answer', facts.candidates!, undefined, 'possible') })
       : action('fit', { subject: count('answer', facts.candidates!), object: noun('feedback', { modifier: 'observed' }) }));
     clauses.push(action('fill', { subject: tile, object: slot, tense: 'should', purpose: action(unique ? 'match' : 'continue', { object: trial }) }));
-    if (facts.prefix.length) clauses.push(action('begin', { subject: trial, destination: { preposition: 'with', term: prefix } }));
+    // Long sequences are easier to compare in order. The Check below still
+    // locates each tile, including repeated colors, at its own measured slot.
+    if (facts.prefix.length) {
+      const beginning = facts.prefix.length >= 3 && !unique
+        ? termList(...facts.prefix.map(ink => ({ kind: 'color' as const, ink }))) : prefix;
+      if (!facts.slotPoints && facts.continuedPlan && facts.prefix.length === 1 && !unique) {
+        clauses.push(action('match', { subject: noun('prefix', { of: count('tile', facts.prefix.length) }), object: trial }));
+      } else clauses.push(action('begin', { subject: trial, destination: { preposition: 'with', term: beginning } }));
+    }
     if (!unique && facts.worstResidual !== undefined) {
       clauses.push(relate('if', action('predict', { subject: noun('model'), object: { ...count('answer', facts.worstResidual, undefined, 'remaining'), quantity: 'at most' } }),
         action('contradict', { subject: noun('feedback', { modifier: 'positional' }), object: noun('trial', { modifier: 'complete' }),

@@ -110,8 +110,11 @@ export function traceCoverageChoice(f:TraceCoverageFacts,evidence:readonly strin
   }
   if(f.candidateOrder&&f.candidateOrder.length>1) clauses.push(action('rank',{subject:noun('search'),object:noun('neighbor',{plural:true}),
     destination:{preposition:'by',term:noun('count',{of:noun('connection',{modifier:'remaining',plural:true})})}}));
-  clauses.push(action('require',{subject:noun('test',{modifier:'planned'}),object:count('visit',1),location:noun('cell',{article:'each'})}));
-  clauses.push(action('require',{subject:noun('test',{modifier:'planned'}),object:noun('visit',{modifier:'last',location:at(f.endpoint)})}));
+  // The route has just located the endpoint. State the single-visit
+  // condition and the required final visit as one constraint.
+  clauses.push(action('require',{subject:noun('test',{modifier:'planned'}),object:count('visit',1),
+    location:noun('cell',{article:'each'}),
+    instrument:noun('visit',{modifier:'last',location:at(f.endpoint)})}));
   if(f.measuredExtensions<2&&!f.transferredEffect) clauses.push(action('remain',{subject:noun('role',{of:endpoint}),state:'unconfirmed'}));
   clauses.push(f.transferredEffect?action('support',{subject:noun('return',{modifier:'earlier'}),object:noun('extension',{modifier:'compatible'}),tense:'past'})
     :f.measuredExtensions>=2?action('support',{subject:count('return',f.measuredExtensions,undefined,'earlier'),object:noun('extension',{modifier:'local'}),tense:'past'})
