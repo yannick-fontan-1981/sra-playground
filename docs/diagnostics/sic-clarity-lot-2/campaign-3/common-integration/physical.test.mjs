@@ -111,3 +111,25 @@ test('Measure newly revealed terrain on a center-sampled grid independently of r
   grid.actorPixels=[];
   assert.equal(render(probe()),undefined);
 });
+
+test('An empty corner does not rule out a second patrol on the crossing',()=>{
+  const grid={box:[0,0,11,8],pitch:3,size:12,columns:4,goal:3,actor:2,enemy:8,actorPixels:[[1,1]],charges:[],
+    sentryPatterns:[[[2,1,7],[2,2,4]]]};
+  const state={position:4,charges:0,obstacles:[],sentries:[5]};
+  const before=blank(12,9),after=blank(12,9);
+  for(const board of [before,after]){board[4][1]=2;board[4][5]=7;board[5][5]=4;}
+  after[0][4]=3;
+  const facts={command:'ACTION5',kind:'wait',from:[0,1],target:[1,1],entry:[1,1],exit:[3,0],charges:0,
+    reserveSites:[],branch:'hold',obstacles:[],patrols:[[1,1]]};
+  const probe=()=>{
+    const e=sample('sic_navigate_revealed_grid',5,'grid_detail.hold',facts,before,after,'observe_obstacle_phase',null);
+    const c=e.receipt.nativeCheck;
+    c.observationFacts=gridRecord(grid,state,state,5,e.choice.capturedAt.observationRef,c.observationRef);
+    return e;
+  };
+  assert.match(render(probe()),/crossing at row 2, column 2 remained occupied/);
+  after[4][5]=0;
+  assert.equal(render(probe()),undefined);
+  delete grid.sentryPatterns;
+  assert.equal(render(probe()),undefined);
+});

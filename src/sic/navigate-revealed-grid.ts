@@ -1162,7 +1162,9 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
           { label: 'Piece before the command', box: tile(grid, local.last.position) },
           { label: 'Observed entry', box: tile(grid, returned.position) },
         ]);
-        return { events: [], reviewEvidence: observed, ...(proof ? { resolutionAnimation: proof } : {}) };
+        const resolutionObservation = gridRecord(grid, local.last, returned, choice.target,
+          before.observation_ref, after.observation_ref);
+        return { events: [], reviewEvidence: observed, resolutionObservation, ...(proof ? { resolutionAnimation: proof } : {}) };
       }
       const revealed = choice.kind === 'pulse' ? Object.keys(returned.memory).filter(key => local.last.memory[Number(key)] === undefined).length : 0;
       const reviewEvidence = acquired.reviewEvidence ?? (choice.kind === 'pulse'

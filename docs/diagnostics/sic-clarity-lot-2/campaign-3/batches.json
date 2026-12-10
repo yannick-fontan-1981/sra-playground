@@ -1,43 +1,8 @@
 [
   {
-    "name": "inputs",
-    "games": [
-      "SEQN",
-      "UPST",
-      "COMB",
-      "COLM"
-    ]
-  },
-  {
-    "name": "relays",
-    "games": [
-      "RECR",
-      "SELE"
-    ]
-  },
-  {
-    "name": "grid",
+    "name": "patrols",
     "games": [
       "SNAR"
-    ]
-  },
-  {
-    "name": "cargo",
-    "games": [
-      "SK48",
-      "CGWL"
-    ]
-  },
-  {
-    "name": "bearing",
-    "games": [
-      "CWSE"
-    ]
-  },
-  {
-    "name": "passage",
-    "games": [
-      "SS07"
     ]
   }
 ]

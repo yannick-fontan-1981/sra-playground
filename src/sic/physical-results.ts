@@ -19,10 +19,11 @@ const past = (verb: Parameters<typeof action>[0],subject: Term,extra: Parameters
 const change = (subject: Term, origin: Term, end: Term) => past('change',subject,{origin,destination:to(end)});
 
 // Geometry and role colors come from the measured grid, never from a particular game.
-type Grid = { box: Box; pitch: number; size: number; columns: number; goal: number; actor: number; enemy: number;
+type PatrolPattern = [number, number, number][];
+type Grid = { sentry?: PatrolPattern; sentryPatterns?: PatrolPattern[]; box: Box; pitch: number; size: number; columns: number; goal: number; actor: number; enemy: number;
   actorPixels?: Point[]; tint?: number; base?: number; charges: Point[]; mechanisms?: { doors: Record<number,number> } };
 type State = { position: number; charges: number; obstacles: number[]; closedDoors?: number[];
-  memory?: Partial<Record<number,'wall'|'free'>> };
+  sentries?: number[]; memory?: Partial<Record<number,'wall'|'free'>> };
 function readGrid(g: Grid, frame: Rows) {
   const [l,t,r,b] = g.box, k=g.pitch;
   if (![l,t,r,b,g.size,g.goal,g.actor,g.enemy].every(Number.isSafeInteger) || !Number.isSafeInteger(k) || k<3 || !Number.isSafeInteger(g.columns) || g.columns<1
@@ -49,6 +50,9 @@ export function gridRecord(grid: Grid, previous: State, current: State, target: 
   if (centerOnly ? !Number.isInteger(tint)||!Number.isInteger(base)
     ||previous.obstacles.length>1||current.obstacles.length>1 : !grid.actorPixels?.length) return;
   const actorPixels:Point[]=grid.actorPixels??[[middle,middle]];
+  const patterns=[...(grid.sentry?[grid.sentry]:[]),...(grid.sentryPatterns??[])];
+  const patrol=patterns.length&&previous.position===current.position
+    ? {patterns,from:previous.sentries,to:current.sentries} : undefined;
   const revealed=previous.memory&&current.memory&&current.charges<previous.charges
     &&tint!==undefined&&base!==undefined
     ? {tint,base,cells:Object.keys(current.memory).map(Number).filter(i=>previous.memory![i]===undefined)
@@ -57,7 +61,7 @@ export function gridRecord(grid: Grid, previous: State, current: State, target: 
   return { schema:'sic.grid-outcome.v1', beforeObservationRef, afterObservationRef, target,
     grid: {box,pitch,size,columns,goal,actor,enemy,actorPixels,charges,mechanisms:{doors:grid.mechanisms?.doors??{}}},
     previous:take(previous), current:take(current),
-    ...(centerOnly?{centerOnly:true}:{}),...(revealed?.cells.length?{revealed}:{}) };
+    ...(patrol?{patrol}:{}),...(centerOnly?{centerOnly:true}:{}),...(revealed?.cells.length?{revealed}:{}) };
 }
 
 function gridOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows, extended: boolean) {
@@ -80,7 +84,26 @@ function gridOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows, ex
     return past('move',piece,{origin:start,destination:to(end)});
 
   const stayed=past('stay',piece,{location:start}), obstacle=noun('obstacle',{article:'a'});
-  const blocked=a.obstacles.includes(f.target), occupied=b.obstacles.includes(f.target);
+  let blocked=a.obstacles.includes(f.target), occupied=b.obstacles.includes(f.target);
+  // A patrolling shape can occupy the same crossing as an obstacle identified
+  // by its corner color. Check both signatures before reporting a vacancy.
+  if(extended&&q.kind==='wait'){
+    const patrol=f.patrol;
+    if(!patrol&&q.patrols?.length)return;
+    if(patrol){
+      const {pitch,box,size}=f.grid;
+      if(!patrol.patterns.length||patrol.patterns.some(p=>!p.length))return;
+      const scan=(rows:Rows)=>Array.from({length:size},(_,i)=>i).filter(i=>{
+        const [x,y]=at(i);
+        return patrol.patterns.some(pattern=>pattern.every(([dx,dy,ink])=>
+          rows[box[1]+pitch*y+dy]?.[box[0]+pitch*x+dx]===ink));
+      });
+      const from=scan(before),to=scan(after);
+      if(!same(from,patrol.from)||!same(to,patrol.to)||!same(from.map(at),q.patrols))return;
+      blocked ||= from.includes(f.target);
+      occupied ||= to.includes(f.target);
+    }
+  }
   if(a.position!==b.position) {
     if(extended && q.kind==='move' && q.uncertain && !q.entryKnown && !q.markerDirection && !opened.length
       && b.charges===a.charges && check.reason==='observed_grid_step' && check.matched===true && b.position===f.target)
@@ -122,7 +145,7 @@ function gridOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows, ex
       change(noun('reserve'),count('pulse',a.charges),count('pulse',b.charges)));
   }
   if(extended && q.kind==='wait' && !opened.length && (b.charges===a.charges || b.charges===a.charges-1)
-    && blocked===q.obstacles.some(p=>same(p,q.target)) && !same(before,after)
+    && blocked===[...q.obstacles,...(q.patrols??[])].some(p=>same(p,q.target)) && !same(before,after)
     && ((check.matched===null && check.reason==='observe_obstacle_phase')
       || (check.matched===true && check.reason==='verify_stationary_control_return'))) {
     const crossing=noun('crossing',{location:end});
