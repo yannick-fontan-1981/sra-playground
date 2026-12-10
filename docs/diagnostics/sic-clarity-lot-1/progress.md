@@ -1,5 +1,15 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Bilan et synchronisation de main vers le lot 1
+
+[Tableau avant et après des 21 jeux](campaign-2/BILAN-21.md) · [Exemples](campaign-2/EXEMPLES.md) · [Sources et contrôles figés](campaign-2/verification.json) · [Intégration](../sic-clarity-integration/lot-1-campaign-2.md)
+
+Tête vérifiée et poussée `609734d38b26dbdcd470d89094f761b6a70ca855`. [Chromium pour ETAG](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642626881) valide les 690 blancs et les 132 orange. Les 21 catalogues finaux donnent 914 Why, 1 709 Check et 1 316 Observed blancs, soit 3 939 sur 11 661. Le gain est de 1 969. La moyenne provisoire passe de 2,85 à 3,47. Les deux modes couvrent chacun 7 774 images. 84 liens, 279 captures ciblées, quatre sélections dont le résumé ordinaire reste indisponible autour du reset de SS04.
+
+La [continuité native](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48634467558) a réussi sur `195f23c161021d9e74001a7eefbc99e63adbf5ea` en 42 min 10,642 s. 27 témoins, 175 niveaux et 8 551 commandes, dont 4 945 prolongent une décision. Maximum 16. SS01 conserve dix séries de caisse, huit de miroir et quinze de positionnement. Les corrections intervenues ensuite concernent l’explication et le viewer. SS04, TU93, CD82, DC22 puis ETAG ont leurs propres rejeux depuis L1.
+
+Après la dernière vérification des 21 jeux, la tête de main et l’ancêtre commun valent tous deux `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. La précédente fusion de main dans le lot, `e1a28c5e91de7e326e92ffeef737b044d81cc7cb`, reste effective. GitHub confirme 44 commits d’avance et **zéro de retard**. Aucun nouveau commit de main à appliquer, aucun conflit. Les branches des lots 2 à 5 sont distinctes et conservées. Les deux registres d’admission, la capture du choix et le contrat de continuité sont identiques à main. Les différences de grammaire, des lecteurs et de l’index de récupération sont conservées sur le lot. Aucun changement de main ou du site. Prochaine action, vérifier à nouveau après rapprochement les sources, les clauses, les deux campagnes et les 26 fichiers de tickets.
+
 ## 10 décembre · Campagne 2 · Revue des passages
 
 [Rejeu ETAG](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641856266) sur `1ab0eafe625d44100d8df1280289ba37c0eb6a90`. 204 tests réussis, 6 niveaux, 274 commandes conformes. Les 231 blancs de départ ont le même texte et les mêmes preuves. Les 220 mesures de mouvement restent identiques au gel `195f23c1`.

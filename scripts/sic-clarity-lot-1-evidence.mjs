@@ -69,7 +69,7 @@ const sourcePaths = ['src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pie
   'src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-language-en.ts',
   'src/sic/choice-prepared-rationale.ts', 'src/sic/choice-panel-rationales.ts', 'src/sic/tracked-choice.ts',
   'src/sic/tracked-return.ts', 'src/sic/located-piece-return.ts', 'src/sic/inventory-slot-return.ts', 'src/sic/verified-step-return.ts',
-  'src/sic/choice-material-step.ts', 'src/sic/measure-choice-return.ts', 'src/sic/resolution-summary.ts', 'src/sic/directional-return.ts',
+  'src/sic/choice-material-step.ts', 'src/sic/choice-surface-crossing.ts', 'src/sic/measure-choice-return.ts', 'src/sic/resolution-summary.ts', 'src/sic/directional-return.ts',
   ...['index','branch-return','pull-return','exchange-return','contact-return','quota-return','encounter-return']
     .map(name => 'src/sic/physical-returns/' + name + '.ts'),
   'src/sic/resolution-reasoning.ts', 'src/sic/native-resolution.ts', 'src/sic/recovery-return.ts',
@@ -89,7 +89,7 @@ const exactFamilyComposers = new Map([
   ['material-route.connected-floor-and-timed-clearance.v1', connectedMaterialChoice],
 ]);
 // Exchange trials use the same prefix but do not carry a bound door model.
-function familyComposer(criterion, facts) {
+export function familyComposer(criterion, facts) {
   if (criterion?.startsWith('circuit.')) return pullCircuitChoiceFromFacts;
   if (criterion?.startsWith('exchange.') && facts?.doors && facts?.exit) return boundExchangeChoiceFromFacts;
   return exactFamilyComposers.get(criterion)
@@ -447,9 +447,11 @@ async function replay(manifest, output) {
   assert.equal(run.status, 0, 'Native harness process failed; logs retained');
   await extract(manifest, resultPath, output);
 }
-const [mode, manifestPath, input, destination] = process.argv.slice(2);
-if (mode === 'prepare') prepare(manifestPath);
-else if (mode === 'verify-code') verifyCode(json(manifestPath), input);
-else if (mode === 'replay') await replay(json(manifestPath), input);
-else if (mode === 'extract') await extract(json(manifestPath), input, destination);
-else throw new Error('Expected prepare, verify-code, replay or extract');
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [mode, manifestPath, input, destination] = process.argv.slice(2);
+  if (mode === 'prepare') prepare(manifestPath);
+  else if (mode === 'verify-code') verifyCode(json(manifestPath), input);
+  else if (mode === 'replay') await replay(json(manifestPath), input);
+  else if (mode === 'extract') await extract(json(manifestPath), input, destination);
+  else throw new Error('Expected prepare, verify-code, replay or extract');
+}

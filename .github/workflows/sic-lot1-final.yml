@@ -1,0 +1,86 @@
+name: SIC lot 1 final evidence checks
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-2/verification.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    name: Rebuild and audit the 21 retained reviews
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      D: docs/diagnostics/sic-clarity-lot-1/campaign-2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Confirm archived runs with their original clocks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/report"
+          jq -r '.artifacts[] | [.id, .name, .digest] | @tsv' "$D"/decisions-0[1234].json |
+          while read -r aid name digest; do
+            [[ "$aid" =~ ^[0-9]+$ && "$name" =~ ^[a-z]+$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/job.zip"
+            echo "${digest#sha256:}  $RUNNER_TEMP/job.zip" | sha256sum -c -
+            unzip -p "$RUNNER_TEMP/job.zip" native/execution.json > "$RUNNER_TEMP/report/$name.json"
+            jq -e '.startLevel==1 and .workers==1 and .serial and .exitCode==0' "$RUNNER_TEMP/report/$name.json"
+            echo "EXECUTION $(jq -c . "$RUNNER_TEMP/report/$name.json")"
+          done
+      - name: Verify historical results and the shared code
+        run: |
+          set -euo pipefail
+          npm ci > "$RUNNER_TEMP/install.log" 2>&1
+          node node_modules/typescript/bin/tsc --noEmit
+          python3 "$D/../verify-lot.py" | diff - "$D/../bilan-21.json"
+          test "$(jq -r '.registryBlob' "$D/verification.json")" = "$(git rev-parse HEAD:src/sic/exact-field-reviews.json)"
+          mapfile -t suite < <(jq -r '.unitTests[]' "$D/series.json")
+          P=docs/diagnostics/sic-clarity-integration/lot-1-observed
+          node --test --test-concurrency=1 "${suite[@]}" "$P"/*-return.test.mjs "$P"/*-choice.test.mjs > "$RUNNER_TEMP/report/tests.log" 2>&1 || { tail -100 "$RUNNER_TEMP/report/tests.log"; exit 1; }
+          tail -10 "$RUNNER_TEMP/report/tests.log"
+      - name: Verify each rendered field, source evidence and projection
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/report"
+          node scripts/verify-sic-lot1-campaign.mjs | tee "$RUNNER_TEMP/report/checks.log"
+      - name: Recheck protected continuity against the original tickets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/report"
+          source=$(jq -er '.continuity.sourceSha' "$D/verification.json")
+          aid=$(jq -er '.continuity.id' "$D/verification.json")
+          digest=$(jq -er '.continuity.digest' "$D/verification.json")
+          [[ "$aid" =~ ^[0-9]+$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/check.zip"
+          echo "${digest#sha256:}  $RUNNER_TEMP/check.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/check.zip" -d "$RUNNER_TEMP/check"
+          jq -e --arg s "$source" '.sourceSha==$s and .exitCode==0 and .games==27 and .longest<=16' "$RUNNER_TEMP/check/summary.json"
+          for item in summary tickets; do
+            want=$(jq -er --arg key "${item}Sha256" '.continuity[$key]' "$D/verification.json")
+            echo "$want  $RUNNER_TEMP/check/$item.json" | sha256sum -c -
+          done
+          cp "$RUNNER_TEMP/check/summary.json" "$RUNNER_TEMP/report/continuity-summary.json"
+          mapfile -t files < <(find "$RUNNER_TEMP/check" -path '*/witnesses/sic-continuity-*/*.jsonl' | sort)
+          test "${#files[@]}" -eq 26
+          npm run test:sic-continuity -- "${files[@]}" > "$RUNNER_TEMP/report/continuity.log"
+          node scripts/verify-sic-lot1-witnesses.mjs "${files[@]}" | tee "$RUNNER_TEMP/report/cross-checks.log"
+          echo "Checked 26 files and the exact protected cohort on $GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot1-audit-${{ github.sha }}
+          path: ${{ runner.temp }}/report/
+          retention-days: 90
