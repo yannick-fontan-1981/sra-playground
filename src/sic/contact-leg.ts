@@ -17,7 +17,7 @@ const tile = (rows: NativeRows, box: NativeBox) => rows.slice(box[1], box[3] + 1
 // Capture the actual contact grid. No subsequent picture can inform this choice.
 export function contactLeg(c: FrontierContact, index: number, rows: NativeRows | undefined, expected?: Clause) {
   const s = c.project.steps[index] as Partial<RelayStep> | undefined;
-  if (!rows?.length || !c.priorContact || !expected || !s || c.project.purpose !== 'reach_goal'
+  if (!c.priorContact || !expected || !s || c.project.purpose !== 'reach_goal'
     || !valid(s.from) || !valid(s.to) || !s.op || s.boundary || s.passenger || !c.width
     || !c.pitch?.every(n => valid(n) && n > 0) || !c.origin?.every(valid)) return;
   const cmd = commandTerm(s.op);
@@ -26,9 +26,8 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
   const from = s.from, to = s.to, source = contactCellBox(c, from), target = contactCellBox(c, to);
   const next = c.project.steps[index + 1] as RelayStep | undefined;
   const proof = { source, target, actor: c.actor };
-  const object = noun('object', { location: at(to) });
   if (!c.relay) {
-    if (!next?.boundary || next.from !== to || !next.role || !valid(next.placed) || s.role || !c.actor
+    if (!rows?.length || !next?.boundary || next.from !== to || !next.role || !valid(next.placed) || s.role || !c.actor
       || next.passenger || !c.decisionPremises?.[index + 1]?.destinationFree) return;
     const pixels = tile(rows, source);
     if (pixels.length < 5 || pixels.length % 2 === 0) return;
@@ -50,9 +49,9 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
     return { proof, expected, why: sentences(
       action('stay', { subject: parked, manner: 'in place', tense: 'must', purpose: action('prepare', {
         object: noun('transfer'), destination: { preposition: 'to', term: at(remote) } }) }),
-      action('select', { object: noun('piece', { location: at(to) }), purpose: action('reach', {
-        object: noun('position', { modifier: 'required', location: at(push.from) }), purpose: action('push', {
-          object: noun('object', { location: at(push.to) }), destination: { preposition: 'to', term: at(push.placed) } }) }) })) };
+      action('select', { object: noun('piece', { location: at(to) }), purpose: action('reach', { object: at(push.from) }) }),
+      action('push', { subject: noun('piece', { article: 'this' }), tense: 'can', object: noun('object'),
+        origin: at(push.to), destination: { preposition: 'to', term: at(push.placed) } })) };
   }
   if (!s.role || !valid(s.placed) || s.peerFrom !== landing || s.peerTo !== landing || next.from !== to
     || next.peerFrom !== landing || next.peerTo !== landing) return;
@@ -67,8 +66,9 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
       purpose: action('transfer', { object: parked, destination: { preposition: 'to', term: at(remote) } }) });
   return { proof: { ...proof, fixed: contactCellBox(c, landing), destination: contactCellBox(c, dest) },
     expected, why: sentences(
-      action('push', { subject: controlled, tense: 'can', origin: at(from), object, destination: { preposition: 'to', term: at(dest) } }),
-      action('free', { subject: noun('push', { article: 'this' }), object: at(to), destination: { preposition: 'for', term: controlled } }),
+      action('push', { subject: cmd, tense: 'can', object: noun('object'), origin: at(to), destination: { preposition: 'to', term: at(dest) } }),
+      action('free', { subject: noun('push', { article: 'this' }), object: at(to),
+        destination: { preposition: 'for', term: noun('piece', { modifier: 'controlled', location: at(from) }) } }),
       action('use', { object: noun('cell', { article: 'this' }), purpose })) };
 }
 
@@ -85,7 +85,8 @@ export function observedContactLeg(choice: CapturedChoiceRationale, r: Direction
   const a = tile(before, source), b = tile(after, source), c = tile(before, target), d = tile(after, target);
   if (a.length !== d.length || c.join() === d.join() || a.join() === b.join()) return;
   if (s.select) {
-    if (r.command !== 6 || s.peerFrom !== s.to || s.peerTo !== s.from || r.nativeCheck?.reason !== 'measure_prepared_return'
+    if (!r.clickPosition || r.clickPosition[0] < target[0] || r.clickPosition[0] > target[2]
+      || r.clickPosition[1] < target[1] || r.clickPosition[1] > target[3] || r.command !== 6 || s.peerFrom !== s.to || s.peerTo !== s.from || r.nativeCheck?.reason !== 'measure_prepared_return'
       || measureChangedRegions(before, after).totalPixels !== 2) return;
     const i = a.findIndex((v, k) => b[k] !== v);
     if (i < 0 || a[i] !== d[i] || b[i] !== c[i] || a.filter(v => v === a[i]).length !== 1 || c.includes(a[i]!)
@@ -112,7 +113,7 @@ export function observedContactLeg(choice: CapturedChoiceRationale, r: Direction
     || shapes(before, source, leg.actor).length !== 1 || shapes(before, target, s.role).length !== 1
     || shapes(after, target, s.role).length || shapes(before, destination, s.role).length
     || shapes(after, destination, s.role).length !== 1 || tile(before, fixed).join() !== tile(after, fixed).join()
-    || tile(before, fixed).filter(v => v === actors[0]!.color).length < 3) return;
+    || tile(before, fixed).filter(v => v === actors[0]!.color).length !== actors[0]!.area + 1) return;
   return sentences(action('move', { subject: noun('object'), origin: at(s.to), destination: { preposition: 'to', term: at(s.placed) }, tense: 'past' }),
     action('enter', { subject: controlled, object: noun('cell', { modifier: 'vacated', location: at(s.to) }), tense: 'past' }),
     action('stay', { subject: noun('piece', { modifier: 'other' }), location: at(s.peerFrom), tense: 'past' }));

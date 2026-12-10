@@ -79,7 +79,8 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     if (relay) return emit('relay_finish', relay.why, { ...facts, scoring: null, relay: relay.proof },
       relay.goal, [...refs, contact.relay!.witness], relay.expected);
     const goal = check(action('reach', { subject: noun('actor'), object: target }));
-    const leg = contactLeg(contact, index, rows, preparedContactCheck(facts, refs));
+    const contactCheck = preparedContactCheck(facts, refs);
+    const leg = contactLeg(contact, index, rows, contactCheck);
     if (leg) return emit(step.role ? 'prepare_object_displacement' : 'reach_contact_stance',
       leg.why, { ...facts, leg: leg.proof }, goal, refs, leg.expected);
     const prerequisite = (bound: typeof premise, boundary: boolean) => bound?.connectsRegions || boundary
@@ -110,7 +111,7 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
           ...(step.passenger.pushes.length ? [action('enable', { subject: noun('placement', { modifier: 'projected' }),
             object: count('push', step.passenger.pushes.length, undefined, 'reachable') })] : [])] : []),
         check(action('move', { subject: noun(step.passenger ? 'transfer' : 'contact'), object: noun('object'), destination: { preposition: 'to', term: atCell(step.placed, contact.width) } })),
-        ...comparison), facts, goal, refs, preparedContactCheck(facts, refs));
+        ...comparison), facts, goal, refs, contactCheck);
     if (step.op === contact.transform) return emit('test_aligned_transfer',
       relate('so', action('predict', { subject: noun('alignment', { modifier: 'current' }), object: landing }),
         action('require', { subject: noun('transfer'), object: noun('test', { article: 'a' }), purpose: action('verify', { object: noun('arrival') }) })), facts, goal, refs);
@@ -126,7 +127,7 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
         : requiredStance(atCell(next.from, contact.width),
           check(action(next.role ? 'move' : 'transfer', { subject: noun(next.role ? 'object' : 'actor'),
             destination: { preposition: 'to', term: atCell(next.role && next.placed !== undefined ? next.placed : next.to, contact.width) } }))),
-      ...comparison), facts, goal, refs, preparedContactCheck(facts, refs));
+      ...comparison), facts, goal, refs, contactCheck);
     const precedent = contact.scoringObservationRef || contact.previousEntry;
     return emit(precedent ? 'reuse_witnessed_access' : 'test_reachable_mark', sentences(
       precedent ? contact.scoringObservationRef ? relate('when', action('complete', { subject: such('SIC'), object: noun('level', { modifier: 'earlier', article: 'a' }), tense: 'past' }), action('reach', { subject: noun('actor'), object: noun('mark', { modifier: 'matching' }), tense: 'past' })) : action('support', { subject: noun('return', { modifier: 'earlier' }), object: noun('access'), tense: 'past' })

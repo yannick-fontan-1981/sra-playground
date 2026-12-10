@@ -111,8 +111,8 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
       const why = sentences(chain
         ? relate('so', action('be', { subject: pieces(bodies.map(b => b.from)), destination: { preposition: 'in', term: outline } }),
           action('carry', { subject: command, object: such('them'), state: 'together', tense: 'should' }))
-        : action('show', { subject: noun('return', { of: noun('action', { modifier: 'earlier', evidenceActionRef: direction.ref }) }),
-            object: noun('piece', { article: 'no', modifier: 'movable', plural: true }), tense: 'past' }),
+        : action('find', { subject: such('SIC'), object: noun('piece', { article: 'no', modifier: 'movable', plural: true }),
+            destination: { preposition: 'after', term: noun('action', { modifier: 'earlier', evidenceActionRef: direction.ref }) }, tense: 'past' }),
         action('find', { subject: such('SIC'), object: noun('route', { article: 'a', of: count('command', localRoute.commands) }),
           destination: { preposition: 'to', term: noun('exit', { location: at(exit) }) }, tense: 'past' }),
         action('move', { subject: command, object: actor, destination: { preposition: 'to', term: at(after.actor) }, tense: 'would' }));
