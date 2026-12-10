@@ -20,6 +20,11 @@ import { choiceClauseShapeSha256 } from './sic-choice-rationale-review.mjs';
 import { captureChoiceRationale, choiceReasonClause } from '../src/sic/choice-rationale.ts';
 import { maskedPiecesChoice } from '../src/sic/choice-masked-pieces-rationale.ts';
 import { animationContactChoiceRationale, regulatedContactRationaleFromFacts } from '../src/sic/choice-animation-contact-rationale.ts';
+import { surfaceCopyChoice } from '../src/sic/choice-surface-copy-rationale.ts';
+import { surfaceChoiceRationale } from '../src/sic/choice-route-rationales.ts';
+import { cavityAccessChoice } from '../src/sic/choice-motion-rationales.ts';
+import { lightRouteChoice } from '../src/sic/choice-spatial-rationales.ts';
+import { survivalChoiceRationale } from '../src/sic/choice-progress-rationales.ts';
 import { resolutionSentence, resultClauses } from '../src/sic/resolution-language-en.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -29,10 +34,27 @@ const allowed = new Set(['KLOT','GORI','REGN','CD82','DC22','ETAG','EVAS','FITE'
 const channels = ['reason', 'expectation', 'result'];
 const sourcePaths = ['src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pieces-rationale.ts',
   'src/sic/animation-contact.ts', 'src/sic/choice-animation-contact-rationale.ts',
+  'src/sic/surface-copy.ts', 'src/sic/choice-surface-copy-rationale.ts',
+  'src/sic/switched-surface.ts', 'src/sic/observed-surfaces.ts', 'src/sic/choice-route-rationales.ts',
+  'src/sic/cavity-access.ts', 'src/sic/temporal-cavity.ts', 'src/sic/choice-motion-rationales.ts',
+  'src/sic/choice-input-rationale.ts', 'src/sic/observed-command-frontier.ts',
+  'src/sic/lit-route.ts', 'src/sic/choice-spatial-rationales.ts',
+  'src/sic/observed-survival.ts', 'src/sic/choice-progress-rationales.ts',
   'src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-language-en.ts',
   'src/sic/resolution-reasoning.ts', 'src/sic/native-resolution.ts', 'scripts/sic-clarity-lot-1-evidence.mjs'];
 const initialAnimationCriteria = new Set(['animation_contact.observe_transient_motion',
   'animation_contact.refine_transient_path', 'animation_contact.test_transient_contact']);
+const exactFamilyComposers = new Map([
+  ['masked-pieces.route-vacancy-and-control-test.v1', maskedPiecesChoice],
+  ['surface-copy.stroke-fit-and-control-information.v1', surfaceCopyChoice],
+  ['cavity-access.measured-stop-or-contrasting-control.v1', cavityAccessChoice],
+  ['lit-route.exposure-ranking-and-measured-phase.v1', lightRouteChoice],
+]);
+const familyComposer = criterion => exactFamilyComposers.get(criterion)
+  ?? (criterion?.startsWith('animation_contact.') ? initialAnimationCriteria.has(criterion)
+    ? animationContactChoiceRationale : regulatedContactRationaleFromFacts
+    : criterion?.startsWith('surfaces.') ? surfaceChoiceRationale
+      : criterion?.startsWith('survival.') ? survivalChoiceRationale : undefined);
 const canonical = value => value === null || typeof value !== 'object' ? value : Array.isArray(value)
   ? value.map(canonical) : Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
 const hash = value => createHash('sha256').update(typeof value === 'string' || Buffer.isBuffer(value)
@@ -47,7 +69,9 @@ function salientFacts(facts) {
     'isTarget','from','to','vacated','dependency','remainingMoves','finalFit','meter','projected','adjustment',
     'priorTrial','attempted','unconfirmedAim','source','peer','target','aim','invitationPair','tried',
     'measuredFrameCount','impact','expectedSign','avoidedPortals','comparison','depth','previousChange',
-    'experiment','requires','point','at','factors','selected']);
+    'experiment','requires','point','at','factors','selected','current','expected','predictions','goal',
+    'referenceBox','workBox','swatchBox','attachmentBox','tracked','openings','frontier','probe','probeChoice',
+    'origin','actor','rivals','ranked','exposedSites','failedSites']);
   const selected = {}, omittedKeys = [];
   for (const [key, value] of Object.entries(facts)) {
     if (value === null || ['number','string','boolean'].includes(typeof value) || wanted.has(key)) {
@@ -201,12 +225,9 @@ async function extract(manifest, resultPath, output) {
       const cited = [...new Set([...(choice?.evidence ?? []), choice?.continuation?.observationRef].filter(Boolean))];
       assert.ok(cited.every(ref => event.knownEvidence.includes(ref)), 'Only evidence known before the action');
       let sourceFactsComposeText = false;
-      if (choice?.criterion === 'masked-pieces.route-vacancy-and-control-test.v1' || choice?.criterion?.startsWith('animation_contact.')) {
-        const draft = choice.criterion === 'masked-pieces.route-vacancy-and-control-test.v1'
-          ? maskedPiecesChoice(choice.facts, choice.evidence)
-          : initialAnimationCriteria.has(choice.criterion)
-            ? animationContactChoiceRationale(choice.facts, choice.evidence)
-            : regulatedContactRationaleFromFacts(choice.facts, choice.evidence);
+      const compose = familyComposer(choice?.criterion);
+      if (compose) {
+        const draft = compose(choice.facts, choice.evidence);
         assert.ok(draft, 'The changed family must rebuild from its retained pre-command facts');
         same(captureChoiceRationale(draft, choice.capturedAt, choice.continuation), choice,
           code + ':' + row.sequence + ': exact changed-family source recomposition');
@@ -230,7 +251,8 @@ async function extract(manifest, resultPath, output) {
         officialCompletion: row.publicAfter.levelsCompleted > row.publicBefore.levelsCompleted, locations,
         machineChecks: { capturedBeforeCommand: true, evidenceAvailableBeforeCommand: true,
           sourceFactsComposeText, capturedClauseRendersExactText: true,
-          note: 'The changed masked-piece and animation-contact producers are independently rebuilt when present. Other captured clauses retain sourceFactsComposeText=false. Neither check grants editorial approval.' } };
+          sourceRecompositionProducer: compose?.name ?? null,
+          note: 'Registered lot-1 family producers are independently rebuilt from captured facts when present. Other captured clauses retain sourceFactsComposeText=false. No machine check grants editorial approval.' } };
       examples.push(example);
       const fields = {};
       for (const channel of channels) {

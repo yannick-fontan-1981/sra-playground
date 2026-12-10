@@ -1,6 +1,7 @@
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, noun, pair, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 import type { CascadeChoice } from './logic-cascade.ts';
+export { surfaceCopyChoice } from './choice-surface-copy-rationale.ts';
 
 // These constructors consume the values at the selecting branch. They do not
 // read a returned frame or reverse-engineer a legacy explanation.
@@ -119,43 +120,6 @@ export function cascadeChoice(facts: {
     sentences(score, ranking, required(action('require', { subject: field('setting', 'selected'), object: num('click', facts.distance) }),
       action('reach', { subject: field('click', 'selected'), object: field('setting', facts.distance > 1 ? facts.seen ? 'known' : 'intermediate' : 'selected'), tense: 'can' })),
       ...(nextRank ? [nextRank] : [])), facts, evidence);
-}
-
-export function surfaceCopyChoice(facts: {
-  phase: 'swatch' | 'stamp' | 'control'; color: number; active: number; pose: number; desired: number; models: number;
-  agreed: boolean; gain: number | null; variants: number | null;
-  alternative: null | { gain: number; variants: number }; beforeMismatch: number; afterMismatch: number | null;
-  attachment: boolean; commandsCompared: number; remainingStrokes: number;
-}, evidence: readonly string[]) {
-  let clause: Clause;
-  if (facts.phase === 'swatch') clause = required(and(
-    action('need', { subject: field('mark', 'next'), object: noun('pigment', { ink: facts.color }) }),
-    action('differ', { subject: noun('pigment', { ink: facts.active, modifier: 'active' }),
-      destination: { preposition: 'from', term: noun('pigment', { ink: facts.color }) } })),
-    action('prepare', { subject: field('selection'), object: field('mark', 'matching'), tense: 'can' }));
-  else if (facts.phase === 'stamp') clause = and(
-    action('match', { subject: field('orientation', 'observed'), object: field('orientation', 'required') }),
-    action('predict', { subject: field('model', facts.agreed ? 'measured' : 'compatible'), object: num('mismatch', facts.afterMismatch ?? facts.beforeMismatch),
-      destination: { preposition: 'after', term: field('mark') } }),
-    ...(facts.afterMismatch !== null ? [compareTerms(num('mismatch', facts.afterMismatch, 'projected'),
-      facts.afterMismatch < facts.beforeMismatch ? 'is less than' : facts.afterMismatch === facts.beforeMismatch ? 'equals' : 'exceeds', num('mismatch', facts.beforeMismatch, 'observed'))] : []),
-    action('require', { subject: field('plan', 'modeled'), object: num('mark', facts.remainingStrokes), purpose: action('match', { object: field('reference') }) }));
-  else {
-    const best = action('rank', { subject: field('search'), object: field('control', 'selected'), state: 'first',
-      destination: { preposition: 'among', term: num('control', facts.commandsCompared, 'available') },
-      instrument: pair(field('fit', 'projected'), field('distance', 'remaining')) });
-    const comparison = facts.alternative && facts.gain !== null
-      ? facts.gain !== facts.alternative.gain
-        ? compareTerms(num('score', facts.gain, 'selected'), 'exceeds', num('score', facts.alternative.gain, 'other'))
-        : facts.variants !== facts.alternative.variants
-          ? compareTerms(num('prediction', facts.variants ?? 0, 'distinct'), 'exceeds', num('prediction', facts.alternative.variants, 'other'))
-          : action('rank', { subject: field('order', 'observed'), object: field('control', 'selected'), state: 'first',
-              destination: { preposition: 'among', term: field('score', 'same') } })
-      : action('need', { subject: field('mark', 'next'), object: field('orientation', 'required') });
-    clause = and(best, comparison, ...(facts.agreed ? [action('agree', { subject: all('model', facts.models), destination: { preposition: 'on', term: field('effect', 'projected') } })]
-      : [action('distinguish', { subject: field('test'), object: num('prediction', facts.variants ?? 0, 'different'), tense: 'can' })]));
-  }
-  return choiceRationale('surface-copy.stroke-fit-and-control-information.v1', clause, facts, evidence);
 }
 
 export function sharedArrivalChoice(facts: {

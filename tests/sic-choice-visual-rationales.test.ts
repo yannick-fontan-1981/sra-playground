@@ -94,27 +94,40 @@ test('cascade: an intermediate revisit is justified by a ranked untested setting
 });
 
 test('surface: gain, informative ties and stable order each use the comparison retained at selection', () => {
+  const current = [0, 2, Array<number>(10).fill(1)] as const;
+  const other = { action_ref: 'ACTION2', data: {} };
   const facts = { phase: 'control' as const, color: 2, active: 2, pose: 0, desired: 2, models: 3, agreed: false,
-    gain: 1, variants: 3, alternative: { gain: 0, variants: 4 }, beforeMismatch: 10, afterMismatch: null,
-    attachment: false, commandsCompared: 3, remainingStrokes: 2 };
+    gain: 1, variants: 3, alternative: { command: other, gain: 0, variants: 4 }, beforeMismatch: 10, afterMismatch: null,
+    attachment: false, commandsCompared: 3, remainingStrokes: 2,
+    command: { action_ref: 'ACTION4', data: {} }, current, expected: null,
+    predictions: [[1, 2, current[2]], [2, 2, current[2]], current] as const, goal: Array<number>(10).fill(2),
+    referenceBox: [2, 2, 6, 3] as const, workBox: [10, 20, 14, 21] as const,
+    swatchBox: null, attachmentBox: null, initialObservation: false };
   const gain = surfaceCopyChoice(facts, evidence);
-  const information = surfaceCopyChoice({ ...facts, alternative: { gain: 1, variants: 2 } }, evidence);
-  const stable = surfaceCopyChoice({ ...facts, alternative: { gain: 1, variants: 3 } }, evidence);
-  assert.match(text(gain), /1 selected score exceeds 0 other scores/);
-  assert.match(text(information), /3 distinct predictions exceed 2 other predictions/);
-  assert.match(text(stable), /observed order ranks.*first/);
+  const information = surfaceCopyChoice({ ...facts, alternative: { command: other, gain: 1, variants: 2 } }, evidence);
+  const stable = surfaceCopyChoice({ ...facts, alternative: { command: other, gain: 1, variants: 3 } }, evidence);
+  assert.match(text(gain), /projected progress of Right exceeds the projected progress of Down/);
+  assert.match(text(information), /Right can distinguish 3 different returns while Down can distinguish 2 different returns/);
+  assert.match(text(stable), /order of the commands ranks Right first/);
   assertSource(gain); assertSource(information); assertSource(stable);
 });
 
 test('surface: a preparatory swatch differs from a modeled footprint, whose mismatch is never silently assumed to decrease', () => {
+  const current = [0, 1, [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]] as const;
   const facts = { phase: 'swatch' as const, color: 2, active: 1, pose: 0, desired: 0, models: 1, agreed: false,
     gain: null, variants: null, alternative: null, beforeMismatch: 5, afterMismatch: 5,
-    attachment: false, commandsCompared: 4, remainingStrokes: 2 };
+    attachment: false, commandsCompared: 4, remainingStrokes: 2,
+    command: { action_ref: 'ACTION6', data: { x: 21, y: 3 } }, current, expected: [0, 2, current[2]] as const,
+    predictions: [], goal: [2, 2, 2, 2, 2, 1, 1, 1, 1, 1],
+    referenceBox: [2, 2, 6, 3] as const, workBox: [10, 20, 14, 21] as const,
+    swatchBox: [20, 2, 22, 4] as const, attachmentBox: null, initialObservation: false };
   const swatch = surfaceCopyChoice(facts, evidence);
-  const stamp = surfaceCopyChoice({ ...facts, phase: 'stamp', active: 2, afterMismatch: 7, attachment: true }, evidence);
+  const stamp = surfaceCopyChoice({ ...facts, phase: 'stamp', active: 2, current: [0, 2, current[2]],
+    expected: [0, 2, [2, 0, 0, 0, 0, 2, 2, 2, 1, 1]], afterMismatch: 7, attachment: true,
+    attachmentBox: [22, 20, 24, 22], swatchBox: null }, evidence);
   assert.match(text(swatch), /next mark needs the green pigment.*red active pigment differs/);
-  assert.match(text(stamp), /7 projected mismatches exceed 5 observed mismatches/);
-  assert.doesNotMatch(text(stamp), /7 projected mismatches is less than/);
+  assert.match(text(stamp), /mark leaves 7 mismatches.*modeled plan uses the mark before the remaining marks/);
+  assert.doesNotMatch(text(stamp), /reduces|confirmed/);
   assertSource(swatch); assertSource(stamp);
 });
 

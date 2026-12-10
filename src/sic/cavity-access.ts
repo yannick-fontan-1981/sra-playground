@@ -643,6 +643,9 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
             priorTests: attemptsFor(command.action_ref), firstTests: firstTests.length, unmeasured: unmeasured.length,
             slots: slots.length, revised: revisited, openingEvidence: local.slotEvidence, stoppingEvidence: local.stop?.claim_ref ?? null,
             candidates: unmeasured.map(candidate => ({ input: candidate.action_ref, attempts: attemptsFor(candidate.action_ref) })),
+            command: command.action_ref, tracked: box && body?.length === 1 ? {
+              box: [box.left, box.top, box.right, box.bottom], ink: body[0]!.value } : null,
+            openings: reviewOpenings ?? [], replayFrame: frontier?.first?.destination ?? null,
             temporal: temporal ?? null, geometry: measured ?? null }, proof,
             contrastChoice && frontier ? inputChoiceRationale(contrastChoice, frontier.depth, null, undefined, proof) : undefined) } }],
         ...(reviewOpenings?.length ? { reviewOpenings } : {}),

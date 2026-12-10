@@ -1,5 +1,15 @@
 # SIC clarity — lot 1 — point de reprise
 
+## Série 03 : gel CD82 / DC22 / ETAG
+
+Parent sauvegardé : `bdb0710f3edf409b1414bfb6a23c8705dc6b1b7b`. Le commit qui contient `series-03-cd82-dc22-etag-preparation-and-contact` est la source exacte à vérifier. Les trois reçus F et leurs notes échantillonnées ont été relus avant relance : 18 niveaux, 1 015 actions. Les corrections capturent le geste préparatoire et sa cible physique, gardent les hypothèses ouvertes et ajoutent des Check indépendants. Elles ne changent ni les commandes sélectionnées ni leurs limites.
+
+Tests locaux : CD82 28/28 ; ETAG/DC22 57/57. Le typecheck complet de la source figée reste requis en CI. L'extracteur recompose les cinq producteurs propres ajoutés (CD82/DC22/ETAG/EVAS/FITE) depuis leurs faits conservés ; cette égalité mécanique ne vaut aucune admission. Les notes F demeurent inchangées.
+
+**Prochaine action exacte :** lire le run déclenché par cette demande, contrôler les 18 préfixes et les trois traces, puis attribuer les revues aux reçus de ce SHA uniquement. Lire les trois parcours dans l'ordre ; entrées décisives CD82 A1/A88/A90/A111, DC22 A1/A389/A630, ETAG A1/A131/A274.
+
+Viewer des priorités : le run `48471125787` sur `bdb0710f` a échoué avant le premier contrôle d'action sur la vérification des octets d'un lien. Aucune des 12 actions n'est déclarée vérifiée. Diagnostiquer le transport du lien, corriger le contrôle ou le service selon la cause et relancer seulement le viewer, sans rejeu natif.
+
 ## Dernier résultat sauvegardé
 
 **Série 02 vérifiée : `0ebd49b4aefc387a5780fe588c8c496f89b006fc`, [run 48468687513](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48468687513).** KLOT 6/6 et 100 actions ; GORI 6/6 et 46 actions. Les 12 préfixes et les deux traces complètes sont identiques à F, sans changement de plafonds. TypeScript et 68 tests réussis. Preuves dans `native-0ebd49b4/` ; archive vérifiée par SHA-256. REGN conserve son reçu natif inchangé sur `475de557`, sans rejeu inutile.

@@ -2,13 +2,13 @@
 
 ## Périmètre
 
-La demande figée dans `replay-request.json` porte sur KLOT, GORI et REGN. Le SHA natif est celui du commit effectivement exécuté par GitHub Actions, conservé dans le manifeste et chaque reçu. La référence reste F (`4f9d2632957dfafcb9752a870435ca91d6ac4bc4`).
+La demande figée dans `replay-request.json` nomme la petite série à rejouer sur la branche du lot. La première série portait sur KLOT, GORI et REGN ; les séries suivantes conservent leurs propres reçus. Le SHA natif est celui du commit effectivement exécuté par GitHub Actions, conservé dans le manifeste et chaque reçu. La référence reste F (`4f9d2632957dfafcb9752a870435ca91d6ac4bc4`).
 
 Cette vérification n'est ni une campagne des 109 jeux, ni le contrôle de continuité requis avant intégration, ni une admission éditoriale. Aucun score n'est mis à jour par le script.
 
 ## Exécution
 
-Le workflow `.github/workflows/sic-clarity-lot-1.yml` se déclenche sur une modification du fichier de demande sur la branche du lot. Il utilise Node 24, les dépendances épinglées, puis les actifs Python vérifiés par le manifeste existant. Il lance les trois tests nommés dans la demande et le typecheck avant les rejeux.
+Le workflow `.github/workflows/sic-clarity-lot-1.yml` se déclenche sur une modification du fichier de demande sur la branche du lot. Il utilise Node 24, les dépendances épinglées, puis les actifs Python vérifiés par le manifeste existant. Il lance les tests nommés dans la demande et le typecheck avant les rejeux.
 
 Le script `scripts/sic-clarity-lot-1-evidence.mjs` vérifie, avant tout jeu :
 
@@ -33,7 +33,7 @@ L'artefact `sic-clarity-lot-1-<SHA>-attempt-<n>` contient les journaux des dépe
 
 Pour chaque action, la preuve conserve la commande, les trois phrases composées, les trois textes hérités, les faits et références capturés avant l'action, le retour acquis, les observations avant/après et les offsets, longueurs et empreintes des lignes natives. Les images du viewer viennent directement de ces observations.
 
-L'extraction ne confond pas le rendu exact d'une clause capturée avec une reconstruction indépendante de chaque producteur. Elle recompose les choix des nouveaux producteurs KLOT et GORI à partir des faits conservés avant commande, puis compare le choix capturé complet, y compris son éventuelle continuation. Les autres familles portent explicitement sourceFactsComposeText=false. Une preuve mécanique ne vaut jamais validation de clarté.
+L'extraction ne confond pas le rendu exact d'une clause capturée avec une reconstruction indépendante de chaque producteur. Elle recompose les choix de KLOT/GORI ainsi que `surfaceCopyChoice`, `surfaceChoiceRationale`, `cavityAccessChoice`, `lightRouteChoice` et `survivalChoiceRationale` à partir des faits conservés avant commande, puis compare le choix capturé complet, y compris son éventuelle continuation. Le nom de la fonction recomposée est conservé dans `sourceRecompositionProducer`. Les autres familles portent explicitement sourceFactsComposeText=false. Une preuve mécanique ne vaut jamais validation de clarté.
 
 Chaque fiche `*-comparisons.pending.json` a une entrée indépendante pour Why, Check et Observed. Toutes commencent avec le verdict `pending`. Il faut lire le parcours dans l'ordre, nommer le fait décisif et comparer la phrase à l'héritage sur cette même action. Aucune représentante de famille ne valide automatiquement ses voisines.
 

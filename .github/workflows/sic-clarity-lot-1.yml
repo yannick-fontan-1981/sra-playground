@@ -31,7 +31,7 @@ jobs:
           node scripts/prepare-python.mjs > "$RUNNER_TEMP/sic-clarity-lot-1/runtime.log" 2>&1
       - name: Freeze request, source and unchanged F budgets
         run: node scripts/sic-clarity-lot-1-evidence.mjs prepare "$RUNNER_TEMP/sic-clarity-lot-1/manifest.json"
-      - name: Verify the two changed producers
+      - name: Verify the requested producers
         run: node scripts/sic-clarity-lot-1-evidence.mjs verify-code "$RUNNER_TEMP/sic-clarity-lot-1/manifest.json" "$RUNNER_TEMP/sic-clarity-lot-1/validation"
       - name: Replay requested games serially from L1 and extract evidence
         run: node scripts/sic-clarity-lot-1-evidence.mjs replay "$RUNNER_TEMP/sic-clarity-lot-1/manifest.json" "$RUNNER_TEMP/sic-clarity-lot-1/native"

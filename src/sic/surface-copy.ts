@@ -1,4 +1,4 @@
-import { surfaceCopyChoice } from './choice-visual-rationales.ts';
+import { surfaceCopyChoice } from './choice-surface-copy-rationale.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { advanceSurfacePose, makeSurfaceMasks, measureSurfaceLayout, observeSurface, paintSurface, surfaceAttachment, surfaceCrop, surfaceProgram,
   type SurfaceMeaning, type SurfaceMotion, type SurfaceState } from '../logos-engine/v6-surface-program.ts';
@@ -273,9 +273,12 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
       const explanations = [explainSurfaceStroke(route[0]!, goal, footprint, color, palette, agreed, experiment)];
       const choiceReasons = [surfaceCopyChoice({ phase: swatch ? 'swatch' : stamp ? 'stamp' : 'control', color, active: hue,
         pose, desired: want, models: models.length, agreed, gain: best?.gain ?? null, variants: best?.variants ?? null,
-        alternative: alternative ? { gain: alternative.gain, variants: alternative.variants } : null,
+        alternative: alternative ? { command: alternative.command, gain: alternative.gain, variants: alternative.variants } : null,
         beforeMismatch: incorrect(grid, goal), afterMismatch: expected ? incorrect(expected[2], goal) : null,
-        attachment: !!stamp, commandsCompared: rankedControls.length, remainingStrokes: path.length }, evidence)];
+        attachment: !!stamp, commandsCompared: rankedControls.length, remainingStrokes: path.length,
+        command, current, expected, predictions: best && !swatch && !stamp ? best.predictions : expected ? [expected] : [],
+        goal, referenceBox: scene.ref, workBox: scene.work, swatchBox: swatch ? scene.swatches[color]! : null,
+        attachmentBox: attachmentBox as NativeBox | null, initialObservation: !prior }, evidence)];
       if (!swatch && !stamp && expected && agreed) {
         const tried = [...local.tried, attempt];
         let projected = expected;
@@ -292,9 +295,12 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
           explanations.push(explainSurfaceStroke(leg, goal, step[0], step[1], palette, true));
           choiceReasons.push(surfaceCopyChoice({ phase: 'control', color: step[1], active: projected[1], pose: projected[0],
             desired: step[0], models: models.length, agreed: true, gain: next.gain, variants: next.variants,
-            alternative: other ? { gain: other.gain, variants: other.variants } : null,
+            alternative: other ? { command: other.command, gain: other.gain, variants: other.variants } : null,
             beforeMismatch: incorrect(projected[2], goal), afterMismatch: incorrect(next.expected[2], goal),
-            attachment: false, commandsCompared: nextRanked.length, remainingStrokes: nextPath!.length }, evidence));
+            attachment: false, commandsCompared: nextRanked.length, remainingStrokes: nextPath!.length,
+            command: next.command, current: projected, expected: next.expected, predictions: next.predictions,
+            goal, referenceBox: scene.ref, workBox: scene.work, swatchBox: null, attachmentBox: null,
+            initialObservation: false }, evidence));
           projected = next.expected;
           tried.push(next.attempt);
           visited.add(key(projected));

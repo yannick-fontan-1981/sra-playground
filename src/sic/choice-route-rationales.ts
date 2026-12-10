@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, compareTerms, count, input, noun, pair, reference, relate, site, type Clause } from './reasoning-english.ts';
+import { action, check, compareTerms, count, input, noun, pair, reference, relate, sentences, site, type Clause } from './reasoning-english.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 
 const all = (clauses: readonly Clause[]): Clause => clauses.slice(1).reduce((a, b) => relate('and', a, b), clauses[0]!);
@@ -407,6 +407,104 @@ export function surfaceChoiceRationale(facts: SurfaceChoiceFacts, evidence: read
     if (facts.probeChoice?.reversals && !facts.preferred) clause = relate('and', clause, action('count', { subject: noun('crossing', { modifier: 'return' }), object: count('move', 4, undefined, 'additional') }));
     if ((facts.probeChoice?.tied ?? 0) > 1) clause = relate('and', clause, action('rank', { subject: noun('crossing', { modifier: 'selected' }), state: 'first',
       destination: { preposition: 'among', term: count('route', facts.probeChoice!.tied, undefined, 'equal') }, instrument: noun('order', { of: noun('search') }) }));
+  }
+  // The route and map below are the very objects consumed by this family's
+  // selector. Describing its prefix must not rerun a search or inspect its return.
+  const object = (value: unknown): Record<string, any> | undefined => value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, any> : undefined;
+  const point = (value: unknown): value is NativePoint => Array.isArray(value) && value.length === 2 && value.every(Number.isSafeInteger);
+  const address = (value: unknown): { floor: string; cell: NativePoint } | undefined => {
+    const row = object(value); return typeof row?.floor === 'string' && point(row.cell) ? { floor: row.floor, cell: row.cell } : undefined;
+  };
+  const model = object(facts.model);
+  if (facts.kind === 'initial' && point(facts.from) && point(facts.expected) && point(facts.target)
+    && Array.isArray(facts.route)) {
+    const index = facts.route.length - facts.remaining, step = object(facts.route[index]);
+    const direction = Array.isArray(step?.direction) && typeof step.direction[0] === 'string' ? command(step.direction[0]) : undefined;
+    if (direction) {
+      const piece = noun('piece', { location: pixel(facts.from), ...(typeof model?.actor?.color === 'number' ? { ink: model.actor.color } : {}) });
+      const destination = noun('destination', { modifier: facts.targetVisible ? 'visible' : 'remembered', location: pixel(facts.target) });
+      const opening = noun('opening', { location: pixel(facts.expected) });
+      const selected: Clause[] = [];
+      if (facts.contact) selected.push(action('occupy', { subject: destination, object: noun('cell', { modifier: 'adjacent' }) }),
+        action('test', { subject: direction, object: noun('contact', { with: destination }), purpose: check(action('complete', { subject: noun('contact'), object: noun('level') })) }));
+      else if (facts.gate) {
+        selected.push(facts.targetVisible
+          ? sentences(action('compare', { subject: noun('selection'), object: noun('opening', { modifier: 'adjacent', plural: true }) }),
+            action('minimize', { subject: opening, object: noun('distance'), destination: { preposition: 'to', term: destination } }))
+          : facts.nearRememberedTarget
+            ? action('border', { subject: opening, object: destination })
+            : action('have', { subject: opening, object: noun('approach', { modifier: 'reachable' }) }),
+          action('test', { subject: direction, object: opening, purpose: action('identify', { object: noun('surface', { modifier: 'next' }) }) }),
+          action('reach', { subject: noun('route'), object: destination, tense: 'must' }));
+      } else if (facts.floor) {
+        const next = facts.route.slice(index).map(object).find(leg => point(leg?.at)
+          && Array.isArray(model?.gates) && model.gates.some((gate: unknown) => point(gate) && gate.every((v, i) => v === leg!.at[i])));
+        selected.push(action('follow', { subject: direction, object: noun('cell', { modifier: 'visible', plural: true }),
+          purpose: action('approach', { object: next ? noun('opening', { location: pixel(next.at) }) : noun('opening', { modifier: 'next' }) }) }),
+          action('stay', { subject: piece, tense: 'should', destination: { preposition: 'on', term: noun('surface', { modifier: 'current' }) } }));
+      } else selected.push(check(action('enter', { subject: direction, object: noun('cell', { modifier: 'unmapped', location: pixel(facts.expected) }) })));
+      const expected = sentences(check(action('reach', { subject: piece, object: pixel(facts.expected) })),
+        ...(facts.gate ? [action('compare', { object: pair(noun('surface'), noun('position', { of: noun('piece') })), destination: { preposition: 'after', term: noun('crossing') } })] : []),
+        ...(facts.contact ? [check(action('be', { subject: noun('level'), state: 'complete' }))] : []));
+      return choiceRationale(criterion, sentences(...selected), { ...facts }, evidence, { expected,
+        goal: check(action('reach', { subject: piece, object: destination })) });
+    }
+  }
+  const from = address(facts.from), expectedAddress = address(facts.expected), route = object(facts.route);
+  if (from && route && Array.isArray(route.steps) && Number.isSafeInteger(route.length)) {
+    const index = route.length - facts.remaining, current = object(route.steps[index]), focus = address(current?.focus);
+    if (Number.isSafeInteger(index) && index >= 0 && current && focus && [0, 1, 2, 3].includes(current.direction)) {
+      const direction = input(current.direction + 1), piece = noun('piece', { modifier: 'controlled', location: cell(from.cell) });
+      const futureIndex = route.steps.findIndex((leg: any, i: number) => i >= index && leg.kind !== 'move');
+      const openingStep = object(futureIndex >= 0 ? route.steps[futureIndex] : facts.probe), openingAddress = address(openingStep?.focus);
+      const opening = openingAddress ? noun('opening', { modifier: openingStep?.kind === 'linked' ? 'known' : 'untested', location: cell(openingAddress.cell) }) : undefined;
+      const selected: Clause[] = [];
+      const mapGoal = expectedAddress && point(model?.floors?.[expectedAddress.floor]?.goal) ? model!.floors[expectedAddress.floor].goal as NativePoint : undefined;
+      const destination = mapGoal ? noun('destination', { location: cell(mapGoal) }) : noun('destination');
+      if (facts.kind === 'linked' && expectedAddress) {
+        selected.push(action('confirm', { subject: noun('crossing', { modifier: 'earlier' }), object: noun('arrival', { location: cell(expectedAddress.cell) }), tense: 'past' }),
+          action('use', { subject: direction, object: noun('opening', { location: cell(focus.cell) }), purpose: action('follow', { object: noun('route', { modifier: 'mapped', of: facts.goal && !facts.probe ? destination : noun('crossing', { modifier: 'next' }) }) }) }));
+      } else if (opening) {
+        if (facts.kind === 'probe') selected.push(action('have', { subject: opening, object: noun('arrival', { article: 'a', modifier: 'unmeasured' }) }),
+          action('test', { subject: direction, object: noun('crossing', { location: cell(openingAddress!.cell) }), purpose: action('identify', { object: noun('surface', { modifier: 'next' }) }) }));
+        else {
+          selected.push(action('prepare', { subject: direction, object: noun('crossing', { location: cell(openingAddress!.cell) }) }));
+          if (futureIndex >= index) selected.push(action('require', { subject: noun('route'), object: count('move', futureIndex - index, undefined, 'preparatory'), destination: { preposition: 'before', term: noun('crossing') } }));
+          selected.push(action('stay', { subject: piece, tense: 'should', destination: { preposition: 'on', term: noun('surface', { modifier: 'current' }) } }));
+        }
+      } else if (facts.goal) selected.push(action('reach', { subject: noun('route', { modifier: 'shortest' }), object: destination, extent: count('move', facts.remaining, undefined, 'remaining') }),
+        action('stay', { subject: piece, tense: 'should', destination: { preposition: 'on', term: noun('surface', { modifier: 'current' }) } }));
+      else selected.push(clause);
+
+      const contextOpening = address(object(facts.probe)?.focus);
+      if (facts.preferred && contextOpening) {
+        const where = noun('opening', { location: cell(contextOpening.cell) });
+        selected.push(action(facts.preferredContext ? 'continue' : 'end', { subject: noun('floor', { modifier: 'mapped' }), destination: { preposition: facts.preferredContext ? 'beyond' : 'at', term: where } }),
+          relate('or', action('reveal', { subject: noun('crossing', { modifier: 'earlier', plural: true, with: noun('context', { modifier: 'same' }) }), object: noun('exit', { article: 'a', modifier: 'new' }), tense: 'past' }),
+            action('reveal', { object: noun('destination'), tense: 'past' })),
+          action('have', { subject: noun('comparison', { of: count('crossing', facts.probeChoice?.crossings ?? 1, undefined, 'reachable') }), object: count('crossing', facts.probeChoice?.preferred ?? 1, undefined, 'matching') }));
+      } else if (facts.goal && facts.probe) selected.push(action('have', { subject: noun('opening', { location: cell(address(object(facts.probe)?.focus)?.cell ?? focus.cell) }),
+        object: noun('opening', { modifier: 'opposite' }), location: noun('surface', { modifier: 'mapped' }) }),
+        check(action('connect', { subject: noun('crossing'), object: noun('route', { of: destination }) })));
+      if (!facts.goal && facts.probeChoice) {
+        const compared = facts.preferred ? facts.probeChoice.preferred : facts.probeChoice.crossings;
+        if (compared > 1) selected.push(action('minimize', { subject: noun('approach', { modifier: 'selected' }), object: noun(facts.probeChoice.reversals && !facts.preferred ? 'cost' : 'length'),
+          destination: { preposition: 'among', term: count('crossing', compared, undefined, facts.preferred ? 'matching' : 'untested') } }));
+        else if (!facts.preferred) selected.push(action('have', { subject: noun('map'), object: count('crossing', compared, undefined, 'untested') }));
+        if (facts.probeChoice.reversals && !facts.preferred) selected.push(action('count', { subject: noun('crossing', { modifier: 'return' }), object: count('move', 4, undefined, 'additional') }));
+        if (facts.probeChoice.tied > 1) selected.push(action('rank', { subject: noun('order', { of: noun('search') }), object: noun('crossing', { modifier: 'selected' }), state: 'first',
+          destination: { preposition: 'among', term: count('route', facts.probeChoice.tied, undefined, 'equal') } }));
+      }
+      const expected: Clause = expectedAddress
+        ? check(action('reach', { subject: piece, object: cell(expectedAddress.cell), destination: { preposition: 'on', term: noun('surface', { modifier: expectedAddress.floor === from.floor ? 'current' : 'other' }) } }))
+        : sentences(check(action('appear', { subject: piece, destination: { preposition: 'on', term: noun('surface', { article: 'a', modifier: 'different' }) } })),
+          action('compare', { object: pair(noun('position', { of: noun('piece') }), noun('cell', { modifier: 'reachable', plural: true })), destination: { preposition: 'after', term: noun('crossing') } }));
+      const terminal = facts.goal && !facts.probe && facts.remaining === 1 && expectedAddress && mapGoal && mapGoal.every((v, i) => v === expectedAddress.cell[i]);
+      if (terminal) selected.push(action('test', { subject: direction, object: noun('contact', { with: destination }), purpose: check(action('complete', { subject: noun('contact'), object: noun('level') })) }));
+      return choiceRationale(criterion, sentences(...selected), { ...facts }, evidence, { expected: terminal ? sentences(expected, check(action('be', { subject: noun('level'), state: 'complete' }))) : expected,
+        goal: check(action('reach', { subject: piece, object: facts.goal ? destination : opening ?? noun('crossing', { modifier: 'next' }) })) });
+    }
   }
   return choiceRationale(criterion, clause, { ...facts }, evidence);
 }

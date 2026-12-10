@@ -1,29 +1,34 @@
 {
   "schema": "sic.clarity-lot-1-request.v1",
-  "requestId": "priority-series-02-goal-and-gauge-check",
+  "requestId": "series-03-cd82-dc22-etag-preparation-and-contact",
   "branch": "codex/sic-clarity-lot-1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "KLOT",
-    "GORI"
+    "CD82",
+    "DC22",
+    "ETAG"
   ],
   "references": {
     "path": "docs/architecture/sic-replay-reference-levels-20261126.json",
     "sha256": "6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56"
   },
   "unitTests": [
-    "tests/sic-choice-masked-pieces-rationale.test.ts",
-    "tests/sic-choice-animation-contact-rationale.test.ts",
+    "tests/sic-choice-surface-copy-rationale.test.ts",
+    "tests/sic-choice-visual-rationales.test.ts",
+    "tests/sic-choice-surface-rationale.test.ts",
+    "tests/sic-choice-cavity-access-rationale.test.ts",
+    "tests/sic-choice-route-rationales.test.ts",
+    "tests/sic-choice-motion-rationales.test.ts",
     "tests/v6-selected-rigid-native.test.ts"
   ],
-  "scope": "Modified KLOT/GORI only. REGN is unchanged and retains its verified 475de557 receipt. Exact pushed source, one worker, serial L1-to-completion. No full campaign or publication; no automatic admission.",
-  "nextAction": "Read the complete retained actions in order and review Why, Check and Observed separately against the inherited phrase; keep every pending or weaker channel orange.",
+  "scope": "Three lot-owned producer corrections. Read F receipts and sampled reviews before this replay. Capture all current fields, every public before/after frame and the unchanged L1-to-completion trajectory at F budgets. No automatic admission or rating; no full campaign or publication.",
+  "nextAction": "Verify TypeScript, the requested tests, all 18 F trajectory prefixes and full traces. Read CD82 A1-A111, DC22 A1-A630 and ETAG A1-A274 chronologically, comparing Why, Check and Observed separately to their retained inherited text.",
   "printChronologicalReading": true,
   "previousRun": {
-    "id": 48466663429,
-    "sourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+    "id": 48395000648,
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
     "nativeStarted": true,
-    "result": "18/18 levels, 278 actions, all F public trajectory prefixes identical. Replay only KLOT/GORI after human review found producer defects."
+    "result": "Existing F receipts: CD82 6/6 and 111 actions; DC22 6/6 and 630 actions; ETAG 6/6 and 274 actions. The new lot-owned wording has no native receipt yet."
   }
 }
