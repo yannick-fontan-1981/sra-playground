@@ -89,11 +89,11 @@ export function gravityClarityRationale(f: GravityClarityFacts, evidence: readon
     if (s.newSupports.length) clauses.push(action('extend', { subject: noun('change', { modifier: 'projected' }),
       destination: { preposition: 'into', term: noun('cell', { modifier: 'adjacent', plural: true }) }, tense: 'may' }));
     clauses.push(action('clear', { object: tile, purpose: s.newSupports.length
-      ? action('prepare', { object: noun('support', { modifier: 'projected', plural: s.newSupports.length > 1, location: termList(...s.newSupports.map(cell)) }) })
+      ? action('prepare', { object: noun('support', { modifier: 'projected', ...(s.newSupports.length > 1 ? { plural: true as const } : {}), location: termList(...s.newSupports.map(cell)) }) })
       : action('open', { object: noun('passage', { location: cell(s.selected) }) }) }));
     checks.push(check(action('open', { subject: tile })));
     if (s.newSupports.length) checks.push(check(action('appear', { subject: noun('support', {
-      plural: s.newSupports.length > 1, location: termList(...s.newSupports.map(cell)) }) })));
+      ...(s.newSupports.length > 1 ? { plural: true as const } : {}), location: termList(...s.newSupports.map(cell)) }) })));
   } else if (f.edit) {
     clauses.push(action('block', { subject: tile, object: noun('route', { modifier: f.direction < 0 ? 'upward' : 'downward' }) }),
       action('open', { object: tile, purpose: action('prepare', { object: noun('route', { modifier: f.direction < 0 ? 'upward' : 'downward' }) }) }));

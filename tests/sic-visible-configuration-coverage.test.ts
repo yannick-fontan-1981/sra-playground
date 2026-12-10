@@ -54,12 +54,22 @@ test('recalibrate the ordered values of a complete catalogue after its palette c
   const reason = captureChoiceRationale(probe.steps![0]!.resolutionExplanation!.choice,
     { observationRef: before.observation_ref, sequence: 1, level: 2, stepIndex: 0 });
   assert.ok(reason);
-  assert.match(resolutionSentence(reason.clause, [], reason)!, /unvisited cards lack.*1 click.*minimizes.*check whether/i);
+  assert.equal(reason.criterion, 'catalogue_detail.test_new_factor_cycle');
+  assert.match(resolutionSentence(reason.clause, [], reason)!, /1 of 4 cards has a recorded visit.*3 unvisited cards remain.*1 click.*unconfirmed/i);
+  assert.ok(reason.expected);
+  assert.match(resolutionSentence(reason.expected, [], reason)!, /first control.*first swatch.*last swatch.*other controls should keep.*2 of 4 cards/i);
+  assert.equal(reason.facts.fromSwatch, 1);
+  assert.equal(reason.facts.toSwatch, 2);
+  assert.equal((reason.facts.controls as { swatches: unknown[] }[])[0]!.swatches.length, 2);
 
   const second = board(probe.choice.expected, [initial]);
   const after = await observe(second, 2);
   assert.equal((await coverage.after(probe, 0, before, after, first, second)).matched, true);
-  await coverage.record(before, after, probe.actions[0]!, first, second, probe, 0, []);
+  const recorded = await coverage.record(before, after, probe.actions[0]!, first, second, probe, 0, []);
+  assert.ok(recorded.resolutionAnimation);
+  const bounds = recorded.resolutionAnimation.bounds;
+  assert.ok(bounds[0] <= 4 && bounds[1] <= 3 && bounds[2] >= 26 && bounds[3] >= 25,
+    'proof contains both controls, their legend and catalogue cards, not only the clicked control');
   const next = await coverage.propose(after, second, [], 19);
   assert.ok(next);
   assert.deepEqual(next.choice.expected, [3, 12]);

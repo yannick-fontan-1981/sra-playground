@@ -1,9 +1,10 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedSettledRegions, observedTrackedRegions } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { catalogueRecallRationale } from './choice-recalled-rationales.ts';
+import { visibleConfigurationChoiceRationale } from './choice-visible-configuration-rationale.ts';
 
 export const visibleConfigurationCoverageId = 'sic_cover_visible_configurations';
 export const visibleConfigurationStrategies = {
@@ -11,7 +12,7 @@ export const visibleConfigurationStrategies = {
   test_visible_factor_cycle: 'Test the next value of a newly encountered factor',
 } as const;
 
-type Factor = { box: NativeBox; values: number[]; active: number };
+type Factor = { box: NativeBox; values: number[]; active: number; swatches: { box: NativeBox; value: number }[] };
 type Card = { box: NativeBox; values: number[]; border: number };
 type Catalogue = { factors: Factor[]; cards: Card[]; current: number[]; visited: string[] };
 type FactorEvidence = { values: number[]; input: string; ref: string };
@@ -56,8 +57,10 @@ function readFactors(observation: NativeObservation, rows: NativeRows): Factor[]
     const legend = groups(swatches, item => key([item.bbox[1], width(item.bbox)]))
       .filter(group => group.length >= 2 && group.length <= 4 && new Set(group.map(item => item.palette_value)).size === group.length);
     if (legend.length !== 1) return [];
-    const values = legend[0]!.sort((a, z) => a.bbox[0] - z.bbox[0]).map(item => item.palette_value);
-    return values.includes(active) ? [{ box, values, active }] : [];
+    const ordered = legend[0]!.sort((a, z) => a.bbox[0] - z.bbox[0]);
+    const values = ordered.map(item => item.palette_value);
+    const legendSwatches = ordered.map(item => ({ box: item.bbox, value: item.palette_value }));
+    return values.includes(active) ? [{ box, values, active, swatches: legendSwatches }] : [];
   });
   const outer = groups(controls, factor => key(center(factor.box)))
     .map(matches => matches.sort((a, b) => width(b.box) - width(a.box))[0]!);
@@ -154,14 +157,25 @@ function explainCatalogueChoice(scene: Catalogue, choice: Choice, known: boolean
   const clicks = choice.distance === 1 ? 'only one click' : `${choice.distance} clicks`;
   const distance = choice.nearestCards === 1 ? `The nearest unvisited card needs ${clicks}.`
     : `${choice.nearestCards} unvisited cards need ${clicks}. SIC tries the controls from left to right to choose among equally short routes.`;
+  const facts = { visited: scene.visited.length, total: scene.cards.length, distance: choice.distance,
+    ties: choice.nearestCards, factor: choice.factor, from: factor.active, to: choice.expected[choice.factor]!, cycle: factor.values,
+    known, current: scene.current, expected: choice.expected, target: choice.target.values };
   return {
-    choice: catalogueRecallRationale({ visited: scene.visited.length, total: scene.cards.length, distance: choice.distance,
-      ties: choice.nearestCards, factor: choice.factor, from: factor.active, to: choice.expected[choice.factor]!, cycle: factor.values,
-      known, current: scene.current, expected: choice.expected, target: choice.target.values }, evidence),
+    choice: visibleConfigurationChoiceRationale({ ...facts, controls: scene.factors, cards: scene.cards,
+      visitedKeys: scene.visited }, evidence) ?? catalogueRecallRationale(facts, evidence),
+    boardFocus: catalogueFocus(scene, choice),
     why: `${scene.visited.length} of ${scene.cards.length} cards are marked as visited, leaving ${unseen}. ${distance}${known ? '' : ' This control’s cycle has yet to be verified here.'}`,
     expected: `Control ${choice.factor + 1} should change from swatch ${from} to ${to}, leaving the other controls at their current values. ${choice.distance === 1
       ? 'The new combination’s card should join the visited set.' : 'This step reuses a card already marked as visited.'}`,
   };
+}
+
+function catalogueFocus(scene: Catalogue, choice: Choice) {
+  return [
+    ...scene.factors.map((factor, index) => ({ label: index === choice.factor ? 'Selected control' : 'Other control', box: factor.box })),
+    ...scene.factors[choice.factor]!.swatches.map(swatch => ({ label: 'Displayed cycle swatch', box: swatch.box })),
+    ...scene.cards.map(card => ({ label: key(card.values) === key(choice.target.values) ? 'Unvisited target card' : 'Catalogue card', box: card.box })),
+  ];
 }
 
 function catalogueReturn(scene: Catalogue, next: Catalogue, choice: Choice) {
@@ -313,7 +327,13 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
       if (before.level_epoch === after.level_epoch) {
         const next = readCatalogue(after, second, witness?.visitedBorder);
         if (!next || !verifyChange(proposal.current, next, proposal.choice.expected)) stopped = before.level_epoch;
-        else return completion ?? { events: [], reviewEvidence: catalogueReturn(proposal.current, next, proposal.choice) };
+        else {
+          if (completion) return completion;
+          const focus = catalogueFocus(proposal.current, proposal.choice);
+          const animation = observedTrackedRegions(frames ?? [], second, focus) ?? observedSettledRegions(first, second, focus);
+          return { events: [], reviewEvidence: catalogueReturn(proposal.current, next, proposal.choice),
+            ...(animation ? { resolutionAnimation: animation } : {}) };
+        }
       }
       return completion ?? { events: [] };
     },

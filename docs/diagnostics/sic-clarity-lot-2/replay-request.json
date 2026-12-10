@@ -12,9 +12,11 @@
   "parallelWorkers": 1,
   "reviewedSourceSha": "874aeb063c4f63bbbe7b9abf35fe207809b4cccb",
   "previousRun": {
-    "sourceSha": "874aeb063c4f63bbbe7b9abf35fe207809b4cccb",
-    "runId": 48468246045,
-    "conclusion": "success"
+    "sourceSha": "ef17f7a67381dd6e271e963dfa2c1ed0a900016a",
+    "runId": 48474417311,
+    "conclusion": "failed_before_replay",
+    "reason": "Two plural property types fixed; latest module passes targeted typecheck and all 17 BP35 tests."
   },
-  "notes": "Replay corrected producers after all 700 actions were read. AR25 observed selection and newly revealed targets plus physical proof; BP35 uncertainty, persistent witnesses, located route and stationary inversion checks; CATL consecutive color groups. No admission inferred."
+  "notes": "Replay corrected producers after all 700 actions were read. AR25 observed selection and newly revealed targets plus physical proof; BP35 uncertainty, persistent witnesses, located route and stationary inversion checks; CATL consecutive color groups. No admission inferred.",
+  "revision": 2
 }

@@ -152,3 +152,13 @@ Prochaine action exacte : recevoir les correctifs groupés AR25/BP35, compléter
 - CGWL : préparation étendue aux dépôts séquentiels A31/A46/A64 ; l'ancien site d'attente n'est plus utilisé pour localiser un objet tenu. Les mouvements avant traversée conservent le transfert prévu de l'autre côté. Dix contre-exemples locaux passent, aucun nouveau rejeu CGWL crédité.
 
 La demande de ce commit rejoue **uniquement AR25, BP35 et CATL**, depuis L1, un worker et budgets d'origine. Prochaine action exacte : lire la conclusion/artefact du run de ce SHA ; vérifier 23niveaux/700actions et tracesF, puis revue différentielle. Après ce résultat, lancer CGWL/COLM/COMB/CONN lorsque les deux producteurs restants sont prêts. Les tests des préparations CGWL/CWSE/MEMO/SEQN sont ajoutés au contrôle de types du checkout complet, sans crédit de réussite native pour ces jeux.
+
+
+## Contrôle de types du gel corrigé et reprise ciblée
+
+- Gel `ef17f7a67381dd6e271e963dfa2c1ed0a900016a`, run `48474417311`, job `148906342719` : **échec avant tout rejeu**, deux champs `plural` du producteur BP35 utilisaient un booléen alors que la grammaire attend `true` ou une absence. Artefact `16367023712`, digest `sha256:859601d4408f3b54c89d6b8458e683941b01a4aa282a2556385a88edba504792`.
+- Le module corrigé conserve le texte singulier/pluriel, sans changer les17tests ; typecheck ciblé et tests réussis sur sa dernière version. La demande de ce commit relance seulement AR25/BP35/CATL après ce contrôle préalable échoué.
+- Delta R11L046 publié :97textes identiques,97jeux de faits équivalents après normalisation de session,97plateaux identiques ;90crops corrigés et7inchangés. Neuf paires réellement inspectées. Note **3,5/5 sur046**, seul axe preuves amélioré ; note3,2 sur5c conservée. Aucun verdict texte ni admission changé.
+- COMB et CONN préparés et sauvegardés. COMB distingue26cartes visitées sur27 et l'unique carte restante, montre contrôle/échantillons, décrit Check et conserve l'incertitude du cycle. CONN fournit un Check pour les32placements, situe les pièces de la ligne et distingue blocage local/réponse adverse. Leurs nouveaux rejeux restent à faire ; notesF inchangées. Trois testsCONN + typecheck ciblé réussis, sept testsCOMB nouveaux plus couverture existante à exécuter en CI.
+
+Prochaine action exacte : lire le run du présent commit avant relance. Après son succès, revoir seulement les deltas AR25/BP35/CATL. Recevoir COLM puis lancer CGWL/COLM/COMB/CONN ; producteurs CGWL/COMB/CONN sont déjà sauvegardés.

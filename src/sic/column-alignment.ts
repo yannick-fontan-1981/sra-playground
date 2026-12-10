@@ -2,7 +2,7 @@ import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-nat
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseLineDrop, landing, lineAt, lineCompletionScore, type DropChoice, type LineCell } from './column-alignment-plan.ts';
-import { columnChoiceRationale } from './choice-family-rationales.ts';
+import { columnClarityChoice } from './choice-column-clarity.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
@@ -228,7 +228,7 @@ export function createSicColumnAlignment(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: columnAlignmentId, memory, cells, choice, needId: need.id, actions,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: binding, expected_after: target, resolutionExplanation: {
-          ...resolutionExplanation, choice: columnChoiceRationale(choice, memory.minimum, evidence),
+          ...resolutionExplanation, choice: columnClarityChoice(choice, memory.minimum, memory.colors, evidence),
         } }],
         sicSituationCard: { strategy, need: 'Complete a supported line while defending against the opponent',
           mode, situation: reason, evidence, agenda: nav.entries, triggerCard: nav.card,
