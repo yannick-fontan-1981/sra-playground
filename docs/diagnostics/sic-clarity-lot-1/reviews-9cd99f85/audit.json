@@ -1,0 +1,33 @@
+{
+  "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+  "runId": 48573161532,
+  "results": [
+    {
+      "game": "SP80",
+      "actions": 110,
+      "fields": 330,
+      "triplets": 0,
+      "counts": {
+        "reason": {
+          "approved": 53,
+          "rejected": 57,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 84,
+          "rejected": 26,
+          "pending": 0
+        },
+        "result": {
+          "approved": 0,
+          "rejected": 110,
+          "pending": 0
+        }
+      },
+      "reviewSha256": "889629eff6650ecc3dadcf83bc580229924556f16795d5cebca11cd591c500b9",
+      "proofSha256": "158ce3259f6921c162ff72eaab4a6bf5c849b3c129ed5d354925e100f438cae8",
+      "viewerSha256": "3dfcc90e2a9518a82d236d3b979739112345b9d823a05b0c4f7f0595b5b00551"
+    }
+  ],
+  "scope": "Verified correspondence of the separate decisions, evidence locations, native texts and installed viewer data. No browser run or new admission."
+}

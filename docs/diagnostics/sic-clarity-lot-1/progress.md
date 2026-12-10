@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## 10 décembre 2026 · Série 07, SP80
+
+Branche `codex/sic-clarity-lot-1`, reprise vérifiée sur `1815b2d2f92afdbfcd0662cadecf4dd9559d5af3`. La PR #319 sur `main` `8ba33093` a intégré un gel antérieur du lot, à `d81f95b7`. Aucun transfert automatique. [SP80](reviews-9cd99f85/SP80-review-9cd99f85.md), source `9cd99f85`, run 48573161532, 110 commandes et 330 verdicts. 53 Why et 84 Check blancs, 193 orange, note 3,5/5. Installé et audité. Le contrôle des deux modes reste à faire. Les 109 raccords et les 46 continuations concordent. Conserver les 12 contrôles de 03–06. Poursuivre avec SS03 depuis A1 jusqu’à la libération du premier appui à A343 puis l’arrivée à A491.
+
 ## Séries 03 à 06 vérifiées le 10 décembre 2026
 
 Branche `codex/sic-clarity-lot-1`. La tête de reprise `14c40c51863719234489e9920c8a83a3134d1849` contenait déjà les douze revues demandées. La [contre-lecture par jeu](cross-check-03-06/README.md) confirme les verdicts, sans promotion ni retrait. **924 champs blancs sur 6 342** dans le viewer du lot. Les 5 418 autres restent en orange. Aucun triplet entièrement blanc. Les notes de F, le registre commun et le site restent inchangés.

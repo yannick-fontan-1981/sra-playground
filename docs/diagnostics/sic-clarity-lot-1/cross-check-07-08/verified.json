@@ -1,0 +1,44 @@
+[
+  {
+    "game": "SP80",
+    "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+    "levels": 6,
+    "actions": 110,
+    "operations": 110,
+    "publicHashes": 220,
+    "joins": 109,
+    "refs": 3238,
+    "continuations": 46,
+    "mechanical": [
+      34,
+      34
+    ],
+    "extra": [
+      5,
+      7,
+      15,
+      30,
+      38,
+      49,
+      55,
+      68,
+      74,
+      76,
+      80,
+      81,
+      82,
+      83,
+      93,
+      94,
+      100,
+      109,
+      110
+    ],
+    "coverage": [
+      41,
+      41
+    ],
+    "missing": [],
+    "score": 5
+  }
+]
