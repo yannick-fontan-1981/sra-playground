@@ -130,11 +130,12 @@ function timedChoice(f: Facts, scene: Scene, evidence: readonly string[], proof:
   if (previous) {
     if (previous.ref !== editRef || !previous.changes.length || previous.changes.some(change =>
       !gates.some(g => same(g.point, change.point) && g.open === change.open))) return;
-    if (previous.changes.length === 1) {
-      const gate = previous.changes[0]!;
-      why.push(action(gate.open ? 'open' : 'close', { subject: noun('click', { modifier: 'earlier',
-        evidenceActionRef: previous.ref }), object: passage(gate.point), tense: 'past' }));
-    }
+    if (previous.changes.length > 2 || new Set(previous.changes.map(c => String(c.point))).size !== previous.changes.length) return;
+    const observed = (g: Gate, first: boolean) => action(g.open ? 'open' : 'close', {
+      subject: first ? noun('click', { modifier: 'earlier', evidenceActionRef: previous.ref }) : undefined,
+      object: passage(g.point), tense: 'past' });
+    const [a, b] = previous.changes;
+    why.push(b ? relate('and', observed(a!, true), observed(b, false)) : observed(a!, true));
   }
   const models = count('model', matches, orders, 'compatible');
   const motion: Term[] = [];
@@ -152,7 +153,7 @@ function timedChoice(f: Facts, scene: Scene, evidence: readonly string[], proof:
   why.push(action('predict', { subject: models, object: noun('arrival', { article: 'a', modifier: 'shared', location: reference('step', step) }),
     ...(edit ? { destination: { preposition: 'after' as const, term: count('change', plan.length) } }
       : { instrument: noun('setting', { modifier: 'current', plural: true }) }) }));
-  if (motion.length) why.push(action('include', { subject: noun('motion', { modifier: 'predicted' }), object: termList(...motion) }));
+  if (motion.length && (!previous || !edit)) why.push(action('include', { subject: noun('motion', { modifier: 'predicted' }), object: termList(...motion) }));
   if (!edit) {
     const goal = action('use', { object: input(5), purpose: action('test', { object: noun('prediction'),
       destination: { preposition: 'without', term: noun('change', { article: undefined, modifier: 'additional', plural: true }) } }) });
@@ -166,11 +167,18 @@ function timedChoice(f: Facts, scene: Scene, evidence: readonly string[], proof:
   const effect = (g: Gate) => action(g.open ? 'close' : 'open', { subject: passage(g.point) });
   const [first, second] = projected;
   const change = second ? relate('and', effect(first!), effect(second)) : effect(first!);
-  const goal = action('test', { object: noun('change', { modifier: 'next' }),
+  const others = options.filter(o => o.first !== String(edit));
+  const tie = others.filter(o => o.matches === matches);
+  if (tie.length === 1 && tie[0]!.edits > plan.length) {
+    why.push(action('need', { subject: noun('plan', { article: 'a', modifier: 'tied' }),
+      object: count('change', tie[0]!.edits), destination: { preposition: 'for', term: noun('support', { modifier: 'same' }) } }));
+  } else if (!previous) {
+    why.push(action('find', { subject: noun('search'), object: noun('support', { modifier: 'most' }), tense: 'past',
+      instrument: noun('change', { plural: true, modifier: 'fewest' }) }));
+  }
+  const goal = action(first!.open ? 'close' : 'open', { object: passage(edit),
     purpose: action('synchronize', { object: pieces(scene), location: receiver(scene) }) });
-  why.push(action('find', { subject: noun('search'), object: noun('support', { modifier: 'most' }), tense: 'past',
-    instrument: noun('change', { plural: true, modifier: 'fewest' }) }),
-  action('begin', { subject: noun('plan', { article: 'this' }), instrument: noun('click', { article: 'a', location: at(edit) }) }));
+  why.push(goal);
   const expected = check(relate('while', change, action('stay', { subject: pieces(scene),
     location: termList(...scene.actors.map(([, x, y]) => at([x, y]))) })));
   return choiceRationale('shared-arrival.prepare-timing', sentences(...why, goal), { ...f, scene, proof }, evidence, { goal, expected });

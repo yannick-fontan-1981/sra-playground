@@ -4,7 +4,7 @@
 
 SMLP seul, source **`4d16327db5508217552d2a59dbca68219190baf4`**, [run 48572394877](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48572394877), artefact `16418700838`. Les six niveaux et les 59 actions retrouvent la trace F et les images de 05. Les 21 Check auparavant absents sont composés. La reconstitution sur les images confirme les 20 clics, dont les doubles bascules A42, A48 et A56. À A37, huit des douze ordres prévoient une arrivée commune au pas 18. Aucun réglage testé ne fait mieux. La couverture mécanique des champs est distincte de leur admission.
 
-**Prochaine action exacte — série 06.** Vérifier les reçus du présent gel sur SS05, STCK et SU15 avant toute relance. Reprendre les 55, 52 et 35 actions de [la sélection](replay-request.json) dans l’ordre et relier chaque champ à sa preuve. Finaliser les verdicts SMLP de 05b. Les 58 propositions réservées à l’intégration restent intactes.
+**Prochaine action exacte — vérifier les séries 06 et 05c.** Récupérer le [run 48573279281](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573279281) gelé sur `8618ee8cb0427c2986d7b9effb312e741e1f1416`. La sélection de ce gel contient 55 actions SS05, 52 STCK et 35 SU15. Le contrôle local de continuité SS05 passe sur huit niveaux. Relire les trois jeux après vérification des reçus. Le présent gel 05c demande un dernier passage SMLP seul. Vérifier la reprise des deux changements de A42, A48 et A56 dans les Why suivants et les départages aux A36, A43, A57 et A58. Conserver A37 et les autres champs inchangés. Les 58 propositions réservées à l’intégration restent intactes.
 
 ## Série 05 du 10 décembre 2026
 

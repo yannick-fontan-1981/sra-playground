@@ -114,7 +114,7 @@ function interpret(f: Facts, s: Scene, p: TimingProof) {
 test('a measured timing comparison identifies the passage, remaining edits and fixed pieces', () => {
   const [why, check] = interpret(selection, gate, gates);
   assert.match(why, /No compatible model predicts a shared arrival.*8 of 12 compatible models predict a shared arrival at step 24 after 2 changes/);
-  assert.match(why, /click at pixel \(9, 8\).*synchronize all 5 pieces at the receiver at pixel \(13, 16\)/);
+  assert.match(why, /Close the passage at pixel \(9, 8\).*synchronize all 5 pieces at the receiver at pixel \(13, 16\)/);
   assert.match(check, /passage at pixel \(9, 8\) closes while all 5 pieces stay at pixel \(2, 4\).*pixel \(6, 3\)/);
   const both = { ...gates, plan: [{ point: [8, 7], toggles: [[15, 7], [8, 7]] }, gates.plan[1]!] } as const;
   assert.match(interpret(selection, gate, both)[1], /\(9, 8\) closes and the passage at pixel \(16, 8\) closes/);
@@ -145,4 +145,17 @@ test('launch with partial support only when the latest change is established and
     { ...p, options: p.options.slice(1) }]) {
     assert.deepEqual(sharedArrivalStepChoice(f, refs, timed, altered), sharedArrivalChoice(f, refs));
   }
+});
+
+test('one confirmed click can open one passage and close another before the remaining choice', () => {
+  const changes = [gates.gates[1]!, gates.gates[2]!];
+  const p = { ...gates, previous: { ref: observationRef, changes },
+    options: [gates.options[0]!, { first: '11,7', matches: 8, edits: 3 }] };
+  const scene = { ...gate, editRef: observationRef, launchRef: measured };
+  const [why] = interpret(selection, scene, p);
+  assert.match(why, /Action 9 closed the passage at pixel \(12, 8\) and opened the passage at pixel \(16, 8\)/);
+  assert.match(why, /after 2 changes.*3 changes for the same support.*Close the passage at pixel \(9, 8\)/);
+  assert.doesNotMatch(why, /predicted motion includes|plan begins|fewest changes/);
+  const duplicate = { ...p, previous: { ref: observationRef, changes: [changes[0]!, changes[0]!] } };
+  assert.deepEqual(sharedArrivalStepChoice(selection, refs, scene, duplicate), sharedArrivalChoice(selection, refs));
 });
