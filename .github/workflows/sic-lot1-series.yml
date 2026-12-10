@@ -1,0 +1,46 @@
+name: SIC lot 1 native series
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-2/series.json]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        series: [preparation, contact]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SERIES: ${{ matrix.series }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Freeze commands, limits and source for this runner
+        run: |
+          out="$RUNNER_TEMP/lot1"
+          mkdir -p "$out"
+          npm ci > "$out/npm.log" 2>&1
+          node scripts/prepare-python.mjs > "$out/assets.log" 2>&1
+          node scripts/sic-clarity-lot-1-evidence.mjs prepare "$out/manifest.json"
+          node scripts/sic-clarity-lot-1-evidence.mjs verify-code "$out/manifest.json" "$out/tests"
+          tail -10 "$out/tests/targeted-tests.log"
+      - name: Serial replay with one worker and chronological comparison
+        run: |
+          out="$RUNNER_TEMP/lot1"
+          node scripts/sic-clarity-lot-1-evidence.mjs replay "$out/manifest.json" "$out/native" > "$out/replay.log" 2>&1 || { tail -35 "$out/replay.log" | cut -c1-400; tail -12 "$out/native/native.log" | cut -c1-400; exit 1; }
+          node scripts/sic-lot1-delta.mjs "$out/native"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot1-${{ matrix.series }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lot1/
+          if-no-files-found: error
+          retention-days: 90

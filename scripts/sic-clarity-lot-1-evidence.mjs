@@ -40,7 +40,8 @@ import { connectedMaterialChoice } from '../src/sic/choice-connected-material-ra
 import { resolutionSentence, resultClauses } from '../src/sic/resolution-language-en.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const requestPath = 'docs/diagnostics/sic-clarity-lot-1/replay-request.json';
+const requestPath = process.env.SERIES ? 'docs/diagnostics/sic-clarity-lot-1/campaign-2/series.json'
+  : 'docs/diagnostics/sic-clarity-lot-1/replay-request.json';
 const baselineDirectory = 'docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts';
 const allowed = new Set(['KLOT','GORI','REGN','CD82','DC22','ETAG','EVAS','FITE','FUIT','G50T','GIGO','HOLE','ISOS','KEYD','SB26','SP80','SS03','SS04','SWCH','THER','TU93']);
 const channels = ['reason', 'expectation', 'result'];
@@ -66,7 +67,7 @@ const sourcePaths = ['src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pie
   'src/sic/choice-pull-circuit-rationale.ts', 'src/sic/observed-exchange.ts',
   'src/sic/choice-bound-exchange-rationale.ts',
   'src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-language-en.ts',
-  'src/sic/measure-choice-return.ts', 'src/sic/resolution-summary.ts', 'src/sic/directional-return.ts',
+  'src/sic/choice-material-step.ts', 'src/sic/measure-choice-return.ts', 'src/sic/resolution-summary.ts', 'src/sic/directional-return.ts',
   ...['index','branch-return','pull-return','exchange-return','contact-return','quota-return','encounter-return']
     .map(name => 'src/sic/physical-returns/' + name + '.ts'),
   'src/sic/resolution-reasoning.ts', 'src/sic/native-resolution.ts', 'src/sic/recovery-return.ts',
@@ -142,7 +143,8 @@ function verifySource(manifest) {
 }
 function prepare(output) {
   clean();
-  const request = json(join(root, requestPath));
+  const file = json(join(root, requestPath));
+  const request = process.env.SERIES ? { ...file, games: file.groups[process.env.SERIES] } : file;
   assert.equal(request.schema, 'sic.clarity-lot-1-request.v1');
   assert.equal(request.branch, 'codex/sic-clarity-lot-1');
   assert.equal(request.baseSha, '966661d1a2537918c5bb9be20f980efafdabd2ef');

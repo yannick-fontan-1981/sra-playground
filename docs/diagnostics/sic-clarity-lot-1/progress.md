@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Gel des deux premières séries
+
+Sur `0ec1a27a`, [typage, 17 tests du catalogue et 73 tests des lecteurs et choix](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48631292452) réussis. La matrice distingue la préparation et les contacts sur deux runners. Chaque série rejoue son parcours depuis L1. Les écarts avec la première campagne sont liés à la commande, aux images, à la clause et aux preuves. Les 1 495 opérations de ces six jeux sont à vérifier avant tout changement de couleur.
+
 ## 10 décembre · Campagne 2 · Mesures et choix
 
 [17 tests du catalogue et du reset](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48630432287) réussis sur `dca489b8`. Les six lecteurs de retour sont raccordés à la projection native. La capture associe le choix à la révision suivante et à la progression officielle. Une décision antérieure supplémentaire est recevable pour une case masquée uniquement si les deux observations se raccordent sans récupération. Les comptes de tubes et l’évitement des mobiles sont calculés avant la commande. Aucune admission à cette étape. Prochain contrôle, vérifier les tests du raccordement et les nouveaux candidats sur les parcours complets.
