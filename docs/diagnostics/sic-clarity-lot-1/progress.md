@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Comparaisons expérimentales sur archives
+
+Dernier SHA vérifié `fe9502f671841e445fd9a81677bd69f93fb0e5b8`. Les [175 comparaisons Observed](../sic-clarity-integration/lot-1-observed/COMPARAISONS.md) réutilisent les reçus des runs 48573161532 et 48574670714. Les lecteurs restituent désormais les pièces immobiles démontrées sur SS03 et SS04, ainsi que le sol découvert à TU93 A194 sur trois observations consécutives. 156 propositions, 19 abstentions, aucun changement de couleur. 36 tests et typage strict local réussis.
+
+Contrôler les Why de THER et TU93 avec les seules données au choix, puis vérifier les reçus de la [continuité 48601308206](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206) avant le bilan final.
+
 ## 10 décembre · Six mesures de retour expérimentales
 
 Dernière tête vérifiée `5340f416ea7621ed3cf1a1a2021cdd84c8d1fd08`. Le [run 48607643323](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607643323) sur `97cfebc77d867c824c8aaff3389f964d943ea73a` confirme l’archive du viewer, les 21 lignes du bilan, le typage strict et les 27 tests des cinq premiers lecteurs. Le [sixième lecteur](../sic-clarity-integration/lot-1-observed/SS04.md) distingue sur les images de SS04 les trois phases d’A130, l’approche d’A363, le contact à A364 et les contrôles à A438 et A442. TypeScript 5.9.3 et 33 tests passent localement sur l’ensemble. Ces formulations hors moteur ne changent aucun verdict.

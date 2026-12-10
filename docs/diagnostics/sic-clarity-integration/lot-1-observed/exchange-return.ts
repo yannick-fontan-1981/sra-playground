@@ -127,6 +127,12 @@ export function exchangeReturn(prior: Prior,before: View,after: View) {
   const actor=noun('piece',{modifier:'controlled'});
   const parts: Clause[]=[action('move',{subject:actor,tense:'past',origin:pixel(from),
     destination:{preposition:pressure?'onto':'to',term:target}})];
+  const stationary=prior.before.pieces.length>0 && prior.before.pieces.every(key=>{
+    const shape=tile(before.frame,key);
+    return shape.length===9 && new Set(shape).size>1 && after.frames.every(frame=>same(tile(frame,key),shape));
+  });
+  if (stationary && !completed) parts.push(action('stay',{subject:noun('piece',{modifier:'movable',plural:true}),
+    manner:'in place',tense:'past'}));
   if (held.length) {
     const controls=held.map(k=>noun('control',{location:pixel(k)}));
     parts.push(action('remain',{subject:held.length>1 ? termList(...controls) : controls[0]!,tense:'past',state:'held'}));
@@ -134,5 +140,5 @@ export function exchangeReturn(prior: Prior,before: View,after: View) {
   for (const change of changes) parts.push(action('show',{subject:reference('frame',change.frameIndex+1),
     object:noun('pattern',{modifier:'new',article:'a',location:pixel(change.key)}),tense:'past'}));
   if (completed) parts.push(action('confirm',{subject:noun('game'),object:such('level completion'),tense:'past'}));
-  return {facts:{from,at,arrived,completed,changes,held,pressure},clause:sentences(...parts)};
+  return {facts:{from,at,arrived,completed,changes,held,pressure,stationary},clause:sentences(...parts)};
 }

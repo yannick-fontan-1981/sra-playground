@@ -27,7 +27,26 @@ function scan(frame: NativeRows, actor: AlternatingActor, prior: Prior) {
   return {at,patrols:positions,guard,patrolPattern:patrols[0]!.histogram,guardPattern:guards[0]?.histogram};
 }
 
-export function encounterReturn(actor: AlternatingActor, prior: Prior, before: Board, after: Board) {
+type Earlier = { start: Board; end: Board };
+function tileInk(frame: NativeRows, [y,x]:Point, size: number) {
+  const values=frame.slice(y,y+size).flatMap(row=>row.slice(x,x+size));
+  if (values.length===size*size && new Set(values).size===1) return values[0];
+}
+
+// Corroborate the earlier contact with two adjacent commands. Compare the
+// revealed footprint with the previously exposed route, independently of the forecast.
+function departure(actor: AlternatingActor, prior: Prior, before: Board, after: Board, index:number, earlier?: Earlier) {
+  if (!earlier || earlier.start.level!==before.level || earlier.end.level!==before.level ||
+      !same(earlier.end.frame,before.frame)) return;
+  const old=scan(earlier.start.frame,actor,prior);
+  if (!old || !old.patrols.some(p=>same(p,prior.at)) || same(old.at,prior.at)) return;
+  const floor=tileInk(before.frame,old.at,actor.size);
+  if (floor===undefined || tileInk(after.frame,prior.at,actor.size)!==floor ||
+      !after.frames.slice(index).every(frame=>tileInk(frame,prior.at,actor.size)===floor)) return;
+  return {at:prior.at, reference:old.at, floor};
+}
+
+export function encounterReturn(actor: AlternatingActor, prior: Prior, before: Board, after: Board, earlier?: Earlier) {
   if (before.level!==after.level || !after.frames.length || actor.size<2 ||
     prior.patrolBody===prior.pursuerBody || [prior.patrolBody,prior.pursuerBody].some(ink=>prior.fixedBodies.includes(ink))) return;
   const start = scan(before.frame,actor,prior), end = scan(after.frame,actor,prior);
@@ -40,7 +59,7 @@ export function encounterReturn(actor: AlternatingActor, prior: Prior, before: B
   let index = after.frames.length;
   while (index && same(scan(after.frames[index-1]!,actor,prior),end)) index--;
   if (index===after.frames.length) return;
-  const facts = {from:start.at, at:end.at, patrols:end.patrols, guard:end.guard,
+  const facts = {vacated:departure(actor,prior,before,after,index,earlier),from:start.at, at:end.at, patrols:end.patrols, guard:end.guard,
     guardFrom:start.guard, contact:start.patrols.some(p=>same(p,end.at)),
     targetReached:same(end.at,prior.target), officialProgress:after.levelsCompleted===before.levelsCompleted+1,
     frameIndex:index, lastFrameIndex:after.frames.length-1};
@@ -54,6 +73,13 @@ export function encounterReturn(actor: AlternatingActor, prior: Prior, before: B
   if (!start.guard) clauses.push(action('be',{subject:noun('position',{modifier:'initial',of:guard}),tense:'past',state:'unconfirmed'}));
   if (facts.contact) clauses.push(action('cover',{subject:controlled,tense:'past',
     object:noun('tile',{modifier:'earlier',of:noun('patrol',{article:'a'})})}));
+  if (facts.contact) clauses.push(action('reveal',{subject:noun('move',{article:'a',modifier:'later'}),tense:'may',
+    object:noun('tile',{modifier:'covered'})}));
+  if (facts.vacated) {
+    clauses.push(action('expose',{subject:controlled,tense:'past',object:noun('floor',{modifier:'open',location:pixel(facts.vacated.at)})}));
+    clauses.push(action('be',{subject:noun('patrol',{article:'no'}),state:'visible',tense:'past',
+      destination:{preposition:'on',term:noun('tile',{article:'this'})}}));
+  }
   if (facts.targetReached && !same(start.at,end.at)) clauses.push(action('move',{subject:controlled,tense:'past',
     origin:pixel(start.at),destination:{preposition:'to',term:noun('target')}}));
   if (facts.officialProgress) clauses.push(action('confirm',{subject:noun('game'),object:such('level completion'),tense:'past'}));

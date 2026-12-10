@@ -51,7 +51,7 @@ test('the first step after the recovery only uses its own pair of boards',()=>{
   const r=read(x);
   assert.equal(r.facts.from,'14,14');
   assert.equal(r.facts.at,'14,17');
-  assert.equal(words(r),'The controlled piece moved from pixel (15, 15) to pixel (15, 18).');
+  assert.equal(words(r),'The controlled piece moved from pixel (15, 15) to pixel (15, 18). The movable pieces stayed in place.');
 });
 
 test('the approach, the contact and the remote pattern have separate witnesses',()=>{
@@ -108,4 +108,17 @@ test('palette remapping preserves the measurements and duplicate markers stop th
     for (let i=0;i<3;i++) frame[2+i].splice(2,3,...frame[17+i].slice(14,17));
   }
   assert.equal(read(y),undefined);
+});
+
+test('a changed piece mask prevents the claim that all other pieces stayed in place',()=>{
+  for (const n of [131,363,438,442]) {
+    assert.equal(read(sample(n)).facts.stationary,true);
+    assert.match(words(read(sample(n))),/movable pieces stayed in place/);
+  }
+  const x=sample(131);
+  const [a,b]=x.choice.facts.before.pieces[0].split(',').map(Number);
+  x.publicAfter.frame[b][a]=x.publicAfter.frames.at(-1)[b][a]=(x.publicBefore.frame[b][a]+1)%16;
+  assert.equal(read(x).facts.stationary,false);
+  assert.doesNotMatch(words(read(x)),/movable pieces stayed in place/);
+  assert.equal(read(sample(364)).facts.stationary,false);
 });

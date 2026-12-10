@@ -59,7 +59,7 @@ Pour [SS03](../sic-clarity-integration/lot-1-observed/SS03.md), le lecteur sépa
 
 Pour [SS04](../sic-clarity-integration/lot-1-observed/SS04.md), le retour distingue la perte après Right d’une réussite. Les positions, le changement de motif à distance et les deux contrôles tenus sont mesurés séparément, sans réécrire le reset.
 
-Les 33 tests sur archives et cas synthétiques vérifient ces lecteurs hors moteur. Leur raccordement à une nouvelle source demandera une capture native et une revue indépendante. Aucun de ces textes ultérieurs ne compte dans les blancs du tableau.
+Le [catalogue indépendant des Observed](../sic-clarity-integration/lot-1-observed/COMPARAISONS.md) confronte sur les mêmes commandes 156 propositions et 19 abstentions à l’hérité et au candidat natif. Les 36 tests sur archives et cas synthétiques vérifient ces lecteurs hors moteur. Leur raccordement à une nouvelle source demandera une capture native et une revue indépendante. Aucun de ces textes ultérieurs ne compte dans les blancs du tableau.
 
 ## Reproduire les contrôles hors moteur
 
@@ -67,7 +67,7 @@ Depuis la racine du dépôt avec Node 24 et Python 3, ces commandes lisent les a
 
 ```sh
 D=docs/diagnostics/sic-clarity-lot-1
-node --test --test-concurrency=1 docs/diagnostics/sic-clarity-integration/lot-1-observed/*test.mjs
+node --test --test-concurrency=1 docs/diagnostics/sic-clarity-integration/lot-1-observed/*-return.test.mjs
 python3 "$D/verify-lot.py" | diff - "$D/bilan-21.json"
 node scripts/audit-sic-lot1-editorial.mjs 9cd99f85 SP80 SS03 SS04 | diff - "$D/reviews-9cd99f85/audit.json"
 node scripts/audit-sic-lot1-editorial.mjs 7deb0a6a SWCH THER TU93 | diff - "$D/reviews-7deb0a6a/audit.json"

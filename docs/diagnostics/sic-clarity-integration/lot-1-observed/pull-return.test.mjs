@@ -104,3 +104,15 @@ test('the returned facts survive palette permutation',()=>{
     assert.deepEqual(read(x),original);
   }
 });
+
+test('report stationary pieces only if the centres stay fixed throughout the return',()=>{
+  for (const n of [399,400,484]) {
+    assert.equal(read(sample(n)).facts.stationary,true);
+    assert.match(words(sample(n)),/movable pieces stayed in place/);
+  }
+  assert.match(words(sample(484)),/control at row 10, column 7 remained held/);
+  for (const n of [343,483]) {
+    assert.equal(read(sample(n)).facts.stationary,false);
+    assert.doesNotMatch(words(sample(n)),/movable pieces stayed in place/);
+  }
+});

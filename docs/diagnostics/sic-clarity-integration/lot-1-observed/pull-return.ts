@@ -123,7 +123,7 @@ export function pullReturn(q:Prior,before:Board,after:Board) {
     while(index>0 && same(pixels(frames[index-1]!,anchor),shape)) index--;
     return index;
   }
-  const facts={actor:b.actor,actorFrame:firstSettled(b.actor),bodies:b.bodies,
+  const facts={stationary:!path.shifts.length,actor:b.actor,actorFrame:firstSettled(b.actor),bodies:b.bodies,
     shifts:path.shifts,changes,released,pressed,held,
     controls:q.marks.map(mark=>({mark,index:firstSettled(mark)}))};
   const at=(k:string)=>{
@@ -133,6 +133,8 @@ export function pullReturn(q:Prior,before:Board,after:Board) {
   const control=(k:string)=>noun('control',{location:at(k)});
   const clauses:Clause[]=[action('reach',{subject:noun('piece',{modifier:'controlled'}),tense:'past',
     object:q.marks.includes(b.actor)?control(b.actor):at(b.actor)})];
+  if (facts.stationary) clauses.push(action('stay',{subject:noun('piece',{plural:true,modifier:'movable'}),
+    manner:'in place',tense:'past'}));
   const events:{index:number;clause:Clause}[]=[];
   for(const {index,from,to,dx,dy} of path.shifts){
     const movement=from.length===1
@@ -153,6 +155,10 @@ export function pullReturn(q:Prior,before:Board,after:Board) {
     events.push({index:change.index,clause});
   }
   clauses.push(...events.sort((a,b)=>a.index-b.index).map(e=>e.clause));
-  for(const k of held.filter(k=>pressed.includes(k))) clauses.push(action('hold',{subject:noun('piece',{article:'a',modifier:'movable'}),object:control(k)}));
+  for(const k of held) {
+    if (pressed.includes(k)) clauses.push(action('hold',{subject:noun('piece',{article:'a',modifier:'movable'}),object:control(k)}));
+    else if (a.bodies.includes(k) && frames.every(f=>same(pixels(f,point(k)),pixels(before.frame,point(k)))))
+      clauses.push(action('remain',{subject:control(k),tense:'past',state:'held'}));
+  }
   return {facts,clause:sentences(...clauses)};
 }

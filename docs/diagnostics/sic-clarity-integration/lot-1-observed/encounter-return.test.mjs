@@ -79,3 +79,25 @@ test('refuse a duplicate controlled piece or indistinguishable roles and accept 
   }
   assert.equal(read(y),undefined);
 });
+
+test('a departure requires the preceding contact and a matching exposed floor through the joint return',()=>{
+  const from=row(193), step=row(194);
+  assert.equal(from.receipt.nativeCheck.observationRef,step.choice.capturedAt.observationRef);
+  const prior={start:from.publicBefore,end:from.publicAfter};
+  const readWith=(x,p)=>encounterReturn(x.choice.facts.current,x.choice.facts.guardState.current,x.publicBefore,x.publicAfter,p);
+  assert.equal(read(step).facts.vacated,undefined);
+  assert.match(words(from),/may reveal the covered tile/);
+  assert.doesNotMatch(words(from),/open floor|no patrol/i);
+  assert.equal(readWith(step,{...prior,end:row(192).publicAfter}).facts.vacated,undefined);
+  const observed=readWith(step,prior);
+  assert.deepEqual(observed.facts.vacated,{at:[16,45],reference:[10,45],floor:0});
+  assert.match(resolutionSentence(observed.clause),/open floor at pixel \(46, 17\).*No patrol was visible/);
+  const mix=structuredClone(step);
+  mix.publicAfter.frames.at(-2)[16][45]=4;
+  assert.equal(readWith(mix,prior).facts.vacated,undefined);
+  const different=structuredClone(step);
+  for (const board of [different.publicAfter.frame,...different.publicAfter.frames.slice(-2)]) {
+    for (let y=16;y<19;y++) for(let x=45;x<48;x++) board[y][x]=6;
+  }
+  assert.equal(readWith(different,prior).facts.vacated,undefined);
+});
