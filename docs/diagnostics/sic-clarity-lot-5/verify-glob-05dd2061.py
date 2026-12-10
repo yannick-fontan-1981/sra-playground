@@ -28,21 +28,55 @@ def pairs(earlier, latest):
     prior = read(earlier, 'series-glob.jsonl.pairs.json')['pairs']
     current = read(latest, 'series-glob.jsonl.pairs.json')['pairs']
     assert len(current) == 79
-    differences = []
+    first_delta = json.loads((D / 'glob-ba07891a-delta.json').read_text())
+    edits = {(e['action'], e['field']): e for e in first_delta['changed']}
+    differences, index = [], []
+    audit = latest.read('series-glob.jsonl.audit.jsonl')
     for r, a, b in zip(previous['rows'], prior, current, strict=True):
         i = b['action']
         assert i == r['action']
+        e = b['evidence']
+        raw = audit[e['offset']:e['offset'] + e['bytes']]
+        assert sha256(raw).hexdigest() == e['sha256']
+        row = json.loads(raw)
+        assert row['sequence'] == i and row['sourceSha'] == SOURCE
+        assert row['command'] == b['command'] and row['decisionRef'] == e['beforeRef']
+        assert row['receipt']['nativeCheck']['observationRef'] == e['afterRef']
+        item = dict(action=i, criterion=b['criterion'], family=b['family'], command=b['command'],
+                    offset=e['offset'], bytes=e['bytes'], sha256=e['sha256'])
+        for k in ('beforeRef', 'afterRef', 'cited'):
+            if e[k] != r['evidence'][k]:
+                item[k] = e[k]
+        if i in (13, 19, 37, 38, 39, 60, 61, 69, 70, 72, 73, 74, 75, 77, 78, 79):
+            proposal = row['availableDecision']
+            captured = row['summary']['choice']['capturedAt']
+            assert captured['sequence'] == i-1 and captured['observationRef'] == e['beforeRef']
+            assert proposal['phase'] == 'authorised_not_executed' and proposal['sequence'] == i-1
+            assert any(s.get('resolutionExplanation', {}).get('choice') == row['rawChoice']
+                       for s in proposal['proposal']['steps'])
+            item['choiceCapturedAt'] = i-1
+        rect = b['choiceFacts'].get('rectangle')
+        if rect:
+            board = row['publicBefore']['frame']
+            item['peerInks'] = sorted({board[y][x] for x, y, _, _ in rect['peers']})
+        index.append(item)
         for k in ('action', 'command', 'criterion', 'level', 'family', 'inherited', 'proposedObserved'):
             assert a[k] == b[k], (i, k)
         assert (r['proposedObserved'] or {}).get('text') == b['proposedObserved']
         for k in ('why', 'check', 'observed'):
             assert b['inherited'][k] == r['fields'][k]['inheritedText']
+            from_base = r['fields'][k]['composedText']
+            expected = edits[i, k]['composed'] if (i, k) in edits else from_base
+            assert a['composed'][k] == expected
             v = b['composed'][k]
+            if from_base != v:
+                item[k + 'Sha256'] = sha256(v.encode()).hexdigest() if v else None
             if a['composed'][k] == v:
                 continue
             differences.append(dict(action=i, field=k, inherited=b['inherited'][k], previous=a['composed'][k],
                                     composed=v, composedSha256=sha256(v.encode()).hexdigest() if v else None,
                                     evidence=b['evidence']))
+    write('index', index)
     write('delta', differences)
     print('Compared every inherited field and proposal. Active differences from ba07891a:', len(differences))
 
@@ -79,6 +113,8 @@ if __name__ == '__main__':
         assert before.read('source.sha').decode().strip() == FIRST
         assert digest('before.zip') == '64928cb7591f3e40de1a381abeaa569016e47c2bf57bd79ef4ff6e4c21dafedf'
         assert latest.read('source.sha').decode().strip() == SOURCE
+        assert digest('glob.zip') == 'f869ea1f5499f3cad0cbf54053103416f11ac099ab275fecf4e95e6873a46d13'
+        assert digest('shared.zip') == '3cf6e5d684e889cc67edc56fe905829429e8bafb1c729ee0fa1ef8c3486c71ca'
         pairs(before, latest)
         write('coverage', read(latest, 'decisive-coverage.json'))
         write('comparison', read(latest, 'verification.json'))
