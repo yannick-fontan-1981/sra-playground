@@ -4,6 +4,8 @@
 
 Les mesures de la campagne précédente restent la référence avant confrontation du nouveau rejeu au panneau. Les propositions sont séparées du registre actif.
 
+Série finale — Sur acbce26b les 32 jeux et 7 517 gestes sont validés, runs 48655639809 et 48655640129. 175 admissions proposées et 12 reconductions. Relecture étendue à A457–465 de SS09. Vérifier les textes, les signatures et le rendu après activation.
+
 SS09 — Sur 8767f6ab les 32 parcours sont conformes, mais la présence de relayStep empêche le nouveau texte en A465. Rattacher les positions au pas du relais, tester aussi la contradiction puis rejouer depuis L1. Le premier gel ne vaut pas admission.
 
 Séries D à H — Relectures élargies aux 21 jeux sur le gel 8767f6ab, [rejeu 48653806737](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653806737). 801 tests, typage et continuité des reçus protégés réussis. Vérifier les 15 groupes avant activation puis recalculer le registre. Notes de revue dans campagne-2-*.md.

@@ -15,7 +15,7 @@ Les [reçus du départ](https://github.com/yannick-fontan-1981/sra-playground/ac
 
 Les coordonnées entre parenthèses indiquent la ligne puis la colonne. A450 peut justifier A451 dès le retour. Avant A465, le choix porte le numéro de séquence 464 et cite la révision 466. Le résultat utilise la révision 467. Un contrôle occupé dans la photographie de départ du plan ne prouve pas le maintien de son occupation en cours de trajet. Les positions projetées et la direction mesurée permettent de suivre le geste sans déduire un passage ouvert.
 
-Pour A451–452, le Check distingue les deux pièces et leurs positions. Le Why perd la distance restante et l’Observed réduit la scène au nombre de pixels. Pour A463–465, relire le décompte inclusif des commandes puis vérifier l’origine et l’arrivée. Un simple motif déplacé ne suffit pas à décrire la seconde pièce. A466–467 restent à rapprocher du nouveau préfixe.
+Pour A451–452, le Check distingue les deux pièces et leurs positions. Le Why perd la distance restante et l’Observed réduit la scène au nombre de pixels. Le gel corrigé modifie aussi A457–462. Left déplace l’orange de (13,7) à (13,6), puis trois Up mènent à (10,6). Les cinq Right d’A461 à A465 avancent jusqu’à (10,11). Le décompte inclut la commande proposée et passe de 20 à 12. Le partenaire reste prévu en (5,18). Le Why et le Check citent ces positions au lieu de laisser déduire le geste de l’occupation d’un contrôle dans le modèle. Un simple motif déplacé ne suffit pas à décrire la seconde pièce. A466–467 restent à rapprocher du nouveau préfixe.
 
 ## SS06 · Niveau 3
 
