@@ -1,0 +1,113 @@
+{
+  "schema": "sic.g.viewer.delivery.v1",
+  "verifiedAtUtc": "2026-12-10T02:41:50.788063+00:00",
+  "branch": "codex/sic-choice-rationale-109",
+  "codeCheckpointSha": "2202585ccb70d73cac335380b5a47fcd8b4ad89b",
+  "testedHeadSha": "3c923cd8b34b422afebbe77fa3ba85a837be32d7",
+  "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "admissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+  "previousAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+  "github": {
+    "pullRequest": 318,
+    "testedMergeSha": "1443a640d1105031801af8e7a97e82c4f35f4b97",
+    "integratedSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+    "tree": "aca21b630dfefb09a62a188d98d4a1322242b16e",
+    "continuityRun": 48456024849,
+    "strictRun": 48456024889,
+    "requiredCheck": {
+      "id": 148851082238,
+      "name": "Executed series and final reconciliation",
+      "conclusion": "success",
+      "appId": 15368
+    }
+  },
+  "site": {
+    "projectId": "appgprj_6adbc388d79081918581b93b919d7258",
+    "version": 381,
+    "versionId": "appgprj_6adbc388d79081918581b93b919d7258~appgver_89d20bfdf7088191810ac22e5a34634b",
+    "sourceSha": "fb501f8e435257dcec4f3a55cb5cb4c68d826672",
+    "sourceTree": "aca21b630dfefb09a62a188d98d4a1322242b16e",
+    "deploymentId": "appgdep_6b1a115f3df88191a57d34037f7942b9",
+    "status": "succeeded",
+    "url": "https://sra-playground.yannick-fontan.chatgpt.site",
+    "accessMode": "custom",
+    "ownerOnly": true,
+    "externalVisitors": 0,
+    "archive": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_000000001334820e83acb53d4d0f95fe",
+      "content_hash": "sha256:712d0b2329042f8acb19ff92a32f6720d6bebb8630ce4db7ea8bf09b8d01b444",
+      "size_bytes": 45107200,
+      "file_count": 90
+    },
+    "archiveVerification": {
+      "submittedGzipBytes": 18348783,
+      "submittedGzipSha256": "4861f9455663e1d1d169d34b2cbe6677d84aeaff5179548bebab21abb5f255d3",
+      "submittedDecodedTarBytes": 45117440,
+      "submittedDecodedTarSha256": "bd8d9751f58e683a236446a37ec6d60265635aa074e95d7ed4d6ace5af7040a5",
+      "savedArchiveContentHash": "sha256:712d0b2329042f8acb19ff92a32f6720d6bebb8630ce4db7ea8bf09b8d01b444",
+      "fileCountMatchesVersionMetadata": true,
+      "all89AssetFilesMatchVerifiedBundle": true,
+      "packagedHosting": {
+        "project_id": "appgprj_6adbc388d79081918581b93b919d7258",
+        "static": {
+          "directory": "dist"
+        }
+      },
+      "archiveRepresentations": "The submitted gzip tar and the service-saved tar have different byte representations; file payloads and source provenance are recorded separately."
+    }
+  },
+  "verification": {
+    "white": 758,
+    "orange": 184,
+    "absent": 0,
+    "priorityActions": 12,
+    "priorityFields": 36,
+    "priorityWhite": 29,
+    "priorityOrange": 7,
+    "primaryLinksFollowed": 12,
+    "additionalEsct85": [
+      "prewritten",
+      "composed_qualified",
+      "composed_qualified"
+    ],
+    "orderedLevelsRead": 7,
+    "orderedActionsRead": 124,
+    "orderedFieldsRead": 372,
+    "targetedTestsPassed": 79,
+    "bundleInventorySha256": "b122b9f302f0438068f41b58b4207fc2b08fca582ef341685b5951776127946b",
+    "bundleFiles": 89,
+    "bundleBytes": 45031983
+  },
+  "browser": {
+    "verifiedViewerOrigin": "http://127.0.0.1:4173",
+    "hostedGateObserved": "https://sra-playground.yannick-fontan.chatgpt.site/sic-g-review.html?game=ESCT&action=85",
+    "hostedAuthenticatedRenderingVerified": false,
+    "limit": "The cloud browser requires a ChatGPT sign-in. Interactive display verification used the local viewer; the published source tree and deployment bundle are identical to the verified inputs. Publication is confirmed by the Sites deployment and version APIs."
+  },
+  "lastFullCampaign": {
+    "candidate": "F",
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "run": 48395000648,
+    "games": 109,
+    "levels": 708
+  },
+  "ratings": {
+    "FT09": {
+      "score": 4.5,
+      "levels": "1–6",
+      "actionsRead": 75
+    },
+    "SPOR": {
+      "score": 3.9,
+      "levels": "1–6",
+      "actionsRead": 121
+    },
+    "ESCT": {
+      "score": 3.4,
+      "levels": "1–6",
+      "actionsRead": 118
+    }
+  },
+  "nextAction": "Start the next clarity candidate from this frozen delivery: clarify the grammatical attachment and awaited cue of ESCT85, the timing of ESCT40, the masked hold of 81–83, the earlier square of115, and SPOR retest authorization. Reuse native G receipts when producers are unchanged; any new composed wording needs its own native evidence and independent per-field review."
+}

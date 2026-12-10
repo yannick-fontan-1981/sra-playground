@@ -1,0 +1,645 @@
+{
+  "schema": "sic.pr318-github-gates.v1",
+  "recordedAtUtc": "2026-12-10T02:40:49.652Z",
+  "repository": "yannick-fontan-1981/sra-playground",
+  "pr": 318,
+  "prUrl": "https://github.com/yannick-fontan-1981/sra-playground/pull/318",
+  "headSha": "3c923cd8b34b422afebbe77fa3ba85a837be32d7",
+  "baseSha": "9bcb5a00072e1fe407edc2c4d91312adea82086c",
+  "testedMergeSha": "1443a640d1105031801af8e7a97e82c4f35f4b97",
+  "sourceBinding": "The Actions run metadata names the PR head; workflow checkout and artifact manifests name the synthetic merge commit. The local G81 continuity is a separate proof.",
+  "requiredGate": {
+    "name": "Executed series and final reconciliation",
+    "jobId": 148851082238,
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148851082238",
+    "conclusion": "success",
+    "startedAt": "2026-12-10T02:38:08Z",
+    "completedAt": "2026-12-10T02:39:17Z"
+  },
+  "runs": {
+    "continuity": {
+      "id": 48456024849,
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849",
+      "event": "pull_request",
+      "runAttempt": 1,
+      "headSha": "3c923cd8b34b422afebbe77fa3ba85a837be32d7",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-10T02:23:06Z",
+      "updatedAt": "2026-12-10T02:39:18Z",
+      "totalJobs": 30,
+      "successfulJobs": 30,
+      "jobs": [
+        {
+          "id": 148844191030,
+          "name": "Complete actor campaign / SS09",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:11Z",
+          "completedAt": "2026-12-10T02:28:40Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191030"
+        },
+        {
+          "id": 148844191447,
+          "name": "TypeScript and continuity contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:10Z",
+          "completedAt": "2026-12-10T02:28:43Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191447"
+        },
+        {
+          "id": 148844191465,
+          "name": "Complete actor campaign / SS08",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:10Z",
+          "completedAt": "2026-12-10T02:26:26Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191465"
+        },
+        {
+          "id": 148844191528,
+          "name": "Continuity / actor-composition",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:11Z",
+          "completedAt": "2026-12-10T02:26:24Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191528"
+        },
+        {
+          "id": 148844191639,
+          "name": "Continuity / marked-field",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:25:56Z",
+          "completedAt": "2026-12-10T02:28:28Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191639"
+        },
+        {
+          "id": 148844191655,
+          "name": "Continuity / la-ruse-verte",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:11Z",
+          "completedAt": "2026-12-10T02:26:01Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191655"
+        },
+        {
+          "id": 148844191748,
+          "name": "Continuity / cargo-transport",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:26:04Z",
+          "completedAt": "2026-12-10T02:28:34Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191748"
+        },
+        {
+          "id": 148844191826,
+          "name": "Continuity / workshop-phase",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:28:10Z",
+          "completedAt": "2026-12-10T02:31:27Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191826"
+        },
+        {
+          "id": 148844191864,
+          "name": "Continuity / pressure-transfer",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:25:04Z",
+          "completedAt": "2026-12-10T02:27:17Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191864"
+        },
+        {
+          "id": 148844191881,
+          "name": "Continuity / passage-walking",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:27:23Z",
+          "completedAt": "2026-12-10T02:29:18Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191881"
+        },
+        {
+          "id": 148844191895,
+          "name": "Continuity / local-carry",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:10Z",
+          "completedAt": "2026-12-10T02:25:02Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191895"
+        },
+        {
+          "id": 148844191897,
+          "name": "Continuity / queue-receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:26:27Z",
+          "completedAt": "2026-12-10T02:28:07Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191897"
+        },
+        {
+          "id": 148844191923,
+          "name": "Continuity / la-force-rouge",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:11Z",
+          "completedAt": "2026-12-10T02:26:22Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191923"
+        },
+        {
+          "id": 148844191990,
+          "name": "Continuity / profile-preparation",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:26:25Z",
+          "completedAt": "2026-12-10T02:28:27Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844191990"
+        },
+        {
+          "id": 148844192017,
+          "name": "Continuity / mirror-isles",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:10Z",
+          "completedAt": "2026-12-10T02:26:45Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844192017"
+        },
+        {
+          "id": 148844192042,
+          "name": "Continuity / matching-edges",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:28:29Z",
+          "completedAt": "2026-12-10T02:29:54Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844192042"
+        },
+        {
+          "id": 148844192082,
+          "name": "Continuity / population-preparation",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:27:19Z",
+          "completedAt": "2026-12-10T02:29:18Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844192082"
+        },
+        {
+          "id": 148844192103,
+          "name": "Continuity / l-axe-violet",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:10Z",
+          "completedAt": "2026-12-10T02:25:53Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844192103"
+        },
+        {
+          "id": 148844192113,
+          "name": "Continuity / destination-set",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:10Z",
+          "completedAt": "2026-12-10T02:27:21Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844192113"
+        },
+        {
+          "id": 148844192159,
+          "name": "Continuity / oriented-delivery",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:10Z",
+          "completedAt": "2026-12-10T02:28:56Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844192159"
+        },
+        {
+          "id": 148844192241,
+          "name": "Continuity / observed-openings",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:26:48Z",
+          "completedAt": "2026-12-10T02:28:50Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844192241"
+        },
+        {
+          "id": 148844193629,
+          "name": "Continuity / crossing-rows",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:28:53Z",
+          "completedAt": "2026-12-10T02:31:10Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844193629"
+        },
+        {
+          "id": 148844193653,
+          "name": "Continuity / public-panel",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:28:31Z",
+          "completedAt": "2026-12-10T02:35:13Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844193653"
+        },
+        {
+          "id": 148844193718,
+          "name": "Continuity / carrier-preparation",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:29:00Z",
+          "completedAt": "2026-12-10T02:38:05Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844193718"
+        },
+        {
+          "id": 148844193761,
+          "name": "Continuity / support-selection",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:29:20Z",
+          "completedAt": "2026-12-10T02:31:54Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844193761"
+        },
+        {
+          "id": 148844193785,
+          "name": "Continuity / surface-routes",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:29:21Z",
+          "completedAt": "2026-12-10T02:31:40Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844193785"
+        },
+        {
+          "id": 148844193873,
+          "name": "Continuity / guarded-passengers",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:28:37Z",
+          "completedAt": "2026-12-10T02:30:58Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844193873"
+        },
+        {
+          "id": 148844193927,
+          "name": "Continuity / grid-navigation",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:29:56Z",
+          "completedAt": "2026-12-10T02:31:52Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844193927"
+        },
+        {
+          "id": 148844194105,
+          "name": "Continuity / native-sources",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:31:00Z",
+          "completedAt": "2026-12-10T02:32:21Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148844194105"
+        },
+        {
+          "id": 148851082238,
+          "name": "Executed series and final reconciliation",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:38:08Z",
+          "completedAt": "2026-12-10T02:39:17Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024849/job/148851082238"
+        }
+      ]
+    },
+    "strict": {
+      "id": 48456024889,
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889",
+      "event": "pull_request",
+      "runAttempt": 1,
+      "headSha": "3c923cd8b34b422afebbe77fa3ba85a837be32d7",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-10T02:23:06Z",
+      "updatedAt": "2026-12-10T02:32:07Z",
+      "totalJobs": 11,
+      "successfulJobs": 11,
+      "jobs": [
+        {
+          "id": 148844190856,
+          "name": "Strict replay / LF52",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:10Z",
+          "completedAt": "2026-12-10T02:31:57Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889/job/148844190856"
+        },
+        {
+          "id": 148844191228,
+          "name": "Strict replay / GRAV",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:25:22Z",
+          "completedAt": "2026-12-10T02:27:18Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889/job/148844191228"
+        },
+        {
+          "id": 148844191268,
+          "name": "Strict replay / DC22",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:11Z",
+          "completedAt": "2026-12-10T02:30:09Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889/job/148844191268"
+        },
+        {
+          "id": 148844191303,
+          "name": "Strict replay / CGWL",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:10Z",
+          "completedAt": "2026-12-10T02:25:30Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889/job/148844191303"
+        },
+        {
+          "id": 148844191308,
+          "name": "Strict replay / WA30",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:10Z",
+          "completedAt": "2026-12-10T02:27:59Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889/job/148844191308"
+        },
+        {
+          "id": 148844191354,
+          "name": "Strict replay / SK48",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:25:33Z",
+          "completedAt": "2026-12-10T02:27:52Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889/job/148844191354"
+        },
+        {
+          "id": 148844191375,
+          "name": "Strict replay / SPOR",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:27:55Z",
+          "completedAt": "2026-12-10T02:30:24Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889/job/148844191375"
+        },
+        {
+          "id": 148844191385,
+          "name": "Strict replay / WEAV",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:28:02Z",
+          "completedAt": "2026-12-10T02:30:50Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889/job/148844191385"
+        },
+        {
+          "id": 148844191443,
+          "name": "Strict replay / SNAR",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:27:21Z",
+          "completedAt": "2026-12-10T02:30:13Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889/job/148844191443"
+        },
+        {
+          "id": 148844191445,
+          "name": "Strict replay / ETAG",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:23:10Z",
+          "completedAt": "2026-12-10T02:25:19Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889/job/148844191445"
+        },
+        {
+          "id": 148848254323,
+          "name": "Original budgets on the combined source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-10T02:32:00Z",
+          "completedAt": "2026-12-10T02:32:06Z",
+          "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48456024889/job/148848254323"
+        }
+      ]
+    }
+  },
+  "continuityArtifactAudit": {
+    "schema": "sic.pr318-continuity-artifact-audit.v1",
+    "testedMergeSha": "1443a640d1105031801af8e7a97e82c4f35f4b97",
+    "runId": "48456024849",
+    "allArchiveHashesMatch": true,
+    "allManifestTraceHashesMatch": true,
+    "cohortArtifacts": 26,
+    "actorArtifacts": 2,
+    "games": 27,
+    "levels": 175,
+    "wonLevels": 175,
+    "commands": 8551,
+    "resets": 3
+  },
+  "additionalActorCampaigns": [
+    {
+      "artifact": {
+        "id": 16360180669,
+        "name": "observed-actor-1443a640d1105031801af8e7a97e82c4f35f4b97-SS09",
+        "file": "artifacts/artifact-16360180669.zip",
+        "bytes": 10556,
+        "sha256": "8704ffac417097d10a9b694d2838222435a82276722499cfa07745dd45551738"
+      },
+      "game": "SS09",
+      "levels": 8,
+      "actions": 739,
+      "reason": "target_levels_completed",
+      "recoveries": {
+        "reset": 2,
+        "undo": 0
+      },
+      "trace": "aef28ecd11837bac3bbf7fffb606906de16e0b9f2f80908e4379f9007f178eb9",
+      "sourceBinding": "workflow checkout and artifact name; final required job checks both campaigns succeeded"
+    },
+    {
+      "artifact": {
+        "id": 16357869732,
+        "name": "observed-actor-1443a640d1105031801af8e7a97e82c4f35f4b97-SS08",
+        "file": "artifacts/artifact-16357869732.zip",
+        "bytes": 8833,
+        "sha256": "9e97f9eaff572a06bad3461fbd85e2e3e9f8dc9f535ca3ff4f7629ac009d50da"
+      },
+      "game": "SS08",
+      "levels": 8,
+      "actions": 463,
+      "reason": "target_levels_completed",
+      "recoveries": {
+        "reset": 1,
+        "undo": 0
+      },
+      "trace": "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb",
+      "sourceBinding": "workflow checkout and artifact name; final required job checks both campaigns succeeded"
+    }
+  ],
+  "strictArtifactAudit": {
+    "schema": "sic.pr318-strict-artifact-audit.v1",
+    "runId": "48456024889",
+    "testedMergeSha": "1443a640d1105031801af8e7a97e82c4f35f4b97",
+    "artifactId": 16359313732,
+    "archivePath": "pr318-strict.zip",
+    "archiveSha256": "c1bf28f7356af595db2e834f2fe944ae8d095416a03f38e2a593088f505bc9e5",
+    "manifestTraceHashMatches": true,
+    "sourceMatchesManifest": true,
+    "games": 10,
+    "levelCount": 69,
+    "commandCount": 3308,
+    "rows": [
+      {
+        "game": "CGWL",
+        "status": "stopped",
+        "actions": 167,
+        "levels": 6,
+        "target": 6,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      {
+        "game": "DC22",
+        "status": "stopped",
+        "actions": 630,
+        "levels": 6,
+        "target": 6,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      {
+        "game": "ETAG",
+        "status": "stopped",
+        "actions": 274,
+        "levels": 6,
+        "target": 6,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      {
+        "game": "GRAV",
+        "status": "stopped",
+        "actions": 80,
+        "levels": 6,
+        "target": 6,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      {
+        "game": "LF52",
+        "status": "stopped",
+        "actions": 713,
+        "levels": 10,
+        "target": 10,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      {
+        "game": "SK48",
+        "status": "stopped",
+        "actions": 348,
+        "levels": 8,
+        "target": 8,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      {
+        "game": "SNAR",
+        "status": "stopped",
+        "actions": 163,
+        "levels": 6,
+        "target": 6,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      {
+        "game": "SPOR",
+        "status": "stopped",
+        "actions": 121,
+        "levels": 6,
+        "target": 6,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      {
+        "game": "WA30",
+        "status": "stopped",
+        "actions": 613,
+        "levels": 9,
+        "target": 9,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      },
+      {
+        "game": "WEAV",
+        "status": "stopped",
+        "actions": 199,
+        "levels": 6,
+        "target": 6,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        }
+      }
+    ]
+  },
+  "evidenceArchive": {
+    "path": "/tmp/g-pr318-ci-evidence.tar.gz",
+    "fileName": "g-pr318-ci-evidence.tar.gz",
+    "bytes": 930864,
+    "sha256": "482007d01490496b01282824cf97bebbd257975e5b63e41e74214e4d03f3538e",
+    "members": 49,
+    "contents": "26 continuity cohort ZIPs, 2 actor campaign ZIPs, aggregated strict ZIP, native manifest audits, source-binding job log, required gate log, workflow snapshots and chronological status polls; no signed download URLs."
+  },
+  "localGProofIsSeparate": {
+    "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+    "scope": "previous local 27-game contract, with existing WA30 reused; not the CI run and not a 109-game campaign"
+  },
+  "nextAction": "Main integration is complete and has the identical tested tree; root may publish the existing private Site and bind its source and bundle to this tree.",
+  "integrationTreeProof": {
+    "verifiedAtUtc": "2026-12-10T02:41:14.824Z",
+    "allTreesIdentical": true,
+    "commits": [
+      {
+        "sha": "3c923cd8b34b422afebbe77fa3ba85a837be32d7",
+        "tree": "aca21b630dfefb09a62a188d98d4a1322242b16e",
+        "parents": [
+          "2202585ccb70d73cac335380b5a47fcd8b4ad89b"
+        ],
+        "url": "https://github.com/yannick-fontan-1981/sra-playground/commit/3c923cd8b34b422afebbe77fa3ba85a837be32d7"
+      },
+      {
+        "sha": "1443a640d1105031801af8e7a97e82c4f35f4b97",
+        "tree": "aca21b630dfefb09a62a188d98d4a1322242b16e",
+        "parents": [
+          "9bcb5a00072e1fe407edc2c4d91312adea82086c",
+          "3c923cd8b34b422afebbe77fa3ba85a837be32d7"
+        ],
+        "url": "https://github.com/yannick-fontan-1981/sra-playground/commit/1443a640d1105031801af8e7a97e82c4f35f4b97"
+      },
+      {
+        "sha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "tree": "aca21b630dfefb09a62a188d98d4a1322242b16e",
+        "parents": [
+          "9bcb5a00072e1fe407edc2c4d91312adea82086c",
+          "3c923cd8b34b422afebbe77fa3ba85a837be32d7"
+        ],
+        "url": "https://github.com/yannick-fontan-1981/sra-playground/commit/966661d1a2537918c5bb9be20f980efafdabd2ef"
+      }
+    ]
+  },
+  "integratedMainSha": "966661d1a2537918c5bb9be20f980efafdabd2ef"
+}
