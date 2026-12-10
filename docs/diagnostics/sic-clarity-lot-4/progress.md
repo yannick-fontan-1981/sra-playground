@@ -276,3 +276,12 @@ CN04 sur `1bdb9353`, run `48479980776` : revue de 68 actions / 204 champs, **3,2
 MIND sur `78666b51`, run `48482958716` : revue de 32 actions / 96 champs, **3,8/5**, 31 Why et 26 Check éligibles, aucun Observed. Exactement 24 Why ajoutent « among the compared trials ». Les autres champs, faits, références, observations et 33 images sont identiques à la revue `1bdb9353` ; les décisions sont reconduites uniquement après cette preuve d’identité. Aucun nouveau défaut concret n’est apparu.
 
 L’exécuteur local est passé hors ligne après les rejeux réussis et pendant la consolidation documentaire. Les sauvegardes GitHub continuent ; aucun résultat natif n’est perdu ni relancé. **Prochaine action exacte :** terminer WA30 et CRAF à partir des journaux natifs déjà disponibles, puis les matrices AS66/LS19 si leurs données exactes sont accessibles ; conserver une limite explicite pour tout contrôle non terminé. Sauvegarder l’audit des sources et la remise consolidée sur cette branche.
+
+
+## Audit final des sources et frontière commune
+
+L’audit `source-identity-78666b51.json` rattache les 39 fichiers privés ou associés à leurs sources natives individuelles, toutes identiques au gel `78666b5195d8e41e6f8d094ecdf0677781bf1d03`. Les 33 fichiers de frontière examinés sont identiques à main `966661d1`. Cinq agrégateurs changent uniquement par extraction de leurs blocs privés et réexport ; les 96 déclarations conservées sont textuellement identiques. L’attribution correcte est CRAF → symbol-contribution et SERI → visual-pattern.
+
+L’audit conserve les booléens bruts `sameEffects=false` de GARE/PIPE et leur contrôle physique séparé. Il ne transforme pas les rejeux individuels en campagne commune. Les ancres vérifiées PORT/S5I5/SC25/AS66/LS19/SKBN/SS02 sont sauvegardées avec leurs sources et numéros locaux.
+
+**Prochaine action :** finir les verdicts WA30/CRAF et la formalisation AS66/LS19 par les données GitHub accessibles, puis ajouter le tableau des 21 jeux et la reprise commune. Aucune modification de source supplémentaire n’est en attente.
