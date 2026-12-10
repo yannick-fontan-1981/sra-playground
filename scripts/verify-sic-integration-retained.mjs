@@ -148,14 +148,20 @@ const originals = {
   recovery: '8371e5d31c16cf5d9fc65895a3c871009833835b76e16410a382be40fdc9829b',
 };
 const replacements = {
+  'src/sic/choice-input-rationale.ts': ['fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca',
+    '8123d70c552832b507a90d6104464e0e0a4fb1a56cdd9f01474903482ccb591a'],
+  'src/sic/observed-actor-composition.ts': ['37544abce8c616c5f1b6d3b03ba0d94b8fdeab235c1cedff62d5bc537cf59838',
+    '56ed329c9966017bc7c9b620c6bf3dba601c0ca8291212aeadf90d4aeac5ca4b'],
+  'src/sic/completion-evidence.ts': ['864d749fecc086762c832e9170806cbf259096a0c36f493e61fe77a53ccc6558',
+    'edc61ad5f3a95e8485516f592f2dfb880f1f827cd85d6ff37284fd237f1c2e78'],
   'src/sic/test-prepared-effects.ts': ['47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d',
     'd0338660b922df8e4e3ebabb92fafaa298b14643e50427c95a5498ef24848ce5'],
   'src/sic/choice-prepared-rationale.ts': ['c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890',
-    'f43485f1d3cd926d1d0e9c27bfdedf29c38c8f143aaf085d779c1ad38ca969dc'],
+    '472c3ae169570bf5befd7c5e9da01d0b35b73f7f4b72d8a4f8935637a303b1df'],
   'src/sic/reasoning-english.ts': ['d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7',
-    '3e212088556a390605dd587b3f240ae11a9757424a96b43bf3b48c75af619930'],
+    '2c2dd1ecc9cc2a9191315ad8e7dc62d24fee46d2d0aeb14ec6645283198ddd59'],
   'src/sic/resolution-reasoning.ts': ['759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f',
-    '7f55ddb322c21c85a0073344e71937c4f6b4c9a14218b56f4dd337a9ea2b4518'],
+    '0d907b0c0455303e9ac645f834c0ad8faa6d46d2624a06ee7b4aa59f01e4be26'],
 };
 const refresh = process.argv.includes('--refresh'), updates = new Map();
 for (const [key, original] of Object.entries(originals)) {

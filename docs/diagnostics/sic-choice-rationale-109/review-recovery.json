@@ -29,7 +29,7 @@
     },
     {
       "path": "src/sic/observed-actor-composition.ts",
-      "sha256": "37544abce8c616c5f1b6d3b03ba0d94b8fdeab235c1cedff62d5bc537cf59838"
+      "sha256": "56ed329c9966017bc7c9b620c6bf3dba601c0ca8291212aeadf90d4aeac5ca4b"
     },
     {
       "path": "src/sic/test-prepared-effects.ts",
@@ -41,7 +41,7 @@
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "3e212088556a390605dd587b3f240ae11a9757424a96b43bf3b48c75af619930"
+      "sha256": "2c2dd1ecc9cc2a9191315ad8e7dc62d24fee46d2d0aeb14ec6645283198ddd59"
     },
     {
       "path": "src/sic/resolution-language-en.ts",
