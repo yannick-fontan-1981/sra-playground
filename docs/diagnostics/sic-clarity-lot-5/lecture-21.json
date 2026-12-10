@@ -1,0 +1,957 @@
+{
+  "info": {
+    "source": "7674863dd105f5b281389df3561dfa579904c443",
+    "run": 48631086560,
+    "artifacts": [
+      {
+        "name": "reader-SS09-1",
+        "id": 16450785652,
+        "digest": "sha256:8b04f41ad07754b61047d7d5e05185bd98866cf273f08d3fc2d5b8a1f498d2f2"
+      },
+      {
+        "name": "reader-LS20,LS19,TR87-1",
+        "id": 16450700445,
+        "digest": "sha256:84fbe525aaf8ca294779a7869a5f26a4efe188459f9fde16bdaef694092d72c9"
+      },
+      {
+        "name": "reader-WA30-1",
+        "id": 16449860422,
+        "digest": "sha256:4e434d3d6ed29fcb72e08084883cceb1a7b0ec9b549f07e8c643d9bed6d687bd"
+      },
+      {
+        "name": "reader-VC33,TEQU,VALV,VOIS-1",
+        "id": 16449735145,
+        "digest": "sha256:6b787e045866ae2c71197d74d981b4775d76c051b3b79631c6262625d1c5fce4"
+      },
+      {
+        "name": "reader-SS07-1",
+        "id": 16449611086,
+        "digest": "sha256:99c07af8d292db11e88a8ba1b161e4c560af5a8e49e0709d91438859c393795a"
+      },
+      {
+        "name": "reader-SS06-1",
+        "id": 16449520990,
+        "digest": "sha256:6fd947ec1e42d4105de94fb51ac6f922f2b0067a678c4c6e525f8ab85193bc31"
+      },
+      {
+        "name": "reader-RSWP,REWI,UPST,CATR-1",
+        "id": 16449366219,
+        "digest": "sha256:d3142af3194a69f2f30d4a84783d9ae4993f313270759e071571068e5bf1a237"
+      },
+      {
+        "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
+        "id": 16449082047,
+        "digest": "sha256:50e51195d66238477cd282a5302bd7c41f5b13af2a506e65b135a69fcf6aad9b"
+      },
+      {
+        "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
+        "id": 16448847246,
+        "digest": "sha256:66a9bdf18b09345d0196d8e430869ce490c2c3fca172ad3705629a26211e36b0"
+      },
+      {
+        "name": "reader-SS08-1",
+        "id": 16448772019,
+        "digest": "sha256:7f652d4ac989dca3b6db0e807e14cf9aa70c8f8c83ba04f5fed399c6b49fc5f5"
+      }
+    ],
+    "nativeGames": 21,
+    "levels": 134,
+    "actions": 3889,
+    "projection": {
+      "white": 4163,
+      "orange": 7504,
+      "absent": 0
+    },
+    "browser": "First pages only. Pagination verification pending.",
+    "nextSource": "dfc77e8b8b95ae2b4e35d45f8c05b350ba16bd10",
+    "nextRun": 48632506603,
+    "newAdmissions": 0
+  },
+  "games": [
+    {
+      "game": "RSWP",
+      "initial": 1.5,
+      "score": 1.5,
+      "scope": "échantillon F",
+      "editorialSource": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewed": 2,
+      "admissible": null,
+      "baseline": {
+        "game": "RSWP",
+        "levels": 6,
+        "actions": 110,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          110,
+          0,
+          110
+        ],
+        "white": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          110,
+          110,
+          110
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "5a44523dbaf595414b430bc0f6eeb56c706fffe12811106baa13c8f8103ac0af"
+      },
+      "gap": "Réglage des panneaux, stocks et clignotements"
+    },
+    {
+      "game": "REWI",
+      "initial": 2,
+      "score": 2,
+      "scope": "échantillon F",
+      "editorialSource": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewed": 2,
+      "admissible": null,
+      "baseline": {
+        "game": "REWI",
+        "levels": 6,
+        "actions": 31,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          31,
+          0,
+          31
+        ],
+        "white": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          31,
+          31,
+          31
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "3e8abdc8f85cb3bd7821249cd3597e79855947c1fa7a3a077ed22da441b6bf34"
+      },
+      "gap": "Fenêtre, clic et premier échec cité"
+    },
+    {
+      "game": "LS20",
+      "initial": 2.2,
+      "score": 2.2,
+      "scope": "échantillon F",
+      "editorialSource": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewed": 3,
+      "admissible": null,
+      "baseline": {
+        "game": "LS20",
+        "levels": 7,
+        "actions": 393,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          393,
+          1,
+          393
+        ],
+        "white": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          393,
+          393,
+          393
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "25419c7f30ad3554958362fdf98be4211d14b8aa84d93fae39a7443c20ebd05e"
+      },
+      "gap": "Approche, rotation, réserve et arrivée"
+    },
+    {
+      "game": "SS06",
+      "initial": 2.2,
+      "score": 2.2,
+      "scope": "échantillon F",
+      "editorialSource": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewed": 3,
+      "admissible": null,
+      "baseline": {
+        "game": "SS06",
+        "levels": 8,
+        "actions": 405,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          405,
+          202,
+          405
+        ],
+        "white": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          405,
+          405,
+          405
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "b4fc074d72459ddaa3d41de3b26fb48b557975ad7603eb16e7350319e3d1b8cf"
+      },
+      "gap": "Sélection puis reflet, origine du dernier pas"
+    },
+    {
+      "game": "SS09",
+      "initial": 2.4,
+      "score": 2.4,
+      "scope": "échantillon F",
+      "editorialSource": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewed": 3,
+      "admissible": null,
+      "baseline": {
+        "game": "SS09",
+        "levels": 8,
+        "actions": 739,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          739,
+          294,
+          739
+        ],
+        "white": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          739,
+          739,
+          739
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "2cb67d43c328fea006ce6f493873abf017338b4aa0ecc57f715e82013115ccf3"
+      },
+      "gap": "Appui, changement de sélection et libération"
+    },
+    {
+      "game": "SS08",
+      "initial": 2.7,
+      "score": 2.7,
+      "scope": "échantillon F",
+      "editorialSource": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewed": 3,
+      "admissible": null,
+      "baseline": {
+        "game": "SS08",
+        "levels": 8,
+        "actions": 463,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          463,
+          221,
+          463
+        ],
+        "white": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          463,
+          463,
+          463
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "847f2438a5eb685e458733958a8845571e957ef7abaf6fee4dff9c7a5ee87c82"
+      },
+      "gap": "Appui, sélection puis retrait des plateformes"
+    },
+    {
+      "game": "GMAP",
+      "initial": 2.9,
+      "score": 2.9,
+      "scope": "intégrale historique",
+      "editorialSource": "db10012306fd4073935c873605ff823b8c02942f",
+      "reviewed": 69,
+      "admissible": {
+        "why": 60,
+        "check": 60,
+        "activeObserved": 0,
+        "proposedObserved": 60,
+        "proposedReviewed": 60
+      },
+      "baseline": {
+        "game": "GMAP",
+        "levels": 6,
+        "actions": 69,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          69,
+          69,
+          69
+        ],
+        "white": [
+          60,
+          60,
+          60
+        ],
+        "orange": [
+          9,
+          9,
+          9
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "1d92cf2991b70dba6547d7a6c610dcffb507e6d7e8865a6e4d4ab4068d44bb0c"
+      },
+      "gap": "Écarter une correspondance, situer les deux témoins"
+    },
+    {
+      "game": "TRIA",
+      "initial": 3,
+      "score": 3,
+      "scope": "intégrale historique",
+      "editorialSource": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "reviewed": 119,
+      "admissible": {
+        "why": 104,
+        "check": 104,
+        "activeObserved": 0,
+        "proposedObserved": 104,
+        "proposedReviewed": 104
+      },
+      "baseline": {
+        "game": "TRIA",
+        "levels": 6,
+        "actions": 119,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          119,
+          118,
+          119
+        ],
+        "white": [
+          104,
+          104,
+          104
+        ],
+        "orange": [
+          15,
+          15,
+          15
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "99495b142b0f5132e30ad6de76cea4ecf54eda751eb823d02de97ef92e0c6e85"
+      },
+      "gap": "Effet partiel et remplissage"
+    },
+    {
+      "game": "ONDE",
+      "initial": 3.4,
+      "score": 3.4,
+      "scope": "intégrale historique",
+      "editorialSource": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "reviewed": 44,
+      "admissible": {
+        "why": 32,
+        "check": 32,
+        "activeObserved": 8,
+        "proposedObserved": 21,
+        "proposedReviewed": 21
+      },
+      "baseline": {
+        "game": "ONDE",
+        "levels": 6,
+        "actions": 44,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          44,
+          44,
+          44
+        ],
+        "white": [
+          32,
+          32,
+          29
+        ],
+        "orange": [
+          12,
+          12,
+          15
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "6e2b36766a23a75e8502ddb43c018bbadb539e5cd0fcf433a643f10a52a2dc25"
+      },
+      "gap": "Distinguer motif et modification de jauge"
+    },
+    {
+      "game": "DICO",
+      "initial": 3.5,
+      "score": 3.5,
+      "scope": "échantillon F",
+      "editorialSource": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "reviewed": 3,
+      "admissible": null,
+      "baseline": {
+        "game": "DICO",
+        "levels": 6,
+        "actions": 71,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          71,
+          71,
+          71
+        ],
+        "white": [
+          0,
+          0,
+          0
+        ],
+        "orange": [
+          71,
+          71,
+          71
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "832ab29978735bb73b2e51cdd2703ab0918d5ff83d8d697ad5bd59dfa9db9a58"
+      },
+      "gap": "Navigation et réponse après soumission"
+    },
+    {
+      "game": "CASC",
+      "initial": 3.7,
+      "score": 3.7,
+      "scope": "intégrale historique",
+      "editorialSource": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "reviewed": 95,
+      "admissible": {
+        "why": 93,
+        "check": 93,
+        "activeObserved": 0,
+        "proposedObserved": 93,
+        "proposedReviewed": 93
+      },
+      "baseline": {
+        "game": "CASC",
+        "levels": 6,
+        "actions": 95,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          95,
+          93,
+          95
+        ],
+        "white": [
+          93,
+          93,
+          92
+        ],
+        "orange": [
+          2,
+          2,
+          3
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "ada151cffc4a23a003414b00fd7dc8c6c6a3785101d8eb667f23296dbb2b9c35"
+      },
+      "gap": "Effets préparés et clôture du préfixe"
+    },
+    {
+      "game": "GRAV",
+      "initial": 3.7,
+      "score": 3.7,
+      "scope": "intégrale historique",
+      "editorialSource": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+      "reviewed": 80,
+      "admissible": {
+        "why": 58,
+        "check": 58,
+        "activeObserved": 21,
+        "proposedObserved": 32,
+        "proposedReviewed": 32
+      },
+      "baseline": {
+        "game": "GRAV",
+        "levels": 6,
+        "actions": 80,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          80,
+          71,
+          80
+        ],
+        "white": [
+          58,
+          58,
+          38
+        ],
+        "orange": [
+          22,
+          22,
+          42
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "3b8efed77c6008480bbf52204bc1ac8937f54e4c8ecf787f879f9949821bb7f1"
+      },
+      "gap": "Essais de direction et motif de réexamen"
+    },
+    {
+      "game": "KATA",
+      "initial": 3.8,
+      "score": 3.8,
+      "scope": "intégrale historique",
+      "editorialSource": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "reviewed": 144,
+      "admissible": {
+        "why": 144,
+        "check": 144,
+        "activeObserved": 0,
+        "proposedObserved": 144,
+        "proposedReviewed": 144
+      },
+      "baseline": {
+        "game": "KATA",
+        "levels": 6,
+        "actions": 144,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          144,
+          144,
+          144
+        ],
+        "white": [
+          144,
+          144,
+          52
+        ],
+        "orange": [
+          0,
+          0,
+          92
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "cd5e69e9614569d226cf3e38cd984970cc7d22e05201ddfb5ec66252338a2995"
+      },
+      "gap": "Publication différée des retours"
+    },
+    {
+      "game": "TRCP",
+      "initial": 3.8,
+      "score": 3.8,
+      "scope": "intégrale historique",
+      "editorialSource": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "reviewed": 240,
+      "admissible": {
+        "why": 223,
+        "check": 235,
+        "activeObserved": 0,
+        "proposedObserved": 184,
+        "proposedReviewed": 186
+      },
+      "baseline": {
+        "game": "TRCP",
+        "levels": 6,
+        "actions": 240,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          240,
+          240,
+          240
+        ],
+        "white": [
+          223,
+          235,
+          184
+        ],
+        "orange": [
+          17,
+          5,
+          56
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "be62268001f311c07169f0bb39b8f5e5d60c3ea3c8337feea4d04b4bd757589b"
+      },
+      "gap": "Sorties occupées, couleurs et preuve du transfert"
+    },
+    {
+      "game": "MOTO",
+      "initial": 3.9,
+      "score": 3.9,
+      "scope": "intégrale historique",
+      "editorialSource": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+      "reviewed": 57,
+      "admissible": {
+        "why": 57,
+        "check": 57,
+        "activeObserved": 0,
+        "proposedObserved": 57,
+        "proposedReviewed": 57
+      },
+      "baseline": {
+        "game": "MOTO",
+        "levels": 6,
+        "actions": 57,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          57,
+          57,
+          57
+        ],
+        "white": [
+          57,
+          57,
+          57
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "39c929ab3f84a06a76f1631234bccd6f0cb0f65291086e695eb664c5406d839b"
+      },
+      "gap": "Préserver la correspondance des 171 champs"
+    },
+    {
+      "game": "GLOB",
+      "initial": 3.9,
+      "score": 3.9,
+      "scope": "intégrale historique",
+      "editorialSource": "05dd20616edcbfe01aa7544df89a5c10cb199839",
+      "reviewed": 79,
+      "admissible": {
+        "why": 74,
+        "check": 74,
+        "activeObserved": 59,
+        "proposedObserved": 12,
+        "proposedReviewed": 12
+      },
+      "baseline": {
+        "game": "GLOB",
+        "levels": 6,
+        "actions": 79,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          79,
+          79,
+          79
+        ],
+        "white": [
+          53,
+          53,
+          51
+        ],
+        "orange": [
+          26,
+          26,
+          28
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "9be9ecb638856bc942981093664f9deb70fea159e2338e9a5057b80bc3f6bace"
+      },
+      "gap": "Configuration retrouvée, marque, déplacement final et cadrages"
+    },
+    {
+      "game": "VC33",
+      "initial": 3.9,
+      "score": 3.9,
+      "scope": "intégrale historique",
+      "editorialSource": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "reviewed": 192,
+      "admissible": {
+        "why": 192,
+        "check": 192,
+        "activeObserved": 0,
+        "proposedObserved": 192,
+        "proposedReviewed": 192,
+        "proposedFactuallyVerified": 192
+      },
+      "baseline": {
+        "game": "VC33",
+        "levels": 7,
+        "actions": 192,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          192,
+          192,
+          192
+        ],
+        "white": [
+          192,
+          192,
+          43
+        ],
+        "orange": [
+          0,
+          0,
+          149
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "730bd8ecdddbd67939e67d93f8e6ef39d1e88243b25509d78fe7ce1234e29641"
+      },
+      "gap": "Lecture immédiate des transferts non terminaux"
+    },
+    {
+      "game": "TEQU",
+      "initial": 4,
+      "score": 4,
+      "scope": "intégrale historique",
+      "editorialSource": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "reviewed": 106,
+      "admissible": {
+        "why": 102,
+        "check": 106,
+        "activeObserved": 4,
+        "proposedObserved": 102,
+        "proposedReviewed": 102
+      },
+      "baseline": {
+        "game": "TEQU",
+        "levels": 6,
+        "actions": 106,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          106,
+          106,
+          106
+        ],
+        "white": [
+          102,
+          102,
+          102
+        ],
+        "orange": [
+          4,
+          4,
+          4
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "c52b2ee412120b00b0e5365ac00d855cbcdf5af65073e0ebebe86906622172f8"
+      },
+      "gap": "Geste de référence acquis au niveau précédent"
+    },
+    {
+      "game": "TR87",
+      "initial": 4,
+      "score": 4,
+      "scope": "intégrale historique",
+      "editorialSource": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "reviewed": 199,
+      "admissible": {
+        "why": 195,
+        "check": 187,
+        "activeObserved": 0,
+        "proposedObserved": 187,
+        "proposedReviewed": 187
+      },
+      "baseline": {
+        "game": "TR87",
+        "levels": 6,
+        "actions": 199,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          199,
+          191,
+          199
+        ],
+        "white": [
+          195,
+          187,
+          92
+        ],
+        "orange": [
+          4,
+          12,
+          107
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "24d4b172d6bea109ffd2671ba48dadc09f918226236fcfc0dcbe9b379ebedf7d"
+      },
+      "gap": "Séparer essai couplé et prise de contrôle"
+    },
+    {
+      "game": "VALV",
+      "initial": 4.1,
+      "score": 4.1,
+      "scope": "intégrale historique",
+      "editorialSource": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "reviewed": 57,
+      "admissible": {
+        "why": 57,
+        "check": 57,
+        "activeObserved": 0,
+        "proposedObserved": 57,
+        "proposedReviewed": 57,
+        "proposedFactuallyVerified": 57
+      },
+      "baseline": {
+        "game": "VALV",
+        "levels": 6,
+        "actions": 57,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          57,
+          57,
+          57
+        ],
+        "white": [
+          57,
+          57,
+          57
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "f7bdc8cc31d4b3d863ec1e265b5aff1776ceefd14df46cc550f7aaad57babbe1"
+      },
+      "gap": "Réception et diminution du stock distinctes"
+    },
+    {
+      "game": "VOIS",
+      "initial": 4.1,
+      "score": 4.1,
+      "scope": "intégrale historique",
+      "editorialSource": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "reviewed": 196,
+      "admissible": {
+        "why": 196,
+        "check": 196,
+        "activeObserved": 0,
+        "proposedObserved": 196,
+        "proposedReviewed": 196,
+        "proposedFactuallyVerified": 196
+      },
+      "baseline": {
+        "game": "VOIS",
+        "levels": 6,
+        "actions": 196,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          196,
+          196,
+          196
+        ],
+        "white": [
+          196,
+          196,
+          66
+        ],
+        "orange": [
+          0,
+          0,
+          130
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "382dead413f1c346b4792252efe6df5f5e5b35cce37cb04ac2f9b6b1a3699d93"
+      },
+      "gap": "Sélection et publication pendant le préfixe"
+    }
+  ]
+}

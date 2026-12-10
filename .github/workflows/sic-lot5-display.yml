@@ -1,0 +1,54 @@
+name: SIC lot 5 display from retained actions
+on:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths: ['.github/workflows/sic-lot5-display.yml']
+permissions:
+  contents: read
+  actions: read
+  reader:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        games: ['GLOB,GMAP,TRIA,ONDE,DICO','RSWP,REWI,UPST,CATR','LS20,LS19,TR87','SS06','SS09','SS08','SS07','WA30','CASC,GRAV,KATA,TRCP,MOTO','VC33,TEQU,VALV,VOIS']
+    env:
+      GAMES: ${{ matrix.games }}
+      SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7674863dd105f5b281389df3561dfa579904c443
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Read frozen actions without replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm ci
+          gh run download 48631086560 --name "reader-$GAMES-1" -D reader
+          test "$(cat reader/source.sha)" = "$(git rev-parse HEAD)"
+          gh api -H "Accept: application/vnd.github.raw+json" "repos/$GITHUB_REPOSITORY/contents/scripts/sic-lot5-inspect.mjs?ref=$GITHUB_SHA" > scripts/sic-lot5-inspect.mjs
+      - name: Compare decisions and the rendered fields in Chromium
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser/node_modules/playwright/index.mjs
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium > reader/browser-setup.log
+          GITHUB_SHA="$(git rev-parse HEAD)" node --max-old-space-size=6000 scripts/sic-lot5-inspect.mjs reader | tee reader/review.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: display-${{ matrix.games }}-${{ github.run_attempt }}
+          path: |
+            reader/*-browser.json
+            reader/fields.json
+            reader/source.sha
+            reader/review.log
+          retention-days: 60

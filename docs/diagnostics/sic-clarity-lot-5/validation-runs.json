@@ -2137,5 +2137,75 @@
       "reason": "The verifier compared the unbound trial noun with the captured reference to the preceding action. The corrected verifier reproduces the two bindings and all 79 public transitions offline.",
       "offlineComparison": "glob-29f96be9-comparison.json"
     }
+  ],
+  "readerCampaign": [
+    {
+      "source": "7674863dd105f5b281389df3561dfa579904c443",
+      "run": 48631086560,
+      "artifacts": [
+        {
+          "name": "reader-SS09-1",
+          "id": 16450785652,
+          "digest": "sha256:8b04f41ad07754b61047d7d5e05185bd98866cf273f08d3fc2d5b8a1f498d2f2"
+        },
+        {
+          "name": "reader-LS20,LS19,TR87-1",
+          "id": 16450700445,
+          "digest": "sha256:84fbe525aaf8ca294779a7869a5f26a4efe188459f9fde16bdaef694092d72c9"
+        },
+        {
+          "name": "reader-WA30-1",
+          "id": 16449860422,
+          "digest": "sha256:4e434d3d6ed29fcb72e08084883cceb1a7b0ec9b549f07e8c643d9bed6d687bd"
+        },
+        {
+          "name": "reader-VC33,TEQU,VALV,VOIS-1",
+          "id": 16449735145,
+          "digest": "sha256:6b787e045866ae2c71197d74d981b4775d76c051b3b79631c6262625d1c5fce4"
+        },
+        {
+          "name": "reader-SS07-1",
+          "id": 16449611086,
+          "digest": "sha256:99c07af8d292db11e88a8ba1b161e4c560af5a8e49e0709d91438859c393795a"
+        },
+        {
+          "name": "reader-SS06-1",
+          "id": 16449520990,
+          "digest": "sha256:6fd947ec1e42d4105de94fb51ac6f922f2b0067a678c4c6e525f8ab85193bc31"
+        },
+        {
+          "name": "reader-RSWP,REWI,UPST,CATR-1",
+          "id": 16449366219,
+          "digest": "sha256:d3142af3194a69f2f30d4a84783d9ae4993f313270759e071571068e5bf1a237"
+        },
+        {
+          "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
+          "id": 16449082047,
+          "digest": "sha256:50e51195d66238477cd282a5302bd7c41f5b13af2a506e65b135a69fcf6aad9b"
+        },
+        {
+          "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
+          "id": 16448847246,
+          "digest": "sha256:66a9bdf18b09345d0196d8e430869ce490c2c3fca172ad3705629a26211e36b0"
+        },
+        {
+          "name": "reader-SS08-1",
+          "id": 16448772019,
+          "digest": "sha256:7f652d4ac989dca3b6db0e807e14cf9aa70c8f8c83ba04f5fed399c6b49fc5f5"
+        }
+      ],
+      "nativeGames": 21,
+      "levels": 134,
+      "actions": 3889,
+      "projection": {
+        "white": 4163,
+        "orange": 7504,
+        "absent": 0
+      },
+      "browser": "First pages only. Pagination verification pending.",
+      "nextSource": "dfc77e8b8b95ae2b4e35d45f8c05b350ba16bd10",
+      "nextRun": 48632506603,
+      "newAdmissions": 0
+    }
   ]
 }

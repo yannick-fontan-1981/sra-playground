@@ -1,5 +1,13 @@
 # Lot 5 — registre final des revues
 
+## Nouvelle campagne · référence synchronisée et première série
+
+Les 21 parcours sur `7674863d` retrouvent 3 889 commandes sur 134 niveaux dans les budgets F. Le registre donne 4 163 blancs et 7 504 orange. Le premier contrôle Chromium s’arrêtait à 40 gestes par niveau. Réutiliser ces ZIP pour vérifier les pages suivantes. GLOB a 157 blancs contre 190 dans la PR 319. Une preuve ou un texte modifié suffit à invalider une signature.
+
+Première série sur `dfc77e8b`, [rejeu et typage](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48632506603). GLOB distingue les visites et les couleurs des rectangles de même taille. A13 laisse la sélection ouverte. Les mouvements avant clôture ont leur propre mesure. RSWP remplace le constat erroné « ready stations » par la chronologie des stocks et des récepteurs. REWI conserve les vues antérieures et les coordonnées du clic. LS20, SS06, SS08, SS09 et TEQU séparent la prévision de l’observation. Aucune activation ni hausse de note à ce stade. Vérifier les sorties anglaises et les contre-épreuves avant admission.
+
+[Tableau des 21 jeux](lecture-21.md) · [Registre chiffré](lecture-21.json)
+
 ## Compléments postérieurs au gel commun
 
 Les suppléments [LS20](ls20-f-witnesses.md) et [SS06](ss06-f-witnesses.md) contrôlent onze lignes de F. Les neuf gestes comparés conservent 26 réserves et un Check à relire sur A103 de SS06. La preuve du transfert en A105 ne peut pas compléter le choix d’A104. Les deux notes historiques sur échantillons restent à 2,2/5.
