@@ -14,5 +14,11 @@
       "AR25",
       "SNAR"
     ]
+  },
+  {
+    "name": "actors",
+    "games": [
+      "SS07"
+    ]
   }
 ]

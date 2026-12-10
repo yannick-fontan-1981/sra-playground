@@ -284,6 +284,7 @@ export function withImmediateActorObligations<T extends ChoiceRationale|undefine
     ?? (expected && (contactReason(f,choice.evidence) ?? relayReason(f,choice.evidence)));
   if(!expected && !clause)return choice;
   const {capturedAt,continuation,...base}=choice as ChoiceRationale & {capturedAt?:unknown;continuation?:unknown};
-  return {...base,...(clause?{clause}:{}),...(expected?{expected}:{}),
-    ...(capturedAt?{capturedAt}:{}),...(continuation?{continuation}:{})} as unknown as T;
+  // Grammar nodes have optional properties. The native ledger accepts only explicit JSON.
+  return JSON.parse(JSON.stringify({...base,...(clause?{clause}:{}),...(expected?{expected}:{}),
+    ...(capturedAt?{capturedAt}:{}),...(continuation?{continuation}:{})})) as T;
 }

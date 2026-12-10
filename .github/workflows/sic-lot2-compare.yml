@@ -1,0 +1,41 @@
+name: Lot 2 · Compare consecutive native receipts
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-2/campaign-3/receipts.json
+permissions:
+  contents: read
+  actions: read
+env:
+  C: docs/diagnostics/sic-clarity-lot-2/campaign-3
+  P: /tmp/receipts
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify retained archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$P"
+          node "$C/plan.mjs" "$C/receipts.json" > "$P/all.json"
+          python "$C/../campaign-2/acquire.py" "$P" "$P/all.json"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/{owner}/{repo}/git/blobs/68947ed2dcf086d5dc924b60e19f084c22d0af5a" > "$P/c2.json"
+      - name: Inspect successive decisions
+        run: |
+          mkdir /tmp/inspection
+          node "$C/compare.mjs" "$P" /tmp/inspection "$C/receipts.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot2-comparison-${{ github.sha }}
+          path: /tmp/inspection/
+          retention-days: 30

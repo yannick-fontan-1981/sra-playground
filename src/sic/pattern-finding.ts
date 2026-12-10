@@ -156,7 +156,7 @@ function pressureResult(r: DirectionalReturn, f: CoupledClarityFacts, {before,af
   const expected = obstacle ? 'verify_movable_stop_joint_positions_and_passages'
     : changes.length ? 'pressure_plate_changed_matching_passages' : 'verify_joint_positions_and_held_passages';
   if (c.reason !== expected) return;
-  let stop;
+  let stop: {cell:number; ink:number; memberInk:number} | undefined;
   if (obstacle) {
     if (!same(obstacle.before,obstacle.after) || field.unit < 4) return;
     const cell = obstacle.before[1]*field.width + obstacle.before[0];
