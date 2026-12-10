@@ -1,8 +1,12 @@
 # Reprise — SIC explicabilité, lot 3
 
-## Série 18 · SS01 et SS05
+## Série 18 · Terminée · SS01 et SS05
 
-La [campagne](series-18.md) sur `4e150e33` retrouve les 16 niveaux, 837 gestes et 1 817 images. [Rejeu et archive](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48654841378). Les [notes](SCORES.md) passent à 3,5 pour SS01 et 3,6 pour SS05. Sur les preuves rejouées, la projection fournit 400 et 491 champs recevables, y compris les 31 acquis de main et le Why de SS01 A376. La [revue](series-18-review.json) sépare les trois champs. Campagne sauvegardée sur `12383a06`. Synchronisation depuis `1e48ce6c`. Les deux apports au rendu de l’anglais et aux observations ont été conservés. Les anciennes décisions n’emploient les nuances de couleur que si elles les distinguaient déjà. Les empreintes des sources ont été actualisées avec vérification réversible des quatre catalogues historiques. Commit synchronisé `2868b7ed`, [exécution 48657135928](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48657135928). Les 891 signatures correspondent, y compris les 31 acquis. SS01 A69 gagne un contrôle sans changement de note. Le premier contrôle des vues a échoué sur la transition immédiate de SS01 A366. Le correctif distingue les deux vues disponibles de la vue de retour absente. Le rejeu de vérification ne change ni le moteur ni le registre. Suivre la continuité et le nouveau contrôle Chromium. Aucune publication.
+Branche `codex/sic-clarity-lot-3`. Campagne `4e150e33`, [revue](series-18.md) `12383a06`, synchronisation de `main` `1e48ce6c` vers le lot `2868b7ed`, dernier [contrôle réussi](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48658732686) sur `8bbf37e6`. Aucun changement du moteur entre ces deux derniers SHA. Aucun envoi du lot vers main ni publication.
+
+[Notes](SCORES.md) sur les 16 niveaux et les 837 gestes. SS01 passe de 3,1 à 3,5 avec 400 champs blancs sur 1 332. SS05 passe de 3,0 à 3,6 avec 491 sur 1 179. [Contrôles](series-18-validation.json) et [continuité](series-18-continuity.json). SS01 A376 et SS05 A31–33 ont leurs trois champs blancs. SS01 A366 garde son résultat orange, car l’unique image renvoyée est celle du niveau suivant.
+
+Pour la prochaine revue, exploiter d’abord [l’archive 16462736649](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48658732686/artifacts/16462736649). Examiner SS01 A374–377, surtout l’arrêt A375 et la poussée A377, puis SS05 A359, A388 et A390 pour relier chaque ouverture au maintien de l’appui. Vérifier les têtes distantes et les admissions déjà en place avant toute modification.
 
 ## Série 17 · SS01 et SS05
 
