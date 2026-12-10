@@ -1,0 +1,1382 @@
+{
+  "game": "POLA",
+  "series": "14",
+  "source": "1249f74029d292a097deafbcc928b8224fb77ed6",
+  "run": "48612403068",
+  "artifact": "16436722416",
+  "manifestSha256": "9c7d59c4ec3d710c39e87e66c7358f24dcb73336daf66c46dbe174a25e3ad1f2",
+  "whiteAdmissionsAdded": 0,
+  "scope": "Comparaison des champs des seules actions listées. Le paquet de chaque geste fournit le résumé, les faits du choix, le reçu et les images. Les deux versions anglaises sont dans la chronologie au même indice, à partir de 1.",
+  "proofPaths": {
+    "Why": [
+      "summary.choice.facts",
+      "summary.choice.evidence",
+      "before"
+    ],
+    "Check": [
+      "summary.choice.expected",
+      "summary.choice.facts",
+      "before"
+    ],
+    "Observed": [
+      "receipt.nativeCheck",
+      "before.frame",
+      "after.frame",
+      "after.frames",
+      "after.levelsCompleted"
+    ]
+  },
+  "rating": {
+    "overall": 3.7,
+    "dimensions": {
+      "clarity": 3.5,
+      "fidelity": 4,
+      "continuity": 3.5,
+      "evidence": 4,
+      "decisiveCoverage": 3.6
+    },
+    "coverage": {
+      "complete": 16,
+      "total": 22,
+      "scope": "Tous les moments repérés automatiquement sur le rejeu natif. Les quatre premiers axes portent sur les actions relues. Voir decisive-coverage.json."
+    }
+  },
+  "findings": [
+    "Les 40 décisions gardent les commandes et les images de 11. Le choix projette un arrêt sur le plateau. Le contrôle vise le plateau stabilisé. Seules les images du retour datent la présence sur la cible.",
+    "A23. La pièce sélectionnée de la ligne 5 passe de la colonne 5 à la colonne 7. Elle occupe la cible en colonne 6 à l’image 2, puis la laisse libre. A24 change de pièce. Le texte ne dit toujours pas pourquoi choisir celle de la colonne 9.",
+    "A38. La pièce tournée est en ligne 2. Celle qui traverse la cible en ligne 6 à l’image 3 part de la ligne 8 et finit en ligne 5. Une troisième pièce passe de la colonne 7 à la colonne 8 en ligne 8. Il reste à dire au lecteur comment cette case est réoccupée avant le clic de A39.",
+    "A39 ne prouve que la sélection. Le sens du tour et son effet final sont des prévisions. À A40 la pièce sélectionnée reste sur la cible des images 3 à 5 et le jeu clôt le niveau. A2, A5, A9, A16 et A25 perdent le passage sur la cible dans leur annonce de victoire.",
+    "À reprendre en premier, A26–28. Restituer les deux projections opposées, la mesure du sens de Left et le lien entre cette mesure et la préparation retenue."
+  ],
+  "counts": {
+    "actions": 40,
+    "proposed": {
+      "Why": 6,
+      "Check": 34,
+      "Observed": 31
+    },
+    "orange": 49
+  },
+  "actions": {
+    "1": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 77002,
+        "summarySha256": "62a1bb02051db24b4343f75ce3b3da6e93621c54a90d3fac7e08b99d35728f27",
+        "beforeSha256": "d1ee65f207d490cee8866a3e835bdb29c088ab6180d9e9ec8f5ca4af288828b3",
+        "afterSha256": "e8b643f66e34662ba836bd6ea6f3662d34e74e982db53e6ee905c8bc12fb7079",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:c3a7becb1324bb0c",
+      "criterion": "orientation.select_across_axis.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les repères placent les deux pièces et la cible sur la même ligne. Le choix sépare le test d’orientation du mouvement espéré.",
+          "candidateSha256": "d5a2f1593a8a6f293abff8a648ee0e6cec35f1c2752588bd8f353361e1b45819",
+          "legacySha256": "65efd3893011fe4b5b47c73c93985863507ed1a21f393e350b030cb6fe62c4dd"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "e5c15118b7a7265c56145f74ad536480b3ed3c27b44620ffeae290b06c718725",
+          "legacySha256": "760a07833ceaa06f2ddfb4a8915670a2cb3dbc72ada89a318543f13a9583328e"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le décompte de pixels perd la marque, le sens mesuré ou le mouvement physique.",
+          "candidateSha256": "a08d23710b4326263f6e5dfc5ee90a9346267d0422ea643319fd3a9312fbc2e9",
+          "legacySha256": "532fde3e152fe16a13a411dc0f6dd1849d9688652e66cbd9ac370041571440aa"
+        }
+      }
+    },
+    "2": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 77002,
+        "bytes": 118006,
+        "summarySha256": "386cfa21c89546108d7cd7f7abf72d18385c0e4af6f66b3f5aa749e542a40e0e",
+        "beforeSha256": "e8b643f66e34662ba836bd6ea6f3662d34e74e982db53e6ee905c8bc12fb7079",
+        "afterSha256": "ecb41514750bf92c15aada91635fe1fe6a00e7ea0b522ad62a8f174901b50e2b",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:69059be2a23300fd",
+      "criterion": "orientation.test_marked_alignment.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les repères placent les deux pièces et la cible sur la même ligne. Le choix sépare le test d’orientation du mouvement espéré.",
+          "candidateSha256": "4909d43fdac4ea414c052906c23e6884623ac2911bc79e7c554f0ed72d8f42a1",
+          "legacySha256": "86eae390ef289b28872bbf04abd34422f3f0ca1a9bac4bff764d20d55d6c0a2c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle situe la cible et explicite la validation ou les positions et orientations attendues des partenaires.",
+          "candidateSha256": "8428bffebbfeaacd737f47d2ced366ccd32c9f0675d47f078359117bb584a6c8",
+          "legacySha256": "4ee1de26772c4e4f6c393996b049cb0a2b32a9b706cb2a0a0ad3081e240d3dbd"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le numéro du niveau terminé ne décrit plus l’occupation effective de la cible.",
+          "candidateSha256": "fb26638db30cb79c5da199b1b8e3b10379fa465f1b6d4369c39ad77dd0397c82",
+          "legacySha256": "c6128ccddd8e5e3482e67d484b9dace5b2a19db8f359445259eb1bcc1141e473"
+        }
+      }
+    },
+    "3": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 195008,
+        "bytes": 109153,
+        "summarySha256": "753c02ab65ab758030d7a92c634c1a4593f429728f3e36bb3317b25a8da10b6f",
+        "beforeSha256": "ecb41514750bf92c15aada91635fe1fe6a00e7ea0b522ad62a8f174901b50e2b",
+        "afterSha256": "2be6ccba4f3e09ea502dd41439f2924455673779fbde64f748d65b1d68d545cd",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:fc08036af2a997e0",
+      "criterion": "poles.pair_stage_0",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’explication perd le seul trajet qui s’arrêterait sur la cible ou la nécessité des deux tours successifs.",
+          "candidateSha256": "6f538619e4748320362df8e6c093ab553d646533cffc0e5b35c8dec020f01a64",
+          "legacySha256": "515ab9b0376e1f5da8234961a163f23dae69d9953faa9f8984280c03cb3ec69c"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle composé manque. Conserver le test hérité de la sélection, du sens ou des positions.",
+          "candidateSha256": null,
+          "legacySha256": "991e6c9c1a55238f13a51d629aff73cdbf4d3753b810615c03b3b65a41f17ed3"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le décompte de pixels perd la marque, le sens mesuré ou le mouvement physique.",
+          "candidateSha256": "a08d23710b4326263f6e5dfc5ee90a9346267d0422ea643319fd3a9312fbc2e9",
+          "legacySha256": "0775d9c31be4da1be2f7fde26b6f84bc09db910577bf2c22e485c08cbe278db1"
+        }
+      }
+    },
+    "4": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 304161,
+        "bytes": 94951,
+        "summarySha256": "e5b55325b70ee651b1976e22ffd7e947901697e2c4fe8bb561666f12611bb902",
+        "beforeSha256": "2be6ccba4f3e09ea502dd41439f2924455673779fbde64f748d65b1d68d545cd",
+        "afterSha256": "cf2074c2be290cb77e712b5e466f8f32bd209aeb2074abe30b879fa75a6a8b05",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:9671f9665b532bf8",
+      "criterion": "poles.pair_stage_1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’explication perd le seul trajet qui s’arrêterait sur la cible ou la nécessité des deux tours successifs.",
+          "candidateSha256": "24b9952e8a977c7aa594a1f2428f1078a27b075b06b98d9bd966d4e603b0f0b0",
+          "legacySha256": "10e2d67145d6b271385c72474d7f1001589633351003524bc9a8efdfb1bbb8d1"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle composé manque. Conserver le test hérité de la sélection, du sens ou des positions.",
+          "candidateSha256": null,
+          "legacySha256": "2063486630adfc6052b738106e10920613a638d0640b7374e570b281da36d2b9"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le décompte de pixels perd la marque, le sens mesuré ou le mouvement physique.",
+          "candidateSha256": "3db233384b9f45f539d970bc6be258ec238762f54c5bff43f7aa80889ecc4619",
+          "legacySha256": "ee49dd5e751d1bc9e00fce468bd18b23ec7267979b7319d31b88cef6a002a8c5"
+        }
+      }
+    },
+    "5": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 399112,
+        "bytes": 155256,
+        "summarySha256": "c2681d9af57972d87a2c93d7e820703d7fa5dc1daebd4390df8a43b4f4e2878c",
+        "beforeSha256": "cf2074c2be290cb77e712b5e466f8f32bd209aeb2074abe30b879fa75a6a8b05",
+        "afterSha256": "1cc6331ecd127b8d09722cadc9813a0042f81dadcfd23167afa5db663cf6853a",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:49c2f76b252a9f51",
+      "criterion": "poles.pair_stage_2",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’explication perd le seul trajet qui s’arrêterait sur la cible ou la nécessité des deux tours successifs.",
+          "candidateSha256": "84028d570b15f3339c96662ff87e69406eea8014f1b7d2a552ce705e6ba40e7a",
+          "legacySha256": "31f258d9de3cd6630b125d65d53bc1d6b9168044c0aa86cd9d55a359c3bb014a"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle composé manque. Conserver le test hérité de la sélection, du sens ou des positions.",
+          "candidateSha256": null,
+          "legacySha256": "05a0a6a7aac5df86cf3bdceea7ed0320072c11e0f1d44e4ee807dd23b17f03c8"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le numéro du niveau terminé ne décrit plus l’occupation effective de la cible.",
+          "candidateSha256": "cdf3723abe7e555d9ee21bf0c82473e982679a19be3cb933699998d50ffb2927",
+          "legacySha256": "c6128ccddd8e5e3482e67d484b9dace5b2a19db8f359445259eb1bcc1141e473"
+        }
+      }
+    },
+    "6": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 554368,
+        "bytes": 159964,
+        "summarySha256": "a0a9b600f959c9b07cf6cebc532542021ede3c2dba58df18062f2e4a20888276",
+        "beforeSha256": "1cc6331ecd127b8d09722cadc9813a0042f81dadcfd23167afa5db663cf6853a",
+        "afterSha256": "1f7b7f23d3b66ae6067376394a4a3bf7e2204f36795b9a89f322168307253ee6",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:f8da2c32da27e3e3",
+      "criterion": "poles.select_for_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "18e410f103d453010388c7985b64c57e1ffcd5ba5a498ca3a0a3423068f8f0cb",
+          "legacySha256": "c5aff17b04d58c0669a5a91e720d66ee4ca2bae741b17f424b4ad20a74f7f394"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "d210b98f619cb1d903779dfc839b2131ba06852cfae9b909eaa14aaa70623598",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "c49b89be362f8433c8293868b0a0602173901817c7e2508794f55a325e0575c5",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "7": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 714332,
+        "bytes": 138239,
+        "summarySha256": "80f3b68751de36fc6c2fe21b021652d8e21b8f42850fe0519adbcdbd89940f89",
+        "beforeSha256": "1f7b7f23d3b66ae6067376394a4a3bf7e2204f36795b9a89f322168307253ee6",
+        "afterSha256": "987b313b3fdb8ff22681f18d62572095d9df703add7be95b64176cf4d7632dc4",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:7:frame:c4e8c340e7dfbb64",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "22ea5b1c11731f7646d7b4c0b13f44f8475d8da03598e5aa6efa91146fd30e54",
+          "legacySha256": "33193ff6109d0f4b262a5837b4154ddaebaeb5ca9a92aa48d12ccdc0b0b79e31"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "233cdd7206e82a0758b2bb35f5e5d97570a7cb3d7ac1c58acfc2adba15203aec",
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "f8934f1ca098194ea8f17e693d105ce6d992bd2f4eb8ca676c5b32b50e983bb8",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "8": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 852571,
+        "bytes": 188544,
+        "summarySha256": "40ed632baea8d915d60fd753343c0e333963c076e5e7f9e0a814f66b0556008a",
+        "beforeSha256": "987b313b3fdb8ff22681f18d62572095d9df703add7be95b64176cf4d7632dc4",
+        "afterSha256": "e7e612520db04571c7add210fc8db5328f183173d804dd15e2cd3906a3959903",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:8:frame:a9967c6170904854",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "d94c11774396e0d998bd502c479906db15ac479a53e0aaf2ad7d3c0d6c840fe7",
+          "legacySha256": "bd750f7b22863bd25ecd39b3f34f5c75e408f7aca05f0db4d8074115db6a1532"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "36e1b0b8eb799c600459bfac22990ae5dff04dfb2d54481137de6221374a9659",
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "52da6a32b6e534ec7f2d37c2a87c913b1c09f665389dac602052ae317c48ed43",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "9": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 1041115,
+        "bytes": 211484,
+        "summarySha256": "a468822d9bb710fa03be0b331e52b4094eaf680f371ec0aa81915e448d9de869",
+        "beforeSha256": "e7e612520db04571c7add210fc8db5328f183173d804dd15e2cd3906a3959903",
+        "afterSha256": "d95e6d3c28d349efee0d6db719ac18094611568672b87c30106ff0544e03d0db",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:9:frame:cc5f58907f367135",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "31a9730c799078293cee0abb6ba3818b8915bf193cf1eddfd6e0f98bced4eb3e",
+          "legacySha256": "c7450edb3a599be45697c25741e8950e5c59e21355a31bd1fadfa8c85264b354"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "6e5c2af339f82b01ba269a9fd4c86fdd3ca0006780791409ef296a9d9bea9d77",
+          "legacySha256": "7e89d6f33a50ca80ae5cf8d90c74abf99d06fb5f8a8d16f1859b47007d440c45"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le numéro du niveau terminé ne décrit plus l’occupation effective de la cible.",
+          "candidateSha256": "1a469091450073cfac3459796d3ad281d29dd899099bf324eaf658fc92d0acdc",
+          "legacySha256": "c6128ccddd8e5e3482e67d484b9dace5b2a19db8f359445259eb1bcc1141e473"
+        }
+      }
+    },
+    "10": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 1252599,
+        "bytes": 179606,
+        "summarySha256": "f0eec23af18b9bb37e729fd05b49085ee6cec97b5d72bdb6396b29293a06f899",
+        "beforeSha256": "d95e6d3c28d349efee0d6db719ac18094611568672b87c30106ff0544e03d0db",
+        "afterSha256": "5ae80841a9088948202b740b6782b8b2d21e60b7669f68aed7a8e2afb503cc6b",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:10:frame:2442c7bd27e604ec",
+      "criterion": "poles.select_for_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "72538445ece999e741d1d26a9d0cfcd33b8f2a93a1850119814b58edf398dac7",
+          "legacySha256": "370c600b18f5cae6cde6efdb235f4bf81431cef364ce5bdd20ce9b511fe8793a"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "d210b98f619cb1d903779dfc839b2131ba06852cfae9b909eaa14aaa70623598",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "c49b89be362f8433c8293868b0a0602173901817c7e2508794f55a325e0575c5",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "11": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 1432205,
+        "bytes": 183728,
+        "summarySha256": "b62d86807473a81a225a4bd16f37a5dc70531449c1f052d2cff759b3e4447c0c",
+        "beforeSha256": "5ae80841a9088948202b740b6782b8b2d21e60b7669f68aed7a8e2afb503cc6b",
+        "afterSha256": "b8ea76d0d876cb135c72d8265fca97504fd471afc5ae458dd4a1c1d0205165cf",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:11:frame:c9b2beb2af8ce0ab",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "4b752ba4ce80bc9d4cac440fc00146c74ebda69520620d761a6d99b64de5b7d2",
+          "legacySha256": "5ce90ebb45af3d333e3f45b71b0c4b09a33a59790ee1c18b19fd1750b953fad1"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "b07e299d04c52355ba69ae2ecc7977cc27ab8e1f77aa30d3656b6e335380ce78",
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "0c4fabc0333d309c51627b3cb1946bc4c8eb40438be55ba1baccc68448976210",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "12": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 1615933,
+        "bytes": 243900,
+        "summarySha256": "63d5dd4a22ebd9376616b811c4dcda11f50fc83e340823f0995c983c37a3af33",
+        "beforeSha256": "b8ea76d0d876cb135c72d8265fca97504fd471afc5ae458dd4a1c1d0205165cf",
+        "afterSha256": "6653869132b001ea8b77a1f72e149995da31633255e004ae3fe4cc580193eadc",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:12:frame:da18eafc9a227ca1",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "83223c1b46ddbab31dfdf17b33004c6601ec7717b013c8e799441b2e79817984",
+          "legacySha256": "02f038073961367aa0a55e4112ad41718fdde33ebd15fc1d0304c7853a48927b"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "97e4258507aad27ec7a5d40c7f86651e9b8e0a6e1c5a556f7db78f16c0272e9f",
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "f0a545fa3c27ebc2e885eee9157dd226e8f7060c29d428d88287287f2e620596",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "13": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 1859833,
+        "bytes": 230932,
+        "summarySha256": "a9f3d182242d79a1dd808137b8d3ad7a442787bdc9abcdbb894ab091fa584ced",
+        "beforeSha256": "6653869132b001ea8b77a1f72e149995da31633255e004ae3fe4cc580193eadc",
+        "afterSha256": "814de38917aa929e4f342678b6ddb0f226e1ad948bc79bb5dc2b82774969033b",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:13:frame:2ebc73f171d6f277",
+      "criterion": "poles.select_for_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "4e91c654321ac7a85f30135db9cbb4bd705e48e9dddca058eb7aeb526b03392f",
+          "legacySha256": "7cec4e577f5eba79bd280acc2bd560dce4499e282295ffe22eccfd38b377bfd0"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "6d4d435f439b4e956dd4e7792218e789b93978f73524d07bfb6b0a9f06c1347c",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "d40a8a38c0629e4517d2068cc4ce8f09e67822a4d4be967040e913d093aaae37",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "14": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 2090765,
+        "bytes": 217028,
+        "summarySha256": "ce6c0b6d2d23d8cd3addccd83f235b982448e9b2ae05455ae46773e84f6fdeb0",
+        "beforeSha256": "814de38917aa929e4f342678b6ddb0f226e1ad948bc79bb5dc2b82774969033b",
+        "afterSha256": "d8da556019cb2d78afe0add6d1bbc60b3ebdfcbd5ba7ad89a87b61edb6ae6007",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:055402d8e487c369",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "b996e17ae5827ffab5e05c820de2808aa8a8f175aa674fc0d4f16f9ebe361d38",
+          "legacySha256": "97d53644484ca665eb6fa5b820d8de92d95898f92906c14cfd62abc390dd5486"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "15fcfe5b2799c5cb035b5353a4c730c3258593c5d6ddef51d4d8c34b9bf42a17",
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "328acd34915ba09e5efa03b8b398f00dbb0a7043a596d0c492637a0c107a4a31",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "15": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 2307793,
+        "bytes": 222073,
+        "summarySha256": "2822c589bf313810c2ecf25118e9776eaaad5ab04177fad1ca5f053eed9f8642",
+        "beforeSha256": "d8da556019cb2d78afe0add6d1bbc60b3ebdfcbd5ba7ad89a87b61edb6ae6007",
+        "afterSha256": "6f9612ad3a023531a6c9d1994112d5c25263be943e5930efe4c5584e2d571b04",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:15:frame:a1688ff49aa678e1",
+      "criterion": "poles.select_for_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "c5e53e9e3238ae8583554f5feaf56c558e497b7d803956ed643084f7be1b683b",
+          "legacySha256": "c647524775cae07540374e082b13c3ba3606c80fffa469a50d11cb027abbd7df"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "1c58c9b9c704b4c726d7a33fc4a50ffe41b96ec52123ef78b651c72e14ca4e3a",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "7e47f941893ee4778d3f6e0e8f1ebf14ed7b9f8ef3aa730139e5600d12295a2c",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "16": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 2529866,
+        "bytes": 257767,
+        "summarySha256": "1ed04679c86945f5e2f70d867ba4a6307c2f038c3dd118d740764fc0977674ad",
+        "beforeSha256": "6f9612ad3a023531a6c9d1994112d5c25263be943e5930efe4c5584e2d571b04",
+        "afterSha256": "7c870531e89b845f60c98cce327bf546ce43da50e7b9ec34c2574ed8e118bb91",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:16:frame:b0d75cd2b093f41f",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "2083fbc50986f07b01608e3345eff49e19f510d226f227aff765c17c4bec010e",
+          "legacySha256": "aaab2d7263f515070912ea9864ebc86924e0f35ede64e27e1ca547b9e48f84cf"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "0adefcbc797ed499a0894b2b915eddf9ddb48bb791981dbb54e63d19dce807a2",
+          "legacySha256": "7e89d6f33a50ca80ae5cf8d90c74abf99d06fb5f8a8d16f1859b47007d440c45"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le numéro du niveau terminé ne décrit plus l’occupation effective de la cible.",
+          "candidateSha256": "6b476e7a593597de443b77b34307032cf3d184f929395cdb7be7ec0875c5737f",
+          "legacySha256": "c6128ccddd8e5e3482e67d484b9dace5b2a19db8f359445259eb1bcc1141e473"
+        }
+      }
+    },
+    "17": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 2787633,
+        "bytes": 254388,
+        "summarySha256": "5c0909f08308e4955a6b7dd25e5362eafd148de21939dbadfc730c8ffc8d8a80",
+        "beforeSha256": "7c870531e89b845f60c98cce327bf546ce43da50e7b9ec34c2574ed8e118bb91",
+        "afterSha256": "563eeac345922cfd07cdde2d217a655a82b373a4b192f87cb18bd0e0c4f445b1",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:17:frame:b593a73ddce4884f",
+      "criterion": "poles.select_for_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "f89c97a855331bcae12b205cda4e22465957e035c416fd69c2df557f14817da8",
+          "legacySha256": "47220eb1e64fb3c9892e6e7cb4e48521eae4c64f629b7f303d956748a02ffe09"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "f40c9b4ff04535a02ab3cb99e568502c65e80c3b561e3bdc5c086ab7b059c8d0",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "b026058e618fe4df1f68278f311c655cf93b4d4e8b36aaefb22cc93257de51d2",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "18": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 3042021,
+        "bytes": 258653,
+        "summarySha256": "dedf0469554076f64beb7cb7d9e3b19f584fb6ef5e7ce1078ad72808c967d110",
+        "beforeSha256": "563eeac345922cfd07cdde2d217a655a82b373a4b192f87cb18bd0e0c4f445b1",
+        "afterSha256": "5447b0714cfbddb58b9d50b73882032d8e0355ef42e052e012b7752bdab06831",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:18:frame:e7cc8d4e5aa771e7",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "54211df6753565f45ce85cc09ed6f8d8bb2fae003271895e6a37e1342b7b1d81",
+          "legacySha256": "29d1cf8cbe517f04b604edf1c8667005611a1d120a62c106b501b081d56bec1c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "54e6ebab6306629ba66214aa7461886cc9d8ca632732e0cd50d60f65f9da3761",
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "366b9a7a32aad58696b5bb60dd81c15c10bad14fd3d198647073dcecabbe041a",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "19": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 3300674,
+        "bytes": 310340,
+        "summarySha256": "60dbb199372e5f0fa93bc24db0caeeb3147f2f17c412f63e194e30cbe05bced4",
+        "beforeSha256": "5447b0714cfbddb58b9d50b73882032d8e0355ef42e052e012b7752bdab06831",
+        "afterSha256": "647fc6e31f77fd2c6e8a043ff2eabacf8ed5cde370d4146dceeb9b869b63e532",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:19:frame:2310f7e56f0f2612",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "8ad53663b2215df34df7bbc2f32cce4a8cd26d02bf80c5da0be956bbb55062f0",
+          "legacySha256": "ddc3ccd259633c7ffcfeffd60b62e5778745fba5f15457fc1690d4cff14eca17"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "33ec7044eecced6305e806c04429f8682ad59215ba52eb28986b7d039654a104",
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "ba2d56674d0aa83eb1c5d0cb268dfd86f001b37a566c65db11e75b077aeb7fe9",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "20": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 3611014,
+        "bytes": 298778,
+        "summarySha256": "3385e982232ff66146f98a44ba4bdd45ac1f5192c9225bb4d4800620cde11530",
+        "beforeSha256": "647fc6e31f77fd2c6e8a043ff2eabacf8ed5cde370d4146dceeb9b869b63e532",
+        "afterSha256": "71ac4b628eac71cba2d35f6f19b5e75e172c6d1442ea7d641f72c1286d9a7716",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:01910a7ea619a40b",
+      "criterion": "poles.select_for_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "1fad044fb6759091e9498fde3b0ca39110aca94d05c71f02637271384c62ead3",
+          "legacySha256": "7b1d5324c9694e89ca2cab517dab1bbbc2724e2355eecd6faa658b75915357e6"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "facb5a36d247790301f9bbd6567b11c6d6ef65c6236695d2bb55fd436bfbb13f",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "a4f0d91aecbf07ab6715aa578174e23696fb3bf4ced7ec8284e5bd2d60af872c",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "21": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 3909792,
+        "bytes": 293660,
+        "summarySha256": "b9a430724b6427d897d3732e722f5a5d4227b46a0c83f62bca3fa2ae27c51eeb",
+        "beforeSha256": "71ac4b628eac71cba2d35f6f19b5e75e172c6d1442ea7d641f72c1286d9a7716",
+        "afterSha256": "c61c4a3cea31b980403dd5062f81cbd86c49d5cb892f0bed6c4e1021a3c3353d",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:8e6efc63aa1429ab",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "4590b966057931760f284670600b0462e5013c2dea6b7f5a73061ca9a0c3cd9c",
+          "legacySha256": "1ccd25a434fbb5ac1437c9ceec028edef1eecab196f05d93646f5ef3f6ceeb7f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "c8b1e4a96c01ba0ddc47161e2e1ffc15be322af09f91449891ac74a4a21a470f",
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "3e7d6f0827dd6608b15686b03776bb633305b1f8a71b2f13ed1c74f3d22a3b1a",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "22": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 4203452,
+        "bytes": 299092,
+        "summarySha256": "9603dbb5e16403b937a08b1bdba09e8b19bb705765dc7ec69f2280f06af15adb",
+        "beforeSha256": "c61c4a3cea31b980403dd5062f81cbd86c49d5cb892f0bed6c4e1021a3c3353d",
+        "afterSha256": "86451e1fd8ca62092e975fe7cf34d20aa4e982eb7de008300f5b79e1e758c3af",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:22:frame:a49229bbb14a401d",
+      "criterion": "poles.select_for_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "4636beed88033a3e95bf68514fb8f8299058597ec901aec6321b6c3ce77d3905",
+          "legacySha256": "77da813a87e32e35780db315dc48ddab4b45c5a910a55cd098aab9205f5a8e33"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "470d068bafe37f5704689257a48588255ccb0f182a9c451b455243519f714613",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "74ce0dfbd5e41feba1970100e24d9b7c5a7cfbfd94f5b8c19ec3b9d822bb5d03",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "23": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 4502544,
+        "bytes": 337600,
+        "summarySha256": "3766a82c98aa8db0cd12289b3e67f6a91c0e487bbbe662a99462d6924c103a21",
+        "beforeSha256": "86451e1fd8ca62092e975fe7cf34d20aa4e982eb7de008300f5b79e1e758c3af",
+        "afterSha256": "41f4995179b2c2cbeac1d3ea2a79a0bb465de5c2b9e1498ce03994e3489d91a7",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:23:frame:8b8bc3195015a10f",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le modèle distingue avant le tour la pièce tournée de celle qui traversera la cible et situe son arrêt prévu au-delà. Le franchissement seul ne suffit donc pas.",
+          "candidateSha256": "64aaf800c5ce843223787c9da463c970bcba26f8ddc59e6cda375509a600e6e2",
+          "legacySha256": "00f44b46baf675f214ad19dd346c6e04bf81bdc2aef9b816945a5d9d6a56353a"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le test situe les nouvelles cases et demande si la cible est vide une fois le mouvement achevé, sans exclure un passage intermédiaire.",
+          "candidateSha256": "e4274db677ba60c433ceabc4798908c4a57df7fed9ca4d27521fb12210dd3dcf",
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le retour date le passage et la vacance finale et distingue l’identité de la pièce de passage par rapport à la sélection.",
+          "candidateSha256": "d17a95c86cdb587b578fe50cc5614011e2846521a5f177b7b06387c7d87f7f93",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "24": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 4840144,
+        "bytes": 330129,
+        "summarySha256": "9e5fc5ed07029f13e182253e658ac730e918ed9608868146fb58a9f90a22325c",
+        "beforeSha256": "41f4995179b2c2cbeac1d3ea2a79a0bb465de5c2b9e1498ce03994e3489d91a7",
+        "afterSha256": "3c3c10f63900b31bae7f8a6c10b3a87ed66ef702ea7f5c8f0f8faf520fa3c32f",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:24:frame:a8ff7c4257449474",
+      "criterion": "poles.select_for_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "41667b81c0dca4d7867f35c00c42ac411f7f32b027309d58f2e56a4e8285693b",
+          "legacySha256": "39e1c4c1944ec6fafc67ed9f0a2a89279c7158b6226d882c1e076f628bdc5651"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "4508e37f07082bb1d15c261585112549c9acb625d7c69c7c21153361f6b5ea44",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "e1b9d4f16d2e6d7967c9e3186bebd7692297fa9bdb7230beab4912f80ec454bf",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "25": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 5170273,
+        "bytes": 343005,
+        "summarySha256": "4c99a0b1843512920a478f0e1d277632b998b491d25b6fe8b1a06f7d309b0d6b",
+        "beforeSha256": "3c3c10f63900b31bae7f8a6c10b3a87ed66ef702ea7f5c8f0f8faf520fa3c32f",
+        "afterSha256": "c565af107192384c8247c05ec4888b5bbf8efeb05aad9545fc2377535222974e",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:25:frame:e3bcb916f6cc566e",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La longueur et la case du plan ne rétablissent pas le choix du premier trajet trouvé à partir des tours mesurés. Le lien entre la pièce et l’étape suivante reste vague.",
+          "candidateSha256": "cf055df21c9412663749ea50f8f0e19454dabc54ed1c6a72d0b78e0e35b3584c",
+          "legacySha256": "dfd3ce8e774a970ff23b09131f612f9c0d2fa8ea57483b48be72f274e41f73d3"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "363a299104d0c32870d0d10151a4eb1c8c78402901340324b3011c43fbbc59cb",
+          "legacySha256": "7e89d6f33a50ca80ae5cf8d90c74abf99d06fb5f8a8d16f1859b47007d440c45"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le numéro du niveau terminé ne décrit plus l’occupation effective de la cible.",
+          "candidateSha256": "971c12f401cf93d8169d002c168a4684bc51ef290435201f44bc25441d773df3",
+          "legacySha256": "c6128ccddd8e5e3482e67d484b9dace5b2a19db8f359445259eb1bcc1141e473"
+        }
+      }
+    },
+    "26": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 5513278,
+        "bytes": 327322,
+        "summarySha256": "dd67faf376c2628cf0a1385ece4e2eb7fc579a0756df06b52b66d69f19efc7be",
+        "beforeSha256": "c565af107192384c8247c05ec4888b5bbf8efeb05aad9545fc2377535222974e",
+        "afterSha256": "5db7e437262366522b924ca3dd91bc32a2b286022c4440e8ea58a9d4cff248d4",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:2e77cf42d51d3302",
+      "criterion": "poles.network_measurement_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le test du sens inconnu puis le classement des approches perdent la position ou la raison qui départage les deux projections.",
+          "candidateSha256": "ec13cbf6f1839c047a1bab57bd2afa4a97511ae1d1eca95a1a768a06668efafb",
+          "legacySha256": "a0731f17c7ee11b30703f05908d844198efbfe845add0174805dc0c81e731e1f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle composé manque. Conserver le test hérité de la sélection, du sens ou des positions.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "b026058e618fe4df1f68278f311c655cf93b4d4e8b36aaefb22cc93257de51d2",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "27": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 5840600,
+        "bytes": 347053,
+        "summarySha256": "f657318aef61e71e9857661ca33522469203e3cfdc48240955e33b7088e21ac4",
+        "beforeSha256": "5db7e437262366522b924ca3dd91bc32a2b286022c4440e8ea58a9d4cff248d4",
+        "afterSha256": "2a8db474a7751d2ac71e6bd448cc7fd66a5ac69f7b9e3c27e6d7a3968019b1df",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:14f13978e44f69f1",
+      "criterion": "poles.network_measurement_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le test du sens inconnu puis le classement des approches perdent la position ou la raison qui départage les deux projections.",
+          "candidateSha256": "6f2bd7ff029919db9ce21d84d8acae258c277388c5be9ce62601ee8059a4390f",
+          "legacySha256": "6b7af273887359d0c6929efeca30c5c4a96c8361f454a47a91e40a8a2d445a1d"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle composé manque. Conserver le test hérité de la sélection, du sens ou des positions.",
+          "candidateSha256": null,
+          "legacySha256": "a5584f673636f97d4082b5924bad0e830916f68479ffdd56e9c6e68b3f85f327"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le décompte de pixels perd la marque, le sens mesuré ou le mouvement physique.",
+          "candidateSha256": "a234b43f586bd80ffee15a9861cc1fca092806be9e8c9c5dc8c954685a62c9c6",
+          "legacySha256": "2d2cad2a08d5af3eaca9f5a68e39359cb8f0078b9aa8419bf91cbcc270d38546"
+        }
+      }
+    },
+    "28": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 6187653,
+        "bytes": 384928,
+        "summarySha256": "1032e1bce4a9fe895f38f94cc1d6d22d435595e68b6850ac4feb1c164b2f2446",
+        "beforeSha256": "2a8db474a7751d2ac71e6bd448cc7fd66a5ac69f7b9e3c27e6d7a3968019b1df",
+        "afterSha256": "8ab5628b2905cccffa4f315e7aadc240fe760b5e35c666b88dee0002143bf3b7",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:7268b078c3e72096",
+      "criterion": "poles.network_approach_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le test du sens inconnu puis le classement des approches perdent la position ou la raison qui départage les deux projections.",
+          "candidateSha256": "6f6606898197dc6616624ebc1bb370d973ad581131c4972d64b36df2f37b15f4",
+          "legacySha256": "26e32c7c704101ff122eaff4a33ad5b8bccb4c546b9a448820f8bd9469afb014"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle composé manque. Conserver le test hérité de la sélection, du sens ou des positions.",
+          "candidateSha256": null,
+          "legacySha256": "39b1dc5f196c203dd5dac2bae132556ff24cf0933b8b045f764aaf8a0a068132"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "b6effde2a34e02323c0a164c755ef67b76fd5677805ce36761235623d1ff3039",
+          "legacySha256": "9cb27c47e3b247892095ca1aa8e4e38a6e3094ffc3c0a66aca354813aac2b956"
+        }
+      }
+    },
+    "29": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 6572581,
+        "bytes": 357031,
+        "summarySha256": "853b3423add260c6dd293829e7e765c8f0a7265a6de006d09bb9334f55cf9700",
+        "beforeSha256": "8ab5628b2905cccffa4f315e7aadc240fe760b5e35c666b88dee0002143bf3b7",
+        "afterSha256": "5e2eebf8b74d3a2224e5ab17589876247124063857119ff0dcb6e0b7583b725c",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:2ac814f62b282c96",
+      "criterion": "poles.select_for_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’accord avec le plan et la case à sélectionner reprennent le sens hérité sans expliquer pourquoi cette pièce doit tourner ensuite.",
+          "candidateSha256": "95fa12caa60b762bec44e8f0596aa17a1cf960a9f2fa8b9839bfc05887abb741",
+          "legacySha256": "07128df64b477eb6b097a33337896fe2eaf8307b67aecfeef309d890482f555e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "198fe2726cebbdd5980b6a360bc1b372268e2e41e6379e6a18b84227dc402eb3",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "9866ec4d5cae83e3bc9d47d73735c3adec4a260149821c09215426504908ae44",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "30": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 6929612,
+        "bytes": 340046,
+        "summarySha256": "3f1a508defc1e6edad897cc7612f3917e90780dd188f38961ba1bdb463cef8a4",
+        "beforeSha256": "5e2eebf8b74d3a2224e5ab17589876247124063857119ff0dcb6e0b7583b725c",
+        "afterSha256": "8a9eac1de3ce90ffd6f19edf3dcd7f2ca2acef9924818bd6bc407b1640b2c646",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:747d7e9ab17079d7",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le sens du quart de tour est utile mais la connexion évoquée ne dit plus quelles pièces pourront se déplacer ensemble.",
+          "candidateSha256": "a178dd208935273a2a7b9eded59dfb323754019b340da040721ae4984ae7df44",
+          "legacySha256": "bf773c655698eec882509b52a88dbd398103d1c2fda767d2c22c820548e56a41"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "d107d8327df7e4b4d36b4ec200c1e470ab70f365f07a46cf1a08b67ab618fe0f",
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "f0a171b90c9baa9b2ffa3dc457745b7705f1c0e6e8f323aef57ab6a9f7a25365",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "31": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 7269658,
+        "bytes": 385385,
+        "summarySha256": "db5a25dd75e9f5e3f575bd8b0b42c9696825b8cabf8c527d7ec1c6ab019ccbbf",
+        "beforeSha256": "8a9eac1de3ce90ffd6f19edf3dcd7f2ca2acef9924818bd6bc407b1640b2c646",
+        "afterSha256": "4806567dc1642ee7a3c8327f268d76ba59784f53d5228fd4b2f04e62ceee4be0",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:5e2b5524dfe7ccae",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le sens du quart de tour est utile mais la connexion évoquée ne dit plus quelles pièces pourront se déplacer ensemble.",
+          "candidateSha256": "a178dd208935273a2a7b9eded59dfb323754019b340da040721ae4984ae7df44",
+          "legacySha256": "bf773c655698eec882509b52a88dbd398103d1c2fda767d2c22c820548e56a41"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "2fad4a422a654d1cc74a1752748f24ad817f67be369e88e4d3d85d11e4d3c9a0",
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "0d36843816da290e05380e96eb26dd9b60e0e22a383bd1494344ecaa508da1c3",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "32": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 7655043,
+        "bytes": 382957,
+        "summarySha256": "3fad97348999fc093337eb17ca8b3ec120638ab2f1cd2a3f360b14f59c5cf446",
+        "beforeSha256": "4806567dc1642ee7a3c8327f268d76ba59784f53d5228fd4b2f04e62ceee4be0",
+        "afterSha256": "036e92ab8c5a0cb054735fd1b4610b03bfd6992ba6367c47bbe3b72d51228085",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:32:frame:d7508231ffa9f7df",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le sens du quart de tour est utile mais la connexion évoquée ne dit plus quelles pièces pourront se déplacer ensemble.",
+          "candidateSha256": "71aa52822f35e77fe747e6acb4c51d46ca2e8048d5c6c6edbdf550a234eff92d",
+          "legacySha256": "7771f8a929ab3211f521b11507c84b81955f79596b8331602dda614cbd78ee63"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "ece31c810faaf4a92cf3480616055aecf1fb00eb4e641a92506286e9da573b39",
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "27cfe31d86adf5085cc1429ba0518c1961456516b8984ec0119c96a68d74df02",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "33": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 8038000,
+        "bytes": 390803,
+        "summarySha256": "d79bd9f3681b83b9dcbf60f33f6c4dfc27e664c35147700a6f3a8c02e1cb1f4c",
+        "beforeSha256": "036e92ab8c5a0cb054735fd1b4610b03bfd6992ba6367c47bbe3b72d51228085",
+        "afterSha256": "4ff41cc8645f5655adac5d6753c3739f4dbc9119bb222adc93ad236542a70d24",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:33:frame:8a96d923a24b54e1",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le sens du quart de tour est utile mais la connexion évoquée ne dit plus quelles pièces pourront se déplacer ensemble.",
+          "candidateSha256": "71aa52822f35e77fe747e6acb4c51d46ca2e8048d5c6c6edbdf550a234eff92d",
+          "legacySha256": "7771f8a929ab3211f521b11507c84b81955f79596b8331602dda614cbd78ee63"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "43ddbf453606919eaa85198880bf7583c0bc08b9d857918eb947feb3d83ea027",
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "383cb34162cedf6c7f59e593b3a72b5fa6ab46993b104919ef5e52d801ce539f",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "34": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 8428803,
+        "bytes": 386320,
+        "summarySha256": "34d6ee90b19f0cb07c848a6b127f1ca6252623dc5980048b059a76676c23bb73",
+        "beforeSha256": "4ff41cc8645f5655adac5d6753c3739f4dbc9119bb222adc93ad236542a70d24",
+        "afterSha256": "3351c5e51042232bbbe299796c2e5719eceabbb2e033f60ea822cdc2950e093b",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:34:frame:6fd0d36d5835df97",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le sens du quart de tour est utile mais la connexion évoquée ne dit plus quelles pièces pourront se déplacer ensemble.",
+          "candidateSha256": "0a0bffdb13b02dfcafa408afd89062889498865369f2ec7ef9948b3ca96bf572",
+          "legacySha256": "bf773c655698eec882509b52a88dbd398103d1c2fda767d2c22c820548e56a41"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "e39f87df7b70c580075489f51384581a0925b8b5deaa9f2f41f75b89dc741e84",
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "d0fb0fef47968a0cff47691056456f01eb983b2c1cba75bbfb9b16e372ea08a7",
+          "legacySha256": "fb45a231016f3a97751c5150d01617d707bd4c2182fe57a0d024f5362505d007"
+        }
+      }
+    },
+    "35": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 8815123,
+        "bytes": 344940,
+        "summarySha256": "899254460d1230078c1fe0aa0434a0032f0e97ffe1024db674a6e0969510ec51",
+        "beforeSha256": "3351c5e51042232bbbe299796c2e5719eceabbb2e033f60ea822cdc2950e093b",
+        "afterSha256": "50c234999956bc4fb6f71c358577e08509d7612faf77be63299af02e2c16b8f6",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:35:frame:01e9811c88cddddd",
+      "criterion": "poles.select_for_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’accord avec le plan et la case à sélectionner reprennent le sens hérité sans expliquer pourquoi cette pièce doit tourner ensuite.",
+          "candidateSha256": "abd138a93e7a1cdec3564c12eec2a815040b0132c29c76c8e3f2f40e2d06332e",
+          "legacySha256": "9ae5a7f1c9a2854dad524a5d69a330a2a51a465eae44ec486e6cee8ab9b5322f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "bf15a6b5d679e99895af637774a8e58c661909ad4f50e11518ace942df921673",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "48c2acaff133a05640d612d3ecff43b3dd384e97c6807034bd2396c0aa24cdee",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "36": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 9160063,
+        "bytes": 391657,
+        "summarySha256": "326f8a30c944289a03333e167076e664e62945d4ccb577320654c79e7572ae18",
+        "beforeSha256": "50c234999956bc4fb6f71c358577e08509d7612faf77be63299af02e2c16b8f6",
+        "afterSha256": "1b066bc8a1edca45dc22dd898223798369bc7ea4855c59b69fc040500e4c008a",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:36:frame:a238112c54af1574",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le sens du quart de tour est utile mais la connexion évoquée ne dit plus quelles pièces pourront se déplacer ensemble.",
+          "candidateSha256": "e6dfe3d29a5bbd81009e1e8d2ab725c73dcea262297d8b8cde2b0685a0add704",
+          "legacySha256": "be722bed12c52921a7ea4806f35bb6f2d07a8f90cdc90cf727236aef884a9372"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne le sens attendu et le point de départ, puis les changements de cases ou leur stabilité et la situation finale de la cible.",
+          "candidateSha256": "318fa1de15a90797ec5872571815f8881de42a3088ae74206067359dbc2265f2",
+          "legacySha256": "63ba46a78209498a276e57b3f5a7a262cbb8e7cb96a0cb1630991e78385f80c2"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens du tour est localisé. Les positions changées ou stables et la vacance de la cible sont bornées aux images effectivement reçues.",
+          "candidateSha256": "ba83600a2849c348db3278dd7b94b4a7790fe4b7da0c0167cc30ec21c873e685",
+          "legacySha256": "3cbd1d17a6f17a526fcacea26d04deebfc1e81f33ad13e5800aa92de8960881b"
+        }
+      }
+    },
+    "37": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 9551720,
+        "bytes": 381560,
+        "summarySha256": "b037a4d08194e46dae651b2ec910ba62d99f42f33366aff4dc00465c439f417e",
+        "beforeSha256": "1b066bc8a1edca45dc22dd898223798369bc7ea4855c59b69fc040500e4c008a",
+        "afterSha256": "fd8a51c810f21f72641e8195f8b3bf4c12fb9f4d13bb3132cf11c03b4a8a4e4c",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:37:frame:6302b1eb1438d4b5",
+      "criterion": "poles.select_for_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’accord avec le plan et la case à sélectionner reprennent le sens hérité sans expliquer pourquoi cette pièce doit tourner ensuite.",
+          "candidateSha256": "fcb7fe213a9b93585bc793c53f85efe2dc220cdbcae3f42c661c14547353f633",
+          "legacySha256": "e46f6e52d0b36a9de45d1d4a6a7103e80ef4ebc78cb126758a8a27a0165d11fb"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "65853ce6c71893e17ef6e127c8f58caafb693e2be5c1b514f3eb4ac948c18bd6",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "813728177520e5aa2a6b8bee44846cf85ce37eed5badcf8ccb40ac038971fba7",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "38": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 9933280,
+        "bytes": 392038,
+        "summarySha256": "83039ea522e48dc5e3ef6cee389b8d14b5d1e601cc25183f13bedb773b2c205c",
+        "beforeSha256": "fd8a51c810f21f72641e8195f8b3bf4c12fb9f4d13bb3132cf11c03b4a8a4e4c",
+        "afterSha256": "7b4dfca13bc4cdd8f1d867bacc67dbf20de614e79b21798871dc0cf1c30dd52d",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:38:frame:2445b69c82bafcf9",
+      "criterion": "poles.check_settled_turn.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le modèle distingue avant le tour la pièce tournée de celle qui traversera la cible et situe son arrêt prévu au-delà. Le franchissement seul ne suffit donc pas.",
+          "candidateSha256": "bf1e02171f142f9af50f664ff72a7811d0e47fea609bd0055d03afa3cb0a28fc",
+          "legacySha256": "d3fc24d727e6e317aaa5a98bbbc86e4930707ec76b6a7b433774a095425746ce"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le test situe les nouvelles cases et demande si la cible est vide une fois le mouvement achevé, sans exclure un passage intermédiaire.",
+          "candidateSha256": "4e887a20ea0c7b7c3124f98ab84b2016ff7657550c4b9b3b14f25dcfce0c524c",
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le retour date le passage et la vacance finale et distingue l’identité de la pièce de passage par rapport à la sélection.",
+          "candidateSha256": "ec59fc221814124124c5fdf0ef68296951182f55f18d06da66c7da72c7afb5d4",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "39": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 10325318,
+        "bytes": 386653,
+        "summarySha256": "09ff1f37ef5508d01ea9c13f4ceb0eac2f0cf778cd3269d8e971a1f90e18e7be",
+        "beforeSha256": "7b4dfca13bc4cdd8f1d867bacc67dbf20de614e79b21798871dc0cf1c30dd52d",
+        "afterSha256": "89f539f4245ea6624034bf7d4e75f175aa88c66570ba3db0c06ca883c12e6c79",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:784866a916b284fc",
+      "criterion": "poles.prepare_marked_arrival.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le dernier retour autorise la suite. Le clic prépare la rotation, le sens mesuré explique l’alignement prévu avec les deux voisins et l’arrivée sur la cible.",
+          "candidateSha256": "a1d0f5758fdd78f793a0210df9d3c5977d30fbc9a30297e32928493346141b5c",
+          "legacySha256": "07128df64b477eb6b097a33337896fe2eaf8307b67aecfeef309d890482f555e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque à contrôler est localisée sur la pièce choisie. Toutes les positions et les orientations doivent rester stables pendant la sélection.",
+          "candidateSha256": "198fe2726cebbdd5980b6a360bc1b372268e2e41e6379e6a18b84227dc402eb3",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La marque est située et l’absence de déplacement et de rotation est confirmée.",
+          "candidateSha256": "9866ec4d5cae83e3bc9d47d73735c3adec4a260149821c09215426504908ae44",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "40": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 10711971,
+        "bytes": 393659,
+        "summarySha256": "f72c62f22739a2dbf42f9b4ad5feb737203e5cdbfad648e1f91795a62038789f",
+        "beforeSha256": "89f539f4245ea6624034bf7d4e75f175aa88c66570ba3db0c06ca883c12e6c79",
+        "afterSha256": "e44bbf6133b5e0b353e9faa3e38dc3b12d61c8733bbf4a9b1409cef02d1b8e61",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:7c98585589baa898",
+      "criterion": "poles.project_marked_arrival.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le dernier retour autorise la suite. Le clic prépare la rotation, le sens mesuré explique l’alignement prévu avec les deux voisins et l’arrivée sur la cible.",
+          "candidateSha256": "0db87a598e48d98a1f2039636ff704ebb9626d975e22b2eebabbf07ded13644f",
+          "legacySha256": "bf773c655698eec882509b52a88dbd398103d1c2fda767d2c22c820548e56a41"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle situe la cible et explicite la validation ou les positions et orientations attendues des partenaires.",
+          "candidateSha256": "ab9b6eec6984e8bf81b4af8fce62278c18ae6025fa382809cf0858afeba9ff9e",
+          "legacySha256": "7e89d6f33a50ca80ae5cf8d90c74abf99d06fb5f8a8d16f1859b47007d440c45"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La pièce sélectionnée occupe la cible des images 3 à 5. Les deux voisines restent en place, les orientations concordent et la clôture est enregistrée.",
+          "candidateSha256": "69d933842c972ed346e43133603a35a601c5213070b320de87321cac111bf153",
+          "legacySha256": "4c3057542dea5a3711e7e051bd912752c658d098598eec50b3e81f8dc7b579c2"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1714 @@
+{
+  "game": "SS01",
+  "series": "14",
+  "source": "1249f74029d292a097deafbcc928b8224fb77ed6",
+  "run": "48612403068",
+  "artifact": "16436722416",
+  "manifestSha256": "9c7d59c4ec3d710c39e87e66c7358f24dcb73336daf66c46dbe174a25e3ad1f2",
+  "whiteAdmissionsAdded": 0,
+  "scope": "Comparaison des champs des seules actions listées. Le paquet de chaque geste fournit le résumé, les faits du choix, le reçu et les images. Les deux versions anglaises sont dans la chronologie au même indice, à partir de 1.",
+  "proofPaths": {
+    "Why": [
+      "summary.choice.facts",
+      "summary.choice.evidence",
+      "before"
+    ],
+    "Check": [
+      "summary.choice.expected",
+      "summary.choice.facts",
+      "before"
+    ],
+    "Observed": [
+      "receipt.nativeCheck",
+      "before.frame",
+      "after.frame",
+      "after.frames",
+      "after.levelsCompleted"
+    ]
+  },
+  "rating": {
+    "overall": 2.7,
+    "dimensions": {
+      "clarity": 2.9,
+      "fidelity": 3.4,
+      "continuity": 2.7,
+      "evidence": 3.3,
+      "decisiveCoverage": 1
+    },
+    "coverage": {
+      "complete": 16,
+      "total": 82,
+      "scope": "Tous les moments repérés automatiquement sur le rejeu natif. Les quatre premiers axes portent sur les actions relues. Voir decisive-coverage.json."
+    }
+  },
+  "findings": [
+    "La revue porte sur 50 gestes, 62 images et 150 champs. Les 444 commandes, les textes hérités et les empreintes avant et après concordent avec la série 11. Les deux Check de fin d’approche et le dernier Observed sont les seuls textes composés modifiés. La revue ajoute A56. Parmi les 147 verdicts communs, seul l’Observed de A444 change.",
+    "A1–4. Le clic déplace le repère blanc de (16, 33) à (13, 39). La montée de la seconde croix sans déplacement de la première donne ensuite un indice de contrôle. Le composé de A2 omet cette immobilité.",
+    "A37–49. La pièce manque (43, 31). Quatre commandes la font passer de l’autre côté de la pièce mobile. A41 place son centre en (37, 15.5), dans la case prévue en (36.5, 16). Le contrôle de marche et le test du mécanisme divergent. A42 teste la poussée vers la gauche. Seul le retour de Space à A49 situe l’arrivée en (24.5, 31).",
+    "A51–56. Le dernier pas à gauche laisse la pièce mobile en (21.5, 39.5). Le centre mesuré en (22.5, 43) appartient à la case prévue en (21.5, 43). La poussée vers le haut est le test suivant. Les contrôles de A41 et A56 distinguent le centre de la case. Les deux retours perdent les positions mesurées dans l’hérité.",
+    "A279–308. Une réinitialisation au niveau 6 et aucune annulation. Les 445 opérations comprennent les 444 gestes et cette récupération. A280 retrouve le plateau de A251. A306 et A307 reproduisent A277 et A278. A308 part du même plateau que A279 et tente Down au lieu de Up. Le lecteur ne sait toujours pas pourquoi le trajet change.",
+    "A433–444. La sélection change à A434. Le transfert de A442 place la première pièce en L6C5 sur les images 4 et 5. La seconde, restée en L7C15, rejoint L7C16 puis L7C17. A444 conserve les deux positions et la validation de sept à huit niveaux sans extrapoler la règle.",
+    "A444. Sur 15 pixels modifiés, huit appartiennent aux silhouettes orange. Deux autres correspondent au repère blanc passé de (47, 19) à (50, 19). Les cinq derniers changent en L15C14, hors des deux cases de la pièce contrôlée. La distinction est vérifiable. Le texte final reste long. Les 35 contrôles absents et les retours de poussée encore trop génériques limitent la note."
+  ],
+  "counts": {
+    "actions": 50,
+    "proposed": {
+      "Why": 12,
+      "Check": 13,
+      "Observed": 9
+    },
+    "orange": 116
+  },
+  "actions": {
+    "1": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 69359,
+        "summarySha256": "60185f8b4c6f66f8244cf534e9a7a321522822476c2a81c3c5d6266fb3130ce8",
+        "beforeSha256": "fb6ec48d2081967c621e8c3e1643dccd3a168f7efaba7ec5418b7615ecc15f6c",
+        "afterSha256": "4673a9e77c4154b7e4fc46c7c9673c80ea528135f4aab9f5000b0220b979afb6",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:c62141ed0108269b",
+      "criterion": "prepared.cursor_select",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La couleur et les deux positions rendent vérifiable l’hypothèse de sélection sans présumer la réaction au clic.",
+          "candidateSha256": "2ba8cc378dd8fd8f3bccf10399bf6d9a134a0b77129d702d0120014c672a4a99",
+          "legacySha256": "9f8f8bb511f1cdc2c2aa431efb7019ef772ac2338f546bc7f370f46084933da3"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le test distingue le déplacement du repère blanc puis la réponse de la croix marquée pendant que l’autre reste en place.",
+          "candidateSha256": "4fe7b4adf32f673a2d90f81ea3ebbfffe36aa8d9bd0bb41df86a9ee389386f34",
+          "legacySha256": "fa3ecc1bf06006f1f7c8948e29a612495e5f2346f378c1317cca386753cb7b4b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le blanc disparaît et réapparaît aux deux positions prévues, sans conclure encore au transfert de commande.",
+          "candidateSha256": "0a94b441b2488231376ce39d2d75a48299c3ac8c6ebd9d7fb9e339c28665747a",
+          "legacySha256": "9b3ceed24bacdb5665161f4ab87ea8e54808ab2300e05f2329d11e4c72a78bc7"
+        }
+      }
+    },
+    "2": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 69359,
+        "bytes": 77965,
+        "summarySha256": "c766fb0fbe24ef52a356711d00bb9b1b1c8a6c092eadc3dabe61497d1d90ee70",
+        "beforeSha256": "4673a9e77c4154b7e4fc46c7c9673c80ea528135f4aab9f5000b0220b979afb6",
+        "afterSha256": "fd4cf387a494805763b0f0e8310dddf0290c5f3c58ae83b6d1a41a4de79b3fe3",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:980956aaf0263239",
+      "criterion": "prepared.cursor_verify",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le déplacement du blanc motive le test indépendant par Up pour identifier qui répond.",
+          "candidateSha256": "8f3d1e66167d55cb05c77ef6666a5f94b7a09547fa469e256e724909238c8708",
+          "legacySha256": "f000fe63a598becce2692a67ea04a8921221a457e6e15dd0fd9f1669b1a80e04"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le test distingue le déplacement du repère blanc puis la réponse de la croix marquée pendant que l’autre reste en place.",
+          "candidateSha256": "15df907282ec8e3e644d31239484997bb715e352fdab228b916d2e4518ec6d28",
+          "legacySha256": "04881f552a8638dec23e5d0a4837420ecde024634b126af1a076e7e3667cc362"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le mouvement du motif ne confirme plus explicitement l’immobilité de la première croix.",
+          "candidateSha256": "1d6a327e69d41006ed89e475ae74acc87db99922189ef710eef4427a5e44ce4a",
+          "legacySha256": "be41e622c068447a243c910655e78d2e33b989b512ef069266949dd4b7d8453d"
+        }
+      }
+    },
+    "3": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 147324,
+        "bytes": 105908,
+        "summarySha256": "7267d79e5485fc3677edd1e9b9863e8f7d128f88224fbc834580c065d8e3152f",
+        "beforeSha256": "fd4cf387a494805763b0f0e8310dddf0290c5f3c58ae83b6d1a41a4de79b3fe3",
+        "afterSha256": "6034de4f17ca8f01d86254475570d38d37b7c9fd4642117f621b9cbd8e5d42d0",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:bac26cf4557ce6ea",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’ordre des essais ne dit plus quelle forme peut bouger. Le lien entre les deux essais de Up successifs manque.",
+          "candidateSha256": "807565f77d58e0a889ce7d560b8932b980c0dd0bf1f3abf4426aeb9627502968",
+          "legacySha256": "d776ab3a7e4d9ec4930ae1dec70d88c02e42538fbacbd421365404856c47813a"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle global ne demande plus de comparer le déplacement et l’apparence de chaque forme.",
+          "candidateSha256": "486ae2230077c3fb69eea5bae16561a26436c3b8ac61932bc2625138e8576e99",
+          "legacySha256": "32d57035fb8be9d93b822645d3e9880d4508e959a08baabccf2d74f8540e8267"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le passage aux coordonnées de pixel ne clarifie pas le déplacement ou la zone modifiée disparaît.",
+          "candidateSha256": "6d6f0790d94c7069b4e1caad3b839c4be141ab9f11be41cf1722524d6712dd1e",
+          "legacySha256": "792d443141323b95c3ef9e51b075645bc2f7ed904501964eba2792a3e99e72ed"
+        }
+      }
+    },
+    "4": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 253232,
+        "bytes": 114558,
+        "summarySha256": "f0e4d11861913674a76f11dfa37a6dc05246b4472d7115cc0226da291e897e13",
+        "beforeSha256": "6034de4f17ca8f01d86254475570d38d37b7c9fd4642117f621b9cbd8e5d42d0",
+        "afterSha256": "fa26852fc2da9436701da759fe5166590297e1d34a21eeff684df1f29995927b",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:d0d1fa9cf52da959",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’ordre des essais ne dit plus quelle forme peut bouger. Le lien entre les deux essais de Up successifs manque.",
+          "candidateSha256": "5a026835a7235d8089e1079470ae0d0de52e5183a55cd370cfad01fc7e7b6547",
+          "legacySha256": "a8e4b714f4cb6a899628b959b93dd538373acc11f5961ba1e822c8d2cd9ce7ae"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle global ne demande plus de comparer le déplacement et l’apparence de chaque forme.",
+          "candidateSha256": "e0ab2587432f32f2a9af0670dbad230e21e9405df44a67ddc39be1b4fecd0a62",
+          "legacySha256": "32d57035fb8be9d93b822645d3e9880d4508e959a08baabccf2d74f8540e8267"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le passage aux coordonnées de pixel ne clarifie pas le déplacement ou la zone modifiée disparaît.",
+          "candidateSha256": "f7ceea3e6ab072f6c59da4592bd7e6f4143576930ce4f78eea580069360673f5",
+          "legacySha256": "18862124e820a68400b08cb9f2765f79c143e5aa7bca82a64969df292963ca02"
+        }
+      }
+    },
+    "36": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 8067945,
+        "bytes": 308104,
+        "summarySha256": "2845724ca9d0d21231e2851b999ad3f2c83cc0f41fed8b7a4bd6ca7e3bd951e1",
+        "beforeSha256": "fbf0c7b8cc6d4a2f041c5da87a5ff00e4dac6f1e84ce4762f1912a2f87d11da3",
+        "afterSha256": "678d08bdb3c846ed5fc227f4ad49011842b3d9333fce5fb89fa91060dc08183a",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:36:frame:c34bd15945d59dac",
+      "criterion": "travel.reach_mark_before_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La marque visible en L5C17 devient une arrivée en pixels. La formulation sur les directions mesurées rend la priorité de la marque plus difficile à suivre.",
+          "candidateSha256": "50c9eba5f1c8096dd3ba59635551ee93e92862f9930021680775f652bf840983",
+          "legacySha256": "632c9e3d8efaf2ee158725862f15d7d6c377c3d95c8adbf3a4e0d1f5a13f1e3d"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "7c7d417ecbff52c244d7aa24e0f6b8c1a16b1c8389670b2a11fadf6aa50d0612"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Seul le tableau suivant est visible. L’annonce de victoire perd la distance restante et la réserve sur le dernier contact.",
+          "candidateSha256": "fb26638db30cb79c5da199b1b8e3b10379fa465f1b6d4369c39ad77dd0397c82",
+          "legacySha256": "d1d9a52ea228939cc1d28c36b35c2c617380c3ab15c62378400338ca90a0c563"
+        }
+      }
+    },
+    "37": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 8376049,
+        "bytes": 251545,
+        "summarySha256": "a6802ecd850616bc5eec49ff97e2a0a20addb34ac6f0211dd3f262bb5606fde7",
+        "beforeSha256": "678d08bdb3c846ed5fc227f4ad49011842b3d9333fce5fb89fa91060dc08183a",
+        "afterSha256": "64d19d6cbcfef4593024be01b96d53a42a42a5d7e9cceda2fc3f313b29f60e68",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:b03a285600cc3e33",
+      "criterion": "prepared.recheck_witnessed_preview",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé omet que Right avait déjà produit l’arrivée qui motive le nouvel essai.",
+          "candidateSha256": "1e1b498f817c2c88d98ed7fb01473f5bdad8a5a37be8534035a00c509126a12c",
+          "legacySha256": "dbf3753e76de7acad16f5710d4c62fa259ee33b0a84e26b753a21abd21ed01a1"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La vérification de couverture situe le départ et le point annoncé. La liste des pairs du témoin est vide.",
+          "candidateSha256": "ad9ae5979674d6f0967c580ad41fd6780599ea2a90a23ffcee6728f78ba4f1ff",
+          "legacySha256": "3db4cffbf61565ef24717455f0366ed3410ab0f578d14c4d83daa564ac1ea3b3"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le départ, le centre réellement atteint et la position non couverte rendent la réfutation contrôlable.",
+          "candidateSha256": "db1b8e558172fc9e5197e31325980c51a94db8a333e0218c202aa2ced3c83fbe",
+          "legacySha256": "d3f8a89ab2c697fe3f818ecf79203e409b9d9b11b35b85150bffd6831d06752a"
+        }
+      }
+    },
+    "38": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 8627594,
+        "bytes": 368133,
+        "summarySha256": "ddb8f61877cc18c583f94169594e408c48e5ce26599fd799d9164ddfd33f4264",
+        "beforeSha256": "64d19d6cbcfef4593024be01b96d53a42a42a5d7e9cceda2fc3f313b29f60e68",
+        "afterSha256": "8567a388a0de019f84bbea2bbe7a73f9f8ea82c66ec3b7ee0ac89d3f8718e641",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:db2a683b59e5eae4",
+      "criterion": "prepared.approach_mechanism_test",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le pas courant et le nombre de pas avant le contact sont distingués de la future poussée. La position de la pièce mobile prépare Space et l’arrivée reste hypothétique. Le départage est justifié.",
+          "candidateSha256": "335b305c90845550ef38bbf307afaa82c3dc49a6a31e2ff3d3f5e8c1bda4e288",
+          "legacySha256": "35816b1f87b4f597c65da6d7a3323a849bc61f57c3efca1f10540ce6d07d336d"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux positions distinguent la case à rejoindre de la pièce qui doit rester en place jusqu’au contact.",
+          "candidateSha256": "3b31f8e3504a7d108acd821dd2dc1d531ed79dce3a7dd4c826642fdbf429d66e",
+          "legacySha256": "23584273ca9b683aa60002f9b1164d2fb94d183d220d61998893e8233c19155b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La position mesurée de la pièce contrôlée et celle de la pièce restée en place sont explicites. La case prévue est distincte du centre mesuré si les deux diffèrent.",
+          "candidateSha256": "47bdf2fe424557169ab9f4cc871070a0b388a444c369c1dcb979da78b149ceb3",
+          "legacySha256": "a25160862bdd28e8bc5073c3f41f07ff1c69504cfd95ed99f9357db75287b7a8"
+        }
+      }
+    },
+    "39": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 8995727,
+        "bytes": 367595,
+        "summarySha256": "6ed5af7788bd250354f734c2c699d083d4d3cd8ec4ab01c98718c512b4fa977a",
+        "beforeSha256": "8567a388a0de019f84bbea2bbe7a73f9f8ea82c66ec3b7ee0ac89d3f8718e641",
+        "afterSha256": "b0f6e9456115d6981194e98e67bf97559c49f6030d93be6567a2654125f9fe39",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:39:frame:4355cbaaa3af4085",
+      "criterion": "prepared.approach_mechanism_test",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le pas courant et le nombre de pas avant le contact sont distingués de la future poussée. La position de la pièce mobile prépare Space et l’arrivée reste hypothétique. Le départage est justifié.",
+          "candidateSha256": "2b61654991e1840cde22ffb5e4ba099350d7076bbb5662109dab1e6a1c32aa6d",
+          "legacySha256": "53d34e033ff3fb3c35fea5c2768eab7146aa189ff68d2b012f87922bdcf7a876"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux positions distinguent la case à rejoindre de la pièce qui doit rester en place jusqu’au contact.",
+          "candidateSha256": "591e8fb495297c4f74c08db5f45a8bf97063d6025fed323d023c490e80795edf",
+          "legacySha256": "d121d41cb50b117b9ce0c4c6c4b8befe6cc45dfe0d7e31d8a5d7801dc57b3807"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La position mesurée de la pièce contrôlée et celle de la pièce restée en place sont explicites. La case prévue est distincte du centre mesuré si les deux diffèrent.",
+          "candidateSha256": "768a927c62343b4a3389996d187f4e3be555b7bba60083cae7edb3cdd781e7a9",
+          "legacySha256": "1878ee2e0b359e6634c958b1f886e0b76cba6ae670b8cf8cff3e6926644e80c9"
+        }
+      }
+    },
+    "40": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 9363322,
+        "bytes": 366723,
+        "summarySha256": "0cd236b54390b0de0c085994f9c6dd05b83364cbda9a50742b6d4f7dbea2ad12",
+        "beforeSha256": "b0f6e9456115d6981194e98e67bf97559c49f6030d93be6567a2654125f9fe39",
+        "afterSha256": "8a52b835a78eed9237b09bd330febe3f538019a06078a238a2709459774cc74c",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:40:frame:39eaca499bb8fe96",
+      "criterion": "prepared.approach_mechanism_test",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le pas courant et le nombre de pas avant le contact sont distingués de la future poussée. La position de la pièce mobile prépare Space et l’arrivée reste hypothétique. Le départage est justifié.",
+          "candidateSha256": "565494430f7dc6c25c87ed1652548652c3ffee1f9c201ac538899210c7f40f51",
+          "legacySha256": "3f2af1a7b92a060e238e39b78db2ee2e90dfef72758ee20e2d8a6c23423ada1f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux positions distinguent la case à rejoindre de la pièce qui doit rester en place jusqu’au contact.",
+          "candidateSha256": "e9bc5922dd0474eeed412d54bafd7b0b45034d95e1c64d540d36090fae7c9bf0",
+          "legacySha256": "f2d02ca3068f53f4ddadfa8301e49d5bad442be051e7b2e55c65972318346ce2"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La position mesurée de la pièce contrôlée et celle de la pièce restée en place sont explicites. La case prévue est distincte du centre mesuré si les deux diffèrent.",
+          "candidateSha256": "091189ec661a4f1ca5d92f5341742b796e5020232605e143fc4cd38dfc5ea8fc",
+          "legacySha256": "acfac34f61a7dd4139f13a1f0182b8373541e174e9ad43b48b3e0b0ed40ba109"
+        }
+      }
+    },
+    "41": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 9730045,
+        "bytes": 405480,
+        "summarySha256": "3e57ddd7709898376480994033320c142d940eb943343a2b3f002045fd50d2de",
+        "beforeSha256": "8a52b835a78eed9237b09bd330febe3f538019a06078a238a2709459774cc74c",
+        "afterSha256": "3b9bab85733a07047f4a5a88ec5d4283598a343f29f9ad5c614e22f6e6e7531e",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:41:frame:d1ecc4b1735a2617",
+      "criterion": "prepared.approach_mechanism_test",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Down termine le contournement. La poussée vers (30.5, 15.5) reste à tester, la position à préparer avant Space et son arrivée hypothétique sont distinctes. Le texte hérité omet cette position et la commande courante.",
+          "candidateSha256": "d26b53e99cc25b88e96a36da01e69f5e26ff45585ee06bf560a47390955d1c84",
+          "legacySha256": "c16448928603985d1f380b9b932e3ef7f498d50a2f5a419265b6cb2b93c27c8f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle demande si Down amène le centre dans la case prévue en (36.5, 16). Il situe aussi la pièce mobile en (33.5, 15.5), repère absent de l’hérité. Aucune poussée n’est annoncée.",
+          "candidateSha256": "4199443e7e0c0ea1a454ebfc52b55ac3bf04ae9a41076999254c68b7bd359c99",
+          "legacySha256": "711ebd44939eecf4fe89875d6a7ccf69b34a0bf6e492c4cdbbed5a9af03951f5"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le centre passe de (36.5, 13) à (37, 15.5), dans la case prévue. Le contrôle de marche a relevé un changement alors que le test du mécanisme est favorable. Les 27 pixels et le soutien générique à la prédiction effacent ce décalage et les deux positions de l’hérité.",
+          "candidateSha256": "85f88f285fbebd88ef0a4b4fcfd7ebff64598dfb6c0c0c2fc35ddb5c3acfabc8",
+          "legacySha256": "eeae5a2787eee27d17751b97c181a115be8391378d3fb3c1815b9d281fdd8a46"
+        }
+      }
+    },
+    "42": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 10135525,
+        "bytes": 434664,
+        "summarySha256": "ca18c577354cd4c3eae0dfcd153119d6daa2490593627ec5ba3a8d8c69886376",
+        "beforeSha256": "3b9bab85733a07047f4a5a88ec5d4283598a343f29f9ad5c614e22f6e6e7531e",
+        "afterSha256": "f65eecf5b7e928b49eb485dc86e477f80361d092b47ad6b545a16fb637bdeb1c",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:42:frame:3e9303b395120a97",
+      "criterion": "prepared.change_stalled_access",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La comparaison de scores bruts masque le déplacement de trois pixels vers la gauche et la prochaine position de la pièce mobile.",
+          "candidateSha256": "5cac8024a00733bc8ad67cbeb37ed495029aff8815e0cc45042a4d121d34a18d",
+          "legacySha256": "ee4aa3a70cc9155f9d98bab30318cd863bf59b9f1c19c199c29f711d3487fdf3"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "b91953c8a2e460071c695d964f3d9a109f7cc7a22183f63a5367fcf55dfef463"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un compte de pixels ou le coin d’un motif ne remplace pas les positions physiques de l’hérité pendant la poussée, l’alignement ou le transfert.",
+          "candidateSha256": "63696977ddf977d0bcf6b623667ec91ceb982f98ba2235770865fa65d99748a7",
+          "legacySha256": "69d259839249f5822629d76586292bf2a21ae50e62ca7728dde70ee1b9750ad6"
+        }
+      }
+    },
+    "43": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 10570189,
+        "bytes": 521580,
+        "summarySha256": "8a9303186bc3fa24edf59c159b92e811a023d34557d99ea4d066df40bfc3d384",
+        "beforeSha256": "f65eecf5b7e928b49eb485dc86e477f80361d092b47ad6b545a16fb637bdeb1c",
+        "afterSha256": "d0c338e1c237de2834e91418336d2c2d9f2c6f916c3cce04ae60953b456b8da6",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:43:frame:34529fcb1b42f6fa",
+      "criterion": "prepared.change_stalled_access",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La comparaison de scores bruts masque le déplacement de trois pixels vers la gauche et la prochaine position de la pièce mobile.",
+          "candidateSha256": "5cac8024a00733bc8ad67cbeb37ed495029aff8815e0cc45042a4d121d34a18d",
+          "legacySha256": "0847a87a6979373502719147b302d090c8888e3936057a54d24ff4ae9a66d8ea"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "975af12a32cd73489351b945488866213e0cb14c70f0e20b73bb57e4b262af86"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un compte de pixels ou le coin d’un motif ne remplace pas les positions physiques de l’hérité pendant la poussée, l’alignement ou le transfert.",
+          "candidateSha256": "63696977ddf977d0bcf6b623667ec91ceb982f98ba2235770865fa65d99748a7",
+          "legacySha256": "b5961ea686603a5390af8d7dca2133a78b762236a7791d75bcf9738d9a3afc25"
+        }
+      }
+    },
+    "44": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 11091769,
+        "bytes": 519581,
+        "summarySha256": "56e1bad179b4e7f39950956a185152ea2ee8a829d000c778f29e09b3c95dd937",
+        "beforeSha256": "d0c338e1c237de2834e91418336d2c2d9f2c6f916c3cce04ae60953b456b8da6",
+        "afterSha256": "ea8c6338d67728498dbbd5b988aef367934b27e99dbe20714284724dad636240",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:4e1d08ff612197da",
+      "criterion": "prepared.change_stalled_access",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La comparaison de scores bruts masque le déplacement de trois pixels vers la gauche et la prochaine position de la pièce mobile.",
+          "candidateSha256": "c50e6c3798c74aa571a6d6ff44f0d544d3153615e0a53140b1025cedc7b99111",
+          "legacySha256": "2b8ede6bdc64d6cc0a7456feeb830a11d3310aa0f252197f4cc7c53e8cd62118"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "d226107de89fd491fe68a48167f8239a8ea2ecca82460ba0a3945e1744a0c521"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un compte de pixels ou le coin d’un motif ne remplace pas les positions physiques de l’hérité pendant la poussée, l’alignement ou le transfert.",
+          "candidateSha256": "63696977ddf977d0bcf6b623667ec91ceb982f98ba2235770865fa65d99748a7",
+          "legacySha256": "054d4b0ff3866adf28109899eae0390b12b02d08df9ba2a6cf087b89f83009fa"
+        }
+      }
+    },
+    "45": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 11611350,
+        "bytes": 519215,
+        "summarySha256": "3cbab60579f2473982f13b9e633dd13092489b009392c8a9fc0a0cd53722e57c",
+        "beforeSha256": "ea8c6338d67728498dbbd5b988aef367934b27e99dbe20714284724dad636240",
+        "afterSha256": "24aa6ed59869eb2e8fda040a094ab543c29c92f4288076f0fc1b027026cf0f42",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:45:frame:53e6bfc0d59af613",
+      "criterion": "prepared.approach_mechanism_test",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé retire la position à rejoindre et le nombre de déplacements avant le test. Les scores ne permettent pas de reconstituer cet alignement.",
+          "candidateSha256": "695d6526d05865099f573993d2bb3ac5ab3944fc7f3d65ea9f098f77f1823303",
+          "legacySha256": "8a0b3e06a6289474debfa0c27273a745b9e336cf475ad0c124cb2ec42ff30eb8"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "6c62de3e02fd3b7a39cf9cbb24405e2272cff8cf9cf431868a415520701d0750"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un compte de pixels ou le coin d’un motif ne remplace pas les positions physiques de l’hérité pendant la poussée, l’alignement ou le transfert.",
+          "candidateSha256": "7a9fbf0ff2d8ecfc1c8202d4c797c79b36170e831d4e80b1a43475a08d081158",
+          "legacySha256": "3d763d59686b256e81972e4322a8c15df8f048611e2ebe278faa1f0ae4d15c04"
+        }
+      }
+    },
+    "46": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 12130565,
+        "bytes": 516899,
+        "summarySha256": "fe42eab267463b715de5a7a4077ca0af2247c6684a1e7ce8ecdeecb68bf0275e",
+        "beforeSha256": "24aa6ed59869eb2e8fda040a094ab543c29c92f4288076f0fc1b027026cf0f42",
+        "afterSha256": "17f199cb51c0ad26b779fe31b9e893681a20bf70499c3461c799097c6434548f",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:cb06bbdd53a14f11",
+      "criterion": "prepared.approach_mechanism_test",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé retire la position à rejoindre et le nombre de déplacements avant le test. Les scores ne permettent pas de reconstituer cet alignement.",
+          "candidateSha256": "1bfeb698162b162991bb85f4a06063bb62b1c309103dc01b80c4b7c888bc37ff",
+          "legacySha256": "1c3c8095c1cc78f7d13290f9f2859099e85d1aa65a7a929f2a01208b570f481b"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "a38686472b15197e98782977310a7c8b5c397ec06b72e1c49db7b64db9deead3"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un compte de pixels ou le coin d’un motif ne remplace pas les positions physiques de l’hérité pendant la poussée, l’alignement ou le transfert.",
+          "candidateSha256": "2e0c646c0a2d74c31066d1141d3d67c91691a6e506840d769bce41a76d42ae2c",
+          "legacySha256": "ad05ee65180c5a60b388829e47318d344dff2514863580fd67e0bc4f4a7f5da7"
+        }
+      }
+    },
+    "47": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 12647464,
+        "bytes": 514604,
+        "summarySha256": "829721899e342643270daae29fadd43ff7d622e9fdcbddbee079bffbecb8d1a4",
+        "beforeSha256": "17f199cb51c0ad26b779fe31b9e893681a20bf70499c3461c799097c6434548f",
+        "afterSha256": "066a1360ac145b32f0db09a6c084381179db5ccd5295926202ad33cb9aaa9105",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:47:frame:b4faf4772d575b42",
+      "criterion": "prepared.approach_mechanism_test",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé retire la position à rejoindre et le nombre de déplacements avant le test. Les scores ne permettent pas de reconstituer cet alignement.",
+          "candidateSha256": "09bdc9dd625f22d08f03eb11f994577fb0400f9695fffd6bb40e5f186955b47b",
+          "legacySha256": "46f2a65ac6eba5a4b1c8a40c46a36dae6d48bb1a8b8a40596af3bcada5a8608f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "711ebd44939eecf4fe89875d6a7ccf69b34a0bf6e492c4cdbbed5a9af03951f5"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un compte de pixels ou le coin d’un motif ne remplace pas les positions physiques de l’hérité pendant la poussée, l’alignement ou le transfert.",
+          "candidateSha256": "2a0c4c530dc7060e6dd9411ddf74ee7d9988c6a924723cae718752778f3f75d3",
+          "legacySha256": "465a218fe24bbd834560f8577a78f063b85847e652319f4056c9cd3ed5b17127"
+        }
+      }
+    },
+    "48": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 13162068,
+        "bytes": 572965,
+        "summarySha256": "9c826d4f5dfc7ba29a5f47b3f246554756bc188d81a8bc092e018b24c01a4200",
+        "beforeSha256": "066a1360ac145b32f0db09a6c084381179db5ccd5295926202ad33cb9aaa9105",
+        "afterSha256": "51a33592e8d62ef6d1829e6dc337bc517b838174e9b81e9adf40bdb2c50782df",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:48:frame:49a28fc160080075",
+      "criterion": "prepared.approach_mechanism_test",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé retire la position à rejoindre et le nombre de déplacements avant le test. Les scores ne permettent pas de reconstituer cet alignement.",
+          "candidateSha256": "00e8fcacde420e1d51cdf35d1091abe2729ce707e03827bb8e59f9e3510027e1",
+          "legacySha256": "11547b2f8018f22d8cd80ff50d0371d985955b0ce227f13d19340b1d899b914e"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "eb9d432846eb41de635cba398f2c661b17f45e2ec740fd11aa7f9ef17eac7d24"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un compte de pixels ou le coin d’un motif ne remplace pas les positions physiques de l’hérité pendant la poussée, l’alignement ou le transfert.",
+          "candidateSha256": "8dbf6c81b7a5ba1b2b84890a58c3a8545b1a77e34f25515aabc46c02afd11d54",
+          "legacySha256": "8fa87d5a446dd6e8a3bcc589aa0ab5daba2d06b99464be14a64e50ea1553b024"
+        }
+      }
+    },
+    "49": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 13735033,
+        "bytes": 644767,
+        "summarySha256": "46adaee612a12a4c4e57628f156365f90f17b999d216044897964a2c0ee57402",
+        "beforeSha256": "51a33592e8d62ef6d1829e6dc337bc517b838174e9b81e9adf40bdb2c50782df",
+        "afterSha256": "003195b7a38f250df2a5ab96d31fb0266ed45eb0ee7816ded14977de88c45826",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:49:frame:3d0a991a8d6e6bb6",
+      "criterion": "prepared.read_prepared_access",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La préparation devient abstraite. Le lecteur perd la position du mécanisme ou celle de la case voisine à tester après le transfert.",
+          "candidateSha256": "7640dbfddfbee040bcbdc6a42678c28dbbb4a2d71cf8103344bcfa600da9ea3d",
+          "legacySha256": "1b3fc106675437d4cb8002cdedded1fdc0b5c2bc5d2534b82ffa04763829d5ae"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "4395a5545f75fa0ad184bc2d025af1a490f98ab5bcb06c600d66acd7b49ebfbe"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un compte de pixels ou le coin d’un motif ne remplace pas les positions physiques de l’hérité pendant la poussée, l’alignement ou le transfert.",
+          "candidateSha256": "4004ab2edcbed43d6ee676f1fb7ae8bf3f8ca197c92e5f68aeba0b3d53cffdd7",
+          "legacySha256": "7a6cbfb051eb55d9a1eeead3af5334e1f1060d7575939c8daec9a3b6e7ddc529"
+        }
+      }
+    },
+    "50": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 14379800,
+        "bytes": 667329,
+        "summarySha256": "82965e5c02668cac17ad400ee6dcc4e31d5f2f2ae791966b94965e5c96a99d29",
+        "beforeSha256": "003195b7a38f250df2a5ab96d31fb0266ed45eb0ee7816ded14977de88c45826",
+        "afterSha256": "aa5db89493a069c604f5230180625523d4dfba4e54a5b59dd6921a1b52189b53",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:e124a5454022ff41",
+      "criterion": "prepared.use_confirmed_access",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La préparation devient abstraite. Le lecteur perd la position du mécanisme ou celle de la case voisine à tester après le transfert.",
+          "candidateSha256": "41204c3b1924f1558d82dc4e0acb6814ba1b2802306f31b42a458a865624eb3e",
+          "legacySha256": "ae89353ce1e7cd129ffbca663942bbcb660f4b2a61a193bff2a76d60c98934c7"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "d080eb46de50daeb70e91d62fbe36e396d15e947f104e823f9381e69ca32ca95"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un compte de pixels ou le coin d’un motif ne remplace pas les positions physiques de l’hérité pendant la poussée, l’alignement ou le transfert.",
+          "candidateSha256": "bd1596bc984e02f6d179c5830d0c0f334637d6e7aff8dd4b0efa361e349ab9df",
+          "legacySha256": "74a879ddaf9d5685fc90165e8ef4f4bfaaf9a38172f43b90ec94b00e858aa1f6"
+        }
+      }
+    },
+    "51": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 15047129,
+        "bytes": 971029,
+        "summarySha256": "2eb82a3f7c0a36b681452f361abf0da9fe3110ddce9ee96a099791ecbaf8d178",
+        "beforeSha256": "aa5db89493a069c604f5230180625523d4dfba4e54a5b59dd6921a1b52189b53",
+        "afterSha256": "35ed9c3be95891518dcd5659d08aef3ce19c58abb6a731236508c4f922a964ea",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:51:frame:7f142231c2e6dde7",
+      "criterion": "prepared.approach_mechanism_test",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Down lance six pas de préparation. Les positions avant la poussée, après la poussée et avant Space sont séparées de l’arrivée envisagée.",
+          "candidateSha256": "0c5f094ace091c443299c29f865719dd9bed0e81e93e8b3050b4049e0e838b42",
+          "legacySha256": "c0c396125bd8711ee1bd4c3fcbd98c86ea8dfe220828e63825c72951e89123ef"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux positions distinguent la case à rejoindre de la pièce qui doit rester en place jusqu’au contact.",
+          "candidateSha256": "25a40d051eaf23887def75e08f38940c73497c7770e6ed8b2c039d2c13f58565",
+          "legacySha256": "7bb0037acb7d62319a66d100579b9b4623bf37130891c4d187b8d959ea96bee6"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un compte de pixels ou le coin d’un motif ne remplace pas les positions physiques de l’hérité pendant la poussée, l’alignement ou le transfert.",
+          "candidateSha256": "c382673880fbc75f3eb735fe93754391c2a8c2b4d8ef268865c4cdd87ec29e48",
+          "legacySha256": "901f68bfe6ebaf73e6a2fc07405ef4c46179bd8d1f14be792f0bafa3f433f863"
+        }
+      }
+    },
+    "56": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 19886722,
+        "bytes": 962528,
+        "summarySha256": "430a80e3febfc69934e2374961ba3afff7d49a44aec6dbed5bbb65e51be0b277",
+        "beforeSha256": "4cd541aeb0bd17efd142aa4d4eb1a32111a14be969b27f6210ec7bae96a8844a",
+        "afterSha256": "215b995f4bce0fba6685043780af8d2b011985d26d43d10bbded7c8e244dc049",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:56:frame:90f2992ec61a07fa",
+      "criterion": "prepared.approach_mechanism_test",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le retour favorable de A55 justifie le dernier pas à gauche. Le composé distingue la poussée envisagée vers (21.5, 36.5), la position requise en (21.5, 27.5) avant Space et l’arrivée possible en (39.5, 28). L’hérité omet la commande et la position avant Space.",
+          "candidateSha256": "b06301ceff78e5b2b391e74b42d41b0006fc9c530c9f020f5f35f94b6f85ae75",
+          "legacySha256": "632a1afab775450313c2c2ef7bdaba731e00acbdbbe13266baff592544f1efab"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Left doit amener le centre dans la case prévue en (21.5, 43) tandis que la seconde pièce reste en (21.5, 39.5). L’hérité ne localise pas cette pièce. Le test de poussée vient ensuite.",
+          "candidateSha256": "4077a80c401b1b1ef0fe73e3220591f3ba9a588c6424b40fe5b7260c11802f6b",
+          "legacySha256": "02a2bf9b04fbd59f9085303ff34c3d218fb0314caf9fc4f1566069e75b16bfee"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La translation de trois pixels vers la gauche amène le centre de (25.5, 43) à (22.5, 43), dans la case prévue. Les 38 pixels modifiés ne disent ni le sens de la translation ni où se trouve la pièce. L’hérité donne ce résultat physique.",
+          "candidateSha256": "77c5126db14785c983c503eedc6aa9764253ed8368fda87377ef1b54606eb3e8",
+          "legacySha256": "9ff84507cf19bd70cab8b24eac28765a416a3ed85e3ee4d5bf202195f66aa55a"
+        }
+      }
+    },
+    "250": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 95561714,
+        "bytes": 204988,
+        "summarySha256": "e7ee4ce5584ae796a6a59272cf72dc934a918af2a42e6258e887114b621464fb",
+        "beforeSha256": "f5a9ba3cd4e226dbc4f6da7c425bbab24f6d0b54e88bf18af562610a7ff2e843",
+        "afterSha256": "2cdb11b22e7be65bfbd6e6a131c5d514088fea7fcee062224f30538025d77227",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:250:frame:838b458a11a623ce",
+      "criterion": "prepared.reuse_witnessed_access",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La projection et le contact constaté restent difficiles à distinguer. Un passage de niveau antérieur ne démontre pas le contact prévu.",
+          "candidateSha256": "131886c3cfc379a1602891bf888b28fcb30e1f32b82e21e9bea388cfc556ee25",
+          "legacySha256": "80897fc3e5f65de98a4f303f8bfba566d9875483bda89c7b84fe2a207fc3f541"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "6a53eecfb058e6458f046ad70a9226b696fc5ac04c9e1d882d479afb5b7d9e50"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Seul le tableau suivant est visible. L’annonce de victoire perd la distance restante et la réserve sur le dernier contact.",
+          "candidateSha256": "971c12f401cf93d8169d002c168a4684bc51ef290435201f44bc25441d773df3",
+          "legacySha256": "8046f4f75204ab8e8c6acf4dde1a55da2b4517a1ad93ba80e69ec90787389519"
+        }
+      }
+    },
+    "251": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 95766702,
+        "bytes": 237233,
+        "summarySha256": "afda603a5ba50a7a52c25326464b496e6ee56aa720121474484b3012eea16e50",
+        "beforeSha256": "2cdb11b22e7be65bfbd6e6a131c5d514088fea7fcee062224f30538025d77227",
+        "afterSha256": "a9e5254d327fdeeff54333e27b7d09b633782d04896b62c62446682cf36d9c06",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:251:frame:49d9ee9aa6e57b03",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La prochaine case disparaît dans une comparaison de candidats générique. Les gestes répétés ne disent pas pourquoi le début du trajet reste utilisable.",
+          "candidateSha256": "5b1a354e684b4112be5ab968a033a2ff55f9215bf337e64da8959f598984e332",
+          "legacySha256": "cbffc593e97e7473fe5006ecc0632d2140247206c297dcf3e56b78991ca10dc2"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "be5bfc37cc8e2eed9f1607f94e053b49eecbeb5dc27d130728a77bea614857e3"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "c382673880fbc75f3eb735fe93754391c2a8c2b4d8ef268865c4cdd87ec29e48",
+          "legacySha256": "795b4168363c642f87c94ef7171e610dba89949987d9dceea8b71ce79ebd3813"
+        }
+      }
+    },
+    "252": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 96003935,
+        "bytes": 236509,
+        "summarySha256": "e19a28ddcbbeccea3a215e8c0374e33b1eac916fb94f6b2facfb192a1eaf28cb",
+        "beforeSha256": "a9e5254d327fdeeff54333e27b7d09b633782d04896b62c62446682cf36d9c06",
+        "afterSha256": "f34a9e47b5d489cee9b6fc7d779efe2ccc0066e80cf41eb6094f367b1c7b21e9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:252:frame:2ab0b860b8ddb76a",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La prochaine case disparaît dans une comparaison de candidats générique. Les gestes répétés ne disent pas pourquoi le début du trajet reste utilisable.",
+          "candidateSha256": "fe08cb5f568cac05c14483de6b8a8fb0973a6cbf3d4eeedd3066dbd754d60c47",
+          "legacySha256": "b3eb6b469ba40a72be862461150dfda429e59786bfd527b69ccc95079cff34e0"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "4adb5ad808af7b754cfcf8ca51ff44b3812b41d174cf8aac0994a172586f501d"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "5cf98cc538aee965a91864794846f75cd6d4cd65d2c545174cd2ba71b99115d1",
+          "legacySha256": "4c68fc471a7e1cbc03bce7c944d26bab79a92fa7c575cbb2edeb8306427d741c"
+        }
+      }
+    },
+    "276": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 102042355,
+        "bytes": 283485,
+        "summarySha256": "c4efee5bd15f70a2968e8d77d7687644c5180b0b0adf76984bb154a3e1d55804",
+        "beforeSha256": "8ffbd204a8c7ce5371d33ac9cceb80fe75782a9473004309e92c53b0108f8dc7",
+        "afterSha256": "b8be76f7211529819aa1aa3d9a2d8b5afce43684f9cba9cd8ec5f11a3263689c",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:276:frame:a68e693f70679ad9",
+      "criterion": "prepared.prepare_object_displacement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé ne donne ni la position de poussée ni la case initiale de la pièce. La destination seule ne permet pas de distinguer les rôles.",
+          "candidateSha256": "68264cf654de3dc8faef8e03a3974b81b80aabfec5107355b302088349860405",
+          "legacySha256": "643fdfad15ebd26f4cf651201a48906b26af53d0b88f83ec6e79dbf6cb52639d"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "5fa6a4e5e761823d7601d77e0202d6c10dcf9b40eb24a3683ff7a99f5bf2c2d6"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "a029f974ef828881b5a71ac0d927a2d34e5f29252e47777fb1cfb86afd515691",
+          "legacySha256": "b088e15cc4ce3e208c6a6f28db438be6be781010ed9897df2a40cd5c7362e901"
+        }
+      }
+    },
+    "277": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 102325840,
+        "bytes": 287447,
+        "summarySha256": "1e3e3116cfc2242e3d1aee6c7f5034748f806d63fc78727ed1a5825052adbf50",
+        "beforeSha256": "b8be76f7211529819aa1aa3d9a2d8b5afce43684f9cba9cd8ec5f11a3263689c",
+        "afterSha256": "d9bc500ff7c7106223d36f43260046fc348a57b979990ea9a5410aa3cebb316e",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:277:frame:5c63afa8d2a0c07e",
+      "criterion": "prepared.prepare_object_displacement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé ne donne ni la position de poussée ni la case initiale de la pièce. La destination seule ne permet pas de distinguer les rôles.",
+          "candidateSha256": "64bc85759a591a3ba211a8036b767e58803b92b111c7da57c85ba74a5373bd2b",
+          "legacySha256": "b6f681bedbd9c96271bc40ffdb191f1e1538f5f03bb57b1e3cedcf7d9a333284"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "47dea445593ee586c1b1cc25e2f474c96123b904e5ca4503c745de2e03553c1b"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "a029f974ef828881b5a71ac0d927a2d34e5f29252e47777fb1cfb86afd515691",
+          "legacySha256": "8e54e0636342e4d62a308ec36e1094652b0ae9bb45b1e4d2bb3c0a8f13e7ff31"
+        }
+      }
+    },
+    "278": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 102613287,
+        "bytes": 286922,
+        "summarySha256": "58ba60c553788c0efb47b5f5d8d56cf73c36c9cfd22631f6f5c90bcb04bea94d",
+        "beforeSha256": "d9bc500ff7c7106223d36f43260046fc348a57b979990ea9a5410aa3cebb316e",
+        "afterSha256": "2d0bad19ef9e150ca04f7eb6cb2b5ef9fcde358f68cb9d58e42a1f3f6dc39763",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:278:frame:8c6107dda4bc96fd",
+      "criterion": "prepared.prepare_object_displacement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé ne donne ni la position de poussée ni la case initiale de la pièce. La destination seule ne permet pas de distinguer les rôles.",
+          "candidateSha256": "00ee0a4f543ac48e21f9323920c74058f68415f0e8939817b7e8f7d65592f2c1",
+          "legacySha256": "f4a25e17d8c268b012d85b1c774bce8373a74ab767d77dd7ba99cd9af9a019b0"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "e31560a348292084d5117cd47bc36faf98e3db8d9678fb787d0b655d55dafbfb"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "a029f974ef828881b5a71ac0d927a2d34e5f29252e47777fb1cfb86afd515691",
+          "legacySha256": "a2df3b5b6911da017940646724b6798d66b0559926c0e1a244b57a36ef016caa"
+        }
+      }
+    },
+    "279": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 102900209,
+        "bytes": 316715,
+        "summarySha256": "5a0556c0aa0988d5c63065ee6dd828753245f4fcfee0010f828baa5da3031b60",
+        "beforeSha256": "2d0bad19ef9e150ca04f7eb6cb2b5ef9fcde358f68cb9d58e42a1f3f6dc39763",
+        "afterSha256": "0524c3162e595281842e79d74faca5aa6d1e23fb7edf100c8f1693688134b5d3",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:279:frame:f6f17b554ef78479",
+      "criterion": "prepared.prepare_object_displacement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé ne donne ni la position de poussée ni la case initiale de la pièce. La destination seule ne permet pas de distinguer les rôles.",
+          "candidateSha256": "be882e6a52bfa36f11995d5748d07ad183aed689d4ce3d2f203107c8b3a8b100",
+          "legacySha256": "08103638f3625f41574a6f5524c66ec35bc08d1343999d033ce4cdea843e9991"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "85dc052051003d35acbab6651a7acb203f80acc60fb853bcfce5a0f2705a8f38"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "803885ed683539429a8b94b297b6f84811f1beb31797a00a022a29db96b568a7",
+          "legacySha256": "d0988e4288b706c45b5fb5b1504df88c0b83e4ad899823affdb9eef2d254e41b"
+        }
+      }
+    },
+    "280": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 103216924,
+        "bytes": 316559,
+        "summarySha256": "6d56efda9b66a1841a3af9d0f3a51d95007b142107d23c56e293d33d688774f5",
+        "beforeSha256": "18f484142f5a2a75ed93dac9eeb3c00a106bc80e35387293f108e25195e9cf72",
+        "afterSha256": "a9e5254d327fdeeff54333e27b7d09b633782d04896b62c62446682cf36d9c06",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:281:frame:49d9ee9aa6e57b03",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La prochaine case disparaît dans une comparaison de candidats générique. Les gestes répétés ne disent pas pourquoi le début du trajet reste utilisable.",
+          "candidateSha256": "5b1a354e684b4112be5ab968a033a2ff55f9215bf337e64da8959f598984e332",
+          "legacySha256": "cbffc593e97e7473fe5006ecc0632d2140247206c297dcf3e56b78991ca10dc2"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "be5bfc37cc8e2eed9f1607f94e053b49eecbeb5dc27d130728a77bea614857e3"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "c382673880fbc75f3eb735fe93754391c2a8c2b4d8ef268865c4cdd87ec29e48",
+          "legacySha256": "795b4168363c642f87c94ef7171e610dba89949987d9dceea8b71ce79ebd3813"
+        }
+      }
+    },
+    "281": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 103533483,
+        "bytes": 316334,
+        "summarySha256": "c75fec14e0405055103166e35ae04710e454b7d82a6262eca154a5a8168e15bc",
+        "beforeSha256": "a9e5254d327fdeeff54333e27b7d09b633782d04896b62c62446682cf36d9c06",
+        "afterSha256": "f34a9e47b5d489cee9b6fc7d779efe2ccc0066e80cf41eb6094f367b1c7b21e9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:282:frame:2ab0b860b8ddb76a",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La prochaine case disparaît dans une comparaison de candidats générique. Les gestes répétés ne disent pas pourquoi le début du trajet reste utilisable.",
+          "candidateSha256": "0499e9c31783503ad7b51ecf8a272e030c340e887aa16b54646f10846bf866a1",
+          "legacySha256": "b3eb6b469ba40a72be862461150dfda429e59786bfd527b69ccc95079cff34e0"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "4adb5ad808af7b754cfcf8ca51ff44b3812b41d174cf8aac0994a172586f501d"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "5cf98cc538aee965a91864794846f75cd6d4cd65d2c545174cd2ba71b99115d1",
+          "legacySha256": "4c68fc471a7e1cbc03bce7c944d26bab79a92fa7c575cbb2edeb8306427d741c"
+        }
+      }
+    },
+    "282": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 103849817,
+        "bytes": 315333,
+        "summarySha256": "52ded8d0d8a2b3cd0555e74e1f305ca18a9a1396a9531d4d68561be00b288a7e",
+        "beforeSha256": "f34a9e47b5d489cee9b6fc7d779efe2ccc0066e80cf41eb6094f367b1c7b21e9",
+        "afterSha256": "ad612e559b26346aa69fbbf409eae2e155981d0cac0e5b632a8c7aa618a95775",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:283:frame:61e5c418c0a62b75",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La prochaine case disparaît dans une comparaison de candidats générique. Les gestes répétés ne disent pas pourquoi le début du trajet reste utilisable.",
+          "candidateSha256": "4e5623882c71fd6f61720dc20d3aef77cedf0c90349e07144603c99000b5b98f",
+          "legacySha256": "87bf85e3b5a10a5b58253cb99411930a6cf09b82c96025ebbe5efb915378c88c"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "b3e3831fb6cb3e9fc543aeffaec9a5be6d7ad280fe7b69e7aa8d13bf0cc55bf6"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "7b5e4c476f218ff132046e5d87f8cd5788f9024129a877e01e34fc20fc3d6d83",
+          "legacySha256": "b646602302bdf7eed7ca6e18e0258b32ce6c3947868baba6bbe121b02608d0cc"
+        }
+      }
+    },
+    "306": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 110790113,
+        "bytes": 291176,
+        "summarySha256": "fd4d4f1e488af8e0d0d8215860d78ab01a3d2ac22f9712a40cd89505a8303c29",
+        "beforeSha256": "b8be76f7211529819aa1aa3d9a2d8b5afce43684f9cba9cd8ec5f11a3263689c",
+        "afterSha256": "d9bc500ff7c7106223d36f43260046fc348a57b979990ea9a5410aa3cebb316e",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:307:frame:5c63afa8d2a0c07e",
+      "criterion": "prepared.prepare_object_displacement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé ne donne ni la position de poussée ni la case initiale de la pièce. La destination seule ne permet pas de distinguer les rôles.",
+          "candidateSha256": "64bc85759a591a3ba211a8036b767e58803b92b111c7da57c85ba74a5373bd2b",
+          "legacySha256": "b6f681bedbd9c96271bc40ffdb191f1e1538f5f03bb57b1e3cedcf7d9a333284"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "47dea445593ee586c1b1cc25e2f474c96123b904e5ca4503c745de2e03553c1b"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "a029f974ef828881b5a71ac0d927a2d34e5f29252e47777fb1cfb86afd515691",
+          "legacySha256": "8e54e0636342e4d62a308ec36e1094652b0ae9bb45b1e4d2bb3c0a8f13e7ff31"
+        }
+      }
+    },
+    "307": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 111081289,
+        "bytes": 290717,
+        "summarySha256": "a164d4b1444cfffc2526b776f08bb70f572dc34df4a7836bba2eed3112e1f19a",
+        "beforeSha256": "d9bc500ff7c7106223d36f43260046fc348a57b979990ea9a5410aa3cebb316e",
+        "afterSha256": "2d0bad19ef9e150ca04f7eb6cb2b5ef9fcde358f68cb9d58e42a1f3f6dc39763",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:308:frame:8c6107dda4bc96fd",
+      "criterion": "prepared.prepare_object_displacement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé ne donne ni la position de poussée ni la case initiale de la pièce. La destination seule ne permet pas de distinguer les rôles.",
+          "candidateSha256": "00ee0a4f543ac48e21f9323920c74058f68415f0e8939817b7e8f7d65592f2c1",
+          "legacySha256": "f4a25e17d8c268b012d85b1c774bce8373a74ab767d77dd7ba99cd9af9a019b0"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "e31560a348292084d5117cd47bc36faf98e3db8d9678fb787d0b655d55dafbfb"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "a029f974ef828881b5a71ac0d927a2d34e5f29252e47777fb1cfb86afd515691",
+          "legacySha256": "a2df3b5b6911da017940646724b6798d66b0559926c0e1a244b57a36ef016caa"
+        }
+      }
+    },
+    "308": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 111372006,
+        "bytes": 319100,
+        "summarySha256": "c87757e37a4120219a28b5872c01f587ccddd6f2f8bd948ecfc549b0eb87b872",
+        "beforeSha256": "2d0bad19ef9e150ca04f7eb6cb2b5ef9fcde358f68cb9d58e42a1f3f6dc39763",
+        "afterSha256": "323b53dcaeafe9fcea51377d96b24aa06b153c617d72bb0541e9b918a0610476",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:309:frame:f6f17b554ef78479",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le transfert envisagé ne situe plus la poussée ultérieure et ne justifie pas la bifurcation après la récupération.",
+          "candidateSha256": "8f7ffbc3acf266404ef68a1c3cf1733adc63749c3f9bc1a39c89cb3af43dbf85",
+          "legacySha256": "5e30a05b20f0cf936e941e09baddaa82063b79eeda1044f93491a4171118528c"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "ffdcf840982b195c919c09198c0bd9f1231e815133e940a3450285396af5ef5d"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "3e1d302b8753d7550260a3e383b0dd903e020bb4e7bfcc9023eae236502cb661",
+          "legacySha256": "cada130d0ecbf5882292e1760466b4c24d03afea44a29d708eadaa9bd8ef9018"
+        }
+      }
+    },
+    "309": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 111691106,
+        "bytes": 318450,
+        "summarySha256": "b490d59a68bdd0eb04b15d2fbb04333a2ae397343612faf68b03aff7401d4512",
+        "beforeSha256": "323b53dcaeafe9fcea51377d96b24aa06b153c617d72bb0541e9b918a0610476",
+        "afterSha256": "33936d92971c81130e0ce0836b89c83234e003d2bb058090afb5f56a8fd2f019",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:310:frame:713fc93870055dfe",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le transfert envisagé ne situe plus la poussée ultérieure et ne justifie pas la bifurcation après la récupération.",
+          "candidateSha256": "1adce58890b902f1cb4645d6e11cb6367ef7839437ef38524df87f2e8475dc7a",
+          "legacySha256": "5e30a05b20f0cf936e941e09baddaa82063b79eeda1044f93491a4171118528c"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "48a767b940c3a83e4449b7f0804490659d22027b15c251cf153beada23abaad5"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "7c4185647097f519a4599e18a81b007ebdd7ce732fb68f33f3181203fd8dbda1",
+          "legacySha256": "69348ff99b39621bffae0f357a8e6dee3bca49e3f32a4b2921a0519852ea6801"
+        }
+      }
+    },
+    "310": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 112009556,
+        "bytes": 318435,
+        "summarySha256": "618848158b2e6eb1b32603a88be757a1674d1ea1772778c57df2e589feab1291",
+        "beforeSha256": "33936d92971c81130e0ce0836b89c83234e003d2bb058090afb5f56a8fd2f019",
+        "afterSha256": "41f0464fe0fe8a42f0c96090c130585d58cdf7cba631e638d71cd95392e99d55",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:311:frame:369aa3521305c75a",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le transfert envisagé ne situe plus la poussée ultérieure et ne justifie pas la bifurcation après la récupération.",
+          "candidateSha256": "d90f54c7c4d412c77ffa4ec3c73bb993235ee7449c17bd566ea5e9a1de996470",
+          "legacySha256": "5e30a05b20f0cf936e941e09baddaa82063b79eeda1044f93491a4171118528c"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "87bd026c2dbc3729ca284ef19497693f45a5723acd1bacb71ce1d42b3f1136b4"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "4f1269e58eccdedde075307173a38eecc8bad5adabdbda68199503f26e0db632",
+          "legacySha256": "d9a8c6f43abaed7e623891638d46036dba0249a1570126e8bef396650b5a56af"
+        }
+      }
+    },
+    "320": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 115309374,
+        "bytes": 318853,
+        "summarySha256": "d9eccb37682256a45f3467be13cbc103438b3a8ba1e8f2e7c0214408243423dc",
+        "beforeSha256": "14b5a7c73fa15b9790a3ac32002c77d19078c529b51218f77ae026713002ca77",
+        "afterSha256": "1bc045fc012b87cdbb92ed4f3c1902a6d8b2adae294c61880a633b0000aecb13",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:321:frame:93e42dec29720e03",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le transfert envisagé ne situe plus la poussée ultérieure et ne justifie pas la bifurcation après la récupération.",
+          "candidateSha256": "f17cb8eb661f23cb7a66c19f2dc3ca4a8458ec984a3c68632728a7db7a8938b6",
+          "legacySha256": "dc8d662c15dad56380df67086cc1d50f0f7f27ec7eea73cb167e47f7bae849d4"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "919ad7f120732405fa3c39df3a325c7f8d1f9e7e86766f6c76190b614f39f6d5"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La case atteinte et, lors des poussées, la position de la pièce déplacée sont perdues. La comparaison des deux passages au même endroit exige ces repères.",
+          "candidateSha256": "add76c1c1c52e0f9c27b928faf997387ffed9e96936db2bd6f3169ce043b0c16",
+          "legacySha256": "64017885d43df19b01407a206fed58a96f2471fa45724074754ae2e330777408"
+        }
+      }
+    },
+    "366": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 127213552,
+        "bytes": 210528,
+        "summarySha256": "3b3c0cab01bcab4ff348934d331ebce106c130fbdf182a8ba5a6c40a2b85abc8",
+        "beforeSha256": "ac8a5282aeee981578e05ea82581366654d3ba7af6cc5b595b3819b573a20777",
+        "afterSha256": "2469462ef1ce3db10786847b0c40ec597f0e268fe83681827d297bd67e66438c",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:367:frame:038c9cf04170d2f4",
+      "criterion": "prepared.reuse_witnessed_access",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La projection et le contact constaté restent difficiles à distinguer. Un passage de niveau antérieur ne démontre pas le contact prévu.",
+          "candidateSha256": "d5536d2038cfba863da1c0d3c6d34a0a164e91d782d791408546810f1df69b36",
+          "legacySha256": "95d9f4ddaf58c08e48c103ebf85686c9e17f80eb0fb189f3b683caf3190a1c7a"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "f2e56401173b157790e893046126f433c66784685bc76c4e11cd03c2d2bc198b"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Seul le tableau suivant est visible. L’annonce de victoire perd la distance restante et la réserve sur le dernier contact.",
+          "candidateSha256": "162168713c795be2bb3cd6ce0cffb38b64d5741527d4523b2186a9683db03956",
+          "legacySha256": "3593457b7941828e7fbdbd24c699bd75bea835b3595358fc9ddc4c70eaac3a41"
+        }
+      }
+    },
+    "433": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 144706001,
+        "bytes": 232916,
+        "summarySha256": "6c63baf3b7b25f2bcb48ab0e5dfdab375508a5485c401c57e2da47645714a474",
+        "beforeSha256": "acc8074662c0054df2ebc715c3cbd464b60bc39b2c7b6003517e1764bbd774b6",
+        "afterSha256": "7db9b5c6bff3595a0554216d23098e90354fdc6460fa405f6d03dc07377acdfa",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:434:frame:f9504b9718df2dab",
+      "criterion": "prepared.test_aligned_transfer",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier geste perd le point de départ. Le second annonce déjà la poussée et omet le changement de sélection. Le but distant attribué à la nouvelle pièce dans l’hérité de A434 reste à corriger.",
+          "candidateSha256": "c705617e3c7a0b2bea9a1d0cb2a14c4975fa5df81d430860d5ca45d763d76b02",
+          "legacySha256": "d8adb17c2b64e6d97b1d6a6a8c7052bb928bc89356137716d0f87801d0ee26ba"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "996ea9bd84d3ce6eae94050bbf5bc47e5c8774e6eebc17e4be404dc1d3cafdb8"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le déplacement ou la sélection ne sont pas attribués à la bonne pièce par une simple variation de pixels.",
+          "candidateSha256": "6a1702bde6d49dd422d48e68f096b432af4c5da7e28f2607c741e5100e46cf30",
+          "legacySha256": "3e1091061f163f57ef85501112075d1dc38d4f2005d83ac3a404d71415310c98"
+        }
+      }
+    },
+    "434": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 144938917,
+        "bytes": 243110,
+        "summarySha256": "b36661d3df059ae7b0d33c90ae0115f205c0ec74206d4d55b0c4ba905d3001de",
+        "beforeSha256": "7db9b5c6bff3595a0554216d23098e90354fdc6460fa405f6d03dc07377acdfa",
+        "afterSha256": "9af815624816d53d9671b7f44bf05cbcaa2d85ef5f84b91de1ebdba343e458d0",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:435:frame:52ad4bca25aba0ac",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier geste perd le point de départ. Le second annonce déjà la poussée et omet le changement de sélection. Le but distant attribué à la nouvelle pièce dans l’hérité de A434 reste à corriger.",
+          "candidateSha256": "2118f603fa4e81bbd8c93c88e256fa2f7825e71553f908195980ff461f0062c3",
+          "legacySha256": "f97ac55f54b4ba527e61c866132df68518c7d0e873906496994a5f084da45474"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "2dd76c7575f6b8a6be55a9de0cde69a53391ebfbfea4c17049789fcc7d267f39"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le déplacement ou la sélection ne sont pas attribués à la bonne pièce par une simple variation de pixels.",
+          "candidateSha256": "650bf85cdaacd132f2e4702518fba45366349bfb9995b8d46f446571efb596c4",
+          "legacySha256": "7762389f73b6a3a902db86f34ef38dee5b04fb13e3a457fd5222b13ad87a73a1"
+        }
+      }
+    },
+    "435": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 145182027,
+        "bytes": 226773,
+        "summarySha256": "f57ac5f1d5ab11d8cde49939e4abfec36683f8017f32c51e877a471a288bd5cd",
+        "beforeSha256": "9af815624816d53d9671b7f44bf05cbcaa2d85ef5f84b91de1ebdba343e458d0",
+        "afterSha256": "b02f239f485219f23e8782aa251ab6f2ed68ea015307ac14211b7518e6bba4f6",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:436:frame:82494f6f69556845",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé juxtapose des conditions de contact sans conserver la géométrie de départ de chaque poussée et le passage de la pièce contrôlée sur la case libérée.",
+          "candidateSha256": "2118f603fa4e81bbd8c93c88e256fa2f7825e71553f908195980ff461f0062c3",
+          "legacySha256": "70a602d6f04a95b37d7ed06a84b2684bfe86d5b33943186629cd629146e88681"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "24094b9b2dd7f7689d03437b5014fc2ac2497c4de4357253360b8db212b8e26a"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le déplacement ou la sélection ne sont pas attribués à la bonne pièce par une simple variation de pixels.",
+          "candidateSha256": "c382673880fbc75f3eb735fe93754391c2a8c2b4d8ef268865c4cdd87ec29e48",
+          "legacySha256": "8bb9da10c3ae662e5789bd4eb1b793ec3d0117dc369b453a69741b9653a2adef"
+        }
+      }
+    },
+    "436": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 145408800,
+        "bytes": 225267,
+        "summarySha256": "977a541ea6f3f6467e40ca3b5d1e1d5db6aa6edb6c5eb76ec5a3e24204dbb1c0",
+        "beforeSha256": "b02f239f485219f23e8782aa251ab6f2ed68ea015307ac14211b7518e6bba4f6",
+        "afterSha256": "542b81830a8d5456f23f54db48afe730fc32166fce9128b440ecc6b51a474a3e",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:437:frame:4300cc11dd0b62ca",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé juxtapose des conditions de contact sans conserver la géométrie de départ de chaque poussée et le passage de la pièce contrôlée sur la case libérée.",
+          "candidateSha256": "caae733db1016da4deed63925dd2ff2e7f8a6cf6a857e10b05f18b91aab3a758",
+          "legacySha256": "70a602d6f04a95b37d7ed06a84b2684bfe86d5b33943186629cd629146e88681"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "36d3468453f5096f4049e2f78438bf88935f956dbdbfc02204a3e2d6ccc9c2d9"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le déplacement ou la sélection ne sont pas attribués à la bonne pièce par une simple variation de pixels.",
+          "candidateSha256": "5cf98cc538aee965a91864794846f75cd6d4cd65d2c545174cd2ba71b99115d1",
+          "legacySha256": "c3234fdf7394c425ec40845e6e0319275245feaafcb411b17f4f46245ea95d26"
+        }
+      }
+    },
+    "437": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 145634067,
+        "bytes": 225874,
+        "summarySha256": "9ed8d6841ed2e3b48ccb41e8cce8be0cf52e32313e5d5a4c517d9b88dd4c65b0",
+        "beforeSha256": "542b81830a8d5456f23f54db48afe730fc32166fce9128b440ecc6b51a474a3e",
+        "afterSha256": "30df6b53298a99490a9c989fc2cb8a33073e32d1f3da8ad014cc0d104dc8b641",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:438:frame:bb1f38195b553118",
+      "criterion": "prepared.reach_contact_stance",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé juxtapose des conditions de contact sans conserver la géométrie de départ de chaque poussée et le passage de la pièce contrôlée sur la case libérée.",
+          "candidateSha256": "87d7eb406f152a9afe04d20df3618cfb147f1df12b8167cdac6ee3cd6515568a",
+          "legacySha256": "70a602d6f04a95b37d7ed06a84b2684bfe86d5b33943186629cd629146e88681"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "f3a755dd6c7b59d580b129c6d32f9c3520ce38b16b354d7136751f1e0cf4bd59"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le déplacement ou la sélection ne sont pas attribués à la bonne pièce par une simple variation de pixels.",
+          "candidateSha256": "12d90966a0b99f8c3b799a6a7746b19eeddf9400aa217f055b1f77f57f01a3d8",
+          "legacySha256": "e31f29be3a4201a20f1e56cf59325cd1a0c934f6e65420c7ba5b981a396038dc"
+        }
+      }
+    },
+    "438": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 145859941,
+        "bytes": 223068,
+        "summarySha256": "6ab45e1f6f2ceff8088616efc43cbe4b9035419f1e0d83297639d586cd6df48e",
+        "beforeSha256": "30df6b53298a99490a9c989fc2cb8a33073e32d1f3da8ad014cc0d104dc8b641",
+        "afterSha256": "413c2c361a1aa8400f718ca3b6eca7308c12ea575229716b6c32001049bb55f6",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:439:frame:bcc3392ddd84242f",
+      "criterion": "prepared.prepare_object_displacement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé juxtapose des conditions de contact sans conserver la géométrie de départ de chaque poussée et le passage de la pièce contrôlée sur la case libérée.",
+          "candidateSha256": "cf5884b07cf1338de8621d065faf09a44526ebcd2f80fee5db95d695c1bc3915",
+          "legacySha256": "5abe89076fa9838030aab93e72bd4d8403375a23cbb6079a76be18f64ab5bdaf"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "3fa4488a481789eb619e5df52fa24cf9aad562592381bb8fc6185e69d93a0226"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le déplacement ou la sélection ne sont pas attribués à la bonne pièce par une simple variation de pixels.",
+          "candidateSha256": "6a24e84857746a99d6eb874101a9b1d44ae75f5b601c0971916e9f3540aef78d",
+          "legacySha256": "48231f681957790d2e4509f5975a95b14289c6188a107d69b954c5437e332264"
+        }
+      }
+    },
+    "439": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 146083009,
+        "bytes": 223112,
+        "summarySha256": "788116bfcced22165dc625fc75ced7e1b258e8c979137a28f2484bc894052f67",
+        "beforeSha256": "413c2c361a1aa8400f718ca3b6eca7308c12ea575229716b6c32001049bb55f6",
+        "afterSha256": "a4117b53be5f1508f31b8890fd0a46cf34fe24ec4e07c0013a74a0b36e18e7ad",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:440:frame:9dec157bd4196378",
+      "criterion": "prepared.prepare_object_displacement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé juxtapose des conditions de contact sans conserver la géométrie de départ de chaque poussée et le passage de la pièce contrôlée sur la case libérée.",
+          "candidateSha256": "df4ffa965ba08375da1b794f93eabc27c6817132e125117421aed863fd43e164",
+          "legacySha256": "0f189e5c9ffbba8faf6449bb8d80dfb4f5cb7812f71985eb9fb7eaa497b1539f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "722fde18fbc3aad1a6ce40016e805b9b7350377c6995605e273f5f10dabd6949"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le déplacement ou la sélection ne sont pas attribués à la bonne pièce par une simple variation de pixels.",
+          "candidateSha256": "6a24e84857746a99d6eb874101a9b1d44ae75f5b601c0971916e9f3540aef78d",
+          "legacySha256": "5d2b90ced391de46a897c1cd50e4ce95f3689e27c3e2c0b36e6675e671e84e65"
+        }
+      }
+    },
+    "440": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 146306121,
+        "bytes": 222333,
+        "summarySha256": "fb0041a886d0ae2c017d302259f75ab9be023be447c50b108dc6f7df154f923d",
+        "beforeSha256": "a4117b53be5f1508f31b8890fd0a46cf34fe24ec4e07c0013a74a0b36e18e7ad",
+        "afterSha256": "a9f3c49469608c67275d8a0fd49ee7f08ac3026be20548009c2d3920fd73ba7d",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:441:frame:3d63318be215f939",
+      "criterion": "prepared.prepare_object_displacement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé juxtapose des conditions de contact sans conserver la géométrie de départ de chaque poussée et le passage de la pièce contrôlée sur la case libérée.",
+          "candidateSha256": "de8253c8ba9bb894151ecea184710b0dfefe1e663ce4ba742dbdaece262dc652",
+          "legacySha256": "c5e7e32288786f994ef54764a3309edc91bec5b9a1ae0bd5c877dd317f09be7f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucune question composée pour ce geste. Conserver le contrôle hérité de la même action.",
+          "candidateSha256": null,
+          "legacySha256": "aeb93ed4f5fa114044f70257aeae0e3c7bc760f66b404799d247a3dfd4e0f51b"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le déplacement ou la sélection ne sont pas attribués à la bonne pièce par une simple variation de pixels.",
+          "candidateSha256": "cb7537b2fdc42e470044032b95216f32d9cd3c7f8b019334a799430c66cbe0bc",
+          "legacySha256": "98447993f19d1ae340c898e82d70a13cfa2fe7d7111e83107976bacdaef0f095"
+        }
+      }
+    },
+    "441": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 146528454,
+        "bytes": 221684,
+        "summarySha256": "a1bbf9e1c61d34e0b1a89986dd46203b762f7747b8e3aa2ecdba6d4df6bea11a",
+        "beforeSha256": "a9f3c49469608c67275d8a0fd49ee7f08ac3026be20548009c2d3920fd73ba7d",
+        "afterSha256": "ab1211b1b3135a68bea270e9793905d6000f930fe641412e6bc110098ae91018",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:442:frame:7749cd34a3b09d3c",
+      "criterion": "prepared.relay_finish",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La position de la pièce contrôlée est reliée au transfert de l’autre pièce vers sa propre marque.",
+          "candidateSha256": "b4b4811227581700f57ccbee21db59d7ea325e403c5a1eddb96657c73ef71d88",
+          "legacySha256": "8e21056d9763c808588996b678cf45e9eaf23aa96101083b114b2b3c3c5b379e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les positions des deux pièces sont testées simultanément. La pièce supposée mobile change à Space puis le pair doit rester sur sa propre marque.",
+          "candidateSha256": "128df117ec7e1a01d816c3952258a8b22851fd79e4a96aba7d960fcc47fcf497",
+          "legacySha256": "bc2d3969ff907849a91458756e658dd07f160b2639f5bbe0e445bd3e2ef9666b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le déplacement et l’immobilité des deux pièces sont rattachés à leurs cases respectives. À A443 le pair a déjà atteint sa marque.",
+          "candidateSha256": "0167e69d2295b04af980085af5c397c276a38db15104a12695d943dd48faa5aa",
+          "legacySha256": "b8866ad88a47b8db584e8ca03a7f20834ea3be42b83927285e92934055be285b"
+        }
+      }
+    },
+    "442": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 146750138,
+        "bytes": 241016,
+        "summarySha256": "4a2623ff2e9a92a529ea4ba3eb29c8f8cc0dc9d5625a97de6371e08ff593fdfc",
+        "beforeSha256": "ab1211b1b3135a68bea270e9793905d6000f930fe641412e6bc110098ae91018",
+        "afterSha256": "6184f5dc102461b3ccaf7617182241052d7b2c9814a0a98caec393868813e4e4",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:443:frame:8f617718fa7f6d4a",
+      "criterion": "prepared.relay_finish",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Space a pour objet le transfert du pair. La marche suivante de la pièce contrôlée vers sa marque locale reste une prévision.",
+          "candidateSha256": "ee3831ff39442954ec91888598dc56fd0c734c8ded81f498961affb21240b2cd",
+          "legacySha256": "f23ce0d9015a879b08a0a558c9540994309f2bb8fcea8feb50addf890aeb875e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les positions des deux pièces sont testées simultanément. La pièce supposée mobile change à Space puis le pair doit rester sur sa propre marque.",
+          "candidateSha256": "c90091e86326783aa2fc8ebdffd32c115afc0bf32e41badc0683aaf6193d4a92",
+          "legacySha256": "a13608d0a2afe669081a82ea259660c7c08bdd8ef002c3990143ed27cc0473ab"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le déplacement et l’immobilité des deux pièces sont rattachés à leurs cases respectives. À A443 le pair a déjà atteint sa marque.",
+          "candidateSha256": "5c78814b7cb6a6a9625eb92a5bc372bb5bd435a4dc8a39b43860c4b8c77f0ef2",
+          "legacySha256": "ff4e4a2f833aaadd533b88919475eb639c582d51f34528df165bc9f6c9672bf0"
+        }
+      }
+    },
+    "443": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 146991154,
+        "bytes": 239058,
+        "summarySha256": "3cc310b89ccebf139f7d4d1008c512274f7ec99df5133a7b2dd931bdc214911f",
+        "beforeSha256": "6184f5dc102461b3ccaf7617182241052d7b2c9814a0a98caec393868813e4e4",
+        "afterSha256": "06d243719be63b1059b48f85d885feba505955a635fe7ea3ce2ddc77c65f3878",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:444:frame:0969aac854a57532",
+      "criterion": "prepared.relay_finish",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La marque distante est occupée par le pair. La marche vise la marque locale de la ligne 7 et la validation reste conditionnelle.",
+          "candidateSha256": "1b11a50e86868726ef5efd4ccc195a4b0ff0c2fe98d1aed4db193e9218c73ea4",
+          "legacySha256": "e0f4a096c223dd97a197a218b0a905e51dc01b6b484f814b98faecb63088e705"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les positions des deux pièces sont testées simultanément. La pièce supposée mobile change à Space puis le pair doit rester sur sa propre marque.",
+          "candidateSha256": "7ca35479ba603f32896d13a60d06407237465bd2d599834ca6cb9e680c536604",
+          "legacySha256": "b3b762c4a466a77e9469bce241eff013518d7663075a061fb184ff2a99f52463"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le déplacement et l’immobilité des deux pièces sont rattachés à leurs cases respectives. À A443 le pair a déjà atteint sa marque.",
+          "candidateSha256": "bde05d95af9dfb4c833170f7e6508b6563ef9f3e2f50b7b151012a1e309162c9",
+          "legacySha256": "a261338a847f841106a9928c72042ce1dbf8c5d2e00ede12f2ac364690554875"
+        }
+      }
+    },
+    "444": {
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 147230212,
+        "bytes": 208598,
+        "summarySha256": "36eda4535621a485d74ec15e556fad57294c27a5dd961c880dbccdffdfe87a88",
+        "beforeSha256": "06d243719be63b1059b48f85d885feba505955a635fe7ea3ce2ddc77c65f3878",
+        "afterSha256": "4835194193f3ec25472ce3fb2ddbf6516ebb648cbff68a14f07e8d16b3e4d7fd",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:445:frame:c3036dd84b91c39e",
+      "criterion": "prepared.relay_finish",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le geste à droite vise la marque en L7C17. La première pièce occupe déjà L6C5. L’hérité confond les destinations. La validation demeure hypothétique avant le geste.",
+          "candidateSha256": "bc4f0a06e4946e9786539535a66eb39ac05d68a788808512e1c4007777da5166",
+          "legacySha256": "c0f474f1e0082e317bcd2d063f83399585d2c7d081e206fc8ef5f74e7c68ad2c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La vérification de L7C17 inclut le maintien de l’autre pièce en L6C5. L’hérité ne demande que la position de la pièce contrôlée.",
+          "candidateSha256": "32781c7925754697bdfab365a3a437d5d7d3bc701101ac5cd7191d508efc0103",
+          "legacySha256": "95327f85fc43569ae5f4b2cffd58b4b062fab5f336974b67710dbaa4702f661e"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les deux pièces sont localisées. Le composé conserve la silhouette, les trois pixels vers la droite, la validation et la réserve sur la règle. Il précise les sept changements hors des silhouettes orange. Deux correspondent au déplacement du repère blanc. Les cinq hors des cases de départ et d’arrivée sont en L15C14, ancienne case de l’autre pièce. L’hérité laisse la surface comptée ambiguë.",
+          "candidateSha256": "fa44abbb043f6c6da86720f55acf428e8bc1564ea98b994afc58a2a4d3612a73",
+          "legacySha256": "c6d6b1c2a941876af22cfc7dda39063dfea6a452d45748af86b886324db8cfb9"
+        }
+      }
+    }
+  }
+}

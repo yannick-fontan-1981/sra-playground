@@ -1,5 +1,23 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Revue 14 et couverture du raisonnement
+
+Dernier SHA contrôlé `aea79f56df23b8ebee47fa3c8ecae87effccc519`. Les sources de SIC sont identiques au gel de SU15 `e8319a47af07d6eb563c94bac40d1a223e365f38`. Le [run de continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613893894) exécute sur ce SHA les mêmes jobs que le contrat du dépôt. Le déclencheur est propre à la branche du lot. Aucun reçu local de 12 n’entre dans cette preuve.
+
+Le [run 14](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48612403068) sur `1249f74029d292a097deafbcc928b8224fb77ed6` réussit TypeScript, 130 tests, le registre initial et les contrôles F. L’[artefact 16436722416](series-14-manifest.json) contient 20 niveaux, 543 gestes, un reset de SS01 et 1 841 images. Les commandes, plafonds, continuations et images publiques correspondent aux témoins. Les trois durées de rejeu totalisent 175,057 secondes, en série. Le contrôle local des séries 08–14 retrouve 893 propositions et 769 champs hérités. Avec les revues 03–07 encore actives, le rapprochement donne 748 gestes, 305 Why, 452 Check et 324 Observed proposés, soit 1 081 propositions et 1 163 champs hérités. Les 58 et 10 propositions antérieures demeurent à part.
+
+| Revue | Note sur 5 | Gestes relus | Why | Check | Observed | Orange |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [POLA](series-14-POLA-review.json) | 3,7 | 40 | 6 | 34 | 31 | 49 |
+| [SMLP](series-14-SMLP-review.json) | 4,4 | 59 | 42 | 59 | 59 | 17 |
+| [SS01](series-14-SS01-review.json) | 2,7 | 50 | 12 | 13 | 9 | 116 |
+
+POLA A23 et A38 distinguent les passages transitoires de l’occupation durable à A40. À A38, une troisième pièce vient se placer en ligne 8 colonne 8, là où A39 cliquera. Cette transition reste à expliciter. SMLP rétablit les deux effets possibles des clics. Seize anciens Why repassent en orange car ils taisent les pauses ou les ouvertures périodiques. SS01 A41 et A56 vérifient le centre demandé mais les Observed omettent sa position réelle. A444 distingue les deux silhouettes du repère et du fond.
+
+Le [calcul du cinquième axe](decisive-coverage.mjs) remplace les estimations sur échantillon pour les neuf jeux repris. Il rapproche chaque décision de son événement d’exécution, contrôle les références connues avant le geste et applique `selectDecisiveMoments` sur toutes les opérations, reset compris. Les [résultats](decisive-coverage.json) précisent les moments manquants. Les axes de lecture portent toujours sur les gestes relus. Notes corrigées de TN36 à 3,7 et de SS05 à 3,1. STCK reste à 3,5, WEAV à 4,4 et SYME à 4,6. Aucun changement de couleur dans le registre commun.
+
+**Suite immédiate** — valider le [run 15](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613611251) et l’artefact 16437303440. Relire les contrôles des deux motifs roses, la couverture partielle et les cas où la pièce se trouve déjà dans le cadre. Vérifier l’ensemble 03–15 et rattacher le résultat de continuité à son propre SHA.
+
 ## 10 décembre · Préparation de la série 15
 
 Dernière tête contrôlée `1249f74029d292a097deafbcc928b8224fb77ed6`. Le [run 14](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48612403068) vérifie le choix avant rotation, la portée du clic et le déplacement du curseur. Le dernier décompte qualifié reste 1 007 propositions, 1 234 hérités sur 03–13.

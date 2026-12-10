@@ -34,6 +34,11 @@
       "continuity": 4.3,
       "evidence": 4.8,
       "decisiveCoverage": 5
+    },
+    "coverage": {
+      "complete": 29,
+      "total": 29,
+      "scope": "Tous les moments repérés automatiquement sur le rejeu natif. Les quatre premiers axes portent sur les actions relues. Voir decisive-coverage.json."
     }
   },
   "findings": [

@@ -74,6 +74,9 @@ export function verifyUpdates(active) {
   const continuity = JSON.parse(gunzipSync(read('series-08-continuity.json.gz')));
   assert.deepEqual(checkRun(continuity),json('validation-local-06c-07-manifest.json').WEAV.levels);
   const index = json('updated-reviews.json');
+  const decisive = json('decisive-coverage.json');
+  const latest = Object.fromEntries(index.flatMap(e => Object.keys(e.reviewSha256).map(game=>[game,e.series])));
+  assert.deepEqual(Object.keys(decisive).sort(), Object.keys(latest).sort());
   for (const entry of index) {
     const prefix = 'series-'+entry.series+'-', raw = read(prefix+'manifest.json');
     assert.equal(hash(raw), entry.manifestSha256);
@@ -139,7 +142,22 @@ export function verifyUpdates(active) {
       assert.deepEqual(review.counts,{actions,proposed,orange:keepPrewritten});
       const dims = Object.values(review.rating.dimensions);
       assert.ok(dims.length===5 && dims.every(s=>s>=0 && s<=5));
-      assert.equal(review.rating.overall,Number((sum(dims)/5).toFixed(2)));
+      if (latest[game] === entry.series) {
+        const c = decisive[game], ids = new Set(c.moments);
+        assert.equal(c.source,review.source);
+        assert.equal(c.series,entry.series);
+        assert.equal(ids.size,c.total);
+        assert.equal(new Set(c.missing.map(m=>m.id)).size,c.missing.length);
+        assert.ok(c.missing.every(m=>ids.has(m.id) && !(m.triplet && m.facts && m.prior)));
+        assert.equal(c.complete,c.total-c.missing.length);
+        assert.equal(c.score,Math.round(50*c.complete/c.total)/10);
+        assert.equal(review.rating.dimensions.decisiveCoverage,c.score);
+        assert.equal(review.rating.coverage.complete,c.complete);
+        assert.equal(review.rating.coverage.total,c.total);
+        assert.equal(review.rating.overall,Math.round(sum(dims)*2)/10);
+      } else {
+        assert.equal(review.rating.overall,Number((sum(dims)/5).toFixed(2)));
+      }
       active.set(game,{actions,fields,proposed,totalProposed,keepPrewritten});
       console.log(entry.series,game,actions,proposed,keepPrewritten);
     }

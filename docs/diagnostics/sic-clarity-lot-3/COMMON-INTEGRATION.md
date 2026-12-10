@@ -257,3 +257,9 @@ Un état prédit sur le plateau stabilisé laisse ouverte l’occupation interm�
 ## Série 15 · Effet immédiat d’une combinaison
 
 Un choix de rapprochement n’établit pas que la fusion sera terminée au prochain clic. Les contrôles de préparation, de fusion, de conservation des motifs et d’entrée dans une boîte de réception restent distincts. Le motif rose supplémentaire d’A97 est recherché sur toutes les images par son empreinte et sa position, indépendamment du contrôle des deux motifs sélectionnés.
+
+## 14 · Limites de la comparaison par champ
+
+Les réglages de SMLP perdent le nombre de pauses même quand le motif du clic précédent est devenu plus clair. Le lecteur ne devrait pas avoir à recomposer ce nombre en remontant la chronologie. Pour les objets qui changent de place, le repère qui reste occupé peut avoir changé d’occupant, comme en POLA A38. Préciser la provenance de la nouvelle pièce si l’identité est confirmée. Une mention du retour doit être datée à la première image qui la prouve.
+
+Les nombres d’actions relues et de moments décisifs doivent rester séparés. Le [recalcul](decisive-coverage.json) traite les premières variantes, bornes des niveaux, reprises et contradictions sur le rejeu entier. Il ne donne aucun droit d’admission.
