@@ -1,5 +1,23 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Revues 09 et 10
+
+Dernière tête contrôlée `0d2bc0fcbe4d046bc424075ee95cd605152cdab7`. Les trois archives ont été téléchargées et vérifiées par SHA-256. Leurs trois runs passent TypeScript, les 130 tests de production ciblés et le contrôle du registre initial. [TN36 09](series-09-manifest.json) et [SYME avec DNOI 10](series-10-manifest.json) rejoignent l’index. Les verdicts et empreintes sont attachés à chaque geste dans les fichiers de revue.
+
+| Parcours depuis L1 | Source | Run | Artefact | Commandes | Images |
+| --- | --- | --- | --- | ---: | ---: |
+| TN36 | `41d013f31d7f76489e1ef789cfe2f21c13f6f9bd` | [48602292364](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48602292364) | 16433916343 | 138 | 356 |
+| SYME et DNOI | `4f083bebf9cd5ca9c73bbb77d1394151b0fa826d` | [48603090383](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603090383) | 16432878964 | 78 + 59 | 215 + 177 |
+| POLA, STCK et SS01 | `0d2bc0fcbe4d046bc424075ee95cd605152cdab7` | [48605302427](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48605302427) | 16434745426 | 40 + 52 + 444 | 113 + 620 + 600 |
+
+- [TN36](series-09-TN36-review.json) obtient **3,7/5** sur 48 gestes. 12 Why, 21 Check et 33 Observed proposés, 78 orange. A50 et A98 isolent le contour de sélection. A103 mesure la pause. A114 justifie le détour en trois trajets. A124 puis A132 établissent le maintien au relais. A125 perd encore les interrupteurs 1 et 6 nécessaires à la montée.
+- [SYME](series-10-SYME-review.json) obtient **4,2/5** sur 78 gestes. 62 Why, 78 Check et 78 Observed proposés, 16 Why orange. A27, A31 et A71 distinguent la prédiction du changement acquis, mais les nombres d’essais doivent être datés du début du plan. Le témoin DNOI reste hors total. Contrôle complémentaire depuis la racine avec `python3 docs/diagnostics/sic-clarity-lot-3/verify-repairs-10.py` sur les 392 images des deux jeux, y compris les 12 fins de niveau. DNOI est comparé à la trajectoire F et à ses propres pixels, sans prétendre à un ancien jeu complet de captures DNOI.
+- Les contrôles F couvrent trajectoire, niveaux, budgets et récupérations. Les séries 09 à 11 retrouvent les commandes, textes hérités et paires d’observations publiques des jeux pour lesquels le lot possède une archive précédente. Les temps effectivement mesurés sont dans les reçus.
+
+**Séries 03–10 dédoublonnées** — 655 gestes, 1 965 champs, 831 propositions (274 Why, 395 Check et 162 Observed) et 1 134 hérités. Aucune admission globale. Les 58 propositions initiales et les dix de CAVA restent séparées.
+
+**Suite immédiate** — relire les 141 gestes ciblés de 11. Pour 12, geler les changements d’observation des combinaisons, du contact et des arrivées. Vérifier les 59 gestes de SMLP, les 122 de SU15 et la sélection de SS05 depuis L1.
+
 ## 10 décembre · Préparation de la série 11
 
 Dernière tête vérifiée **`909f1d14a500af53e08f3da2e4fd7543b2fe66a7`**. Le contrôle des onze index historiques, de WEAV 08 et du dossier des 58 passe. Sur 597 gestes, les 557 propositions et 1 234 champs hérités restent le bilan vérifié. Les séries 09 et 10 ont leurs propres runs 48602292364 et 48603090383. Ne pas leur attribuer les résultats de 08.

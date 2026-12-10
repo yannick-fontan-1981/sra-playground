@@ -6,5 +6,21 @@
     "reviewSha256": {
       "WEAV": "36fb93f55ef90a83d45c0e6fc801c80aec0d4566702eade2bfcb95e940506cda"
     }
+  },
+  {
+    "series": "09",
+    "source": "41d013f31d7f76489e1ef789cfe2f21c13f6f9bd",
+    "manifestSha256": "e22f0c7a825ef5d06c04234e554291a74ed9132a4acde07d9b10526f9f05a9f9",
+    "reviewSha256": {
+      "TN36": "f317c0773650193b28712fd25f97aa4dae3ae293e3ac5a5c293f308d123b4a77"
+    }
+  },
+  {
+    "series": "10",
+    "source": "4f083bebf9cd5ca9c73bbb77d1394151b0fa826d",
+    "manifestSha256": "396823744c808156d4153531952ef9011ed883c667c6d7def1d3fd1b67719c79",
+    "reviewSha256": {
+      "SYME": "5b1224c0452ebd66215745bf9b00423386099a729e2a4ffabcec0276aa686cc6"
+    }
   }
 ]
