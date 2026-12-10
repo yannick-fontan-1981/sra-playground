@@ -141,8 +141,3 @@ test('a retained clearance after returning control to the pair is not a fictitio
   assert.equal(sites.clearedUse?.evidence, sample(1).decisionRef);
   assert.doesNotThrow(() => retainNativeJson(sites));
 });
-
-test('the shared producer has no active import or call to this isolated candidate', () => {
-  const active = readFileSync(new URL('../src/sic/coupled-motion.ts', import.meta.url), 'utf8');
-  assert.doesNotMatch(active, /choice-coupled-clarity|coupledClarityRationale|coupledPairClaritySites|coupledPressureClaritySites/);
-});

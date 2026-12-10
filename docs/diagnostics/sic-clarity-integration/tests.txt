@@ -37,12 +37,14 @@ tests/sic-choice-surface-rationale.test.ts
 tests/sic-choice-visual-rationales.test.ts
 tests/sic-clarity-lot-1-recovery.test.mjs
 tests/sic-column-clarity.test.ts
+tests/sic-common-grammar-integration.test.mjs
 tests/sic-compartment-growth-clarity.test.ts
 tests/sic-contact-prefix-causality.test.ts
 tests/sic-coupled-clarity.test.ts
 tests/sic-cue-competing-route.test.ts
 tests/sic-display-coupling-clarity.test.ts
 tests/sic-dnoi-field-candidate.test.ts
+tests/sic-exact-field-reviews.test.mjs
 tests/sic-feedback-trial-clarity.test.ts
 tests/sic-field-isolation-clarity.test.ts
 tests/sic-fogw-current-carrier.test.ts

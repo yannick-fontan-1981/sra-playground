@@ -23,6 +23,8 @@ jobs:
           npm ci > "$dir/setup.log" 2>&1
           node scripts/prepare-python.mjs >> "$dir/setup.log" 2>&1
           status=0
+          node scripts/build-sic-choice-rationale-registry.mjs --require-all > "$dir/registry.log" 2>&1 || status=1
+          tar -czf "$dir/sources.tar.gz" src scripts tests/sic-choice-family-rationales.test.ts tests/sic-choice-visual-rationales.test.ts
           npm run typecheck > "$dir/types.log" 2>&1 || status=1
           node --test --test-concurrency=3 $(cat docs/diagnostics/sic-clarity-integration/tests.txt) > "$dir/tests.log" 2>&1 || status=1
           exit "$status"

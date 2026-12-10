@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { fieldRepairCandidate } from '../docs/diagnostics/sic-clarity-lot-2/common-candidates/field-repair-rationale.ts';
+import { fieldRepairChoice } from '../src/sic/choice-spatial-rationales.ts';
 import { createSicFieldRepair } from '../src/sic/field-repair.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import type { FieldRepairFacts } from '../src/sic/choice-spatial-rationales.ts';
@@ -15,22 +15,22 @@ const sample = (sequence: number) => fixture.samples.find((row: { sequence: numb
 function rendered(sequence: number, mutate?: (facts: FieldRepairFacts) => void) {
   const row = sample(sequence), facts: FieldRepairFacts = structuredClone(row.facts);
   mutate?.(facts);
-  const source = fieldRepairCandidate(facts, row.knownCitedEvidence);
+  const source = fieldRepairChoice(facts, row.knownCitedEvidence);
   const captured = captureChoiceRationale(source, { observationRef: row.decisionRef, sequence: row.sequence - 1, level: row.level, stepIndex: 0 });
   assert.ok(captured?.expected);
   return { source, captured, why: renderSentence(captured.clause, palette), check: renderSentence(captured.expected, palette) };
 }
 
-test('disconnected F A1 candidate locates the current color, predicted color and actual source; Check is independent', () => {
+test('F A1 choice locates the current color, predicted color and actual source; Check is independent', () => {
   const row = rendered(1);
   assert.match(row.why, /cell at pixel \(24, 4\) is yellow/);
-  assert.match(row.why, /5 retained models predict red/);
+  assert.match(row.why, /5 retained models agree on red/);
   assert.match(row.why, /corresponding cell at pixel \(36, 4\) is red/);
   assert.match(row.why, /2 eligible repairs have equal support/);
   assert.match(row.why, /column-then-row order.*first among 2 tied repairs/);
   assert.match(row.check, /cell at pixel \(24, 4\) changes in place from yellow to red/);
   assert.match(row.check, /rest of the pattern stays unchanged/);
-  assert.equal(row.source.facts.candidateOnly, true);
+  assert.equal(row.source.facts.effectSupportScope.independentReturns, 0);
 });
 
 test('F A12 keeps the already observed rewrite separate from generalized reuse and excludes edited sources', () => {
@@ -55,7 +55,7 @@ test('F A59 mixed target colors support a shared initial color, without claiming
 
 test('F L6 entry A48 remains a new local test with no returned support', () => {
   const row = rendered(48);
-  assert.equal(row.source.criterion, 'field_candidate.first_local_test');
+  assert.equal(row.source.criterion, 'field-repair.model-consensus-and-independent-rewrite.v1');
   assert.doesNotMatch(row.why, /independent returns supported|Use the observed cell rewrite/);
   assert.match(row.check, /red to cyan/);
 });
@@ -66,16 +66,16 @@ test('a mismatching source color is not presented as a supporting red source', (
   assert.match(row.check, /yellow to red/);
 });
 
-test('the isolated source freezes facts and rejects later evidence', () => {
+test('the choice freezes facts and rejects later evidence', () => {
   const row = sample(1), facts: FieldRepairFacts = structuredClone(row.facts);
-  const source = fieldRepairCandidate(facts, row.knownCitedEvidence);
+  const source = fieldRepairChoice(facts, row.knownCitedEvidence);
   (facts.point as number[])[0] = 60;
   assert.deepEqual(source.facts.point, [23, 3]);
   assert.equal(captureChoiceRationale({ ...source, evidence: [row.decisionRef.replace(':revision:1:', ':revision:2:')] },
     { observationRef: row.decisionRef, sequence: 0, level: 1, stepIndex: 0 }), undefined);
 });
 
-test('the actual shared producer remains disconnected and retains the native color/site scope of effect support', async () => {
+test('the shared producer emits an independent Check and retains the native color/site scope of effect support', async () => {
   const source = JSON.parse(readFileSync(new URL('./fixtures/v6-field-reference.json', import.meta.url), 'utf8'));
   const packet = source.cases.find((row: { game: string }) => row.game === 'DNOI').initial.public;
   const observation = await measureNativeObservation(packet, 7, 'dnoi-common-candidate-scope');
@@ -83,7 +83,7 @@ test('the actual shared producer remains disconnected and retains the native col
   const inputs = domain.candidates(observation), original = await family.propose(observation, packet.frame_rows, inputs, 16);
   assert.ok(original);
   assert.equal(original.steps![0]!.resolutionExplanation!.choice!.criterion, 'field-repair.model-consensus-and-independent-rewrite.v1');
-  assert.equal(original.steps![0]!.resolutionExplanation!.choice!.expected, undefined);
+  assert.ok(original.steps![0]!.resolutionExplanation!.choice!.expected);
   const initial = original.repair.before, expected = original.repair.expected;
   const ref = (revision: number) => observation.observation_ref.replace(':revision:7:', ':revision:' + revision + ':');
   const first = { point: [1, 1], before: initial, expected, ref: ref(5) };

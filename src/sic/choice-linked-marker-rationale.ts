@@ -1,6 +1,6 @@
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, color, count, noun, pair, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
+import { action, check, color, count, noun, pair, relate, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 
 const at = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
@@ -17,34 +17,48 @@ export interface LinkedMarkerFacts {
   readonly coupling: string | null;
 }
 
-/** Choice facts are captured before the command. The common grammar does not yet
- * name midpoint/average: the complete legacy account remains the display
- * fallback until those terms and an independent editorial review are integrated.
- * No criterion in this file is granted white admission by its producer. */
+/** Explain the same component-wise floor mean used for placement. This
+ * relation is a projection, not a claim about any later observation. */
+function projectedCenter(points: readonly NativePoint[], projected: NativePoint) {
+  const relation = noun(points.length === 2 ? 'midpoint' : 'averagePosition', {
+    of: count('marker', points.length, points.length),
+  });
+  const means = [0,1].map(axis => points.reduce((sum,p) => sum + p[axis]!, 0) / points.length);
+  const matches = means.every((v,i) => Math.floor(v) === projected[i]);
+  const rounding: Clause[] = matches && means.some(v => !Number.isInteger(v)) ? [
+    action('roundDown', { subject: such('SIC'), object: noun('coordinate', { article: 'each' }) }),
+  ] : [];
+  return { relation, rounding, matches };
+}
 export function linkedMarkerChoice(f: LinkedMarkerFacts, evidence: readonly string[]) {
   const piece = noun('piece', { modifier: 'central', location: at(f.actor) });
   const active = noun('mark', { modifier: 'active', location: at(f.active) });
   const passive = noun('mark', { modifier: 'other', location: at(f.passive) });
   const destination = noun('destination', { modifier: 'marked', location: at(f.goal) });
   const selected = noun('mark', { location: at(f.target) });
+  const center = projectedCenter([f.passive, f.target], f.prediction);
   const basis: Clause[] = f.coupling ? [action('confirm', {
     subject: noun('return', { modifier: 'earlier', evidenceActionRef: f.coupling }),
     object: noun('movement', { of: piece }), tense: 'past',
   })] : [];
   const projection = relate('when',
-    action('be', { subject: noun('center', { of: piece }), location: at(f.prediction), tense: 'would' }),
+    action('be', { subject: center.matches ? center.relation : noun('center', { of: piece }), location: at(f.prediction), tense: 'would' }),
     action('move', { subject: active, destination: { preposition: 'to', term: at(f.target) } }));
+  const atMidpoint = action('be', { subject: piece, location: center.relation });
   const why = f.intent === 'select' ? sentences(
     action('be', { subject: passive, state: 'farther', destination: { preposition: 'from', term: destination } }),
+    action('bring', { subject: noun('movement', { of: passive }), object: center.relation, tense: 'may',
+      destination: { preposition: 'toward', term: destination } }),
     action('select', { object: selected, purpose: action('prepare', {
       object: noun('movement', { of: piece }), destination: { preposition: 'toward', term: destination },
     }) }),
   ) : sentences(...basis,
+    ...(projectedCenter([f.active, f.passive], f.actor).matches ? [atMidpoint] : []),
     ...(f.intent === 'align' && !same(f.prediction, f.goal) ? [action('use', {
       subject: noun('route'), object: noun('landing', { modifier: 'different', location: at(f.target) }),
     })] : []),
     ...(f.coupling ? [] : [check(action('affect', { subject: noun('movement', { of: active }), object: noun('position', { of: piece }) }))]),
-    projection,
+    projection, ...center.rounding,
     same(f.prediction, f.goal) ? action('align', { subject: noun('center', { modifier: 'projected' }),
       destination: { preposition: 'with', term: destination } })
       : action('test', { object: noun('placement', { modifier: 'new', location: at(f.target) }) }),
@@ -110,13 +124,26 @@ export function linkedGroupRouteChoice(f: LinkedGroupFacts, evidence: readonly s
     action('stay', { subject: noun('piece', { plural: true }), manner: 'in place',
       destination: { preposition: 'during', term: noun('selection', { article: 'this' }) } }),
   ] : [];
+  const projectedPoints = f.anchors.map(p => same(p, f.anchor) ? f.move : p);
+  const center = projectedCenter(projectedPoints, f.nextCenter);
+  const linked = !f.selecting && center.matches && projectedCenter(f.anchors, f.center).matches;
   const mechanism: Clause[] = f.confirmedAt ? [action('confirm', {
     subject: noun('return', { modifier: 'earlier', evidenceActionRef: f.confirmedAt }),
     object: noun('movement', { of: piece }), tense: 'past',
   })] : [action('require', { subject: noun('movement', { of: piece }), object: noun('test', { modifier: 'new' }) })];
+  if (linked) {
+    if (!f.confirmedAt) mechanism.length = 0;
+    mechanism.push(f.confirmedAt
+      ? action('follow', { subject: piece, object: center.relation })
+      : action('be', { subject: piece, location: center.relation }));
+    if (!f.confirmedAt) mechanism.push(check(action('follow', {
+      subject: noun('piece'), object: noun('movement', { of: center.relation }),
+    })));
+  }
   const projection = relate('when', action('be', {
-    subject: noun('center', { of: piece }), location: at(f.nextCenter), tense: 'would',
-  }), action('move', { subject: marker, destination: { preposition: 'to', term: at(f.move) } }));
+    subject: linked ? center.relation : noun('center', { of: piece }), location: at(f.nextCenter), tense: 'would',
+  }), action('move', { subject: linked ? noun('marker', { location: at(f.anchor) }) : marker,
+    destination: { preposition: 'to', term: at(f.move) } }));
   const progress = contact ? action('reach', { subject: noun('center', { modifier: 'projected' }), object: next })
     : action('have', { subject: noun('route'), object: count('move', f.remaining, undefined, 'remaining'),
       destination: { preposition: 'before', term: noun('contact', { with: next }) } });
@@ -124,6 +151,16 @@ export function linkedGroupRouteChoice(f: LinkedGroupFacts, evidence: readonly s
     action('have', { subject: next, object: colors(supplied) }),
     action('require', { subject: noun('pattern', { of: destination }), object: colors(supplied) }),
   ] : [];
+  // A source can paint just one or two quarters. Only describe a transfer
+  // at the projected contact, never during a preceding selection or approach.
+  const quarters = ['upper left', 'upper right', 'lower left', 'lower right'] as const;
+  if (!f.selecting && contact && f.pickupQuarters?.length === 4 && f.beforeQuarters?.length === 4) {
+    f.pickupQuarters.forEach((ink, i) => {
+      if (ink !== f.color && ink !== f.beforeQuarters![i]) colorGoal.push(action('become', {
+        subject: noun('quarter', { modifier: quarters[i], of: noun('piece') }), object: color(ink), tense: 'should',
+      }));
+    });
+  }
   const preserve = f.earlierContacts.map(point => action('stay', {
     subject: noun('contact', { modifier: 'earlier', location: at(point) }), state: 'unchanged',
   }));
@@ -140,7 +177,7 @@ export function linkedGroupRouteChoice(f: LinkedGroupFacts, evidence: readonly s
   );
   return choiceRationale('linked_group.' + (f.selecting ? 'select_for_next_move'
     : pickup ? 'prepare_required_colors' : f.confirmedAt ? 'reuse_measured_route' : 'test_projected_route'),
-    sentences(...revision, ...selection, ...mechanism, projection, progress, ...colorGoal,
+    sentences(...revision, ...selection, ...mechanism, projection, ...(linked ? center.rounding : []), progress, ...colorGoal,
       action('have', { subject: noun('movement', { modifier: 'projected' }),
         object: noun('space'), destination: { preposition: 'for', term: noun('piece', { modifier: 'complete' }) } }),
       ...(f.otherGroups ? [action('preserve', { subject: noun('route'), object: count('group', f.otherGroups, undefined, 'other') })] : [])),
