@@ -8,7 +8,17 @@
 - Priorité : MOTO, VALV, GLOB. Puis CASC, DICO, GMAP, GRAV, KATA, LS20, ONDE, REWI, RSWP, SS06, SS08, SS09, TEQU, TR87, TRCP, TRIA, VC33, VOIS.
 - Intégration main, campagne complète et publication différées au rapprochement des cinq lots.
 
-## Source candidate sauvegardée
+## Validation intermédiaire et source active
+
+- Source de développement actuelle : `aaba4cd8c5c9c4702faa8ff8f590f45b7850e6e5`.
+- Le run `48465926307` sur `de1ed37a` a échoué au typage, avant les tests et rejeux. Erreurs corrigées : accès aux tuples sous garde de longueur, compatibilité de `findLast`, et forme du retour explicatif.
+- Le nouveau contrôle ciblé est [48466501535](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466501535) sur cette nouvelle source.
+- Les images incomplètes sont désormais refusées comme preuve. Le texte MOTO parle du virage projeté sans prétendre que le plot est déjà placé.
+- État : aucun rejeu candidat terminé ni note mise à jour à cet instant.
+
+**Prochaine action exacte :** lire ce second contrôle ; une fois le typage et les tests réussis, vérifier les trois reçus et leurs préfixes avant de qualifier les phrases. Une lacune MOTO de continuité entre niveaux a été repérée : le premier geste d’un nouveau niveau doit dire quelle preuve de lancement est réutilisée, sous quelle correspondance de forme et de pas. Ne pas compter ce point comme corrigé avant son propre SHA et rejeu.
+
+## Première source candidate sauvegardée
 
 - SHA candidate : `de1ed37ad7df3203f17e0b647101cfd632f94eaf`.
 - Premier diagnostic sauvegardé : `110a88053e944ecba8746c38d833eaefd5df2736`.
