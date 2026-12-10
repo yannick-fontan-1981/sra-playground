@@ -1,0 +1,408 @@
+{
+  "source": "3351f04f0f321b3afd2d9eb37d79e6c26c3609ee",
+  "combined": "6c234e2c47a41e22080ef35b4f8175dd984803a4",
+  "run": 48636663300,
+  "artifact": 16452227975,
+  "diagnostic": 48638737446,
+  "generated": "1a74a0a4ec63ce81fdc76a9e243844f80f09949c7894e02693c42671b501b6fd",
+  "games": [
+    {
+      "code": "SS01",
+      "counts": [
+        36,
+        32,
+        42,
+        79,
+        61,
+        116,
+        37,
+        41
+      ],
+      "actions": 444,
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+        "actualTrace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "verified": true
+    },
+    {
+      "code": "SS05",
+      "counts": [
+        36,
+        65,
+        51,
+        87,
+        31,
+        26,
+        59,
+        38
+      ],
+      "actions": 393,
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+        "actualTrace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "verified": true
+    },
+    {
+      "code": "CASC",
+      "counts": [
+        6,
+        14,
+        22,
+        20,
+        11,
+        22
+      ],
+      "actions": 95,
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "d760eeb17cd88c742dcb734046aa5be55463a407446f777ad0d33f4e61c03814",
+        "actualTrace": "d760eeb17cd88c742dcb734046aa5be55463a407446f777ad0d33f4e61c03814",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "verified": true
+    },
+    {
+      "code": "SC25",
+      "counts": [
+        17,
+        5,
+        12,
+        27,
+        45,
+        47
+      ],
+      "actions": 153,
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "6743f1973788f1eede609cadb43601837687215dfa6f384f2158dfe5aa7d05fd",
+        "actualTrace": "6743f1973788f1eede609cadb43601837687215dfa6f384f2158dfe5aa7d05fd",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "verified": true
+    }
+  ],
+  "witnesses": [
+    [
+      "CASC",
+      67,
+      "prepared.reach_contact_stance",
+      "test_contact",
+      false
+    ],
+    [
+      "CASC",
+      68,
+      "prepared.prepare_object_displacement",
+      "test_contact",
+      false
+    ],
+    [
+      "SC25",
+      152,
+      "prepared.prepare_object_displacement",
+      "test_contact",
+      false
+    ],
+    [
+      "SC25",
+      153,
+      "prepared.test_terminal_contact",
+      null,
+      false
+    ]
+  ],
+  "view": {
+    "verified": true,
+    "fields": 33,
+    "images": 33,
+    "links": 73,
+    "colors": {
+      "prewritten": 2,
+      "composed_qualified": 31
+    },
+    "errors": [],
+    "registry": "d7cf38ff2bd7df54483cc6e56959effd7459752c951a073f4c63e7afc682d9df",
+    "git": "3351f04f0f321b3afd2d9eb37d79e6c26c3609ee",
+    "cases": [
+      [
+        "SS01",
+        37,
+        3,
+        4
+      ],
+      [
+        "SS01",
+        41,
+        3,
+        10
+      ],
+      [
+        "SS01",
+        56,
+        3,
+        13
+      ],
+      [
+        "SS01",
+        376,
+        3,
+        5
+      ],
+      [
+        "SS01",
+        434,
+        3,
+        2
+      ],
+      [
+        "SS01",
+        438,
+        3,
+        4
+      ],
+      [
+        "SS01",
+        439,
+        3,
+        4
+      ],
+      [
+        "SS01",
+        440,
+        3,
+        4
+      ],
+      [
+        "SS05",
+        90,
+        3,
+        9
+      ],
+      [
+        "SS05",
+        139,
+        3,
+        10
+      ],
+      [
+        "SS05",
+        140,
+        3,
+        8
+      ]
+    ]
+  },
+  "observed": [
+    {
+      "game": "SS01",
+      "level": 2,
+      "action": 37,
+      "status": {
+        "Why": "prewritten",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "signatures": {
+        "Why": "5b08e9970a349bf8176857fa34ec0f6c101a2049ad02599b1ca4fba6eb8779c5",
+        "Check": "2a8fbde0e94dfa528e2f6b659dff6a214b8d989c790bd7f7c61916b7b72974d8",
+        "Observed": "cefda86e4a3de3dfbd2720bc3186af9ef4326ef1a696da7163b038d0812d8ea3"
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "action": 41,
+      "status": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "signatures": {
+        "Why": "5f46b4257bf2d609331ce2e223f71e5d615b16fe5df75b476bae0e7c661d6b17",
+        "Check": "2397d17e61421ed6b59816e8d0223f714556539e3e7a8b75fd9db95d1bac1451",
+        "Observed": "35169f783fb41d8b20539f7a4e87d1e76d67e24b079f7b2beff6affc9a08ff82"
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "action": 56,
+      "status": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "signatures": {
+        "Why": "9d5b95e7685b92411dbe8913cde1d239a3b61fd6ecc7cafe9bea4bd685ddef62",
+        "Check": "5fa6cdabf6ed1725dd477cd6fc310937bdb916d852f0f896a8e9504dabe0f50f",
+        "Observed": "ab25829d746a65f8f9c28975ab06ca406a84fda7b2bf1ed6a504aed7c032891d"
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 7,
+      "action": 376,
+      "status": {
+        "Why": "prewritten",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "signatures": {
+        "Why": "9712bdef2413f044a7f9e2c0c72092d947283da33ac9596d830fe7d459ad21bd",
+        "Check": "2da0be07ddacc235623f503141e535d0c5ce105305ed0e74be48f788c994528e",
+        "Observed": "9579ee2da71d2c3ab1d510143588388dee378020636d4e5195aacc908cf690a3"
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 8,
+      "action": 434,
+      "status": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "signatures": {
+        "Why": "2f0b63aa358cbf6e4107d56380d5d1f32a43e37a9533745bdc358bf6db6e6ec2",
+        "Check": "0f154114e7e7fa26db3ff957e9f418232c19950395fe4a4a3e4609ab9b4fc2da",
+        "Observed": "1f18dd25432088c7caa4812165f54761cb09d4e862056ac0a0a366409bd14d90"
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 8,
+      "action": 438,
+      "status": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "signatures": {
+        "Why": "efe5b69c7411322ea6e917bf3fd81472cf40da2cc1886233b62b15cc2c4d7346",
+        "Check": "3ce6289cd5a2402a68ba7299697a7930a00b54147717100a7db2dc49687738ba",
+        "Observed": "075b0df198abfb4d938bf7d71e2c8dd0e9f73a4cf7fd35e9850a5c60a7cebd02"
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 8,
+      "action": 439,
+      "status": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "signatures": {
+        "Why": "0663b76670f42ae9cf556d5260fd25a2812aabe4eb40a2d3617481280d751d3c",
+        "Check": "a268431fdd23f2e4ef41cc68b336de74eddb2a638055470dc9070e5767d6bb35",
+        "Observed": "89d47795042d2bb2ce50f72c1d7fad8a5eb55808c4a58ab27d1755a6b147ec65"
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 8,
+      "action": 440,
+      "status": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "signatures": {
+        "Why": "9a831bb8c5c388be1ae161153e79f28584fc205462daed8f1bd035f7819d2718",
+        "Check": "4f470d432d1ab8641925f603d87f0b40005589916c09edb431952cb76d103edc",
+        "Observed": "361328f26df06261edb37b3d30e5526d04451883229aa50e9cefc8bf15bda894"
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 2,
+      "action": 90,
+      "status": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "signatures": {
+        "Why": "22115ff672f61669b87aac1ad0d46b0e33dc9412afa65af720431b02a327bd5a",
+        "Check": "7dfaa696560773b3da89b3918cd72c3905d5639d9179e1c07e12d097194770e7",
+        "Observed": "420639664d9f4ad32385e2688b239399dd42f42308c334b28ff3ca2d0205d732"
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 139,
+      "status": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "signatures": {
+        "Why": "9d71dd16cfce2e187a958a0222f5676d3b7faec28f3ad725d36fc7149cb1d2a9",
+        "Check": "42e2b28ccc333980d596f1f32ca7db7d97956a01be0e2d161bd4adefae1f7524",
+        "Observed": "b2f1ff9d5484d1b04c34724afde553b8b9223394854782b939f7056497cf631f"
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 140,
+      "status": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "signatures": {
+        "Why": "93adb97d9759ca8d42897b4f4f24341ec66809c7613740a09cc5b0f05663beaa",
+        "Check": "927a768aac432bc7f5683aab925235036a816ec6c32c88ec208d8eeefe910acc",
+        "Observed": "9bc68168c9a1f4cbf6885f2f9d0f26c69135b2fa5288b3d150bd4e36ece33133"
+      }
+    }
+  ]
+}

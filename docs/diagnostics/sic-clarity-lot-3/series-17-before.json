@@ -1,0 +1,320 @@
+{
+  "source": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a",
+  "run": 48617406350,
+  "games": {
+    "SS01": [
+      {
+        "action": 41,
+        "level": 2,
+        "packet": "series-16-SS01-4.json.gz",
+        "legacy": {
+          "Why": "Approach column 36.5, row 16 to test moving the part at column 33.5, row 15.5 to column 30.5, row 15.5. This is the first of 1 remaining approach move before the test. The planned placement prepares an access test at column 24.5, row 31.",
+          "Check": "Check whether the controlled piece reaches the cell centered at column 36.5, row 16 and the part stays in its current cell.",
+          "Observed": "The controlled piece moved from column 36.5, row 13 to column 37, row 15.5. Its measured center is within the planned cell centered at column 36.5, row 16."
+        },
+        "prior": {
+          "Why": "The return of action 40 supported the prediction. Use Down to approach the next contact at pixel (36.5, 16). 1 move remains before the push. This push may move the movable piece from pixel (33.5, 15.5) to pixel (30.5, 15.5). The plan requires the movable piece at pixel (24.5, 15.5) before Space. The projected route may reach pixel (24.5, 31) outside the current region. The search order resolves the tie among 3 routes.",
+          "Check": "Check whether Down brings the center of the controlled piece into the planned cell at pixel (36.5, 16) while the movable piece stays at pixel (33.5, 15.5).",
+          "Observed": "27 pixels changed. The return supported the prediction after Down."
+        },
+        "verdict": {
+          "Why": "propose",
+          "Check": "propose",
+          "Observed": "hold_legacy"
+        },
+        "proof": {
+          "file": "SS01/native.jsonl.audit.jsonl",
+          "byteOffset": 9730045,
+          "bytes": 405480,
+          "summarySha256": "3e57ddd7709898376480994033320c142d940eb943343a2b3f002045fd50d2de",
+          "beforeSha256": "8a52b835a78eed9237b09bd330febe3f538019a06078a238a2709459774cc74c",
+          "afterSha256": "3b9bab85733a07047f4a5a88ec5d4283598a343f29f9ad5c614e22f6e6e7531e",
+          "sourceSha": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a"
+        },
+        "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:41:frame:d1ecc4b1735a2617",
+        "returned": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:42:frame:3e9303b395120a97"
+      },
+      {
+        "action": 56,
+        "level": 2,
+        "packet": "series-16-SS01-5.json.gz",
+        "legacy": {
+          "Why": "Approach column 21.5, row 43 to test moving the part at column 21.5, row 39.5 to column 21.5, row 36.5. This is the first of 1 remaining approach move before the test. The planned placement prepares an access test at column 39.5, row 28.",
+          "Check": "Check whether the controlled piece reaches the cell centered at column 21.5, row 43 and the part stays in its current cell.",
+          "Observed": "The controlled piece moved 3 pixels left to column 22.5, row 43. Its measured center is within the planned cell centered at column 21.5, row 43."
+        },
+        "prior": {
+          "Why": "The return of action 55 supported the prediction. Use Left to approach the next contact at pixel (21.5, 43). 1 move remains before the push. This push may move the movable piece from pixel (21.5, 39.5) to pixel (21.5, 36.5). The plan requires the movable piece at pixel (21.5, 27.5) before Space. The projected route may reach pixel (39.5, 28) outside the current region.",
+          "Check": "Check whether Left brings the center of the controlled piece into the planned cell at pixel (21.5, 43) while the movable piece stays at pixel (21.5, 39.5).",
+          "Observed": "38 pixels changed. The return supported the prediction after Left."
+        },
+        "verdict": {
+          "Why": "propose",
+          "Check": "propose",
+          "Observed": "hold_legacy"
+        },
+        "proof": {
+          "file": "SS01/native.jsonl.audit.jsonl",
+          "byteOffset": 19886722,
+          "bytes": 962528,
+          "summarySha256": "430a80e3febfc69934e2374961ba3afff7d49a44aec6dbed5bbb65e51be0b277",
+          "beforeSha256": "4cd541aeb0bd17efd142aa4d4eb1a32111a14be969b27f6210ec7bae96a8844a",
+          "afterSha256": "215b995f4bce0fba6685043780af8d2b011985d26d43d10bbded7c8e244dc049",
+          "sourceSha": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a"
+        },
+        "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:56:frame:90f2992ec61a07fa",
+        "returned": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:57:frame:eea977ea3404c8b9"
+      },
+      {
+        "action": 376,
+        "level": 7,
+        "packet": "series-16-SS01-32.json.gz",
+        "legacy": {
+          "Why": "An earlier level advanced after a move aimed at a matching mark. The next push needs the controlled piece at row 10, column 15, on the opposite side of the object from its projected displacement.",
+          "Check": "Check that the controlled piece reaches row 11, column 13 and the object stays in place for this step.",
+          "Observed": "The controlled piece reached the predicted position at row 11, column 13."
+        },
+        "prior": {
+          "Why": "The planned push requires the actor behind the movable object. The destination of the object lacks the obstacle. The gap divides 2 regions so the placed object may form the foothold. The planned contact requires the actor at row 11, column 13 so the measured route prepares the position to check whether the object moves to row 9, column 13.",
+          "Check": "Check whether Left moves the controlled piece from row 11, column 14 to row 11, column 13 and no other piece moves.",
+          "Observed": "25 pixels changed."
+        },
+        "verdict": {
+          "Why": "hold_legacy",
+          "Check": "hold_legacy",
+          "Observed": "hold_legacy"
+        },
+        "proof": {
+          "file": "SS01/native.jsonl.audit.jsonl",
+          "byteOffset": 131113181,
+          "bytes": 228605,
+          "summarySha256": "4c11bfd09cf8f0b86e2a0d4c3af26f3de8c264d14831527d8000e96f2cf5c0e8",
+          "beforeSha256": "43d354829bbbc263eeec7919d8d02cdac1a85d7169466bb5cdf2fb938c94f774",
+          "afterSha256": "5cf95741dddf636befec0c21b7b320f8f363f0c392a0e572ffa4d06baec414dc",
+          "sourceSha": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a"
+        },
+        "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:377:frame:7a40bba97c81a37f",
+        "returned": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:378:frame:55a5099292097131"
+      },
+      {
+        "action": 434,
+        "level": 8,
+        "packet": "series-16-SS01-37.json.gz",
+        "legacy": {
+          "Why": "The plan switches control to the piece at row 9, column 16 so it can continue the route toward row 6, column 5.",
+          "Check": "Look for the selection to move to row 9, column 16 while both pieces stay in place.",
+          "Observed": "The new controlled piece was identified at row 9, column 16, with the other piece at row 15, column 14."
+        },
+        "prior": {
+          "Why": "The planned push requires the actor behind the movable object. The movable object occupies the required landing so check whether the displacement frees the landing. The planned contact requires the actor at row 10, column 14 so the measured route prepares the position to check whether the object moves to row 8, column 14.",
+          "Check": "Check whether the selection moves from row 15, column 14 to row 9, column 16 while both pieces stay in place.",
+          "Observed": "2 pixels changed."
+        },
+        "verdict": {
+          "Why": "hold_legacy",
+          "Check": "propose",
+          "Observed": "hold_legacy"
+        },
+        "proof": {
+          "file": "SS01/native.jsonl.audit.jsonl",
+          "byteOffset": 146691632,
+          "bytes": 245470,
+          "summarySha256": "ac0206ace6bd54ba174540fbf036bc396fda34fb40d06f9def08886dfa589411",
+          "beforeSha256": "7db9b5c6bff3595a0554216d23098e90354fdc6460fa405f6d03dc07377acdfa",
+          "afterSha256": "9af815624816d53d9671b7f44bf05cbcaa2d85ef5f84b91de1ebdba343e458d0",
+          "sourceSha": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a"
+        },
+        "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:435:frame:52ad4bca25aba0ac",
+        "returned": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:436:frame:82494f6f69556845"
+      },
+      {
+        "action": 438,
+        "level": 8,
+        "packet": "series-16-SS01-37.json.gz",
+        "legacy": {
+          "Why": "The route projects a push from row 10, column 14. Moving the object to row 8, column 14 makes the current object position available to the controlled piece.",
+          "Check": "Check the controlled piece at row 9, column 14 and the moved object at row 8, column 14.",
+          "Observed": "The controlled piece was observed at row 9, column 14. The projected part was matched at row 8, column 14."
+        },
+        "prior": {
+          "Why": "The return of action 437 supported the prediction. The movable object occupies the required landing so check whether the displacement frees the landing. Check whether the contact moves the object to row 8, column 14.",
+          "Check": "Check whether Up moves the object at row 9, column 14 to row 8, column 14 and the controlled piece reaches row 9, column 14. Check whether the piece at row 15, column 14 stays in place.",
+          "Observed": "89 pixels changed. The return supported the prediction after Up."
+        },
+        "verdict": {
+          "Why": "hold_legacy",
+          "Check": "propose",
+          "Observed": "hold_legacy"
+        },
+        "proof": {
+          "file": "SS01/native.jsonl.audit.jsonl",
+          "byteOffset": 147633351,
+          "bytes": 230373,
+          "summarySha256": "ad9556d4e40e54c7e04428feef84434c3b199da114461fa0038e8a41efdffd61",
+          "beforeSha256": "30df6b53298a99490a9c989fc2cb8a33073e32d1f3da8ad014cc0d104dc8b641",
+          "afterSha256": "413c2c361a1aa8400f718ca3b6eca7308c12ea575229716b6c32001049bb55f6",
+          "sourceSha": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a"
+        },
+        "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:439:frame:bcc3392ddd84242f",
+        "returned": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:440:frame:9dec157bd4196378"
+      },
+      {
+        "action": 439,
+        "level": 8,
+        "packet": "series-16-SS01-37.json.gz",
+        "legacy": {
+          "Why": "The route projects a push from row 9, column 14. Moving the object to row 7, column 14 makes the current object position available to the controlled piece.",
+          "Check": "Check the controlled piece at row 8, column 14 and the moved object at row 7, column 14.",
+          "Observed": "The controlled piece was observed at row 8, column 14. The projected part was matched at row 7, column 14."
+        },
+        "prior": {
+          "Why": "The return of action 438 supported the prediction. The movable object occupies the required landing so check whether the displacement frees the landing. Check whether the contact moves the object to row 7, column 14.",
+          "Check": "Check whether Up moves the object at row 8, column 14 to row 7, column 14 and the controlled piece reaches row 8, column 14. Check whether the piece at row 15, column 14 stays in place.",
+          "Observed": "89 pixels changed. The return supported the prediction after Up."
+        },
+        "verdict": {
+          "Why": "hold_legacy",
+          "Check": "propose",
+          "Observed": "hold_legacy"
+        },
+        "proof": {
+          "file": "SS01/native.jsonl.audit.jsonl",
+          "byteOffset": 147863724,
+          "bytes": 230417,
+          "summarySha256": "f6d7382fc1cea54afdc6676dd7d0a5b8250c9f954509541300372a9ea29e1904",
+          "beforeSha256": "413c2c361a1aa8400f718ca3b6eca7308c12ea575229716b6c32001049bb55f6",
+          "afterSha256": "a4117b53be5f1508f31b8890fd0a46cf34fe24ec4e07c0013a74a0b36e18e7ad",
+          "sourceSha": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a"
+        },
+        "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:440:frame:9dec157bd4196378",
+        "returned": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:441:frame:3d63318be215f939"
+      },
+      {
+        "action": 440,
+        "level": 8,
+        "packet": "series-16-SS01-37.json.gz",
+        "legacy": {
+          "Why": "The route projects a push from row 8, column 14. Moving the object to row 6, column 14 makes the current object position available to the controlled piece.",
+          "Check": "Check the controlled piece at row 7, column 14 and the moved object at row 6, column 14.",
+          "Observed": "The controlled piece was observed at row 7, column 14. The projected part was matched at row 6, column 14."
+        },
+        "prior": {
+          "Why": "The return of action 439 supported the prediction. The movable object occupies the required landing so check whether the displacement frees the landing. Check whether the contact moves the object to row 6, column 14.",
+          "Check": "Check whether Up moves the object at row 7, column 14 to row 6, column 14 and the controlled piece reaches row 7, column 14. Check whether the piece at row 15, column 14 stays in place.",
+          "Observed": "87 pixels changed. The return supported the prediction after Up."
+        },
+        "verdict": {
+          "Why": "hold_legacy",
+          "Check": "propose",
+          "Observed": "hold_legacy"
+        },
+        "proof": {
+          "file": "SS01/native.jsonl.audit.jsonl",
+          "byteOffset": 148094141,
+          "bytes": 229638,
+          "summarySha256": "f5fe90e165039195b8c2245276ef8ae6f7729cf1f76566636c34b627e7ce43a1",
+          "beforeSha256": "a4117b53be5f1508f31b8890fd0a46cf34fe24ec4e07c0013a74a0b36e18e7ad",
+          "afterSha256": "a9f3c49469608c67275d8a0fd49ee7f08ac3026be20548009c2d3920fd73ba7d",
+          "sourceSha": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a"
+        },
+        "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:441:frame:3d63318be215f939",
+        "returned": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:442:frame:7749cd34a3b09d3c"
+      }
+    ],
+    "SS05": [
+      {
+        "action": 90,
+        "level": 2,
+        "packet": "series-16-SS05-8.json.gz",
+        "legacy": {
+          "Why": "The measured local movements give the outlined piece a route to the exit. A piece within the outline moves with the controlled piece in this step.",
+          "Check": "Check the outlined piece at row 12, column 15 and the moved piece at row 10, column 13.",
+          "Observed": "The outlined piece reached row 12, column 15. A movable piece left row 12, column 13 and appeared at row 10, column 13."
+        },
+        "prior": {
+          "Why": "The return of action 89 supported the prediction. The measured model found the route of 17 commands to the destination at pixel (15, 33). The projected landing has the measured support.",
+          "Check": "Check whether the piece with the outline moves from row 13, column 15 to row 12, column 15. Check whether the movable piece at row 11, column 13 reaches row 10, column 13. Check whether the movable piece at row 12, column 13 reaches row 11, column 13.",
+          "Observed": "74 pixels changed. The return supported the prediction after Up."
+        },
+        "verdict": {
+          "Why": "hold_legacy",
+          "Check": "propose",
+          "Observed": "hold_legacy"
+        },
+        "proof": {
+          "file": "SS05/native.jsonl.audit.jsonl",
+          "byteOffset": 26600994,
+          "bytes": 359405,
+          "summarySha256": "237ea886503d04b6d9a78438a508617fa3cc3146d54283df04f8ecb5e7bfe148",
+          "beforeSha256": "a332f8f21860721ee9abc95f4899387ae9c639b57f6162e0ef070c6963066896",
+          "afterSha256": "fd60089ae7d14a754d24404a069eb169e1d6f0cb9e2fadd0387f2192e731f685",
+          "sourceSha": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a"
+        },
+        "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:90:frame:aa57556c1f24f781",
+        "returned": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:91:frame:f81409a29146100c"
+      },
+      {
+        "action": 139,
+        "level": 3,
+        "packet": "series-16-SS05-12.json.gz",
+        "legacy": {
+          "Why": "Earlier moves put these two pieces in contact range. This step tests whether combining them has a joint effect.",
+          "Check": "Compare both pieces and the surrounding board for a change caused by the interaction.",
+          "Observed": "After contact, the two pieces were no longer visible as separate pieces in the tested arrangement."
+        },
+        "prior": {
+          "Why": "The return of action 138 supported the prediction. SIC found no route to the exit. Up would move the outline to row 9, column 16. Up may bring 2 pieces into contact at row 7, column 15 and row 7, column 16. The effect of this contact remains unknown.",
+          "Check": "Check whether the outline reaches row 9, column 16. Check whether the pieces at row 7, column 15 and row 7, column 16 change. Check whether the board changes elsewhere.",
+          "Observed": "The piece with the outline reached row 9, column 16. The pattern moved from row 8, column 16 to row 7, column 16. The matching patterns touched in frame 3 at row 7, column 15 and row 7, column 16. Both patterns disappeared from these cells by frame 8."
+        },
+        "verdict": {
+          "Why": "propose",
+          "Check": "propose",
+          "Observed": "propose"
+        },
+        "proof": {
+          "file": "SS05/native.jsonl.audit.jsonl",
+          "byteOffset": 44342970,
+          "bytes": 365579,
+          "summarySha256": "37f95d1cbdf71ec2da2c92874044e57d6e2f96b64f35d201bd6a40eee855a9de",
+          "beforeSha256": "45b39c5d13aa3d819d33c61c19a8340d79b99638550165e69a5ff81853ae9658",
+          "afterSha256": "44f7fe662a8d679930d3089fa113827360a03dcee8ef8e238010a6361a05619b",
+          "sourceSha": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a"
+        },
+        "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:139:frame:8a2f60cf645379e5",
+        "returned": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:140:frame:4f2411f567b38c9d"
+      },
+      {
+        "action": 140,
+        "level": 3,
+        "packet": "series-16-SS05-12.json.gz",
+        "legacy": {
+          "Why": "The measured local movements give the outlined piece a route to the exit. SIC found 13 commands to reach this objective.",
+          "Check": "Check that the outlined piece reaches row 8, column 16 and the movable pieces keep their positions.",
+          "Observed": "The outlined piece reached row 8, column 16. The movable pieces kept their positions."
+        },
+        "prior": {
+          "Why": "The measured model found the route of 13 commands to the destination at pixel (15, 21). The projected landing has the measured support.",
+          "Check": "Check whether the piece with the outline moves from row 9, column 16 to row 8, column 16.",
+          "Observed": "A pattern moved from pixel (48, 27) to pixel (48, 24). The return supported the prediction after Up."
+        },
+        "verdict": {
+          "Why": "hold_legacy",
+          "Check": "propose",
+          "Observed": "hold_legacy"
+        },
+        "proof": {
+          "file": "SS05/native.jsonl.audit.jsonl",
+          "byteOffset": 44708549,
+          "bytes": 387815,
+          "summarySha256": "d1d7b1179efd448586a4deb8479888763fc5ffef6106b87b72f7ff685db2e255",
+          "beforeSha256": "44f7fe662a8d679930d3089fa113827360a03dcee8ef8e238010a6361a05619b",
+          "afterSha256": "21837255d736f69b70329ecb8960d05c3cf7ab07808a0fdd5384fd27d8f995cc",
+          "sourceSha": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a"
+        },
+        "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:140:frame:4f2411f567b38c9d",
+        "returned": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:141:frame:ef20a341e720b942"
+      }
+    ]
+  }
+}

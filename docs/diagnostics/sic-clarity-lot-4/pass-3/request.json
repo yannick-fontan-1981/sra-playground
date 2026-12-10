@@ -1,11 +1,56 @@
 {
-  "series": "37",
+  "series": "41",
   "groups": [
     [
-      "S5I5"
+      "SC25",
+      "PORT",
+      "TICT"
+    ],
+    [
+      "ZIPP",
+      "GRIL",
+      "PIPE"
+    ],
+    [
+      "GABA",
+      "GARE"
+    ],
+    [
+      "WA30"
+    ],
+    [
+      "SS02",
+      "SKBN"
+    ],
+    [
+      "AS66",
+      "LS19"
+    ],
+    [
+      "S5I5",
+      "MIND",
+      "HANO"
+    ],
+    [
+      "FOGW",
+      "CN04",
+      "SERI"
+    ],
+    [
+      "CRAF",
+      "HPDL"
     ]
   ],
   "tests": [
+    "tests/sic-carry-contact-return.test.ts",
+    "tests/sic-choice-contact-step-check.test.ts",
+    "tests/sic-choice-field-carry-step.test.ts",
+    "tests/sic-choice-prepared-physical-step.test.ts",
+    "tests/sic-measured-positions.test.ts",
+    "tests/sic-prepared-physical-return.test.ts",
+    "tests/sic-scoring-contact.test.ts",
+    "tests/sic-choice-prepared-rationale.test.ts",
+    "tests/sic-selector-evidence.test.ts",
     "tests/sic-lot4-groups.test.ts"
   ]
 }

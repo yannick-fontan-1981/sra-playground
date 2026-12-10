@@ -1,3 +1,5 @@
+import { observedCarryContact } from './carry-contact-return.ts';
+import { preparedPhysicalReturn } from './prepared-physical-return.ts';
 import { measuredFinding } from './measured-finding.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
@@ -345,7 +347,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
-  const measured = measuredFinding(receipt, plan, won, boards);
+  const measured = preparedPhysicalReturn(receipt, choice, won, boards)
+    ?? observedCarryContact(choice, receipt, won, boards) ?? measuredFinding(receipt, plan, won, boards);
   const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? (prepared.schema === 'sic.preview-return.v1' && !!choice.facts.selector && measured || composePreparedReturn(prepared))
     : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {

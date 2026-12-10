@@ -5,6 +5,11 @@ on:
     paths:
       - .github/workflows/sic-clarity-lot-3.yml
       - docs/diagnostics/sic-clarity-lot-3/replay-request.json
+  pull_request:
+    paths:
+      - 'docs/diagnostics/sic-clarity-lot-3/series-17-review.json'
+      - 'docs/diagnostics/sic-clarity-lot-3/verify-17-integration.mjs'
+      - 'src/sic/contact-leg.ts'
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,14 +32,32 @@ jobs:
       - run: npm ci
       - name: Check the source and targeted producer contracts
         run: |
+          set -eo pipefail
           mkdir -p "$RUNNER_TEMP/sic-clarity-lot-3/validation"
-          npm run typecheck > "$RUNNER_TEMP/sic-clarity-lot-3/validation/typescript.log" 2>&1
-          node --test tests/sic-choice-linked-opening-rationale.test.ts tests/sic-choice-basic-link-rationale.test.ts tests/sic-choice-support-link-rationale.test.ts tests/sic-visible-reduction-clarity.test.ts tests/sic-contact-prefix-causality.test.ts tests/sic-periodic-relay-dependency.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-plate-link.test.ts tests/sic-choice-indicated-jump-rationale.test.ts tests/sic-highlighted-transfer-clarity.test.ts tests/sic-layered-fit-action-rationale.test.ts tests/sic-choice-relay-link-rationale.test.ts tests/sic-invited-capture-clarity.test.ts tests/sic-pattern-step-rationale.test.ts tests/sic-material-assembly-clarity.test.ts tests/sic-material-route-patrol.test.ts > "$RUNNER_TEMP/sic-clarity-lot-3/validation/producer-tests.log" 2>&1
-          node scripts/validate-sic-clarity-lot-3-admissions.mjs "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.json" > "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.log" 2>&1
+          npm run typecheck |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/typescript.log"
+          node --test tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-carry-contact-return.test.ts tests/sic-scoring-contact.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/physical-tests.log"
+          node --test tests/sic-choice-linked-opening-rationale.test.ts tests/sic-choice-basic-link-rationale.test.ts tests/sic-choice-support-link-rationale.test.ts tests/sic-visible-reduction-clarity.test.ts tests/sic-contact-prefix-causality.test.ts tests/sic-periodic-relay-dependency.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-plate-link.test.ts tests/sic-choice-indicated-jump-rationale.test.ts tests/sic-highlighted-transfer-clarity.test.ts tests/sic-layered-fit-action-rationale.test.ts tests/sic-choice-relay-link-rationale.test.ts tests/sic-invited-capture-clarity.test.ts tests/sic-pattern-step-rationale.test.ts tests/sic-material-assembly-clarity.test.ts tests/sic-material-route-patrol.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/producer-tests.log"
+          node scripts/validate-sic-clarity-lot-3-admissions.mjs "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.json" |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.log"
       - name: Prepare the game backends
         run: node scripts/prepare-python.mjs
-      - name: Replay the requested series and its explicit priority witness serially from L1
-        run: node scripts/run-sic-clarity-lot-3.mjs "$RUNNER_TEMP/sic-clarity-lot-3"
+      - name: Replay from L1 with the requested reference limits
+        run: |
+          args=()
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then args+=(--contact-witnesses); fi
+          node scripts/run-sic-clarity-lot-3.mjs "$RUNNER_TEMP/sic-clarity-lot-3" "${args[@]}"
+      - name: Reconcile the exact catalogue and open the selected decisions in Chromium
+        if: github.event_name == 'pull_request'
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sic-browser/node_modules/playwright/index.mjs
+        run: |
+          dir="$RUNNER_TEMP/sic-clarity-lot-3"
+          node scripts/build-sic-choice-rationale-registry.mjs > "$dir/validation/historical.log"
+          git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json
+          node scripts/verify-sic-integration-retained.mjs
+          node docs/diagnostics/sic-clarity-lot-3/verify-17-integration.mjs "$dir"
+          npm install --prefix "$RUNNER_TEMP/sic-browser" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/sic-browser/node_modules/.bin/playwright" install chromium
+          node scripts/verify-sic-joint-viewer.mjs "$dir/projection" "$dir/viewer" --physical
       - name: Preserve exact native receipts, summaries and public observations
         if: always()
         uses: actions/upload-artifact@v4
