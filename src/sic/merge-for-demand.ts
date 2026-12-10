@@ -942,7 +942,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
             selectedCost: typeof choice.choiceFacts?.score === 'number' ? choice.choiceFacts.score
               : typeof choice.choiceFacts?.distance === 'number' ? choice.choiceFacts.distance : null, alternateCost: null,
             before: choice.joint?.pieces ?? choice.focus, projected: choice.joint?.anchors ?? null,
-            selection: choice.choiceFacts ?? null, recipe: choice.choiceFacts?.recipe ?? null,
+            selection: { ...choice.choiceFacts, point: choice.point, target: choice.target }, recipe: choice.choiceFacts?.recipe ?? null,
             demand: plan.local.layout }, evidence) } }],
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
         edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -1043,7 +1043,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
               requested: scene.requirements?.length ?? 1, available: stock.filter(item => matches(item, demand)).length,
               affected: choice.partner ? 2 : 1, totalPieces: stock.length, completeIn: null, selectedCost: null, alternateCost: null,
               before: stock, projected: choice.projected ?? prediction, selection: choice.selection?.facts ?? null,
-              recipe: choice.expected, demand }, evidence, { point: choice.point, first: choice.member, second: choice.partner }) } }],
+              recipe: choice.expected, demand }, evidence, { point: choice.point, first: choice.member, second: choice.partner, receiver: receptor }) } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
           edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
         sicSituationCard: { strategy, need: 'Make the displayed product and bring it to the receiver', situation, evidence, agenda: [],

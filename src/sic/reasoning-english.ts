@@ -1,4 +1,4 @@
-import { colorName } from './contact-discoveries.ts';
+import { colorName as baseColorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
 
 const nouns = {
@@ -12,7 +12,7 @@ const nouns = {
   pattern: 'pattern', highlight: 'highlight', command: 'command', plate: 'plate', route: 'route',
   indicator: 'indicator', return: 'return', control: 'control', crossing: 'crossing', effect: 'effect', transfer: 'transfer',
   spriteShape: 'shape', water: 'water', positionCue: 'position cue', floor: 'floor', border: 'border',
-  pixel: 'pixel', prediction: 'prediction', step: 'step', budget: 'budget', sequence: 'sequence',
+  pixel: 'pixel', prediction: 'prediction', step: 'step', gridStep: 'grid step', budget: 'budget', sequence: 'sequence',
   observation: 'observation', arrangement: 'arrangement', access: 'access', plan: 'plan', test: 'test',
   action: 'action', limit: 'limit', contact: 'contact', response: 'response',
   appearance: 'appearance', obstacle: 'obstacle', cell: 'cell', connection: 'connection', exit: 'exit',
@@ -196,13 +196,13 @@ type Modifier = 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'm
   | 'larger' | 'confirmed' | 'observation' | 'used' | 'official' | 'largest' | 'exact' | 'reverse' | 'refuted' | 'gated' | 'unheld'
   | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied'
   | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
-export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
+export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; distinguishTint?: true; of?: Term; with?: Term; containing?: Term; location?: Term;
     relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
-  | { kind: 'color'; ink: number }
+  | { kind: 'color'; ink: number; distinguishTint?: true }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
-  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
+  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; distinguishTint?: true; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
   | { kind: 'list'; items: readonly Term[] }
   | { kind: 'pair'; left: Term; right: Term };
@@ -233,6 +233,7 @@ export const noun = (head: Noun, fields: Omit<Extract<Term, { kind: 'noun' }>, '
   ({ kind: 'noun', head, article: 'the', ...fields });
 export const input = (command: number, point?: readonly [number, number]): Term => ({ kind: 'input', command, point });
 export const color = (ink: number): Term => ({ kind: 'color', ink });
+export const tint = (ink: number): Term => ({ kind: 'color', ink, distinguishTint: true });
 export const reference = (unit: 'level' | 'frame' | 'action' | 'step', index: number): Term => ({ kind: 'reference', unit, index });
 export const site = (column: number, row: number, unit: 'cell' | 'pixel' = 'cell'): Term => ({ kind: 'site', column, row, unit });
 export const count = (head: Noun, count: number, total?: number, modifier?: Modifier, state?: 'active'): Extract<Term, { kind: 'count' }> =>
@@ -248,9 +249,25 @@ export const compareTerms = (left: Term, relation: Extract<Clause, { kind: 'comp
   ({ kind: 'comparison', left, relation, right });
 export const sentences = (...clauses: readonly Clause[]): Clause => ({ kind: 'sentences', clauses });
 
+// In light palettes the nearest basic name can hide a strong hue. Refine
+// only explicitly requested descriptions. Leave archived wording unchanged.
+function colorName(ink: number, palette: readonly string[], distinguishTint?: true) {
+  const basic = baseColorName(ink, palette), sample = palette[ink];
+  if (!distinguishTint || !sample || !/^#[0-9a-f]{6}$/i.test(sample)) return basic;
+  const rgb = Number.parseInt(sample.slice(1), 16);
+  const red = rgb >> 16, green = (rgb >> 8) & 255, blue = rgb & 255;
+  const low = Math.min(red, green, blue), high = Math.max(red, green, blue);
+  if (low < 100 || high - low < 45) return basic;
+  if (basic === 'light gray' && blue > red && red > green) return 'lavender';
+  if (basic === 'light gray' && green > blue && blue > red) return 'mint green';
+  if (basic === 'cyan' && blue > green + 35 && green > red) return 'light blue';
+  if (basic === 'pink' && red > green && green > blue) return 'peach';
+  return basic;
+}
+
 export function renderTerm(value: Term, palette: readonly string[] = []): string {
   switch (value.kind) {
-    case 'color': return colorName(value.ink, palette);
+    case 'color': return colorName(value.ink, palette, value.distinguishTint);
     case 'such': return value.value;
     case 'input': {
       const name = publicActionLabels['ACTION' + value.command] ?? 'command ' + value.command;
@@ -263,11 +280,11 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     case 'count': {
       const quantity = value.count === value.total && value.count > 1 ? (value.count === 2 ? 'both' : `all ${value.count}`)
         : value.total === undefined ? String(value.count) : `${value.count} of ${value.total}`;
-      const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
+      const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette, value.distinguishTint) : undefined;
       return [value.quantity === 'no' ? 'no' : [value.quantity, quantity].filter(Boolean).join(' '), ink, value.modifier, value.total !== undefined || value.count !== 1 ? pluralNoun(value.head) : nouns[value.head], value.state].filter(Boolean).join(' ');
     }
     case 'noun': {
-      const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
+      const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette, value.distinguishTint) : undefined;
       const quantifier = value.modifier === 'both' || value.modifier === 'all';
       const earlyModifier = quantifier || value.modifier === 'brightest' || value.modifier === 'selected'
         || value.modifier === 'larger' || value.modifier === 'smaller' || value.modifier === 'largest' || value.modifier === 'smallest';

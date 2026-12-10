@@ -2359,7 +2359,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const earlierCompletion = witness ?? survival ?? relation ?? exchangeCompletion;
       const receiver = !earlierCompletion && !fallbackCompletion && fallback && scored && command.action_ref === 'ACTION5'
         && before.available_action_refs.includes('ACTION6') && frames.length >= 3 ? configuredScene(rows) : null;
-      const evidence = earlierCompletion ?? (receiver ? observeReceiverApproach(receiver, rows, frames) : undefined);
+      const evidence = earlierCompletion ?? (receiver ? observeReceiverApproach(receiver, rows, frames, { before, after }) : undefined);
       const walked = !evidence && !fallbackCompletion && scored
         ? observeWinningMarkedWalk(proposal, state.travel, index, before, after, rows, afterRows, frames)
           ?? (state.panelWalker ? observeWinningPanelWalk(proposal, state.panelWalker, index, before, after, rows, afterRows, frames) : undefined)

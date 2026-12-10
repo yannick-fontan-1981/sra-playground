@@ -19,7 +19,7 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   const target = depth === 0 ? candidates?.get(choice.probe) : undefined;
   const peer = depth === 0 && choice.alternative ? candidates?.get(choice.alternative) : undefined;
   const goal = action(depth ? 'prepare' : 'test', { object: noun('effect', { of: probe }) });
-  const shape = (candidate: Target, command: Term, larger = false) => noun('shape', { ink: candidate.shape?.color,
+  const shape = (candidate: Target, command: Term, larger = false) => noun('shape', { distinguishTint: true, ink: candidate.shape?.color,
     ...(larger ? { modifier: 'larger' as const } : {}),
     ...(command.kind === 'input' && command.point ? { location: site(command.point[0] + 1, command.point[1] + 1, 'pixel') } : {}) });
   const unknown = action('be', { subject: noun('effect', { of: target?.shape && probe.kind === 'input' ? input(probe.command) : probe,

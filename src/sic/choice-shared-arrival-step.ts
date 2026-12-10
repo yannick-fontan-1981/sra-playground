@@ -36,7 +36,7 @@ function opening(f: Facts, scene: Scene, evidence: readonly string[]) {
   if (scene.launchRef || scene.editRef || f.ready || f.edits || f.observed.length || f.ticks.length
     || f.baselineMatching !== null || f.orders !== null || f.launchTie || scene.delays.length || scene.clocks.length) return;
   const actors = scene.actors.length === 2 ? termList(...scene.actors.map(([ink, x, y]) =>
-    noun('piece', { ink, location: at([x, y]) }))) : pieces(scene);
+    noun('piece', { distinguishTint: true, ink, location: at([x, y]) }))) : pieces(scene);
   const why: Clause[] = [action('share', { subject: actors, object: receiver(scene) })];
   if (!f.timed && f.lengths[0] !== f.lengths[1]) why.push(action('differ', {
     subject: noun('route', { article: 'their', plural: true }), destination: { preposition: 'in', term: noun('length', { article: undefined }) } }));

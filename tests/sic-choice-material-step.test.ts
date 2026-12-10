@@ -31,7 +31,7 @@ test('the witnessed merge prepares an intermediate square unless the request mat
   const selected = materialStepChoice(f, [source], step), [why, check] = read(selected);
   assert.equal(selected.facts.gap, gap);
   assert.match(why, /yellow square with a width of 4 pixels.*Action 8 combined cyan squares with a width of 1 pixel into a magenta square with a width of 2 pixels/);
-  assert.match(why, /less than 3 pixels.*limit of 11 pixels.*\(16, 57\).*intermediate material/);
+  assert.match(why, /2\.8 pixels.*limit of 11 pixels.*\(16, 57\).*intermediate material/);
   assert.match(check, /cyan squares at pixel \(15, 56\) and pixel \(17, 58\) form a magenta square with a width of 2 pixels/);
   for (const color of [6, 11]) for (const side of [2, 4]) {
     const [why] = read(materialStepChoice({ ...f, demand: { ...demand, color, side } }, [source], step));
@@ -56,7 +56,7 @@ test('a pair at the exact limit can be tested and the bound must never be rounde
   const b = { ...second, point: [17, 59] } as const;
   const choice = materialStepChoice({ ...f, before: [first, b], gap: 5, reach: 5,
     selection: { ...selection, gap: 5, reach: 5, compared: [{ gap: 5 }] } }, [source], { first, second: b, point: [16, 57] });
-  assert.match(read(choice)[0], /equals 5 pixels.*limit of 5 pixels/);
+  assert.match(read(choice)[0], /gap of 5 pixels.*limit of 5 pixels/);
 });
 
 test('only an acquired landing and a measured bar change authorize a range and cost claim', () => {

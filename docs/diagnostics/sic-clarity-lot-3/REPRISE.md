@@ -1,5 +1,13 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Série 12 prête pour le contrôle natif
+
+Dernière tête vérifiée `92e6b9ca072fa506a4e0e1de375d995815e72986`. Les deux vérificateurs du lot confirment le bilan 03–10 de 831 propositions et 1 134 hérités, et séparément les 58 du premier registre. Le typecheck global local et les 82 tests ciblés de la série 12 passent sur l’assemblage restauré. Le contrat complet de continuité est lancé sur ces mêmes fichiers src et scripts.
+
+Le choix d’une teinte plus précise est explicite dans les termes des clics et des arrivées. Le rendu des clauses archivées reste reproductible. SU15 sépare l’essai, la formation du carré et l’arrivée. SS05 sépare le contact des deux motifs de leur disparition ultérieure. SMLP distingue l’approche, la présence simultanée des couleurs et l’effacement. Les notes précédentes restent respectivement 2,4, 3,3 et 3,8 avant lecture des nouvelles preuves. Aucune admission.
+
+**Suite immédiate** — lancer 12 depuis L1 puis vérifier SU15 A8–22 et A110–122, SS05 A108 et A136–139, SMLP A4, A12–17, A28–30 et les six fins de niveau. Terminer en parallèle les verdicts de 11 sur les 141 gestes archivés.
+
 ## 10 décembre · Revues 09 et 10
 
 Dernière tête contrôlée `0d2bc0fcbe4d046bc424075ee95cd605152cdab7`. Les trois archives ont été téléchargées et vérifiées par SHA-256. Leurs trois runs passent TypeScript, les 130 tests de production ciblés et le contrôle du registre initial. [TN36 09](series-09-manifest.json) et [SYME avec DNOI 10](series-10-manifest.json) rejoignent l’index. Les verdicts et empreintes sont attachés à chaque geste dans les fichiers de revue.

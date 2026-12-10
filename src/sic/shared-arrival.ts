@@ -111,7 +111,8 @@ function witnessedRouteEdit(first: NativeRows, second: NativeRows, frames: reado
   return animation ? { ...animation, comparison: 'tracked_sites' as const, focus } : undefined;
 }
 
-function observeApproaches(proposal: Proposal, frames: readonly NativeRows[]): Arrival[] {
+function observeApproaches(proposal: Proposal, frames: readonly NativeRows[],
+  samples: { ink: number; frameIndex: number; point: Point }[]): Arrival[] {
   const [pitch, left, top] = proposal.grid;
   const poses = frames.map(configuredCrosses);
   return proposal.actors.flatMap(([color, x, y]) => {
@@ -127,7 +128,9 @@ function observeApproaches(proposal: Proposal, frames: readonly NativeRows[]): A
       lastIndex = index;
       if (distance(current, proposal.receiver) <= pitch) break;
     }
-    return visited.size >= 2 && distance(current, proposal.receiver) <= pitch ? [{ interval: lastIndex, visited: [...visited] }] : [];
+    if (visited.size < 2 || distance(current, proposal.receiver) > pitch) return [];
+    samples.push({ ink: color, frameIndex: lastIndex, point: current });
+    return [{ interval: lastIndex, visited: [...visited] }];
   });
 }
 
@@ -296,9 +299,10 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
     },
     record(before, after, _command, first, second, proposal, _index, frames) {
       const scored = after.levels_completed > before.levels_completed;
-      const arrivals = proposal.edit ? [] : observeApproaches(proposal, frames);
+      const samples: { ink: number; frameIndex: number; point: Point }[] = [];
+      const arrivals = proposal.edit ? [] : observeApproaches(proposal, frames, samples);
       const completion = scored && !proposal.edit
-        ? observeReceiverApproach({ target: proposal.receiver, grid: proposal.grid, actors: proposal.actors }, first, frames) : undefined;
+        ? observeReceiverApproach({ target: proposal.receiver, grid: proposal.grid, actors: proposal.actors }, first, frames, { before, after }) : undefined;
       if (scored && proposal.timed && state.timing && state.launchRef) {
         const transfer = { grid: proposal.grid, delays: state.timing.delays, evidence: [state.launchRef, after.observation_ref] };
         state = { ...empty(after.level_epoch), transfer };
@@ -307,6 +311,7 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       if (state.epoch !== before.level_epoch) state = empty(before.level_epoch);
       let edits: Point[] = [];
+      let length: number | undefined;
       if (proposal.strategy === 'observe_launch' || proposal.strategy === 'test_projected_arrivals') {
         state.launched = true;
         if (proposal.timed) {
@@ -349,12 +354,23 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
           const scene = configuredScene(second, proposal.grid);
           if (scene && !scene.base.has(key(proposal.edit)) && equal(routeLengths(scene))) {
             edits = [proposal.edit];
+            length = routeLengths(scene)[0];
             state.editRef = after.observation_ref;
           }
         }
       } else state.replayed = true;
       const comparison = witnessedRouteEdit(first, second, frames, edits);
-      return { events: [], ...(!proposal.edit && !scored ? { reviewEvidence: describeLaunch(proposal, arrivals) } : {}),
+      const changes = state.previous?.ref === after.observation_ref ? state.previous.changes : undefined;
+      const measurement = !proposal.edit && samples.length ? { kind: 'approaches', samples }
+        : comparison && proposal.edit && changes?.length && confirmedGateEdit(proposal, edits)
+          ? { kind: 'gates', edit: proposal.edit, frameIndex: comparison.frameIndex, changes }
+        : comparison && proposal.edit && length ? { kind: 'routes', edit: proposal.edit, frameIndex: comparison.frameIndex, length }
+        : undefined;
+      const physical = !scored && measurement ? { resolutionObservation: {
+        schema: 'sic.shared-arrival-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+        grid: proposal.grid, actors: proposal.actors, target: proposal.receiver, ...measurement,
+      } } : {};
+      return { events: [], ...physical, ...(!proposal.edit && !scored ? { reviewEvidence: describeLaunch(proposal, arrivals) } : {}),
         ...(comparison ? { resolutionAnimation: comparison } : {}), ...completion };
     },
     state: () => ({ ...state }),
