@@ -1,0 +1,469 @@
+{
+  "schema": "sic.clarity-lot-2-common-integration-cases.v1",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "branch": "codex/sic-clarity-lot-2",
+  "preparedFromHead": "13df4fea8d86d11c1f330995c41a70b48159f66c",
+  "status": "handoff_cases_unapplied",
+  "boundarySource": "producer-boundary.json",
+  "boundaryScope": "106 available F receipts; absence outside that sample is not a proof of general exclusivity.",
+  "candidatePolicy": "Isolated candidates and passing tests are excluded from native scores until common wiring, source-bound replay and independent field review.",
+  "cases": [
+    {
+      "id": "common-r11l-center-and-parts",
+      "games": [
+        "R11L"
+      ],
+      "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "actions": [
+        1,
+        2,
+        3,
+        42,
+        43,
+        44,
+        52,
+        53,
+        97
+      ],
+      "producer": "shared English vocabulary and result composition",
+      "issue": "Explain the computed center relation (midpoint/mean) and the independently colored parts, while preserving the limit of an early official completion.",
+      "evidenceFiles": [
+        "r11l-review.md",
+        "r11l-proof-delta-046ec049.md"
+      ],
+      "tests": [
+        "Two marker centers and four marker centers must give their distinct relationship; no inferred center from the next-level image.",
+        "A52 official completion before predicted center must retain the unverified center.",
+        "A completed or newly colored part must not stand for the whole shape."
+      ]
+    },
+    {
+      "id": "common-exploration-deferred-option",
+      "games": [
+        "SEQN",
+        "CATR",
+        "UPST",
+        "COMB",
+        "RECR",
+        "SELE",
+        "CONN"
+      ],
+      "sourceSha": "dd6b411537fe4ed755e428055e78fee84f6d0b5d",
+      "actions": [
+        1,
+        3,
+        4
+      ],
+      "anchorGame": "SEQN",
+      "producer": "sic_public_input_exploration",
+      "issue": "A comparison against one tested peer does not explain why another untested input is deferred; the shape/position question is lost in the generic Check.",
+      "evidenceFiles": [
+        "seqn-review.md",
+        "catr-review.md",
+        "upst-review.md"
+      ],
+      "tests": [
+        "SEQN A3: Down has zero tests, Right also has zero but is deferred. Capture and explain the actual deferral guard.",
+        "Keep the acquisition question about shape, position, appearance and available commands.",
+        "Validate known evidence before the choice, with a future return rejected."
+      ]
+    },
+    {
+      "id": "common-catr-reciprocity-and-branch",
+      "games": [
+        "CATR"
+      ],
+      "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "actions": [
+        35,
+        52,
+        53,
+        54,
+        55,
+        105,
+        111,
+        121
+      ],
+      "producer": "shared relation grammar and prepared-effect plan selection",
+      "issue": "Express reciprocal control and the reason to try another line after a refusal. Projected occupied frames alone do not establish victory.",
+      "evidenceFiles": [
+        "catr-review.md",
+        "catr-field-review-046ec049.json"
+      ],
+      "tests": [
+        "Reciprocal directions must retain which control moves which piece.",
+        "A52 projected frames all occupied but no official completion must lead to a scoped revision, not a victory claim.",
+        "A55 retains why this next option is selected when that fact is captured."
+      ]
+    },
+    {
+      "id": "common-bp35-plan-goal",
+      "games": [
+        "BP35"
+      ],
+      "sourceSha": "127b6c07d7823b3e7a0ab589dd573d70110dbf76",
+      "actions": [
+        5,
+        65,
+        156,
+        184,
+        224,
+        237,
+        288,
+        395
+      ],
+      "producer": "shared prepared plan and return context",
+      "issue": "203 decisions still lack the plan goal; preserve the route obligation, terrain already observed and the limited scope of transferred mechanics.",
+      "evidenceFiles": [
+        "bp35-delta-127-review.md"
+      ],
+      "tests": [
+        "Capture the selected goal node rather than adding a post-hoc game-specific purpose.",
+        "A237 must report propagation observed instead of inversion; the returned evidence must stay scoped through L9.",
+        "An off-screen support stays a model prediction, not a visible location."
+      ]
+    },
+    {
+      "id": "common-moving-camera-proof",
+      "games": [
+        "BP35"
+      ],
+      "sourceSha": "127b6c07d7823b3e7a0ab589dd573d70110dbf76",
+      "actions": [
+        197,
+        242,
+        274,
+        288,
+        395
+      ],
+      "producer": "common location and return cropping",
+      "issue": "Board coordinates and screen coordinates diverge after scrolling. The new support can be outside the inherited crop.",
+      "evidenceFiles": [
+        "bp35-delta-127-review.md"
+      ],
+      "tests": [
+        "A242 retains index55 − shift(−1) × width10 =65 for the returned board.",
+        "Static-piece camera movement must not be described as physical piece movement.",
+        "Check duplication is distinct from exclusive Observed alternatives; one support equal to the stopping support should be checked once."
+      ]
+    },
+    {
+      "id": "common-dnoi-cell-rewrite",
+      "games": [
+        "DNOI",
+        "SYME",
+        "TRIA"
+      ],
+      "sourceSha": "b2094b937aa7d163b4b596fdf704271511840e4f",
+      "actions": [
+        1,
+        12,
+        14,
+        17,
+        23,
+        24,
+        42,
+        48,
+        59
+      ],
+      "anchorGame": "DNOI",
+      "producer": "sic_field_repair",
+      "issue": "Restore locations, equal-support tie breaking, correct agreement/difference grammar and an explicit Check. The learned rewrite has scoped preconditions; not all past outputs have the current target color.",
+      "evidenceFiles": [
+        "dnoi-review.md",
+        "dnoi-common-candidate.md",
+        "dnoi-common-candidate-examples.json"
+      ],
+      "candidate": "docs/diagnostics/sic-clarity-lot-2/common-candidates/field-repair-rationale.ts",
+      "tests": [
+        "Same initial color with distinct sites and references; at least one prior target color, not all targets required identical.",
+        "Wrong source color, same site, same return reference and future evidence must not count as independent support.",
+        "A42/A59 must not relabel all past rewrites as the current color pair.",
+        "Observe the changed cell, unchanged other cells, and peripheral changes separately."
+      ]
+    },
+    {
+      "id": "common-coupled-route-obligations",
+      "games": [
+        "M0R0",
+        "COLM",
+        "AS66",
+        "CN04",
+        "GMAP",
+        "LS19",
+        "SS01",
+        "SS04",
+        "TR87",
+        "TU93"
+      ],
+      "sourceSha": "b2094b937aa7d163b4b596fdf704271511840e4f",
+      "actions": [
+        3,
+        5,
+        47,
+        73,
+        105,
+        111,
+        120,
+        125,
+        181,
+        198,
+        210
+      ],
+      "anchorGame": "M0R0",
+      "producer": "sic_verify_coupled_route",
+      "issue": "Name the meeting site, clearing for later use, stop geometry, simultaneous openings/closures, and the reason a held condition may be released.",
+      "evidenceFiles": [
+        "m0r0-review.md",
+        "m0r0-candidate.md",
+        "m0r0-proposed-common-integration.patch",
+        "colm-native-review-c410d7e4.md"
+      ],
+      "tests": [
+        "A181: an obstacle stops the piece; occupying a plate does not cause immobilization.",
+        "A198: the new opening used ten commands later survives the held-member branch.",
+        "A125: preserve predicted closure and non-use until the next opening.",
+        "COLM shared returns with resolutionFinding refuted and matched null remain adverse; do not treat null as confirmation."
+      ]
+    },
+    {
+      "id": "common-pattern-identity",
+      "games": [
+        "M0R0"
+      ],
+      "sourceSha": "b2094b937aa7d163b4b596fdf704271511840e4f",
+      "actions": [
+        3
+      ],
+      "producer": "common observed pattern tracking",
+      "issue": "A similar pattern on a different piece is not sufficient evidence of identity. The generic Observed pairs the right-hand origin with the left-hand destination.",
+      "evidenceFiles": [
+        "m0r0-review.md"
+      ],
+      "tests": [
+        "Two matching pieces move20→15 and40→45; never report40→15.",
+        "Ambiguous matching must preserve uncertainty rather than fabricate a single transfer.",
+        "A result may be admitted only when its subject and displacement match acquired evidence."
+      ]
+    },
+    {
+      "id": "common-ss07-immediate-and-future-effects",
+      "games": [
+        "SS06",
+        "SS07",
+        "SS08",
+        "SS09"
+      ],
+      "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "actions": [
+        5,
+        6,
+        7,
+        41,
+        43,
+        50,
+        221,
+        416,
+        417,
+        549
+      ],
+      "anchorGame": "SS07",
+      "producer": "sic_observed_actor_composition",
+      "issue": "Separate approach now, contact later, selection now and object movement later. A future effect must retain its own actor identity.",
+      "evidenceFiles": [
+        "ss07-common-candidate.md"
+      ],
+      "tests": [
+        "A5 Up approaches; A6 reaches contact; A7 withdrawal has no retained to target. actor_outcome_observed accepts a changed frame, while all three native frames show the brown object stationary. That guard cannot confirm the withdrawal hypothesis.",
+        "A416 selects green; only the next Right is the projected object-moving step.",
+        "A41 must not attribute the future orange transfer A50 to selected green merely by default.",
+        "A221 needs the mirror actually used and the projected passage transition captured separately."
+      ]
+    },
+    {
+      "id": "common-ss07-reflection-subject",
+      "games": [
+        "SS06",
+        "SS07",
+        "SS08",
+        "SS09"
+      ],
+      "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "actions": [
+        115,
+        162,
+        174,
+        287,
+        293,
+        320,
+        347,
+        367,
+        368,
+        392,
+        498
+      ],
+      "anchorGame": "SS07",
+      "producer": "sic_observed_actor_composition and common Check/Observed",
+      "issue": "The selected piece can remain fixed while another piece or object is reflected. An old foothold witness is not current availability.",
+      "evidenceFiles": [
+        "ss07-common-candidate.md"
+      ],
+      "tests": [
+        "A347: retain reflection landing[12,2] and object[15,5]→[12,2]; do not tell the reader to reach the stationary orange position.",
+        "A55/A498: A25 proves a prior foothold effect, not that the foothold currently exists.",
+        "Export and inspect A347/A367/A368/A498 before finalizing exact field verdicts.",
+        "A320: current forecast already places orange on [14,15]. Recompute unoccupied goals for the current step instead of reusing the plan-entry count."
+      ],
+      "status": "native_full_review_in_progress"
+    },
+    {
+      "id": "common-memo-progress-strip",
+      "games": [
+        "MEMO"
+      ],
+      "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+      "actions": [
+        6,
+        7,
+        32,
+        33,
+        41,
+        42,
+        43,
+        60
+      ],
+      "producer": "common grammar for named progress indicators and observed returns",
+      "issue": "The generic indicator term loses the progress strip identity when another level indicator is present; generic Observed loses the learned matching restriction.",
+      "evidenceFiles": [
+        "memo-delta-98-a988.md"
+      ],
+      "tests": [
+        "Name and locate the progress strip, independently of the level indicator.",
+        "One candidate supports a matching rule; a refusal revises it. Preserve orientation-only and size-only restrictions.",
+        "Use the retained before image that actually showed the unclicked candidate, not a duplicate of the current board."
+      ]
+    },
+    {
+      "id": "common-cwse-diagonal-and-suffix",
+      "games": [
+        "CWSE"
+      ],
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "actions": [
+        9,
+        10,
+        13,
+        58,
+        73,
+        123,
+        132
+      ],
+      "producer": "shared shape vocabulary, link to selected suffix and Check",
+      "issue": "Diagonal structure and preserved peers disappear from Check. A route suffix that already succeeds does not explain why the present gesture is still selected.",
+      "evidenceFiles": [
+        "cwse-delta-b209-d693.md"
+      ],
+      "tests": [
+        "A13/A123 describe the diagonal actually captured; horizontal/vertical rectangles are not equivalent.",
+        "A58/A73/A132 require the fact that selected the present gesture when the suffix can already finish.",
+        "A10 keeps the unchanged peers and A9 must have an explicit expected observation."
+      ]
+    },
+    {
+      "id": "common-cgwl-refused-pair-rendering",
+      "games": [
+        "CGWL"
+      ],
+      "sourceSha": "b1b076c9b4acbc7933f5737bfeaee02f15d1b74f",
+      "actions": [
+        76,
+        77,
+        93,
+        94,
+        125,
+        167
+      ],
+      "producer": "common relation rendering and physical result composition",
+      "issue": "A relation between cargo objects can render as an Action; generic completion loses the physical delivery witness.",
+      "evidenceFiles": [
+        "cgwl-proof-delta-b1b076.md"
+      ],
+      "tests": [
+        "Refused pair identity and its evidence survive A76→77 and A93→94.",
+        "A125 uses the winning L5 frame, not the L6 entry frame.",
+        "Retain delivery, empty carrier, protected partners and separated partners as independent observed facts."
+      ]
+    },
+    {
+      "id": "common-observed-physical-result",
+      "games": [
+        "R11L",
+        "UPST",
+        "CATR",
+        "AR25",
+        "BP35",
+        "CATL",
+        "CGWL",
+        "COLM",
+        "COMB",
+        "CONN",
+        "CWSE",
+        "DNOI",
+        "LOGI",
+        "M0R0",
+        "MEMO",
+        "RE86",
+        "RECR",
+        "SELE",
+        "SEQN",
+        "SK48",
+        "SNAR",
+        "SS07"
+      ],
+      "sourceSha": null,
+      "actions": [],
+      "producer": "common result composition and per-field admission",
+      "issue": "A pixel count, generic supported-prediction clause or official completion often loses the physical effect and what it permits next.",
+      "evidenceFiles": [
+        "seqn-review.md",
+        "logi-review.md",
+        "cgwl-proof-delta-b1b076.md",
+        "recr-delta-eac52f.md",
+        "r11l-proof-delta-046ec049.md"
+      ],
+      "tests": [
+        "Judge each Why, Check and Observed independently against the same native action's inherited text.",
+        "Exclusive Observed alternatives are not concatenated; do not penalize imaginary duplicates.",
+        "A supported movement guard must not certify a different experiment (SS07 A7).",
+        "Negative or incomplete returns must not become confirmations.",
+        "The completed-level frame, not next-level public state, supports physical completion."
+      ]
+    },
+    {
+      "id": "common-grammar-specific-nouns",
+      "games": [
+        "R11L",
+        "DNOI",
+        "RE86",
+        "COLM",
+        "CWSE"
+      ],
+      "sourceSha": null,
+      "actions": [],
+      "producer": "src/sic/reasoning-english.ts",
+      "issue": "Add only terms needed by captured facts: midpoint/mean, cross with independent lines, named indicators, diagonal directions, correct prepositions.",
+      "evidenceFiles": [
+        "r11l-review.md",
+        "dnoi-common-candidate.md",
+        "re86-corrections-d693.md",
+        "colm-native-review-c410d7e4.md",
+        "cwse-delta-b209-d693.md"
+      ],
+      "tests": [
+        "Grammar tests must preserve subject, modality, location and relation; a grammatical string alone does not admit the case.",
+        "A cross name cannot replace independent horizontal/vertical endpoints.",
+        "Agreement and difference use correct complements, with singular/plural counterexamples."
+      ]
+    }
+  ]
+}

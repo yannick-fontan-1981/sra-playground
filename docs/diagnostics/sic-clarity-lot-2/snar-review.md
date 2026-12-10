@@ -1,145 +1,70 @@
-# Lot 2 — SNAR : rattacher le prochain geste au trajet, à la réserve et à la preuve
+# SNAR — revue native chronologique du lot 2
 
-## Reprise avant rejeu
+## Périmètre figé
 
-- Branche : `codex/sic-clarity-lot-2`.
-- Source de la famille relue : main `966661d1a2537918c5bb9be20f980efafdabd2ef`, `src/sic/navigate-revealed-grid.ts`, blob `26cded87692a4d5a3f92b2937a553da11b274c04` (CRLF conservé).
-- Reçu et notes F relus avant modification : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`, [reçu SNAR](../sic-choice-rationale-109/candidate-f-native-receipts/SNAR.json), [revue échantillonnée](../sic-choice-rationale-109/candidate-f-sampled-quality-review.md), échantillons A1/A2/A135/A159/A163.
-- Parcours F : **six niveaux, 163 actions**, réparties **16/24/23/36/35/29**. La famille propre `sic_navigate_revealed_grid` porte les 163 gestes (82 P05, 81 P07). `eventTrace` F : `ba14098182c440405f0260fcf61497f57e4f62bfcb108fa7916f5d188c4c473f`.
-- **Résultat vérifié de ce checkpoint : 12 tests locaux réussis** (neuf variations de clarté et trois tests existants de la famille), import de la famille réussi. Pas encore de rejeu natif du nouveau SHA ; aucune image du nouveau producteur n'est déclarée inspectée.
-- **Prochaine action exacte :** figer les trois blobs ci-dessous, exécuter le typecheck et les tests, puis `node scripts/check-sic-choice-rationale.mjs SNAR 6 <artefact>/native.jsonl 1 sic`. Comparer les 163 commandes et six frontières à F. Relire ensuite les 163 Why/Check/Observed dans l'ordre ; commencer par A1/A8/A135/A139/A159/A162/A163 pour les cas de réserve, attente, menace et sortie.
+Source **a7382ae96a4e05159326c5b18dd4a37d1b59ea7c**, [run 48487009279](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487009279), job 148948287316. Les **163 actions / 6 niveaux / 489 champs** ont été relus dans l’ordre, anglais composé et hérité de la même action séparément. Décompte des niveaux : **16 / 24 / 23 / 36 / 35 / 29**, fins A16 / A40 / A63 / A99 / A134 / A163.
 
-Aucune note nouvelle n'est attribuée sur les tests. La note F reste attachée à ses trois ancres éditoriales A1/A159/A163, et non à une relecture de 163 actions. Aucune admission, grammaire, garde, stratégie commune, branche ou ref n'est modifiée par cet agent.
+Le rejeu part du niveau 1. La trace d’actions **40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b** et les préfixes correspondent à F ; aucune raison absente, choix invalide, preuve future ou introuvable. Ce résultat de parcours ne qualifie aucun texte.
 
-## Le premier lien perdu
+Archive : **sha256:1e96b406a0e73f671c03045e3f517ca878cbd78105c714409e3e25e29709e954**. Le JSON [snar-field-review-a7382ae9.json](./snar-field-review-a7382ae9.json) conserve chaque fait, décision, texte, verdict séparé, hash de clause, référence et offset natif. La note F reste historique ; son dénominateur 42 n’est pas réutilisé.
 
-Le début A1 sait que la prochaine entrée n'est pas vérifiée et lit deux pulses disponibles. Le composé F donne un total abstrait d'une case inconnue, la réserve, puis « Check whether Space reveals the layout ». Le novice doit encore relier Space à la case qu'il envisage d'entrer et trouver la réserve sur l'image. Check est absent ; Observed perd les 25 nouvelles cases et la réserve réduite à un pulse.
+## Verdicts séparés
 
-À la fin A163, le problème est plus précis : le certificat conserve **le chemin entier de deux pas** produit avant A162. Sa première case était inconnue lors de cette décision ; A162 la teste, puis A163 atteint la sortie déjà mesurée. Le composé F recycle le compte `unknown=1` du chemin entier, alors que `uncertain=false` pour le geste courant. Le lecteur peut croire qu'il reste une inconnue avant l'arrivée.
+| Champ | Proposition favorable | Orange conservé |
+| --- | ---: | ---: |
+| Why | 60 | 103 |
+| Check | 82 | 81 |
+| Observed | 0 | 163 |
 
-Le producteur propre conserve le chemin source pour l'audit, mais compose à partir du **suffixe encore à parcourir**. À A163, il ne reste qu'une case : la sortie. La phrase de choix commence donc par ce fait, puis Check distingue présence de la pièce à la sortie et progression officielle.
+Une proposition favorable reste soumise à l’intégration commune. Aucun registre n’est modifié. Le texte orange n’est pas une approbation de toute formulation héritée. Les alternatives Observed sont **exclusives** : Playground en choisit une ; les doublons du reçu ne sont pas une répétition du viewer.
 
-## Faits réellement utilisés et capture ajoutée
+## Premier lien que le novice doit deviner
 
-La sélection n'est pas réécrite. La famille choisit toujours son chemin, son entrée, son attente ou son pulse avec les mêmes fonctions et les mêmes gardes. Le nouveau producteur reçoit les faits déjà disponibles au moment de ce choix :
+**A8 → A11, niveau 1.** A8 attend avant la traversée [4,2] alors que l’obstacle est en [4,3]. A9 et A10 attendent quand cette traversée est occupée. A11 entre finalement en [4,2], avec l’obstacle de nouveau en [4,3]. Les coordonnées courantes de l’obstacle ne suffisent donc pas à expliquer pourquoi passer maintenant.
 
-- cellule courante, entrée immédiate, arrivée projetée, destination courante et sortie du niveau ;
-- état connu/inconnu de l'entrée et de la prochaine arrivée ; chemin retenu avec coût, suffixe restant et nombre de ses cellules non vérifiées ;
-- commande, branche réellement prise, obstacle évité, dangers projetés et mesures d'ouverture ;
-- nombre et positions des témoins de réserve ; porte fermée visée, scans proches et passages déjà franchis quand la politique conserve les pulses ;
-- marque directionnelle, orientation lue et arrivée mesurée lorsqu'elle existe ;
-- mur adjacent réellement visé pour attendre sans pulse ; période et nombre de commandes restantes seulement quand l'attente possède déjà un témoin mesuré.
+L’hérité d’A11 dit : « The known opening at row 3, column 5 brings the piece closer to the exit. » Le composé ajoute une ouverture mesurée et le suffixe de route, mais ne nomme toujours pas le garde levé. Le décideur `choose` teste exactement l’occupation du prochain point **ou** le prolongement du dernier mouvement retenu. Le mouvement antérieur, son orientation et sa référence doivent être capturés ; le nombre d’attentes ne prouve pas la libération. Même lacune A29, A51, A70 et A72.
 
-Les faits source entiers restent dans la capture. `remainingUnknown` ne remplace pas le `unknown` historique et ne le falsifie pas ; il indique ce qui appartient encore au trajet courant. Aucune connaissance issue du retour à venir n'est ajoutée.
+## Lecture dans l’ordre
 
-Les deux émetteurs propres de cette famille utilisent le même producteur détaillé, avec retour au producteur générique si les témoins sont incohérents. Aucune sélection de producteur par code de jeu n'est introduite.
+- **L1, A1–16.** Les pulses A1/A7 ont une réserve et un voisinage explicites ; A1 révèle 25 cellules et laisse une pulse, information perdue par Observed « 927 pixels changed ». A8–11 expose le garde de traversée manquant. A15 teste une entrée inconnue ; A16 distingue correctement arrivée visée et avancement officiel dans le Check.
+- **L2, A17–40.** Nouvelle exploration puis A25–29 attente/passage. A33 échoue à entrer en [4,1] ; A34 prend le détour [5,2] sans relier cette décision à la carte modifiée par l’essai.
+- **L3, A41–63.** Même séparation pulse/route/traversée. A57 puis A59 rejettent deux entrées ; A58 puis A60 réorientent le trajet. La phrase a besoin du retour réellement acquis, pas d’une règle inventée sur les murs.
+- **L4, A64–99.** A67 et A68 sont des attentes avec Space et consomment la réserve 2→1→0. Why n’affiche la réserve que quand elle est vide. A80, A84, A85 et A87 échouent ; la route révisée doit reprendre le dernier refus. A85 présente en outre un motif déplacé dans Observed malgré une pièce contrôlée restée en place.
+- **L5, A100–134.** A102/A111 testent une flèche ; le Check perd le « stays there **or** continues » hérité en deux questions séparées. A104/A112/A113/A114 appellent « projected » une menace qui provient de l’occupation courante, absente de `nextHazards`. A123 évite une cellule par le garde réunissant obstacles, patrouilles courantes et prévisions ; les seules prévisions ne justifient pas son étiquette. A103 a aussi un motif déplacé alors que l’entrée de la pièce a échoué.
+- **L6, A135–163.** Le trajet vise d’abord le passage fermé [4,7], ce qui explique garder trois pulses. A139 teste son ouverture, puis A140 entre. A141 essaie la flèche. A142 révèle la suite mais dit préparer l’entrée de [8,7], cellule déjà occupée : le but doit venir du premier segment conservé, pas de la cible sentinelle de la pulse. A143 et A148 expliquent la direction vers un mur qui préserve la réserve. A144–146 utilisent un intervalle de déplacement retenu, sans garantir un cycle spatial complet. A149/A158 changent de route ; A159 doit continuer d’attribuer l’évitement au **mouvement initial**. A163 utilise bien le suffixe restant, avec zéro cellule inconnue malgré le compteur initial encore à un.
 
-## Comparaisons sur les mêmes actions F
+## Exemples par champ et preuve
 
-### A163 — la sortie connue est le prochain pas
+**Why A104.** L’hérité dit attendre le passage de l’obstacle. Le composé : « The projected obstacle threatens the next crossing at row 7, column 6. » Pourtant [5,6] est dans `obstacles` et `nextHazards=[]`. Le garde a utilisé une position observée, pas une projection. Le correctif propre doit conserver les deux sources séparément ; il ne modifie pas le mouvement choisi.
 
-**Why hérité :**
+**Check A111.** L’hérité demande si la pièce reste sur la flèche **ou** continue. Le composé demande séparément qu’elle entre, reste et continue. La preuve native montre la glissade vers [11,5] ; elle ne rend pas cohérente une attente demandant les deux résultats. La grammaire existante possède déjà le lien `or`.
 
-> The exit is the next tile on the measured route.
+**Why A142.** Composé : « Space can reveal the nearby layout of the piece at row 8, column 9 to prepare the entry of the cell at row 8, column 9. » `from=target=[8,7]`, mais `remainingRoute[0].target=[9,7]` et huit cellules du suffixe sont inconnues. Le prochain segment doit expliquer l’usage de la pulse.
 
-**Why composé F :**
+**Observed A163.** Le composé ne garde que « SIC completed level 6. » L’hérité conserve aussi l’arrivée de la pièce sur la sortie. L’animation réelle montre la pièce sur la sortie aux frames 2–3, puis la bordure officielle à partir de la frame 4. Ces deux constats ne doivent pas être fusionnés en une inférence à partir du score.
 
-> The return of action 162 supported the prediction. The selected route minimizes the cost of the movement and the missing knowledge and the recorded risk. The selected route contains 1 unverified cell. The measured opening at row 2, column 15 allows the access of the destination.
+## Preuves visuelles effectivement inspectées
 
-Les faits F sont `from=[13,1]`, `target=destination=[14,1]`, `uncertain=false`, `unknown=1`, `path=[{target:[13,1],cost:2},{target:[14,1],cost:3}]`. Le dernier pas est `Right`, avec un pulse restant. La première cellule du tableau appartient déjà au pas précédent.
+Export de reçus [run 48489912881](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48489912881), job 148957994007 ; cet export ne rejoue pas le jeu.
 
-**Candidat construit avec ces mêmes cellules et le suffixe restant (test, pas encore reçu natif) :**
+Les plateaux avant/après et paires de preuve ont été inspectés pour **A1, A2, A8, A16, A64, A100, A104, A110, A111, A134, A135, A139, A142, A143, A144, A148, A149, A158, A159, A163**. Les 23 frames d’A110, 34 d’A139 et 29 d’A163 ont toutes été vues, soit **86 frames réelles**. A110 montre l’expansion de la pulse et la carte révélée, sans démontrer encore l’arrivée de la flèche. A139 montre la pulse, la réserve réduite et le plateau stabilisé ; ce n’est pas un déplacement du joueur. A143/A144/A148 distinguent maintien du joueur et changement de la scène. Les crops d’arrivée A16/A134/A163 appartiennent à l’animation gagnante ; le plateau de niveau suivant n’est pas une preuve de l’arrivée précédente.
 
-> The marked exit at row 2, column 15 is the next tile of the measured route. Right can reach the marked exit at row 2, column 15 from row 2, column 14.
+Les autres actions ont fait l’objet d’une lecture des textes, faits et métadonnées ; aucune inspection visuelle n’est prétendue pour elles.
 
-**Check hérité :**
+## Note du périmètre a738 : 3,3 / 5
 
-> Check the piece at the marked exit and whether the game advances.
+| Axe | Note | Motif |
+| --- | ---: | --- |
+| Clarté | 3 | Entrées, sortie, flèches, réserve et suffixe visibles ; relations nominales lourdes et alternative de flèche perdue. |
+| Fidélité | 3 | Suffixe et réserve corrects ; occupation/prédiction confondues, but d’A142 erroné, intervalle d’A144 trop général. |
+| Enchaînement | 2 | Les passages après attente et les détours après refus nécessitent encore un lien deviné ; Observed perd le retour physique. |
+| Preuves | 3,5 | Références et offsets disponibles, vingt paires réellement vues ; le mouvement antérieur n’est pas capturé et les pixels n’identifient pas la pièce. |
+| Couverture décisive | 5 | **79/79** candidats complets : 51 moments du sélecteur exact et 28 transitions éditoriales nommées dans le JSON. |
 
-**Nouveau Check :**
+Calcul : (3 + 3 + 2 + 3,5 + 5) / 5 = **3,3**. La couverture mesure la présence de contenu candidat avec faits et référence, pas son admission sémantique. Les correctifs à venir ne sont pas crédités à cette note.
 
-> Check whether the controlled piece occupies the marked exit at row 2, column 15. Check whether the game completes this level.
+## Intégration commune et prochaine action exacte
 
-Il n'annonce pas la réussite. Il ne répète pas l'ancienne case inconnue comme une incertitude restante.
+Le producteur Observed commun reste intact. Cas proposés : réserve/cellules révélées d’A1 ; identité de la pièce et échec d’entrée A85/A103 ; entrée de flèche et arrivée A111 ; arrivée physique et complétion officielle A163. Les tests doivent distinguer la cible du garde, le motif pixel suivi et le déplacement du joueur. Aucun texte propre au jeu ne doit être ajouté à un routeur commun.
 
-**Observed hérité :**
-
-> The winning animation shows the controlled piece reach the marked exit. The game recorded another completed level.
-
-**Observed composé F :** « SIC completed level 6. » Le nouveau producteur ne modifie pas ce résultat commun : la phrase doit conserver l'hérité tant que l'arrivée physique attestée est perdue.
-
-Preuve F : `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:163:frame:aa3770e7ee734a85`. Choix source SHA256 `eeb6b410913f5def3c588871bc2efdae8c7bf34d2b0aa5a3c4748666f7992fa1`. Artefact `choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1`, membre `candidate.jsonl.audit.jsonl`, offset `239365620`, 639155 octets, ligne SHA256 `1af0a7f44a7bb8bbff3a88e5c0d0d1120c19307da6fff3e1c3569ccdefabaa12`.
-
-### A1 — scanner avant une entrée non vérifiée
-
-**Hérité :** le prochain tronçon vers la sortie n'est pas vérifié et la réserve montre deux pulses. Check demande de comparer les cellules proches et de compter les pulses restants. Le retour décrit 25 nouvelles cases et un pulse restant.
-
-**Composé F :** « The selected route contains 1 unverified cell. The reserve has 2 pulses. Check whether Space reveals the layout. » Check absent ; le résultat n'est plus que 927 pixels modifiés ou le soutien générique.
-
-Le candidat décrit l'entrée à la **ligne 5, colonne 2**, le trajet vers la sortie, les deux pulses et **l'emplacement de leur affichage mesuré**. Space peut révéler la zone proche pour préparer cette entrée. Check demande ce qui est révélé et le compte restant. Il n'invente ni rayon de scan, ni 25 nouvelles cases, ni consommation exacte d'un pulse avant de l'avoir constatée.
-
-Les coordonnées de réserve du test sont synthétiques et ne sont pas présentées comme celles de F. Les coordonnées natives sont capturées depuis `grid.charges` au rejeu.
-
-Preuve F : `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:23a18f323d2571f2`. Choix SHA256 `ce2f0e598f41be0481e2517460dcdea680629856ac5a5a940c390c69a60e6f47`. Même artefact, offset `165346958`, 296355 octets, SHA256 `56ec1ac93bb182f58f0b992bb7359320d48bd8a6df101fb174deb9ac5ceda4cc`.
-
-### A159 — une menace évitée ne rend pas la prochaine case inconnue
-
-Le choix F garde l'alternative menacée **ligne 4, colonne 12** et la prochaine ouverture mesurée **ligne 4, colonne 11**. Il s'agit d'une continuation : le premier mouvement du détour a déjà été exécuté à A158. Le candidat rattache donc l'évitement au **mouvement initial du trajet retenu**, avec la menace projetée au passé pour une continuation, puis nomme l'arrivée courante. Il n'affirme pas que tout le trajet est sûr ni que la position courante est sûre (`currentSafe=false` dans les faits F).
-
-Check demande la pièce sur la bonne cellule puis la comparaison de la suite du trajet. L'hérité « The piece reached the projected tile » reste utile ; les candidats de pixels/soutien ne récupèrent pas cette arrivée par leur simple présence dans le même panneau.
-
-Preuve F : `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:aac2d39538aa5525`. Ouverture issue de la révision143, cadre `c0e08e92fe10a4f4`. Choix SHA256 `0f77163a0c9a7cf7742626882a93d0faaaff7331c219af7bab47864d71a1ed1f`. Offset natif `237303012`, 502232 octets, SHA256 `521ff9b61cec07686dd54ea2601bfab3b192bb6556f7920605bdda93978f4d84`.
-
-## Cas propres et contrôles distincts
-
-Une porte fermée motive un **essai d'ouverture**, pas une promesse de révéler de nouvelles cases. Une marque directionnelle non mesurée garde les deux possibilités : la pièce reste sur la marque ou continue dans la direction indiquée ; une arrivée déjà mesurée est nommée précisément. Une attente dans un mur connu préserve la réserve comme attente à vérifier et compare les anciennes/nouvelles positions des obstacles. Space avec réserve épuisée est un cas séparé ; aucun coût nul n'est prétendu quand des pulses restent disponibles.
-
-Le modèle de réserve possède ses propres faits. À l'approche d'une porte fermée servant de destination actuelle, le texte peut expliquer que le mouvement conserve les pulses pour tester cette porte. Un scan proche déjà enregistré est nommé seulement quand il existe dans l'état effectivement consulté.
-
-Les cadrages propres comprennent au plus quatre régions : pièce avant le geste, prochaine entrée/croisement, destination marquée et carte avec réserve. Cela évite que la limite de quatre foyers masque l'objet décisif. Les retours ordinaires disposent aussi d'une comparaison des régions réelles ou du plateau final. Les preuves spécifiques de glissade et d'arrivée finale déjà présentes restent utilisées ; elles ne sont pas remplacées par une image hypothétique.
-
-## Tests locaux exécutés
-
-```bash
-node --test tests/sic-revealed-grid-clarity.test.ts tests/sic-navigate-revealed-grid.test.ts
-```
-
-Douze tests réussissent, dont les cas suivants :
-
-1. sortie immédiate A163 malgré `unknown=1` dans l'ancien chemin complet ;
-2. ouverture immédiate connue, cellule inconnue seulement plus loin ;
-3. pulse avec réserve et entrée inconnue, sans taille de scan ni consommation inventée ;
-4. pulse de porte fermée : Check d'ouverture distinct ;
-5. attente dans un mur, période mesurée, commandes restantes et préservation de réserve ; Space épuisé séparé ;
-6. marqueur inconnu : rester ou glisser ; marqueur connu : arrivée mesurée ;
-7. détour poursuivi : menace initiale et arrivée courante distinguées ;
-8. réserve conservée pour la porte visée pendant l'essai d'une entrée ;
-9. incohérences de connaissance, de compte inconnu ou de réserve rejetées et capture immuable ;
-10. les trois tests existants vérifient encore l'ouverture de porte sans nouvelle carte, le témoin d'entrée avant glissade et l'absence de fausse passabilité après un déplacement bloqué.
-
-Les tests utilisent l'AST de grammaire existant et sa frontière de capture ; aucune phrase libre héritée n'est placée dans les faits pour contourner la composition.
-
-| Chemin | Blob à intégrer |
-| --- | --- |
-| `src/sic/choice-revealed-grid-rationale.ts` | `ad765c1f47a5914e75c98d6b3cad7267b1ca5a63` |
-| `src/sic/navigate-revealed-grid.ts` | `56bc0bbed825cc4e73ef52008059aa04ac4304ef` |
-| `tests/sic-revealed-grid-clarity.test.ts` | `f891dd837c330f7a66c46ac96a569f558f6a33e3` |
-
-## Transmission commune et limites
-
-Observed doit conserver le nombre de nouvelles cellules réellement acquis, le nouveau compte de pulses, les positions effectives de la pièce et des obstacles, et l'arrivée à la sortie dans l'animation. Tests proposés : A1 conserve **25 nouvelles cases/1 pulse restant** ; A159 conserve l'arrivée mesurée ; A163 conserve l'arrivée à la sortie **et** le verdict officiel. Contre-exemples : un pulse ouvre une porte sans révéler de cellule, une marque redirige vers une autre arrivée, ou une direction bloquée laisse la pièce en place. Les sorties génériques de pixels ou de soutien ne suffisent à aucun de ces énoncés.
-
-Le schéma des faits communs et son rendu ne sont pas modifiés. La qualité des 163 textes natifs, leurs risques de suraffirmation et les images devront être vérifiés après le rejeu. Les échantillons F et les tests ne remplacent pas cette revue.
-
-## Actions exactes à ouvrir après rejeu
-
-Dans Playground, sélectionner **SNAR**, lancer **SIC depuis L1**, ouvrir **Resolution Summary** :
-
-| Niveau | Geste du niveau | Action globale F | Point décisif |
-| --- | ---: | ---: | --- |
-| L1 | 1, 2, 8 | A1, A2, A8 | Scan/réserve, première ouverture, attente d'obstacle. |
-| L6 | 1, 5 | A135, A139 | Approche d'une porte avec réserve conservée, puis pulse au passage fermé. |
-| L6 | 25 | A159 | Menace évitée par le détour et prochaine ouverture connue. |
-| L6 | 28, 29 | A162, A163 | Entrée encore inconnue testée, puis sortie connue immédiatement suivante. |
-
-Vérifier d'abord que les numéros et commandes restent identiques au reçu F ; si le parcours diverge, ne pas réutiliser les anciens numéros comme preuves du nouveau comportement. Après ces ancres, relire le parcours complet dans l'ordre avant de réviser la note. Main et publication du site attendent le rapprochement des cinq lots.
+**Prochaine action :** publier séparément les producteurs/tests SNAR qui capturent les gardes, puis rejouer **SNAR depuis L1 jusqu’à A163**. Relire le delta aux actions A8–11, A33–34, A57–60, A67–72, A80–88, A102–104, A112–127, A139–149 et A158–163. Conserver ce SHA et cette note comme bilan antérieur ; admission commune après confrontation aux nouveaux reçus.
