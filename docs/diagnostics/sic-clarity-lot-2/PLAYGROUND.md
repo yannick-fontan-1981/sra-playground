@@ -1,5 +1,13 @@
 # Playground · Contrôle de la troisième campagne
 
+## Contrôle après intégration de main
+
+Le [contrôle après la PR #320](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48644790579) sur [dfc9453d](https://github.com/yannick-fontan-1981/sra-playground/commit/dfc9453d1c973d88ac7532e786c061facee5f08d) utilise le registre de la fusion [ee25188f](https://github.com/yannick-fontan-1981/sra-playground/commit/ee25188fd76ad129dad35f9a6eaae93462fd54e6). Les [captures et relevés du lot 2](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48644790579/artifacts/16456757582) et le [reçu consolidé](campaign-3/post-main.json) confirment les mêmes décomptes pour chacun des 22 jeux. R11L lancé depuis L1 termine les six niveaux en 97 gestes. Les neuf actions ciblées ont été inspectées en direct. Les 11 664 champs de la relecture dans Chromium conservent leur texte attendu, leur couleur et leur statut. Les 11 656 comparaisons de pixels portent sur les images de décision et les images avant et après présentes dans les reçus. Le nombre d’images disponibles varie selon le geste.
+
+En dehors du lot, les [preuves de la PR #320](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48644790579/artifacts/16456642025) couvrent SS01 A37, 41, 56, 376, 434, 438, 439, 440 et SS05 A90, 139, 140. Sur ces onze gestes, 31 champs blancs et deux orange, 33 images et 73 liens concordent. Les quatre témoins de CASC A67–68 et SC25 A152–153 ne déclenchent pas la nouvelle justification. Ces nombres sont exclus des totaux du lot 2.
+
+## Contrôle avant synchronisation
+
 Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642399265) porte sur le registre de [8e8e62bf](https://github.com/yannick-fontan-1981/sra-playground/commit/8e8e62bfe27d3a11ce58c4e096d0c4fb77dd167c) avec le code de [7576efdb](https://github.com/yannick-fontan-1981/sra-playground/commit/7576efdb6a6cf08755e43a14c8e11c0f26736b0a). Les [résultats par jeu](campaign-3/browser.json) séparent la session exécutée dans la version compilée et l’affichage de toutes les actions à partir des journaux. Les [captures et le relevé détaillé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642399265/artifacts/16453634552) restent dans les artefacts GitHub Actions.
 
 ## Session exécutée en direct
@@ -20,7 +28,7 @@ Le contrôle charge dans Chromium les niveaux issus des exécutions natives, les
 
 Le test compare les pixels de 11656 images de décision et de preuve avec la palette du reçu. Il utilise 617 sauts vers une action et réalise 43 captures ciblées. Parmi 33095 destinations de liens contrôlées dans les chronologies, 435 liens sont aussi activés. Les clics couvrent les repères ciblés et des débuts de niveau. Le contrôle vérifie le niveau, l’action et le focus. Une preuve de motif doit ouvrir son panneau et présenter les correspondances attendues.
 
-Les décomptes rendent compte de la concordance du rendu et du journal. L’évaluation de la cohérence entre les gestes figure dans les [22 notes de lecture](campaign-3/lecture.md). Le contrôle des journaux n’exécute pas une seconde session de jeu par titre. La version publiée reste la v382.
+Les décomptes rendent compte de la concordance du rendu et du journal. L’évaluation de la cohérence entre les gestes figure dans les [22 notes de lecture](campaign-3/lecture.md). Le contrôle des journaux n’exécute pas une seconde session de jeu par titre. La référence publiée au début de la campagne était la v382. Cette campagne ne publie aucune version.
 
 ## Autres passages à examiner
 

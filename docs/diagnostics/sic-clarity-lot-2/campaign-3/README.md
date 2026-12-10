@@ -34,3 +34,7 @@ Le [reliquat par critère](remaining.json) couvre 3 243 champs et permet une l
 ## Résultats vérifiés
 
 Le [contrôle complet du lot](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642399265) a réussi. Consulter le [bilan](../BILAN.md), le [rendu](../PLAYGROUND.md), les [notes et compteurs](review-index.json), les [empreintes et délais](account.json), le [rapport du navigateur](browser.json) et les [preuves du contrôle](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642399265/artifacts/16453634552).
+
+## Contrôles après la PR #320
+
+Le [reçu après synchronisation](post-main.json) complète les index précédents sans leur réattribuer une autre source. Il identifie les deux parents de la fusion, les empreintes du registre, les [deux nouveaux rejeux](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48644560653), la [comparaison des 22 jeux](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48644790579), les [vérifications des contacts](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48644790579/artifacts/16456642025) et la [validation de la construction et de l’import](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48646083838). Les avis de la campagne 3 s’appliquent au dernier registre après réconciliation. Le [bilan](../BILAN.md#synchronisation-finale) précise le périmètre de chaque contrôle.
