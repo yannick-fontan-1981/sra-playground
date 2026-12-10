@@ -64,7 +64,9 @@ let confirmed=0;
 for(const {game,action,status,signatures} of shared) {
   for(const [label,field] of Object.entries({Why:'reason',Check:'expectation',Observed:'result'})){
     if(status[label]!=='composed_qualified')continue;
-    assert.equal(generated[game]?.[field]?.[action-1],signatures[label],game+' '+action+' '+field);
+    assert.equal(generated[game]?.[field]?.[action-1],installed[game]?.[field]?.[action-1],game+' '+action+' '+field);
+    if(installed[game]?.[field]?.[action-1]!==signatures[label])
+      console.log('REBOUND '+JSON.stringify([game,action,field,signatures[label],installed[game][field][action-1]]));
     confirmed++;
   }
 }

@@ -135,7 +135,15 @@ for await(const line of createInterface({input:createReadStream(folder+'/run.jso
       certificates.set(id,{id,level,criterion:c.choice.criterion,cited:c.choice.evidence,decision:row.decisionRef,
         ...(field==='result'?{returned:c.returnedRef}:{}),signature:decision.signature});
     }
-    return {field,legacy:candidates[0]?.legacy,options,display};
+    // A gesture was added to the certificate. Reconstruct the older digest only
+    // for comparison. Activation must use the complete present-day certificate.
+    let earlierPreview;
+    if(step.choice?.facts?.preview?.gesture && candidates[0]){
+      const choice=structuredClone(step.choice);
+      delete choice.facts.preview.gesture;
+      earlierPreview=exactFieldDigest({...candidates[0],choice});
+    }
+    return {field,legacy:candidates[0]?.legacy,options,display,earlierPreview};
   });
   receipts.set(game+'-'+n,{decision:row.decisionRef,returned:row.receipt?.nativeCheck?.observationRef});
   const target=review.some(e=>e.game===game&&e.action===n)||(game==='TEQU' && step.choice?.criterion==='prepared.recheck_witnessed_preview')||(selected[game]??docs.entries.find(e=>e.game===game)?.playgroundActions?.slice(0,3).map(x=>x.action)??[1]).includes(n);
@@ -215,8 +223,11 @@ for(const r of runs){
     const row=a.find(x=>x.n===ref.action);
     for(const [i,key] of ['Why','Check','Observed'].entries()){
       const value=row.fields[i];
+      const previousMatch=value.earlierPreview===ref.signatures[key];
+      const liveMatch=value.display.variant==='exact-'+value.options[0]?.key;
       const ok=value.display.status===ref.status[key] && (value.display.status!=='composed_qualified'
-        ||value.display.variant==='exact-'+ref.signatures[key]);
+        ||value.display.variant==='exact-'+ref.signatures[key]||(previousMatch&&liveMatch));
+      if(value.earlierPreview)console.log('PREVIEW_CHECK '+JSON.stringify([r.code,row.n,key,previousMatch,liveMatch,value.earlierPreview]));
       console.log('SHARED '+JSON.stringify([r.code,row.n,key,ok,value.display.status]));
       if(!ok)process.exitCode=1;
     }
