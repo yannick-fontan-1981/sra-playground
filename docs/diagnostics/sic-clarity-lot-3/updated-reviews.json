@@ -61,5 +61,13 @@
       "SMLP": "599d70ccec7b3da16420af4d4d6c335e758f56bb7b4a37ef9fd817b6c03990ad",
       "POLA": "8694acb411a19734ed8d6cdd7fcf77c0cebe8fa98c8eb8a1e394d060823ac69c"
     }
+  },
+  {
+    "series": "15",
+    "source": "e8319a47af07d6eb563c94bac40d1a223e365f38",
+    "manifestSha256": "ff203946d2b3354876444e489810fc25a331bd6b80e253630f3089ba47da12c4",
+    "reviewSha256": {
+      "SU15": "182cc4fc9770d846a171f7fc7de6fd64416661716a561960954a853430ac7a05"
+    }
   }
 ]

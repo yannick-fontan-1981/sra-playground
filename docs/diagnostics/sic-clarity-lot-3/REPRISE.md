@@ -1,5 +1,17 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · SU15, revue 15
+
+Tête vérifiée `04ff656dbf6c19727694645d3d95720d41c784a3`, main vérifié `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. Le [run 48613611251](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613611251) sur `e8319a47af07d6eb563c94bac40d1a223e365f38` et son [artefact 16437303440](series-15-manifest.json) donnent neuf niveaux, 122 actions et 737 images depuis L1, en 39,558 secondes de rejeu. Les neuf contrôles de référence, TypeScript et les 130 tests du run passent. Aucune récupération. Les commandes et les images de 12 sont conservées.
+
+La [revue des 366 champs](series-15-SU15-review.json) conserve les 265 verdicts des textes inchangés. Elle ajoute 72 Check et un Observed, soit 9 Why, 94 Check et 30 Observed proposés et 233 champs hérités. Les cinq images de A97 suivent le troisième motif rose de (24,56) à (20,56), point du choix suivant. La note de 3,4/5 reflète notamment les 49 moments complets sur 49 contre 9 sur 49, ce qui explique 0,82 point de la hausse.
+
+Les contrôles de A59–71 ne disent pas toujours lequel des deux mobiles roses suivre. À A79 et A81, l’inclusion du masque est partielle. À A107, les 25 pixels du carré sont déjà dans le cadre. Un verbe d’entrée y induirait le lecteur en erreur. Les dernières vérifications de livraison A119–122 restent en orange.
+
+Le vérificateur complet `node docs/diagnostics/sic-clarity-lot-3/verify-series.mjs` confirme 748 actions et 2 244 champs pour 03–15 sans double compte. Les **1 154 propositions** se répartissent en 305 Why, 524 Check et 325 Observed. **1 090 hérités** subsistent. Le validateur du registre initial confirme 58 propositions et 74 hérités, en dehors de ce total, de même que les dix propositions de CAVA. Aucune admission globale. Les deux audits de réparation confirment chacun les 392 images de SYME et DNOI. Voir les [21 notes et périmètres](SCORES.md).
+
+**Suite immédiate** — contrôler les 26 cohortes et les deux jeux témoins du [run de continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613893894). Examiner les attentes manquantes de SS01, SS05 et TN36 en comparant les utilisateurs communs de chaque critère avant toute modification partagée.
+
 ## 10 décembre · Revue 14 et couverture du raisonnement
 
 Dernier SHA contrôlé `aea79f56df23b8ebee47fa3c8ecae87effccc519`. Les sources de SIC sont identiques au gel de SU15 `e8319a47af07d6eb563c94bac40d1a223e365f38`. Le [run de continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613893894) exécute sur ce SHA les mêmes jobs que le contrat du dépôt. Le déclencheur est propre à la branche du lot. Aucun reçu local de 12 n’entre dans cette preuve.

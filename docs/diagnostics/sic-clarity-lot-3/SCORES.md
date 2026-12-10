@@ -1,0 +1,44 @@
+# Lecture des 21 jeux du lot 3
+
+Les notes évaluent l’anglais composé. Le lien du jeu ouvre sa revue et le SHA désigne la source rejouée. Les quatre premiers axes portent sur les gestes relus. Une moyenne entre jeux mélangerait des périmètres différents. Aucun score ne vaut admission en blanc.
+
+Le [barème](../sic-choice-rationale-109/explainability-rubric.md) donne le même poids aux cinq axes. Dans la colonne « Périmètre », le rapport indique les moments disposant des trois champs, des faits et d’une preuve déjà connue parmi les moments décisifs du rejeu complet. Les neuf séries actualisées utilisent le [calcul vérifiable](decisive-coverage.json) fondé sur les événements d’exécution. L’entrée, la fin, les variantes nouvelles, les contradictions et les reprises y sont recherchées sur le parcours entier, y compris hors de la revue humaine. La simple présence d’un texte lui permet de compter dans cet indicateur. Elle ne dit rien de sa qualité.
+
+| Jeu | SHA | Périmètre | Clarté | Fidélité | Enchaînement | Preuves | Couverture | Note sur 5 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [AMZE](amze-native-review-86c99.json) | `86c99` | 34 gestes, 6 niveaux | 3,8 | 4,5 | 3,0 | 4,3 | 5,0 | **4,1** |
+| [CAVA](cava-native-review-4ebc92.json) | `4ebc92` | 5 transferts | 4,0 | 4,0 | 2,5 | 4,0 | 5,0 | **3,9** |
+| [CLRS](clrs-native-review-86c99.json) | `86c99` | 84 textes, 24 contrôles visuels | 3,5 | 3,0 | 3,0 | 4,0 | 5,0 | **3,7** |
+| [DAME](dame-native-review-ff9333.json) | `ff9333` | 9 gestes | 3,0 | 4,0 | 2,5 | 3,5 | 5,0 | **3,6** |
+| [ELAS](elas-native-review-ff9333.json) | `ff9333` | 15 gestes | 3,0 | 4,0 | 2,5 | 3,5 | 5,0 | **3,6** |
+| [KA59](ka59-native-review-150118.json) | `150118` | 107 gestes de L7 | 2,0 | 3,0 | 2,0 | 3,0 | 0,9 | **2,2** |
+| [LF52](lf52-native-review-150118.json) | `150118` | 8 gestes de L1 | 3,5 | 4,0 | 2,5 | 3,5 | 5,0 | **3,7** |
+| [LIFE](life-native-review-ff9333.json) | `ff9333` | 15 chaînes, 45 gestes | 3,0 | 3,5 | 2,5 | 3,5 | 5,0 | **3,5** |
+| [LKEY](lkey-native-review-b6a4e4.json) | `b6a4e4` | 44 gestes | 3,0 | 3,5 | 2,0 | 3,5 | 3,8 | **3,2** |
+| [LP85](lp85-native-review-26a616.json) | `26a616` | 34 gestes | 3,5 | 4,0 | 3,0 | 3,5 | 5,0 | **3,8** |
+| [POLA](series-14-POLA-review.json) | `1249f740` | 40 gestes, 16/22 moments | 3,5 | 4,0 | 3,5 | 4,0 | 3,6 | **3,7** |
+| [PRTL](prtl-native-review-ff9333.json) | `ff9333` | A8–25 | 3,0 | 4,0 | 2,0 | 3,0 | 5,0 | **3,4** |
+| [SIGN](sign-native-review-804e4e.json) | `804e4e` | 29 gestes | 3,5 | 3,5 | 3,0 | 3,0 | 3,4 | **3,3** |
+| [SMLP](series-14-SMLP-review.json) | `1249f740` | 59 gestes, 27/27 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
+| [SS01](series-14-SS01-review.json) | `1249f740` | 50 gestes, 16/82 moments | 2,9 | 3,4 | 2,7 | 3,3 | 1,0 | **2,7** |
+| [SS05](series-12-SS05-review.json) | `004bbcd6` | 55 gestes, 8/30 moments | 3,7 | 3,8 | 3,0 | 3,5 | 1,3 | **3,1** |
+| [STCK](series-11-STCK-review.json) | `0d2bc0fc` | 52 gestes, 20/30 moments | 3,5 | 4,0 | 3,0 | 3,5 | 3,3 | **3,5** |
+| [SU15](series-15-SU15-review.json) | `e8319a47` | 122 gestes, 49/49 moments | 3,0 | 3,3 | 2,7 | 3,0 | 5,0 | **3,4** |
+| [SYME](series-13-SYME-review.json) | `e3ecfceb` | 78 gestes, 29/29 moments | 4,2 | 4,7 | 4,3 | 4,8 | 5,0 | **4,6** |
+| [TN36](series-13-TN36-review.json) | `e3ecfceb` | 48 gestes, 27/53 moments | 3,8 | 4,2 | 3,8 | 4,2 | 2,5 | **3,7** |
+| [WEAV](series-08-WEAV-review.json) | `6b8cfd8d` | 50 gestes, 38/38 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
+
+## Limites et vérification
+
+Pour les douze revues plus anciennes, la couverture est celle du périmètre documenté par la revue. Les cinq axes d’ELAS figurent dans [la reprise de la série 03](REPRISE.md). Pour CLRS, la note historique de 3,4 sur quatre axes reste dans la revue. La note à cinq axes ajoute 5 pour la présence des trois candidats, des faits et des références de décision et de preuve sur 84 gestes sur 84. Les événements bruts de cette série n’ont pas été réindexés pour cette mesure.
+
+Pour reproduire le calcul complet des neuf jeux actualisés, télécharger les artefacts indiqués dans les manifestes de série actifs, les nommer selon le numéro de la série (par exemple `08.zip`) et les réunir dans un même dossier. Exécuter les commandes depuis la racine du dépôt avec Node 24 et `unzip`.
+
+```bash
+d=docs/diagnostics/sic-clarity-lot-3
+node "$d/decisive-coverage.mjs" "$ARCHIVES" > /tmp/sic-lot-3-moments.json
+diff -u "$d/decisive-coverage.json" /tmp/sic-lot-3-moments.json
+node "$d/verify-series.mjs"
+```
+
+Les textes, empreintes et jugements champ par champ restent indépendants de la note. DNOI contrôle le producteur partagé avec SYME et reste hors du lot.

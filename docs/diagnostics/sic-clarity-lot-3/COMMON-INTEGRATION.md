@@ -263,3 +263,7 @@ Un choix de rapprochement n’établit pas que la fusion sera terminée au proch
 Les réglages de SMLP perdent le nombre de pauses même quand le motif du clic précédent est devenu plus clair. Le lecteur ne devrait pas avoir à recomposer ce nombre en remontant la chronologie. Pour les objets qui changent de place, le repère qui reste occupé peut avoir changé d’occupant, comme en POLA A38. Préciser la provenance de la nouvelle pièce si l’identité est confirmée. Une mention du retour doit être datée à la première image qui la prouve.
 
 Les nombres d’actions relues et de moments décisifs doivent rester séparés. Le [recalcul](decisive-coverage.json) traite les premières variantes, bornes des niveaux, reprises et contradictions sur le rejeu entier. Il ne donne aucun droit d’admission.
+
+## 15 · L’état initial détermine le verbe
+
+Le [rejeu SU15](series-15-SU15-review.json) montre un carré déjà entièrement à l’intérieur de sa zone avant A107. Une attente d’entrée demande de vérifier l’état de départ. Une couverture partielle demande de préciser quelle partie reste dehors. Si deux objets de même couleur peuvent se déplacer, une référence au seul mobile ne permet pas de les distinguer. Le repère doit venir de l’objet choisi avant le geste.
