@@ -28,3 +28,7 @@ Branche `codex/sic-clarity-lot-4` issue de la PR #318 `966661d1`. [Index](review
 | [ZIPP](series-11/ZIPP-native-review-6568ecba.md) | 6568ecba | 4,0 | 100 / 100 / 0 |
 
 [Série 10](series-10/README.md) · [Série 09](series-09/README.md) · [Série 08](series-08/README.md) · [Bilan antérieur sur d34b1d49](delivery.md). Les notes antérieures restent attribuées à leur propre source.
+
+## Contrôle de compilation de la série 15
+
+[Premier passage](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48558635527) sur `f304b755e6915636d358b07d5baf6ad636a49b73`. Les 110 tests passent. TypeScript a refusé l’association de plusieurs demandes de FOGW, car le type inféré de la liste excluait la liaison logique. Aucun rejeu ni résultat éditorial crédité. Le nouveau gel précise le type Clause et ajoute les tests d’attente et de portage. Prochaine action — vérifier le nouveau reçu depuis L1 et les coordonnées de la reprise WA30 A88–95, les 54 attentes et le Check du premier mouvement chargé A4.

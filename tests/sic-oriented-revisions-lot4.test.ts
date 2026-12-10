@@ -105,3 +105,24 @@ test('distinguish a longer first step from the destination of the planned leg',(
   assert.match(why(f),/moves farther from the position at row 4, column 3.*current leg reaches the position at row 4, column 3 in 6 moves.*attachment/);
   f.prediction.pose=[5,3];assert.doesNotMatch(why(f),/farther/);
 });
+
+test('probe the held offset on the first loaded command without fabricating a landing',()=>{
+  const f=trial('parts',4,4);delete f.revision;delete f.interceptApproach;
+  f.held=[10,13];
+  assert.match(expected(f),/piece at row 14, column 11 follows the controlled carrier at row 14, column 10 when the controlled carrier moves.*relative position/);
+  assert.doesNotMatch(expected(f),/reaches|landing/);
+  f.held=null;assert.doesNotMatch(expected(f),/follows|relative position/);
+});
+test('a stationary watch retains the predicted direction and remaining wait budget',()=>{
+  const f=trial('parts',4,4);delete f.revision;delete f.interceptApproach;
+  f.prediction={pose:f.pose,face:f.face,cargo:null};
+  f.wait={moves:false,reserved:[],source:'relay',waits:10,stalled:2,
+    constraint:{reason:'no_accessible_parts',remaining:1,limit:6}};
+  assert.match(why(f),/1 remaining piece needs transport by the other carrier.*6 unchanged turns allows 4 additional turns.*stays at row 14, column 10 with the rightward orientation.*pending piece moves/);
+  assert.doesNotMatch(why(f),/moves to the landing/);
+  assert.match(expected(f),/pending piece moves/);
+  f.wait.constraint!.remaining=0;assert.doesNotMatch(why(f),/0 remaining|needs transport/);
+  f.wait.reserved=[{box:[8,4],sources:[current]}];assert.match(why(f),/tracked piece at row 5, column 9 moves/);
+  f.wait.moves=true;f.prediction.pose=[10,13];delete f.wait.constraint;
+  assert.match(why(f),/moves to the landing at row 14, column 11/);
+});

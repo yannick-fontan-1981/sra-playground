@@ -1687,7 +1687,15 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
                 :walkStep&&!peerGuard&&Object.keys(walkStep.after.boxes).length>Number(!!walkStep.cargoAfter)?{partExpectation:'unchanged' as const}:{}),
             held:walkStep?.cargoBefore??local.held,targets:geometry.targets,pending:geometry.targets.filter(cell=>origin.boxes[key(cell)]!==geometry.rest_shell),
             ...(step.target?{goal:step.target}:{}),...(motion?{prediction:motion}:{}),measured:!!known,knownInteraction,invitation:invited,
-            ...(local.ownTransportRef?{ownTransport:local.ownTransportRef}:{}),...(step.delivery?{delivery:step.delivery}:{}),...(step.transfer?{transfer:step.transfer}:{}),
+            ...(local.ownTransportRef?{ownTransport:local.ownTransportRef}:{}),...(step.delivery?{delivery:step.delivery}:{}),...(step.transfer?{transfer:{
+              ...step.transfer,
+              // measureRelay kept the shared tile only after checking the
+              // cell across the strip. Show that possible pickup position
+              // without changing the route, peer position or transfer cost.
+              ...(relay && step.transfer.handoff && !step.transfer.receivingContact
+                && relay.cells.some(cell=>same(cell,step.transfer!.landing))
+                ? {receivingContact:add(step.transfer.landing,relay.direction)} : {}),
+            }}:{}),
             ...(step.rendezvous?{rendezvous:{...step.rendezvous,limit:rendezvousWaitLimit}}:{}),...(step.intercept?{intercept:true}:{}),
             ...(step.interceptApproach?{interceptApproach:step.interceptApproach}:{}),...(step.choiceSelection?{selection:step.choiceSelection}:{}),
             ...(step.waitForTransport?{wait:{moves:!!motion&&!same(motion.pose,origin.pose),reserved:reserved.map(item=>({box:item.box,sources:item.sources})),

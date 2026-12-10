@@ -24,7 +24,7 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
   const controlled = noun('piece', { modifier: 'controlled', ...(f.controlledInk !== undefined ? { ink: f.controlledInk } : {}),
     ...(f.from && !f.projectedOrigin ? { location: px(f.from) } : {}) });
   const pending = f.kind === 'sequence' && f.pendingRequests?.length === f.remainingRequests ? f.pendingRequests : undefined;
-  const pendingChange = pending?.length ? pending.map(b => action('change', {
+  const pendingChange = pending?.length ? pending.map<Clause>(b => action('change', {
     subject: noun('request', { location: px([b[0], b[1]]) }) })).reduce((a, b) => relate('or', a, b)) : undefined;
   const request = noun('request', { ...(f.requestMatch ? { location: px([f.requestMatch.request[0], f.requestMatch.request[1]]) } : { modifier: 'visible' as const }) });
   const contactMark = noun('mark', { modifier: 'enclosed', location: px(f.target) });
