@@ -23,6 +23,8 @@ Les colonnes indiquent **le texte retenu pour cette action précise**. Blanc sig
 
 Le contrôle résout 66 461 chemins distincts à l’intérieur de chaque champ. FUIT conserve directement 3 230 valeurs de premier niveau, vérifiées contre les faits de choix ou de retour. Les 100 renvois vers une action ultérieure concernent exclusivement des notes de refus d’Observed, 40 pour CD82 et 60 pour EVAS. Ils servent à comprendre les lacunes après lecture du parcours. Aucun de ces renvois ne justifie un blanc.
 
+La [vérification des événements natifs](raw-events.json) relit les deux événements de chaque commande dans les ZIP. Le critère, les faits et les références du choix coïncident avec la décision avant exécution. Les 14 865 références, dédoublées par commande, étaient déjà connues. Les 432 liens de continuation identifient le retour immédiatement précédent, son verdict et son motif. Le reçu complet de chaque commande est identique à celui acquis après exécution. Ce contrôle ne certifie pas à lui seul la qualité d’un texte.
+
 Les sept désaccords de marche de KEYD surviennent au deuxième geste du même plan. Les deux commandes partagent la même révision, et la suite du premier geste correspond aux étapes du second. Par exemple, la réserve passe de 14 à 13 puis à 12 à A130–131. La mesure confirme la prévision de 12 au second pas. Il reste à identifier la valeur qu’utilise le contrôle natif au moment de la comparaison. Le désaccord à A132 a une cause visible différente, la disparition de l’objet.
 
 ## Reproduire les mesures depuis la racine du dépôt
@@ -36,3 +38,9 @@ node "$D/cross-check-03-06/verify-reviewed-facts.mjs" | diff - "$D/cross-check-0
 ```
 
 Ces commandes lisent les preuves archivées. Elles ne modifient aucune admission.
+
+Pour confronter les reçus aux événements bruts, placer les quatre ZIP originaux, sans les extraire, sous les noms `42e7cd34.zip`, `17ead5ea.zip`, `1cbf184b.zip` et `73aa8ed0.zip` dans un dossier `zip`. Le [contrôle en Python 3.11 ou ultérieur](verify-raw-events.py) vérifie chaque empreinte avant lecture.
+
+```sh
+python3 "$D/cross-check-03-06/verify-raw-events.py" zip | diff - "$D/cross-check-03-06/raw-events.json"
+```
