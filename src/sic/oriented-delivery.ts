@@ -1780,6 +1780,27 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
     after(proposal, index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
+      // Read both carriers on this command, before any later prefix
+      // reconciliation. The peer forecast and the player's pose have
+      // independent verdicts, even if the route guard accepted the pose.
+      const contactReading = (actual: Scene | null) => {
+        const { local, step } = proposal;
+        if (family !== verifyOrientedDeliveryId || !actual || before.level_epoch !== after.level_epoch
+          || before.state !== after.state || !(step.rendezvous || step.intercept || step.interceptApproach
+            || step.waitForTransport || step.intent === 'release' || step.intent === 'attach')) return {};
+        const old = orientedCouplingScene(first, local.geometry, local.color) as Scene | null;
+        if (!old) return {};
+        const peer = step.interceptApproach || step.rendezvous || step.intercept;
+        const ink = peer && (local.parallel?.ink ?? local.sectorInterception?.ink ?? local.interference?.ink);
+        const forms = (rows: NativeRows) => typeof ink === 'number' ? carrierForms(rows, local.geometry, ink) : [];
+        return { resolutionObservation: {
+          schema: 'sic.carrier-contact.v1', family, beforeRef: before.observation_ref, afterRef: after.observation_ref,
+          input: proposal.actions[index]!.action_ref, old, actual, targets: local.geometry.targets,
+          resting: local.geometry.rest_shell, initialPeers: forms(first), finalPeers: forms(second),
+          shifts: step.waitForTransport ? transportReturn(before, after, local, old, actual).shifts : [],
+          due: contactForecastDue(step, index),
+        } };
+      };
       const walk = proposal.walk?.[index];
       if (walk) {
         const { local } = proposal;
@@ -1806,7 +1827,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
               if (continues) deliveryWaitReturns.set(proposal, { index: index + 1, ref: after.observation_ref, state: next });
             }
           }
-          return { matched, seal_prefix: !continues, reason: matched ? 'observed_parallel_delivery_turn' : 'relay_carrier_prediction_contradicted' };
+          return { ...contactReading(actual), matched, seal_prefix: !continues, reason: matched ? 'observed_parallel_delivery_turn' : 'relay_carrier_prediction_contradicted' };
         }
         let matched = false, interceptionReached = false;
         let peerDifference: PeerPartDifference | undefined;
@@ -1849,7 +1870,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           : step.intent === 'attach' ? same(held, step.target) : step.intent === 'release' ? !held
           : step.prediction && same(actual.pose, step.prediction.pose) && same(actual.face, step.prediction.face)
             && same(held, step.prediction.cargo));
-        return { matched: !!matched, seal_prefix: true, reason: !matched ? 'parallel_delivery_replanned_from_return'
+        return { ...contactReading(actual), matched: !!matched, seal_prefix: true, reason: !matched ? 'parallel_delivery_replanned_from_return'
           : step.intercept ? 'frontal_carrier_contact_observed' : step.waitForTransport ? 'autonomous_delivery_turn_observed'
           : 'own_pose_and_coupling_remeasured' };
       }
@@ -1857,19 +1878,19 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         const { geometry, color } = proposal.local;
         const scene = orientedCouplingScene(second, geometry, color) as Scene | null;
         const matched = confirmsInterception(proposal, second, scene);
-        return { matched, seal_prefix: true, reason: matched ? 'interfering_carrier_removed' : 'contact_effect_unconfirmed' };
+        return { ...contactReading(scene), matched, seal_prefix: true, reason: matched ? 'interfering_carrier_removed' : 'contact_effect_unconfirmed' };
       }
       if (proposal.step.waitForTransport && proposal.local.geometry.transferPads && proposal.local.interference) {
         const { geometry, color } = proposal.local;
         const scene = orientedCouplingScene(second, geometry, color) as Scene | null;
         const matched = !!scene && before.state === after.state
           && same(scene.pose, proposal.scene.pose) && same(scene.face, proposal.scene.face);
-        return { matched, seal_prefix: true, reason: matched ? 'observed_carrier_rendezvous_turn' : 'waiting_changed_the_player_pose' };
+        return { ...contactReading(scene), matched, seal_prefix: true, reason: matched ? 'observed_carrier_rendezvous_turn' : 'waiting_changed_the_player_pose' };
       }
       if (proposal.local.relay || proposal.local.sectorNetwork || proposal.local.passage) {
         const scene = orientedCouplingScene(second, proposal.local.geometry, proposal.local.color) as Scene | null;
         const matched = !!scene && before.state === after.state && relayMatches(proposal, scene);
-        return { matched, seal_prefix: true, reason: !matched ? 'relay_carrier_prediction_contradicted'
+        return { ...contactReading(scene), matched, seal_prefix: true, reason: !matched ? 'relay_carrier_prediction_contradicted'
           : proposal.step.waitForTransport ? 'observed_parallel_delivery_turn'
             : proposal.step.intent === 'release' ? 'observed_release_on_the_shared_strip' : 'observed_own_carrier_and_part' };
       }
@@ -1880,7 +1901,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         const shell = scene?.boxes[contact];
         const matched = !!scene && same(scene.pose, previous.pose) && same(scene.face, previous.face) &&
           shell !== undefined && shell !== previous.boxes[contact] && (shell === scene.face_value) === (proposal.step.intent === 'attach');
-        return { matched, seal_prefix: true, reason: 'compare_shell_at_current_carrier_contact' };
+        return { ...contactReading(scene), matched, seal_prefix: true, reason: 'compare_shell_at_current_carrier_contact' };
       }
       const scene = orientedCouplingScene(second, proposal.local.geometry, proposal.local.color) as Scene | null;
       const publicShifts = scene && (predicted || proposal.local.held) ? transportReturn(before, after, proposal.local, previous, scene).shifts : [];

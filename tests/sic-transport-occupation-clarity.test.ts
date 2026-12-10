@@ -80,7 +80,7 @@ test('Learned access tests both positions without inferring a shortest route fro
   assert.equal(a.observed(), undefined);
   const b = make(false, 3, true, true);
   assert.match(b.check, /moves onto the mark at row 6, column 7/);
-  assert.match(b.why, /both marks should be occupied/);
+  assert.match(b.why, /Both marks should be occupied after this push\./);
   assert.match(renderSentence(b.observed()), /both marks are occupied/);
   assert.equal(measuredFinding(b.receipt, b.plan, true), undefined);
 });

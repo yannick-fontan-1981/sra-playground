@@ -14,10 +14,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout: |
+            docs/diagnostics/sic-clarity-lot-4/pass-3
+            tests
+            src/sic
       - id: plan
         run: |
           node -e "const {groups}=require('./docs/diagnostics/sic-clarity-lot-4/pass-3/request.json'); console.log('groups='+JSON.stringify(Object.keys(groups)))" >> "$GITHUB_OUTPUT"
-          git grep -lE 'unique_compatible_option|identify_unmeasured_rigid_control|patterns\\.unique|rotationProofRef|test_terminal_contact' -- src/sic tests || true
+          git grep -lE 'width of .*pixels|all .*tiles occupy|submissionEvidence|temporary placement|moves after this shift|patterns\\.unique|rotationProofRef|test_terminal_contact' -- src/sic tests || true
   review:
     needs: plan
     strategy:

@@ -1,5 +1,5 @@
 {
-  "series": "31",
+  "series": "31b",
   "groups": [
     [
       "AS66",
@@ -40,6 +40,7 @@
     "tests/sic-choice-radial-rationale.test.ts",
     "tests/sic-radial-rotation-proof.test.ts",
     "tests/sic-radial-primary-link.test.ts",
-    "tests/sic-radial-opening-finding.test.ts"
+    "tests/sic-radial-opening-finding.test.ts",
+    "tests/sic-delivery-contact-return.test.ts"
   ]
 }

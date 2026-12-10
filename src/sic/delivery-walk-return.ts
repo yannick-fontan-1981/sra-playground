@@ -1,7 +1,7 @@
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, count, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, color, count, noun, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 type Scene = { pose: NativePoint; face: NativePoint; boxes: Record<string, number>; face_value: number };
 type Reading = { site: NativePoint; expected: number | null; observed: number | null };
@@ -69,6 +69,8 @@ const validPose = (p: Observation['start']) => p && point(p.pose) && Array.isArr
   && p.face.every(Number.isSafeInteger) && Math.abs(p.face[0]) + Math.abs(p.face[1]) === 1
   && (p.cargo === null || point(p.cargo) && same(p.cargo, [p.pose[0] + p.face[0],p.pose[1] + p.face[1]]));
 export function deliveryWalkFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale): Clause | undefined {
+  const contact = receipt.nativeCheck?.observationFacts;
+  if (contact?.schema === 'sic.carrier-contact.v1') return contactResult(receipt,choice,contact as ContactRead);
   const c = receipt.nativeCheck, f = c?.observationFacts as Observation | undefined, q = choice.facts;
   if (!c || !f || c.family !== family || f.family !== family || f.schema !== schema
     || receipt.fromLevel !== receipt.toLevel || f.beforeRef !== choice.capturedAt.observationRef
@@ -107,4 +109,96 @@ export function deliveryWalkFinding(receipt: DirectionalReturn, choice: Captured
         destination: { preposition: 'after', term: noun('move') } })));
   }
   return sentences(...result);
+}
+
+type Peer = { point: NativePoint; inset: boolean };
+type ContactRead = {
+  schema: 'sic.carrier-contact.v1'; family: string; beforeRef: string; afterRef: string; input: string;
+  old: Scene; actual: Scene; targets: NativePoint[]; resting: number;
+  initialPeers: Peer[]; finalPeers: Peer[]; shifts: {from:NativePoint;to:NativePoint}[]; due: NativePoint | null;
+};
+const direction = ([x,y]: NativePoint) => noun('orientation', {
+  modifier: x === 1 ? 'rightward' : x === -1 ? 'leftward' : y === -1 ? 'upward' : 'downward',
+});
+const controlled = noun('carrier', { modifier:'controlled' });
+const other = noun('carrier', { modifier:'other' });
+function describeMotion(actor: ReturnType<typeof noun>, start: NativePoint, end: NativePoint): Clause {
+  return same(start,end) ? action('stay', {subject:actor,location:at(end),tense:'past'})
+    : action('move',{subject:actor,origin:at(start),destination:{preposition:'to',term:at(end)},tense:'past'});
+}
+function contactResult(receipt:DirectionalReturn, choice:CapturedChoiceRationale, r:ContactRead):Clause|undefined {
+  const c=receipt.nativeCheck, q=choice.facts, {old,actual,initialPeers,finalPeers,targets,shifts}=r;
+  if (!c || c.family!==family || r.family!==family || !choice.criterion.startsWith('delivery.')
+    || !c.matched || receipt.fromLevel!==receipt.toLevel || !r.beforeRef || !r.afterRef
+    || r.beforeRef!==choice.capturedAt.observationRef || r.afterRef!==c.observationRef
+    || r.input!==q.command || r.input!=='ACTION'+receipt.command || q.index!==choice.capturedAt.stepIndex
+    || !validPose(pose(old)) || !validPose(pose(actual)) || !same(q.pose,old.pose) || !same(q.face,old.face)
+    || !distinct(targets) || !same(q.targets,targets) || !Array.isArray(initialPeers) || !Array.isArray(finalPeers)
+    || !Array.isArray(shifts) || !ink(r.resting) || r.resting===null) return;
+  if (q.prediction && !same(q.prediction,pose(actual))) return;
+  const clauses:Clause[]=[describeMotion(controlled,old.pose,actual.pose),
+    same(old.face,actual.face) ? action('keep',{subject:noun('carrier'),object:direction(actual.face),tense:'past'})
+      : action('change',{subject:noun('orientation',{of:controlled}),origin:direction(old.face),destination:{preposition:'to',term:direction(actual.face)},tense:'past'})];
+  if (q.rendezvous || q.intercept || q.interceptApproach) {
+    const from=initialPeers[0], end=finalPeers[0];
+    if (initialPeers.length!==1 || !from || !point(from.point) || !point(q.goal)) return;
+    if (q.intercept) {
+      if (c.reason!=='interfering_carrier_removed' || finalPeers.length || !same(from.point,q.goal)
+        || !same(q.goal,forward(old)) || !same(old.pose,actual.pose) || !same(old.face,actual.face)) return;
+      clauses.push(action('disappear',{subject:other,origin:at(q.goal),tense:'past',
+        destination:{preposition:'after',term:noun('contact')}}));
+    } else {
+      if (finalPeers.length!==1 || !end || !point(end.point) || typeof end.inset!=='boolean') return;
+      if (q.rendezvous) {
+        const peer=q.rendezvous as {carrier:NativePoint;contact:NativePoint;part:NativePoint};
+        if (c.reason!=='observed_carrier_rendezvous_turn' || !same(peer.carrier,from.point)
+          || !same(peer.contact,forward(old)) || !same(peer.contact,q.goal) || !point(peer.part)
+          || !same(old.pose,actual.pose) || !same(old.face,actual.face) || !same(old.boxes,actual.boxes)
+          || shell(old,peer.part)===null) return;
+        clauses.push(action('stay',{subject:noun('piece',{modifier:'tracked',plural:true}),manner:'in place',tense:'past'}));
+        clauses.push(describeMotion(other,from.point,end.point));
+        if (same(peer.contact,end.point) && end.inset) clauses.push(action('test',{subject:such('SIC'),tense:'can',
+          object:noun('contact',{location:at(peer.contact)})}));
+      } else {
+        const timed=(q.interceptApproach as {forecastTurns?:number}).forecastTurns===choice.capturedAt.stepIndex+1;
+        if (timed!==!!r.due || r.due && !same(r.due,q.goal)) return;
+        if (timed && c.experimentVerdict!==(same(end.point,q.goal)?'supported':'refuted')) return;
+        clauses.push(timed && !same(end.point,q.goal)
+          ? relate('but',action('predict',{subject:noun('route'),object:noun('contact',{location:at(q.goal)}),tense:'past'}),
+            action('appear',{subject:other,location:at(end.point),tense:'past'}),'comma')
+          : describeMotion(other,from.point,end.point));
+      }
+    }
+  } else if (q.wait) {
+    if (q.intent!=='motion' || q.held || !['observed_parallel_delivery_turn','autonomous_delivery_turn_observed'].includes(c.reason??'')) return;
+    const prior=Object.keys(old.boxes), next=Object.keys(actual.boxes);
+    const gone=prior.filter(key=>actual.boxes[key]===undefined), added=next.filter(key=>old.boxes[key]===undefined);
+    if (shifts.length!==gone.length || shifts.length!==added.length || !distinct(shifts.map(s=>s.from))
+      || !distinct(shifts.map(s=>s.to))) return;
+    for(const {from,to} of shifts) {
+      if (!gone.includes(from.join(',')) || !added.includes(to.join(','))
+        || Math.abs(from[0]-to[0])+Math.abs(from[1]-to[1])!==1) return;
+      clauses.push(describeMotion(noun('piece',{article:'a'}),from,to));
+    }
+    if (!shifts.length) clauses.push(action('stay',{subject:noun('piece',{modifier:'tracked',plural:true}),manner:'in place',tense:'past'}));
+  } else if (q.intent==='attach' || q.intent==='release') {
+    if (!same(old.pose,actual.pose) || !same(old.face,actual.face) || !point(q.goal)) return;
+    const prior=shell(old,q.goal), now=shell(actual,q.goal);
+    if (prior===null || now===null || !ink(prior) || !ink(now) || now===prior) return;
+    clauses.push(action('change',{subject:noun('border',{of:noun('piece',{location:at(q.goal)})}),
+      origin:color(prior),destination:{preposition:'to',term:color(now)},tense:'past'}));
+    const adjacent=same(q.goal,forward(old));
+    if (!adjacent) {
+      clauses.push(action('remain',{subject:noun('contact',{with:controlled}),state:'unconfirmed',tense:'past'}));
+    } else if (q.intent==='release' && now===r.resting && same(carried(old),q.goal) && !carried(actual)) {
+      clauses.push(action('return',{subject:noun('piece'),destination:{preposition:'to',term:noun('appearance',{article:'its',modifier:'resting'})},tense:'past'}));
+    } else if (q.intent==='attach' && !carried(old) && same(carried(actual),q.goal)) {
+      clauses.push(action('test',{object:noun('movement',{of:controlled}),purpose:action('verify',{object:noun('attachment')})}));
+    } else return;
+  } else return;
+  const total=(scene:Scene)=>targets.filter(p=>shell(scene,p)!==null).length;
+  if (total(old)!==total(actual)) clauses.push(relate('and',
+    action('be',{subject:count('receiver',total(old),targets.length),state:'occupied',tense:'past',destination:{preposition:'before',term:noun('move')}}),
+    action('be',{subject:count('receiver',total(actual),targets.length),state:'occupied',destination:{preposition:'after',term:noun('move')}})));
+  return sentences(...clauses);
 }
