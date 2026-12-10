@@ -1,55 +1,81 @@
 # Reprise — SIC explicabilité, lot 3
 
-## Point de reprise
+## Point de reprise vérifié
 
 - Branche : `codex/sic-clarity-lot-3`.
-- Base `main` vérifiée : `966661d1a2537918c5bb9be20f980efafdabd2ef`, intégration de la PR #318.
-- Dernier code exécuté pour les reçus de référence ci-dessous : F, `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`.
-- Aucun rejeu de ce lot n'est encore exécuté. L'exécuteur de cette conversation est hors ligne ; GitHub reste accessible.
-- Aucun nouveau champ admis, aucune note réattribuée à ce nouveau SHA.
-- Priorité : PRTL, KA59, LF52 ; puis AMZE, CAVA, CLRS, DAME, ELAS, LIFE, LKEY, LP85, POLA, SIGN, SMLP, SS01, SS05, STCK, SU15, SYME, TN36, WEAV.
-- L'intégration `main`, la campagne complète et la publication sont réservées au rapprochement des cinq lots, conformément à la demande.
+- Base main : `966661d1a2537918c5bb9be20f980efafdabd2ef`, PR #318.
+- **Source native vérifiée : `51b3e647199084b91c6d11f389c343887aaac0ab`.**
+- Run **48466033980**, succès : https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466033980.
+- Rejeux depuis L1, en série, un worker, références d'origine. TypeScript et tests ciblés réussis sur cette source.
+- Référence F : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`. Ses notes ne sont pas attribuées au nouveau SHA.
+- Aucun nouveau champ blanc activé ; chaque Why / Check / Observed doit être relu indépendamment.
+- Main, campagne complète et publication restent réservés au rapprochement des cinq lots.
 
-## Résultat relu
+## Résultat natif exact
 
-| Jeu | Niveaux F | Actions F | Why composé absent | Note F provisoire | Périmètre historique |
-| --- | ---: | ---: | ---: | ---: | --- |
-| PRTL | 6 | 108 | 100 | 2.2/5 | PRTL:L1:action:1, PRTL:L2:action:7, PRTL:L6:action:108 |
-| KA59 | 7 | 311 | 11 | 2.1/5 | KA59:L1:action:1, KA59:L7:action:311, KA59:L5:action:145 |
-| LF52 | 10 | 713 | 8 | 1.7/5 | LF52:L1:action:1, LF52:L10:action:713, LF52:L8:action:521 |
+| Jeu | Niveaux | Actions | Why absents F → 51b3 | Why / Check / Observed produits |
+| --- | ---: | ---: | ---: | --- |
+| PRTL | 6 | 108 | 100 → 93 | 15 / 15 / 108 |
+| KA59 | 7 | 311 | 11 → 11 | 300 / 0 / 311 |
+| LF52 | 10 | 713 | 8 → 0 | 713 / 12 / 713 |
 
-Les 119 absences sont confirmées dans les reçus natifs F. Leur correction n'est pas une admission automatique. Why, Check et Observed seront comparés séparément à l'hérité de la même action. L'orange reste requis lorsque le candidat perd un détail utile ou une preuve décisive.
+Les 23 niveaux et 1 132 actions ont les traces, comptes par niveau, récupérations et budgets de F. Les temps mesurés respectent les budgets. **Quinze raisons nouvellement composées ne signifient pas quinze admissions.**
 
-## Lacunes identifiées
+Artefact : `sic-clarity-lot-3-51b3e647199084b91c6d11f389c343887aaac0ab-attempt-1`, ID `16363054202`, SHA-256 `615a91ffb1e0695cdda9ecb83c8ac8fb966e62b3e34784cc22b3f252e81b5211`.
 
-- **PRTL** : `sic_link_openings` émet l'hérité sans certificat de choix. Les seules huit raisons structurées de F appartiennent à `witnessedPreview`. Première correction ciblée : placement d'un symbole manquant et marche finale qui préserve les appuis, sous les gardes réellement employés. Le Check/Observed A7 perd la stabilité des autres pièces : à consigner pour l'intégration commune.
-- **KA59** : relire le détour attesté A145 au niveau 5 ; les onze Why absents du niveau 7 sont A220–223, A225–229 et A288–289. Ne pas étendre sans preuve la garde du détour d'une pièce aux routes avec plusieurs corps. Les faits de la proposition native doivent être relus avant cette correction.
-- **LF52** : les huit absences sont toutes au niveau 1, dans `sic_compose_visible_reductions`. Attacher le choix au triplet départ/pièce sautée/arrivée et aux nombres de pièces réellement projetés. Les questions du transport aux actions A521 et A713 restent distinctes.
+`evidence-51b3/` conserve rapport, reçus, toutes les comparaisons dans l'ordre et paquets ciblés (faits, preuves, observations publiques). Le manifeste contient leurs empreintes. Les journaux bruts restent dans l'artefact.
 
-## Exemple de travail, non admis
+## Corrections exécutées dans 51b3
 
-LF52 L1 A1 (référence F) : Why composé absent ; le reçu identifie un clic sur la pièce à (19,20). Le premier saut retenu passe au-dessus de (25,20) pour arriver en (31,20). La nouvelle composition doit distinguer la sélection, le saut, la pièce qui disparaît et le but d'une pièce restante. Le texte exact sera enregistré après son rendu natif ; ce paragraphe n'est pas une phrase de production ni une preuve d'exécution.
+- **PRTL** : placement initial et approche finale avec deux appuis chargés. Contrôle actif et absence effective du symbole vérifiés avant commande.
+- **LF52** : sélection et saut rattachés au départ, à la pièce sautée, à l'arrivée et à la route vers une pièce. Les huit actions L1 ont maintenant un Why.
+- **KA59** : détour A145 L5 précisé par ses positions et son contrefactuel. Les onze absences L7 restent A220–223, A225–229, A288–289.
 
-## Série priorité-01 — code candidat
+### Exemple PRTL L6 A104, non admis automatiquement
 
-- Point de reprise initial poussé : `f171bf61adfea3538b3191cc276364e025409bc5`.
-- PRTL : certificat limité au placement initial et à la marche finale avec plaques chargées. Le contrôle actif et l'absence de pixels du symbole sont vérifiés dans l'observation courante.
-- LF52 : certificat de sélection/saut et route complète vers une pièce restante ; repères visuels départ/pièce traversée/arrivée.
-- KA59 : le détour attesté explique les positions de départ/arrivée et sépare le contre-factuel. Les onze absences L7 restent ouvertes jusqu'à lecture de la proposition native.
-- Les textes composés et les tests sont préparés ; aucune exécution ni admission blanche n'est encore attestée.
-- PRTL A7 : les producteurs de `main` possèdent déjà la stabilité des autres pièces ; vérifier les données `preview.peers` du nouveau reçu avant de proposer une correction commune.
+Hérité : “Move right toward the outlined exit at row 51, column 59. Leave the loads on their supports to preserve the observed opening.”
 
-## Sauvegarde et prochaine action exacte
+Composé : “The loads occupy both plates at pixel (39, 55) and pixel (49, 55). The passage at pixel (56, 52) is open. Use Right to approach the marked exit at pixel (59, 51) while the loads stay on their supports.”
 
-Ce point de reprise et `baseline.json` sont sauvegardés sur la branche dédiée. Appliquer les corrections limitées aux producteurs de PRTL/LF52, avec leurs contre-exemples ciblés. Préparer un contrôle GitHub Actions propre à cette branche : jeux en série, départ L1, un worker, références d'origine explicites. Pour KA59, conserver les propositions et observations des A219–230 et A287–290 pour comprendre les onze lacunes. Comparer les parcours aux reçus F avant toute revue de couleur ou note.
+Preuve : `evidence-51b3/PRTL/action-104.json.gz`, capturée avant la commande. Observed reste insuffisant : son mouvement générique ne restitue pas la conservation des appuis et du passage.
 
-## Sources relues
+### Exemple LF52 L1 A2, correction de fidélité à poursuivre
 
-- `AGENTS.md` à la base ci-dessus.
-- `../sic-choice-rationale-109/candidate-f-native-receipts/{PRTL,KA59,LF52}.json`.
-- `../sic-choice-rationale-109/candidate-f-sampled-quality-ratings.json` : notes et champs historiques des 21 jeux du lot.
-- `../sic-choice-rationale-109/candidate-f-campaign-audit.json`.
-- `../sic-choice-rationale-109/explainability-rubric.md`.
-- `../sic-choice-rationale-109/native-quality-progress-workflow.md`.
+Hérité : “The landing at board position (31, 20) is open and this jump is on a shortest measured route to one remaining piece.”
 
-Les journaux et comparaisons détaillés resteront dans ce dossier ou les artefacts de validation.
+Composé 51b3 nomme la pièce verte (20,21), la pièce traversée (26,21), l'arrivée libre (32,21), la réduction 5 → 4 et les quatre sauts vers une pièce.
+
+Preuve et texte intégral : `evidence-51b3/LF52/action-2.json.gz`. L'hérité utilise des coordonnées zéro-indexées ; le rendu pixel public est un-indexé. Le modèle n'a pas encore observé son premier retrait : l'amendement local “may move / may remove” doit être gelé et rejoué. Il n'appartient pas à 51b3. Observed “57 pixels changed” perd l'arrivée et la disparition : garder l'hérité.
+
+## Tranche suivante préparée, non encore rejouée
+
+- PRTL : faits de la route entre compartiments, ouverture à déplacer, charge à récupérer/livrer, appuis à préserver. Aucun changement des commandes, tris ou gardes. Douze tests ciblés locaux réussis ; deux formulations encore à clarifier avant gel.
+- LF52 : modalité explicite du modèle, cinq tests locaux réussis.
+- KA59 : lecture des propositions L7 désormais disponibles ; dépendance future à démontrer sans élargir la garde monopièce.
+- Typecheck local interrompu par les ressources (137) après restauration des imports du checkout : non déclaré vert. Le prochain CI validera la source gelée.
+- PRTL A7 : le code commun possède déjà la stabilité des pairs, mais le nouveau reçu ne l'exprime pas. Revoir les données transmises, sans annoncer un correctif commun déjà acquis.
+- Palette PRTL : ambiguïté à vérifier entre deux encres rendues “cyan”. Cas commun à consigner avant admission.
+
+## Relectures préalables des autres séries
+
+`series-02-prereview.json` à `series-07-prereview.json` conservent les comparaisons F disponibles, leurs faits, pertes de détail et tests proposés. Ce sont des échantillons historiques, sans nouveau rejeu, lecture intégrale, note ou admission.
+
+Ordre : AMZE/CAVA/CLRS ; DAME/ELAS/LIFE ; LKEY/LP85/POLA ; SIGN/SMLP/SS01 ; SS05/STCK/SU15 ; SYME/TN36/WEAV.
+
+## Prochaine action exacte
+
+1. Terminer la revue native PRTL L1 et fin L6, LF52 L1, puis les onze décisions KA59 L7 ; juger les trois champs séparément.
+2. Corriger les deux formulations PRTL ; finir le certificat KA59 seulement si sa dépendance est attestée.
+3. Geler la tranche suivante, ajouter le nouveau test PRTL au workflow ciblé et rejouer les trois jeux depuis L1.
+4. Préparer admissions et notes limitées aux périmètres relus. Consigner grammaire, palette, rendu et producteurs communs pour le rapprochement.
+5. Continuer AMZE/CAVA/CLRS depuis leurs comparaisons conservées.
+
+## Actions exactes à ouvrir dans Playground
+
+Numéros A globaux depuis L1 ; numéro local entre parenthèses.
+
+- PRTL L1 A1–6 ; L6 A85 (11), A103–108 (29–34).
+- KA59 L5 A145 (12) ; L7 A220–223 (16–19), A225–229 (21–25), A288–289 (84–85).
+- LF52 L1 A1–8 ; L8 A521 (35) ; L10 A713 (47).
+
+Ce sont des repères de lecture. Le rejeu natif ne constitue pas une inspection visuelle du viewer ni une publication.

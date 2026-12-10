@@ -1,0 +1,2122 @@
+{
+  "schema": "sic.clarity-lot-prereview.v1",
+  "lot": 3,
+  "series": 6,
+  "branch": "codex/sic-clarity-lot-3",
+  "repository": "yannick-fontan-1981/sra-playground",
+  "readRef": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "localCheckoutSourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+  "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "nativeRunId": 48395000648,
+  "scope": "Read-only historical F prereview for SS05/STCK/SU15. Nine exact same-action legacy/composed comparisons (27 separately considered Why/Check/Observed fields), read in global action order within each game. Only these samples and stated extra dynamic snippets were read; intervening action chronology, original images and current-source native replay were not reviewed. No current-source qualification or rating is asserted.",
+  "admissionChanged": false,
+  "ratingsChanged": false,
+  "codeChanged": false,
+  "sourceDocuments": [
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability-review.json",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "42183467deea3c0de27329fe8f793b4ddc4b2da8"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability-update.json",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "999bfad60c847951575d1007fcff46b6aeffa3b2"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "98acacd611cfeb62a1a5b2a6f0c03cfecc2ac824"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "021958fb3e4ef952ab91a9e452056dc295999ede"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "b355aabbe6bff73a47438f687642bf6497ed9216"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SS05.json",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "8b31f290eedb6e2c6fba8ab60d7a9cf0dc4e676f"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/STCK.json",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "235beb00e681fc57a7a19b65d4b2b0375719362b"
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SU15.json",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "c9501421f9cf137f3d18a14732224163b06805b4"
+    }
+  ],
+  "compressedSourceRead": {
+    "method": "Base64 from GitHub; in-memory gzip/deflate decode with CRC32 and uncompressed-size checks.",
+    "files": [
+      "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+      "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz"
+    ]
+  },
+  "inspectedCodeSources": [
+    {
+      "path": "src/sic/choice-motion-rationales.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "ed9f2b62bf738dda5eca256f1848057c1951aca0",
+      "readExtent": "Relevant producer/fact-binding/composer functions only; not a full-file audit."
+    },
+    {
+      "path": "src/sic/choice-program-rationales.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "f6f5818b5102eb20813cd9cd810216c1aada3dec",
+      "readExtent": "Relevant producer/fact-binding/composer functions only; not a full-file audit."
+    },
+    {
+      "path": "src/sic/choice-small-rationales.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "b350017fb1c7aeef050a76e93790c8cd6cc05700",
+      "readExtent": "Relevant producer/fact-binding/composer functions only; not a full-file audit."
+    },
+    {
+      "path": "src/sic/choice-transport-rationales.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "c44207a5d6be56f464c6265fab3652998f2515a8",
+      "readExtent": "Relevant producer/fact-binding/composer functions only; not a full-file audit."
+    },
+    {
+      "path": "src/sic/fallback-projections.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "e9a41ab293c6882f730f53177e1686568ab6add0",
+      "readExtent": "Relevant producer/fact-binding/composer functions only; not a full-file audit."
+    },
+    {
+      "path": "src/sic/marked-collection.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "4ebe0b42370f3b88198442fd9ec2decc3c9516ce",
+      "readExtent": "Relevant producer/fact-binding/composer functions only; not a full-file audit."
+    },
+    {
+      "path": "src/sic/merge-for-demand.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "1fec207e9399ccd12cdaf828d607b6ec92df5801",
+      "readExtent": "Relevant producer/fact-binding/composer functions only; not a full-file audit."
+    },
+    {
+      "path": "src/sic/observed-field-carry.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "ea8421b24665059056b23f47802137d28fdc25f4",
+      "readExtent": "Relevant producer/fact-binding/composer functions only; not a full-file audit."
+    },
+    {
+      "path": "src/sic/observed-program-continuation.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "7a906b1cd3c1fdc034bc78292efd2268e0107b51",
+      "readExtent": "Relevant producer/fact-binding/composer functions only; not a full-file audit."
+    },
+    {
+      "path": "src/sic/point-reach.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "4c273c06d44f2a479932c42d86e66b9a0f036f6e",
+      "readExtent": "Relevant producer/fact-binding/composer functions only; not a full-file audit."
+    },
+    {
+      "path": "src/sic/public-input-exploration.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "gitBlobSha": "c978acb806653202eb07dfe7075303675306dcbd",
+      "readExtent": "Relevant producer/fact-binding/composer functions only; not a full-file audit."
+    }
+  ],
+  "games": [
+    {
+      "game": "SS05",
+      "historicalNativeSource": {
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "runId": 48395000648,
+        "proof": {
+          "game": "SS05",
+          "kind": "github_actions_native_replay",
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "runId": 48395000648,
+          "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SS05.json",
+          "receiptSha256": "8838ce482a43fb47046923406488eb32039bc33b4480c7af02c4cf38ce975202",
+          "receiptBytes": 69485,
+          "sourceDirty": false,
+          "checkoutDirty": true,
+          "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+          "archive": {
+            "sha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+            "bytes": 66976044,
+            "id": 16332986790,
+            "name": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+          },
+          "member": "candidate.jsonl",
+          "memberDigest": {
+            "sha256": "bd8dce5da1ae01c3a11dcd469c13a48682b811b88ad1e5828856210a9a15ce11",
+            "bytes": 216286
+          },
+          "index": {
+            "path": "by-game/SS05.jsonl.gz",
+            "rows": 393,
+            "sha256": "3efdb894ce7261ea51f2f6ff4578fbd34512026d65716274d8f16b92c9564469",
+            "bytes": 252882
+          },
+          "artifact": {
+            "sha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+            "bytes": 66976044,
+            "id": 16332986790,
+            "name": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+          },
+          "receiptMember": "candidate.jsonl"
+        },
+        "receipt": {
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SS05.json",
+          "actions": 393,
+          "levels": 8,
+          "levelActions": [
+            36,
+            65,
+            51,
+            87,
+            31,
+            26,
+            59,
+            38
+          ],
+          "trace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+          "missingWhy": 0,
+          "unreviewed": 393,
+          "qualified": 0,
+          "reason": "target_levels_completed"
+        }
+      },
+      "reviewScope": {
+        "comparedActionIds": [
+          "SS05:L1:action:1",
+          "SS05:L3:action:103",
+          "SS05:L8:action:393"
+        ],
+        "comparedFieldCount": 9,
+        "comparisonOrder": "ascending global action sequence, with gaps between the sampled actions",
+        "completeLevelChronologyReviewed": false,
+        "fullGameReviewed": false,
+        "imagesReinspected": false,
+        "nativeReplayPerformed": false,
+        "currentSourceQualified": false
+      },
+      "historicalScore": {
+        "score": 2,
+        "maxScore": 5,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourcePath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability-update.json",
+        "reviewExtent": "sampled",
+        "reviewCoverage": {
+          "reviewedSamples": 3,
+          "totalOperations": 393,
+          "sampledVariants": 3,
+          "observedVariants": 16,
+          "completedLevels": 8,
+          "targetLevels": 8
+        },
+        "sampleSha256": "1d0b24fbc77465b8d2cdd9a95d2021aae9c6f250d7ef86fb25370c8188ba7628",
+        "reviewer": "/root/f_editorial_reviews",
+        "reviewDate": "2026-12-09",
+        "changedInThisPass": false
+      },
+      "channels": {
+        "reason": {
+          "finding": "All sampled reasons are present. Joint-contact exploration adds useful motivation but omits contact sites; the exit route count is the original total rather than explicitly remaining commands.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "expectation": {
+          "finding": "All 3 sampled composed Checks are absent. Retain legacy actor/peer comparison, contact-waypoint check and physical exit/official-completion check.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "result": {
+          "finding": "Pattern movement omits tracked actor identity, unchanged peers and initial control uncertainty; the final completion result omits physical exit arrival.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        }
+      },
+      "exactComparisons": [
+        {
+          "id": "SS05:L1:action:1",
+          "level": 1,
+          "globalSequence": 1,
+          "localSequence": 1,
+          "command": {
+            "id": 1
+          },
+          "criterion": "carry.measure_direction_with_outline",
+          "legacyText": {
+            "reason": "This input has no measured direction for the piece with the visible outline. The outline gives SIC a reference for tracking what the command moves.",
+            "expectation": "Compare the position of the outlined piece and the nearby movable pieces with the position before the command.",
+            "result": "This input moved the outline and the controlled piece to row 12, column 5. A matching magenta shape appears 3 pixels up from its previous position. Whether this command directly controls the shape remains open."
+          },
+          "composedText": {
+            "reason": "The direction of Up requires the measurement. The outline identifies the tracked piece.",
+            "expectation": null,
+            "result": "A pattern moved from pixel (15, 39) to pixel (15, 36)."
+          },
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4b530cd04298862a",
+          "sourceProof": {
+            "detail": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 189350722,
+              "bytes": 87782,
+              "sha256": "d8d17237abbcefc7839cf90b4b7714316d24e7eeb9d45fab3cf2a78fcadc3e75"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 378130862,
+              "bytes": 63248,
+              "sha256": "0d06269b2b774add06d8ef8086f3da001c43f6923fb63f63e1f8d6f2f38464e1"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4b530cd04298862a",
+            "sourceChoiceSha256": "ae0d128e6d3ab54bea61be1ae4053e69db2c09b1e7379038b9563d3d8565a8ac",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4b530cd04298862a"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4b530cd04298862a"
+            ],
+            "beforeSha256": "62c84dd11abf4ddfa3e0ff588783fd906feb978f4c14c02b821e8f5e258adced",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 378194110,
+              "bytes": 11961,
+              "sha256": "056a838d2a2e63a7b53f987ef424c82d7895839e6247388f477ecd191a97e7d0"
+            }
+          },
+          "review": {
+            "reason": {
+              "finding": "The composed Why preserves the unmeasured direction and outline as a tracking cue. The phrase 'direction of Up requires the measurement' is less natural than the inherited purpose. No new channel admission is made.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "expectation": {
+              "finding": "No composed Check. Preserve the requested comparison of the outlined actor and nearby movable pieces.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "result": {
+              "finding": "The pixel displacement omits the identity of the outlined actor, the matching magenta shape and the explicit uncertainty about direct control. Those are useful legacy distinctions, not justified by a generic pattern displacement alone.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            }
+          },
+          "factPaths": [
+            "facts.observe",
+            "facts.before.actor",
+            "facts.step.action",
+            "facts.target"
+          ],
+          "nextAction": "Inspect the acquired before/after pair for actor identity and the separate matching pattern; preserve measured displacement without upgrading it to a direct-control claim."
+        },
+        {
+          "id": "SS05:L3:action:103",
+          "level": 3,
+          "globalSequence": 103,
+          "localSequence": 2,
+          "command": {
+            "id": 1
+          },
+          "criterion": "carry.prepare_joint_contact",
+          "legacyText": {
+            "reason": "The route goes through row 11, column 8 to bring the two pieces into contact at row 7, column 15 and row 7, column 16.",
+            "expectation": "Check that the outlined piece reaches row 11, column 8 and the movable pieces keep their positions.",
+            "result": "The outlined piece reached row 11, column 8. The movable pieces kept their positions."
+          },
+          "composedText": {
+            "reason": "The return of action 102 supported the prediction. The search did not find the route to the exit. The initial arrangement does not have the contact of 2 pieces. The projected route can form the contact of 2 pieces. The effect of the contact requires the measurement.",
+            "expectation": null,
+            "result": "A pattern moved from pixel (24, 36) to pixel (24, 33). The return supported the prediction after Up."
+          },
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:0cededb8c9905c51",
+          "sourceProof": {
+            "detail": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 219090754,
+              "bytes": 371711,
+              "sha256": "328ddf5e81891f3d568d3012d9d2eb4557df0ef3272693b3d2048cb5a75c3dfd"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 406721805,
+              "bytes": 258147,
+              "sha256": "952a2edf2b0c00c8ee899709aca6f28bfd65fd1c4cc8e2f85e29c46abc61b57d"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:0cededb8c9905c51",
+            "sourceChoiceSha256": "bf0f6a6da7735b2c08f1f329730405bd8917dae7e677745473f65d154c88bdf2",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:102:frame:bcc85ed983fd11eb",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:91:frame:f81409a29146100c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:90:frame:aa57556c1f24f781",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:101:frame:75794c172020f0e1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:89:frame:006b9c2dbe215491",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0cc7625d2b5899e5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:10149467d4bb9f31",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:33:frame:b942f433fa90fe47",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:0cededb8c9905c51"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:102:frame:bcc85ed983fd11eb",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:91:frame:f81409a29146100c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:90:frame:aa57556c1f24f781",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:101:frame:75794c172020f0e1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:89:frame:006b9c2dbe215491",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0cc7625d2b5899e5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:10149467d4bb9f31",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:33:frame:b942f433fa90fe47",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:0cededb8c9905c51"
+            ],
+            "beforeSha256": "a7f49bccc9b43222e568f633763c1d2a9956082d7bb92ca0c571e347f48dd88f",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 406979952,
+              "bytes": 105412,
+              "sha256": "b57b3e4242cb7bfaa4d2022dd93ab6fbbdaf17c85d9c3935b5d7d424a5ffbb3b"
+            }
+          },
+          "review": {
+            "reason": {
+              "finding": "The failed exit search and unmeasured joint-contact purpose are valuable additions, but the composed Why omits the current waypoint and both contact sites that the inherited text names. A novice cannot locate the pair or relate this Up to the contact plan.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "expectation": {
+              "finding": "No composed Check. Preserve actor destination and unchanged movable-piece positions as separate observations.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "result": {
+              "finding": "The pattern displacement and generic supported label lose the outlined actor's identity and the unchanged peers.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            }
+          },
+          "factPaths": [
+            "facts.index",
+            "facts.before",
+            "facts.step.after",
+            "facts.composition.searches",
+            "facts.composition.target"
+          ],
+          "nextAction": "Read actions 102 through the actual contact return in order. Bind the current actor waypoint and the two planned contact sites to the retained composition, while keeping its effect unmeasured."
+        },
+        {
+          "id": "SS05:L8:action:393",
+          "level": 8,
+          "globalSequence": 393,
+          "localSequence": 38,
+          "command": {
+            "id": 3
+          },
+          "criterion": "carry.reuse_feasible_carry_route",
+          "legacyText": {
+            "reason": "The measured crossing makes the exit reachable from the outlined piece’s current position.",
+            "expectation": "Check that the outlined piece reaches the exit at row 19, column 11 and that the game records completion.",
+            "result": "The winning animation shows the controlled piece reach the identified exit square. The game recorded another completed level."
+          },
+          "composedText": {
+            "reason": "The return of action 392 supported the prediction. The measured model found the route of 5 commands to the destination at pixel (33, 57). The projected movement preserves 2 held controls.",
+            "expectation": null,
+            "result": "SIC completed level 8."
+          },
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:393:frame:8f4b4876046ca92b",
+          "sourceProof": {
+            "detail": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 324036413,
+              "bytes": 354507,
+              "sha256": "4281c5cbd9de5c6507ddfa596eceefbcc09c6fe7b4bab6b038fb3cefa51d9b09"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 513135467,
+              "bytes": 254735,
+              "sha256": "953839fffcb43d995b7e36b163c801c3cbc32a9b8c4e581d44cb1acfc706d6a5"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:393:frame:8f4b4876046ca92b",
+            "sourceChoiceSha256": "571d9c771fb924bee92bdb3d878867cfb48acb57736de530b2a4249885637367",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:389:frame:d9ca9dd6fdb5df8d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:382:frame:33e4f6dc1ee6dac8",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:388:frame:61bfeae7c0ec50da",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:383:frame:de8dc3ba1a1ce2f7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0cc7625d2b5899e5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:376:frame:2e172a31da8f9364",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:377:frame:c45262a3bcbc8315",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:231:frame:8d57a9b0a8925184",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:245:frame:ae7d6c91ee0be288",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:108:frame:b96e7f3fd32e891c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:393:frame:8f4b4876046ca92b"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:389:frame:d9ca9dd6fdb5df8d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:382:frame:33e4f6dc1ee6dac8",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:388:frame:61bfeae7c0ec50da",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:383:frame:de8dc3ba1a1ce2f7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0cc7625d2b5899e5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:376:frame:2e172a31da8f9364",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:377:frame:c45262a3bcbc8315",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:231:frame:8d57a9b0a8925184",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:245:frame:ae7d6c91ee0be288",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:108:frame:b96e7f3fd32e891c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:393:frame:8f4b4876046ca92b"
+            ],
+            "beforeSha256": "c583ba9a6cc84eb994a79e69794e36a50b86bd145df3d79fb0046b29b20ac74b",
+            "publicCommandSha256": "a22883e93273fa52419f3f34bb7e1125f2cd14a1f32561e419adc15324916c4b",
+            "acquired": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 513390202,
+              "bytes": 119279,
+              "sha256": "ba3625d4d9d3be7a56e49e1b2483701fb1b8ab5fdfebf5051d50357e4a43758f"
+            }
+          },
+          "review": {
+            "reason": {
+              "finding": "The 5-command count is the retained bridge plan total at zero-based index 4, so only the present command remains. The text does not label that distinction. Two held controls are retained, but the text does not locate them. Do not infer five future commands.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "expectation": {
+              "finding": "No composed Check. Preserve the identified exit landing and the independent official-completion check.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "result": {
+              "finding": "Official completion is true in the native receipt, but the candidate omits the physical exit arrival retained by the legacy result.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            }
+          },
+          "factPaths": [
+            "facts.index",
+            "facts.bridge.commands",
+            "facts.before.actor",
+            "facts.step.after.actor",
+            "facts.exit",
+            "facts.marks",
+            "facts.before.bodies",
+            "facts.step.after.bodies"
+          ],
+          "nextAction": "Read the full retained bridge sequence ending at action 393 and its completion frame. Distinguish total, remaining including this command, held controls, and physical arrival."
+        }
+      ],
+      "inspectedFacts": [
+        {
+          "id": "SS05:L1:action:1",
+          "paths": [
+            "facts.observe",
+            "facts.before.actor",
+            "facts.step.action",
+            "facts.target"
+          ],
+          "values": {
+            "index": 0,
+            "before": {
+              "actor": "14,38",
+              "bodies": [
+                "26,29",
+                "8,38"
+              ]
+            },
+            "step": {
+              "action": {
+                "action_ref": "ACTION1",
+                "data": {}
+              },
+              "after": {
+                "actor": "14,38",
+                "bodies": [
+                  "26,29",
+                  "8,38"
+                ]
+              }
+            },
+            "details": {
+              "placed": [],
+              "movedSupport": false,
+              "addedSupport": false,
+              "onSupport": false
+            },
+            "exit": null,
+            "target": "14,38",
+            "marks": {
+              "8,29": [
+                3,
+                7,
+                3,
+                7,
+                0,
+                7,
+                3,
+                7,
+                3
+              ],
+              "17,41": [
+                3,
+                7,
+                3,
+                7,
+                10,
+                7,
+                3,
+                7,
+                3
+              ]
+            },
+            "observe": true,
+            "gateProbe": false,
+            "testControl": false,
+            "localRoute": null,
+            "reflectionTrial": false,
+            "bridge": null,
+            "composition": null
+          },
+          "scope": "Exact retained F choice facts selected for this prereview. These are decision-time facts or projections, not automatically acquired physical results."
+        },
+        {
+          "id": "SS05:L3:action:103",
+          "paths": [
+            "facts.index",
+            "facts.before",
+            "facts.step.after",
+            "facts.composition.searches",
+            "facts.composition.target"
+          ],
+          "values": {
+            "index": 1,
+            "before": {
+              "actor": "23,35",
+              "bodies": [
+                "11,23",
+                "47,32"
+              ]
+            },
+            "step": {
+              "action": {
+                "action_ref": "ACTION1",
+                "data": {}
+              },
+              "after": {
+                "actor": "23,32",
+                "bodies": [
+                  "11,23",
+                  "47,32"
+                ]
+              }
+            },
+            "details": {
+              "placed": [],
+              "movedSupport": false,
+              "addedSupport": false,
+              "onSupport": false
+            },
+            "exit": "14,20",
+            "target": "47,20",
+            "marks": {},
+            "observe": false,
+            "gateProbe": false,
+            "testControl": false,
+            "localRoute": null,
+            "reflectionTrial": false,
+            "bridge": null,
+            "composition": {
+              "target": [
+                "44,20",
+                "47,20"
+              ],
+              "searches": [
+                {
+                  "kind": "exit",
+                  "found": false,
+                  "commands": null
+                },
+                {
+                  "kind": "interaction",
+                  "found": true,
+                  "commands": 38
+                }
+              ]
+            }
+          },
+          "scope": "Exact retained F choice facts selected for this prereview. These are decision-time facts or projections, not automatically acquired physical results."
+        },
+        {
+          "id": "SS05:L8:action:393",
+          "paths": [
+            "facts.index",
+            "facts.bridge.commands",
+            "facts.before.actor",
+            "facts.step.after.actor",
+            "facts.exit",
+            "facts.marks",
+            "facts.before.bodies",
+            "facts.step.after.bodies"
+          ],
+          "values": {
+            "index": 4,
+            "before": {
+              "actor": "35,56",
+              "bodies": [
+                "41,35",
+                "44,35",
+                "20,44"
+              ],
+              "hazards": [
+                "23,20"
+              ],
+              "supports": [
+                "44,44"
+              ]
+            },
+            "step": {
+              "action": {
+                "action_ref": "ACTION3",
+                "data": {}
+              },
+              "after": {
+                "actor": "32,56",
+                "bodies": [
+                  "41,35",
+                  "44,35",
+                  "20,44"
+                ],
+                "hazards": [
+                  "23,20"
+                ],
+                "supports": [
+                  "44,44"
+                ]
+              }
+            },
+            "details": {
+              "placed": [],
+              "movedSupport": false,
+              "addedSupport": false,
+              "onSupport": false
+            },
+            "exit": "32,56",
+            "target": "32,56",
+            "marks": {
+              "20,44": [
+                3,
+                7,
+                3,
+                7,
+                0,
+                7,
+                3,
+                7,
+                3
+              ],
+              "23,20": [
+                3,
+                7,
+                3,
+                7,
+                10,
+                7,
+                3,
+                7,
+                3
+              ],
+              "44,35": [
+                3,
+                7,
+                3,
+                7,
+                12,
+                7,
+                3,
+                7,
+                3
+              ],
+              "44,56": [
+                3,
+                7,
+                3,
+                7,
+                15,
+                7,
+                3,
+                7,
+                3
+              ]
+            },
+            "observe": false,
+            "gateProbe": false,
+            "testControl": false,
+            "localRoute": null,
+            "reflectionTrial": false,
+            "bridge": {
+              "key": "follow_bound_passage",
+              "linked": true,
+              "canSpend": true,
+              "commands": 5
+            },
+            "composition": null
+          },
+          "scope": "Exact retained F choice facts selected for this prereview. These are decision-time facts or projections, not automatically acquired physical results."
+        }
+      ],
+      "sources": {
+        "producer": [
+          "src/sic/public-input-exploration.ts",
+          "src/sic/observed-field-carry.ts"
+        ],
+        "commonComposer": [
+          "src/sic/choice-transport-rationales.ts"
+        ],
+        "readFunctions": [
+          "explainFieldCarryStep",
+          "fieldCarryChoice",
+          "describeFieldCarryReturn",
+          "observeFieldCarryAnimation",
+          "squareName",
+          "fieldStep"
+        ],
+        "observedCallScope": "rg across src/sic found fieldCarryChoice called by observed-field-carry.ts only; its containing composer module is shared with push/circuit/exchange/travel families.",
+        "next": "Prepare a lot-owned retained fact extension only if the source lacks a needed fact; composition target, current waypoint, bridge total and index already exist. Queue shared composer/render changes for joint integration."
+      },
+      "proposedCommonTests": [
+        {
+          "id": "ss05-contact-waypoint-and-sites",
+          "kind": "common_composer_integration",
+          "case": "Use the A103 facts: index 1, actor 23,35 -> 23,32, composition targets 44,20 and 47,20, failed exit search and found interaction search. Why should connect this waypoint to those two contact sites while keeping the joint effect unmeasured. A control case with identical composition targets must not claim a two-piece contact.",
+          "sourceAction": "SS05:L3:action:103"
+        },
+        {
+          "id": "ss05-retained-total-versus-remaining",
+          "kind": "common_composer_integration",
+          "case": "Compare the same 5-command bridge at index 0 and index 4. Label total separately; at index 4 only this command remains. Derive held marks from before/after, not from all marks in the board.",
+          "sourceAction": "SS05:L8:action:393"
+        },
+        {
+          "id": "ss05-observation-does-not-imply-control",
+          "kind": "common_observed_integration",
+          "case": "A matching pattern displacement with no direct-control attribution must keep that uncertainty and name the outlined actor only when the acquired evidence identifies it. Assert that matching pattern movement alone cannot promote direct control.",
+          "sourceAction": "SS05:L1:action:1"
+        }
+      ],
+      "exactNextAction": "Replay SS05 from L1 through L8; first read L1 A1–2, then the L3 sequence around A103 through its real contact consumer, then L8 bridge sequence ending A393. Compare each channel with legacy and acquired evidence before any admission.",
+      "replayCommand": "SIC_REPLAY_REFERENCES=docs/architecture/sic-replay-reference-levels-20261126.json node scripts/check-sic-choice-rationale.mjs SS05 8 /tmp/sic-clarity-lot-3-ss05.jsonl 1 sic"
+    },
+    {
+      "game": "STCK",
+      "historicalNativeSource": {
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "runId": 48395000648,
+        "proof": {
+          "game": "STCK",
+          "kind": "github_actions_native_replay",
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "runId": 48395000648,
+          "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/STCK.json",
+          "receiptSha256": "8f3876da177c1a7a3230a77f35e6cd7d34b26d66f7dd0c87e67f8f028572e320",
+          "receiptBytes": 14294,
+          "sourceDirty": false,
+          "checkoutDirty": true,
+          "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+          "archive": {
+            "sha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+            "bytes": 49924858,
+            "id": 16332696343,
+            "name": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+          },
+          "member": "candidate.jsonl",
+          "memberDigest": {
+            "sha256": "65a7dee68dc7f09b8b94e56e527ccb810dc5a07c2fa71b8f8c1bf577f2a424f3",
+            "bytes": 147431
+          },
+          "index": {
+            "path": "by-game/STCK.jsonl.gz",
+            "rows": 52,
+            "sha256": "4821849bda2c4180105cef09f70c1706cdca298f7dd3d48caf5413a63c63e31e",
+            "bytes": 41922
+          },
+          "artifact": {
+            "sha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+            "bytes": 49924858,
+            "id": 16332696343,
+            "name": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+          },
+          "receiptMember": "candidate.jsonl"
+        },
+        "receipt": {
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/STCK.json",
+          "actions": 52,
+          "levels": 6,
+          "levelActions": [
+            3,
+            7,
+            18,
+            5,
+            6,
+            13
+          ],
+          "trace": "0bd97295549c6521a5970dbc1d6122867f9f05b210abe05d4fb3487e4c64761e",
+          "missingWhy": 0,
+          "unreviewed": 52,
+          "qualified": 0,
+          "reason": "target_levels_completed"
+        }
+      },
+      "reviewScope": {
+        "comparedActionIds": [
+          "STCK:L1:action:1",
+          "STCK:L2:action:5",
+          "STCK:L6:action:52"
+        ],
+        "comparedFieldCount": 9,
+        "comparisonOrder": "ascending global action sequence, with gaps between the sampled actions",
+        "completeLevelChronologyReviewed": false,
+        "fullGameReviewed": false,
+        "imagesReinspected": false,
+        "nativeReplayPerformed": false,
+        "currentSourceQualified": false
+      },
+      "historicalScore": {
+        "score": 2.3,
+        "maxScore": 5,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourcePath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability-update.json",
+        "reviewExtent": "sampled",
+        "reviewCoverage": {
+          "reviewedSamples": 3,
+          "totalOperations": 52,
+          "sampledVariants": 3,
+          "observedVariants": 20,
+          "completedLevels": 6,
+          "targetLevels": 6
+        },
+        "sampleSha256": "f75591f24cb97ec2cc6548b983ca8d15607aa5bb7fa295e1dcee190d3d18be8b",
+        "reviewer": "/root/f_editorial_reviews",
+        "reviewDate": "2026-12-09",
+        "changedInThisPass": false
+      },
+      "channels": {
+        "reason": {
+          "finding": "Marked-layer removal and bounded program search are explained. A5 loses the concrete instruction site and measured direction. A52 is useful on its own Why facts, subject to replay/editorial qualification.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "expectation": {
+          "finding": "All 3 sampled composed Checks are absent. Preserve sequence lengths, stationary editing stack, return site and remaining other-stack layers.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "result": {
+          "finding": "Pixel counts replace the concrete instruction-display edits. Completion replaces the return site and disappearance of the remaining other-stack layers.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        }
+      },
+      "exactComparisons": [
+        {
+          "id": "STCK:L1:action:1",
+          "level": 1,
+          "globalSequence": 1,
+          "localSequence": 1,
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 4,
+              "y": 50
+            }
+          },
+          "criterion": "collection.remove_marked_member",
+          "legacyText": {
+            "reason": "A layer in the collection is marked, and a separate marked control offers a possible addition. Test the layer first. If the mark identifies what can be removed, the collection should lose one of its 4 layers.",
+            "expectation": "Check that the edited sequence contains 3 layers in the predicted colors.",
+            "result": "The edited sequence has 3 layers in the predicted colors."
+          },
+          "composedText": {
+            "reason": "The cyan layer carries the mark. The red separate control carries the mark. The marked layer ranks first before the marked contribution so check whether the click removes 1 of 4 layers.",
+            "expectation": null,
+            "result": "211 pixels changed. The return supported the prediction after Click."
+          },
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+          "sourceProof": {
+            "detail": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 245919430,
+              "bytes": 78934,
+              "sha256": "0aab87b08927281fd05555ff09b0cb529b97d798c0024de8ab8d7dbe9ace970b"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 484317490,
+              "bytes": 50315,
+              "sha256": "2854f4d62f67d5aad942b8b3b15312941620c7a9c07bde4be7f8c3719059105d"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+            "sourceChoiceSha256": "c63b59fec40cc637c7a68b6fc7f85a757351cb9be1ab3bbff247b923321127f2",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d"
+            ],
+            "beforeSha256": "ebd18186fed2c49ff7951adeba6a4574c4b463b20b350a64908749da1f6d9a4a",
+            "publicCommandSha256": "6ee37859b327c00e474bbe6eeeedd8dca9194753914d1b6655abd22381b3adea",
+            "acquired": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 484367805,
+              "bytes": 8976,
+              "sha256": "36ccb5d07748577b758d4006467f51aba034ffd70a724f7c0cfe4d01a4c0711b"
+            }
+          },
+          "review": {
+            "reason": {
+              "finding": "The composed Why adds cyan/red landmarks and preserves the removal test before insertion. 'Marked contribution' and 'red separate control' are less direct than the inherited explanation of a possible addition. No source-current approval is inferred.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "expectation": {
+              "finding": "No composed Check. Preserve the predicted sequence length of 3 and its predicted colors.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "result": {
+              "finding": "211 changed pixels plus a supported label do not identify the edited sequence or establish its measured 3 layers.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            }
+          },
+          "factPaths": [
+            "facts.strategy",
+            "facts.layers",
+            "facts.markedMember",
+            "facts.markedContribution",
+            "facts.markedMembers",
+            "facts.markedControls"
+          ],
+          "nextAction": "Compare the marked member/control with the edited display, preserving that the removal rule is being tested."
+        },
+        {
+          "id": "STCK:L2:action:5",
+          "level": 2,
+          "globalSequence": 5,
+          "localSequence": 2,
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 16,
+              "y": 56
+            }
+          },
+          "criterion": "program.prepare_stack_reduction",
+          "legacyText": {
+            "reason": "Add the instruction at row 57, column 17 to move the controlled stack up and right toward a neighbouring stack during the run. It takes 4 edits and 2 runs in the model. This costs the fewest commands among the sequences SIC checked.",
+            "expectation": "Check that the instruction display has 2 layers after the edit. The controlled stack should stay at its editing position at row 24, column 33.",
+            "result": "The instruction display now has 2 layers. The controlled stack stayed at its editing position at row 24, column 33."
+          },
+          "composedText": {
+            "reason": "The measured instruction can move the controlled stack to approach the neighboring stack. The projected program can reduce 1 neighboring stack. The selected sequence needs 4 edits and 2 runs. The selected sequence ranks first among the tested sequences with the cost of the total commands. The search did not find the complete reduction for 5 other options.",
+            "expectation": null,
+            "result": "52 pixels changed. The return supported the prediction after Click."
+          },
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:8c0018c2dba659bf",
+          "sourceProof": {
+            "detail": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 246608020,
+              "bytes": 119042,
+              "sha256": "a4752255695fbd84529bb6b45e335d64f90010a586c6edd4dbcec36c866797c9"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 484936037,
+              "bytes": 73422,
+              "sha256": "a4a026056c7a00df8db929599dccdf65d382198a8c036111f9d68e07c8755210"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:8c0018c2dba659bf",
+            "sourceChoiceSha256": "2d3cad046181b2281580fc704dad64babb5e37d36dcb1d2e7816559584dad67a",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:8c0018c2dba659bf",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c13c243008345c25",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fd8a9f7309f0e2fd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:fed2f15409370124"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:8c0018c2dba659bf",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c13c243008345c25",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fd8a9f7309f0e2fd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:fed2f15409370124"
+            ],
+            "beforeSha256": "3959e3acab93a8a6737463ad0a3541c5dff75b950df720c366403ef2440d3e88",
+            "publicCommandSha256": "2a05fe7f146947789ac6cda2a1014862f4adeb5b8b0b9f6f156c5ddf3980af75",
+            "acquired": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 485009459,
+              "bytes": 20788,
+              "sha256": "77982590fc949afa8bdcc31d5f6f35531ef55a85a008845b2661a600d8292183"
+            }
+          },
+          "review": {
+            "reason": {
+              "finding": "The selection cost and bounded search comparison are helpful, but the candidate drops the exact instruction location and its measured up/right movement. The retained vector [4,-2] supplies direction; the wrapper omits the selected edit region from its facts.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "expectation": {
+              "finding": "No composed Check. Preserve 2 instruction-display layers and the controlled stack remaining at its editing site.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "result": {
+              "finding": "52 changed pixels do not say what changed in the instruction display or that the controlled stack stayed put.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            }
+          },
+          "factPaths": [
+            "command.data",
+            "facts.word",
+            "facts.measuredMove",
+            "facts.cost",
+            "facts.alternatives",
+            "facts.layersBefore"
+          ],
+          "nextAction": "Bind the selected instruction site and measured move before listing the 4-edit/2-run plan. Keep instruction-display edits distinct from later stack motion."
+        },
+        {
+          "id": "STCK:L6:action:52",
+          "level": 6,
+          "globalSequence": 52,
+          "localSequence": 13,
+          "command": {
+            "id": 5
+          },
+          "criterion": "program.run_guaranteed_reduction",
+          "legacyText": {
+            "reason": "Run the prepared sequence. The forecast uses 2 layers before editing. It predicts at most 0 remaining as the controlled stack returns to row 27, column 35.",
+            "expectation": "Check that the controlled stack returns to row 27, column 35 and at most 0 layers remain across the other stacks.",
+            "result": "The controlled stack returned to its editing site at row 27, column 35. The other stacks went from 2 layers to 0 layers in total. No other stack was visible in the measured field. The game recorded another completed level."
+          },
+          "composedText": {
+            "reason": "The selected sequence minimizes the worst-case count of the remaining layers among the tested sequences. The worst-case forecast leaves 0 of 2 remaining layers. The controlled stack may return to the site of the edits at pixel (35, 27).",
+            "expectation": null,
+            "result": "SIC completed level 6."
+          },
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:710db49387c99417",
+          "sourceProof": {
+            "detail": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 266685419,
+              "bytes": 1144745,
+              "sha256": "3a1e28768b8cc4395ff6573b2e872dda8fa2876c08736cd535ec42e76b6c908d"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 504092109,
+              "bytes": 1006655,
+              "sha256": "5ab9899cce58a89a186735a5446d7b84369c78664cf09a84da164bad73196b03"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:710db49387c99417",
+            "sourceChoiceSha256": "9d008694a1a173cc9173780163471f6e46be80a1019ab0fb459b0b9063f1f96d",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:710db49387c99417",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c13c243008345c25",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fd8a9f7309f0e2fd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:fed2f15409370124",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:aac5e17b9b1c4e5b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:e880aa3b42a8e8c1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:14:frame:d39afa7ef3d6789d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:ad9c9c87900a696d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:3b8d133341f69e8e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:33:frame:e14dcee53042574a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:832834cb21d500fe",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:7cf360b010cbc907",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:99f2ab90ff0fc52a"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:710db49387c99417",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c13c243008345c25",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fd8a9f7309f0e2fd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:fed2f15409370124",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:aac5e17b9b1c4e5b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:e880aa3b42a8e8c1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:14:frame:d39afa7ef3d6789d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:ad9c9c87900a696d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:3b8d133341f69e8e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:33:frame:e14dcee53042574a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:832834cb21d500fe",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:7cf360b010cbc907",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:99f2ab90ff0fc52a"
+            ],
+            "beforeSha256": "15c5d543f4b4834fea61572e49b16251e909ae6168ae07d1f426b2862cda7355",
+            "publicCommandSha256": "e8e98768123683faf07ea4586bb803ae43def7f89bf7887be08af614bd910827",
+            "acquired": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 505098764,
+              "bytes": 125220,
+              "sha256": "085a32afb910827e67e8785d9231199c1871b1c5d3ac461c550630bcfebcfce4"
+            }
+          },
+          "review": {
+            "reason": {
+              "finding": "The composed Why usefully bounds the forecast to tested sequences and reports a worst-case reduction from 2 remaining layers to 0 with a concrete return site. This sampled Why has no identified loss of those decision facts. The read-only prereview does not constitute current-source qualification.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "expectation": {
+              "finding": "No composed Check. Preserve return of the controlled stack and the maximum remaining layers across the other stacks as distinct checks.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "result": {
+              "finding": "Completion omits the observed return site and measured reduction of other stacks from 2 layers to 0.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            }
+          },
+          "factPaths": [
+            "facts.round.base",
+            "facts.round.initialLayers",
+            "facts.round.minimumReduction",
+            "facts.round.editCount",
+            "facts.word",
+            "facts.layersBefore"
+          ],
+          "nextAction": "Read the preceding edits through this run and its returned frame. Do not conflate the 8-instruction word/layersBefore with the 2 other-stack layers in round.initialLayers."
+        }
+      ],
+      "inspectedFacts": [
+        {
+          "id": "STCK:L1:action:1",
+          "paths": [
+            "facts.strategy",
+            "facts.layers",
+            "facts.markedMember",
+            "facts.markedContribution",
+            "facts.markedMembers",
+            "facts.markedControls"
+          ],
+          "values": {
+            "strategy": "remove_marked_member",
+            "layers": [
+              14,
+              11,
+              9,
+              10
+            ],
+            "markedMember": 10,
+            "markedContribution": 8,
+            "markedMembers": 1,
+            "markedControls": 1,
+            "command": "ACTION6",
+            "runControls": 1
+          },
+          "scope": "Exact retained F choice facts selected for this prereview. These are decision-time facts or projections, not automatically acquired physical results."
+        },
+        {
+          "id": "STCK:L2:action:5",
+          "paths": [
+            "command.data",
+            "facts.word",
+            "facts.measuredMove",
+            "facts.cost",
+            "facts.alternatives",
+            "facts.layersBefore"
+          ],
+          "values": {
+            "kind": "compose_observed_program",
+            "edit": true,
+            "word": [
+              9,
+              9
+            ],
+            "layersBefore": 1,
+            "affectedStacks": 1,
+            "measuredMove": [
+              4,
+              -2
+            ],
+            "interaction": false,
+            "respondentProbe": false,
+            "cost": {
+              "edits": 4,
+              "runs": 2,
+              "deadlineReached": false
+            },
+            "alternatives": [
+              {
+                "region": null,
+                "checked": 1,
+                "cost": null
+              },
+              {
+                "region": [
+                  42,
+                  54,
+                  50,
+                  58
+                ],
+                "checked": 156,
+                "cost": null
+              },
+              {
+                "region": [
+                  2,
+                  54,
+                  10,
+                  58
+                ],
+                "checked": 156,
+                "cost": null
+              },
+              {
+                "region": [
+                  32,
+                  54,
+                  40,
+                  58
+                ],
+                "checked": 156,
+                "cost": null
+              },
+              {
+                "region": [
+                  22,
+                  54,
+                  30,
+                  58
+                ],
+                "checked": 156,
+                "cost": null
+              }
+            ]
+          },
+          "scope": "Exact retained F choice facts selected for this prereview. These are decision-time facts or projections, not automatically acquired physical results."
+        },
+        {
+          "id": "STCK:L6:action:52",
+          "paths": [
+            "facts.round.base",
+            "facts.round.initialLayers",
+            "facts.round.minimumReduction",
+            "facts.round.editCount",
+            "facts.word",
+            "facts.layersBefore"
+          ],
+          "values": {
+            "kind": "run_verified_program",
+            "edit": false,
+            "word": [
+              14,
+              9,
+              8,
+              8,
+              8,
+              8,
+              11,
+              10
+            ],
+            "layersBefore": 8,
+            "affectedStacks": 1,
+            "measuredMove": [
+              4,
+              2
+            ],
+            "interaction": false,
+            "respondentProbe": false,
+            "markedTerrain": 2,
+            "round": {
+              "base": [
+                34,
+                26
+              ],
+              "initialLayers": 2,
+              "minimumReduction": 2,
+              "editCount": 0
+            },
+            "respondentForecasts": 1
+          },
+          "scope": "Exact retained F choice facts selected for this prereview. These are decision-time facts or projections, not automatically acquired physical results."
+        }
+      ],
+      "sources": {
+        "producer": [
+          "src/sic/marked-collection.ts"
+        ],
+        "commonComposer": [
+          "src/sic/observed-program-continuation.ts",
+          "src/sic/choice-program-rationales.ts",
+          "src/sic/fallback-projections.ts"
+        ],
+        "readFunctions": [
+          "observedProgramChoiceRationale",
+          "collectionEditRationale",
+          "composedProgramRationale",
+          "chooseObservedProgram (type and insert context)"
+        ],
+        "observedCallScope": "observedProgramChoiceRationale is used by marked-collection.ts and fallback-projections.ts. Its ProgramChoice contains action/region/actor, but the dynamic fact wrapper omits those locations. Shared-producer changes require common integration.",
+        "next": "Queue common fact-binding test for concrete edit site/actor, measured direction and distinct word-versus-other-layer counts; no producer change in this read-only series."
+      },
+      "proposedCommonTests": [
+        {
+          "id": "stck-edit-before-run-identity",
+          "kind": "shared_producer_integration",
+          "case": "Use ProgramChoice.action/region, measuredMove [4,-2], the 4-edit/2-run cost and a stationary actor. The explanation must identify the inserted instruction and projected up/right movement while Check/Observed separately describe the immediate display edit and unchanged actor.",
+          "sourceAction": "STCK:L2:action:5"
+        },
+        {
+          "id": "stck-word-count-is-not-remaining-target-count",
+          "kind": "common_composer_integration",
+          "case": "With word length/layersBefore 8 and round.initialLayers 2, minimumReduction 2, the remaining-other-layer forecast must be 0 of 2. It must not substitute 8 for the other-stack layer count. Preserve 'among tested sequences'.",
+          "sourceAction": "STCK:L6:action:52"
+        },
+        {
+          "id": "stck-removal-is-still-an-experiment",
+          "kind": "common_composer_integration",
+          "case": "A marked cyan layer and separate red control with 4 layers offers a removal test before addition. Keep the uncertainty until the acquired result measures 3 layers; pixel-change count alone cannot qualify the removal result.",
+          "sourceAction": "STCK:L1:action:1"
+        }
+      ],
+      "exactNextAction": "Replay STCK from L1 through L6; read L1 A1–3, L2 edits/runs around A5, and the complete final program through A52. Verify displayed instruction edits, stationary actor during edit, and the other-stack reduction separately.",
+      "replayCommand": "SIC_REPLAY_REFERENCES=docs/architecture/sic-replay-reference-levels-20261126.json node scripts/check-sic-choice-rationale.mjs STCK 6 /tmp/sic-clarity-lot-3-stck.jsonl 1 sic"
+    },
+    {
+      "game": "SU15",
+      "historicalNativeSource": {
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "runId": 48395000648,
+        "proof": {
+          "game": "SU15",
+          "kind": "github_actions_native_replay",
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "runId": 48395000648,
+          "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SU15.json",
+          "receiptSha256": "f329653713ed68820b77dc777127bea303d56a3eba52003b46aceb11f4bf3d8e",
+          "receiptBytes": 25485,
+          "sourceDirty": false,
+          "checkoutDirty": true,
+          "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+          "archive": {
+            "sha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+            "bytes": 53232084,
+            "id": 16331336128,
+            "name": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+          },
+          "member": "candidate.jsonl",
+          "memberDigest": {
+            "sha256": "a0e7ae39a36124b10b4448223fbaa557c46466e9a53b841ad434792e493cec99",
+            "bytes": 154295
+          },
+          "index": {
+            "path": "by-game/SU15.jsonl.gz",
+            "rows": 122,
+            "sha256": "71ec6ec8a8bcc187ff58da7b1b62bf69dae25238278b6c4d7d99e10896167c93",
+            "bytes": 124471
+          },
+          "artifact": {
+            "sha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+            "bytes": 53232084,
+            "id": 16331336128,
+            "name": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+          },
+          "receiptMember": "candidate.jsonl"
+        },
+        "receipt": {
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SU15.json",
+          "actions": 122,
+          "levels": 9,
+          "levelActions": [
+            7,
+            15,
+            19,
+            16,
+            20,
+            11,
+            6,
+            15,
+            13
+          ],
+          "trace": "15d4a8112cb0740d8c577a67880b25e4573119ebfd868b79578bf0ce77ba1a86",
+          "missingWhy": 0,
+          "unreviewed": 122,
+          "qualified": 0,
+          "reason": "target_levels_completed"
+        }
+      },
+      "reviewScope": {
+        "comparedActionIds": [
+          "SU15:L1:action:1",
+          "SU15:L2:action:9",
+          "SU15:L9:action:122"
+        ],
+        "comparedFieldCount": 9,
+        "comparisonOrder": "ascending global action sequence, with gaps between the sampled actions",
+        "completeLevelChronologyReviewed": false,
+        "fullGameReviewed": false,
+        "imagesReinspected": false,
+        "nativeReplayPerformed": false,
+        "currentSourceQualified": false
+      },
+      "historicalScore": {
+        "score": 1.7,
+        "maxScore": 5,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourcePath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability-update.json",
+        "reviewExtent": "sampled",
+        "reviewCoverage": {
+          "reviewedSamples": 3,
+          "totalOperations": 122,
+          "sampledVariants": 3,
+          "observedVariants": 29,
+          "completedLevels": 9,
+          "targetLevels": 9
+        },
+        "sampleSha256": "2648141878f9d3a5951e0c5c8e22a3d487523eddb25a953e42667f2cdad1fded",
+        "reviewer": "/root/f_editorial_reviews",
+        "reviewDate": "2026-12-09",
+        "changedInThisPass": false
+      },
+      "channels": {
+        "reason": {
+          "finding": "Range/cost measurement and modeled joint delivery remain tentative. A9 loses the exact colored recipe and exposes raw ranks/floating-point digits; final receiver assignments are unclear.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "expectation": {
+          "finding": "All 3 sampled composed Checks are absent. Preserve reserve measurement, concrete merge output and all three requested centers.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "result": {
+          "finding": "Pixel counts omit reserve cost and merge product. Official completion omits the measured partial overlap and the explicit limit on the placement rule.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        }
+      },
+      "exactComparisons": [
+        {
+          "id": "SU15:L1:action:1",
+          "level": 1,
+          "globalSequence": 1,
+          "localSequence": 1,
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 10,
+              "y": 53
+            }
+          },
+          "criterion": "point.measure_range_and_cost",
+          "legacyText": {
+            "reason": "The top marker and the square on the field match in size and color. SIC clicks toward the receiving frame to test the square’s travel and read the change in the reserve bar.",
+            "expectation": "Check whether the square is centred at column 11, row 54 and measure the change in the reserve bar.",
+            "result": "The square reached column 11, row 54. The visible reserve bar shrank by 2 pixels."
+          },
+          "composedText": {
+            "reason": "The shape of the mark and the color of the mark match the shape of the piece and the color of the piece. The range and the cost require a measurement. The click at pixel (11, 54) may move the piece.",
+            "expectation": null,
+            "result": "20 pixels changed. The return supported the prediction after Click."
+          },
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e04c9e9cd2bdb080",
+          "sourceProof": {
+            "detail": {
+              "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 191351572,
+              "bytes": 108457,
+              "sha256": "38c690251c7afd25504a2c0a4c0c42e80fe9e8fa1e1c7f0c8b9290bb106b2a8e"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 376282988,
+              "bytes": 82657,
+              "sha256": "b23c6cc4b87151fa7415482f9a0ff3544266fb576c9cd44aea071f1f1457291c"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e04c9e9cd2bdb080",
+            "sourceChoiceSha256": "43d42878c620e9d97948db14b989b9d0f877bd9806ee32ad6c71962850f7d60d",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e04c9e9cd2bdb080"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e04c9e9cd2bdb080"
+            ],
+            "beforeSha256": "5c37467104dd17157da8f3435b79d18f9190b825c03318772df5999cf062658d",
+            "publicCommandSha256": "1807f54dc86c7f9013b562b9a037110fccd36f3c00992ef8a0a45716cdfb9d36",
+            "acquired": {
+              "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 376365645,
+              "bytes": 12887,
+              "sha256": "91613d05bce2bf9c07e24ad017282efc23be9f1b9fb02e42dc0a5999e4a5177f"
+            }
+          },
+          "review": {
+            "reason": {
+              "finding": "The candidate retains unknown range/cost and the click point, but loses the receiving-frame destination and reserve-bar landmark. Repeated shape/color matching does not explain where to read the cost.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "expectation": {
+              "finding": "No composed Check. Preserve both the square center and measured change of the reserve bar.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "result": {
+              "finding": "20 changed pixels do not establish the square's arrival or the observed 2-pixel reserve cost.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            }
+          },
+          "factPaths": [
+            "facts.actor",
+            "facts.to",
+            "facts.reserve",
+            "facts.radius",
+            "facts.cost",
+            "facts.layout"
+          ],
+          "nextAction": "Read the return and next use of the measured range/cost. Bind reserve-bar evidence independently from square displacement."
+        },
+        {
+          "id": "SU15:L2:action:9",
+          "level": 2,
+          "globalSequence": 9,
+          "localSequence": 2,
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 15,
+              "y": 56
+            }
+          },
+          "criterion": "merge-for-demand.material-compatibility-and-preservation.v1",
+          "legacyText": {
+            "reason": "An earlier merge of two cyan 1 × 1 squares produced a magenta 2 × 2 square. Use that effect again to make the requested material. The centers are 2.8 pixels apart. That is within the current estimate of 11 pixels for trying a midpoint click.",
+            "expectation": "Look for one magenta 2 × 2 square in place of the two inputs.",
+            "result": "The two inputs gave way to one magenta 2 × 2 square."
+          },
+          "composedText": {
+            "reason": "2 pieces match the color and the size. The earlier effect produced the next material so the measured recipe can prepare the remaining request. 0 selected ranks are less than 3 required ranks. 2.8284271247461903 pixels are at most 11 pixels. The search ranks the highest rank first among the eligible input. The selected pair minimizes the distance among the eligible pair.",
+            "expectation": null,
+            "result": "7 pixels changed. The return supported the prediction after Click."
+          },
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:8ebc5eb7c9c17136",
+          "sourceProof": {
+            "detail": {
+              "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 192858406,
+              "bytes": 223024,
+              "sha256": "c187d3f3f5f38dcd40ef49c6a345efd7b099f09355840f946f8f972590906727"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 377666047,
+              "bytes": 163456,
+              "sha256": "ea78dbe08f1a64f167b850eaf113f090d54ce208e9d797220ba0974bc9aa42cf"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:8ebc5eb7c9c17136",
+            "sourceChoiceSha256": "19cc9142bdcfef8b9fcd05834e1a4dd23fee1ef823c26343b79e8be04453e88c",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:8ebc5eb7c9c17136"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:8ebc5eb7c9c17136"
+            ],
+            "beforeSha256": "11e73092ea9372d7a1581dce2997575f7b55b7b548e3d6bc2dbd3bd695e97e62",
+            "publicCommandSha256": "84137444013de5319df9d0eb41d42399bb546f44c7fdd4c901f3e2d443c3e55f",
+            "acquired": {
+              "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 377829503,
+              "bytes": 41680,
+              "sha256": "db594ebbd901d86cfff38fb62b7f9af4d381adbb1c4a348af9da149920124b51"
+            }
+          },
+          "review": {
+            "reason": {
+              "finding": "The concrete cyan 1x1 to magenta 2x2 recipe is replaced with 'next material', ranks and an unrounded gap. Retained recipe.input/inputSide/output/outputSide and recipe.evidence identify the measured transformation. The output is intermediate material, not the final displayed demand (color 11, side 4); preserve that distinction.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "expectation": {
+              "finding": "No composed Check. Preserve the expected magenta 2x2 output in place of the two inputs.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "result": {
+              "finding": "7 changed pixels and a supported label omit the actual merge product, breaking the explanation of how the recipe becomes reusable knowledge.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            }
+          },
+          "factPaths": [
+            "facts.recipe",
+            "facts.demand",
+            "facts.selection.selectedRank",
+            "facts.selection.demandRank",
+            "facts.gap",
+            "facts.reach",
+            "facts.projected"
+          ],
+          "nextAction": "Trace the measured recipe evidence and this merge return, name both input/output colors and sizes, and display the gap legibly while preserving the precise number in evidence."
+        },
+        {
+          "id": "SU15:L9:action:122",
+          "level": 9,
+          "globalSequence": 122,
+          "localSequence": 13,
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 14,
+              "y": 51
+            }
+          },
+          "criterion": "merge-for-demand.material-compatibility-and-preservation.v1",
+          "legacyText": {
+            "reason": "The selected click pulls 2 of the 3 requested pieces. The model projects all the requested centers reaching receiving areas together after 1 click.",
+            "expectation": "Check for the orange 5 × 5 square centered at row 57, column 16, the purple 3 × 3 square centered at row 52, column 15, the patterned piece centered at row 58, column 52. Compare these centers with the receiving areas.",
+            "result": "The orange 5 × 5 square overlaps a receiver, with 15 of its 25 pixels inside. This frame confirms the overlap. The exact placement rule remains unverified. The game recorded another completed level."
+          },
+          "composedText": {
+            "reason": "3 pieces match the visible request. The modeled click pulls 2 of 3 pieces. 3 modeled pieces may occupy the assigned receiver on the same return over 1 click.",
+            "expectation": null,
+            "result": "SIC completed level 9."
+          },
+          "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:122:frame:fbba1241e5b0ea53",
+          "sourceProof": {
+            "detail": {
+              "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 234965975,
+              "bytes": 445949,
+              "sha256": "f76973c5b6f8716f75ca79b8a8fe6b5d1e83cdcb77824bf9a2f4adfb2a2a013d"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 418274204,
+              "bytes": 316268,
+              "sha256": "a1fd0846f77e06dc047593eacd3986ee5d4497ea2826211ea1d489477070d05c"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:122:frame:fbba1241e5b0ea53",
+            "sourceChoiceSha256": "ffbcfd30dd5dd42800fdd4f1a5132637f736606fcf277d90aa38d9dcd3a0c586",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:122:frame:fbba1241e5b0ea53",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:116:frame:a29e2ed960f597e5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:117:frame:873066a1880bf8f3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:118:frame:2a96d0242ec14f35",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:119:frame:203f8c58b93e7e3e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:120:frame:cd737990e7cf4c87",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:121:frame:925c2ebd5e53a95e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:8ebc5eb7c9c17136",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a8426785781a2c63",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:18237a00edd5a30e"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:122:frame:fbba1241e5b0ea53",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:116:frame:a29e2ed960f597e5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:117:frame:873066a1880bf8f3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:118:frame:2a96d0242ec14f35",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:119:frame:203f8c58b93e7e3e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:120:frame:cd737990e7cf4c87",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:121:frame:925c2ebd5e53a95e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:8ebc5eb7c9c17136",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a8426785781a2c63",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:18237a00edd5a30e"
+            ],
+            "beforeSha256": "66c2f04fdf27848713b2653702e4f3c394cc750716f5645d4cb7fb88c57aa084",
+            "publicCommandSha256": "eadc4fbb50e3a0155e58a592740f8d4aead0a8a7dffa85485ce81084dee6fa6b",
+            "acquired": {
+              "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 418590472,
+              "bytes": 112740,
+              "sha256": "8057f18cca01ab07d1a314207c60648486bc746eddc8331a6891706b42b4a9e0"
+            }
+          },
+          "review": {
+            "reason": {
+              "finding": "The candidate preserves the modeled 2-of-3 pull and one-click simultaneous-delivery forecast, but its singular assigned receiver obscures the separate receiving areas. Identify the three requested shapes and their assignments from the retained joint plan; do not claim full observed placement from this forecast.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "expectation": {
+              "finding": "No composed Check. Preserve all three expected centers and comparison with the receiving areas.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            },
+            "result": {
+              "finding": "Completion omits the legacy measured 15/25 orange-pixel overlap and the explicit unverified placement rule. This pre-review read that legacy statement and retained source producer, not the original frames, so the overlap must be checked in replay before any newly composed physical claim.",
+              "verdict": "no_new_admission",
+              "retainLegacyOrange": true
+            }
+          },
+          "factPaths": [
+            "facts.variant",
+            "facts.totalPieces",
+            "facts.affected",
+            "facts.completeIn",
+            "facts.demand.requirements",
+            "facts.demand.request",
+            "facts.demand.receivers",
+            "facts.projected"
+          ],
+          "nextAction": "Replay from level 1 and inspect the final acquired animation frames, distinguishing overlap, complete occupancy, and official completion."
+        }
+      ],
+      "inspectedFacts": [
+        {
+          "id": "SU15:L1:action:1",
+          "paths": [
+            "facts.actor",
+            "facts.to",
+            "facts.reserve",
+            "facts.radius",
+            "facts.cost",
+            "facts.layout"
+          ],
+          "values": {
+            "actor": [
+              4,
+              59
+            ],
+            "to": [
+              10,
+              53
+            ],
+            "reserve": 64,
+            "radius": 0,
+            "cost": null,
+            "blocked": [],
+            "layout": {
+              "color": 15,
+              "field": [
+                0,
+                10,
+                63,
+                62
+              ],
+              "side": 3,
+              "goal": [
+                44,
+                11,
+                52,
+                19
+              ],
+              "inset": [
+                47,
+                14,
+                49,
+                16
+              ],
+              "reserve": [
+                0,
+                63,
+                63,
+                63
+              ],
+              "reserveColor": 0
+            },
+            "contact": false
+          },
+          "scope": "Exact retained F choice facts selected for this prereview. These are decision-time facts or projections, not automatically acquired physical results."
+        },
+        {
+          "id": "SU15:L2:action:9",
+          "paths": [
+            "facts.recipe",
+            "facts.demand",
+            "facts.selection.selectedRank",
+            "facts.selection.demandRank",
+            "facts.gap",
+            "facts.reach",
+            "facts.projected"
+          ],
+          "values": {
+            "variant": "single",
+            "intent": "merge",
+            "criterion": "rank_then_gap",
+            "recipeKnown": true,
+            "recipeInduced": false,
+            "matchingDemand": false,
+            "compatibleInputs": true,
+            "gap": 2.8284271247461903,
+            "reach": 11,
+            "requested": 1,
+            "available": 0,
+            "affected": 2,
+            "totalPieces": 7,
+            "completeIn": null,
+            "recipe": {
+              "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:8ebc5eb7c9c17136",
+              "input": 10,
+              "inputSide": 1,
+              "output": 6,
+              "outputSide": 2
+            },
+            "demand": {
+              "box": [
+                30,
+                3,
+                33,
+                6
+              ],
+              "color": 11,
+              "point": [
+                31.5,
+                4.5
+              ],
+              "side": 4
+            },
+            "projected": {
+              "color": 6,
+              "side": 2
+            },
+            "selection": {
+              "criterion": "rank_then_gap",
+              "selectedRank": 0,
+              "demandRank": 3,
+              "gap": 2.8284271247461903,
+              "reach": 11
+            }
+          },
+          "scope": "Exact retained F choice facts selected for this prereview. These are decision-time facts or projections, not automatically acquired physical results."
+        },
+        {
+          "id": "SU15:L9:action:122",
+          "paths": [
+            "facts.variant",
+            "facts.totalPieces",
+            "facts.affected",
+            "facts.completeIn",
+            "facts.demand.requirements",
+            "facts.demand.request",
+            "facts.demand.receivers",
+            "facts.projected"
+          ],
+          "values": {
+            "variant": "joint",
+            "intent": "deliver_square",
+            "criterion": "complete_joint_return",
+            "recipeKnown": false,
+            "recipeInduced": false,
+            "matchingDemand": true,
+            "compatibleInputs": false,
+            "requested": 3,
+            "available": 2,
+            "affected": 2,
+            "totalPieces": 3,
+            "completeIn": 1,
+            "demand": {
+              "receivers": [
+                [
+                  7,
+                  37,
+                  15,
+                  45
+                ],
+                [
+                  7,
+                  51,
+                  15,
+                  59
+                ],
+                [
+                  49,
+                  51,
+                  57,
+                  59
+                ]
+              ],
+              "requirements": [
+                {
+                  "box": [
+                    30,
+                    2,
+                    34,
+                    6
+                  ],
+                  "count": 1,
+                  "ink": 12,
+                  "side": 5
+                },
+                {
+                  "box": [
+                    37,
+                    4,
+                    39,
+                    6
+                  ],
+                  "count": 1,
+                  "ink": 15,
+                  "side": 3
+                }
+              ],
+              "request": {
+                "box": [
+                  42,
+                  3,
+                  46,
+                  6
+                ],
+                "ink": 13,
+                "stamp": "0,0;0,2;1,1;1,2;1,3;2,0;2,2;2,3;3,1;3,2;3,3;4,0;4,2"
+              },
+              "square": {
+                "box": [
+                  37,
+                  4,
+                  39,
+                  6
+                ],
+                "count": 1,
+                "ink": 15,
+                "side": 3
+              }
+            },
+            "selection": {
+              "criterion": "complete_joint_return"
+            }
+          },
+          "scope": "Exact retained F choice facts selected for this prereview. These are decision-time facts or projections, not automatically acquired physical results."
+        }
+      ],
+      "sources": {
+        "producer": [
+          "src/sic/point-reach.ts",
+          "src/sic/merge-for-demand.ts"
+        ],
+        "commonComposer": [
+          "src/sic/choice-small-rationales.ts",
+          "src/sic/choice-motion-rationales.ts",
+          "src/sic/fallback-projections.ts"
+        ],
+        "readFunctions": [
+          "pointReachChoice",
+          "createSicVerifyPointAccess.propose",
+          "explainMaterialClick",
+          "deliveryProof",
+          "squareArrivals",
+          "mergeDemandChoice",
+          "create merge proposal fact binding (single variant)"
+        ],
+        "observedCallScope": "pointReachChoice is also used by fallback-projections.ts. mergeDemandChoice has one producer file with contact/mixed/single emissions; its module contains other family composers. Numeric wording and grammar remain common integration work.",
+        "next": "Bind the exact retained merge recipe and the concrete request in the lot producer as needed; route shared count/formatting and independent Observed qualification cases to common integration."
+      },
+      "proposedCommonTests": [
+        {
+          "id": "su15-measured-intermediate-recipe",
+          "kind": "lot_producer_and_common_composer_integration",
+          "case": "Use recipe input=10,inputSide=1,output=6,outputSide=2 and demand color=11,side=4. Name the cyan 1x1 to magenta 2x2 transform and explain that it prepares intermediate material, without asserting the final request is already produced. Contrast a case where recipe output actually matches the request.",
+          "sourceAction": "SU15:L2:action:9"
+        },
+        {
+          "id": "su15-human-gap-keeps-precise-proof",
+          "kind": "common_numeric_rendering_integration",
+          "case": "Retain gap 2.8284271247461903 and reach 11 in source facts; prose should give a readable precision consistent with the measured scope while the comparison remains true. Include threshold-near cases so rounding cannot reverse or hide eligibility.",
+          "sourceAction": "SU15:L2:action:9"
+        },
+        {
+          "id": "su15-reserve-cost-has-its-own-observation",
+          "kind": "shared_producer_and_observed_integration",
+          "case": "Unknown radius/cost and reserve 64 require both target-arrival and reserve-bar measurement. A return with 20 changed pixels does not by itself establish the old 2-pixel reserve shrink.",
+          "sourceAction": "SU15:L1:action:1"
+        },
+        {
+          "id": "su15-physical-overlap-versus-official-completion",
+          "kind": "common_observed_integration",
+          "case": "Final forecast predicts simultaneous receiver occupancy, while the acquired legacy physical measurement says only 15/25 orange pixels overlap. Preserve the unverified placement rule and report official completion independently; never convert the modeled full-occupancy claim into an observed fact.",
+          "sourceAction": "SU15:L9:action:122"
+        }
+      ],
+      "exactNextAction": "Replay SU15 from L1 through L9; read range/cost acquisition at A1–2, the measured recipe sequence around L2 A9, and the joint-delivery sequence ending A122. Reinspect partial-overlap animation before composing Observed.",
+      "replayCommand": "SIC_REPLAY_REFERENCES=docs/architecture/sic-replay-reference-levels-20261126.json node scripts/check-sic-choice-rationale.mjs SU15 9 /tmp/sic-clarity-lot-3-su15.jsonl 1 sic"
+    }
+  ],
+  "extraDynamicOnlyRead": [
+    {
+      "id": "SS05:L8:action:356",
+      "scope": "Dynamic sampled text/facts inspected as orientation only; no additional same-action legacy comparison and not included in the 9/27 editorial scope."
+    },
+    {
+      "id": "SS05:L1:action:2",
+      "scope": "Dynamic sampled text/facts inspected as orientation only; no additional same-action legacy comparison and not included in the 9/27 editorial scope."
+    },
+    {
+      "id": "STCK:L6:action:40",
+      "scope": "Dynamic sampled text/facts inspected as orientation only; no additional same-action legacy comparison and not included in the 9/27 editorial scope."
+    },
+    {
+      "id": "STCK:L1:action:2",
+      "scope": "Dynamic sampled text/facts inspected as orientation only; no additional same-action legacy comparison and not included in the 9/27 editorial scope."
+    },
+    {
+      "id": "SU15:L9:action:110",
+      "scope": "Dynamic sampled text/facts inspected as orientation only; no additional same-action legacy comparison and not included in the 9/27 editorial scope."
+    },
+    {
+      "id": "SU15:L1:action:2",
+      "scope": "Dynamic sampled text/facts inspected as orientation only; no additional same-action legacy comparison and not included in the 9/27 editorial scope."
+    }
+  ],
+  "nextAction": "After priority native replay, reconcile these common composer/Observed cases with the other lots. Before modifying or qualifying SS05/STCK/SU15, replay each changed game from level 1 and read the identified sequences in order. Preserve historical scores and orange legacy until the appropriate channel is clearer, faithful and traced."
+}
