@@ -1,0 +1,62 @@
+name: SIC lot 5 archived GLOB and shared evidence
+on:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths:
+      - '.github/workflows/sic-clarity-lot-5-glob-proof.yml'
+      - 'docs/diagnostics/sic-clarity-lot-5/verify-glob-05dd2061.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      D: docs/diagnostics/sic-clarity-lot-5
+      SOURCE: 05dd20616edcbfe01aa7544df89a5c10cb199839
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Recover the original ZIPs without starting SIC
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir proof
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16430843260/zip" > before.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16433289562/zip" > glob.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16432474641/zip" > shared.zip
+          echo "DIGEST=$(sha256sum glob.zip | cut -d ' ' -f1)" >> "$GITHUB_ENV"
+          unzip -p glob.zip tests.log | tail -8
+      - name: Check the two text deltas and all four F trajectories
+        run: python3 "$D/verify-glob-05dd2061.py"
+      - name: Verify the pre-command comparison and inverse returns
+        if: always()
+        run: python3 -B "$D/verify-glob-control-choice.py" glob.zip "$SOURCE" > proof/controls.json
+      - name: Verify the 16 reserved actions from public boards and native decisions
+        if: always()
+        run: python3 "$D/verify-glob-reserves.py" glob.zip --source "$SOURCE" --digest "$DIGEST" --require-groups
+      - name: Verify the original ten choices
+        if: always()
+        run: node "$D/verify-glob-starts.mjs" glob.zip "$SOURCE" "$DIGEST" > proof/starts.json
+      - name: Export only compact editorial changes and proof summaries
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for p in sorted(Path('proof').glob('*.json')):
+              if not p.stat().st_size:
+                  continue
+              data = json.dumps(json.loads(p.read_text()), ensure_ascii=False, separators=(',', ':'))
+              for i in range(0, len(data), 3000):
+                  print('LOT5-PROOF', p.stem, i, data[i:i+3000])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot5-glob-05dd2061-proof
+          path: proof/
+          retention-days: 90

@@ -115,7 +115,7 @@ def shape_and_peers(a, b, box):
     groups.remove(selected)
     delta = diff(a, b)
     outside = delta.difference(selected, *groups)
-    return len(groups), len(selected & delta), sum(bool(delta & g) for g in groups), outside
+    return len(groups), len(selected & delta), sum(bool(delta & g) for g in groups), outside, sorted(bounds(g) for g in groups)
 
 
 def check_patch(points, n):
@@ -149,7 +149,15 @@ def verify_groups(rows):
         box = proposal(row)["repeatedProbe"]["target"]
         assert box == facts(row)["target"]["box"]
         assert operation(row["command"])[1:] in pixels(box)
-        n, selected, others, outside = shape_and_peers(a, b, box)
+        n, selected, others, outside, boxes = shape_and_peers(a, b, box)
+        if "rectangle" in facts(row):
+            group = facts(row)["rectangle"]
+            assert sorted(map(tuple, group["peers"])) == boxes
+            assert [item["evidence"] for item in [group["key"], *group["clicks"]]] == [
+                ref(rows[j]) for j in [space, *clicks]]
+            for item, j in zip([group["key"], *group["clicks"]], [space, *clicks], strict=True):
+                assert item["action"] == token(rows[j]["command"])
+                assert item["destination"] == group["source"]
         assert (n, selected, others) == (peers, changed, 0)
         if regions:
             check_patch(outside, regions)
@@ -295,6 +303,7 @@ def main():
     parser.add_argument("--source", help="optional new native commit, supplied together with --digest")
     parser.add_argument("--digest", help="SHA-256 of the new ZIP")
     parser.add_argument("--review", type=Path, default=Path(__file__).with_name("glob-cadbd207-field-review.json"))
+    parser.add_argument("--require-groups", action="store_true")
     args = parser.parse_args()
     if bool(args.source) != bool(args.digest):
         parser.error("new source and digest must be supplied together")
@@ -303,6 +312,10 @@ def main():
     review = json.loads(args.review.read_text())
     rows, changed = read(args.zip, review, args.source or review["sourceSha"], args.digest or review["artifact"]["sha256"])
     cursor(rows[13])
+    if args.require_groups:
+        assert all("rectangle" in facts(rows[i]) for i in (19, 37, 38, 39, 60, 61, 70))
+        assert rows[69]["receipt"]["nativeCheck"]["observationFacts"]["recheck"]["sample"]["changes"] == [
+            [9, 4], [62, 12], [66, 4], [70, 12], [74, 4]]
     verify_groups(rows)
     verify_counts(rows)
     verify_previews(rows)
@@ -319,7 +332,7 @@ def main():
         raise AssertionError("the alternative was tested at this exact point")
     verify_completion(rows[31], 32, (28, 17), (31, 2), (2, 52))
     verify_completion(rows[79], 56, (22, 5), (28, 17), (52, 52))
-    print("Verified GLOB C14 on", len(SCOPE), "actions. Text changes against cadbd207 for separate review:", changed)
+    print("Verified GLOB C14 on", len(SCOPE), "actions. Text changes against the supplied review for separate review:", changed)
 
 
 if __name__ == "__main__":
