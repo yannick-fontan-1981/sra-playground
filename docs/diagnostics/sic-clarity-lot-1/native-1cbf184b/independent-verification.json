@@ -1,0 +1,47 @@
+{
+  "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "checks": [
+    {
+      "code": "G50T",
+      "levels": 7,
+      "actions": 301,
+      "verifiedNativeLocations": 903,
+      "baselineReceiptSha256": "fc0162b4546dbebb4951e14e3efa6b03edaebc251e38cc6d23fd14335085122c",
+      "trace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "eventTrace": "e9a606e9e75001c9bd25793436c602304575980e79b0d6f8f2a233fde0dd2945",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 903
+    },
+    {
+      "code": "GIGO",
+      "levels": 6,
+      "actions": 70,
+      "verifiedNativeLocations": 210,
+      "baselineReceiptSha256": "70feba092f4f69c60969edd4044ea385293e7a4f4e889e8b24c0613ac0900ea7",
+      "trace": "7e2a8b61573d7cab9b0aaa41bf8d2dc815c5ad194f672221f6ba4fd1fb7d58c3",
+      "eventTrace": "341261180f3e789cc60e8361933fdf601134dcba6675248db469e188c00fdbe8",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 210
+    },
+    {
+      "code": "HOLE",
+      "levels": 6,
+      "actions": 78,
+      "verifiedNativeLocations": 234,
+      "baselineReceiptSha256": "209a0b5d4e0ac1d7fc155ed5c67d59dc6e643fa97372ca955e4f0ba1258d4616",
+      "trace": "f243570d5075a0824ceb6586edcdcefa8690a9ac50a199cff3add98642185902",
+      "eventTrace": "c2500c8397b8532e9085018bb1cf7462b4c11414ebe24b05e0873427b77463e4",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 234
+    }
+  ],
+  "verified": true,
+  "editorialApproval": false
+}

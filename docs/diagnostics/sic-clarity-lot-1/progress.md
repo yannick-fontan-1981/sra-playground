@@ -10,11 +10,11 @@ Branche `codex/sic-clarity-lot-1`, tête de départ vérifiée `1cbf184b1993db96
 | 04 | `17ead5ea26d49f15c37a1e45d2ae9bf143feacda` | [48473060324](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48473060324) | EVAS 86, FITE 64, FUIT 190. 18 niveaux, 340 actions. TypeScript et 120 tests réussis. |
 | 05 | `1cbf184b1993db969491a811fd242a7ecadd962f` | [48474411488](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48474411488) | G50T 301, GIGO 70, HOLE 78. 19 niveaux, 449 actions. TypeScript et 122 tests réussis. |
 
-Les deux ZIP correspondent aux empreintes GitHub. Le contrôle indépendant de 04 et 05 compare les 37 préfixes, les budgets, les six traces publiques et les six traces d’événements aux fichiers F. Zéro reset ou undo. Les 2 367 références aux lignes de détail, d’exécution et de retour sont vérifiées aux offsets indiqués. Aucun rejeu nécessaire. Les 2 367 champs restent en attente éditoriale à ce stade.
+Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/artifact-index.json) identifient les preuves, les archives et les journaux. Les deux ZIP correspondent aux empreintes GitHub. Le contrôle indépendant de 04 et 05 compare les 37 préfixes, les budgets, les six traces publiques et les six traces d’événements aux fichiers F. Zéro reset ou undo. Les 2 367 références aux lignes de détail, d’exécution et de retour sont vérifiées aux offsets indiqués. Aucun rejeu nécessaire. Les 2 367 champs restent en attente éditoriale à ce stade.
 
-**Série 06 demandée** par `series-06-isos-keyd-sb26-facets-inventory-slots`. Le SHA du commit de la demande sera vérifié dans le manifeste. Les reçus F, leurs empreintes, les notes et les 20 préfixes ont été relus. F compte 33, 153 et 124 actions. Les 18 tests locaux des trois producteurs réussissent.
+**Série 06 demandée** par `series-06-isos-keyd-sb26-facets-inventory-slots`. Source demandée `73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817`, [run 48550003121](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550003121) en cours. Les reçus F, leurs empreintes, les notes et les 20 préfixes ont été relus. F compte 33, 153 et 124 actions. Les 18 tests locaux des trois producteurs réussissent.
 
-**Prochaine action exacte** — Conserver les preuves 04 et 05, finaliser les trois catalogues 03 dans le viewer du lot et vérifier le run 06 avant tout autre lancement. Lire ISOS A1→A2 et A33, KEYD de A1 à la prise puis A153, SB26 A86 et A124 dans leurs niveaux. Les anciennes consignes de reprise ci-dessous sont historiques.
+**Prochaine action exacte** — Finaliser les trois catalogues 03 dans le viewer du lot et vérifier le run 06 avant tout autre lancement. Lire ISOS A1→A2 et A33, KEYD de A1 à la prise puis A153, SB26 A86 et A124 dans leurs niveaux. Les anciennes consignes de reprise ci-dessous sont historiques.
 
 <details>
 <summary>Historique des séries 01 à 05 avant la reprise</summary>

@@ -1,0 +1,118 @@
+{
+  "game": "FUIT",
+  "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "officialLevels": 6,
+  "actions": 190,
+  "trace": "09f84326619a118550f6deca315697fdae7aa11ed64998dfb9d162c4cd9c99ab",
+  "expectedTrace": "09f84326619a118550f6deca315697fdae7aa11ed64998dfb9d162c4cd9c99ab",
+  "sameTrace": true,
+  "sameLevelCounts": true,
+  "sameActionCounts": true,
+  "reason": "target_levels_completed",
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 48,
+      "prefixHash": "024f524e1ff75538451186ea6f347e475892376b4eea9c821e68219d2173623f",
+      "expectedActions": 48,
+      "expectedPrefixHash": "024f524e1ff75538451186ea6f347e475892376b4eea9c821e68219d2173623f",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 6759,
+      "budget": {
+        "actions": 58,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=1; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 18,
+      "prefixHash": "e1f5f5d9b098f8b573199ee98a1bf1a4c69905613a7ef3d4ada250104b9b0388",
+      "expectedActions": 18,
+      "expectedPrefixHash": "e1f5f5d9b098f8b573199ee98a1bf1a4c69905613a7ef3d4ada250104b9b0388",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 3706,
+      "budget": {
+        "actions": 23,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=2; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 25,
+      "prefixHash": "8268f6ff92ec913fed58bc010b483c63c2871fcaeaf10f5274135a4829326c55",
+      "expectedActions": 25,
+      "expectedPrefixHash": "8268f6ff92ec913fed58bc010b483c63c2871fcaeaf10f5274135a4829326c55",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 6135,
+      "budget": {
+        "actions": 30,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=3; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 47,
+      "prefixHash": "a97dde4d9f39b9537add52b6de8199300ad6e63bb3e2b5677baa7edaec5b5655",
+      "expectedActions": 47,
+      "expectedPrefixHash": "a97dde4d9f39b9537add52b6de8199300ad6e63bb3e2b5677baa7edaec5b5655",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 12859,
+      "budget": {
+        "actions": 57,
+        "activeTimeMs": 28000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=4; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 26,
+      "prefixHash": "b33079dcb9794d9bfd268aba9c5aeecf2bad25bff74690c001fbe6356168436e",
+      "expectedActions": 26,
+      "expectedPrefixHash": "b33079dcb9794d9bfd268aba9c5aeecf2bad25bff74690c001fbe6356168436e",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 6828,
+      "budget": {
+        "actions": 32,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=5; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 26,
+      "prefixHash": "09f84326619a118550f6deca315697fdae7aa11ed64998dfb9d162c4cd9c99ab",
+      "expectedActions": 26,
+      "expectedPrefixHash": "09f84326619a118550f6deca315697fdae7aa11ed64998dfb9d162c4cd9c99ab",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 3652,
+      "budget": {
+        "actions": 32,
+        "activeTimeMs": 9000,
+        "source": "docs/architecture/sic-v8-validation.md :: FUIT niveau 6, compter l'autre sprite parmi les obstacles à la retraite",
+        "timeBasis": "measured"
+      }
+    }
+  ],
+  "verified": true
+}

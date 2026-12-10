@@ -1,0 +1,35 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-manifest.v1",
+  "games": [
+    {
+      "code": "G50T",
+      "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "routeVerified": true,
+      "levels": 7,
+      "actions": 301,
+      "operations": 301,
+      "recoveries": 0,
+      "fields": 903
+    },
+    {
+      "code": "GIGO",
+      "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 70,
+      "operations": 70,
+      "recoveries": 0,
+      "fields": 210
+    },
+    {
+      "code": "HOLE",
+      "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 78,
+      "operations": 78,
+      "recoveries": 0,
+      "fields": 234
+    }
+  ]
+}
