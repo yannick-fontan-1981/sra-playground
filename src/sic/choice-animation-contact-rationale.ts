@@ -76,7 +76,10 @@ export function animationContactChoiceRationale(facts: AnimationContactChoiceFac
   return choiceRationale('animation_contact.' + facts.strategy, why, { ...facts }, evidence, {
     goal: check(action('reach', { subject: noun('piece', { modifier: 'moving' }),
       object: facts.peer ? piece(facts.peer, 'stationary') : noun('piece', { modifier: 'other' }) })),
-    expected: facts.strategy === 'refine_transient_path'
+    expected: facts.strategy === 'observe_transient_motion'
+      ? sentences(check(action('move', { subject: noun('piece', { article: 'a' }),
+        destination: { preposition: 'during', term: noun('animation') } })), followMotion(facts.source, facts.peer))
+      : facts.strategy === 'refine_transient_path'
       ? sentences(followMotion(facts.source, facts.peer),
         action('compare', { object: noun('length', { of: noun('route', { modifier: 'returned' }) }),
           destination: { preposition: 'with', term: noun('length', { of: noun('route', { modifier: 'earlier' }) }) } }))
@@ -95,7 +98,8 @@ function deferredProjection(choice: RegulatedChoice, target: Term): Clause[] {
     action('predict', { subject: measuredModel(), object: noun('contact', { with: target }), location: setting(choice.count) }),
     action('find', { subject: measuredModel(), object: noun('contact', { with: target }),
       location: setting(deferred.lowerSetting), negative: true }),
-    action('need', { subject: noun('prediction', { modifier: 'current' }), object: noun('support', { modifier: 'confirmed' }) }),
+    action('require', { subject: noun('test', { of: noun('contact') }),
+      object: noun('contact', { modifier: 'predicted', location: noun('setting', { modifier: 'both', plural: true }) }) }),
   ];
   return [
     action('test', { subject: such('SIC'), object: input(6, deferred.point), location: setting(choice.count), tense: 'past' }),
@@ -133,12 +137,16 @@ export function regulatedContactRationaleFromFacts(choice: RegulatedContactChoic
     action('complete', { subject: input(6, previousFailedAim.point), object: noun('level'), negative: true, tense: 'past',
       location: setting(choice.count) }),
   ] : [];
+  const previousMotion = previousAim ? [
+    action('show', { subject: noun('animation', { modifier: 'earlier' }), object: noun('motion'), tense: 'past',
+      destination: { preposition: 'after', term: input(6, previousAim.point) }, location: setting(choice.count) }),
+    action('remain', { subject: noun('contact', { with: target }), state: 'unconfirmed' }),
+  ] : [];
   const bothStill = action('stay', { subject: pair(piece(choice.source), piece(choice.peer)), manner: 'in place' });
   const expectedGauge = sentences(
     choice.expectedSign === 1
       ? check(relate('while',
-        action('increase', { subject: fill, origin: count('pixel', choice.count),
-          ...(adjustment && adjustment.delta > 0 ? { destination: { preposition: 'to' as const, term: count('pixel', choice.count + adjustment.delta) } } : {}) }),
+        action('increase', { subject: fill, origin: count('pixel', choice.count) }),
         bothStill))
       : sentences(action('compare', { object: noun('fill', { modifier: 'initial' }),
         destination: { preposition: 'with', term: noun('fill', { modifier: 'returned' }) }, location: gauge }), check(bothStill)),
@@ -168,7 +176,8 @@ export function regulatedContactRationaleFromFacts(choice: RegulatedContactChoic
       break;
     case 'raise_trajectory_clearance':
       if (!adjustment || adjustment.delta <= 0) return;
-      why = sentences(...deferredProjection(choice, target), ...(!choice.deferredAim ? [currentFill] : []), ...priorIncrease, prepareHigher);
+      why = sentences(...previousMotion, ...deferredProjection(choice, target),
+        ...(!choice.deferredAim && !previousAim ? [currentFill] : []), ...priorIncrease, prepareHigher);
       break;
     case 'test_regulated_contact':
       if (!choice.projected) return;
@@ -177,7 +186,8 @@ export function regulatedContactRationaleFromFacts(choice: RegulatedContactChoic
     case 'verify_relocated_source':
       if (!choice.projected || !choice.sourceCandidate) return;
       why = sentences(
-        action('leave', { subject: noun('layout', { modifier: 'current' }), object: noun('source', { of: noun('motion') }), state: 'unconfirmed' }),
+        action('leave', { subject: noun('layout', { modifier: 'current' }), object: noun('source', { of: noun('motion') }), state: 'unconfirmed',
+          destination: { preposition: 'among', term: noun('piece', { modifier: 'candidate', plural: true }) } }),
         currentFill, action('test', { subject: selected, object: noun('motion'), origin: pixel(center(choice.source)),
           destination: { preposition: 'toward', term: target }, purpose: action('verify', { object: noun('source', { modifier: 'selected' }) }) }));
       expected = sentences(check(action('begin', { subject: noun('motion'), origin: pixel(center(choice.source)) })), expected);

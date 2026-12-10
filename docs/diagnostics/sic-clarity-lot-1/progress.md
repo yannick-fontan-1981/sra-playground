@@ -1,34 +1,40 @@
 # SIC clarity — lot 1 — point de reprise
 
-## État sauvegardé
+## État vérifié et source
 
-Validation de `f8a2d8497f18411e0ddcaf392e4929759abc5a15`, run [48466261560](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466261560) : TypeScript réussi ; 65/66 tests réussis. Le seul échec est une assertion GORI qui omettait l'article dans « showed the motion ». Le producteur n'est pas modifié ; la regexp est corrigée dans le commit suivant. Aucun jeu natif n'a été lancé par ce run. Lire le nouveau run avant toute autre relance.
+Branche `codex/sic-clarity-lot-1`, issue de `main` `966661d1a2537918c5bb9be20f980efafdabd2ef` (PR #318). Aucun rapprochement sur main ni publication.
 
-Producteur KLOT et inventaire sauvegardés : `a4b04c58bcd67a56ed9413f0be5b65265a28c10e`. La série suivante réunit les producteurs KLOT/GORI, les tests, l'extracteur, le viewer séparé et une demande Actions ciblée KLOT/GORI/REGN. Aucun texte n'est encore admis ; la requête de rejeu déclenche seulement les validations ciblées. Le SHA exécuté est celui du commit contenant cette demande et figure dans l'artefact. Lire le résultat du run existant avant toute relance.
+Dernière source native vérifiée : **`475de557a0086129a9bf0c3bd9283dd24c66c830`**, [run 48466663429](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466663429). TypeScript et 66 tests réussis. Un seul worker, trois parcours consécutifs depuis L1, budgets F inchangés.
 
-Dernier point de reprise déjà poussé : `ea80cd6c222e0f4586f298737b35547cd61721df`. La sauvegarde suivante ajoute le producteur KLOT, ses contre-exemples et l'inventaire F des 18 jeux restants. Sources et tests sont préparés ; leur exécution reste ouverte. Voir [revue source](series-01-source-review.md) et [inventaire](remainder-inventory.md).
+| Jeu | Niveaux | Actions | Préfixes publics identiques à F | Why composés absents |
+| --- | ---: | ---: | --- | ---: |
+| KLOT | 6/6 | 100 | oui, chaque niveau et parcours entier | 0 |
+| GORI | 6/6 | 46 | oui, chaque niveau et parcours entier | 0 |
+| REGN | 6/6 | 132 | oui, chaque niveau et parcours entier | 2 |
 
-- Branche : `codex/sic-clarity-lot-1`.
-- Base vérifiée : `main` `966661d1a2537918c5bb9be20f980efafdabd2ef`, PR #318 intégrée.
-- Périmètre : KLOT, GORI, REGN en priorité ; puis CD82, DC22, ETAG, EVAS, FITE, FUIT, G50T, GIGO, HOLE, ISOS, KEYD, SB26, SP80, SS03, SS04, SWCH, THER, TU93.
-- Dernière preuve native des trois priorités relue : F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`. Les reçus indiquent KLOT 100 actions / 100 Why absents, GORI 46 / 32, REGN 132 / 2 ; total 134. Ce ne sont pas des mesures sur la branche de lot.
-- Aucun rejeu du lot, aucune nouvelle admission et aucune nouvelle note à ce point. Les notes historiques restent liées à leur source et à leur périmètre par échantillons.
-- Le runtime local est passé hors ligne pendant la préparation, avant les modifications. Les acquisitions et sauvegardes continuent par GitHub. Les contrôles natifs doivent être exécutés sur un SHA propre avant tout verdict de correction.
+Les 132 anciens Why absents de KLOT/GORI disposent maintenant d'un candidat ; cela ne constitue pas une admission. Les 134 absences initiales appartiennent à F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`. Aucun nouveau score global n'est attribué.
 
-## Premiers défauts reliés à leur producteur
+Les reçus, faits avant commande, retours, comparaisons exactes et contrôles sont conservés sous `native-475de557/`. Les journaux complets sont dans l'artefact lié depuis `artifact-index.json`, dont le SHA-256 a été vérifié. La revue des 834 champs des trois parcours reste indépendante de la réussite des parcours.
 
-- KLOT : `src/sic/move-masked-pieces.ts` possède le choix, les positions prédites et la route complète, mais n'attache pas de `choiceRationale`. Le texte hérité explique parfois que le geste dégage la suite sans identifier la pièce ou l'espace qui sera réutilisé. Composer les phrases depuis ces faits, avant la commande ; conserver le texte hérité pour comparaison.
-- GORI : `src/sic/animation-contact.ts` possède jauge, cible, visée, obstacles et portails évités, mais n'attache pas les Why/Check correspondants. Nouveau producteur propre à cette famille en préparation.
-- REGN : A45 L4 expose un score brut au lieu du contact préparé ; A132 L6 compare deux nombres d'essais sans nommer les commandes. Les deux Why absents sont A83/A84 L5 (`sic_recheck_directional_controls`). Ces points touchent des producteurs communs : consigner les cas et tests pour l'intégration commune.
+## Série 02 : défauts trouvés dans la lecture et corrections propres
 
-## Discipline de validation
+- KLOT : le candidat A1 L1 nomme l'espace libéré et la pièce qui l'utilisera, mais perd le but final de l'hérité. Le producteur rattache désormais chaque suite préparée à l'insertion du contour complet de la pièce cible dans l'ouverture, avec le nombre de mouvements restants. Faits : cible, masque, ouverture, route et positions retenus avant la commande. Exemple natif avant correction : `native-475de557/KLOT-source-proof.json.gz`, A1 ; la nouvelle phrase attend son propre rejeu.
+- GORI : A5 attendait abusivement une hausse de 25 à 28 pixels ; le retour réel est 27. Le garde natif n'utilise que le signe positif. Check vérifie désormais une hausse depuis la valeur courante, tandis que Why conserve la hausse antérieure réellement mesurée. A6/A12 expliquent les deux réglages requis par la projection ; A23 conserve l'essai animé antérieur ; A1 commence par chercher la présence d'un mouvement ; A13 garde l'ambiguïté entre pièces candidates.
+- REGN : les producteurs concernés sont communs ; aucune modification propre à ce jeu. A83/A84 restent sans Why candidat. Son reçu 475 est réutilisé.
 
-Chaque Why, Check et Observed est comparé séparément à l'anglais hérité de la même action. Le blanc nécessite un texte exact relu, plus clair, fidèle, relié à des faits retenus avant le choix et aux retours réellement observés. Aucun blanc n'est accordé par réussite du jeu, identité de forme AST ou propagation entre champs.
+Les deux producteurs et leurs tests sont sauvegardés avec la demande `priority-series-02-goal-and-gauge-check`. Le SHA à évaluer est celui du commit contenant cette demande. Ne pas lui attribuer les preuves natives de 475.
 
-Après une modification de producteur : figer le SHA, lancer depuis L1 avec un seul worker, garder les jeux en série, comparer les préfixes de commandes/retours et les limites aux reçus F. Les journaux complets restent en artefacts. Les changements de grammaire/rendu/producteurs communs sont des demandes d'intégration documentées.
+## Défauts communs à rapprocher
 
-## Prochaine action exacte
+`common-integration-gori-regn.md` et les catalogues de revue détaillent les faits et tests proposés. La lecture a également trouvé des noms de couleurs ambigus dans KLOT (palette 6 mauve appelée gray, palette 9 bleue appelée cyan alors que la vraie cyan 10 coexiste), la perte d'une insertion partielle dans Observed, des coordonnées REGN de transfert mal converties, et l'assimilation GORI d'une absence de confirmation à une contradiction. Les champs concernés restent orange ; aucun producteur commun n'est modifié dans le lot.
 
-Achever les deux producteurs locaux KLOT/GORI et leurs tests, sauvegarder les sources sur cette branche, puis lancer les trois rejeux ciblés KLOT,GORI,REGN sur le SHA figé. Extraire les trois champs de chaque action, relire chaque niveau dans l'ordre, enregistrer les refus autant que les admissions et ouvrir les actions de préparation dans le viewer du lot. Ensuite seulement poursuivre la petite série CD82, DC22, ETAG.
+## Périmètre restant et prochaine action exacte
 
-Main, la campagne complète et le Site attendent le rapprochement des cinq lots.
+1. Lire le run déclenché par `priority-series-02-goal-and-gauge-check` avant toute relance ; vérifier KLOT/GORI depuis L1 et tous leurs préfixes contre F.
+2. Achever les catalogues exacts Why/Check/Observed pour KLOT, GORI, REGN, avec preuves avant/après et verdicts séparés ; reporter seulement le périmètre effectivement relu dans les notes.
+3. Installer les preuves et catalogues dans le viewer du lot, ouvrir les actions décisives et vérifier leurs images, liens et la continuité de lecture par niveau.
+4. Passer à CD82, DC22, ETAG à partir de l'inventaire et des reçus déjà relus, puis EVAS, FITE, FUIT, G50T, GIGO, HOLE, ISOS, KEYD, SB26, SP80, SS03, SS04, SWCH, THER, TU93 par petites séries. Les 54 actions historiques de l'inventaire sont des échantillons, pas une revue intégrale des 18 jeux.
+
+## Règle d'admission
+
+Chaque canal est comparé à l'hérité sur la même action. Il faut un texte exact plus clair, fidèle et traçable pour l'admettre. Une réussite du jeu, une forme AST similaire ou l'approbation d'un autre canal ne suffit pas. Les textes en attente ou moins précis restent orange. Les notes F restent liées à F jusqu'à une nouvelle revue explicitement bornée.

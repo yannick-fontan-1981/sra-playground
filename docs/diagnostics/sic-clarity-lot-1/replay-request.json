@@ -1,13 +1,12 @@
 {
   "schema": "sic.clarity-lot-1-request.v1",
-  "requestId": "priority-series-01-test-article-fix",
+  "requestId": "priority-series-02-goal-and-gauge-check",
   "branch": "codex/sic-clarity-lot-1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
     "KLOT",
-    "GORI",
-    "REGN"
+    "GORI"
   ],
   "references": {
     "path": "docs/architecture/sic-replay-reference-levels-20261126.json",
@@ -18,13 +17,13 @@
     "tests/sic-choice-animation-contact-rationale.test.ts",
     "tests/v6-selected-rigid-native.test.ts"
   ],
-  "scope": "Priority three only. Exact pushed commit, one worker, serial L1-to-completion replays. Compare all level budgets, action counts and public-return prefix hashes to retained F receipts. No full campaign, integration, publication, rating update or automatic editorial admission.",
+  "scope": "Modified KLOT/GORI only. REGN is unchanged and retains its verified 475de557 receipt. Exact pushed source, one worker, serial L1-to-completion. No full campaign or publication; no automatic admission.",
   "nextAction": "Read the complete retained actions in order and review Why, Check and Observed separately against the inherited phrase; keep every pending or weaker channel orange.",
   "printChronologicalReading": true,
   "previousRun": {
-    "id": 48466261560,
-    "sourceSha": "f8a2d8497f18411e0ddcaf392e4929759abc5a15",
-    "nativeStarted": false,
-    "reason": "Correct one test article; no native replay has yet run."
+    "id": 48466663429,
+    "sourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+    "nativeStarted": true,
+    "result": "18/18 levels, 278 actions, all F public trajectory prefixes identical. Replay only KLOT/GORI after human review found producer defects."
   }
 }

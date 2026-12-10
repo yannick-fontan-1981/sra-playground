@@ -57,8 +57,13 @@ export function maskedPiecesChoice(facts: MaskedPiecesChoice, evidence: readonly
     if (needed) dependency = { pieceIndex: index, routeStep: later + 1, cell: needed, projected: positions[index]! };
   }
   const remaining = route.length - stepIndex;
-  const routeCount = action('have', { subject: noun('route', { modifier: 'planned' }),
-    object: count('move', remaining, undefined, 'remaining') });
+  const routeCount = targetIndex < 0
+    ? action('have', { subject: noun('route', { modifier: 'planned' }),
+      object: count('move', remaining, undefined, 'remaining') })
+    : action('fit', { subject: noun('route', { modifier: 'planned' }),
+      object: noun('outline', { modifier: 'complete', of: pieceAt(targetIndex) }),
+      destination: { preposition: 'into', term: opening },
+      extent: count('move', remaining, undefined, 'remaining'), tense: 'may' });
   const preparation: Clause = dependency
     ? action('need', { subject: noun('move', { modifier: 'later', of: pieceAt(dependency.pieceIndex) }),
       object: noun('space', { location: cell(dependency.cell) }) })

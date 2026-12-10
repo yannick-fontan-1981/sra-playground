@@ -48,6 +48,7 @@ test('selection announces what the following move prepares without claiming that
   assert.match(renderSentence(value.expected!), /check whether the directional test moves the piece at row 2, column 2/i);
   assert.match(renderSentence(value.clause), /but the piece at row 2, column 2 occupies this space/);
   assert.match(renderSentence(value.clause), /prepare the next move to row 2, column 3 to free this space/);
+  assert.match(renderSentence(value.clause), /planned route may fit the complete outline of the piece at row 1, column 1 into the marked opening at row 5, column 4 over 3 remaining moves/);
   assert.match(renderSentence(value.expected!), /receiver remains unconfirmed if all pieces stay in place/i);
   assert.deepEqual(value.facts.before, scene.bodies.map(body => body.position));
 });

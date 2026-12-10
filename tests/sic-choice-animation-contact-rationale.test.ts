@@ -43,7 +43,7 @@ test('the first aim explains its unmeasured purpose and preserves the unique pai
   const why = resolutionSentence(candidate.clause, [], captured)!;
   assert.match(why, /unique pair of 2 similar pieces.*gap under.*pixel \(11, 3\)/);
   assert.match(why, /Test Click at pixel \(11, 3\).*check whether a piece moves through the gap/);
-  assert.match(resolutionSentence(candidate.expected, [], captured)!, /animation.*initial position.*final position/);
+  assert.match(resolutionSentence(candidate.expected, [], captured)!, /^Check whether a piece moves during the animation\. Follow.*initial position.*final position/);
   assert.equal(animationContactChoiceRationale({ ...facts, invitationPair: undefined }, [ref(20)]), undefined);
 });
 
@@ -66,10 +66,43 @@ test('a gauge command prepares a supported future contact instead of claiming im
   assert.match(composed.why, /does not find a supported route.*29 pixels/);
   assert.match(composed.why, /Right increased the gauge.*by 2 pixels/);
   assert.match(composed.why, /prepare a higher setting for a new test of the contact/);
-  assert.match(composed.check, /increases from 29 pixels to 31 pixels while.*stay in place/);
+  assert.match(composed.check, /increases from 29 pixels while.*stay in place/);
+  assert.doesNotMatch(composed.check, /to 31 pixels/,
+    'The native guard tests a positive delta, not repetition of the last measured magnitude');
   assert.doesNotMatch(composed.why, /completed|confirmed contact|reached the stationary piece/);
   assert.equal(regulatedContactChoiceRationale(choice('raise_trajectory_clearance'), witness({ controls: {} }), context, evidence), undefined,
     'The producer cannot claim an acquired increase without its selected control witness');
+  const otherDelta = regulatedContactChoiceRationale(choice('raise_trajectory_clearance',
+    { deferredAim: { kind: 'no_contact' } }), witness({ controls: { ACTION4: { delta: 3, evidence: ref(18) } } }), context, evidence)!;
+  assert.match(text(otherDelta).why, /by 3 pixels/);
+  assert.deepEqual(otherDelta.expected, candidate!.expected,
+    'A changed earlier delta changes its evidence sentence, never the sign-only return check');
+});
+
+test('a contact predicted only at the current setting explains the unmet lower-setting requirement', () => {
+  const candidate = regulatedContactChoiceRationale(choice('raise_trajectory_clearance',
+    { count: 27, deferredAim: { kind: 'unstable', lowerSetting: 25 } }), witness(), context, evidence)!;
+  const composed = text(candidate);
+  assert.match(composed.why, /predicts the contact.*setting of 27 pixels/);
+  assert.match(composed.why, /does not find the contact.*setting of 25 pixels/);
+  assert.match(composed.why, /test of the contact requires the predicted contact at both settings/);
+  assert.match(composed.why, /prepare a higher setting/);
+  assert.doesNotMatch(composed.why, /confirmed support|verified contact/,
+    'The selector requires two model projections; neither is an observed contact');
+});
+
+test('raising the setting retains the preceding animated aim and its unverified contact', () => {
+  const prior = { epoch: 2, ref: ref(19), aim: { count: 29, point: [19, 23] as const } };
+  const candidate = regulatedContactChoiceRationale(choice('raise_trajectory_clearance',
+    { deferredAim: { kind: 'no_contact' } }), witness({ animatedTrial: prior }), context, evidence)!;
+  const composed = text(candidate);
+  assert.match(composed.why, /earlier animation showed the motion after Click at pixel \(20, 24\) at the setting of 29 pixels/);
+  assert.match(composed.why, /contact with the stationary piece.*remains unconfirmed/);
+  assert.ok(candidate.evidence.includes(ref(19)));
+  const laterSetting = regulatedContactChoiceRationale(choice('raise_trajectory_clearance',
+    { count: 31, deferredAim: { kind: 'no_contact' } }), witness({ animatedTrial: prior }), context, evidence)!;
+  assert.doesNotMatch(text(laterSetting).why, /earlier animation|remains unconfirmed/,
+    'A preceding aim at another setting must not be presented as a trial of the current setting');
 });
 
 test('an unknown gauge input stays a measurement and keeps both pieces under observation', () => {
@@ -89,7 +122,9 @@ test('obstacle preparation distinguishes this gauge change from the later repeat
   assert.match(composed.why, /earlier route ended at the obstacle at pixel \(23, 31\)/);
   assert.match(composed.why, /model of the measured motion predicts.*Click at pixel \(12, 19\).*can clear.*setting of 31 pixels/);
   assert.match(composed.why, /uses Right to prepare the setting of 31 pixels before the next test of Click/);
-  assert.match(composed.check, /29 pixels to 31 pixels.*stay in place/);
+  assert.match(composed.check, /increases from 29 pixels while.*stay in place/);
+  assert.doesNotMatch(composed.check, /to 31 pixels/,
+    'The modeled next setting belongs in Why; the native return guard still requires only an increase');
   const changed = regulatedContactChoiceRationale(choice('prepare_obstacle_clearance', { impact }),
     witness({ controls: { ACTION4: { delta: 3, evidence: ref(18) } } }), context, evidence)!;
   assert.match(text(changed).why, /setting of 32 pixels/);
@@ -125,7 +160,7 @@ test('source ambiguity remains open until animation identifies which candidate b
   const candidate = regulatedContactChoiceRationale(choice('verify_relocated_source', { sourceCandidate: 'observed-candidate' }),
     witness(), context, evidence)!;
   const composed = text(candidate);
-  assert.match(composed.why, /current layout leaves the source of the motion unconfirmed/);
+  assert.match(composed.why, /current layout leaves the source of the motion unconfirmed among the candidate pieces/);
   assert.match(composed.why, /tests the motion from pixel \(5, 43\).*verify the selected source/);
   assert.match(composed.check, /Check whether the motion begins from pixel \(5, 43\)/);
   assert.doesNotMatch(composed.why, /source was confirmed|source is confirmed/);
