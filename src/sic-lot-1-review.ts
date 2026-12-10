@@ -2,6 +2,8 @@ import './styles.css';
 import './sra-agent.css';
 import './sic-g-review.css';
 import { renderResolutionSummary } from './sic/panel.ts';
+import { addressedCommandLabel } from './sic/public-command-label.ts';
+import type { AgentAction } from './runtime/contracts.ts';
 import type { ResolutionLevel } from './sic/resolution-summary.ts';
 
 type Field = 'reason' | 'expectation' | 'result';
@@ -18,7 +20,7 @@ interface RetainedGame {
   readonly schema: 'sic.clarity-lot-1-viewer.v1'; readonly sourceSha: string; readonly code: string;
   readonly nativeReplay: false; readonly routeVerified: boolean; readonly palette: readonly string[];
   readonly totals: { readonly levels: number; readonly actions: number; readonly operations?: number; readonly recoveries?: number; readonly fields: number };
-  readonly levels: readonly ResolutionLevel[]; readonly actions: readonly ReviewAction[];
+  readonly levels: readonly ResolutionLevel[]; readonly actions: readonly (ReviewAction & { readonly command: AgentAction })[];
   readonly scope: string; readonly artifacts: Readonly<Record<string, string>>;
 }
 const fields: readonly Field[] = ['reason', 'expectation', 'result'];
@@ -28,12 +30,13 @@ const dataRoot = '/sic-lot-1-review/';
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = '<main class="g-review-wrap"><header class="g-review-header"><a class="brand" href="/">SRA Playground</a></header>'
   + '<section class="g-review-intro"><p class="eyebrow">Lot 1 · retained native sessions</p><h1>Read each choice in order</h1>'
-  + '<p>Compare the inherited explanation with the candidate, then inspect the board before and after the command.</p>'
-  + '<p class="g-review-scope">A pending candidate does not replace the inherited text. Opening this page does not run SIC.</p></section>'
+  + '<p>Read the reviewed text to follow each move, or compare both versions with the boards before and after the command.</p>'
+  + '<p class="g-review-scope">White marks an approved explanation. Orange marks the original wording. Opening this page does not run SIC.</p></section>'
   + '<form id="lot-form" class="g-review-navigation"><label>Game <select id="lot-game"></select></label>'
   + '<label>Action <input id="lot-action" type="number" min="1" step="1" required></label><button>Open action</button>'
   + '<button id="lot-previous" type="button">Previous</button><button id="lot-next" type="button">Next</button></form>'
   + '<p id="lot-status" role="status"></p><div class="g-review-modes"><button id="lot-comparison" type="button">Before / candidate</button>'
+  + '<button id="lot-reading" type="button">Read reviewed text</button>'
   + '<button id="lot-summary" type="button">Resolution Summary</button><a id="lot-link">Link to this action</a></div>'
   + '<section id="lot-content" class="g-review-comparison"></section>'
   + '<section id="lot-panel" class="sic-panel" hidden><div id="sic-summary-pane" data-summary-view="full"><div data-sic-summary-content></div></div></section>'
@@ -41,12 +44,15 @@ app.innerHTML = '<main class="g-review-wrap"><header class="g-review-header"><a 
 const el = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const select = el<HTMLSelectElement>('#lot-game'), input = el<HTMLInputElement>('#lot-action');
 const status = el<HTMLElement>('#lot-status'), content = el<HTMLElement>('#lot-content'), panel = el<HTMLElement>('#lot-panel');
-let active: RetainedGame | undefined, selected = 1, loading = 0;
+const query = new URL(location.href).searchParams;
+let active: RetainedGame | undefined, selected = 1, loading = 0, reading = query.get('view') === 'reading';
 const cache = new Map<string, Promise<RetainedGame>>();
 const paragraph = (value: string) => { const node = document.createElement('p'); node.textContent = value; return node; };
 function actionUrl(game: string, action: number): string {
   const url = new URL('/sic-lot-1-review.html', location.origin);
-  url.searchParams.set('game', game); url.searchParams.set('action', String(action)); return url.pathname + url.search;
+  url.searchParams.set('game', game); url.searchParams.set('action', String(action));
+  if (reading) url.searchParams.set('view', 'reading');
+  return url.pathname + url.search;
 }
 function link(label: string, href: string): HTMLAnchorElement {
   const node = document.createElement('a'); node.textContent = label; node.href = href; return node;
@@ -59,17 +65,26 @@ function board(rows: readonly (readonly number[])[], palette: readonly string[],
   rows.forEach((row, y) => row.forEach((color, x) => { ctx.fillStyle = palette[color] ?? '#777'; ctx.fillRect(x, y, 1, 1); }));
   caption.textContent = title + ' · pixel coordinates begin at the upper left'; box.append(canvas, caption); return box;
 }
-function compare(action: ReviewAction): void {
+function compare(action: RetainedGame['actions'][number]): void {
   content.replaceChildren();
-  const heading = document.createElement('h2'); heading.textContent = active!.code + ' · Level ' + action.level + ' · Action ' + action.sequence; content.append(heading);
+  const cmd = action.command;
+  const command = addressedCommandLabel('ACTION' + cmd.id + (cmd.id === 6 ? ':' + cmd.data.x + ',' + cmd.data.y : ''));
+  const heading = document.createElement('h2');
+  heading.textContent = active!.code + ' · Level ' + action.level + ' · Action ' + action.sequence + (command ? ' · ' + command : '');
+  content.append(heading);
   const showFields = (record: ReviewAction) => { for (const field of fields) {
     const value = record.fields[field], section = document.createElement('section'), title = document.createElement('h3');
     title.textContent = names[field]; section.append(title);
-    const inherited = paragraph('Prewritten explanation: ' + (value.legacy ?? 'No inherited explanation is available.'));
-    inherited.style.color = '#ffb56b'; section.append(inherited);
-    const candidate = paragraph('Candidate (' + value.verdict + '): ' + (value.candidate ?? 'No composed explanation is available.'));
-    candidate.style.color = value.verdict === 'approved' ? '#f5f5f5' : '#c3c6cf'; section.append(candidate);
-    if (value.reviewNotes) section.append(paragraph(value.reviewNotes));
+    const approved = value.verdict === 'approved' && !!value.candidate?.trim();
+    if (!reading || !approved) {
+      const inherited = paragraph('Prewritten explanation: ' + (value.legacy ?? 'No inherited explanation is available.'));
+      inherited.style.color = '#ffb56b'; section.append(inherited);
+    }
+    if (!reading || approved) {
+      const candidate = paragraph((reading ? '' : 'Candidate (' + value.verdict + '): ') + (value.candidate ?? 'No composed explanation is available.'));
+      candidate.style.color = approved ? '#f5f5f5' : '#c3c6cf'; section.append(candidate);
+    }
+    if (!reading && value.reviewNotes) section.append(paragraph(value.reviewNotes));
     content.append(section);
   } };
   showFields(action);
@@ -96,7 +111,13 @@ function compare(action: ReviewAction): void {
     recoveries: action.recoveries?.map(row => ({ operation: row.operation, occurrence: row.occurrence, facts: row.facts, evidence: row.evidence, locations: row.locations })) }, null, 2);
   details.style.whiteSpace = 'pre-wrap'; proof.append(details);
 }
-function showComparison(): void { panel.hidden = true; content.hidden = false; }
+function markView(mode: 'reading' | 'comparison' | 'summary'): void {
+  for (const name of ['reading', 'comparison', 'summary'])
+    el('#lot-' + name).setAttribute('aria-pressed', String(name === mode));
+}
+function showComparison(): void {
+  panel.hidden = true; content.hidden = false; markView(reading ? 'reading' : 'comparison');
+}
 const normalizedText = (value: string | null | undefined): string => (value ?? '').replace(/\s+/g, ' ').trim();
 function nativeFieldsMatchReview(): boolean {
   if (!active) return false;
@@ -121,7 +142,7 @@ function nativeFieldsMatchReview(): boolean {
 }
 function rejectUnreviewedNative(): void {
   showComparison();
-  status.textContent = 'The normal renderer admits a field without the same independently approved wording. The exact comparison and boards remain available below.';
+  status.textContent = 'Some fields in this summary page cannot be matched to reviewed text for the exact operation. Use the reviewed text or compare both versions below.';
 }
 function renderNative(): void {
   if (!active) return;
@@ -133,7 +154,7 @@ function renderNative(): void {
   renderResolutionSummary(panel, active.levels, active.palette, active.code, active.sourceSha);
   // The common renderer's gate cannot replace the exact lot-specific review.
   if (!nativeFieldsMatchReview()) { rejectUnreviewedNative(); return; }
-  content.hidden = true; panel.hidden = false;
+  content.hidden = true; panel.hidden = false; markView('summary');
   panel.querySelector<HTMLElement>('[data-sic-resolution-action="' + selected + '"]')?.scrollIntoView({ block: 'center' });
 }
 new MutationObserver(() => {
@@ -180,7 +201,7 @@ for (const code of allowed) { const option = document.createElement('option'); o
 el<HTMLFormElement>('#lot-form').addEventListener('submit', event => { event.preventDefault(); void loadGame(select.value, input.valueAsNumber); });
 el<HTMLButtonElement>('#lot-previous').addEventListener('click', () => navigate(selected - 1));
 el<HTMLButtonElement>('#lot-next').addEventListener('click', () => navigate(selected + 1));
-el<HTMLButtonElement>('#lot-comparison').addEventListener('click', showComparison);
+el<HTMLButtonElement>('#lot-comparison').addEventListener('click', () => { reading = false; navigate(selected); });
+el<HTMLButtonElement>('#lot-reading').addEventListener('click', () => { reading = true; navigate(selected); });
 el<HTMLButtonElement>('#lot-summary').addEventListener('click', renderNative);
-const query = new URL(location.href).searchParams;
 void loadGame(query.get('game')?.toUpperCase() ?? 'KLOT', Number(query.get('action') ?? 1));

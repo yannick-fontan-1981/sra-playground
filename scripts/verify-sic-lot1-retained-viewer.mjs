@@ -16,7 +16,8 @@ const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host
   { stdio: ['ignore', log, log] });
 const origin = 'http://127.0.0.1:5198';
 let browser;
-const report = { schema: 'sic.clarity-lot-1-browser-review.v1', viewerSha, nativeReplay: false, fields: 0, images: 0, actions: [], links: [], errors: [] };
+const report = { schema: 'sic.clarity-lot-1-browser-review.v1', viewerSha, nativeReplay: false, fields: 0, images: 0, actions: [], links: [], errors: [],
+  reading: { approved: 0, inherited: 0 } };
 const digest = value => createHash('sha256').update(value).digest('hex');
 try {
   for (let i = 0; ; i++) {
@@ -80,11 +81,37 @@ try {
       }
       const screenshot = game + '-A' + sequence + '.png';
       await page.screenshot({ path: join(output, screenshot), fullPage: true });
+      await page.locator('#lot-reading').click();
+      assert.equal(new URL(await page.locator('#lot-link').getAttribute('href'), origin).searchParams.get('view'), 'reading');
+      if (sequence === sequences[0]) {
+        await page.reload();
+        await page.waitForSelector('#lot-reading[aria-pressed="true"]');
+      }
+      const selected = await page.locator('#lot-content > section').evaluateAll(sections => sections.map(section => {
+        const lines = section.querySelectorAll('p');
+        return { name: section.querySelector('h3').textContent, count: lines.length,
+          text: lines[0].innerText, color: getComputedStyle(lines[0]).color };
+      }));
+      assert.equal(selected.length, expectedFields.length);
+      for (const [i, field] of expectedFields.entries()) {
+        const white = field.verdict === 'approved';
+        assert.deepEqual(selected[i], { name: ['Why', 'Check', 'Observed'][i % 3], count: 1,
+          text: white ? field.candidate : 'Prewritten explanation: ' + (field.legacy ?? 'No inherited explanation is available.'),
+          color: white ? 'rgb(245, 245, 245)' : 'rgb(255, 181, 107)' });
+        report.reading[white ? 'approved' : 'inherited']++;
+      }
+      if (sequence < data.totals.actions) {
+        await page.locator('#lot-next').click();
+        assert.equal(await page.locator('#lot-reading').getAttribute('aria-pressed'), 'true');
+        assert.equal(await page.locator('#lot-action').inputValue(), String(sequence + 1));
+        await page.locator('#lot-previous').click();
+      }
+      await page.locator('#lot-comparison').click();
       await page.locator('#lot-summary').click();
       const nativePanel = await page.locator('#lot-panel').isVisible();
       if (action.recoveries?.length) assert.equal(nativePanel, false, 'Unkeyed recovery fields stay in the exact comparison');
       if (nativePanel) assert.ok(await page.locator('[data-sic-resolution-action="' + sequence + '"]').count(), 'The selected action must exist in the normal summary');
-      else assert.match(await page.locator('#lot-status').textContent(), /normal renderer admits a field without/);
+      else assert.match(await page.locator('#lot-status').textContent(), /cannot be matched to reviewed text/);
       await page.locator('#lot-comparison').click();
       await page.locator('#lot-next').click();
       if (sequence < data.totals.actions) assert.equal(await page.locator('#lot-action').inputValue(), String(sequence + 1));
@@ -97,6 +124,7 @@ try {
     }
   }
   assert.deepEqual(report.errors, []);
+  assert.equal(report.reading.approved + report.reading.inherited, report.fields);
   report.verified = true;
 } catch (error) {
   report.verified = false; report.failure = error.stack || String(error); throw error;
