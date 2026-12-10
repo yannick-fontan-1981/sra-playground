@@ -3,14 +3,15 @@
 ## Point de reprise
 - Branche : `codex/sic-clarity-lot-2`.
 - Base imposée et vérifiée sur GitHub : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-- Stade : 6 jeux vérifiés, 41 niveaux et 990 actions conformes à F. Priorités : parcours corrigés sur046ec049, R11L3,5/5 et CATR3,3/5 après revue des deltas ; UPST3,0/5 sur5c, trois champs046 en cours de revue. AR25/BP35 : revues complètes874aeb06, notes3,0/5 et2,9/5. CATL : correction rejouée surdcbcd84b (6niveaux48actions conformes), delta éditorial en cours.
+- Stade : 6 jeux vérifiés, 41 niveaux et 990 actions conformes à F. Priorités : parcours corrigés sur046ec049, R11L3,5/5 et CATR3,3/5 après revue des deltas ; UPST3,0/5 sur5c, delta046 terminé (trois champs proposés pour admission). AR25/BP35 : revues complètes874aeb06, notes3,0/5 et2,9/5. CATL : correction rejouée surdcbcd84b (6niveaux48actions conformes), delta éditorial en cours.
 - Sources évaluées : priorités initiales `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`, complément natif `046ec049d8e29055889336e6fa86f8b0a376edd1` ; AR25/BP35/CATL `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`. Les notes F restent liées à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
 - Intégration main, campagne complète et publication : différées jusqu'au rapprochement des cinq lots, conformément à la demande.
 
 ## Prochaine action à cette tête
-1. Consulter le nouveau run demandé pour AR25 et BP35 seulement, depuis L1. Le run48475070372 surdcbcd84b a vérifié CATL mais s'est arrêté sur la frontière JSON retenue pour AR25 A91 et BP35 avant A117. Les deux contre-exemples natifs reproduisent l'erreur et passent avec les corrections de ce commit. Réutiliser CATL dcb sans le rejouer.
-2. Après succès, relire les deltas AR25/BP35 par rapport aux revues complètes874aeb06. Terminer les deltas UPST046 et CATLdcb avec leurs reçus existants.
-3. Intégrer COLM, puis demander CGWL/COLM/COMB/CONN en série de quatre. CGWL/COMB/CONN sont déjà préparés sur la branche ; CWSE/MEMO/SEQN sont préparés pour les séries suivantes, sans résultat natif crédité.
+1. Lire le résultat du run48475960666 figé sur127b6c07 (AR25/BP35 depuis L1, correctifs JSON). CATL dcbcd84b est déjà conforme et n'est pas rejoué.
+2. Lire ensuite le run demandé par ce commit pour CGWL/COLM/COMB/CONN,4jeux en série. Le groupe précédent finit avant ce rejeu grâce à la file de la branche. Après succès, comparer intégralement les textes aux formulations héritées et regarder les preuves des moments décisifs. Les sources sont distinctes ; ne pas transférer une note ni un résultat au SHA suivant.
+3. Finir le delta CATLdcb ; récupérer les deltas AR25/BP35 du run127 s'il passe. UPST046 est terminé,3champs modifiés et213inchangés attestés.
+4. Préparer DNOI/M0R0 puis demander CWSE/DNOI/LOGI/M0R0. CWSE etLOGI ont des corrections propres testées mais pas encore de nouvelle preuve native. MEMO etSEQN restent préparés pour leurs groupes ultérieurs.
 
 Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
 
@@ -172,3 +173,16 @@ Prochaine action exacte : lire le run du présent commit avant relance. Après s
 - Contre-exemples : vrai retour public AR25 A91 et frontière `retainNativeJson` ; reprise BP35 sans témoins, avec inversion seule/propagation seule et conservation des témoins existants. Échec reproduit avant,22tests AR25+R11L et18BP35 passent après. Typecheck ciblé BP35 réussi ; celui d'AR25 interrompu137 localement, typecheck complet du nouveau run requis.
 - Revue BP35 sur874 :397actions/1191comparaisons,12paires d'images, note2,9/5 ; propositions Why91,Check243,Observed0. Les corrections ultérieures ne sont pas créditées à cette note. Voir bp35-review.md et bp35-actions-review.json.gz.
 - Prochaine action exacte : lire le run au SHA de ce commit pour AR25/BP35 ; s'il passe, examiner uniquement leurs deltas et les preuves modifiées. Les journaux complets restent dans les artefacts.
+
+
+## Série3 préparée — CGWL/COLM/COMB/CONN
+
+Parent publié : `127b6c07d7823b3e7a0ab589dd573d70110dbf76`. Le SHA exact à rejouer est celui du présent commit, également écrit dans chaque reçu par le lanceur. Sources et comptes F attendus : CGWL6/167, COLM6/103, COMB6/90, CONN6/66, soit24niveaux426actions. Aucun de ces nouveaux parcours n'est encore crédité.
+
+- CGWL : libération finale distinguée d'une nouvelle traversée ; choix du passager lié aux couples appris ; référence du retour qui précède le reset ; hauteur de préparation, lieu du prochain contact et preuves physiques. Relecture des167triplets F effectuée avant le rejeu.
+- COLM : groupe coloré et colonne identifiés, préparation distinguée de la réception, ordre des couleurs, pose pendant l'animation et cellules avant effacement.17tests passent, typecheck ciblé réussi. Le comparateur moyen et les directions encore mal verbalisées restent des cas orange documentés pour l'intégration commune.
+- COMB : contrôle et couleur de la combinaison, position dans le cycle mesuré, réglages préservés, carte intermédiaire déjà vue distinguée de la cible. Dernier choix F :26/27cartes visitées,1reste.7tests passent.
+- CONN : cellules de la ligne et couleurs des deux joueurs, menace bloquée distinguée des autres menaces, réponse adverse sans inventer son emplacement.3tests passent, typecheck ciblé0erreur. Les34actions de familles communes restent sous leur revue propre.
+- Compléments préparés dans ce commit pour la série suivante : CWSE neuf contre-exemples (récepteur et délai du raccord, perte temporaire, comparaison de départs à suffixe fixé, cadrage physique) ; LOGI sept contre-exemples (configuration visée distincte du premier clic, score pondéré et coût, contrôle local séparé du terminal). Typage ciblé de ces fichiers0erreur. Pas de note nouvelle avant leur rejeu et leur lecture.
+
+UPST046 :72commandes,faits et cadres avant/après identiques ;213champs textuels inchangés. A28Check«reaches»→«can reach» ; A38/A39Why«smaller»→«other» puisque les tailles sont égales. Propositions cumulées Why50/72,Check59/72,Observed14/72. La note3,0/5 reste attachée à la revue complète5c. Voir upst-delta-046-review.md/json. Registre d'admission commun inchangé.

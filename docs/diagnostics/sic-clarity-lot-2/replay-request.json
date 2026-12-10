@@ -1,21 +1,21 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-2-retained-json-counterexamples",
+  "series": "series-3-cgwl-colm-comb-conn",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "AR25",
-    "BP35"
+    "CGWL",
+    "COLM",
+    "COMB",
+    "CONN"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
-  "reviewedSourceSha": "874aeb063c4f63bbbe7b9abf35fe207809b4cccb",
   "previousRun": {
-    "sourceSha": "dcbcd84b121e55a51857781de9980ca40c570c91",
-    "runId": 48475070372,
-    "conclusion": "partial_failure",
-    "reason": "CATL verified; AR25 A91 and BP35 entry L5 retained explicit-JSON failures reproduced and fixed without changing choices."
+    "sourceSha": "127b6c07d7823b3e7a0ab589dd573d70110dbf76",
+    "runId": 48475960666,
+    "conclusion": "in_progress_no_result_transferred"
   },
-  "notes": "Replay corrected producers after all 700 actions were read. AR25 observed selection and newly revealed targets plus physical proof; BP35 uncertainty, persistent witnesses, located route and stationary inversion checks; CATL consecutive color groups. No admission inferred.",
-  "revision": 3
+  "notes": "First modified-family replay for these four games. Full and per-level F trace gates; compare Why/Check/Observed independently after success. CWSE/LOGI prepared only. No registry admission.",
+  "revision": 1
 }

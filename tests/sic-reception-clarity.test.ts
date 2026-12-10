@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { receptionClarityChoice, exposureReceptionDisplay } from '../src/sic/choice-reception-clarity.ts';
 import type { ReceptionChoiceFacts } from '../src/sic/choice-delivery-rationales.ts';
-import type { ExposureBoard, ExposureState } from '../src/sic/coupled-exposure.ts';
+import type { ExposureBoard, ExposureState, ExposureScene } from '../src/sic/coupled-exposure.ts';
+import { receptionComparisonFocus } from '../src/sic/reception-clarity-focus.ts';
+import { observedSettledRegions } from '../src/sic/completion-evidence.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 
@@ -79,4 +81,42 @@ test('the color comparison is captured before the command and rejects a future s
   assert.match(renderSentence(raw.clause, palette), /from blue to red/);
   assert.equal(captureChoiceRationale({ ...raw, evidence: ['reception-review:epoch:6:revision:196:frame:ab196'] },
     { observationRef: ref, sequence: 194, level: 6, stepIndex: 0 }), undefined);
+});
+
+test('a temporary loss names its receiver and the delayed restoration site', () => {
+  const f: ReceptionChoiceFacts = { command: 'ACTION1', actor: [5, 5], kind: 'exposure', measured: true,
+    exposure: { filledBefore: 3, filledAfter: 2, total: 4, newMatches: [], lostMatches: [[5, 6]],
+      moved: [[5, 5]], recolored: [], restoresAll: true, next: { after: 2, matches: [[5, 6]] },
+      beforeFacing: 1, afterFacing: 1, beforeActor: [5, 5], afterActor: [5, 4] } };
+  const raw = receptionClarityChoice(f, [ref]);
+  const why = renderSentence(raw.clause, palette);
+  assert.match(why, /would remove the match at row 7, column 6 temporarily/);
+  assert.match(why, /should restore all 4 matches/);
+  assert.match(why, /match at row 7, column 6 after 2 additional commands/);
+  assert.match(why, /cursor at row 6, column 6 should reach row 5, column 6/);
+});
+
+test('first-step comparison retains the fixed later commands and the actual target location', () => {
+  const raw = receptionClarityChoice(finalFacts, [ref], { ...display,
+    startComparison: { misses: 12, tested: 12, commands: 1, targets: [[13, 3]] } });
+  const why = renderSentence(raw.clause, palette);
+  assert.match(why, /selected route should fill the receiver at row 4, column 14 after 1 command/);
+  assert.match(why, /12 other commands would leave a targeted receiver unmatched while the later commands stay unchanged/);
+  assert.doesNotMatch(why, /only possible|all routes|shortest/);
+});
+
+test('comparison proof includes a distant receiver, both piece sites and the orientation control', () => {
+  const scene: ExposureScene = { origin: [1, 1], size: [14, 10], pitch: 4, actor: [1, 1], actor_color: 11,
+    bodies: [{ pos: [2, 2], color: 9 }], slots: [{ pos: [12, 8], color: 8 }], walls: [],
+    dial: [{ point: [61, 55], vector: [6, 0], active: true }], layout: 'test' };
+  const before: ExposureState = { actor: 15, facing: 2, pieces: [{ cell: 30, color: 9 }] };
+  const after: ExposureState = { actor: 16, facing: 2, pieces: [{ cell: 31, color: 8 }] };
+  const focus = receptionComparisonFocus(scene, [before, after]);
+  const board = Array.from({ length: 64 }, () => Array(64).fill(0));
+  const proof = observedSettledRegions(board, board, focus);
+  assert.ok(proof);
+  assert.deepEqual(proof.bounds, [5, 5, 62, 56]);
+  assert.ok(focus.some(item => item.box[0] === 49 && item.box[1] === 33));
+  assert.ok(focus.some(item => item.box[0] === 9 && item.box[1] === 9));
+  assert.ok(focus.some(item => item.box[0] === 13 && item.box[1] === 9));
 });

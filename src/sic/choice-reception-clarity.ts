@@ -3,7 +3,7 @@ import type { ExposureBoard, ExposureState } from './coupled-exposure.ts';
 import { exposurePoint, exposureBearings } from './coupled-exposure.ts';
 import { receptionChoiceRationale, type ReceptionChoiceFacts } from './choice-delivery-rationales.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, color, count, input, noun, pair, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, check, color, count, input, noun, pair, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 
 type ColoredSite = { readonly pos: NativePoint; readonly color: number };
 export interface ReceptionDisplayFacts {
@@ -11,6 +11,7 @@ export interface ReceptionDisplayFacts {
   readonly expectedActor?: NativePoint;
   readonly expectedPiece?: ColoredSite;
   readonly changes?: readonly { readonly before: ColoredSite; readonly after: ColoredSite; readonly requiredColor?: number }[];
+  readonly startComparison?: { readonly misses: number; readonly tested: number; readonly commands: number; readonly targets: readonly NativePoint[] };
 }
 const at = ([x, y]: NativePoint) => site(x + 1, y + 1);
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
@@ -50,8 +51,32 @@ export function receptionClarityChoice(f: ReceptionChoiceFacts, evidence: readon
     const e = f.exposure;
     why.push(action('contain', { subject: count('receiver', e.filledBefore, e.total),
       object: noun('piece', { modifier: 'matching', plural: true }) }));
-    why.push(base.clause);
+    if (e.continuedFrom) why.push({ kind: 'link', relation: 'so',
+      lead: action('confirm', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: e.continuedFrom }),
+        object: noun('arrangement', { modifier: 'projected' }), tense: 'past' }),
+      follow: action('keep', { subject: { kind: 'such', value: 'SIC' }, object: noun('route', { modifier: 'selected' }) }) });
+    for (const pos of e.lostMatches) why.push(action('remove', { subject: noun('step', { modifier: 'projected' }),
+      object: noun('match', { location: at(pos) }), tense: 'would', ...(e.restoresAll ? { manner: 'temporarily' as const } : {}) }));
+    if (e.lostMatches.length && e.restoresAll) why.push(action('restore', { subject: noun('route', { modifier: 'retained' }),
+      object: count('match', e.total, e.total), tense: 'should' }));
+    for (const pos of e.newMatches) why.push(action('match', { subject: noun('piece', { location: at(pos) }),
+      object: pair(noun('position', { of: noun('receiver', { location: at(pos) }) }),
+        noun('color', { of: noun('receiver', { location: at(pos) }) })), tense: 'should' }));
+    if (e.next) why.push(action('produce', { subject: noun('route', { modifier: 'retained' }),
+      object: { kind: 'list', items: e.next.matches.map(pos => noun('match', { article: 'a', location: at(pos) })) },
+      destination: { preposition: 'after', term: count('command', e.next.after, undefined, 'additional') }, tense: 'should' }));
+    if (display.startComparison) {
+      const c = display.startComparison;
+      const targets: Term = { kind: 'list', items: c.targets.map(pos => noun('receiver', { location: at(pos) })) };
+      why.push(action('fill', { subject: noun('route', { modifier: 'selected' }), object: targets,
+        destination: { preposition: 'after', term: count('command', c.commands) }, tense: 'should' }),
+      { kind: 'link', relation: 'while', lead: action('leave', { subject: count('command', c.misses, undefined, 'other'),
+        object: noun('receiver', { article: 'a', modifier: 'targeted' }), tense: 'would', state: 'unmatched' }),
+        follow: action('stay', { subject: noun('command', { modifier: 'later', plural: true }), state: 'unchanged' }) });
+    }
     const cursor = noun('cursor', { location: at(e.beforeActor) });
+    if (!same(e.beforeActor, e.afterActor)) why.push(action('reach', { subject: cursor, object: at(e.afterActor), tense: 'should' }));
+    else if (e.beforeFacing !== e.afterFacing) why.push({ ...beamHeading(e.afterActor, exposureBearings[e.afterFacing]!), tense: 'should' });
     expected.push(check(same(e.beforeActor, e.afterActor) ? action('stay', { subject: cursor, manner: 'in place' })
       : action('reach', { subject: cursor, object: at(e.afterActor) })));
     const vector = exposureBearings[e.afterFacing];
@@ -98,6 +123,7 @@ export function receptionClarityChoice(f: ReceptionChoiceFacts, evidence: readon
     }
     const heading = f.dial?.vector ?? (f.kind === 'continue' ? f.direction : undefined);
     if (heading) expected.push(check(beamHeading(f.actor, heading)));
+    if (f.kind === 'dial') expected.push(check(action('stay', { subject: noun('cursor', { location: at(f.actor) }), manner: 'in place' })));
     const landing = display.expectedActor ?? (f.direction && ['route', 'trial'].includes(f.kind)
       ? [f.actor[0] + f.direction[0], f.actor[1] + f.direction[1]] as NativePoint : undefined);
     if (landing) {
