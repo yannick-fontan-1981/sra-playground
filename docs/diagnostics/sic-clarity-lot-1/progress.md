@@ -25,7 +25,9 @@ Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/arti
 
 383 champs admissibles sur 3 045, aucun triplet. Les catalogues portent sur la session exacte et restent propres au viewer du lot. CD82 A88 situe le geste qui prépare la marque orange, mais le résultat perd l’effet physique. DC22 A553 et A570 ont le même Why, admis uniquement après le déplacement conjoint constaté à A569. ETAG A131 garde le Check du pas immédiat. Le Why généralise à plusieurs précédents à partir d’un témoin comparable.
 
-**Prochaine action exacte** — Vérifier dans le navigateur les 15 actions demandées par `series-03-exact-fields` sur `e1545e657a9ec4716249ec9e7bef8017f582d6b2` (run 48550766163), puis poursuivre les lectures 04 à 06 à partir de leurs propres preuves. Les anciennes consignes de reprise ci-dessous sont historiques.
+**Contrôle navigateur 03 terminé.** Le [run 48550766163](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550766163) a vérifié le viewer `e1545e657a9ec4716249ec9e7bef8017f582d6b2` sans rejeu. 15 actions, 45 textes et couleurs, 30 images comparées pixel par pixel, 12 liens, 15 ouvertures du résumé. Les [captures et le rapport](viewer-e1545e65/artifact-index.json) ont été contrôlés. La comparaison montre les deux versions, l’héritage en orange et les seuls candidats admis en blanc.
+
+**Prochaine action exacte** — Terminer la lecture chronologique 04, 05 et 06, en particulier la prise d’obstacle annoncée comme capture (FUIT A174), les deux contacts enregistrés (G50T A301) et les hauteurs d’ISOS A2–3. Installer les catalogues contrôlés et vérifier leurs actions dans le navigateur, sans rejeu.
 
 <details>
 <summary>Historique des séries 01 à 05 avant la reprise</summary>
