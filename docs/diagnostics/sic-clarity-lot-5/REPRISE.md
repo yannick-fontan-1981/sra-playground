@@ -81,3 +81,10 @@ GRAV599f4c67 :6 niveaux/80 actions exactsF, nouveaux faits et cadrages à relire
 ## Reprises ciblées après les deux arrêts de contrôle
 
 La source `8c289c99fb7b31258f3e5cf169e4ba15d622db12` corrige le typage TRCP ; les 30 tests locaux TEQU/TR87/TRCP/export passent, avec le typage ciblé TRCP. Le run `48481924547` doit établir les parcours natifs depuis L1. Le présent changement corrige ensuite le nom du test GMAP et programme KATA/CASC/GMAP. Prochaine action : récupérer les deux résultats, relire seulement les textes et preuves modifiés face aux revues intégrales déjà acquises, puis rattacher chaque note au SHA effectivement rejoué.
+
+
+## Revues figées GRAV et ONDE sur 599f4c67
+
+GRAV : 80 actions / 240 champs, note 3,7/5 sur le composé actif ; 32 candidats Observed mesurés séparément. ONDE : 44 actions / 132 champs, note 3,4/5 sur le composé actif ; 17 des 21 candidats Observed passent, les quatre fins attendent la mention de leur image d’animation. Les JSON et planches conservent les verdicts, exemples et ancres exactes. TRIA9b : revue 119 actions / 357 champs figée à 2,8/5 ; les 32 sélections non mesurées et les 19 marqueurs omis sont en correction propre, avec les 17 liens de départage ou de révision restants.
+
+Prochaine action exacte : terminer les runs 48481924547 (8c289c99, TEQU/TR87/TRCP) et 48482008654 (2d56bdb4, KATA/CASC/GMAP), puis figer et rejouer les corrections ONDE/TRIA. Les corrections VC33/VOIS suivent leur revue complète, sans toucher les producteurs communs.
