@@ -21,18 +21,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - key: series5a
-            run: 48480804182
-            artifact: sic-clarity-lot-2-98fad8daecf669d72878416491c0d373c90f23a1-attempt-1
-          - key: a988
-            run: 48483478029
-            artifact: sic-clarity-lot-2-a988df137c8d010bb5db96f8a6dd5ba161234eb3-attempt-1
-          - key: b209
-            run: 48477801292
-            artifact: sic-clarity-lot-2-b2094b937aa7d163b4b596fdf704271511840e4f-attempt-1
-          - key: d693
-            run: 48482544000
-            artifact: sic-clarity-lot-2-d693e56307b373918d39644c2491a4cbe6c23afd-attempt-1
+          - key: series6
+            run: 48487009279
+            artifact: sic-clarity-lot-2-a7382ae96a4e05159326c5b18dd4a37d1b59ea7c-attempt-1
+          - key: series7
+            run: 48487463707
+            artifact: sic-clarity-lot-2-eac52f907d0e1985727129e0da75be1443ff4f21-attempt-1
+          - key: series8
+            run: 48488819982
+            artifact: sic-clarity-lot-2-b1b076c9b4acbc7933f5737bfeaee02f15d1b74f-attempt-1
     env:
       SIC_LOT2_OUTPUT: /tmp/sic-lot2-evidence
     steps:

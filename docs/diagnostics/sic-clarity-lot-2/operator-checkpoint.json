@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "c6960fd5030aed3d0da94501fa6459b40dcb8fb9",
+  "head": "b1b076c9b4acbc7933f5737bfeaee02f15d1b74f",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -2713,7 +2713,7 @@
     }
   ],
   "series7": {
-    "status": "pending_after_series6",
+    "status": "verified",
     "games": [
       "COLM",
       "RECR",
@@ -2724,7 +2724,326 @@
       "actions": 354
     },
     "source": "eac52f907d0e1985727129e0da75be1443ff4f21",
-    "run": 48487463707
+    "run": 48487463707,
+    "results": [
+      {
+        "code": "COLM",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "status": "verified",
+        "problems": [],
+        "levels": 6,
+        "actions": 103,
+        "commandsByLevel": [
+          17,
+          17,
+          20,
+          23,
+          10,
+          16
+        ],
+        "trace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+        "baselineTrace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 103,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 103,
+          "qualified": 0,
+          "gaps": 103,
+          "operations": 103,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 103,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 17,
+              "timeline": 17,
+              "completedAt": 17
+            },
+            {
+              "level": 2,
+              "actions": 17,
+              "timeline": 17,
+              "completedAt": 34
+            },
+            {
+              "level": 3,
+              "actions": 20,
+              "timeline": 20,
+              "completedAt": 54
+            },
+            {
+              "level": 4,
+              "actions": 23,
+              "timeline": 23,
+              "completedAt": 77
+            },
+            {
+              "level": 5,
+              "actions": 10,
+              "timeline": 10,
+              "completedAt": 87
+            },
+            {
+              "level": 6,
+              "actions": 16,
+              "timeline": 16,
+              "completedAt": 103
+            }
+          ]
+        },
+        "wallMs": 26154,
+        "series": [
+          2,
+          2,
+          4,
+          3,
+          3,
+          4,
+          2,
+          4,
+          3,
+          3,
+          4,
+          3,
+          2,
+          2,
+          2,
+          4,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          3
+        ],
+        "baselineSeries": [
+          2,
+          2,
+          4,
+          3,
+          3,
+          4,
+          2,
+          4,
+          3,
+          3,
+          4,
+          3,
+          2,
+          2,
+          2,
+          4,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "code": "RECR",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "status": "verified",
+        "problems": [],
+        "levels": 6,
+        "actions": 134,
+        "commandsByLevel": [
+          3,
+          29,
+          31,
+          11,
+          15,
+          45
+        ],
+        "trace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+        "baselineTrace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 134,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 134,
+          "qualified": 0,
+          "gaps": 134,
+          "operations": 134,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 134,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 3,
+              "timeline": 3,
+              "completedAt": 3
+            },
+            {
+              "level": 2,
+              "actions": 29,
+              "timeline": 29,
+              "completedAt": 32
+            },
+            {
+              "level": 3,
+              "actions": 31,
+              "timeline": 31,
+              "completedAt": 63
+            },
+            {
+              "level": 4,
+              "actions": 11,
+              "timeline": 11,
+              "completedAt": 74
+            },
+            {
+              "level": 5,
+              "actions": 15,
+              "timeline": 15,
+              "completedAt": 89
+            },
+            {
+              "level": 6,
+              "actions": 45,
+              "timeline": 45,
+              "completedAt": 134
+            }
+          ]
+        },
+        "wallMs": 91071,
+        "series": [],
+        "baselineSeries": []
+      },
+      {
+        "code": "SELE",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "status": "verified",
+        "problems": [],
+        "levels": 6,
+        "actions": 117,
+        "commandsByLevel": [
+          36,
+          11,
+          23,
+          12,
+          14,
+          21
+        ],
+        "trace": "6aff4e85b7cebed8180d46dd14bdb1ce481d4afc3887f83b37e8435787f69022",
+        "baselineTrace": "6aff4e85b7cebed8180d46dd14bdb1ce481d4afc3887f83b37e8435787f69022",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 117,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 117,
+          "qualified": 0,
+          "gaps": 117,
+          "operations": 117,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 117,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 36,
+              "timeline": 36,
+              "completedAt": 36
+            },
+            {
+              "level": 2,
+              "actions": 11,
+              "timeline": 11,
+              "completedAt": 47
+            },
+            {
+              "level": 3,
+              "actions": 23,
+              "timeline": 23,
+              "completedAt": 70
+            },
+            {
+              "level": 4,
+              "actions": 12,
+              "timeline": 12,
+              "completedAt": 82
+            },
+            {
+              "level": 5,
+              "actions": 14,
+              "timeline": 14,
+              "completedAt": 96
+            },
+            {
+              "level": 6,
+              "actions": 21,
+              "timeline": 21,
+              "completedAt": 117
+            }
+          ]
+        },
+        "wallMs": 37346,
+        "series": [],
+        "baselineSeries": []
+      }
+    ],
+    "job": 148951761401,
+    "artifact": {
+      "id": 16373466549,
+      "name": "sic-clarity-lot-2-eac52f907d0e1985727129e0da75be1443ff4f21-attempt-1",
+      "size_in_bytes": 20997133,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16373466549",
+      "archive_download_url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16373466549/zip",
+      "expired": false,
+      "created_at": "2026-12-10T06:36:15Z",
+      "expires_at": "2027-01-09T06:36:13Z",
+      "updated_at": "2026-12-10T06:36:15Z",
+      "digest": "sha256:ab481c64c16be5644ba07a6d1323d2aaf34de3372d4272389a482e523a207241",
+      "workflow_run": {
+        "id": 48487463707,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "codex/sic-clarity-lot-2",
+        "head_sha": "eac52f907d0e1985727129e0da75be1443ff4f21"
+      }
+    }
   },
   "evidenceExport2": {
     "source": "c6960fd5030aed3d0da94501fa6459b40dcb8fb9",
@@ -2808,13 +3127,300 @@
     }
   ],
   "series8": {
-    "status": "requested_by_next_commit",
+    "status": "verified_pending_visual_delta",
     "games": [
       "CGWL"
     ],
     "expected": {
       "levels": 6,
       "actions": 167
+    },
+    "source": "b1b076c9b4acbc7933f5737bfeaee02f15d1b74f",
+    "run": 48488819982,
+    "job": 148954337067,
+    "artifact": {
+      "id": 16374421721,
+      "name": "sic-clarity-lot-2-b1b076c9b4acbc7933f5737bfeaee02f15d1b74f-attempt-1",
+      "size_in_bytes": 9918551,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16374421721",
+      "archive_download_url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16374421721/zip",
+      "expired": false,
+      "created_at": "2026-12-10T06:40:19Z",
+      "expires_at": "2027-01-09T06:40:17Z",
+      "updated_at": "2026-12-10T06:40:19Z",
+      "digest": "sha256:c9b6b52cabf84ececadcdf585652173b9922631867e3f39a040352befe977fa0",
+      "workflow_run": {
+        "id": 48488819982,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "codex/sic-clarity-lot-2",
+        "head_sha": "b1b076c9b4acbc7933f5737bfeaee02f15d1b74f"
+      }
+    },
+    "results": [
+      {
+        "code": "CGWL",
+        "sourceSha": "b1b076c9b4acbc7933f5737bfeaee02f15d1b74f",
+        "status": "verified",
+        "problems": [],
+        "levels": 6,
+        "actions": 167,
+        "commandsByLevel": [
+          15,
+          16,
+          15,
+          18,
+          61,
+          42
+        ],
+        "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+        "baselineTrace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 167,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 167,
+          "qualified": 0,
+          "gaps": 167,
+          "operations": 167,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 167,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 15,
+              "timeline": 15,
+              "completedAt": 15
+            },
+            {
+              "level": 2,
+              "actions": 16,
+              "timeline": 16,
+              "completedAt": 31
+            },
+            {
+              "level": 3,
+              "actions": 15,
+              "timeline": 15,
+              "completedAt": 46
+            },
+            {
+              "level": 4,
+              "actions": 18,
+              "timeline": 18,
+              "completedAt": 64
+            },
+            {
+              "level": 5,
+              "actions": 61,
+              "timeline": 61,
+              "completedAt": 125
+            },
+            {
+              "level": 6,
+              "actions": 42,
+              "timeline": 42,
+              "completedAt": 167
+            }
+          ]
+        },
+        "wallMs": 55929,
+        "series": [
+          4,
+          2,
+          7,
+          6,
+          7,
+          2,
+          5,
+          2,
+          4,
+          3,
+          2,
+          3,
+          5,
+          2,
+          4,
+          3
+        ],
+        "baselineSeries": [
+          4,
+          2,
+          7,
+          6,
+          7,
+          2,
+          5,
+          2,
+          4,
+          3,
+          2,
+          3,
+          5,
+          2,
+          4,
+          3
+        ]
+      }
+    ]
+  },
+  "recrReviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-actions-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b63653fc89f912fbeff602b4dfca9c5fb169bd18"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f157eb8c3fb037ad888d9d3b75a4ec2f8cd6914"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A1-4.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6d4a3838b9159ed0b49a305eb8bad753ce58008"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A5-34.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1bfe481c2ed7ca82e206df0166a9e750d01a384"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A56-74.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a2abae8d4510be79e9b179d6fb0a96e2d35e56e"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A75-134.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4be774b7fd0efbcbe6354cb57c34adcdb3524a60"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A3-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23269e569a2fa00ca4f9ab27bbf72f6ac4ab2b3b"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A3-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "270b344dab513b4984a9b98a7a4c8ba3183d8112"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A3-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08e109980fb5b3233afa2b2dcf0a62303b4d8aa3"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A5-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac3d9ef3a806e72f25f68bdbbd9372a1dfb10c60"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A74-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5de45287621123fbd70232ff56e0faa4a3b4537e"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A74-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fca8d4415501ed0d42e05c8995cc2d225f052d1d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A74-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25be7392ba593bb032b9114810446d1831f2d843"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A74-animation-24.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1f330676cb405c87ead5c0c70c9c77c779596bf"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A134-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6c2a1ffdd2a094cae48628dd578766f91f326ae"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A134-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15c409d069ba1dcc4d3ce7518d3a9467609f41c9"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A134-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab350178bf8edd1aad946d03cacd011b1d2a6c68"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-review-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcefe780862436911c67856b97f69b5c6a35badd"
     }
-  }
+  ],
+  "seleReviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-field-review-98fad8da.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "099165f4b273f3c2708bfb082be99f346e7eac85"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d034283c1eea56d70a598721e9292b066f54ab50"
+    }
+  ],
+  "cwseMemoFinalEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cwse-delta-b209-d693.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "442f6bbd525fb520d6f8cf6acc1216b54c668adc"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cwse-delta-b209-d693.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e2a5dd80cf9a8840f969d529ac28eb6feeb0793"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/memo-delta-98-a988.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "676ce82913258956478836b508dd0ad6783e0e05"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/memo-delta-98-a988.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4f2fffe5ffda70c2cab5be0d676ab6f4e8ee5fe"
+    }
+  ]
 }

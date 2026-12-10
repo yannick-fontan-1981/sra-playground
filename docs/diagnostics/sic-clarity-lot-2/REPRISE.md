@@ -11,11 +11,11 @@
 
 ## Prochaine action exacte
 
-1. Recueillir COLM/RECR/SELE sur eac52f90/run48487463707 ; lire ensuite le rejeu CGWL demandé par ce commit. Lire les reçus avant toute relance.
-2. Reconstruire la galerie d693 depuis son artefact16371366380, sans rejouer les980actions. Cet export récupérera aussi les images de revue à distance pendant la coupure du runtime.
-3. Terminer les deltas CGWL/MEMO/LOGI a988 et CWSE/COMB d693. Lire COLM c410, AR25 98, SELE98, RE86/RECR d693 ; les corrections propres COLM/RECR éventuellement justifiées auront leur petite série L1.
-4. Relire les quatre derniers jeux natifs quand le reçu est acquis. Consolider notes par source, avis séparés Why/Check/Observed, cas communs et actions exactes à ouvrir.
-5. Actualiser ici résultat, SHA et action suivante après chaque série. L'historique ci-dessous ne remplace pas ce point actif.
+1. Lire le nouveau run d'export déclenché par `evidence-export-request.json` : sourcea738 (SEQN/SK48/SNAR/SS07), eac52f (COLM/RECR/SELE) et b1b076 (CGWL). Les huit reçus natifs sont déjà vérifiés ; cet export ne rejoue aucun jeu.
+2. Terminer les revues SS07, SNAR, SK48, RE86 et SEQN, puis les deltas COLM/RECR/SELE/COMB/LOGI. Inspecter les planches réellement ouvertes et garder les avis par champ.
+3. CGWL : vérifier les huit images élargies sur b1b076 ; les501textes et faits restent ceux de98. Le typage, les tests et167actions sont réussis.
+4. Publier les éventuelles corrections propres RE86/SEQN après revue et demander uniquement leur petit rejeu L1. Ne pas toucher les producteurs communs.
+5. Consolider les22notes avec leurs sources, les11664verdicts, les cas communs et les actions exactes à ouvrir. Registre partagé, main,109jeux et site restent au rapprochement commun.
 
 ## Preuves réutilisées avant tout rejeu
 Les trois reçus de `docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/{R11L,UPST,CATR}.json` et les revues F existantes ont été relus.
@@ -330,3 +330,13 @@ Reçu a738 :28niveaux/1106actions, trace et préfixesF exacts, types/tests/expor
 AR25 delta127→98 terminé :159champs modifiés relus,606identiques réutilisés, dix preuves dontA225. Note4,2/5 sur98 ; Why255,Check255,Observed0 favorables ;40/40moments mécaniques. COLMc410 :103actions/309champs,10couples+2animations ; note3,0/5,Why15,Check78,Observed0 ;22/27moments. Les corrections COLM suivantes n'entrent pas dans cette note.
 
 CGWLa988 : seuleA128 montre correctement les partenaires ; les carrés débordant le tableau invalident le témoin, cause localisée dans le producteur propre. Les bornes de preuve sont maintenant coupées au tableau observé, sans changer le carré utilisé par le raisonnement. La trame de victoire déjà vérifiée est conservée et son crop élargi. Voir `cgwl-visible-proof-correction.md`. Deux contre-exemples ajoutés, contrôleCI et rejeuL1 requis. Prochaine action exacte : lire le runCGWL de ce commit, vérifier les huit actions citées et publier le delta.
+
+## Série7 et8 vérifiées ; avis supplémentaires publiés
+
+COLM/RECR/SELE : source `eac52f907d0e1985727129e0da75be1443ff4f21`, run48487463707, job148951761401, artefact16373466549, digestab481c64c16be5644ba07a6d1323d2aaf34de3372d4272389a482e523a207241.18niveaux/354actions ; traces et préfixesF identiques ; type/tests/export réussis.
+
+CGWL : source `b1b076c9b4acbc7933f5737bfeaee02f15d1b74f`, run48488819982, job148954337067, artefact16374421721, digestc9b6b52cabf84ececadcdf585652173b9922631867e3f39a040352befe977fa0.6niveaux/167actions conformesF. Les témoinsA105/A113/A129/A147/A155 sont maintenant des comparaisons36×45,37×41 ou37×45 ; A125/A167 gardent leur trame de victoire avec un crop41×46. Inspection de ces images demandée, pas encore créditée.
+
+[CWSEd693](cwse-delta-b209-d693.md) :115champs modifiés relus,470identiques réutilisés,195couples de preuves identiques par hash ; note3,9/5,Why177/Check141/Observed0favorables. [MEMOa988](memo-delta-98-a988.md) :36Why modifiés relus,144champs identiques réutilisés ; note3,8/5,Why60/Check0/Observed0. Les bandes non nommées et les Observed restent orange.
+
+[SELE98](sele-review.md) :117actions/351champs,15couples et trois animations ; note3,5/5,Why42/Check87/Observed27 ;49/53moments. [RECRd693](recr-review.md) :134actions/402champs,16couples et71frames ; note3,3/5,Why86/Check121/Observed61 ;30/31moments. Ces deux notes précèdent leurs correctifs eac52f ; aucun gain ne leur est attribué par anticipation.
