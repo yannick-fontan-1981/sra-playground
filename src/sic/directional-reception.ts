@@ -16,7 +16,7 @@ import { continueRoleAfterPublicCompletion, publicCompletionFrames } from './obs
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { observeMatchedReceivers, receiverBounds, receiverMatchCount, receptionCellBox as cellBox } from './receiver-completion.ts';
 import { publicActionLabels } from './public-command-label.ts';
-import { receptionChoiceRationale } from './choice-delivery-rationales.ts';
+import { receptionClarityChoice, exposureReceptionDisplay } from './choice-reception-clarity.ts';
 import { retainedRouteDependencies } from './retained-route-dependency.ts';
 
 export const directionalReceptionId = 'sic_directional_reception';
@@ -301,14 +301,15 @@ function visibleReceptionChoice(scene: Scene, choice: Choice, direction: NativeP
   measured: boolean, evidence: string[], considered: readonly Choice[] = [], beamEvidence?: string) {
   const receiver=choice.effect?.receiver??scene.slots.find(slot=>same(slot.pos,choice.target?.pos??[-1,-1]));
   const bearing=choice.target?minus(choice.target.pos,scene.actor):undefined;
-  return receptionChoiceRationale({command:choice.command.action_ref,actor:scene.actor,
+  return receptionClarityChoice({command:choice.command.action_ref,actor:scene.actor,
     ...(choice.target?{target:choice.target}:{}),...(receiver?{receiver}:{}),
     kind:choice.effect?.kind??(choice.dial?'dial':measured?'route':'trial'),measured,
     ...(choice.effect?{direction:choice.effect.direction,distance:choice.target?length(minus(choice.effect.receiver.pos,choice.target.pos)):1}:
       direction?{direction}:{}),...(beamEvidence?{beamEvidence}:{}),
     ...(choice.dial&&bearing?{bearing,dial:{point:choice.dial.point,vector:choice.dial.vector},score:pointScore(choice.dial.vector,bearing),
       alternatives:considered.filter(option=>option.dial&&!same(option.dial.point,choice.dial!.point)).map(option=>({vector:option.dial!.vector,score:pointScore(option.dial!.vector,bearing)}))}:{}),
-  },evidence);
+  }, evidence, { ...(choice.effect ? { expectedActor: choice.effect.actor, expectedPiece: choice.effect.body } : {}),
+    ...(choice.dial ? { controlPoint: choice.dial.point } : {}) });
 }
 
 function describeVisibleReception(before: Scene, choice: Choice, returned: Scene | null, matched?: boolean) {
@@ -488,14 +489,15 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
           choice: (()=>{const summary=routeDetails[index]!.summary;
             const next=routeDetails.findIndex((step,n)=>n>index&&step.summary.newMatches.length>0);
             const points=(items:readonly {cell:number}[])=>items.map(item=>exposurePoint(item.cell,board.width));
-            return receptionChoiceRationale({command:command.action_ref,actor:exposurePoint(prior.actor,board.width),kind:'exposure',measured:true,
+            return receptionClarityChoice({command:command.action_ref,actor:exposurePoint(prior.actor,board.width),kind:'exposure',measured:true,
               exposure:{filledBefore:occupiedReceivers(board,prior).length,filledAfter:summary.filled,total:board.goals.length,
                 newMatches:points(summary.newMatches),lostMatches:points(summary.lostMatches),moved:points(summary.moved),recolored:points(summary.recolored),
                 restoresAll:routeDetails.at(-1)!.summary.filled===board.goals.length,
                 ...(next<0?{}:{next:{after:next-index,matches:points(routeDetails[next]!.summary.newMatches)}}),
                 ...(index===0&&continuedFrom?{continuedFrom}:{}),beforeFacing:prior.facing,afterFacing:forecast.facing,
                 ...(omissions[index]?{omission:omissions[index]}:{}),
-                beforeActor:exposurePoint(prior.actor,board.width),afterActor:exposurePoint(forecast.actor,board.width)}},evidence); })() } });
+                beforeActor:exposurePoint(prior.actor,board.width),afterActor:exposurePoint(forecast.actor,board.width)}}, evidence,
+              exposureReceptionDisplay(board, prior, forecast, command.action_ref === 'ACTION6' ? [command.data.x!, command.data.y!] : undefined)); })() } });
       forecasts.push(forecast);
     }
     const parent = 'G_official_completion';

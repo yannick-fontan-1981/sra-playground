@@ -1,0 +1,120 @@
+import type { NativePoint } from '../logos-engine/v6-native-types.ts';
+import type { GuardedFerry } from './guarded-ferry.ts';
+import type { CarryChoiceFacts } from './choice-navigation-rationales.ts';
+import { choiceRationale } from './choice-rationale.ts';
+import { action, check, count, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+
+type Plan = GuardedFerry['plan'];
+const at = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
+const region = (bank: number) => noun('region', { modifier: bank === 0 ? 'initial' : 'receiving' });
+
+/** Retain the identities and counterfactual already used by the guarded ferry
+ * explanation. This function never chooses or extends a route. */
+export function guardedCarryChoice(facts: CarryChoiceFacts, run: GuardedFerry,
+  plan: readonly Plan[number][], index: number, evidence: readonly string[]) {
+  const step = plan[index]!, before = plan[index - 1]?.expect ?? run.at;
+  const nextIndex = plan.findIndex((leg, i) => i > index && leg.role !== 'move');
+  const next = plan[nextIndex];
+  const active = before.held ?? step.expect.held;
+  const describe = (i: number, position?: NativePoint): Term => noun('object', {
+    ink: run.ferry.cargo[i]!.ink, ...(position ? { location: at(position) } : {}),
+  });
+  const carrier = noun('carrier', { location: at(before.actor) });
+  const object = active === null ? noun('object', { modifier: 'selected' }) : describe(active);
+  const terminal = step.role === 'release' && step.expect.held === null && step.expect.banks.every(bank => bank === 1);
+  const futureTake = plan.find((leg, i) => i > index && leg.role === 'take');
+  const futureIndex = futureTake?.expect.held ?? null;
+  const conflict = step.role === 'take' && step.expect.held !== null && next?.role === 'cross'
+    && next.expect.bank !== before.bank ? run.hazards.find(([a, b]) =>
+      (a === step.expect.held || b === step.expect.held) && before.held !== a && before.held !== b
+      && before.banks[a] === before.bank && before.banks[b] === before.bank) : undefined;
+  const conflictRef = conflict ? run.hazardRefs?.[run.hazards.indexOf(conflict)] : undefined;
+  const why: Clause[] = [], expected: Clause[] = [];
+  const matchingReceiver = active === null ? noun('receiver', { modifier: 'matching' })
+    : noun('receiver', { modifier: 'matching', ink: run.ferry.cargo[active]!.ink,
+      location: at(run.ferry.cargo[active]!.centers[before.bank]) });
+
+  if (step.role === 'release') {
+    if (terminal) {
+      why.push(action('predict', { subject: noun('plan'), content: action('occupy', {
+        subject: count('object', step.expect.banks.length, step.expect.banks.length),
+        object: noun('receiver', { modifier: 'matching', plural: true }),
+        destination: { preposition: 'after', term: noun('release', { of: object }) },
+      }) }));
+    } else if (futureIndex !== null) {
+      why.push(action('free', { subject: noun('release', { of: object }), object: carrier,
+        purpose: action('prepare', { object: noun('pickup', { of: describe(futureIndex,
+          run.ferry.cargo[futureIndex]!.centers[futureTake!.expect.bank]) }) }) }));
+      if (next?.role === 'cross') why.push(action('reach', { subject: noun('crossing', { modifier: 'next' }),
+        object: region(next.expect.bank) }));
+    } else why.push(action('free', { subject: noun('release', { of: object }), object: carrier,
+      purpose: action('prepare', { object: noun('crossing', { modifier: 'empty' }) }) }));
+    expected.push(check(action('occupy', { subject: object, object: matchingReceiver })),
+      check(action('become', { subject: noun('carrier'), state: 'empty' })));
+    if (terminal) expected.push(check(action('occupy', { subject: count('object', step.expect.banks.length, step.expect.banks.length),
+      object: noun('receiver', { modifier: 'matching', plural: true }) })),
+    check(action('complete', { subject: noun('game'), object: noun('level', { article: 'this' }) })));
+  } else if (step.role === 'take') {
+    const selected = step.expect.held!;
+    const pickup = describe(selected, run.ferry.cargo[selected]!.centers[before.bank]);
+    if (conflict) {
+      const objects = pair(describe(conflict[0]), describe(conflict[1]));
+      why.push(action('leave', { subject: noun('crossing', { modifier: 'empty' }), object: objects,
+        state: 'together', tense: 'would' }));
+      if (conflictRef && evidence.includes(conflictRef)) why.push(action('precede', {
+        subject: noun('pairing', { modifier: 'projected', of: objects, evidenceActionRef: conflictRef }),
+        object: noun('reset', { modifier: 'earlier' }), tense: 'past',
+      }));
+      why.push(action('preserve', { subject: noun('pickup', { of: pickup }), object: noun('separation', { of: objects }) }));
+    } else {
+      why.push(action('minimize', { subject: pickup, object: noun('distance', { of: carrier }),
+        destination: { preposition: 'among', term: noun('object', { modifier: 'reachable', plural: true }) } }),
+      action('require', { subject: noun('transport', { modifier: 'next' }), object: noun('pickup', { of: pickup }) }));
+    }
+    expected.push(check(relate('and', action('leave', { subject: object,
+      object: at(run.ferry.cargo[selected]!.centers[before.bank]) }),
+    action('appear', { subject: object, destination: { preposition: 'beside', term: noun('carrier') } }))));
+  } else {
+    if (step.role === 'cross') why.push(action('use', { subject: noun('plan'), object: noun('crossing'),
+      purpose: action('bring', { object: active === null ? noun('carrier', { modifier: 'empty' })
+        : pair(noun('carrier'), object), destination: { preposition: 'to', term: region(step.expect.bank) } }) }));
+    else if (next) {
+      const target = next.role === 'take' && next.expect.held !== null
+        ? describe(next.expect.held, run.ferry.cargo[next.expect.held]!.centers[next.expect.bank])
+        : next.role === 'release' && before.held !== null ? noun('receiver', { modifier: 'matching',
+          ink: run.ferry.cargo[before.held]!.ink, location: at(run.ferry.cargo[before.held]!.centers[next.expect.bank]) })
+          : noun('departure', { of: noun('crossing'), location: at(plan[nextIndex - 1]!.expect.actor) });
+      why.push(action('require', { subject: noun('approach', { of: target }), object: count('move', nextIndex - index) }),
+        action('reach', { subject: noun('carrier'), object: at(step.expect.actor), tense: 'should' }));
+      if (next.role === 'release' && futureIndex !== null) why.push(action('free', { subject: noun('release', { of: object }),
+        object: noun('carrier'), purpose: action('prepare', { object: noun('pickup', { of: describe(futureIndex) }) }) }));
+    } else why.push(action('reach', { subject: noun('move', { modifier: 'selected' }),
+      object: noun('position', { modifier: 'final', location: at(step.expect.actor) }) }));
+    expected.push(check(action('reach', { subject: noun('center', { of: noun('carrier') }), object: at(step.expect.actor) })));
+    if (active !== null) expected.push(check(action('move', { subject: pair(noun('carrier'), object), state: 'together' })));
+    expected.push(check(action('stay', { subject: noun('object', { modifier: active === null ? 'waiting' : 'other', plural: true }),
+      manner: 'in place' })));
+  }
+  for (const [a, b] of run.hazards) {
+    const objects = pair(describe(a), describe(b));
+    if (step.expect.held === a || step.expect.held === b || step.expect.banks[a] !== step.expect.banks[b])
+      why.push(action('preserve', { subject: noun('arrangement', { modifier: 'projected' }),
+        object: noun('separation', { of: objects }) }));
+    else if (step.expect.banks[a] === step.expect.bank && [a, b].every(i =>
+      Math.max(...run.ferry.cargo[i]!.centers[step.expect.bank].map((coordinate, axis) =>
+        Math.abs(coordinate - step.expect.actor[axis]!))) <= run.radius))
+      why.push(action('preserve', { subject: noun('route', { modifier: 'selected' }),
+        object: noun('presence', { of: noun('carrier') }),
+        destination: { preposition: 'within', term: count('pixel', run.radius) },
+        purpose: action('protect', { object: objects }) }));
+  }
+  if (!terminal) why.push(action('have', { subject: noun('route', { modifier: 'retained' }),
+    object: count('command', plan.length - index, undefined, 'remaining') }));
+  return choiceRationale('carry_identity.' + step.role + (terminal ? '.final_delivery' : '.next_obligation'),
+    sentences(...why), { ...facts, display: {
+      beforeActor: before.actor, afterActor: step.expect.actor, active, terminal,
+      cargo: run.ferry.cargo.map(p => ({ ink: p.ink, centers: p.centers, berths: p.berths })),
+      next: next ? { index: nextIndex, role: next.role, expected: next.expect } : null,
+      nextPickup: futureIndex, conflict: conflict ?? null, conflictRef: conflictRef ?? null,
+    } }, evidence, { expected: sentences(...expected) });
+}

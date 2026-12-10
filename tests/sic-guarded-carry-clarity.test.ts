@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { guardedCarryChoice } from '../src/sic/choice-guarded-carry-clarity.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { renderSentence } from '../src/sic/reasoning-english.ts';
+import type { GuardedFerry } from '../src/sic/guarded-ferry.ts';
+import type { CarryChoiceFacts } from '../src/sic/choice-navigation-rationales.ts';
+
+const palette = ['#FFFFFF', '#CCCCCC', '#999999', '#666666', '#333333', '#000000'];
+const ref = 'carry-clarity:epoch:6:revision:167:frame:a167';
+const reset = 'carry-clarity:epoch:5:revision:94:frame:a094';
+const facts: CarryChoiceFacts = { phase: 'release', command: 'ACTION5', actor: [37, 29, 43, 35],
+  held: [42, 24, 48, 27], movedTogether: true };
+function fixture(): GuardedFerry {
+  const cargo = [4, 1, 2].map((ink, i) => ({ ink, centers: [[12, 12 + 16 * i], [52, 12 + 16 * i]],
+    berths: [[8, 8 + 16 * i, 16, 16 + 16 * i], [48, 8 + 16 * i, 56, 16 + 16 * i]] }));
+  const at = { actor: [40, 32], bank: 1, banks: [1, 0, 1], held: 1 };
+  return { at, ferry: { cargo }, radius: 20, hazards: [[0, 1], [1, 2]], hazardRefs: [reset, reset],
+    plan: [{ input: 'ACTION5', role: 'release', expect: { ...at, banks: [1, 1, 1], held: null } }] } as unknown as GuardedFerry;
+}
+function render(run: GuardedFerry, f = facts) {
+  const raw = guardedCarryChoice(f, run, run.plan, 0, [ref, reset]);
+  const captured = captureChoiceRationale(raw, { observationRef: ref, sequence: 166, level: 6, stepIndex: 0 });
+  assert.ok(captured?.expected);
+  return { raw, why: renderSentence(captured.clause, palette), check: renderSentence(captured.expected, palette) };
+}
+
+test('the final release prepares all matching deliveries, not an invented next crossing', () => {
+  const result = render(fixture());
+  assert.match(result.why, /plan predicts that all 3 objects occupy the matching receivers/);
+  assert.match(result.why, /release of the light gray object/);
+  assert.doesNotMatch(result.why, /next crossing|remaining command|pickup/);
+  assert.match(result.check, /light gray matching receiver at pixel \(53, 29\)/);
+  assert.match(result.check, /carrier becomes empty/);
+  assert.match(result.check, /all 3 objects occupy the matching receivers/);
+  assert.match(result.check, /game completes this level/);
+});
+
+test('an intermediate release names the next pickup and does not promise completion', () => {
+  const run = fixture();
+  run.at.held = 0; run.at.banks = [0, 0, 1];
+  run.plan[0]!.expect.banks = [1, 0, 1];
+  run.plan.push({ input: 'ACTION5', role: 'take', expect: { ...run.plan[0]!.expect, held: 2 } });
+  const result = render(run);
+  assert.match(result.why, /release of the dark gray object frees the carrier at pixel \(41, 33\)/);
+  assert.match(result.why, /pickup of the gray object at pixel \(53, 45\)/);
+  assert.doesNotMatch(result.why + result.check, /all 3 objects occupy|game completes/);
+});
+
+test('taking a retained conflicting pair apart cites the projected reset pairing without asserting causation', () => {
+  const run = fixture();
+  run.at.held = null; run.at.banks = [1, 1, 0];
+  run.plan = [{ input: 'ACTION5', role: 'take', expect: { ...run.at, held: 1 } },
+    { input: 'ACTION3', role: 'cross', expect: { ...run.at, actor: [20, 32], bank: 0, held: 1 } }];
+  const before = JSON.stringify(run);
+  const result = render(run, { ...facts, phase: 'take', held: null });
+  assert.match(result.why, /empty crossing would leave the dark gray object and the light gray object together/);
+  assert.match(result.why, /projected pairing.*preceded the earlier reset/);
+  assert.match(result.why, /pickup of the light gray object at pixel \(53, 29\) preserves the separation/);
+  assert.doesNotMatch(result.why, /caused|will/);
+  assert.equal(JSON.stringify(run), before);
+  run.at.banks = [0, 1, 0];
+  const separated = render(run, { ...facts, phase: 'take', held: null });
+  assert.doesNotMatch(separated.why, /empty crossing would leave|preceded the earlier reset/);
+});
+
+test('a preparatory movement names its landing and the following colored obligation', () => {
+  const run = fixture();
+  run.plan = [{ input: 'ACTION4', role: 'move', expect: { ...run.at, actor: [48, 32] } },
+    { input: 'ACTION5', role: 'release', expect: { ...run.at, actor: [48, 32], held: null, banks: [1, 1, 1] } }];
+  const result = render(run, { ...facts, phase: 'move', command: 'ACTION4' });
+  assert.match(result.why, /approach of the light gray matching receiver at pixel \(53, 29\) requires 1 move/);
+  assert.match(result.check, /center of the carrier reaches pixel \(49, 33\)/);
+  assert.match(result.check, /carrier and the light gray object move together/);
+  assert.match(result.check, /other objects stay in place/);
+});
+
+test('the captured cargo identities and target sites do not change with a later state', () => {
+  const run = fixture(), result = render(run);
+  run.ferry.cargo[1]!.ink = 3;
+  assert.match(renderSentence(result.raw.clause, palette), /light gray object/);
+  const future = 'carry-clarity:epoch:6:revision:168:frame:a168';
+  assert.equal(captureChoiceRationale({ ...result.raw, evidence: [future] },
+    { observationRef: ref, sequence: 166, level: 6, stepIndex: 0 }), undefined);
+});

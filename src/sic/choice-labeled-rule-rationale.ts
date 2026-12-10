@@ -86,9 +86,14 @@ function booleanProperty(feature: string, value: boolean): Clause | undefined {
       object: count('color', 2, undefined, 'different') })
     : action('share', { subject: noun('pair', { article: 'a', modifier: 'adjacent', of: symbols() }),
       object: noun('color', { modifier: 'same' }) });
-  if (feature === 'ONE_CONTIGUOUS_RUN_PER_TYPE') return action('have', { subject: noun('sequence'),
-    object: noun('group', { article: value ? 'no' : undefined, modifier: 'separate', plural: true,
-      with: noun('color', { modifier: 'same' }) }) });
+  if (feature === 'ONE_CONTIGUOUS_RUN_PER_TYPE') return value
+    ? action('occupy', { subject: noun('symbol', { plural: true, of: noun('color', { article: 'each' }) }),
+      object: noun('position', { article: undefined, modifier: 'consecutive', plural: true }) })
+    // A false universal property only establishes that at least one color is
+    // split; it does not say that every color is split into separate groups.
+    : action('have', { subject: noun('sequence'),
+      object: noun('group', { article: undefined, modifier: 'separate', plural: true,
+        with: noun('color', { modifier: 'same' }) }) });
   return undefined;
 }
 

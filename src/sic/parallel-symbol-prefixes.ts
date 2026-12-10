@@ -5,6 +5,7 @@ import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { parallelPrefixRationale } from './choice-program-rationales.ts';
+import { prefixClarityChoice } from './choice-prefix-clarity.ts';
 
 export const parallelSymbolPrefixesId = 'sic_verify_parallel_symbol_prefixes';
 
@@ -244,10 +245,14 @@ export function createSicVerifyParallelSymbolPrefixes(): NativeFamily<Proposal> 
           ? `The plan still completes all rows if ${resets === 1 ? 'the conflicting row loses its progress' : `${resets} conflicting rows lose their progress`}.`
           : 'The plan can keep the progress already made in the other rows.'}`,
         expected: `Check that ${affected.length === 1 ? 'this row advances' : 'these rows advance'} by one symbol and compare the positions in the other rows.`,
-        evidence, choice: parallelPrefixRationale({ command: command.action_ref, glyph: proof.glyph, previous, projected,
+        evidence, choice: prefixClarityChoice({ command: command.action_ref, glyph: proof.glyph, previous, projected,
           lengths: view.map(({ cells }) => cells.length), affected, resets,
           routeLength: selection.routeLength, exploredStates: selection.exploredStates,
-          available: inputs.map(input => input.action_ref) }, evidence),
+          available: inputs.map(input => input.action_ref) }, view.map(({rank,cells},index) => ({
+            point: [panels[index]![0],panels[index]![1]] as const,
+            ...(cells[rank] ? { nextSymbol: [Math.floor((cells[rank]!.box[0]+cells[rank]!.box[2])/2),
+              Math.floor((cells[rank]!.box[1]+cells[rank]!.box[3])/2)] as const } : {}),
+          })), evidence),
       };
       return { status: 'proposed', kind: parallelSymbolPrefixesId, local, needId: need.id, actions, layout, affected, projected,
         previous, steps: [{ action: command, expected_after: projected, resolutionExplanation }],

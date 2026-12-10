@@ -127,3 +127,35 @@ test('the captured rule, query features and query order remain the decision-time
   assert.deepEqual(choice.facts.queryValues, [9, 8, 11]);
   assert.match(renderSentence(choice.clause, palette), /1 red symbol/);
 });
+
+test('consecutive positions describe the true property; one split color is sufficient to make it false', () => {
+  const make = (queryValues: number[], value: boolean): LabeledRuleChoiceFacts => {
+    const label = value ? 15 : 12;
+    return {
+      ...countCase(0), models: 1, label, queryValues,
+      compatible: [{ model_ref: model, predicate_ref: 'one-group-per-color' }],
+      predictions: [prediction('one-group-per-color', label)],
+      grammar: [atom('one-group-per-color', 'ONE_CONTIGUOUS_RUN_PER_TYPE', 'EQ', true)],
+      features: [{ feature_ref: 'ONE_CONTIGUOUS_RUN_PER_TYPE', value }],
+    };
+  };
+  const grouped = labeledRuleChoiceRationale(make([8, 8, 9, 9, 11], true), [current]);
+  assert.ok(grouped);
+  const trueWhy = renderSentence(grouped.clause, palette);
+  assert.match(trueWhy, /when the symbols of each color occupy consecutive positions/);
+  assert.match(trueWhy, /The symbols of each color occupy consecutive positions/);
+  assert.match(trueWhy, /condition holds.*purple label/);
+
+  // Red is split into two groups, while both blue and yellow keep one group.
+  // Negating "each color" in prose would incorrectly claim those are split too.
+  const split = labeledRuleChoiceRationale(make([8, 9, 9, 8, 11], false), [current]);
+  assert.ok(split);
+  const falseWhy = renderSentence(split.clause, palette);
+  assert.match(falseWhy, /The sequence has separate groups with the same color/);
+  assert.match(falseWhy, /condition does not hold.*orange label/);
+  assert.doesNotMatch(falseWhy, /each color (?:do not|does not|have|has) /);
+  const witness = split.facts.ruleWitness as { result: boolean; features: { value: boolean }[] };
+  assert.equal(witness.result, false);
+  assert.equal(witness.features[0]!.value, false);
+  assert.deepEqual(split.facts.queryValues, [8, 9, 9, 8, 11]);
+});

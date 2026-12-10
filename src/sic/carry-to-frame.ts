@@ -13,6 +13,7 @@ import { assessDelivery, deliveryPigment, nextDeliveryStep, startRecoveredDelive
   type DeliveryState, type DeliveryStep } from './sequential-ferry.ts';
 import { explainGuardedFerryLeg, measureGuardedFerry, observeGuardedFerry, planGuardedFerry, type GuardedFerry } from './guarded-ferry.ts';
 import { carryChoiceRationale } from './choice-navigation-rationales.ts';
+import { guardedCarryChoice } from './choice-guarded-carry-clarity.ts';
 
 export const carryToFrameId = 'sic_carry_to_frame';
 export const learnCarryToFrameId = 'sic_learn_transport_from_motion';
@@ -295,7 +296,7 @@ function guardedProposal(family: string, observation: NativeObservation, run: Gu
       const choiceEvidence = [...new Set([...evidence, ...(explanation.evidence ?? []), ...(run.hazardRefs ?? [])])];
       return { action: actions[index]!, expected_after: step.expect,
         resolutionExplanation: { ...explanation, why, evidence: [...new Set([...(explanation.evidence ?? []), ...evidence])],
-          choice: carryChoiceRationale({ phase: step.role, command: step.input,
+          choice: guardedCarryChoice({ phase: step.role, command: step.input,
             actor: index === 0 ? actor.bbox : null,
             ...(currentCargo ? { object: currentCargo.berths[before.bank], frame: currentCargo.berths[1] } : {}),
             held: run.heldBox ?? null, movedTogether: !!run.transportEvidence?.movement,
@@ -304,7 +305,7 @@ function guardedProposal(family: string, observation: NativeObservation, run: Gu
               radius: run.radius, remaining: plan.length - index, revised: !!revision, rejected: run.rejected.length,
               ...(next ? { next: { role: next.role, after: nextIndex - index, at: plan[nextIndex - 1]!.expect.actor } } : {}),
               ...(run.transportEvidence?.movement ? { transportEvidence: run.transportEvidence.movement } : {}),
-              ...(pickupDistances ? { pickupDistances } : {}) } }, choiceEvidence),
+              ...(pickupDistances ? { pickupDistances } : {}) } }, run, plan, index, choiceEvidence),
           ...(contactFocus.length ? { boardFocus: contactFocus, retainDecisionBoard: true } : {}),
           ...(revision ? { revision } : {}) } };
     }),

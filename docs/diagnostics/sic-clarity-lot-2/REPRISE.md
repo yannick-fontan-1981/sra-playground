@@ -10,7 +10,7 @@
 ## Prochaine action à cette tête
 1. Comparer uniquement les champs et preuves modifiés des priorités entre 5c4e6597 et 046ec049 ; conserver les revues intégrales déjà faites.
 2. Terminer les revues ordonnées AR25/BP35 sur 874aeb06 ; intégrer leurs corrections avec celle des groupes CATL, puis rejouer ces seuls jeux depuis L1.
-3. Préparer CGWL/COLM/COMB/CONN. CGWL et CWSE ont des contre-exemples locaux, sans nouvelle preuve native à ce stade.
+3. Préparer CGWL/COLM/COMB/CONN. CGWL, CWSE, MEMO et SEQN ont des producteurs spécifiques et contre-exemples locaux, sans nouvelle preuve native à ce stade.
 
 Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
 
@@ -127,3 +127,17 @@ Prochaine action exacte : lire la nouvelle exécution prioritaire, revoir A28 Ch
 - CATL : revue 48 actions / 144 champs sur 874, note **3,8/5** ; Why24 favorables sous réserve /24 orange, Check48 favorables, Observed48 orange. Le correctif groupes contigus A33–40 est préparé, non inclus dans cette note.
 - Exemple CATL A33 : l'ancien candidat dit que la séquence n'a pas de groupes séparés de même couleur ; le correctif proposé exprime directement que les symboles de chaque couleur occupent des positions consécutives. La négation garde une portée existentielle lorsqu'une seule couleur est séparée. Sept contre-exemples locaux passent ; rejeu requis après intégration.
 - Prochaine action exacte : revue delta046, puis gel du complément AR25/BP35/CATL, avec source et run propres ; aucun changement du registre commun d'admission.
+
+
+## Sauvegarde des préparations suivantes
+
+Le correctif CATL des groupes contigus et les producteurs CGWL, CWSE, MEMO et SEQN sont maintenant sauvegardés dans cette branche. Ils restent **en attente de leur rejeu L1 propre**. Vingt contre-exemples locaux des quatre nouveaux producteurs passent ; cette exécution locale ne remplace pas le typecheck du checkout complet ni les traces natives.
+
+- CGWL A167 : le dernier dépôt prépare toutes les livraisons, sans annoncer une traversée suivante inexistante ; le dépôt intermédiaire A105 identifie la prochaine pièce à prendre.
+- CWSE A195 : sept récepteurs corrects sur huit, pas huit discordances ; le contre-factuel est décrit selon son résultat effectif.
+- MEMO : distinguer le choix actuel de la pièce laissée non cliquée sur le plateau précédent, avec sa référence d'observation conservée. Essais rotation/taille et transfert restent distincts.
+- SEQN A22 : identifier la ligne pouvant perdre son préfixe, expliquer que le plan retenu termine néanmoins toutes les lignes, vérifier les trois compteurs séparément.
+
+Les quatre fiches précisent les preuves F relues, ce qui est construit dans les tests et ce qui doit encore être mesuré. Les notes historiques ne sont pas réattribuées à ces nouvelles sources.
+
+Prochaine action exacte : recevoir les correctifs groupés AR25/BP35, compléter les tests ciblés dans le workflow puis figer le rejeu AR25/BP35/CATL. Ensuite CGWL/COLM/COMB/CONN ; les autres préparations sont déjà sauvées, sans campagne implicite.
