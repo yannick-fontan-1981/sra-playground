@@ -245,3 +245,7 @@ Les observations doivent distinguer les pixels hors silhouettes et les pixels ho
 ## Série 13 · Portée temporelle et consigne mesurée
 
 Le complément temporel du composeur borne les essais cités par une continuation à ceux connus avant le plan. La clause conserve le même jeu de preuves indépendantes et l’identité de la couleur. Le nouveau repère de commutateur est numéroté à partir de 1 depuis le haut de la colonne contrôlée. Son numéro et son activation voulue viennent du même mot mesuré que le trajet. La grammaire de l’état inactif exige de confronter les deux images pour affirmer un changement. Le témoin DNOI reste exclu des propositions du lot.
+
+## Revues 12 et 13
+
+Le repère temporel résout les 16 réserves de la première revue de SYME. Refaire le contrôle des 392 images avec le script de réparation et l’argument 13. Les comptes sont bornés au début du plan dans les 32 continuations des deux jeux. Les seules preuves indépendantes demeurent celles dont le retour est déjà établi au moment du choix. Pour les essais de clic, la même exigence d’explication locale ou distante vaut pour toutes les teintes. La revue [SMLP 12](series-12-SMLP-review.json) maintient en orange 18 Why de plus pour ce motif. Les revues demeurent des propositions sans effet sur le registre global.

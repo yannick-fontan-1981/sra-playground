@@ -32,5 +32,24 @@
       "POLA": "0e6b79405948181555b0779c4c2df4ea4f4985c9d6f3a4121fb8d5bc3c2e8e28",
       "SS01": "520aa62d85e2650f5b1806b95fde5dd054de0ec46f6f0244e2d08af9153fb09f"
     }
+  },
+  {
+    "series": "12",
+    "source": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19",
+    "manifestSha256": "d10a2258e039e6b60df1f1d70402e06d977bb24f24734c3fc4bf65edabdc5afb",
+    "reviewSha256": {
+      "SU15": "4188f1021d769b8b5abafdeb0a30e4f3bd505cacbe87f216d5976fd948a8ef6f",
+      "SS05": "334354948009d2ed991e75918513373cc4d10af8cfa0e67e683f995c98bec454",
+      "SMLP": "b587be65d3a10e754da27c021d212eb1abd32284892747fb5e0e2ae9367787ea"
+    }
+  },
+  {
+    "series": "13",
+    "source": "e3ecfceb95a5eed06def446f3023a67901b7178a",
+    "manifestSha256": "c0f0d2201c57b6a61f930b87211c6d73470fcb42bd47b21459815f8375add430",
+    "reviewSha256": {
+      "TN36": "9c7760bd55e254ed0b06c8815815660204f651127d562a06a5e3790f4a6fb827",
+      "SYME": "dd1c5978f59c1d1a0b579185c2893d9a1e6da71c136386febae158fe5137356b"
+    }
   }
 ]

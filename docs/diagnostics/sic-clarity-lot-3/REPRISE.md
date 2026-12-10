@@ -1,5 +1,32 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Revues 12 et 13
+
+Dernier gel vérifié `e3ecfceb95a5eed06def446f3023a67901b7178a`. Le [run 13](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48609832821) et le [run 12](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608730316) réussissent chacun TypeScript, 130 tests, le registre initial et les neuf contrôles des parcours F. Les 82 tests locaux de chaque série portent sur deux sélections différentes. Les observations publiques des jeux déjà archivés, les commandes, les continuations et les textes hérités concordent. Les artefacts contiennent l’audit intégral, les dossiers de revue les extraits et les chronologies comprimées.
+
+| Série | SHA de rejeu | Artefact | Niveaux | Commandes | Images |
+| --- | --- | --- | ---: | ---: | ---: |
+| [12](series-12-manifest.json) | `004bbcd68f1dcdadb6d32a19713e1028d70c7b19` | 16435299026 | 23 | 574 | 3 082 |
+| [13](series-13-manifest.json) | `e3ecfceb95a5eed06def446f3023a67901b7178a` | 16435549550 | 19 | 275 | 748 |
+
+Les 59 commandes, 177 images et six niveaux de DNOI en 13 sont un témoin exclu des propositions. Les 137 commandes de SYME et DNOI ont aussi été comparées à 10. Les 22 et 10 continuations respectives datent les comptes de couleurs. Le contrôle `python3 docs/diagnostics/sic-clarity-lot-3/verify-repairs-10.py 13` vérifie les réécritures et les images. Sans argument il contrôle la série 10.
+
+| Revue | Note sur 5 | Gestes | Why | Check | Observed | Orange |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [SMLP](series-12-SMLP-review.json) | 4,2 | 59 | 31 | 59 | 59 | 28 |
+| [SU15](series-12-SU15-review.json) | 2,3 | 122 | 9 | 22 | 29 | 306 |
+| [SS05](series-12-SS05-review.json) | 3,7 | 55 | 8 | 46 | 12 | 99 |
+| [TN36](series-13-TN36-review.json) | 3,9 | 48 | 17 | 21 | 36 | 70 |
+| [SYME](series-13-SYME-review.json) | 4,6 | 78 | 78 | 78 | 78 | 0 |
+
+SMLP A4 et A28 différencient le contour du remplissage. A59 distingue les cinq couleurs autour du récepteur à l’image 72 et leur disparition à l’image 73. Dix-huit Why de clic précédemment proposés perdent le choix entre une réponse locale et distante au même titre que les six réexaminés. Ils restent orange. SU15 élargit sa revue de 35 à 122 gestes. La note de 2,3 n’est donc pas directement comparable à l’ancienne. Les 100 Check d’A23–122 manquent. A97 perd la survie du troisième motif rose. À A122, la boîte réceptrice contient 15 pixels orange sur 25, le masque bleu seulement 14. SS05 A139 distingue le contact à l’image 3 et l’absence des deux motifs aux emplacements testés à l’image 8. Expliquer encore le chemin qui s’ouvre pour A140.
+
+À TN36 A125 les interrupteurs 1 et 6 et la traversée à l’étape 2 sont réunis. Les démonstrateurs A51–55 et A99–102 attendent une meilleure preuve des transformations. Sur SYME les 234 champs sont proposés après comparaison. Les phrases de continuation restent longues. Relire le rendu en situation avant toute décision d’admission.
+
+**Bilan dédoublonné 03–13 validé par verify-series** — 747 gestes, 2 241 champs, 1 007 propositions (291 Why, 421 Check, 295 Observed), 1 234 hérités. Aucune admission globale. Les 58 propositions sur 132 champs du premier registre et les dix de CAVA restent séparées. Le contrôle complet de continuité des sources 12 est en cours dans sa propre copie.
+
+**Suite immédiate** — reprendre la cible vide après le mouvement à POLA A23/A38 et le maintien à A40. Corriger les alternatives de clic dans SMLP, les pixels hors case à SS01 et les contrôles de combinaison SU15. Figer chaque petite série sur sa propre source.
+
 ## 10 décembre · Préparation de 13
 
 Dernière tête vérifiée `ef20ec97a0d61a4b56b2810769cd3b4d9825eaef`. Le vérificateur complet confirme 660 gestes et 883 propositions pour 1 097 champs hérités sur 03–11. Série 12 sur `004bbcd68f1dcdadb6d32a19713e1028d70c7b19`, [run 48608730316](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608730316). La continuité de ses sources s’exécute dans une copie distincte des modifications de 13. Les résultats ne sont pas interchangeables.

@@ -1,0 +1,1874 @@
+{
+  "game": "SS05",
+  "series": "12",
+  "source": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19",
+  "run": "48608730316",
+  "artifact": "16435299026",
+  "manifestSha256": "d10a2258e039e6b60df1f1d70402e06d977bb24f24734c3fc4bf65edabdc5afb",
+  "whiteAdmissionsAdded": 0,
+  "scope": "Comparaison des champs des seules actions listées. Le paquet de chaque geste fournit le résumé, les faits du choix, le reçu et les images. Les deux versions anglaises sont dans la chronologie au même indice, à partir de 1.",
+  "proofPaths": {
+    "Why": [
+      "summary.choice.facts",
+      "summary.choice.evidence",
+      "before"
+    ],
+    "Check": [
+      "summary.choice.expected",
+      "summary.choice.facts",
+      "before"
+    ],
+    "Observed": [
+      "receipt.nativeCheck",
+      "before.frame",
+      "after.frame",
+      "after.frames",
+      "after.levelsCompleted"
+    ]
+  },
+  "rating": {
+    "overall": 3.7,
+    "dimensions": {
+      "clarity": 3.7,
+      "fidelity": 3.8,
+      "continuity": 3.0,
+      "evidence": 3.5,
+      "decisiveCoverage": 4.5
+    }
+  },
+  "findings": [
+    "Les 393 commandes, les empreintes avant et après et les textes hérités concordent avec 8618ee. Sur les 55 gestes documentés ici, 153 champs reprennent leur verdict après comparaison des deux versions. Les 12 Observed modifiés ont été relus avec les images du geste.",
+    "A1–4. La première montée montre deux déplacements simultanés. Le contrôle direct de la pièce magenta reste à démontrer. L’hérité conserve cette réserve.",
+    "A102–126. Le plan de contact en L7C15 et L7C16 fait suite à une recherche de sortie infructueuse. Les retours de transport distinguent le motif déplacé du motif fixe. Les Why expliquent peu les changements de prise et le nouveau trajet à partir de A118.",
+    "A127–139. Une fois le premier motif en L7C15, le second remonte en colonne 16. A138 le laisse en L8C16. A139 teste la dernière montée. Les motifs se touchent en ligne 7 sur l’image 3 et ont disparu de ces cases à l’image 8. Le constat reste limité au retour observé.",
+    "A140–143. Le trajet de treize gestes vers la sortie en L7C5 passe par L7C16 puis L7C15. Le Why omet le lien avec les cases libérées et le Check composé manque.",
+    "A356–357. Le Check distingue le point de départ. Le Why perd les quatre puis trois commandes nécessaires pour rejoindre la marque en L15C7.",
+    "A387–393. La traversée emprunte l’ouverture en L18C13 tandis que deux marques restent occupées. Le dernier Observed perd l’arrivée visible en L19C11 et conserve seulement la validation du niveau 8."
+  ],
+  "counts": {
+    "actions": 55,
+    "proposed": {
+      "Why": 8,
+      "Check": 46,
+      "Observed": 12
+    },
+    "orange": 99
+  },
+  "actions": {
+    "1": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 92437,
+        "summarySha256": "510fbc6183d4beb90d5de05b9771637caa12317f0a8ecfe19b0be340d76d6418",
+        "beforeSha256": "62c84dd11abf4ddfa3e0ff588783fd906feb978f4c14c02b821e8f5e258adced",
+        "afterSha256": "cbb8d286243d408cca8119e235b51254c9cd1641833126cf81a4400402d33784",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4b530cd04298862a",
+      "criterion": "carry.measure_direction_with_outline",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Up ne figure encore dans aucune mesure. La formulation nomme la commande et le repère L13C5 pour cet essai initial. L’hérité ne nomme ni la direction ni la case.",
+          "candidateSha256": "0017ff8fa04d3ed8860091e1b47871514cc49f914129727032f767e9627cad48",
+          "legacySha256": "3a382b26f5276b692f8157c443da35153188c877457e96c80d2e282573ed445b"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le lecteur peut suivre le contour et comparer séparément L10C9 et L13C3, sans supposer laquelle des pièces suivra. L’hérité les laissait à identifier.",
+          "candidateSha256": "2e59704e29acb3ade93f9321a66970e57355b2468d08c02d900ebe622819f22c",
+          "legacySha256": "4fef2309571f9da0b2aa6414967a468c81c88cf02e463929557efdc1533888a8"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour monte en L12C5. La pièce de L13C3 passe en L12C3 et celle de L10C9 reste en place. Le motif en pixels perd cette distinction et la réserve de l’hérité sur le lien de commande directe.",
+          "candidateSha256": "1f57cddfff1864913f2e1a9df0b8932d64ad15ded0b8d151a64267acae2e59c8",
+          "legacySha256": "4bacc647d91a0c3e46b0dd4ed9fcf2594c6168d214033c9f2cad67ab2baf5d51"
+        }
+      }
+    },
+    "2": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 92437,
+        "bytes": 124001,
+        "summarySha256": "91223256ca99d0f289f67aca41a24588246a9a97ca7267356e91741fd4ea3242",
+        "beforeSha256": "cbb8d286243d408cca8119e235b51254c9cd1641833126cf81a4400402d33784",
+        "afterSha256": "8a3eb6f0b447e34c458b00aa9a5af99abf9606d7a875204f672a42edd974b69a",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0cc7625d2b5899e5",
+      "criterion": "carry.leave_piece_holding_control",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le déplacement conjoint observé en A1 justifie de remonter la pièce de L12C3 vers la marque L10C3. Le candidat situe bien ces deux cases mais perd le délai de deux commandes donné par l’hérité. Garder ce délai pour distinguer approche et occupation.",
+          "candidateSha256": "5ef4aa9c99bee995b461d8ff575f6ac0d630af85a6663ffec11e0a19a49e3ab1",
+          "legacySha256": "dc39b639a1fb082ee5cd69514d87fa6be20196833c7991196a9c4de6024b946d"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la pièce attendue en L11C3 à son origine L12C3 et situe le contour en L11C5. Les deux destinations de l’hérité sont conservées.",
+          "candidateSha256": "52e79f7dd84e1522efc48374f628e3ef52e50db7adf7ca01908ff8a226cfc9ea",
+          "legacySha256": "dc3c78f103c7376a27968eb3c0cd1dc7c4dbbc53912b9d3bc287178bb0359b9e"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour est en L11C5 et la pièce en L11C3. La marque L10C3 est encore libre. Le seul déplacement du motif ne répond pas au contrôle des deux objets.",
+          "candidateSha256": "ae8e723cd7a517409d6f6e7ccfb0551e31f217cb09f62600eda9bad72eb09b21",
+          "legacySha256": "27fb3866aa4c6ef38626fa00591a6d44dd69d22331162a6bb466268e8f506a06"
+        }
+      }
+    },
+    "3": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 216438,
+        "bytes": 135131,
+        "summarySha256": "acfd6cad6d2d2eb1573824b5b5233efbc7e5b3f5cb557b0dd590e9483a1b4b3f",
+        "beforeSha256": "8a3eb6f0b447e34c458b00aa9a5af99abf9606d7a875204f672a42edd974b69a",
+        "afterSha256": "34088f0d4dc836a05d985b94b00802fd69aacf8fc5d880c0ede57da67d3c468e",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fb2bd324c9f57afc",
+      "criterion": "carry.leave_piece_holding_control",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Après A2 la pièce est encore dans le contour, à une case de L10C3. Le candidat explique pourquoi Up peut désormais la poser sur la marque du passage et conserve le but de l’hérité.",
+          "candidateSha256": "0d3710f3a66d954a8602b5a1b48b98ded6df9217b8f655ab54fc65f4b3f16e35",
+          "legacySha256": "4ad52cd138cbd52f114b98fa45b3307c18579053a7526c9c2d4893c2fa055dda"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La pièce à suivre part de L11C3. Son arrivée sur la marque L10C3 est distincte de celle du contour en L10C5. Le départ précis complète l’hérité.",
+          "candidateSha256": "96a241f93690808c9458732554cb95fa7ace20ea8483779e1929b5f979473bbc",
+          "legacySha256": "385cdadabbf16bf06dbf36dc5155a2a05431e7e8610e4f5f2413261c4a5fee48"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le quatrième retour montre la pièce posée en L10C3 et le contour en L10C5. La phrase en pixels ne dit rien de l’occupation que l’hérité constate.",
+          "candidateSha256": "44aac48458e78ea7353dc00b93bc5d89544a64f5d6a1c98e59a6a1897455714c",
+          "legacySha256": "535ac23566bcb8090cebc550fee158e8730272f2782efc909c97844dc2f9cb2a"
+        }
+      }
+    },
+    "4": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 351569,
+        "bytes": 138734,
+        "summarySha256": "8101b5bd5b952f13df22ec82bdf9a31476c8ac7609bf195c5721442e7efcab6c",
+        "beforeSha256": "34088f0d4dc836a05d985b94b00802fd69aacf8fc5d880c0ede57da67d3c468e",
+        "afterSha256": "eb76ba0dfbe3b35ba97a0c2ec0b40375cdf4b160bc26895ccf1254779d1b0529",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:1748621aa835b370",
+      "criterion": "carry.separate_direction_test_from_weight",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La marque L10C3 vient d’être occupée. Up commence à écarter le contour avant un autre essai de direction. Le candidat laisse croire que la direction de ce geste reste à mesurer et perd la durée de trois commandes de l’hérité.",
+          "candidateSha256": "4f7f7e19b00cd314b41b9ad23d35b1006a8169dffbdd7b1fb62df88bf4bcc814",
+          "legacySha256": "61c8396441d5625e7025ec2062412a48989045c9037eefaf5c487606fbd9dffd"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun Check composé. L’hérité vise L9C5 et vérifie que les deux pièces restent en place pendant cette première séparation.",
+          "candidateSha256": null,
+          "legacySha256": "7a993e2ce2260b4bece3f2a55eb957f31c7806f636b9009c56d956b91dc2c4d3"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L9C5 et la marque L10C3 reste occupée. Le mouvement du motif seul ne confirme pas que la pièce a été laissée sur la marque.",
+          "candidateSha256": "526662c22cc6afcd9dcf27409f3eac07f85e02750a5b7183b78dc2a586d062ce",
+          "legacySha256": "974cc8a57711fecb116d6a0a831d875a05753f8d644603b4c8aebbb841eb5e17"
+        }
+      }
+    },
+    "102": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 29394164,
+        "bytes": 394094,
+        "summarySha256": "3eaa8f930f1869c999ad048526a40bccc3e4bad9c933d55204003adc8c44656b",
+        "beforeSha256": "2d0272ca73e4fdccb054e3fb03762d46e75d8277cc659908f6a8d586b3813ed5",
+        "afterSha256": "a7f49bccc9b43222e568f633763c1d2a9956082d7bb92ca0c571e347f48dd88f",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:102:frame:bcc85ed983fd11eb",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La recherche d’une sortie a échoué. Le candidat explique le choix de monter en L12C8 pour amorcer le trajet de contact vers L7C15 et L7C16 et laisse son effet ouvert. L’hérité omet la raison de cet essai.",
+          "candidateSha256": "9db55422de03829f631ea12566bc7aa68da3059db7edfa06e5ade4d57caff4ca",
+          "legacySha256": "98745f1d1e43e5a851f7e50fcc34f5c68a236c3ce2db22fe14dfae552e0ce8cd"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L12C8, le candidat associe les deux repères qui doivent rester fixes, L8C4 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "749dee781856e555c0a83f859b983db77c47b4008e1ac746f30b4976282409b6",
+          "legacySha256": "c0bbda688866381adf3e55cc6626971323262510a1c5c17e28176ca00739cce9"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L12C8. Les pièces restent en L8C4 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "1d43203716ed6f5563d42aa1108b79f151b0b45d5239e76c1b2c55d656544ea7",
+          "legacySha256": "0f06bb8dfa9f20e426e5543dea5a3552b78894f5430ac9f78dc390b995f93259"
+        }
+      }
+    },
+    "103": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 29788258,
+        "bytes": 386740,
+        "summarySha256": "4aed7cd7bea9ba2c2a3349f86fdc637a881782e702cb80218d15ab267c6c5963",
+        "beforeSha256": "a7f49bccc9b43222e568f633763c1d2a9956082d7bb92ca0c571e347f48dd88f",
+        "afterSha256": "6d484ba2771b09b87b953c92c9dc2c768ce455e7f494d1d01b1ea61854ea3606",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:0cededb8c9905c51",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Il reste à approcher la pièce L8C4. Cette deuxième montée réduit l’écart vertical sans encore la déplacer. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L11C8.",
+          "candidateSha256": "6db3f88d18127ebb2d2965009bbc0daee7e341c980f9f90b95a8891bcde36b06",
+          "legacySha256": "00572d45c0dcd93bb4bddad2cd417d1535759bfbd14609177e4dd89a33a72bf9"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L11C8, le candidat associe les deux repères qui doivent rester fixes, L8C4 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "55189af272d99237b1cf8734b8692f921e47f52a30fe64fae92fa3c1dbd315da",
+          "legacySha256": "9ccaf12c07f0764dfc5629e9a043c2dcf26ae262d5fdde3c1ce3c23fffa137ee"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L11C8. Les pièces restent en L8C4 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "30bf84d4af57579052aaf0bd9540f859dbf682188dc9713addcd41bc14e2b7ba",
+          "legacySha256": "3a450e5117d77fca7a9d41ef92b4a046e4ec1341b9ca578a78610f471f082109"
+        }
+      }
+    },
+    "104": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 30174998,
+        "bytes": 386686,
+        "summarySha256": "28be28db8feac3dfb29877edfde514205e282d874f10c22acf926fd8741a9a13",
+        "beforeSha256": "6d484ba2771b09b87b953c92c9dc2c768ce455e7f494d1d01b1ea61854ea3606",
+        "afterSha256": "16b68bc1200c59d2dd1ea0af4ac7ec3d293e52eb456939597b7c6265f024a101",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:104:frame:c534e46e1659b8da",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La montée met le contour deux lignes sous L8C4, encore quatre colonnes à droite de cette pièce. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L10C8.",
+          "candidateSha256": "7d2abeffe01d5bff882e72d0e20ceadb234da601b8b50a1d34a651aa9f5892be",
+          "legacySha256": "016ae58ec0ecd76a9db89d398977c7ce92ea7a059e24813ca38ad06328c7a8dc"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L10C8, le candidat associe les deux repères qui doivent rester fixes, L8C4 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "60ff7bcfd0e082fbdb48814151fdcd2e2be49c97a1d4eec995394a577d20aa83",
+          "legacySha256": "0ecc5c02d2d9b026e0029bda2607a65732168f334bb262886617f76e5b826c53"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L10C8. Les pièces restent en L8C4 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "5ecaed63df8d0828525b7c5690596f636d8f5c38d3faafa67a87841e183d5da0",
+          "legacySha256": "d0087066d8b629f5879da8a7866ee031564669ec502f7dd55193746848b1d092"
+        }
+      }
+    },
+    "105": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 30561684,
+        "bytes": 386183,
+        "summarySha256": "8759763c160076befdc874ef6b4dcf0d459e1d63e6ed405c887b429d824f0bfc",
+        "beforeSha256": "16b68bc1200c59d2dd1ea0af4ac7ec3d293e52eb456939597b7c6265f024a101",
+        "afterSha256": "44e7670ff2db88e82a602567034d668f29a3cd17359d07437e98be5d62a16fa4",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:105:frame:d7f04574c142aa34",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le virage à gauche ramène le contour vers L8C4. Il reste trois colonnes d’écart. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L10C7.",
+          "candidateSha256": "0072ced006b74c9de9c73c9ff264829ebc193ac43419f7c50d167c7159e4b45f",
+          "legacySha256": "43115bf0ad992aa407712069e610e218f39e9bc0ab48a1cf1e7d583985af50d0"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L10C7, le candidat associe les deux repères qui doivent rester fixes, L8C4 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "facb27f21f9bb05e9d19555bb3af5595812ee1b5538c09839b9eaa61fdd212ef",
+          "legacySha256": "2d9b036cbab39f212e90c9050c0b0ab9a739eeaa73548f0e40817ecfa01dbde5"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L10C7. Les pièces restent en L8C4 et L11C16. Le décompte des pixels modifiés perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "f76b1235457a8c594660a41afc31443be08a9a5d2d1bb546a801637cca2cd44f",
+          "legacySha256": "949478c4742934b3a33f3252b04396cb5f6a02914c6ad4703aa72931d2d1d20c"
+        }
+      }
+    },
+    "106": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 30947867,
+        "bytes": 376817,
+        "summarySha256": "817baca91e9db50e52d4c635927267a9ed62975311d96164970ee2f827a53cbc",
+        "beforeSha256": "44e7670ff2db88e82a602567034d668f29a3cd17359d07437e98be5d62a16fa4",
+        "afterSha256": "da1cf41aa97cc928d99ee125c90d41f8955022c8345318060a234c560ef28c5f",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:106:frame:1e903d5842199d14",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La pièce L8C4 arrive au bord du contour. Elle n’a pas encore changé de case. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L10C6.",
+          "candidateSha256": "9c200a7dfd13b39da160fd7646fd5b4ae3ddcce4ddbfd794aa1b3dd476eb8c2a",
+          "legacySha256": "75a9c8c346904779c6a6d7442671b6188497907b8430f60a9e8e656ce2080b07"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L10C6, le candidat associe les deux repères qui doivent rester fixes, L8C4 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "28f83f519ade5b08d5bbea09a7a4575290097a5d70e0d3cc3039ce487bb740e3",
+          "legacySha256": "a9e0f0a718d14982d1d2dcda8be69c20f714988833f8d36faa0754015c0f3f2c"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L10C6. Les pièces restent en L8C4 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "ea51add469afe2cbe82afc952c4d8c8af35e356d85abe5d3c323ae44a717912d",
+          "legacySha256": "895a2a7525992975c9adb0a1888249b9e51418922dd7adb03bb121d7931b1c64"
+        }
+      }
+    },
+    "107": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 31324684,
+        "bytes": 366397,
+        "summarySha256": "ada060710d59fea3c823109618ae0f85b232bec0c88cacb2ff59376fed59e801",
+        "beforeSha256": "da1cf41aa97cc928d99ee125c90d41f8955022c8345318060a234c560ef28c5f",
+        "afterSha256": "c329d4273312099f27da9811eba4b34b3efe9edd5be363e20064482cda310736",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:107:frame:6497d88336c7b089",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le changement de sens entraîne pour la première fois la pièce de L8C4 vers L8C5. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L10C7.",
+          "candidateSha256": "0ddeb71f03590aaba86abd19c2ea03f294feafce66e607d355cf9cdee11ad9e9",
+          "legacySha256": "43115bf0ad992aa407712069e610e218f39e9bc0ab48a1cf1e7d583985af50d0"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L10C7. Le départ L8C4 permet de reconnaître la pièce à suivre jusqu’en L8C5. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "ef09ec553ae41a36df3c818ff1632655e9ea0f668c93c275f177749cd777c6e7",
+          "legacySha256": "c0d876a3736b76b461eab9695e836939d54abe242c57b4676a4bcab46d12bb7f"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L10C7. La pièce passe de L8C4 à L8C5. Le décompte des pixels modifiés perd le constat de l’hérité sur la pièce transportée.",
+          "candidateSha256": "e6256a9d550c5a8b3f15e2e5e4d90b791a75f2e0d8f282e174b9e9aa0977c422",
+          "legacySha256": "8777580a06a9fdeb03104ca5455d75c3929de917c91ea4932a8a1f30fd9b7aac"
+        }
+      }
+    },
+    "108": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 31691081,
+        "bytes": 364585,
+        "summarySha256": "cf6fc688ce44b6bbef294143def7e6454483b5811647b2bfa10eb0712fb58b04",
+        "beforeSha256": "c329d4273312099f27da9811eba4b34b3efe9edd5be363e20064482cda310736",
+        "afterSha256": "3d2f1fcc6893eccb9b6caa7d1a28c3150aa7b01e1f7b124489d5d21cf1197344",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:108:frame:b96e7f3fd32e891c",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le trajet de la première pièce se poursuit vers la droite, jusqu’en colonne 6. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L10C8.",
+          "candidateSha256": "d0263d8be9ce65dfd5ceaac0422014f88b04ce78fa452198a069cd7222a28a5a",
+          "legacySha256": "016ae58ec0ecd76a9db89d398977c7ce92ea7a059e24813ca38ad06328c7a8dc"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L10C8. Le départ L8C5 permet de reconnaître la pièce à suivre jusqu’en L8C6. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "db0f584cdb6eb13bca173537136f8ba6a784458a3887211eebadd0533ae4d89e",
+          "legacySha256": "9b50ef78405031ac74cd47747c1ec7a22d65cce2a5e100bf2a347250d552fd5d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois images confirment le trajet de L8C5 à L8C6 et l’arrivée du contour en L10C8. Le composé conserve ces repères de l’hérité et situe aussi le motif identique resté en L11C16.",
+          "candidateSha256": "65b614c8750eb14abec2985b32459bc04424633e595eef63701ea72f0329c8a3",
+          "legacySha256": "71b20178f9918e0a056980196810bb44000ae7b55c423b6ff7f3ddde34702eaf"
+        }
+      }
+    },
+    "109": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 32055666,
+        "bytes": 361890,
+        "summarySha256": "c0361edb9a04a7b685000ed9731d190b66676682e44059e2c7c999998f746f2d",
+        "beforeSha256": "3d2f1fcc6893eccb9b6caa7d1a28c3150aa7b01e1f7b124489d5d21cf1197344",
+        "afterSha256": "bb24ceedec13f310f588d5917e98d263e63a60567d9ef8781b9d54e64e9e82dd",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:109:frame:dcf55a047b1696bc",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La montée met la première pièce sur la ligne 7 du contact, en colonne 6. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L9C8.",
+          "candidateSha256": "884cef1e5e8f639091204ec4dd43e2e55452c302c3438446b4e960f0ff7495af",
+          "legacySha256": "68ad5fb6d4242a3976e5a6fcf5b769099d961f1149f77d0fe6ed3cefe5107472"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L9C8. Le départ L8C6 permet de reconnaître la pièce à suivre jusqu’en L7C6. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "3d73c3e56e2b6fcb7bf253b84776c036d72c69c6e9533465c8864abb248830b2",
+          "legacySha256": "5c4cd575e2fe2935bdfbc2477cc6f5f1d1d23bcaacdfa3e4792abecf75300b63"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L9C8. La pièce passe de L8C6 à L7C6. Le décompte des pixels modifiés perd le constat de l’hérité sur la pièce transportée.",
+          "candidateSha256": "0cc829bd7ae7a5a13662c0f3bb8d75363081dff2271ed0d1e24f6e74bc901e2d",
+          "legacySha256": "0aa98a06ee6393bc888544779f59fb5efca7902c942615bfd287f9d3b5265cf0"
+        }
+      }
+    },
+    "110": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 32417556,
+        "bytes": 361929,
+        "summarySha256": "afb62c3cc36d1113e941d04bcf444140ae0db21d3c070682fdba77a2d3d5c257",
+        "beforeSha256": "bb24ceedec13f310f588d5917e98d263e63a60567d9ef8781b9d54e64e9e82dd",
+        "afterSha256": "f1d508c7576a75ae955dcf55e8c36f579c22dc58a624aad6983c0fb940c19f13",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:110:frame:177562cafbece4ea",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le virage à droite commence à transporter la première pièce le long de la ligne 7. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L9C9.",
+          "candidateSha256": "a539dcb7a1c4e1a5bd823753f289ae5550ddbf392995923b89c74cd1b4323bed",
+          "legacySha256": "e964023fe7922bde92797c26238dff9824394462979a654ad146515bd9ac8e5b"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L9C9. Le départ L7C6 permet de reconnaître la pièce à suivre jusqu’en L7C7. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "68e4614dbbd3bcc8afdba14b2fca9b81a46d2fcbacce2dd2d4b76f2a3ce48d1b",
+          "legacySha256": "28209941c2d992ad99f8a94fce443cee4c86fbc9932ec9fd481d1380a499d998"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L9C9. La pièce passe de L7C6 à L7C7. Le décompte des pixels modifiés perd le constat de l’hérité sur la pièce transportée.",
+          "candidateSha256": "e6256a9d550c5a8b3f15e2e5e4d90b791a75f2e0d8f282e174b9e9aa0977c422",
+          "legacySha256": "6ab92bfa87c51f03382b91d1377d4fc105cae32b67a25abb1628064d6ede3a47"
+        }
+      }
+    },
+    "111": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 32779485,
+        "bytes": 362770,
+        "summarySha256": "c3bf3074ec77360852554c0275d07809135ec679e5c83bedd69d7860d2391407",
+        "beforeSha256": "f1d508c7576a75ae955dcf55e8c36f579c22dc58a624aad6983c0fb940c19f13",
+        "afterSha256": "08861853e3e275e75f474f3922049e59e6629e3d52e99cfae64c0b13b677dde2",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:111:frame:4e9a603bc9dfa064",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La pièce reste sur la ligne de contact et passe en colonne 8. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L9C10.",
+          "candidateSha256": "408c97aac5a31db052383fa69366d7776ec57638b1f8b64602f747a94e090312",
+          "legacySha256": "22bbe0d9ef6a3cbdf455acb86511b15935b152334693aa05e3dde019824c245f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L9C10. Le départ L7C7 permet de reconnaître la pièce à suivre jusqu’en L7C8. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "23d2bc1da88e184b6ceb801b4664b8f93c9a15a4a77bf3cc4f034eda1f70aa31",
+          "legacySha256": "c97f96bcbb4e09a036e244fd439eec6386e420bae7fa5b8a3d98120421a52a8a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois images confirment le trajet de L7C7 à L7C8 et l’arrivée du contour en L9C10. Le composé conserve ces repères de l’hérité et situe aussi le motif identique resté en L11C16.",
+          "candidateSha256": "78737153881589de39fb2aa5f840dc71fa20e02c026178c286041f83c9ec7db5",
+          "legacySha256": "4f37e4b559f60d7127bc0362e1909140a7434c906bac66c60e3684397a40dc0e"
+        }
+      }
+    },
+    "112": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 33142255,
+        "bytes": 362818,
+        "summarySha256": "577cc21553aa0b4a10a42cc407794d3b726f476332bb0aefeb936ba99e3a565b",
+        "beforeSha256": "08861853e3e275e75f474f3922049e59e6629e3d52e99cfae64c0b13b677dde2",
+        "afterSha256": "6f2b78d0353ebfb053ca900d4a6b326b1267e217de7f9a2deaedaf37a3bc1369",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:112:frame:227f9fdfba36438f",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La pièce passe en colonne 9 sur la ligne de contact. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L9C11.",
+          "candidateSha256": "ce81a5ea395a7a96c9ea4498114e0dc18f4ae529b02e85ef59e169047a0b6b98",
+          "legacySha256": "212ae4ff5255642c3cdd1a6596dc5d6a2604447c40b0e3a528f7f9359f9fb8de"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L9C11. Le départ L7C8 permet de reconnaître la pièce à suivre jusqu’en L7C9. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "9363dbc5bb0a6ddcb193f178df295c5f05d73f5d6a4df659e2844b4569154384",
+          "legacySha256": "8402e394422c5d80c43dacdb9d60c6bb3a1d82cdda3d6590287877d3d557e300"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois images confirment le trajet de L7C8 à L7C9 et l’arrivée du contour en L9C11. Le composé conserve ces repères de l’hérité et situe aussi le motif identique resté en L11C16.",
+          "candidateSha256": "379ce427812992c4ea6d122c1eec5b051051e56e5d4eaf792534916455497a09",
+          "legacySha256": "52ec9527bcd05296833266fdc8aa97fcd60676fbfbdfa86ce68503aa0a386efb"
+        }
+      }
+    },
+    "113": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 33505073,
+        "bytes": 362836,
+        "summarySha256": "81118a837e2a6202bf8240fff6c5d3b570fd44d666a49fe6c557a64503df38fa",
+        "beforeSha256": "6f2b78d0353ebfb053ca900d4a6b326b1267e217de7f9a2deaedaf37a3bc1369",
+        "afterSha256": "5546139511130ad3ade130c68d6ee2d83a929e79994f05820f2fadc54a42b2c6",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:113:frame:6e328654cd37c65f",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La pièce gagne la colonne 10. Le second motif reste en L11C16. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L9C12.",
+          "candidateSha256": "3acb8d6b0dbef125d1f55fea969ab48744ec5f0770d56985c2e725a280c9eae2",
+          "legacySha256": "13c94c6365d098fdb5a12a1b741ac408f13b9a8fb9b53339c23012fdd2c42363"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L9C12. Le départ L7C9 permet de reconnaître la pièce à suivre jusqu’en L7C10. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "50bc55f3968dbfe6f9e14987a1eef189a0917424bbe4ef7c71c33bdb86062e9d",
+          "legacySha256": "0e1566c3a31f5fdd98a91fe68a23f9fd005b1a22de334ccda47f3c3b60e93dfa"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois images confirment le trajet de L7C9 à L7C10 et l’arrivée du contour en L9C12. Le composé conserve ces repères de l’hérité et situe aussi le motif identique resté en L11C16.",
+          "candidateSha256": "9334320378ae1ae71ef823330d03ae975c54afb9c49e0e8d3dd42dc01bee7b07",
+          "legacySha256": "e68143e474e1a67e8000b4112a895fc77f2834c7d4d6d1a3506e96830004c299"
+        }
+      }
+    },
+    "114": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 33867909,
+        "bytes": 362830,
+        "summarySha256": "395ebabdaaa5eb0cf6634aa5f69f539a225a24cf3bae7ca4e11cb1a40714f1f3",
+        "beforeSha256": "5546139511130ad3ade130c68d6ee2d83a929e79994f05820f2fadc54a42b2c6",
+        "afterSha256": "e53baa856654a7da68974756edca84ff7c730d16862d126670fd43ac7c197efd",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:114:frame:568401a29fc18fe0",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier transport s’arrête provisoirement en L7C11, à quatre colonnes de la cible. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L9C13.",
+          "candidateSha256": "7e71f5eca1f59d3be1fb8d5bb62c073b99185024000dc6c3f6ca12ee39777c8e",
+          "legacySha256": "de9cb8f526afcaf9daef10e6e39d7accb486ac9a8ebad6ff3c6218ee220aa820"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L9C13. Le départ L7C10 permet de reconnaître la pièce à suivre jusqu’en L7C11. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "4b43208a38850a1329841fd2e9f0097d98e0ff9adb9181a674db0261211bb4b9",
+          "legacySha256": "dfc627980715bfdb2cd8242e7c93fe68074f3919485e1ce6092d2f37a56d7734"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois images confirment le trajet de L7C10 à L7C11 et l’arrivée du contour en L9C13. Le composé conserve ces repères de l’hérité et situe aussi le motif identique resté en L11C16.",
+          "candidateSha256": "5d5e0de750a12a9fec1f92ca7f41dde3c7fbec6c2ddbfc4c3f9ed6eb01e937c0",
+          "legacySha256": "446db6e4effac2af902169814a153acd6c2066139f5026d72a80db7e19056488"
+        }
+      }
+    },
+    "115": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 34230739,
+        "bytes": 361620,
+        "summarySha256": "97f17d9bffb123130db8d955ef463168bb04ca9e089050cf1c8df7d6553e1631",
+        "beforeSha256": "e53baa856654a7da68974756edca84ff7c730d16862d126670fd43ac7c197efd",
+        "afterSha256": "c8fa43f868953c375da2643a7751cfd12280aa1fc21f65e089512df163664a08",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:115:frame:c1786e8a4acef21e",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour descend en laissant la première pièce en L7C11. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L10C13.",
+          "candidateSha256": "995831f9673e0a4638729698dbd8d26545c7258e19c91984afdeff59ab1399a8",
+          "legacySha256": "d172d3f1c3318d793cfd0fd586784825222ede09777ac3bad796c457c46cd02d"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L10C13, le candidat associe les deux repères qui doivent rester fixes, L7C11 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "0bf4cec7096de4b94d62bbc1d39b82b8a678ce74d5146d3802952518ca801a4d",
+          "legacySha256": "d95acc2d40d93c882009c5e56c6878a3eb553667bae68c6c3ddf8d225ba68ba4"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L10C13. Les pièces restent en L7C11 et L11C16. Le décompte des pixels modifiés perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "e5f0d428e736c44ecadb8c1afd499f0a10bde933eb14d857ebb03335f7fc8994",
+          "legacySha256": "2d6bdba0ffdfb8bc66bec6e1f4df8e32211aaaac8d9fee1f4946853ddd1d15b3"
+        }
+      }
+    },
+    "116": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 34592359,
+        "bytes": 361918,
+        "summarySha256": "fb20f383d68770206044fb70533c469c5518ba42a57dc647901511d96dc4132f",
+        "beforeSha256": "c8fa43f868953c375da2643a7751cfd12280aa1fc21f65e089512df163664a08",
+        "afterSha256": "97d3d78c184bb488be620007d9dd8af6c63c1974d5bea196e205a74521e1e1a1",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:116:frame:6d5acbd26e9b31f0",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La descente éloigne le contour de la pièce en L7C11 pour préparer son déplacement latéral. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L11C13.",
+          "candidateSha256": "10eeee34b2b164199f012e72eb8ac3eee08dc6f9fd44144c270660f6a675b432",
+          "legacySha256": "9d5fc43a169183cb01d511f2008d1e1cbb8b904eeac2cf4803d6944befc16ec4"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L11C13, le candidat associe les deux repères qui doivent rester fixes, L7C11 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "e438cfbc78548b94df841044ff42f8dacd8b4d5544818516028a69266da6e545",
+          "legacySha256": "68a300944b0b52f26e0ece1541a046e61a60ee3a873c4cfc533eb803f2d6eaa2"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L11C13. Les pièces restent en L7C11 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "6a6195dc920b1ceaa55438a5e45f2304f8088f52e05fb33409874d99b866c16a",
+          "legacySha256": "4ff1b8b60a86f15a642696fc55550c46f999fa7ce7fac1cc06b905a22d343023"
+        }
+      }
+    },
+    "117": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 34954277,
+        "bytes": 370821,
+        "summarySha256": "4e5ad85b9b0ebf4e94b0b29e4ec14ad837966c510699a4aafbe8d1506fa690d8",
+        "beforeSha256": "97d3d78c184bb488be620007d9dd8af6c63c1974d5bea196e205a74521e1e1a1",
+        "afterSha256": "b9532dc3eb2a097a9a55838743237d3e80835f9de0bbcfe68759a069214efbaa",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:117:frame:da9a75e5c9459c2f",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour tourne à gauche quatre lignes sous L7C11. Les deux pièces restent en place. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L11C12.",
+          "candidateSha256": "bff6931caa03418f2a3afb8cff1ec3ffaba79ca96f3f0f92c15ad65050cb0812",
+          "legacySha256": "93faaca4475ad3e978c7b658da799cb37dcb8143731d5008c0fc33e97ff92c60"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L11C12, le candidat associe les deux repères qui doivent rester fixes, L7C11 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "662efdf159f299662a45b13f557cd52d6c044739553d2b594121f1f6161d62b5",
+          "legacySha256": "1cc8d3d51ca7874a68dd048217f662264341ae3d3868987e5c41d615ce5d51ce"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L11C12. Les pièces restent en L7C11 et L11C16. Le décompte des pixels modifiés perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "f76b1235457a8c594660a41afc31443be08a9a5d2d1bb546a801637cca2cd44f",
+          "legacySha256": "587637cb8bad6252bf3418ce00aa056fc7a4280e1058eb878909bf743046e88f"
+        }
+      }
+    },
+    "118": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 35325098,
+        "bytes": 386186,
+        "summarySha256": "6f04fce4a5c10a16fcd1bb8116727f9973b60f0c4af69d71cccb209309dc6ded",
+        "beforeSha256": "b9532dc3eb2a097a9a55838743237d3e80835f9de0bbcfe68759a069214efbaa",
+        "afterSha256": "a0a93dbfe109f970f26a2e5375f2a227e51f3f7881c02f484fec213d8a9f9f3c",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:118:frame:ef5ecae8404e7fbd",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La nouvelle recherche donne 22 commandes. Le contour passe à la verticale de L7C11 avant de la reprendre par la gauche. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L11C11.",
+          "candidateSha256": "7eb9e690a8404189d8752b2f71cf7b2dba25d57588f0f1cd3805610ef65798d4",
+          "legacySha256": "8a59a4f0907b566dd4845c28195b229eb079b7756cffddf4ad17711bc72cb76e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L11C11, le candidat associe les deux repères qui doivent rester fixes, L7C11 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "8c9c8f5226ca8081f2d987ae083bdac01acc3753fd06d85b83f1e8b9806fa09b",
+          "legacySha256": "18cb76e1917510b29e6a8c912e854ee0a1d97c3f6f36bc7e663d4b40f150002c"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L11C11. Les pièces restent en L7C11 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "8410bed11ac336fde67eae7847bc53ef2d986ef9184fa4709c6269d4c45b3b84",
+          "legacySha256": "b54b71552faa583088fac022aff9d412e1989d25059bf0886620c37bff51f88a"
+        }
+      }
+    },
+    "119": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 35711284,
+        "bytes": 387182,
+        "summarySha256": "f3216600f2303950f145530111d025c496f257c7f303752ead2f0157681f6d2d",
+        "beforeSha256": "a0a93dbfe109f970f26a2e5375f2a227e51f3f7881c02f484fec213d8a9f9f3c",
+        "afterSha256": "8913ed3fe2bcb58db9cec08817335cca3fea38cb8389473c242dfc033eb4974d",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:119:frame:a93b3b2321b7b7b5",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour passe une colonne à gauche de L7C11 et reste quatre lignes plus bas. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L11C10.",
+          "candidateSha256": "0b611863011539e79e612d46de3c922f7d9adcb17f711ca4515e798259a93f2a",
+          "legacySha256": "0e021537b424f99891c523795fe1d12067b917c8d2c29a932596948c1f828c80"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L11C10, le candidat associe les deux repères qui doivent rester fixes, L7C11 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "a12effccfb28b169628b2a65521394a2f39e58dd3f1144495c9f9679eb61a9bd",
+          "legacySha256": "626222e6bcd881fbc605556780cee7cfb8563e793db3c427139838be92bbe829"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L11C10. Les pièces restent en L7C11 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "b9744567165fc149dd4818efa2ff7d31163a7156de4e1d3f08036b8314a4ce9b",
+          "legacySha256": "016b71945f5274d8febf218918f9c376eda9d6ec8af6b28e39d95682468d50e3"
+        }
+      }
+    },
+    "120": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 36098466,
+        "bytes": 387138,
+        "summarySha256": "17caef65ac8fa2de98168f8d988efeaf3f3eef72bf33236626fd2df34f1c501c",
+        "beforeSha256": "8913ed3fe2bcb58db9cec08817335cca3fea38cb8389473c242dfc033eb4974d",
+        "afterSha256": "407bab28f95c9e126b6ced7b530c2dcc8e141a32b99c63b6c19af04cae542f18",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:120:frame:976e86c936d8eec1",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La colonne 9 est atteinte. Le contour est maintenant deux colonnes à gauche de L7C11. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L11C9.",
+          "candidateSha256": "699da163bb183a3b078257c4af5621d8c798e92fed585a023a0b4df87b1a0c76",
+          "legacySha256": "091fc3f4f3d00e5db4474a4e779ddbca74c345d3d752c6a486849928ab26ede9"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L11C9, le candidat associe les deux repères qui doivent rester fixes, L7C11 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "198eba138c70917e68ff6503ea01535ac4784e1a06a522ec9162262b008992c0",
+          "legacySha256": "4821b17305bf0625d67d6e0eeb968c54163a224e411ae1129ec1c85eff513f1a"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L11C9. Les pièces restent en L7C11 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "5f44f7a1b17fb9c9d3251c15dfb8a3d36356e61291f5464c06a97d83b6cab6f8",
+          "legacySha256": "1d0e8d8fe0b1ee448bebd77a4a26af06f9b955ffdb4930c59fafb168968c2f2e"
+        }
+      }
+    },
+    "121": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 36485604,
+        "bytes": 386871,
+        "summarySha256": "5cca03f6a7beb9035b0eb27ccd60017c487af5163ad3106e24bdfe4e2f6df42d",
+        "beforeSha256": "407bab28f95c9e126b6ced7b530c2dcc8e141a32b99c63b6c19af04cae542f18",
+        "afterSha256": "0bd16ca10c99d9718bd4f8b59ab5a33a0521cd39a6dd33cd21ecc1f16b5a4966",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:121:frame:e73c73638e55b254",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La montée réduit à trois lignes l’écart avec L7C11. La pièce reste sur place. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L10C9.",
+          "candidateSha256": "54868cf64813c1a6535eee4e0a78539008ff83aa8ea8fd70fd3e60582e3733f3",
+          "legacySha256": "19b7060b8971b5b03b3d0cc1bff24f97f63bb9aed2bd2ae0ae1f34f08bec1c73"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L10C9, le candidat associe les deux repères qui doivent rester fixes, L7C11 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "6a6c8888b7f818817ddf79f7a37d460e22e0ad50ed1612e93fe1d197980604bf",
+          "legacySha256": "6511b7e168ee0ff5d86f717828e67553e3491d26b47601bc08453df1b1b76722"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L10C9. Les pièces restent en L7C11 et L11C16. Le décompte des pixels modifiés perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "bd194e0a772c504d8f179f276650296c9e43f58c512d0abe9f5ae5ea860dc48a",
+          "legacySha256": "2cae2275aa4d9b980466089658035d88742a7ea04170e829a62b3de9f034863a"
+        }
+      }
+    },
+    "122": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 36872475,
+        "bytes": 378464,
+        "summarySha256": "eaa27154fae06c2833d5c0c03560578e0adf62427b5d1540ad527dcc4ce9096a",
+        "beforeSha256": "0bd16ca10c99d9718bd4f8b59ab5a33a0521cd39a6dd33cd21ecc1f16b5a4966",
+        "afterSha256": "fafd7f7b36a97ed60e20c0e1a34a68fd7537726a1771384c5a7c4726083d7b03",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:122:frame:b18d65534056c16d",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour retrouve L7C11 sur son bord supérieur droit. Ce pas achève le repositionnement. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L9C9.",
+          "candidateSha256": "93012f1dca96bb004ca19144d029c9c8354ef38e1e5df83c5f5bc9ff36ca75dd",
+          "legacySha256": "e964023fe7922bde92797c26238dff9824394462979a654ad146515bd9ac8e5b"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L9C9, le candidat associe les deux repères qui doivent rester fixes, L7C11 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "7273bd818c2f8c90791def8fef08cbd3eb1ec0447911d71c9ea440c762019f86",
+          "legacySha256": "ab5ef9027bbe6306169bcf67d3911e39ae747c10e4aa44fbf54355adbc317df8"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L9C9. Les pièces restent en L7C11 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "067e2cb243182b9a2a52d90cb2c7c94242da51fa576d0907849ffbd0a10897b5",
+          "legacySha256": "9718eaf90fb7eb9b0b689a6e0db792613e9e9b02540ec76b603cec2b52214601"
+        }
+      }
+    },
+    "123": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 37250939,
+        "bytes": 368760,
+        "summarySha256": "14f41ce18be4927d162c5949bb7c5d9076a8950562cc8f6c2cc6df273a30ec28",
+        "beforeSha256": "fafd7f7b36a97ed60e20c0e1a34a68fd7537726a1771384c5a7c4726083d7b03",
+        "afterSha256": "08b2aa046c31eb62ee440aaff871f19fdf48bedc30b0e0683b3235b73b3ae366",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:123:frame:6cdc74f694c69a41",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le virage à droite reprend le transport de la première pièce de L7C11 vers L7C12. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L9C10.",
+          "candidateSha256": "21578d2a393c9bff83bb58e297c3dd1a7130338b74825d2ae18d645e974e4ff2",
+          "legacySha256": "22bbe0d9ef6a3cbdf455acb86511b15935b152334693aa05e3dde019824c245f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L9C10. Le départ L7C11 permet de reconnaître la pièce à suivre jusqu’en L7C12. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "6e6bcad604b9004c56c7f8475d49d176d3ef5d42c4da866c4185db8f18f0d7ed",
+          "legacySha256": "2328afbcfe4dffaeb18b2bc85d54904c29939dbbaed2d101fa6d5016e4fdf3ab"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L9C10. La pièce passe de L7C11 à L7C12. Le décompte des pixels modifiés perd le constat de l’hérité sur la pièce transportée.",
+          "candidateSha256": "e6256a9d550c5a8b3f15e2e5e4d90b791a75f2e0d8f282e174b9e9aa0977c422",
+          "legacySha256": "615bca8266d1d6857e3e66765879ba4167a5204ddfc17c48acb6cef2776ceaf2"
+        }
+      }
+    },
+    "124": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 37619699,
+        "bytes": 366956,
+        "summarySha256": "9f2456578d0a11cb9a7522860aec2b4e6ea219a679ef58837ff38ea0d6245c2a",
+        "beforeSha256": "08b2aa046c31eb62ee440aaff871f19fdf48bedc30b0e0683b3235b73b3ae366",
+        "afterSha256": "47b604ecf8105ff68f9fafbaa03453d084ea91276f4c12561681d6860f14d9c4",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:124:frame:d0bffaea99cb78d1",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La première pièce suit le contour vers L7C13, encore à deux colonnes de sa cible. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L9C11.",
+          "candidateSha256": "0c41d3ee6326dbb5264633c0c5e30e28e5c70709e4a00ae337cd4775d987661c",
+          "legacySha256": "212ae4ff5255642c3cdd1a6596dc5d6a2604447c40b0e3a528f7f9359f9fb8de"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L9C11. Le départ L7C12 permet de reconnaître la pièce à suivre jusqu’en L7C13. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "28fbfd65fb24c46da76b9a43e20900eb7edac4f5318dd0ad731f449461765210",
+          "legacySha256": "5c0797b7c83406920bab298535ae18ed62e25f1fe85c0e208642afdcbdac41ad"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois images confirment le trajet de L7C12 à L7C13 et l’arrivée du contour en L9C11. Le composé conserve ces repères de l’hérité et situe aussi le motif identique resté en L11C16.",
+          "candidateSha256": "4b0e5297adea57636d4655fca4c3bae971e1bffcc3e703917aa60a5ad68a6815",
+          "legacySha256": "789099a16a8f2d5cf080b76bd2837b0d0add13c504368eae3b7a71ece591eee5"
+        }
+      }
+    },
+    "125": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 37986655,
+        "bytes": 365191,
+        "summarySha256": "24f75822210628f914f35b76bee197a0057063d6cbab2382e38f7be0443b9cac",
+        "beforeSha256": "47b604ecf8105ff68f9fafbaa03453d084ea91276f4c12561681d6860f14d9c4",
+        "afterSha256": "4f98357863fbea3b78f848e3291028ab9e110ffca033e69c79e29a17c64fd56f",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:125:frame:3c054661f1a5f41a",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La première pièce atteint L7C14, juste avant l’une des deux cases visées. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L9C12.",
+          "candidateSha256": "c80116d8816741468e5448724e25eb3e8c345e2f5f84479a238fc34afd1dde76",
+          "legacySha256": "13c94c6365d098fdb5a12a1b741ac408f13b9a8fb9b53339c23012fdd2c42363"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L9C12. Le départ L7C13 permet de reconnaître la pièce à suivre jusqu’en L7C14. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "2d7dafdde465bd50d1ed84c24bd90342623021f8f792c629755fc1e76ad19952",
+          "legacySha256": "3d590d5b51e8682df78540c2b449863e93d88b507af801059272d5b68f529a95"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois images confirment le trajet de L7C13 à L7C14 et l’arrivée du contour en L9C12. Le composé conserve ces repères de l’hérité et situe aussi le motif identique resté en L11C16.",
+          "candidateSha256": "8d7e6c24df2dd7e0ca90f2fc6a4635209a23093735d3508e7f0622c80cec623d",
+          "legacySha256": "72279b2e2ae42f3fe630db23575638df806a392a4942f57d6a5e6f2ab5691c0d"
+        }
+      }
+    },
+    "126": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 38351846,
+        "bytes": 365224,
+        "summarySha256": "15e2f59ce12fe7460ef77bc1651da3a3fa8be717b473d8ca7276fa2332cf2898",
+        "beforeSha256": "4f98357863fbea3b78f848e3291028ab9e110ffca033e69c79e29a17c64fd56f",
+        "afterSha256": "7d5f2a9115e4d6fdb2e303965ebfc65af357c620036ddebf02d693031104cd4c",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:126:frame:5a85247609dbf44b",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La première pièce rejoint L7C15. Seule la seconde doit encore être amenée au contact. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L9C13.",
+          "candidateSha256": "a5efd972ed4f31465a2b10da23d7d95fde3a8646006a8667f1e68820ddda7704",
+          "legacySha256": "de9cb8f526afcaf9daef10e6e39d7accb486ac9a8ebad6ff3c6218ee220aa820"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L9C13. Le départ L7C14 permet de reconnaître la pièce à suivre jusqu’en L7C15. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "e1ac3c277b9e39c0702f5b74af432ba3ae01509cbf4eef8d4d6b33428b8fc892",
+          "legacySha256": "4c00a5ff3f75a89a685cedbafad0abfc16b9f5cc845cd31ed9a76c152965e8d8"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois images confirment le trajet de L7C14 à L7C15 et l’arrivée du contour en L9C13. Le composé conserve ces repères de l’hérité et situe aussi le motif identique resté en L11C16. Le lecteur peut désormais suivre la seconde pièce depuis sa position de départ.",
+          "candidateSha256": "71ce158eb89b493b7632a5b2ea1fccb40e41d553b95f805d4fa14f39c630aa3a",
+          "legacySha256": "bd96d97ed79f99975c560b52f634fe0257569bcb56cac8968461df0a165e1a0a"
+        }
+      }
+    },
+    "127": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 38717070,
+        "bytes": 364212,
+        "summarySha256": "e8812ab3914ba13e824be4d3474389e4be5143513a9e2e32d8dbf8c4023216d9",
+        "beforeSha256": "7d5f2a9115e4d6fdb2e303965ebfc65af357c620036ddebf02d693031104cd4c",
+        "afterSha256": "eea2b06c3f46dfeccff2e9d3a5f0eddfe6f78dbfdf152d5afa518b00ef02a0cf",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:127:frame:9999dff223f44c86",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour descend pour laisser la première pièce en L7C15. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L10C13.",
+          "candidateSha256": "dac0b4fd7414a235afdfe1f8adac473ffd79d8eebf4d7cc48f04a9bae146e014",
+          "legacySha256": "d172d3f1c3318d793cfd0fd586784825222ede09777ac3bad796c457c46cd02d"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L10C13, le candidat associe les deux repères qui doivent rester fixes, L7C15 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "2e97d00e6e58a3eabebf45bcd04fed03029dcf0e0b448c1cb8f37be1179b234d",
+          "legacySha256": "d95acc2d40d93c882009c5e56c6878a3eb553667bae68c6c3ddf8d225ba68ba4"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L10C13. Les pièces restent en L7C15 et L11C16. Le décompte des pixels modifiés perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "e5f0d428e736c44ecadb8c1afd499f0a10bde933eb14d857ebb03335f7fc8994",
+          "legacySha256": "2d6bdba0ffdfb8bc66bec6e1f4df8e32211aaaac8d9fee1f4946853ddd1d15b3"
+        }
+      }
+    },
+    "128": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 39081282,
+        "bytes": 364515,
+        "summarySha256": "01d962034fbd35a3107c63d582f80463ab8e74c3abbd47c8a9815cc6ff9c098c",
+        "beforeSha256": "eea2b06c3f46dfeccff2e9d3a5f0eddfe6f78dbfdf152d5afa518b00ef02a0cf",
+        "afterSha256": "4dcdf6e7a7f3fa4f282bc35d66eda4e393f0cdab46bce42b4f8d7f0d9e27fac4",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:128:frame:a6f2a49718f1522d",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Une seconde descente maintient le contour à trois colonnes de la pièce L11C16. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L11C13.",
+          "candidateSha256": "89a835a691f7d82f1d40646887d178f7e2ba12277a092f28b9c3d7f26cc90dcf",
+          "legacySha256": "9d5fc43a169183cb01d511f2008d1e1cbb8b904eeac2cf4803d6944befc16ec4"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L11C13, le candidat associe les deux repères qui doivent rester fixes, L7C15 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "25b47e2cd7f3ed8ebdfa12a66eb0f5a070f4543585fb0415fa6335e72e52b00f",
+          "legacySha256": "68a300944b0b52f26e0ece1541a046e61a60ee3a873c4cfc533eb803f2d6eaa2"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L11C13. Les pièces restent en L7C15 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "6a6195dc920b1ceaa55438a5e45f2304f8088f52e05fb33409874d99b866c16a",
+          "legacySha256": "4ff1b8b60a86f15a642696fc55550c46f999fa7ce7fac1cc06b905a22d343023"
+        }
+      }
+    },
+    "129": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 39445797,
+        "bytes": 364461,
+        "summarySha256": "89de06efcd957287e5dfa37766b715b7268c6d8aca2c076595655519c943aba9",
+        "beforeSha256": "4dcdf6e7a7f3fa4f282bc35d66eda4e393f0cdab46bce42b4f8d7f0d9e27fac4",
+        "afterSha256": "af7a91023c4baee5c25995b06f351d2ebb639db58623f07cd3130710c6bcaaef",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:129:frame:4bbac05c7ebcb3c7",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour descend sous la ligne de L11C16 tout en restant à gauche de cette pièce. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L12C13.",
+          "candidateSha256": "349edc01b492e5065e84eab6263d8ca669f1c1b681c16ee23037449ffda32dee",
+          "legacySha256": "525b38181f54432f36aaec98cbf0d2c064fa9e8221090b496c19c1944d3d4862"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L12C13, le candidat associe les deux repères qui doivent rester fixes, L7C15 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "2798f5d289d1405761ec66dd4b685607fd2e7ac1535d8e7cef944ccc7546a6c7",
+          "legacySha256": "606713b0b9f8ebf7b3f798a0936e524153b4ac80fbec617692ad8e77524182b4"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L12C13. Les pièces restent en L7C15 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "c1661da939a9044734670415ab1185c462402a743b009f65b004f7287ed750b4",
+          "legacySha256": "7111c9662822a37b00ccdacc8e4f904baa89049db8fe08b79ed09e1cb7121608"
+        }
+      }
+    },
+    "130": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 39810258,
+        "bytes": 364374,
+        "summarySha256": "fb43be8cc749f99b177ca9f8cb913ab8415b9a0846011ebde14297b984b809ea",
+        "beforeSha256": "af7a91023c4baee5c25995b06f351d2ebb639db58623f07cd3130710c6bcaaef",
+        "afterSha256": "70c58186a5cb2fb3b6726399db114fc5ecaeb1a209305ebe2149909bc975fb10",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:130:frame:49761ff94dd7c649",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour est deux lignes sous L11C16. Les trois colonnes d’écart laissent la pièce hors de portée. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L13C13.",
+          "candidateSha256": "5d5bd3d9e11903ebcfed1a8b1471963c03c3c47370a850cb4f9e116ddffa66a2",
+          "legacySha256": "ac9a96e7d3b43584eed38c6f380273527254d8b423d032dae4cc5c5726e82fe8"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L13C13, le candidat associe les deux repères qui doivent rester fixes, L7C15 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "19982d7ef8b5fdd78d94927b8813d2cb3e7b6e948fd19acb1cd68fcf432870a7",
+          "legacySha256": "25acf071c83988faf4e0cd998dc0668cf3bb07a80017a13f0a251d7f510ad6b2"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L13C13. Les pièces restent en L7C15 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "8d623e3afa583f044980d195cf7f18f606c8c55be5e026654d06a2280c30c956",
+          "legacySha256": "fd08d2e0bda6e4ea634a0a27c56e8f41b3711e7a66b85f222f014d952f20e7a6"
+        }
+      }
+    },
+    "131": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 40174632,
+        "bytes": 364286,
+        "summarySha256": "8786a9ee7282551863ca303d6faceb3f57f97633f8b8e2461941dcdfe9ab4af0",
+        "beforeSha256": "70c58186a5cb2fb3b6726399db114fc5ecaeb1a209305ebe2149909bc975fb10",
+        "afterSha256": "7c9c2853d4e14fa6e78bfbee222b5121c064beb8c010851e1ba60a78e6a6f6ab",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:131:frame:26a7f01b2e2c41d9",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La descente s’achève trois lignes sous L11C16 pour permettre une approche par le bas. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L14C13.",
+          "candidateSha256": "2a710e2b37a660673fdff9d76500a67c58a0a730e3830829ea28a1588f5ca8db",
+          "legacySha256": "06671cc60d51bb4c26908090a3e4940e3293c9996e36f510cf4fca139d8da29e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L14C13, le candidat associe les deux repères qui doivent rester fixes, L7C15 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "a9022d1c5a8689e392e81078ef73eaacaaac21dfde896555f8f933efe8fc742e",
+          "legacySha256": "0357faecb1e6ea3cac81914eb95591d2c3aca5aa3ceaa9b30057e0b6b944eb8b"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L14C13. Les pièces restent en L7C15 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "e96ff7bbda64e577bd1a261df79d8d5018d88154c2597821ffaddbd746c506ab",
+          "legacySha256": "b8c8e3bab29358a69425b012c24db0d26281828e67148fc13f52c60142426cb5"
+        }
+      }
+    },
+    "132": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 40538918,
+        "bytes": 363745,
+        "summarySha256": "5616218b3d2793127ac6a33cafb2f0c618618c8cb28f5ff1ce0a1a55c72ced0f",
+        "beforeSha256": "7c9c2853d4e14fa6e78bfbee222b5121c064beb8c010851e1ba60a78e6a6f6ab",
+        "afterSha256": "4b7687d266554999c3f0d2e0070025d68c269c9422d34cf5c76ac8b4f9e0de67",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:132:frame:304bab0d3810a9f7",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le virage à droite rapproche le contour de la colonne 16 sans modifier les deux pièces. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L14C14.",
+          "candidateSha256": "d45ffbc4c86ab88fa4973d87dab1bcd90eb94988c5c236fa19ec03a60f0fd8ff",
+          "legacySha256": "5d0796f06809db9b754c08c4506087e0dc07152f6c1c08078d6ac2539a294aaf"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L14C14, le candidat associe les deux repères qui doivent rester fixes, L7C15 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "f2d8cb57a1194c288ff2e519eb214dc02b6f177cc0e3654b77b095d1a5c1413a",
+          "legacySha256": "42841d8d5b3c4bca45edbbad891f3dce6187d378de9e5222147b0b8ca654cf7e"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L14C14. Les pièces restent en L7C15 et L11C16. Le décompte des pixels modifiés perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "bfe1071b3d97bae8396f0736d3db8828d00e29f848cad565604ea31c7760bdda",
+          "legacySha256": "5400a3da8d6a8417237c559299b265e3a17ff92763e65cc392b4a86898b208bc"
+        }
+      }
+    },
+    "133": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 40902663,
+        "bytes": 372803,
+        "summarySha256": "9ab747153d9d91b8533ad65329e2c216837b67b7288a63486da2ebf91b973895",
+        "beforeSha256": "4b7687d266554999c3f0d2e0070025d68c269c9422d34cf5c76ac8b4f9e0de67",
+        "afterSha256": "0c162baa1bc7de0632a8e729ae11b7397d9d09fde695fe366682714318007965",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:133:frame:ecc5973d8fc43c22",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour passe en colonne 15, à une colonne de la verticale de la deuxième pièce. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L14C15.",
+          "candidateSha256": "9b15bdba4264ed39a918f1b9ebb6672777de8f573fbe97636851ee3357aa8890",
+          "legacySha256": "4ee72f91332fe4d4e8eb0696ff666792f29e9ce6550e681311c8508098177c43"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L14C15, le candidat associe les deux repères qui doivent rester fixes, L7C15 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "578b088861136b2fdb7b59cd1491fb53f3175003239198cceb55bf67a9675589",
+          "legacySha256": "0cb3bc8a2553b4b0f74edc0e6d20b7254214d49da4c6ec1d04e883e83e985026"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L14C15. Les pièces restent en L7C15 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "82c8daed0bdeffe035aee60c8d762c29f40ebf8fd611afa342ed7260ac7f2573",
+          "legacySha256": "a95ccfa2963c3906b907e6ae68952aa3a4d06c4d56ae86d855591206704d45f2"
+        }
+      }
+    },
+    "134": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 41275466,
+        "bytes": 336316,
+        "summarySha256": "7a8e239e77b96ed9d1f25baa16c53357a985018d8c3459089713900480dea979",
+        "beforeSha256": "0c162baa1bc7de0632a8e729ae11b7397d9d09fde695fe366682714318007965",
+        "afterSha256": "5afceeced512bb16b0c9773af921f99c8c3d404a466786d3ca3769b04c5d2b24",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:134:frame:6f4765bc7dc8d523",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le nouveau trajet de six commandes aligne le contour sous la seconde pièce en L11C16. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L14C16.",
+          "candidateSha256": "a3a153fc1fed8f36f15026a57852d7545bd2c3e90b2a555f2c685f19d6e05ad3",
+          "legacySha256": "e1dad4d1451d6f34c80158e1abb68154bd0a2c4ea74419c0d40e855afec71125"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L14C16, le candidat associe les deux repères qui doivent rester fixes, L7C15 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "9a3a9dc841ba9fdc5c49cd64eee1a02f72c470195d862e386e7870ef57b7c3d0",
+          "legacySha256": "b70476b04234a9e09d634afe92fe7907f7dc65db9118516832fca084b7834871"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L14C16. Les pièces restent en L7C15 et L11C16. Le motif décrit en pixels perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "b7c6f411a7c4c05bbd297ed0feffab2ddbd1c60e56706440de7e553fe47f8951",
+          "legacySha256": "7b7c96347c0e26ffe59290f274a7b922a279b12b51fcbf18febd856643f86486"
+        }
+      }
+    },
+    "135": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 41611782,
+        "bytes": 337076,
+        "summarySha256": "8f511cd8fe812ecef71488b5b4ad34002faae434ec32a21f68b72633a90e1688",
+        "beforeSha256": "5afceeced512bb16b0c9773af921f99c8c3d404a466786d3ca3769b04c5d2b24",
+        "afterSha256": "5e6f91089a0951314578a7924b1ce56b6e7d46e1d2ef2d4e20a3360ec876d610",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:4c1a80c9a18e3112",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La remontée ramène la deuxième pièce au bord du contour. Elle reste en L11C16. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L13C16.",
+          "candidateSha256": "539e15e5d72ea23e6f964ab7377225cf547627dcd0e6346f46cf0bfb6007b40e",
+          "legacySha256": "93aae6663f429809c3c1399b046a9f4d7fcdc8d6e56a108f39dbe5840bcd2a12"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Au déplacement du contour en L13C16, le candidat associe les deux repères qui doivent rester fixes, L7C15 et L11C16. L’hérité les laissait à chercher.",
+          "candidateSha256": "1e18845e0019f4239f84648841fb51b10cd1cec2229500cb7ec0f093ef812e92",
+          "legacySha256": "297dcb80729387adbc3b297c4b4df891d1c7c0733537a385ce3ecabdab23e992"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L13C16. Les pièces restent en L7C15 et L11C16. Le décompte des pixels modifiés perd le constat de l’hérité sur la stabilité des deux pièces.",
+          "candidateSha256": "47abe8cc0b096d19ccf475859886e6433955e442889bde49230790640dcfdf4c",
+          "legacySha256": "4593cd25a1dfadbf2a3df295a8251190173e40c0e893fa94f26044956fb2df96"
+        }
+      }
+    },
+    "136": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 41948858,
+        "bytes": 337991,
+        "summarySha256": "52f97a97eaec2647b6880e4a52cb5e3b10a2efb1c3dbab270b462fd0dfb92562",
+        "beforeSha256": "5e6f91089a0951314578a7924b1ce56b6e7d46e1d2ef2d4e20a3360ec876d610",
+        "afterSha256": "c53d40a7f947d3f587d2435955630f3a5558ed6cebfd1496c1f0f8b149a4f205",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:136:frame:448516d67df3e7c5",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La seconde pièce commence à monter en colonne 16 pendant que la première reste en L7C15. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L12C16.",
+          "candidateSha256": "7c00a46dd541487fc8410a368fd092c6037ef2dce38cc9ce1f01ed513cc0f065",
+          "legacySha256": "9fabf4fb36c3ba6729765f17e092ff7ea8b7d407d1a7429e194432589b37bcb8"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L12C16. Le départ L11C16 permet de reconnaître la pièce à suivre jusqu’en L10C16. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "5558cdf6e16c78abef0b0e1c356f7f9db1a0835f378d7fca6f0584314a4fbe5f",
+          "legacySha256": "df5c228df00fa82d81411558b57ea65fbb5eb5865eef8e3b4108e4246571a392"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois images confirment le trajet de L11C16 à L10C16 et l’arrivée du contour en L12C16. Le composé conserve ces repères de l’hérité et situe aussi le motif identique resté en L7C15.",
+          "candidateSha256": "b7a9411f0a832422fa9351e9e80aa3cd4e38003122e66f4c87fef6655eb2a013",
+          "legacySha256": "e966a4726126006e090e5869923ac9ee15ff06f7a83647692598f2e3dfffd73e"
+        }
+      }
+    },
+    "137": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 42286849,
+        "bytes": 338052,
+        "summarySha256": "6c6b3d96144edca320c8c5f5d060da832876cface6f4d80b1c065587efc0605d",
+        "beforeSha256": "c53d40a7f947d3f587d2435955630f3a5558ed6cebfd1496c1f0f8b149a4f205",
+        "afterSha256": "b756634726be975fe87e5f505b403b847f06095514bf4d53b4adb7f31a3a779b",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:137:frame:cd71de9992d25bbd",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La pièce de droite gagne L9C16, deux lignes sous le contact. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L11C16.",
+          "candidateSha256": "0d9ae2572f7dff9dbf8884ae0d2d06835db486bb4214d1002bb4a9d3c390a7ca",
+          "legacySha256": "1cb6dede6d6398c8abd3b8fab4d744bf5970f1dd24fc7e10217d22188192287e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L11C16. Le départ L10C16 permet de reconnaître la pièce à suivre jusqu’en L9C16. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "7a20d973c58711528249d627b85a5bb25a3287aedea927dadf93b218af454e8b",
+          "legacySha256": "44115def16cd8e86a1bfb0180940d3bacc386d17c986b1817f0342468eccebc6"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois images confirment le trajet de L10C16 à L9C16 et l’arrivée du contour en L11C16. Le composé conserve ces repères de l’hérité et situe aussi le motif identique resté en L7C15.",
+          "candidateSha256": "a4ac080a6898d101cc20de2348e6e503d784cfe0664a706c6ce9f4d23fef4fa6",
+          "legacySha256": "fb31d11012d0a01277a8362f324f063875735c3fa58f57f350672ad7dc55c7d3"
+        }
+      }
+    },
+    "138": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 42624901,
+        "bytes": 328996,
+        "summarySha256": "2e8e5aaa72877924c3756669b5e2ae586280b9fa3ae6dac97c405e33d92ae19e",
+        "beforeSha256": "b756634726be975fe87e5f505b403b847f06095514bf4d53b4adb7f31a3a779b",
+        "afterSha256": "45b39c5d13aa3d819d33c61c19a8340d79b99638550165e69a5ff81853ae9658",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:138:frame:bfa929ea4e2ee741",
+      "criterion": "carry.prepare_joint_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La seconde pièce arrive une ligne sous L7C16. Le pas suivant pourra tester le contact. En répétant la recherche de sortie et le contact futur, le candidat alourdit l’hérité sans expliquer le rôle de ce pas vers L10C16.",
+          "candidateSha256": "61982080d4f4bad59baebf67c36d61bc5cb2771b75a048da339f3a0694d8d354",
+          "legacySha256": "f41ea18f102458eda8391391d9a29431e18307cc83a053866b2657a2956c9424"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L10C16. Le départ L9C16 permet de reconnaître la pièce à suivre jusqu’en L8C16. L’hérité donnait seulement les deux arrivées.",
+          "candidateSha256": "5eb6608cc04487e837d1c74a815485b00a62975d606c96ea2eff4104bd559c63",
+          "legacySha256": "cbaf42b4810bc67a39b5650ebaaabe31c1ae6073f55aefa17b1816d13e3e6210"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois images confirment le trajet de L9C16 à L8C16 et l’arrivée du contour en L10C16. Le composé conserve ces repères de l’hérité et situe aussi le motif identique resté en L7C15. Il reste une montée avant de tester le contact.",
+          "candidateSha256": "75fc034a6d0f38a28fcb391b9be621b2a3d89683e0b086b661c03036deb96429",
+          "legacySha256": "940ca8c3e90fefb167d140eaba2b94bb5c8aaf5ac4482c027744edf7964860b4"
+        }
+      }
+    },
+    "139": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 42953897,
+        "bytes": 365579,
+        "summarySha256": "37f95d1cbdf71ec2da2c92874044e57d6e2f96b64f35d201bd6a40eee855a9de",
+        "beforeSha256": "45b39c5d13aa3d819d33c61c19a8340d79b99638550165e69a5ff81853ae9658",
+        "afterSha256": "44f7fe662a8d679930d3089fa113827360a03dcee8ef8e238010a6361a05619b",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:139:frame:8a2f60cf645379e5",
+      "criterion": "carry.test_joint_effect",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Après A138, la pièce de droite est en L8C16, à une seule montée de la voisine de L7C15. Le candidat distingue enfin le test immédiat de sa préparation. Il nomme Up, les deux sites et l’effet encore inconnu, là où l’hérité ne localisait pas l’essai.",
+          "candidateSha256": "332755a4e78875d7b084ec0508c16bdc273b2cd32ca3a6ebba46ab6a6113c06b",
+          "legacySha256": "3baeffd14f06a4f4e1c25417b97d1df77092eb8909ae1ff696d1de8cb38a46bd"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le lecteur sait vérifier le contour en L9C16, les deux cases de contact L7C15 et L7C16, puis le reste du plateau. Le contrôle hérité ne donnait aucun repère de case.",
+          "candidateSha256": "db0618b60f8cac10187ad1039f7002231a4b65a9a94a91a04b3bc5b6acfffd21",
+          "legacySha256": "fe3293d17e2a92ae0ea527dd631584d5497b9a23d0c822946970a276335b2626"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La montée place le contour en L9C16 et déplace le motif de L8C16 à L7C16. L’image 3 montre les deux motifs complets côte à côte en L7C15 et L7C16. À l’image 8, leurs couleurs ont disparu de ces deux cases. Le composé situe et date les deux constats de l’hérité sans conclure à une destruction définitive.",
+          "candidateSha256": "58aa3af4f90152aa52f7c1f723072a55c8c13a717d22fea59b3a01ede61ca538",
+          "legacySha256": "a4bc53308689f429318ea7df17a97423aaede4f6baadea34efaf37c87956f8b0"
+        }
+      }
+    },
+    "140": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 43319476,
+        "bytes": 378434,
+        "summarySha256": "27a623f151fbdb99ba9ba84d29319d0af74671dad13d06f64450a0475678e5db",
+        "beforeSha256": "44f7fe662a8d679930d3089fa113827360a03dcee8ef8e238010a6361a05619b",
+        "afterSha256": "21837255d736f69b70329ecb8960d05c3cf7ab07808a0fdd5384fd27d8f995cc",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:140:frame:4f2411f567b38c9d",
+      "criterion": "carry.reuse_feasible_carry_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La première montée reprend la route de la sortie après la disparition des deux motifs. Le candidat cite un appui sans le situer et une destination en pixels. L’hérité identifie au moins la sortie. Il manque le lien entre le changement du plateau et la nouvelle route vers L7C5.",
+          "candidateSha256": "45ac41ebccd52348fd12de664cf852d1015a840134a7eb0e93b39b11184e9d49",
+          "legacySha256": "7e2cc6c42fae2e66615d855bf6577f7d835f87bdaa81e4cef7591571a6990ed6"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun Check composé. L’hérité indique où retrouver le contour en L8C16. Il reste à remplacer la mention des pièces mobiles par un contrôle des deux cases libérées.",
+          "candidateSha256": null,
+          "legacySha256": "c64c53bce422a7878cff6bbf2e66966909fd055779da37f7d9dccec291a6e3dc"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L8C16. Le trajet du motif en pixels ne rend pas cette arrivée aussi lisible que l’hérité. Aucun des deux textes ne précise que les deux motifs ont cessé d’être visibles.",
+          "candidateSha256": "cdd5771dd005e7c160762c8bd2af870aa1240a8495fd7d36edb7173e2f61dce6",
+          "legacySha256": "8907731f7ffe25d2b8127e3d4daa24b6f71dc2829cbe1c86e4d20a1d863045a2"
+        }
+      }
+    },
+    "141": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 43697910,
+        "bytes": 337464,
+        "summarySha256": "0795c8fd71b15fb1bdc4387473adbc223662b8c765957d160dd353709f385748",
+        "beforeSha256": "21837255d736f69b70329ecb8960d05c3cf7ab07808a0fdd5384fd27d8f995cc",
+        "afterSha256": "ea8280beaa5916b28eef8fde95ff38b7f6543d22688a7eab0005b280356d1e10",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:141:frame:ef20a341e720b942",
+      "criterion": "carry.reuse_feasible_carry_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour rejoint la case de droite du contact. Le candidat cite un appui sans le situer et une destination en pixels. L’hérité identifie au moins la sortie. Il manque le lien entre le changement du plateau et la nouvelle route vers L7C5.",
+          "candidateSha256": "de12fb7dd1288ac0183f1a1daa718c190b7337097c4522087585df948b28ac9a",
+          "legacySha256": "44427adfa051cc62b307b312072a6b95729fc4626043d1646c2965717083cf35"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun Check composé. L’hérité indique où retrouver le contour en L7C16. Il reste à remplacer la mention des pièces mobiles par un contrôle des deux cases libérées.",
+          "candidateSha256": null,
+          "legacySha256": "deb69153f3428b749f5213bdb4d5588bde15c2555e2a72e9c9a669d805295080"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L7C16. Le trajet du motif en pixels ne rend pas cette arrivée aussi lisible que l’hérité. Aucun des deux textes ne précise que les deux motifs ont cessé d’être visibles.",
+          "candidateSha256": "99fa4f9086c478ce063a362b8ed46926c34f1d306ce1ba5d71680e655cd1a81d",
+          "legacySha256": "ab1ee40cb85e6bc8e02eb4dd5a1931226377d614353201cf1c8efee632a35734"
+        }
+      }
+    },
+    "142": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 44035374,
+        "bytes": 336918,
+        "summarySha256": "6cc21684cb7556e4b2059878ab37fc508c89d5cc813e214178d6a451c5c06a80",
+        "beforeSha256": "ea8280beaa5916b28eef8fde95ff38b7f6543d22688a7eab0005b280356d1e10",
+        "afterSha256": "d37917d75ed58dbd0d0fa41e85496c79f1db9dca3c45632c58055bd350f6cde4",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:142:frame:a16e927f3bb8371d",
+      "criterion": "carry.reuse_feasible_carry_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le virage à gauche traverse la case de gauche du contact, dans la direction de la sortie. Le candidat cite un appui sans le situer et une destination en pixels. L’hérité identifie au moins la sortie. Il manque le lien entre le changement du plateau et la nouvelle route vers L7C5.",
+          "candidateSha256": "e423d2ec69538dd5213ff6ecc68c22fcba9d589ffd049cd6152a2d6cad176e10",
+          "legacySha256": "44427adfa051cc62b307b312072a6b95729fc4626043d1646c2965717083cf35"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun Check composé. L’hérité indique où retrouver le contour en L7C15. Il reste à remplacer la mention des pièces mobiles par un contrôle des deux cases libérées.",
+          "candidateSha256": null,
+          "legacySha256": "682b0d47dbb5f75d608717e0ac2fd0a97d9a2f7fec253b50a5118bd140381ce1"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L7C15. Les 66 pixels modifiés ne rend pas cette arrivée aussi lisible que l’hérité. Aucun des deux textes ne précise que les deux motifs ont cessé d’être visibles.",
+          "candidateSha256": "f76b1235457a8c594660a41afc31443be08a9a5d2d1bb546a801637cca2cd44f",
+          "legacySha256": "6f31dfb2221b837e03118c39b5bf67d9d1f8d4a7a2e946adf1177bb349b3d3c8"
+        }
+      }
+    },
+    "143": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 44372292,
+        "bytes": 337207,
+        "summarySha256": "6b2673266a05043f2bc04bd00e4b9f664d30f37cb1d09953591a76d0d6c06cf6",
+        "beforeSha256": "d37917d75ed58dbd0d0fa41e85496c79f1db9dca3c45632c58055bd350f6cde4",
+        "afterSha256": "05cf6120da13102c56de42a940527d6ca05c47dcc4aeb931c921bd282d01db1a",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:143:frame:8aa25f3b50901e1d",
+      "criterion": "carry.reuse_feasible_carry_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le trajet quitte les deux sites de contact par la gauche. Le candidat cite un appui sans le situer et une destination en pixels. L’hérité identifie au moins la sortie. Il manque le lien entre le changement du plateau et la nouvelle route vers L7C5.",
+          "candidateSha256": "bbe4f16632eb74ba96eb9784572f74e3809923a5aa741569c75212193567fada",
+          "legacySha256": "44427adfa051cc62b307b312072a6b95729fc4626043d1646c2965717083cf35"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun Check composé. L’hérité indique où retrouver le contour en L7C14. Il reste à remplacer la mention des pièces mobiles par un contrôle des deux cases libérées.",
+          "candidateSha256": null,
+          "legacySha256": "e2c6b94d6d54f28e71ca3610083abbf7ae6fba4595ac4a8b52be594e375aba9f"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L7C14. Le trajet du motif en pixels ne rend pas cette arrivée aussi lisible que l’hérité. Aucun des deux textes ne précise que les deux motifs ont cessé d’être visibles.",
+          "candidateSha256": "3d0431a1241b05bc88ea2158711b6096349834abdf776d9901a0d5e55e8d6eea",
+          "legacySha256": "6f2c127a934ffd04b3bd8ebffc2a55e94ff2dd328663b9b379b6aa57ec2b5da1"
+        }
+      }
+    },
+    "356": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 121272836,
+        "bytes": 359828,
+        "summarySha256": "d916669719758add28427557acfdd88daba00cc9996b7acef2539828325f2dcc",
+        "beforeSha256": "c052efc9687188b199c41e589dc5ae6651cfdf8fa30c52791a053cb80b09b464",
+        "afterSha256": "b8039c9e3e7f33d9ca49474fca8ec5926bdb1a0c8d7cf5c01c456c98b7b21591",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:356:frame:b45853761d438c97",
+      "criterion": "carry.leave_piece_holding_control",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La pièce de L17C5 suit le contour vers L16C5, en direction de la marque L15C7. Le candidat justifie Up par la prise de la pièce mais perd le passage par L18C5 et le délai de quatre commandes de l’hérité.",
+          "candidateSha256": "3e882c8e9c0306a17d58bdbd6dfd9e9225ca4d7e2cbc733c1edf817d1af22cfc",
+          "legacySha256": "e23be1fd357c8945b0f3db37c5f0208fe1b32974a96cc537a4c54a882a72be47"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "L’origine L17C5 rend la pièce identifiable parmi les quatre. Sa destination L16C5 et celle du contour L18C5 reprennent les deux attentes précises de l’hérité.",
+          "candidateSha256": "86652e0c138963e7ef786efd6ce3ca517c73cd773b06396a17fddf71165b34be",
+          "legacySha256": "2144b8365a79a6769ed82f610499d2c325a111c74c64cf1c72f8662ddf12ab9f"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour arrive en L18C5 et la pièce en L16C5. La marque L15C7 est encore libre. La variation de 70 pixels perd les trois constats de l’hérité.",
+          "candidateSha256": "f2d7b9380d114252718e0745134f3d258da0f4a5553622a80eaaccd4f197e93b",
+          "legacySha256": "780087ac9feac89ec1ab24a2640674f7c1a95d4b7d47eababe29a90a3c0cc935"
+        }
+      }
+    },
+    "357": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 121632664,
+        "bytes": 352619,
+        "summarySha256": "2d7f4191751a7747b83bc0d953252aae3634c63cb670ba54f4e593dc3305b546",
+        "beforeSha256": "b8039c9e3e7f33d9ca49474fca8ec5926bdb1a0c8d7cf5c01c456c98b7b21591",
+        "afterSha256": "eb311ad0f751e98d7312ac5569cdb1817ab75c2092333dfe7d5ee0bba03d31b1",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:357:frame:3bd473db704b939d",
+      "criterion": "carry.leave_piece_holding_control",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Après la montée, tourner à droite rapproche la pièce de la colonne 7 de la marque. Le candidat décrit la prise et le déplacement en L16C6 mais écarte le délai de trois commandes que l’hérité donne encore pour achever le placement.",
+          "candidateSha256": "3d4eabf8ed0fe6e9ceb20ad2d79e7699f627b5df4b13e20c4510846344567de8",
+          "legacySha256": "ea345fc045da0796f6e96d8a7f24cd5c4bbd7150277b35e400ef3e04c2a3d3e7"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "L’origine L16C5 identifie la pièce à suivre vers L16C6, deux lignes au-dessus du contour attendu en L18C6. L’hérité indiquait seulement les cases finales.",
+          "candidateSha256": "492cfcd8326eff61c955204629873a657e7d1bd958772c11b0208c14c0f1c17f",
+          "legacySha256": "57a271b727123a5b62709133621e93fa5e540587c77eda7948172f14ef3f3519"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La pièce est en L16C6 et le contour en L18C6. La marque L15C7 reste libre. Les 78 pixels modifiés ne situent ni la pièce ni la destination encore à atteindre.",
+          "candidateSha256": "ea2b002baa559c8b84b886272f4372274c75d2f706094aef617c65e06574f2ba",
+          "legacySha256": "1617f3eab87f2500617e25819ff038888b1ecbb4ff7419ce42cba4a69243af6b"
+        }
+      }
+    },
+    "387": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 133092665,
+        "bytes": 360075,
+        "summarySha256": "0294144c1fb9c52efc2eb8acddaa1cddbd60e788fdbdbe20ae256aeeaa665998",
+        "beforeSha256": "c3b6d51102f8015aba40d57a076f4972e36a26c47ed13b3435b88f2ff36a7581",
+        "afterSha256": "afa1e81afb25700e4f54c56945f48f28575681fb35a0f2bbfaf9f4174745b44b",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:387:frame:3b08602462b23f49",
+      "criterion": "carry.leave_piece_holding_control",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Down place le contour en L17C16 avant le déplacement vers la marque L19C15. L’hérité situe le point de passage et les deux commandes restantes. La répétition du contrôle à tenir ne précise ni où ni quand agir.",
+          "candidateSha256": "dfdb507ec40cde1c1faa4d9625d5e69f06c47bccbaf72e3ae711263b750faea1",
+          "legacySha256": "8c664573b294413146ae3ed4d570b60afd3337226d550ba2935a771f1899a5b2"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun Check composé. L’hérité fixe L17C16 et la stabilité des trois pièces. Il faudrait aussi suivre le motif qui descend en L19C16.",
+          "candidateSha256": null,
+          "legacySha256": "823dbedb56631d3809438901aa8fbdfe4b3cfe296da733869b99e4a3d116f6d0"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L17C16 et les marques L15C7 et L12C15 restent occupées. Le total de 75 pixels perd les repères de l’hérité.",
+          "candidateSha256": "c01cd3e95f4ba1502a028802a22b87f2249ae4deeb5d0e9febc7014142290e4a",
+          "legacySha256": "53f6d3106082f27722af58ac5b58dc689c263c1636f7a802de996155a9696d77"
+        }
+      }
+    },
+    "388": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 133452740,
+        "bytes": 376946,
+        "summarySha256": "6e26e6c7ee32a72b4ec09f89e5da96380c40910351dae947692f62215c00f92a",
+        "beforeSha256": "afa1e81afb25700e4f54c56945f48f28575681fb35a0f2bbfaf9f4174745b44b",
+        "afterSha256": "dec536d684e6d9beaadbca06b3cab1a87eddbcabebff9cd761fb7e69291ce01a",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:388:frame:61bfeae7c0ec50da",
+      "criterion": "carry.measure_prepared_control_access",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le dernier geste du trajet amène le motif de L19C16 sur la marque L19C15. Le candidat évoque une comparaison sans localiser la commande à activer. L’hérité nomme la marque et les deux effets à départager.",
+          "candidateSha256": "5efffd677b79d56f35c0f020ae6d78f7aae015031b8788b8d3c6c68ca5380713",
+          "legacySha256": "9ebb0ebd8ca2dce866b04c0efc92628018531aa3096a3e24e45f3e549c3207c3"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun Check composé. L’hérité demande de comparer appuis et barrière. Les repères utiles sont le nouvel appui prévu en L15C15 et la barrière en L18C13.",
+          "candidateSha256": null,
+          "legacySha256": "5f5e1e16e273bc8e50d8d37ae8735bc94cc2c11e52f8ccc45dd0cb9a05a3b65d"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La marque L19C15 est couverte à la troisième image. La quatrième montre le changement de la barrière en L18C13. L’hérité rend compte de cette ouverture. Les 92 pixels modifiés du candidat ne la situent pas.",
+          "candidateSha256": "65fab918dad10343c21c4a2a2b308d0161d341f9efb91e9725f0d9f01585535f",
+          "legacySha256": "d12a62031933a1d2693487bd83db9ac388b4824520fd24488526a14ae70a6f9a"
+        }
+      }
+    },
+    "389": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 133829686,
+        "bytes": 372203,
+        "summarySha256": "b617bd68505f07cb8371f84e070a7144756932d2e627d4a0f14002710546656e",
+        "beforeSha256": "dec536d684e6d9beaadbca06b3cab1a87eddbcabebff9cd761fb7e69291ce01a",
+        "afterSha256": "22d20a7dfc2a00730db63e5a20f6c92bf1b45fb7ecfde359e07c7575582bd323",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:389:frame:d9ca9dd6fdb5df8d",
+      "criterion": "carry.reuse_feasible_carry_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La barrière vient de s’ouvrir en L18C13. Le candidat relie la montée en L16C15 à la traversée mesurée, situe la sortie cinq commandes plus loin et nomme les deux marques à préserver. L’hérité donnait le parcours sans ces deux contraintes.",
+          "candidateSha256": "39eb8ac2bd86e8d11db22f5e94c8a05fc15440611ec9d231af6ff24a62392113",
+          "legacySha256": "8f0f7f7ad4b83166d1a92e355ce966b689bce7cb09652d00aea77244f53bbafe"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L16C15. Au lieu de laisser identifier les pièces immobiles, le candidat donne leurs positions L12C14, L12C15 et L15C7, dont les deux marques occupées.",
+          "candidateSha256": "55371b354d52cac4baf3ade270e4bac73c93a835e205d0e40dc7141ec0c1f267",
+          "legacySha256": "048c06456919cf7eaa9ea34b87cd8e97a412e9f5c6be582ebf108a8e3a901d67"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour rejoint L16C15. Les deux marques L15C7 et L12C15 restent occupées sur chaque image. Le décompte de 56 pixels modifiés perd les repères de l’hérité.",
+          "candidateSha256": "58a4a568cdbe09e9a8ae79c5979f9b937e02cc05e4cfac7ab3f1cf35d45de28c",
+          "legacySha256": "643601ada803645298746b45a9a8afb2c6dc23416a071b8eeeabbb8065317b0b"
+        }
+      }
+    },
+    "390": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 134201889,
+        "bytes": 359961,
+        "summarySha256": "b7e42accd2eca0300288b1da76ccfb7fe5c542695b7d51ec233103041dde5809",
+        "beforeSha256": "22d20a7dfc2a00730db63e5a20f6c92bf1b45fb7ecfde359e07c7575582bd323",
+        "afterSha256": "70543b8d63f984231c065af0e06ec5459165551e727d4736b0284790b1c6987c",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:390:frame:2aab088d46e07f28",
+      "criterion": "carry.reuse_measured_reflection",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Depuis L16C15, le reflet mesuré permet de rejoindre la case L18C13 dont la barrière s’est ouverte. Le candidat donne un pixel de destination sans expliquer le rôle de Space à cette étape. L’hérité relie mieux la position présente et la case appariée.",
+          "candidateSha256": "9978b18ebbaad432e781f5418de0ce84dd477a2b0cf76b0138b77832f9ec99ad",
+          "legacySha256": "43faf55b84cc958a7fc87203753dddb4fc1f13a3078d32bf7147022b65caca7f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun Check composé. L’hérité situe la case d’arrivée L18C13 et demande de contrôler les autres pièces.",
+          "candidateSha256": null,
+          "legacySha256": "335c98f0340f0e80bd3aeb1088637a8926942ac5041a70ac00488e2af57d8119"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour atteint L18C13 et les deux marques L15C7 et L12C15 restent occupées. La variation de 52 pixels ne permet pas de reconnaître cette traversée aussi clairement que l’hérité.",
+          "candidateSha256": "dfbdd5caca6aa7594aabf25ae06439f4bba783155651e3e78cc6a364504d4c4f",
+          "legacySha256": "56fb08e71136c30303828a7887ef0ce161607d010327b10efa099d68d07440ad"
+        }
+      }
+    },
+    "391": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 134561850,
+        "bytes": 373636,
+        "summarySha256": "57b5cf4dde8cdfbe8b9fe06324a833b02825187b53517f372af7f36ce6a21ffa",
+        "beforeSha256": "70543b8d63f984231c065af0e06ec5459165551e727d4736b0284790b1c6987c",
+        "afterSha256": "2987b759016da443cf6c6956d8b442b0051ae94b3abb3f60d69fe6d95ca7e1d6",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:391:frame:8d3c71083ab1f908",
+      "criterion": "carry.reuse_feasible_carry_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Depuis la case d’arrivée du reflet, Down rejoint la ligne de la sortie en L19C13. Le candidat donne les trois commandes restantes sur cinq et les deux marques à maintenir. Ces repères complètent l’hérité.",
+          "candidateSha256": "8ccaa2062e69cc9846100527f431fe0e1b9e2a77fad9d6b28a09b508c3e02433",
+          "legacySha256": "bd25082676d32af7d344ab1cfb0caaea71fd5945651a1804d0e00e0bc40163fd"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L19C13. Au lieu de laisser identifier les pièces immobiles, le candidat donne leurs positions L12C14, L12C15 et L15C7, dont les deux marques occupées.",
+          "candidateSha256": "4c255584c15f816b9e33055b32c417b3500e2c39cce6734e2fac24ecaff281a5",
+          "legacySha256": "3779f23e673f5b314841c313cf8fbe7490357e55adee972edaa998613f0e07e1"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour rejoint L19C13. Les deux marques L15C7 et L12C15 restent occupées sur chaque image. Le décompte de 61 pixels modifiés perd les repères de l’hérité.",
+          "candidateSha256": "c4cd89b188d11c8e388e1cc6d1b41ba3b621b43a1b2dbf08122719e4e5359a66",
+          "legacySha256": "a4fb99c601a42b7091448e95e26c6c9b92a469e511ccf29f95adcd72a828cc46"
+        }
+      }
+    },
+    "392": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 134935486,
+        "bytes": 373417,
+        "summarySha256": "f4ab1a39b6238700e55e83df33eacc4a292062c070deb6cf961484c48d4c4813",
+        "beforeSha256": "2987b759016da443cf6c6956d8b442b0051ae94b3abb3f60d69fe6d95ca7e1d6",
+        "afterSha256": "c583ba9a6cc84eb994a79e69794e36a50b86bd145df3d79fb0046b29b20ac74b",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:392:frame:08a4301da2230631",
+      "criterion": "carry.reuse_feasible_carry_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le contour est sur la ligne de la sortie. Le premier pas vers la gauche amène en L19C12, à une case de L19C11. Les deux commandes restantes et les deux marques à garder occupées expliquent cette fin de trajet plus précisément que l’hérité.",
+          "candidateSha256": "9698d3c5bd0aab90d7bfadf30a0eab5aaab030389869c0790b65dab95878dc1c",
+          "legacySha256": "910657801a7d4b51c8800eb944fea278fa95357a3f1ca3a9eaa426dd056bf31e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contour est attendu en L19C12. Au lieu de laisser identifier les pièces immobiles, le candidat donne leurs positions L12C14, L12C15 et L15C7, dont les deux marques occupées.",
+          "candidateSha256": "0e862b82e02ea295d453047c1fa48e084675e56e6662ac1da14e1817fb05f0b3",
+          "legacySha256": "a0d0051b8b23ac57404d2995337afa9afd3ebf473b1277fb7b3f3e652af12a2e"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le contour rejoint L19C12. Les deux marques L15C7 et L12C15 restent occupées sur chaque image. Le décompte de 43 pixels modifiés perd les repères de l’hérité.",
+          "candidateSha256": "4f999a8e52e009f56c83fc8f5bb83456b74d615d562077c35b1dafaf4d8abed1",
+          "legacySha256": "57396c93aca5c142b51998dc57f5392136aba7a338435513c8db394245749de4"
+        }
+      }
+    },
+    "393": {
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 135308903,
+        "bytes": 362670,
+        "summarySha256": "145c76d4e00386612f091d77f2348d198261f4b575228a010a21b8e9e47d8d45",
+        "beforeSha256": "c583ba9a6cc84eb994a79e69794e36a50b86bd145df3d79fb0046b29b20ac74b",
+        "afterSha256": "14d77d9b56fc0fa74e9265112ce479e65ea0f84a4df428a48889317e15d34aef",
+        "sourceSha": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:393:frame:8f4b4876046ca92b",
+      "criterion": "carry.reuse_feasible_carry_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Depuis L19C12, une seule commande reste sur les cinq prévues. Le candidat explique pourquoi Left atteint maintenant la sortie L19C11 tout en préservant les deux marques. L’hérité se limitait à dire que la sortie était accessible.",
+          "candidateSha256": "e161c56c04ac88b972683426f2625888a18cb7a2c252d06fde6c6964722f289f",
+          "legacySha256": "12552972367c3c01332947f715962cdb7c93a8282766f5028cd5fe1c88319b90"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle du candidat reprend les deux attentes de l’hérité, arrivée en L19C11 et validation officielle du niveau. Le changement de formulation seul n’apporte pas de précision supplémentaire.",
+          "candidateSha256": "6a838dccf480b6b37aa5695fd2be81578e954c999575f2ca7ecd8917789728d0",
+          "legacySha256": "3e431b433083885c057b0b8ea1090449b03c87a4294c599bc8ff8bccb3fada41"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La troisième image situe le contour sur la sortie L19C11 et le compteur passe de 7 à 8. La phrase composée confirme le niveau mais perd le constat visuel de l’hérité.",
+          "candidateSha256": "d6b62e18124ed1297e3f2fb022f886f7f100701bbadc85003ac8ad8620f019ff",
+          "legacySha256": "825f05da94c14c6ef2997b0ec0721a034dad20f7bc9eeca5ff6b9919eebf0a12"
+        }
+      }
+    }
+  }
+}

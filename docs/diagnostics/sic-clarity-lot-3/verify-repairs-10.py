@@ -2,16 +2,20 @@ import gzip,json,re,hashlib
 from collections import Counter
 from pathlib import Path
 d=Path('docs/diagnostics/sic-clarity-lot-3')
-manifest=json.load(open(d/'series-10-manifest.json'))
+# Revalidate the historical pair and the dated counts independently.
+import sys
+series = sys.argv[1] if len(sys.argv) > 1 else '10'
+assert series in ('10','13')
+manifest=json.load(open(d/f'series-{series}-manifest.json'))
 inks={8:'red',9:'blue',10:'cyan',11:'yellow',12:'orange',14:'green'}
 def loc(pt,offset=1):
  return f'({pt[0]+offset}, {pt[1]+offset})'
 def hash_obj(o): return hashlib.sha256(json.dumps(o,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 def audit(g):
- rs=json.load(gzip.open(d/f'series-10-{g}-timeline.json.gz'))['reading']
+ rs=json.load(gzip.open(d/f'series-{series}-{g}-timeline.json.gz'))['reading']
  seq={}; by={}; level_counts=Counter(); all_prior={}
  tags=Counter(); ambiguous=[]; completion=[]; switches=[]
- files=(f for f in manifest['files'] if f['path'].startswith('series-10-'+g+'-') and 'timeline' not in f['path'])
+ files=(f for f in manifest['files'] if f['path'].startswith(f'series-{series}-'+g+'-') and 'timeline' not in f['path'])
  for f in files:
   path=d/f['path']
   assert hashlib.sha256(path.read_bytes()).hexdigest()==f['sha256']
@@ -65,6 +69,13 @@ def audit(g):
   if f['stepEffectKnown']!=f['effectKnown']:switches.append(n)
   total=all_prior.setdefault((r['level'],a0),[])
   assert len(total)==len(past)+len(f['earlier']), (g,n,total,past,f['earlier'])
+  if series=='13':
+   assert ('Before this repair plan, ' in why)==bool(f['earlier'] and past)
+   if f['earlier'] and past:
+    cited = same or len(past)
+    fraction = f' of {len(past)}' if cited<len(past) else ''
+    plural = 's' if len(past)>1 else ''
+    assert f'Before this repair plan, {cited}{fraction} click{plural} ' in why
   if f['earlier']:
    vals=[v['expected'] for v in past]
    if (same and (same!=len(vals) or total.count(a1)>same)) or (not same and (len(set(vals))!=1 or total.count(vals[0])!=len(vals) or total.count(a1))):ambiguous.append(n)
@@ -99,7 +110,7 @@ def audit(g):
   level_counts[r['level']]+=1
   tags['earlier']+=bool(f['earlier']);tags['known']+=f['stepEffectKnown'];tags['frames']+=len(frames)
   tags['total_sources']+=len(f['sources']); tags['prior']+=len(past)
- print(g,dict(tags), 'counts',dict(level_counts),'possible ambiguity',ambiguous,'ends',completion,'step switches',switches)
+ print(g,dict(tags), 'counts',dict(level_counts),('counts explicitly scoped' if series=='13' else 'possible ambiguity'),ambiguous,'ends',completion,'step switches',switches)
  return seq
 
 if __name__=='__main__':

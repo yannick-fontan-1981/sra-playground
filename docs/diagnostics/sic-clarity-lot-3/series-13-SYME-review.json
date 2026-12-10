@@ -1,0 +1,2630 @@
+{
+  "game": "SYME",
+  "series": "13",
+  "source": "e3ecfceb95a5eed06def446f3023a67901b7178a",
+  "run": "48609832821",
+  "artifact": "16435549550",
+  "manifestSha256": "c0f0d2201c57b6a61f930b87211c6d73470fcb42bd47b21459815f8375add430",
+  "whiteAdmissionsAdded": 0,
+  "scope": "Comparaison des champs des seules actions listées. Le paquet de chaque geste fournit le résumé, les faits du choix, le reçu et les images. Les deux versions anglaises sont dans la chronologie au même indice, à partir de 1.",
+  "proofPaths": {
+    "Why": [
+      "summary.choice.facts",
+      "summary.choice.evidence",
+      "before"
+    ],
+    "Check": [
+      "summary.choice.expected",
+      "summary.choice.facts",
+      "before"
+    ],
+    "Observed": [
+      "receipt.nativeCheck",
+      "before.frame",
+      "after.frame",
+      "after.frames",
+      "after.levelsCompleted"
+    ]
+  },
+  "rating": {
+    "overall": 4.6,
+    "dimensions": {
+      "clarity": 4.2,
+      "fidelity": 4.7,
+      "continuity": 4.3,
+      "evidence": 4.8,
+      "decisiveCoverage": 5
+    }
+  },
+  "findings": [
+    "Chaque référence de couleur renvoie à la case du motif qui la soutient. Le point affiché commence à 1 et situe le coin supérieur gauche, le clic vise le centre. Les trois champs de chaque décision ont été comparés à leur texte hérité. Les Check et Observed sont identiques à ceux de 10.",
+    "A26 réemploie les deux corrections jaunes vers le rouge observées avant le plan. À A27, la source bleue en (45,27) indique la couleur à tester en (17,31). Seules les deux transformations antérieures au plan sont citées. Le rouge de A26 ne démontre pas que le bleu suivra.",
+    "A31 date les cinq essais sur des cellules jaunes. A71 ne transfère pas le bleu de A70 à la prévision de rouge. A78 distingue les trois sources bleues des six essais sans bleu. Dans les six validations, la seconde image confirme le changement avant la transition officielle.",
+    "Les 22 continuations de SYME et les 10 de DNOI datent explicitement leurs comptes. Une proposition sur chaque champ de SYME ne vaut pas une admission. Les débuts de continuation sont encore répétitifs et les longues listes de points doivent être relues dans le viewer."
+  ],
+  "counts": {
+    "actions": 78,
+    "proposed": {
+      "Why": 78,
+      "Check": 78,
+      "Observed": 78
+    },
+    "orange": 0
+  },
+  "actions": {
+    "1": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 91718,
+        "summarySha256": "4c57c0ba91cd4253fcb7ef860678e42aa62eb963e48fc3e2fffc1e3d4d97f259",
+        "beforeSha256": "6e25f6b56910329f3ed12ff9ecaf7bc3f568e6d39d16f265cf4834866f3b893d",
+        "afterSha256": "38b235f3970e6fcdab3c1d9c161825b407c1111e9ad4d1979c03aa9a48dd37a5",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La case de référence, la couleur de départ et l’ordre des ex æquo localisent le premier essai sur cette couleur dans ce niveau, sans annoncer son résultat.",
+          "candidateSha256": "df6ae85b56ac4361c8cde417b8004a0c348ce128f825699b7248e1ff5cfaf6d7",
+          "legacySha256": "afdd2baeaf543f442571a9f2aaae5c0e7418dba7b2bd06a9dfba9ec27cba3836"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "b9ff9fcf8e8a44d129bff2317429507112f11a2d34cb9d785e4d76a95463719b",
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "fac71ab114af16b0cc3da710d963b2acde4fcb6eb4d97a064a05d4269fb634b8",
+          "legacySha256": "fa8c2014182ffecd716bfcd3c13542c122784e899443afe1e7a80e2f03c3e751"
+        }
+      }
+    },
+    "2": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 91718,
+        "bytes": 154991,
+        "summarySha256": "1180152d8d18bef9f9f9ab618d78ee35c2e63020598b90864cc5b5d56217710c",
+        "beforeSha256": "38b235f3970e6fcdab3c1d9c161825b407c1111e9ad4d1979c03aa9a48dd37a5",
+        "afterSha256": "c88dfdd830fa956e2fd6b7df6599cf3816e1e85c50e7dfb61589cf45d1863368",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le précédent précis est séparé de la teinte encore à vérifier ici. La priorité entre cases également étayées devient lisible.",
+          "candidateSha256": "f885f06aed81db8354d3273b57a4c4e682bc48fa5864698d7834ded8178d3425",
+          "legacySha256": "1df77dc9caae9051e2e15a1b687e5b698a42e45e483edd35b1ce5a976c432d16"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "7db6caf4d9edf3023b154f8f2c6580c00913f2e9634014a01c56c4c3bec3b68d",
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "7159cae466e5923f8cd60340d2673376d17dd25d8f2b574808fc2c0c4510c903",
+          "legacySha256": "fe9d7b86834964279fc06977e3ac8187c0ed6909a0b0206f4b583be7b8d4281a"
+        }
+      }
+    },
+    "3": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 246709,
+        "bytes": 158401,
+        "summarySha256": "6f836f1f243601b167114bf5376f75f44890c6cf7481db5a6d03eff8e2cfe6a0",
+        "beforeSha256": "c88dfdd830fa956e2fd6b7df6599cf3816e1e85c50e7dfb61589cf45d1863368",
+        "afterSha256": "9daa3e0eb645b08fb40b6cbde3510f2180433cfb1b981adccb9f5ba09ddc2673",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c3a4f5719a73eaa2",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "c8b1eae271a10cd6af4acf5dbcfd1f8bc49825d12ad33a7030139407cc0d0df2",
+          "legacySha256": "6239a423dc3c2c0895a1d59daef614738ff75dd99377b98efa0bb72cbe7114e5"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "7a84a0d63282964e6f5fc7224136dcbf4d3e39e89a01d62ebe63ff3504c2508b",
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "d569bb29fbeace8a44a0702c7a67b6353d1f4b8498c8be803ec31c88be6eaf7b",
+          "legacySha256": "e354f8db2a498c6a9c81909c40a620064306a0a43482f92c0b968ea4acaf6c9e"
+        }
+      }
+    },
+    "4": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 405110,
+        "bytes": 159777,
+        "summarySha256": "cfc9dea17f4dc35a4f97948ec2d20fc691023a833ad72dfb6c255a6799ea6f07",
+        "beforeSha256": "9daa3e0eb645b08fb40b6cbde3510f2180433cfb1b981adccb9f5ba09ddc2673",
+        "afterSha256": "9ff03228ba6ee25172fc1a494d433cbe4ed82ab30d783b1738c65929edf806da",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:558e80b9cd7ede94",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "d441e6e22d6e9c95b49cb2e680435f6ca892a9eb9c60dbd18cef5a38ea72b25c",
+          "legacySha256": "a02d5e37aa97228fba214f59cafb30e6478eea7be8cc6402a7192705d71b3f93"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "62912c40c572dd734bf0204923886077d6134d0dc116d9c68ba8979c4062cf91",
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "074d080d897330eaa67905cd702c80d690c63f2d800a0dc5b219bdd9e2554968",
+          "legacySha256": "32cb63e2f784e5a16553b49df1b3ea387d3117c32b0aba39b09609d23adfdb3a"
+        }
+      }
+    },
+    "5": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 564887,
+        "bytes": 161107,
+        "summarySha256": "d797c6a853182685a1708a55efde643acf29d80d3413704d669bb3b065bfd6a3",
+        "beforeSha256": "9ff03228ba6ee25172fc1a494d433cbe4ed82ab30d783b1738c65929edf806da",
+        "afterSha256": "140ec5a372b4af8e004858dd2cb9600750d5d18638f0973f869928bbed39e321",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:20d6ee16aad53568",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "69dad497b1afb21f1381bb803c77729a4cbd08ffccfbd127ce091e4da2327010",
+          "legacySha256": "85591eb299c4ca77267f09b19ad331fb04bb42f60deaeb9d68c5af5a2501714b"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "ecae7802969bdc118707cb8b1b4e37a7149328cc336fe7318c07e6f01a9ece6a",
+          "legacySha256": "9bd2cda7c98a4ced09eec43a02b8aafdab7247b21a481836f88665b420e85c33"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "3bac69d3e97518deacf18fea0b9337e5aac2f64fa8cb32b9757b08a6d78799e0",
+          "legacySha256": "83730412cc3d625a3d294db7c5358756870bfd3c6cc61856783f7e7053b784db"
+        }
+      }
+    },
+    "6": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 725994,
+        "bytes": 162524,
+        "summarySha256": "3298c124490104c048563c4c9988a09b7db9f953035b9238e12239929c0c148d",
+        "beforeSha256": "140ec5a372b4af8e004858dd2cb9600750d5d18638f0973f869928bbed39e321",
+        "afterSha256": "468ac3ca42be2db55d0fbee375c829de9eeb2abfcf20af18aadafa704938ca38",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:68a48b79f28f6a2c",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "cb1e58ea689d2530b11606ab08a16746d76650b2590e2e0bc09a57072b07576f",
+          "legacySha256": "4989d035b4b893bcbcc119193b0bcb5457bdf7626b7d206693c8941119d8c42a"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "1d89ce1c2ccefdada200f41b8f264a86a377ef6ed1a1682e203954fc59f31d17",
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "d0052fe4e592c55aa2afc4e381bb7028fc30fc972249b07ab4995392efbe5cb9",
+          "legacySha256": "5b5d12849ef02f34c68bb75db53cc950396d98ff0ef982befacc35fd374cdd52"
+        }
+      }
+    },
+    "7": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 888518,
+        "bytes": 163900,
+        "summarySha256": "1cd8583af4dd28c5f8142edef0bad194f846427b7a41280c966a792afc0a6c36",
+        "beforeSha256": "468ac3ca42be2db55d0fbee375c829de9eeb2abfcf20af18aadafa704938ca38",
+        "afterSha256": "04743a885690a540a0e291f9ffd08c07050de3e45cf4c4f860f36d7f04dbed1c",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:d9fa8a7a326a1f0c",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "f6d2aa6a712cde2bf03b872eb9de8fb971202043b15da7e2edc87124678bdfa6",
+          "legacySha256": "d6a0bab46d17a4ba719118f5101dd8c1735126fa9f6a1cc34c3f95dbdd7600e8"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "3d75c3837d3c8d959f39c413796a62fd483b6a12e5a7772d1bfd397804e630c4",
+          "legacySha256": "9bd2cda7c98a4ced09eec43a02b8aafdab7247b21a481836f88665b420e85c33"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "585f927d19d9c5f8334de3ec94085543b727722763490ba96197f83d11516a52",
+          "legacySha256": "216941ab7fed840bc75aecd254470a0e8d5321478ee899465728dc6e3e9cb353"
+        }
+      }
+    },
+    "8": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 1052418,
+        "bytes": 165281,
+        "summarySha256": "4642480a0c67900e1e996579183a6ae7a6c71beade4f4ad3032b840924909052",
+        "beforeSha256": "04743a885690a540a0e291f9ffd08c07050de3e45cf4c4f860f36d7f04dbed1c",
+        "afterSha256": "f84a587edb887455970529f68fc5f4461ed87f2fee07ec259c396a914fd1d067",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:cb76f3780410025c",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "2465dc7495b8d7b63f46ffa377ccc75092823e68d539441c896ff79d01a26358",
+          "legacySha256": "b0c98bab7125dbaf88e3a8eb2f13299df702dddc64795cae39bec1349230e438"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "5a464dd398185bf865764102c38c0b186ec0541e8c9f314fc47d007e30f11939",
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "4d0b5b88deab8a428bdf793e203285c6f78b66e0a813046bf8f042332fc41c1a",
+          "legacySha256": "254240199b9edfcc0d6eafcb440192011593592dbcc618db61146e3da33f60e1"
+        }
+      }
+    },
+    "9": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 1217699,
+        "bytes": 255921,
+        "summarySha256": "a6849c142018da62a7692cf38a8f4d906e4225878315ffa036035dec4a2531f8",
+        "beforeSha256": "f84a587edb887455970529f68fc5f4461ed87f2fee07ec259c396a914fd1d067",
+        "afterSha256": "1317aa76245f052b9e7bb5f48175bfc7e863ce2e33c68094462a135e91e64db7",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:bcab5c1217b95e45",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "c361b3dfbf07c319022dedc5d24216ba70ef8985d9c5bf65b6ac6a3febd97b58",
+          "legacySha256": "cfda2ad79c34d9ac2e3c1efc72adf79851b4650b1db2497e99c8fe6881c03820"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "c1709db01996630032cfad13003bdf06de16d6b90f80327a8ced84aa6991f14b",
+          "legacySha256": "9bd2cda7c98a4ced09eec43a02b8aafdab7247b21a481836f88665b420e85c33"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "L’image 2 de l’ancien plateau montre le changement local avec les deux couleurs et les autres cellules intactes. Les trois pixels extérieurs et la validation officielle du niveau sont rapportés séparément.",
+          "candidateSha256": "e78b8d41712b6a667e6cd3938b35478fc8934bc63dcca879c9ec60ecac7e78ed",
+          "legacySha256": "428cad1a7a3e8b84e7c1675a30342dc06661682e52ea1bc0776f6ad5c98c3672"
+        }
+      }
+    },
+    "10": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 1473620,
+        "bytes": 221004,
+        "summarySha256": "5a304d0e4dd657c164a65515ed3d9eb59b99d47de6902c0c9867944003a6a32e",
+        "beforeSha256": "1317aa76245f052b9e7bb5f48175bfc7e863ce2e33c68094462a135e91e64db7",
+        "afterSha256": "c3097fd1a0b0c84ca23228c958f574fcc2cd61a39ef634daea6c56d764c3d81e",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:e302d748a528559b",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La case de référence, la couleur de départ et l’ordre des ex æquo localisent le premier essai sur cette couleur dans ce niveau, sans annoncer son résultat.",
+          "candidateSha256": "18585cbe705ce7f10c2665affb7be1583bf04a3a355898ae4590f982a55d5d4f",
+          "legacySha256": "92928014be7885db29859dcf52e164b041213307dc23c0cb1c6b880f18411a60"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "f9b0dc08247fbd1d96d2016e15c0f3faa162333bf2b0d2e884e179b0168ff979",
+          "legacySha256": "2382a9ca3b5f87fea20f5a7aa55937a4014e279e3c4af6e8dbf365f82832ee7d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "5c9a8332b6cdca19cb8b993b99281293300b158617a080ad3429bb9dbf61e9b1",
+          "legacySha256": "2bd9dfa1797e1f4491b4bf96fce4834f0527a5700f0234cc7125f54ebe66749a"
+        }
+      }
+    },
+    "11": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 1694624,
+        "bytes": 144592,
+        "summarySha256": "e746d0b8b901635b3612026830b6aca76643ea3a2266791fdaf390c68f5f0307",
+        "beforeSha256": "c3097fd1a0b0c84ca23228c958f574fcc2cd61a39ef634daea6c56d764c3d81e",
+        "afterSha256": "269ed0df0e337830f0a63465881cddeb32b6613e69f5f7c5f9b981410a22f53d",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:304854df825da73a",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La case de référence, la couleur de départ et l’ordre des ex æquo localisent le premier essai sur cette couleur dans ce niveau, sans annoncer son résultat.",
+          "candidateSha256": "416bffc2af23f30cc14a4eb835b4c5ff8e5f1c81ab4da666334fe9c8d6945805",
+          "legacySha256": "908b3aa65cb63d729d62b583eede5793683a5493f6f724709496570e1ce39d0e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "8ec1c202c6b9147450285fa88bc10ca71e91b611c0a8cb777fc21af85bdf36ac",
+          "legacySha256": "9d5f2812535f62ab5240c834eee62788edcbf6dbbd2b2ecf38e13820d7ddb434"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "c5906acc5325f5136c21d6c45eea9d68292add0c63044d24ca249bdeb89d8311",
+          "legacySha256": "65220a3afa7af3913d93a7082c7bb061e9562963f8c6eefe38b40f9a05acdfec"
+        }
+      }
+    },
+    "12": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 1839216,
+        "bytes": 168292,
+        "summarySha256": "952378a290ee58f3976a56bb1b2a36661f6d53729427289c11b1cdfba2ff2f84",
+        "beforeSha256": "269ed0df0e337830f0a63465881cddeb32b6613e69f5f7c5f9b981410a22f53d",
+        "afterSha256": "e5a49998d90447ccb34539378d1f529f6d708f689a6a2272801c7ffa4d9638e8",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:79a34a332e5953d6",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le précédent précis est séparé de la teinte encore à vérifier ici. La priorité entre cases également étayées devient lisible.",
+          "candidateSha256": "e1cdda175f63a77b267de3677b4f6d1dc470f71671d3532ae37b0295a44e1f01",
+          "legacySha256": "26db654dec930310f900ca5833f83ae97ee17b189661440a28c6816695eab95e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "73f6a07ded069e09508df23636b4cb2c72676b5f162a433785b2110aed5619a5",
+          "legacySha256": "a11b364235a7b7f350f9780034262e601b118e67b85ea9e610a979fa66eeda9c"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "3f8e8999996050a531d418350785719aea1f07835348e89ae7acb0fa88f73d2a",
+          "legacySha256": "77e7777fb9637464d742e23bf434df626a25d5d9f7cbfaee2419d75d835e35a1"
+        }
+      }
+    },
+    "13": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 2007508,
+        "bytes": 171811,
+        "summarySha256": "110f7cc677beadf0a60255fc37495eb1b3d9948875b96704cd0eb68851280819",
+        "beforeSha256": "e5a49998d90447ccb34539378d1f529f6d708f689a6a2272801c7ffa4d9638e8",
+        "afterSha256": "fd0e3ac0ec4ac206eefcd4412a464fea56a175a3e457fc1235a68f6bac4be0b1",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:1186f964e084efe3",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "6766d3aee7ebd5cae7d37e766a13e43d127a9acf93b8ace9b2c8ccc3d67496f4",
+          "legacySha256": "c12b99375a7837ce0f9dbf985ea8022c0b07316695e95bc2d7cb185aec915693"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "7020b9a6eb4c1d75494d1f922db6b0f89717c783534be9b265e7c107e931ef25",
+          "legacySha256": "9d5f2812535f62ab5240c834eee62788edcbf6dbbd2b2ecf38e13820d7ddb434"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "0751935e3bb6c664d4e46b9e07c72e04c35be1b2d19b9d67b483b741aec6c974",
+          "legacySha256": "e1c5f61f7a43530215079c19d1983944a6c7688e7e969e42a080636169f51424"
+        }
+      }
+    },
+    "14": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 2179319,
+        "bytes": 174179,
+        "summarySha256": "749163131606f3bddf323abed5f6bc1de4c78a73e8dcb529b1c69e1503edb0ce",
+        "beforeSha256": "fd0e3ac0ec4ac206eefcd4412a464fea56a175a3e457fc1235a68f6bac4be0b1",
+        "afterSha256": "eb2bc724807b1a12374d489a3d3c0bc49599c5609e81ead3861d6af481b0636a",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:3e6a9f7177984411",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "473b253e5d2be56d2c60bbe83e5a3dbf59062d4b8d820fc10f2158a7bf4a3d7a",
+          "legacySha256": "7a8f476fb6bca991d9ef3ab7fa311ea31615e7507e33d68667ffead8ff24ff49"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "8bf3d3c6a1c17b16d0575eeb4fbf40316be0df6fd046713cc0c4fe6e2c902667",
+          "legacySha256": "a11b364235a7b7f350f9780034262e601b118e67b85ea9e610a979fa66eeda9c"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "4bd218cc69d357f9bdbf1e092e60b7d17b8b83c8c20b035854ace4734700c792",
+          "legacySha256": "c62282a0ca521cc3f6e294ffc7732b8700b6cc6a13115b8d565f519e83aa0b5c"
+        }
+      }
+    },
+    "15": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 2353498,
+        "bytes": 164903,
+        "summarySha256": "222c6d0b00de4aed1156d0d775840c8eb98c8a8fed45a85dfac7908c90b86951",
+        "beforeSha256": "eb2bc724807b1a12374d489a3d3c0bc49599c5609e81ead3861d6af481b0636a",
+        "afterSha256": "6a34eb8d7e746487efa6f00e6813c62af15ba699c30b09dd5f02fab6829d803f",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:df2d73b96fed8e95",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le précédent précis est séparé de la teinte encore à vérifier ici. La priorité entre cases également étayées devient lisible.",
+          "candidateSha256": "8ac1d6714837f4d95ff36e265cb3caae218ca266270527987142246962c6aaa8",
+          "legacySha256": "b47d49542e305d3298e02d09a72ed9be7060d26414300dd47a904199df790a37"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "4139d258a72664118602ead7d6d6f911c675527c4edc0e3268d141529ca2a055",
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "69807e3c76aac90eb1bb5e207e243ed2a72bad5544e208c1d29cf8a0ac584a0d",
+          "legacySha256": "263113bc6b19a52966a0a5c77540e75bf70d0e61ddb1a4ee59699a55759d725c"
+        }
+      }
+    },
+    "16": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 2518401,
+        "bytes": 177792,
+        "summarySha256": "c7e579453a45399db778e88c23ddd15a5dd9b2bba5311aa85375c0277b073174",
+        "beforeSha256": "6a34eb8d7e746487efa6f00e6813c62af15ba699c30b09dd5f02fab6829d803f",
+        "afterSha256": "d3e29958922d870534b73a078b87af06f3038aa6a77eae357c7bd7662298f50e",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:d08ad02d904a65ae",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le texte donne les références visibles et délimite ce que les essais sur cette couleur n’ont pas encore montré. Le clic est présenté comme un test.",
+          "candidateSha256": "26457a8763b7b5e9c949d0b070832f25f19821368e5c788ee074572e163bb058",
+          "legacySha256": "d13b599590dc91f9b5214f833c6c69c909ac4175be563d8ff9f52bf67491b38b"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "9592ac05f61f1cc205f61690fc0ca80d4ed515dbe2aa4a2f86574886efe1c3c9",
+          "legacySha256": "4d6e895729ea1c505a8ea8ded7c67e9a045f9ec164b69135357e005c0db36152"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "499bcfd131710f09d90743dbf6afcbc996e71c2268613c05996b467fb44b2f82",
+          "legacySha256": "090eaf7aad6bda15cfaa13dc2db20d65ca59dd9a5b588f53a14ae9178d7159f2"
+        }
+      }
+    },
+    "17": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 2696193,
+        "bytes": 180981,
+        "summarySha256": "e9d2f2a1961f02e3bb2216ca597875cefb21878bf206a391f5a6f782b0cb2bb0",
+        "beforeSha256": "d3e29958922d870534b73a078b87af06f3038aa6a77eae357c7bd7662298f50e",
+        "afterSha256": "5e38a4cb93c4d0ae13dd09a7d03dc4a5e8d744b705dfe7fa540d184ca93fd1e4",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:d42d1ae17ea9d32a",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le texte donne les références visibles et délimite ce que les essais sur cette couleur n’ont pas encore montré. Le clic est présenté comme un test.",
+          "candidateSha256": "4cf864343de19ba2f50fde5504af470f8915259f05e8973aa510f99255327ce4",
+          "legacySha256": "32f29186eec528a7c6f704d2da951876fb966d41f88647c41ba3aa037fffb96b"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "f9c4723dddb8880b85f64979678a7ec4419b8e0ea9a02b238d9634456c57c648",
+          "legacySha256": "974557482b8bb2f965b4585c769b4cba96b0b307e48d99746203816cf8b54773"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "4967e839325d5b17a099eea458a0be46155762518b8db40f711d3b780919f4d9",
+          "legacySha256": "cc342fa8712b465f22c09e0f3166e778cbe5d5e3310a062da431db0f728df0ad"
+        }
+      }
+    },
+    "18": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 2877174,
+        "bytes": 194103,
+        "summarySha256": "89c932ddf79ed1521d93a1f4023e2c3aa59153c6b0dd56435f99877ef16aea6d",
+        "beforeSha256": "5e38a4cb93c4d0ae13dd09a7d03dc4a5e8d744b705dfe7fa540d184ca93fd1e4",
+        "afterSha256": "f4c2b1a5a529b5cef0e8fa558237da5f2ff3f5931c7ac1941117e3dd048bee0f",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:41f38cfba6ba438e",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le texte donne les références visibles et délimite ce que les essais sur cette couleur n’ont pas encore montré. Le clic est présenté comme un test.",
+          "candidateSha256": "c9ebc0920bbda7aa2542af2901816e4c23c6f507a28bb1db5e9aa70fadb3a3b9",
+          "legacySha256": "b8d157d8122ff330074f0f1cc80e88da1200ed370bacaf2d39a33cab08f11c30"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "36f1d26ae7f609987e8a1800079299098fc804a83962ce6cbfd7e84f20d86a25",
+          "legacySha256": "3ef8544e0576384625509587efc5a6914b539081603304ee27ec0dd791c771a0"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "40fe555c728c6a36d9081a6e2dd71901b7505c496a5647c5c49af17efc94fe8d",
+          "legacySha256": "06c4b63175790b941e941648dfca1e1bf9bc9af676f4bd75921539fcd4cb7e49"
+        }
+      }
+    },
+    "19": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 3071277,
+        "bytes": 205607,
+        "summarySha256": "e0dd5e166f9ff913eae9aa3df043bfa3f2b8533f3c16aad5d4417b1d1f55b58c",
+        "beforeSha256": "f4c2b1a5a529b5cef0e8fa558237da5f2ff3f5931c7ac1941117e3dd048bee0f",
+        "afterSha256": "2f61974a881655a9f5ee719f7136537adeffd3e58f265e0df17cea0ededb997d",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:bcc990f29ea97b2e",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La correspondance localisée prédit la teinte. La fraction des clics déjà réussis vers cette même couleur précise la portée de la mesure sans lui attribuer tous les résultats.",
+          "candidateSha256": "61ff32e7d2cb00fa675335745b8039c0617d851d34a7225d30a4b210e0c6e507",
+          "legacySha256": "2d6c3435dfff943c7e082b062f3a47b52542dbde0a99edc3ee46819a28e9f1c1"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "d3d5fbe3099762d182400b2bbcd20cf4472ca3cfa57f6c2f9c12326ba96f0b07",
+          "legacySha256": "2382a9ca3b5f87fea20f5a7aa55937a4014e279e3c4af6e8dbf365f82832ee7d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "56d4384e208fcbc39153688f7b4f660da1956aba331facbdc5902b6f9eb0fe2a",
+          "legacySha256": "340ad049a1ca2b5aa3607688105b2c6eb58fffb2d552feef85cd71de4f4cbc4a"
+        }
+      }
+    },
+    "20": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 3276884,
+        "bytes": 209690,
+        "summarySha256": "710d40724f1f3ef68cad2c24de194112af635527f4c19e0f87a9a9f11e051b25",
+        "beforeSha256": "2f61974a881655a9f5ee719f7136537adeffd3e58f265e0df17cea0ededb997d",
+        "afterSha256": "fc9e320170a1330eec17831ce2a6d099c6faf757c91184649bcde59f5309e835",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:4b8832d842b39b4e",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La fraction porte explicitement sur les essais disponibles au départ. Le lecteur peut distinguer une réponse rare de la simple prédiction du motif.",
+          "candidateSha256": "20d69a4d425b189e27d4ab895cd84a0a8b95190a3276dcf394f1cc700dc5b2e8",
+          "legacySha256": "248872ffd157b1094a59ea09e078560ba6b75cdf43ebac3dd39163968ae8c085"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "bbd369fae0d5d9124f2789c7fc9965cea31c629fc18f2593f7440d046072a9fa",
+          "legacySha256": "974557482b8bb2f965b4585c769b4cba96b0b307e48d99746203816cf8b54773"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "2414278206695855024b0a7eb9900e1aa89c35c33c4a521ede97caa6b9a68b88",
+          "legacySha256": "ba8d90adc07401889c093cd026d71e0794b60b411e8cd4803cb71d16baf2f92d"
+        }
+      }
+    },
+    "21": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 3486574,
+        "bytes": 301974,
+        "summarySha256": "90489e00ee958dc9a1d10a6a7a8f04e28715a39a0d8df79ae9983573c675ba9a",
+        "beforeSha256": "fc9e320170a1330eec17831ce2a6d099c6faf757c91184649bcde59f5309e835",
+        "afterSha256": "ed1b3af814b54585b4fb79c1da37216e73f83fb4e99aafae28583117809e7601",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:ec5e01ae2f9180b7",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La correspondance localisée prédit la teinte. La fraction des clics déjà réussis vers cette même couleur précise la portée de la mesure sans lui attribuer tous les résultats.",
+          "candidateSha256": "9307101760c7080734e6b1b3d95af97debe15ed3b609a214e03a4c81feb938f4",
+          "legacySha256": "b71c42e8b070a11d63c7660b2621f1deca41c702d73703a662a903e1365c22c8"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La position ajoutée désigne la cellule à surveiller. Les couleurs avant et après ainsi que le maintien du reste du motif restent contrôlables.",
+          "candidateSha256": "50d14380017631d532ccd5d0e4a3cbe7231f763ad1182b1624e852775042e45a",
+          "legacySha256": "4d6e895729ea1c505a8ea8ded7c67e9a045f9ec164b69135357e005c0db36152"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "L’image 2 de l’ancien plateau montre le changement local avec les deux couleurs et les autres cellules intactes. Les trois pixels extérieurs et la validation officielle du niveau sont rapportés séparément.",
+          "candidateSha256": "20546995de4cc4d95d608f3d70e41874ec5ebaabf9e98258c9ed7a62c5abc360",
+          "legacySha256": "428cad1a7a3e8b84e7c1675a30342dc06661682e52ea1bc0776f6ad5c98c3672"
+        }
+      }
+    },
+    "22": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 3788548,
+        "bytes": 297102,
+        "summarySha256": "a2a62f0030810c91e010850d9e1384618ae5bdb2c6355347573db7dc22a9b110",
+        "beforeSha256": "ed1b3af814b54585b4fb79c1da37216e73f83fb4e99aafae28583117809e7601",
+        "afterSha256": "d44cf12602b70d2e99d4f040075ed8daee8afbe28f3309d1b57b120af304ec35",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:9b3ff5fb772ab006",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La case de référence, la couleur de départ et l’ordre des ex æquo localisent le premier essai sur cette couleur dans ce niveau, sans annoncer son résultat.",
+          "candidateSha256": "7a010bfbb51a78268b7a3d40de9033d45df6ad121abce5dabb6fc31bd88f4d1b",
+          "legacySha256": "2a3b79099dcf3d12c0cef242cb0e76d0e5e5b72ca4be0dd966f6a38acc53be55"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "6fd6d609f4c5a671902ffef5a5145b7662200003aa4af45a70a4cc16c35d6042",
+          "legacySha256": "9bd2cda7c98a4ced09eec43a02b8aafdab7247b21a481836f88665b420e85c33"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "9d0213f4f85d4465cf50c5bfe092cfc4b9e1d72b251c582ea1cd5d872b749199",
+          "legacySha256": "6cbefa83fdebcc7a010d549a7f6227dd3e63eabbacad4c3caec2e1f6a4009a46"
+        }
+      }
+    },
+    "23": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 4085650,
+        "bytes": 218081,
+        "summarySha256": "e5cc9d445434daeecac916e60775aa35da051b36630e97cbeb741a8ba933cd51",
+        "beforeSha256": "d44cf12602b70d2e99d4f040075ed8daee8afbe28f3309d1b57b120af304ec35",
+        "afterSha256": "b6515cea1ce16f5379f00d63a993a0a88bde99e17e144e154a285faf9b6258dd",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le précédent précis est séparé de la teinte encore à vérifier ici. La priorité entre cases également étayées devient lisible.",
+          "candidateSha256": "83315909b95ee72e72580067623d7b8c4d088caac521cc0a277b7ef3173c741f",
+          "legacySha256": "adf852241712e21ecce2e400dcd293efe5631a6d113d5bbc6ba8f4ffa2d099a6"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "587ccd29be4efb7bcd4488fbf16dcf93d21a4df482babb171147c277a1a0e6ad",
+          "legacySha256": "9bd2cda7c98a4ced09eec43a02b8aafdab7247b21a481836f88665b420e85c33"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "2b0a222efcb1fd2e888175db7d66ad95e73d6af8decfa8bf57b06c747cc2736f",
+          "legacySha256": "70d628568a058ac1436ca89d9de8aafa9d789d16dc37540e3c719b65683ab41c"
+        }
+      }
+    },
+    "24": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 4303731,
+        "bytes": 221540,
+        "summarySha256": "8c32d7aa85e017a2682efbdef26b12f2397adc3b75a241a34b94bba3ff24a3bb",
+        "beforeSha256": "b6515cea1ce16f5379f00d63a993a0a88bde99e17e144e154a285faf9b6258dd",
+        "afterSha256": "1f8eb0a9a9c2e63b15f0f8470833e1ef372c750fde9e6fda2799a6bc84e559ba",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La case de référence, la couleur de départ et l’ordre des ex æquo localisent le premier essai sur cette couleur dans ce niveau, sans annoncer son résultat.",
+          "candidateSha256": "f7eb42698907dc25643359cc0b0fde5d942a37a594b1b7a95f3f6fe804cd4997",
+          "legacySha256": "ddb7365440cc7c4c4dc296d35b37b905d57bf7f9d88f260d277f6ede5436b551"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "05ef1292717949aae40ec2d19c4325bd52f89cc8ea0f90439fc3aeb95db34487",
+          "legacySha256": "9d5f2812535f62ab5240c834eee62788edcbf6dbbd2b2ecf38e13820d7ddb434"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "611602d0daa2e70b6caa07e22366781455e93a7ce2dbdafac00e01ac37281acb",
+          "legacySha256": "e6b01a3879ad0e018da347973bb7c01f7c0d90010f3c9379b639bfc8d23a28fd"
+        }
+      }
+    },
+    "25": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 4525271,
+        "bytes": 248970,
+        "summarySha256": "e74885406fe1715f95b80d8b201bb8f7eb3e534590f72bbe1a26dad308be7ff9",
+        "beforeSha256": "1f8eb0a9a9c2e63b15f0f8470833e1ef372c750fde9e6fda2799a6bc84e559ba",
+        "afterSha256": "22074ddfa9a29577a5ae3a55c14e9de3da92b722d7385bd7e03b59822e23f703",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le précédent précis est séparé de la teinte encore à vérifier ici. La priorité entre cases également étayées devient lisible.",
+          "candidateSha256": "ca3bcf5e21d3c91cdd3e2763cd921692cd9f8ea31b926fb5d2cf7b23086200fe",
+          "legacySha256": "33b33a9847fe9f11c4ae07153f0afcf258f9029b5dce02cb1770add8fcb5559f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "798be3732d603b00df52f3544545f59b993b4165a68b054f8123c2658fc8be78",
+          "legacySha256": "2382a9ca3b5f87fea20f5a7aa55937a4014e279e3c4af6e8dbf365f82832ee7d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "d93b632381da4a1210ab7e97820b92566c2b07e0b492610d8555d3cd23803533",
+          "legacySha256": "4cbf1c247377ce9202e09a9486f6b07d111028da31d9af6b4a32f7ddf9989955"
+        }
+      }
+    },
+    "26": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 4774241,
+        "bytes": 252482,
+        "summarySha256": "606395688a082313fc1627888c5a1fbf2d620a1138b74ad83fba45d41a3a1477",
+        "beforeSha256": "22074ddfa9a29577a5ae3a55c14e9de3da92b722d7385bd7e03b59822e23f703",
+        "afterSha256": "fbb858d17a15947730a2fb5c7924fea28ce942be06cb456856f0a36dbc61e6e3",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:f3899919e955e199",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Deux essais jaunes vers rouge déjà vérifiés avant le plan justifient le réemploi, indépendamment de la prévision orange précédente.",
+          "candidateSha256": "8b90ae13c5d388d78ead0e2928262800a82de32737923795433f5c2c0de717cb",
+          "legacySha256": "7f8cbb0bdc8511a43807fb9e6bbd233a157c8526c9217a035d05cb1dfe37f7f0"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle porte uniquement sur la case et la couleur de cette étape. Les autres cases doivent garder leur teinte. La couleur du clic précédent ne remplace pas la prédiction actuelle.",
+          "candidateSha256": "e49e6194e3f36580457565cd707cbc198f2ba3169c151c0299282e35e7e4c703",
+          "legacySha256": "9bd2cda7c98a4ced09eec43a02b8aafdab7247b21a481836f88665b420e85c33"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La seconde image confirme uniquement le changement de cette cellule. Les deux teintes et le pixel de repère permettent de distinguer ce résultat du précédent. Le motif restant et les trois changements périphériques sont distingués.",
+          "candidateSha256": "61484276dd0b45a7fad5d53bfc32fa012d634bea7aa142843da5483ee7619278",
+          "legacySha256": "65220a3afa7af3913d93a7082c7bb061e9562963f8c6eefe38b40f9a05acdfec"
+        }
+      }
+    },
+    "27": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 5026723,
+        "bytes": 254752,
+        "summarySha256": "3fb1a8001ead3c10094f2775f3f450e3eb91cf750610635016d9288bd08e7205",
+        "beforeSha256": "fbb858d17a15947730a2fb5c7924fea28ce942be06cb456856f0a36dbc61e6e3",
+        "afterSha256": "d62549ac1382981df80be039afc5c1d35ae5b3bd95524699c9d272a683ced206",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les deux essais rouges sont désormais datés avant le plan. La case bleue de référence justifie le test du bleu sans le déclarer acquis.",
+          "candidateSha256": "a9fe16973e1f6cbd4c6c4afd13aab6f54f43e56c31aaccdd2eea91b2f98dd694",
+          "legacySha256": "2178fee00eff4b250a4d9cd62c23cf0690778957f6afd3b0c89fd5b699328019"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle porte uniquement sur la case et la couleur de cette étape. Les autres cases doivent garder leur teinte. La couleur du clic précédent ne remplace pas la prédiction actuelle.",
+          "candidateSha256": "1b6c0254d6b4af434f7e188c7d03b1c1524a271b11ff0238f127a223f50721fc",
+          "legacySha256": "1ecb4d917c750e2c1009e958d3e1b080047dbc00e943739ec317dc8ccbee6eab"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La seconde image confirme uniquement le changement de cette cellule. Les deux teintes et le pixel de repère permettent de distinguer ce résultat du précédent. Le motif restant et les trois changements périphériques sont distingués.",
+          "candidateSha256": "041a8fea73131e58b34edc9a9ad8c58ee801bba24e41d4e8ea519cbe5335fdd4",
+          "legacySha256": "f10dfa19ebb9fdeeae109175851a48fc5388ba9f65a16754d6e284ed4452985e"
+        }
+      }
+    },
+    "28": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 5281475,
+        "bytes": 249513,
+        "summarySha256": "fdeed3f80f0fe6e959915f89b7b1593ece9885146a486777661b44f9736ed2bc",
+        "beforeSha256": "d62549ac1382981df80be039afc5c1d35ae5b3bd95524699c9d272a683ced206",
+        "afterSha256": "ca4076d2279e392e16c72af9a2d65da12f91ca597a4fff87d67491aa508b62ea",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:2c7e008585c3f74c",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le précédent précis est séparé de la teinte encore à vérifier ici. La priorité entre cases également étayées devient lisible.",
+          "candidateSha256": "cea343d290f6651e9f3d850912f71ad0ff45e45c9fe655f4e23ae6d59d7fcc5b",
+          "legacySha256": "9fc2bb779388791e698a51f41397cbc4aaea71a2da310d353078eaeeb8be208a"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "abdf1bf3aad98f0a5d91ac570306185547bf83aa32b0a5b75b2a9acecc0a68ce",
+          "legacySha256": "a11b364235a7b7f350f9780034262e601b118e67b85ea9e610a979fa66eeda9c"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "62703ea8f64021a9f8769263ae179ebc4c1b5c4512a491877bd88c976d1f5252",
+          "legacySha256": "5b59aa98eef9612a66cd271a25e2ca754cb43e14cd1aa6867c6589350fa44d01"
+        }
+      }
+    },
+    "29": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 5530988,
+        "bytes": 253606,
+        "summarySha256": "49491dfa60c5a1c59d3f5a0ecfcea26b18ef3388d9498251277e4274c49408bf",
+        "beforeSha256": "ca4076d2279e392e16c72af9a2d65da12f91ca597a4fff87d67491aa508b62ea",
+        "afterSha256": "5d56dc958fe3e09fd5820bc61d106ae95241627bafb86f76064fcaf564284a44",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:c40cb9619e4acee8",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "9f419dfd96920c1fba6867a0ee31bb71b13c79d9ea104bef7fa0706732b757b9",
+          "legacySha256": "49e7f74418e6418afbec44d23a9efa3dca0e6590b6b837371a5c62e45f55f722"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "682ed674ad3d2b1dc4b5fc4df52ee745d905ad75ac910ae3554d21442d30205c",
+          "legacySha256": "4d6e895729ea1c505a8ea8ded7c67e9a045f9ec164b69135357e005c0db36152"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "a33abfb279d83ce374febf96425c6ae4b8d7df88219629dabe45d8407e22c04e",
+          "legacySha256": "bd372806cf06497eb1799d8b620badbcd81f5aa349f9294843bcbb92da7deecf"
+        }
+      }
+    },
+    "30": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 5784594,
+        "bytes": 268144,
+        "summarySha256": "6ef7da0c9855a4890a8535ed36daa632eea58b62b69eef946ebc6aafd150c16c",
+        "beforeSha256": "5d56dc958fe3e09fd5820bc61d106ae95241627bafb86f76064fcaf564284a44",
+        "afterSha256": "7fba42e5cc7124fe865ca1f903bec6b4f3bf775865591d92ec26b0e4d60b8af0",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:d6ef959c2ff4e43b",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La correspondance localisée prédit la teinte. La fraction des clics déjà réussis vers cette même couleur précise la portée de la mesure sans lui attribuer tous les résultats.",
+          "candidateSha256": "5d61a302b74724561108fb02ee5cd780ac6a5d2f5622854a2e3fd106bda97777",
+          "legacySha256": "4083c6b5363d645ed1cd69e39fd33bea884343a002146716545f49e30e2b0b64"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "d7c4544c4c33e775bd04147504d59ff9ba45894b14a3511317c8362bc7ce220e",
+          "legacySha256": "2382a9ca3b5f87fea20f5a7aa55937a4014e279e3c4af6e8dbf365f82832ee7d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "564cad5818e08d4896ac5a0ce65747c8b8b26b5a8bec54e94b8408a68dcc792b",
+          "legacySha256": "6c45da01a6eb8561244f740ba1233417e43b101e8725feff1c81ac4a6b6fc49e"
+        }
+      }
+    },
+    "31": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 6052738,
+        "bytes": 271612,
+        "summarySha256": "b9ef671cecee4e872ca71e35702601a63bdf67fdc42b682543af1a5003cd3d41",
+        "beforeSha256": "7fba42e5cc7124fe865ca1f903bec6b4f3bf775865591d92ec26b0e4d60b8af0",
+        "afterSha256": "f1f1a1cc9f430ab555216c5e85806c4058301a6dd2946f7df8a5314de80b0b3f",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:5cac08dda2264d3e",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le décompte daté exclut le dernier clic du plan. Le manque de confirmation de la couleur visée reste explicite.",
+          "candidateSha256": "e091dedd9cbd41a3b422b8c6a9c03c9bc3df16a055032bd3737b8189ac5715cc",
+          "legacySha256": "73a295dc663f0273c569660b2fe96cd99d645aabedf26556e7aec92e6a7d6d54"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle porte uniquement sur la case et la couleur de cette étape. Les autres cases doivent garder leur teinte. La couleur du clic précédent ne remplace pas la prédiction actuelle.",
+          "candidateSha256": "aea870bb24864f3fc7b0ba109dcbc02f7886f0cf2ea57a8caf2dbe7c844daa64",
+          "legacySha256": "974557482b8bb2f965b4585c769b4cba96b0b307e48d99746203816cf8b54773"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La seconde image confirme uniquement le changement de cette cellule. Les deux teintes et le pixel de repère permettent de distinguer ce résultat du précédent. Le motif restant et les trois changements périphériques sont distingués.",
+          "candidateSha256": "95afdb33236f07e44f67b841d7d42c701a861bce6ed896843b488e51e52b4269",
+          "legacySha256": "2c54f2647794555c8493ca8fb146cf7dce3bf06d4155f98f34be8aea309698d9"
+        }
+      }
+    },
+    "32": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 6324350,
+        "bytes": 282264,
+        "summarySha256": "cac7ef606f647acbb231430898e62f8226d1f3a57e090e111974fd934ae1be8d",
+        "beforeSha256": "f1f1a1cc9f430ab555216c5e85806c4058301a6dd2946f7df8a5314de80b0b3f",
+        "afterSha256": "4d4124a706759d013f6b166f53a36a920fbb1d59bd63b0ed35c3c9bcc517c0ff",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:430110c962037260",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La correspondance localisée prédit la teinte. La fraction des clics déjà réussis vers cette même couleur précise la portée de la mesure sans lui attribuer tous les résultats.",
+          "candidateSha256": "008eaa650178a511c5fd24b05d3cf9266ceada560b4a59b16080a9b13b68f188",
+          "legacySha256": "b505c9567745363ae02f2e48883c886970c5b6fae37bd267834ec4b0bdc471ff"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "5b438c29469b7fe669f8814add13468e4ee9d4a22aa707177506a8b9d08b2b0c",
+          "legacySha256": "9d5f2812535f62ab5240c834eee62788edcbf6dbbd2b2ecf38e13820d7ddb434"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "12fd6989ffff360206e43d628baf8476307bad2f69e0d29d3b83d8b47fdfa546",
+          "legacySha256": "fce24a99361bf42b8f1aaa00879854dc32c587e7b04286bf960c13fec5c2050b"
+        }
+      }
+    },
+    "33": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 6606614,
+        "bytes": 282899,
+        "summarySha256": "5c2d9eadaf1b18fcc2e063f2d0d8c90ad912b2d1ee5bc53e7739b46c540753cd",
+        "beforeSha256": "4d4124a706759d013f6b166f53a36a920fbb1d59bd63b0ed35c3c9bcc517c0ff",
+        "afterSha256": "7024f4f6c2d980e9c6e74a9110ec066a7410ef98b69cbbde2c2489df22b74663",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:65d2e26e0b480fa9",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La fraction porte explicitement sur les essais disponibles au départ. Le lecteur peut distinguer une réponse rare de la simple prédiction du motif.",
+          "candidateSha256": "1b31b3c0c755bc04c643ba26f5e69829ebc333c7a9cce8985be5103797e73eb3",
+          "legacySha256": "b2b9b3dcea8043382870dcf79b26362f97410c90f8e427372163d6282b83e6d0"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "5a1f398a6deb83a11e538976de2f399afedfeccea72d45ef8f25227ffda9dd14",
+          "legacySha256": "4d6e895729ea1c505a8ea8ded7c67e9a045f9ec164b69135357e005c0db36152"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "583afbe8d01d7a5cb5009e65e9e86c681d8c47cf2d134f14e2ac03fa0bfb8ce4",
+          "legacySha256": "0c72b84d02f7753cc2c4801dbebab5c0129680cc3aa909e2438ebc3f0c27a254"
+        }
+      }
+    },
+    "34": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 6889513,
+        "bytes": 281708,
+        "summarySha256": "b8ec627f3eccec4584e5618752697976af64e74bfd2a9bb1a2ba1765a0220ccb",
+        "beforeSha256": "7024f4f6c2d980e9c6e74a9110ec066a7410ef98b69cbbde2c2489df22b74663",
+        "afterSha256": "116e031fcf6e340c6d56c6386bc09bd3dd8e9c99084b6e5ed224a4009394323e",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:c7318387f2cc2543",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La fraction porte explicitement sur les essais disponibles au départ. Le lecteur peut distinguer une réponse rare de la simple prédiction du motif.",
+          "candidateSha256": "962d12185067808c5a35107cf38dd5746162d77b31305e3fa8957e6bc77e92f1",
+          "legacySha256": "538195f9a04017653e01a87c06d7dd2108e4acae4489b7f098eb63db02eefc35"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "1ab3372ba34e8c3a5c2c7b46b393f3fad02a9e92b2d85e919db335ad0f5ed12f",
+          "legacySha256": "4d6e895729ea1c505a8ea8ded7c67e9a045f9ec164b69135357e005c0db36152"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "d198563c21c4ff69f5676c74bce6b9b78b2727dc417af9fda64b629f80e82720",
+          "legacySha256": "5d04d6e79802e0890b67ffa642f29535e341ed62183a39aedc23c22b47eb0c1d"
+        }
+      }
+    },
+    "35": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 7171221,
+        "bytes": 282912,
+        "summarySha256": "2c280411b880afb21407077b328e78c4ca15c89a0c6a93fe00912c904cf16470",
+        "beforeSha256": "116e031fcf6e340c6d56c6386bc09bd3dd8e9c99084b6e5ed224a4009394323e",
+        "afterSha256": "1683c003a286d5b7c160770b6437df4d7362d4e63cc0e07ae253d3337a2c806a",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:e507b4b845a5b4e3",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La fraction porte explicitement sur les essais disponibles au départ. Le lecteur peut distinguer une réponse rare de la simple prédiction du motif.",
+          "candidateSha256": "93af270da63356be4b670ec937b1d8aa9b5991bfa0b9d09ee264eda3c93d5968",
+          "legacySha256": "f12dc695fa7ec713c196a6810cad085a2d8627fff0024899f79348a24757ffc1"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "f335c94f8b3cec9458b3503b4a4a7599d62b5edaf4336d8de3580841135be137",
+          "legacySha256": "9d5f2812535f62ab5240c834eee62788edcbf6dbbd2b2ecf38e13820d7ddb434"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "86b500a2e7aad1149d42e360efbe611ad181d578d4223f9c448cc1fef5ef572d",
+          "legacySha256": "68bda2b9f9ffa86b85250342cbf51dfdfefcf32ad97bd8e16e4ded34088bb573"
+        }
+      }
+    },
+    "36": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 7454133,
+        "bytes": 360775,
+        "summarySha256": "7a9db4afdedb56fd4783209a1a6de059336cfcc430a062a117be0c44cf34d340",
+        "beforeSha256": "1683c003a286d5b7c160770b6437df4d7362d4e63cc0e07ae253d3337a2c806a",
+        "afterSha256": "cc0abcfac1dd0b6b93324381f59555bff3ffb0e466a8cea00ea6fe6a3bd34c5d",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:01351961344d04e4",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La correspondance localisée prédit la teinte. La fraction des clics déjà réussis vers cette même couleur précise la portée de la mesure sans lui attribuer tous les résultats.",
+          "candidateSha256": "7262c64dec6ba8d76bd0e0311743568b3175d999fdc193feb24754ee277d652b",
+          "legacySha256": "9834928df3e49238ce3d120d252dfcb2c9a8e8e928d92aadad0e4d5dafdaf7d5"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "fd9c6d24597a2b03e2ee29503e656d38862533849a60968296ea9abdb8185c42",
+          "legacySha256": "9bd2cda7c98a4ced09eec43a02b8aafdab7247b21a481836f88665b420e85c33"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "L’image 2 de l’ancien plateau montre le changement local avec les deux couleurs et les autres cellules intactes. Les trois pixels extérieurs et la validation officielle du niveau sont rapportés séparément.",
+          "candidateSha256": "335ae802e919ff49595b9a9edaf13ec652a598c830a609b6fe6d4ada42ef7265",
+          "legacySha256": "428cad1a7a3e8b84e7c1675a30342dc06661682e52ea1bc0776f6ad5c98c3672"
+        }
+      }
+    },
+    "37": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 7814908,
+        "bytes": 342809,
+        "summarySha256": "53ff353ae548097c03bd68f0978539a1dace1df78cda8507e3c38aa9a2a9c730",
+        "beforeSha256": "cc0abcfac1dd0b6b93324381f59555bff3ffb0e466a8cea00ea6fe6a3bd34c5d",
+        "afterSha256": "7d77cf4c955aed7a7bc8abfe20a91cb9c0e55ba608f9141eb9567d2ac657a7c0",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:d800ff491e7d0520",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "a6602aeacb58fbd6dd60d76e31a4ee7155f7a078f30d765b2bc35c1315c4d67b",
+          "legacySha256": "56d7e42234569b00bf438e67782c8f7e31769434296a36900c884c0b17c2c45a"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "a5b45c8bb66edfcfb0447f73abdae522a98c06319729d84fbd9f7fd7e10a60f7",
+          "legacySha256": "7f4bd40c668d29f2334521f935f35e97253fae68debba15d92c6a69200d85e79"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "9dbd1255d4d368095a0250c4531d2563d10ff3917ba1415e2aeb38842074e69d",
+          "legacySha256": "a0a76b7cd3b868c650eb1beec128a6c2745dede464ba034eec79f32f3a911168"
+        }
+      }
+    },
+    "38": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 8157717,
+        "bytes": 252399,
+        "summarySha256": "9946118001685936ba9d32b052601eaf9dfef5070747b37b6bf1467cc0ef12a2",
+        "beforeSha256": "7d77cf4c955aed7a7bc8abfe20a91cb9c0e55ba608f9141eb9567d2ac657a7c0",
+        "afterSha256": "93a0e4656c39f6942e7801766ef3dae23243ceda2bfa76e9ca0a5299a8d810a0",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:2904f9bb59fc460d",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "d1747da8659b5aa27bdb5a4b61af0f9f2e36cfad0f7dfda3a3d5cb785662a467",
+          "legacySha256": "63038a01883cd07bbae1f6509f24c10baf043e3fef73b041875166073ea0ed28"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "d36791341e089e2cb7a181dea845fb3692d9904555496d4135cbbfc63b3360b9",
+          "legacySha256": "e8bfe91fb46c6f7ce67df59a39437a547385686affd94a6a855c96ec4258a1e0"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "3faa117528e5fba4aff62ea97971f6e8e4bee8d756a4d830ab5dbd9e82d3f45c",
+          "legacySha256": "530bccf4d0bdede73348800aa70e1c071b53ba46693c22977c2cf46fc75888a5"
+        }
+      }
+    },
+    "39": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 8410116,
+        "bytes": 252252,
+        "summarySha256": "4763d67ba6e14a41e2050fb32bd76cc8d113d122bcfd28947d5fe2e0ef81e01e",
+        "beforeSha256": "93a0e4656c39f6942e7801766ef3dae23243ceda2bfa76e9ca0a5299a8d810a0",
+        "afterSha256": "5e92c33a2a6803c73656cba50b937f7bc0a3538f4b57ccd26a4d2c1a3d3fbc46",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:2d7b304e6b116386",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "c518175f894efa51f8b92f2df0b6b5ed70b6ba11e706c8be710bd077adfc174a",
+          "legacySha256": "706fe26653ba315a615220cee44c2ea010e72a185b88a4f3826faf7a60e344bf"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "f8cdd1c9b54daffb743f92077268702f29113aabed4818942f61c8b3c07b1741",
+          "legacySha256": "bee9584cccfd335195ec54a22b17593d6f048b1ce0fc4d8d36c04241e2b35026"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "b1ed8638c8d97aa5ae57bd0f477a24a2f94572a62094ae1bbaead02a4e756bb6",
+          "legacySha256": "e8ae47c41ffef00a1a2a82d55c74526c6ec69cb1cb59ee599c6963647b712238"
+        }
+      }
+    },
+    "40": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 8662368,
+        "bytes": 262157,
+        "summarySha256": "75eb8041f8dd4f037f25efc5f807fb85ea78f2c22c76085180d99675d959738f",
+        "beforeSha256": "5e92c33a2a6803c73656cba50b937f7bc0a3538f4b57ccd26a4d2c1a3d3fbc46",
+        "afterSha256": "6203e5b402476f483d932be167913e6932633d13f3f89436e2915d42377099e3",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:2a5629e4370cc3e9",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois sources et le précédent pour cette couleur de départ sont vérifiables. Le plan garde le changement à tester et distingue la nouvelle cellule de celle du précédent.",
+          "candidateSha256": "e1a581b44b522f478558b2e416f5648d74fbdd18d49b13dc41f8890769dda7c1",
+          "legacySha256": "9350784e9ad3beabe2e2a7934e7a7b7f3534547984fbe740ea920ee6412653bc"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "aec4afbaaadcf6a37dd2b3a29f43c30d0919058d0fdfa4ada5c75176f957b77f",
+          "legacySha256": "d2e62af02afbfcec3f91303fce3094cd02ce411ee9a8a410260f28db96bc47d6"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "d56a4cf244bce577b6fe2c95199d94accb8750017c510c1804416877acae9dff",
+          "legacySha256": "7d675776558e4148d78ef0a963abd4bb14d9e4973377532a625b3149c9afcce9"
+        }
+      }
+    },
+    "41": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 8924525,
+        "bytes": 264752,
+        "summarySha256": "8cb83cc38be763ece1abed077e55f9b6c4595a45e390f48886811b38a92da625",
+        "beforeSha256": "6203e5b402476f483d932be167913e6932633d13f3f89436e2915d42377099e3",
+        "afterSha256": "431152fcddcbf897fe29ab21e8d254b9c0567fbc6c29f6d5a1114c25b83be6b1",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:2d67604ae9a19dea",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "46bbb7c47fc27e840d09b2b1dcf14962532bf63c023d27dc445930598b8c6a15",
+          "legacySha256": "43449641489329edffe3b20d2806ca08b997d3c1c02ffc5dd66cfae4743e6ac4"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "09e40d4a52504383652060e9053e01ef550ab4034fded911aab53aeb73b3f43c",
+          "legacySha256": "bee9584cccfd335195ec54a22b17593d6f048b1ce0fc4d8d36c04241e2b35026"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "53dc705773949234f42de1cc68e6ac6d0637dcacdeeed9ae099f03a2556bf3aa",
+          "legacySha256": "76199c4ffdb91051f34ca33101f000d7feca6d23d4d7445ec231985eba4b8109"
+        }
+      }
+    },
+    "42": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 9189277,
+        "bytes": 262840,
+        "summarySha256": "3b182f3717aa7ad9d3289e9d58ff2b2714cb2fc2a7700fe0c61384d1f8fa2e4c",
+        "beforeSha256": "431152fcddcbf897fe29ab21e8d254b9c0567fbc6c29f6d5a1114c25b83be6b1",
+        "afterSha256": "5308757c666d61883e5a3eb7927e4e59a7dd7ff4f71df3f2d62165656f031eff",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:3662d8fec386f357",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois sources et le précédent pour cette couleur de départ sont vérifiables. Le plan garde le changement à tester et distingue la nouvelle cellule de celle du précédent.",
+          "candidateSha256": "b8a63fcefbb9bc30fec68244904ad4797d2ca73f2920c1fcf117edd5e623c226",
+          "legacySha256": "3ce1679fadd7aa3e4cfbf2a3ae18419a0e41e40651692a321ac027bb4ebd0168"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "efbcd33ab7d334621fd9616a2079ebf2a97371f658d61afcbaf45b2ea6ea3703",
+          "legacySha256": "016a3a8e48a26d54bda0b071d2ed2e91720e146a43eb6259c6d24e5c311d388e"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "427b2970283dcdfbaac7f2125a82b3079df41d7bea38c2a0c91792b5bb13f595",
+          "legacySha256": "1e7e8139b4d4556aa23f8a3ba77e83d995efb5144093bfeb6b2b966df33fbb58"
+        }
+      }
+    },
+    "43": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 9452117,
+        "bytes": 264454,
+        "summarySha256": "a58fe7d7c14b419d34ebfcdc35498d904dc3f728429e7e38b59d4280e2441c2c",
+        "beforeSha256": "5308757c666d61883e5a3eb7927e4e59a7dd7ff4f71df3f2d62165656f031eff",
+        "afterSha256": "5bc992201c892f49655961329214e65296c0a0148c682440cb620073402b3ee6",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:258566331bfc0227",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "798ad49daf8282bcde7f45c419ce505d73dfe2c5a1799263aa204aec2d1908a8",
+          "legacySha256": "db8b68c023591354cea7bb6637beed1600ee64b320afbf3c5285eefb93fd725b"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "d6bd6a57cf1d5a0886454aae0542711aa86bf817e4ef1c9aea2dffb297138b5c",
+          "legacySha256": "7f4bd40c668d29f2334521f935f35e97253fae68debba15d92c6a69200d85e79"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "a75ecac0843536698e822e01f1ba7925abd8a98ba9d943f496143fc8af516cff",
+          "legacySha256": "5946ff5dd92d39e6b3f490bd442d5117172f436ffa95e22ddbb9107618b00639"
+        }
+      }
+    },
+    "44": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 9716571,
+        "bytes": 348688,
+        "summarySha256": "bfba140c59ed33260bf098709d8936e966f2bcc4cefdf5c56a95d4b7ee56ea73",
+        "beforeSha256": "5bc992201c892f49655961329214e65296c0a0148c682440cb620073402b3ee6",
+        "afterSha256": "88ae293bd5c5996156d8dbbb15179067d529dab23b1d73040fbe10f25c699efa",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:9d8ac4ff81ffa271",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la prédiction à trois cellules précises et le réemploi à un changement déjà mesuré depuis la même couleur. La comparaison garde la différence entre les clics concordants et le total des essais.",
+          "candidateSha256": "7c5f73a0d42cd9eece725e8787fa9a1e4a1bafdf1121a128913c0d37ae0134d6",
+          "legacySha256": "3742469f2fdbfed1cf5732d98b4d7a1b309263ddc32318f9402a1da097894b16"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "76db860eaa5aab258e9e40d597640867e0b054b4322e4229c3aa08cd19c58d74",
+          "legacySha256": "bee9584cccfd335195ec54a22b17593d6f048b1ce0fc4d8d36c04241e2b35026"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "L’image 2 de l’ancien plateau montre le changement local avec les deux couleurs et les autres cellules intactes. Les trois pixels extérieurs et la validation officielle du niveau sont rapportés séparément.",
+          "candidateSha256": "0dfc9ca5745c4a30895f3f9bdd782fe0794f31b9e745b950f284fe4e59565e99",
+          "legacySha256": "428cad1a7a3e8b84e7c1675a30342dc06661682e52ea1bc0776f6ad5c98c3672"
+        }
+      }
+    },
+    "45": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 10065259,
+        "bytes": 339481,
+        "summarySha256": "9b2055de4562006d786667578f5dc81db66387d5ecf40c12c181b39f2667dd92",
+        "beforeSha256": "88ae293bd5c5996156d8dbbb15179067d529dab23b1d73040fbe10f25c699efa",
+        "afterSha256": "7210d033dcc4949fc4099fc023f288223ce371f523255039f6590ad8b1c8feb7",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:76b1c3ed2ed63e06",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "c6c29909fb4ea1d107d15eae771d81dca96c3c3129c0e2499fc7bdefb86fc6e6",
+          "legacySha256": "ad1e13cca07daec3b38944b42cc5a16bc7a26bdc8273d68bed23783f124fb05f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "3ff9a2193648e548df9897b6addae211d6bce0a71ca98195e35584d0ee0a94a0",
+          "legacySha256": "c3261d57a2c933463e6b31aeb94aa68d28f8da8f387b0feabb663c29b64f0ea5"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "06f636ef34fddfaa93d85e3afe388574c9127932aee276cd849278cd388fb9cf",
+          "legacySha256": "e3f19e527c071996b35a5e2d7d879bc79ed0bcc0686b95fef083d346037d5a63"
+        }
+      }
+    },
+    "46": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 10404740,
+        "bytes": 250317,
+        "summarySha256": "79ae5fbfa091820b9bdeda100661e8cc0d0209c9fa3755c7208566639520f562",
+        "beforeSha256": "7210d033dcc4949fc4099fc023f288223ce371f523255039f6590ad8b1c8feb7",
+        "afterSha256": "bff34dd709bca5797a1e7ea5394c0373ba84d6da8653f5c5a89727a63c71ab39",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:46:frame:30c415143f7c3b6e",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "964bf10cf8801f0a3b2b37ba0211fb2c4104c15d5879b65d9658ecf78d1f4b45",
+          "legacySha256": "a3bb0faba255a7a0d503fa93c382e456ea57f60c5d9b48000df5b63c99a80f0e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "49ea3abf4d93a5260e16d1e2c358b84c6b3dc8acd18c61475815f353965aa139",
+          "legacySha256": "bee9584cccfd335195ec54a22b17593d6f048b1ce0fc4d8d36c04241e2b35026"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "dea5876035ab7662c2bd5a602ce10ab1692c3687829324df0304de577ff5c5c8",
+          "legacySha256": "595d7eab4cb190062b5b43e60f6fd55b9f71986a21bc1d457966ecfba793102b"
+        }
+      }
+    },
+    "47": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 10655057,
+        "bytes": 249428,
+        "summarySha256": "6aaf01a8575cf39a107b44cea341a8c9aa00513363dc90e38fb139e753f1c160",
+        "beforeSha256": "bff34dd709bca5797a1e7ea5394c0373ba84d6da8653f5c5a89727a63c71ab39",
+        "afterSha256": "e66f3e28268196d506ce87e3c50a4579942ae2d51b6ac1ea5c06f4ec445ee591",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:a503fddf30766097",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "a5ed77abf36208be7910e2ab48fed9d4753d1188606b8e5861540e81922c26ce",
+          "legacySha256": "44d2cb04bf4be431ba7eb4a77483bb27c7cd729982d4fc2f8f190cf68008e43c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "7421d02ec680efc11984b227699450f29a8703b78ed5e93cd08e9655e0a0f3e0",
+          "legacySha256": "4d6e895729ea1c505a8ea8ded7c67e9a045f9ec164b69135357e005c0db36152"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "768ea76da6923c24aed59bffd4d80c0a4c3d405b213c5dbc1c6bde3cbae08fb1",
+          "legacySha256": "a64ca6dc0e5d6b9595be26fcb287e926ea6748e1fbbfd5df99eae79955fa69d6"
+        }
+      }
+    },
+    "48": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 10904485,
+        "bytes": 250447,
+        "summarySha256": "a02620eb70d305b0c248c29e0d6fa2d706d2c7c818e4566f0624c794d56502f0",
+        "beforeSha256": "e66f3e28268196d506ce87e3c50a4579942ae2d51b6ac1ea5c06f4ec445ee591",
+        "afterSha256": "1eb2d9c5a9966edaa9d21dd700c0904195ee50d389a8a8c59ddb2e63178d4023",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:0eb87267a0c64c1d",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois sources et le précédent pour cette couleur de départ sont vérifiables. Le plan garde le changement à tester et distingue la nouvelle cellule de celle du précédent.",
+          "candidateSha256": "265ac85b4e28c591ed30a874f4d3c4e395f51756f6ccb02e56fd1df1113ac951",
+          "legacySha256": "cf5c80cd2dc415e32e45e884d0255cf27e6f7e8846603b0663c517490104b114"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "808c5a8e9baeadf524cd77ee3470a773a6bb9ff86da1b4697f9e8cb08401cee8",
+          "legacySha256": "a11b364235a7b7f350f9780034262e601b118e67b85ea9e610a979fa66eeda9c"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "20cf310fd76c21af0027704a2c1fe264c28ac036bfb9daf2a12df0bb8f774df4",
+          "legacySha256": "cd581d1525497f3932bd7b4b357f58af36ee389732c441def114ddfd130f2159"
+        }
+      }
+    },
+    "49": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 11154932,
+        "bytes": 247640,
+        "summarySha256": "8e94a314858cddfb6b8ef2fca83a1ae8cbebab44d5ae0d45e8c98e3f4dd2a1d7",
+        "beforeSha256": "1eb2d9c5a9966edaa9d21dd700c0904195ee50d389a8a8c59ddb2e63178d4023",
+        "afterSha256": "047b1685992aaeffac0649af49148fe48687fc1f733a4202121ef6cea3433b97",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:0811c6b8fdd497d2",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "b9076f5be6dd27cafce3ada648b7bc92f5633528f39067a9c1bac7d901bd9814",
+          "legacySha256": "0f5609bf5c744a797d11343717cfe08708bb34b01c0cd580f37dae97d9d21af4"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "c06bb5e5a81d94e775d4d5fd49d8fb5b6b8c98a05f6c29cd3b2b027a26488419",
+          "legacySha256": "7f4bd40c668d29f2334521f935f35e97253fae68debba15d92c6a69200d85e79"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "1ba60734ff0977677d1d552d1a16b7efb019405505d0f9b2508cb34edc63e80e",
+          "legacySha256": "5779027090d2f9e0302c9bed32852569aa266696f83824595656fe73f1f6c958"
+        }
+      }
+    },
+    "50": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 11402572,
+        "bytes": 250600,
+        "summarySha256": "f685a35f76e005fb4cd856cc3fcd8d61525f7b406e4eb0e0f4473ac44d105079",
+        "beforeSha256": "047b1685992aaeffac0649af49148fe48687fc1f733a4202121ef6cea3433b97",
+        "afterSha256": "30cbed1722b9b2f2d4e4f14c140dcfc34954a31e563450ef3a0f075d0abe8fca",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:6a389baaa7490bc0",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois sources et le précédent pour cette couleur de départ sont vérifiables. Le plan garde le changement à tester et distingue la nouvelle cellule de celle du précédent.",
+          "candidateSha256": "ea220b752a38d39c411d94b4dcb25ceadf45b5d9873efeb4966d2847e66738d7",
+          "legacySha256": "75ac9be218df239f81dad0e11c0a80c1f8f2e1e7b672e6b2a1c35b5bbecf95b5"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "b1b4e60a8cda95c41e60c9daffc2cd688c90de0dcdf6ca1ca63c4ec24befa267",
+          "legacySha256": "bee9584cccfd335195ec54a22b17593d6f048b1ce0fc4d8d36c04241e2b35026"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "d2dbb278a2b91b6947a53772b65dcc535bc05b38694fac2a0a3b06fd8ebd76ec",
+          "legacySha256": "1e68af2bac1c34e502e1b487c3a9752168c9baa9142c1a22dd9f3066fecbba5e"
+        }
+      }
+    },
+    "51": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 11653172,
+        "bytes": 252976,
+        "summarySha256": "d4f7f94327e88d6742dce96a63facc59dd55a450278b2164f194429a172d350d",
+        "beforeSha256": "30cbed1722b9b2f2d4e4f14c140dcfc34954a31e563450ef3a0f075d0abe8fca",
+        "afterSha256": "c42bc49cab2071d1ca5f1f848ff68a10c8b9654c5dd3ecb0e0d5270fefcf5831",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:5443835a20b00dfc",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la prédiction à trois cellules précises et le réemploi à un changement déjà mesuré depuis la même couleur. La comparaison garde la différence entre les clics concordants et le total des essais.",
+          "candidateSha256": "2fd86f09d94580fd2e7ce5c41483593cb538024cac4485b64b6dc95be13878b7",
+          "legacySha256": "3f84b68aba09c0b6a9c86e03b7f9664416eb1a0c666d6d37ffe4202bc01564a5"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "8681fc44ca06db5d26695478aecfdcdab1ae1325012abd408ecfae5147fca232",
+          "legacySha256": "a11b364235a7b7f350f9780034262e601b118e67b85ea9e610a979fa66eeda9c"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "da4bdf6264403081b9dbb728daf700d8fe7dbc2236d539cc58232e4310e6a43e",
+          "legacySha256": "b2bc6b130fa37648283330f2c1ea59f0f1aed434cf8216c1b8cd0836cbf30abf"
+        }
+      }
+    },
+    "52": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 11906148,
+        "bytes": 250488,
+        "summarySha256": "921cbdc919ed2773f5f8996889c2048d832caf4c7cb8c7ebe66e167416deb8dd",
+        "beforeSha256": "c42bc49cab2071d1ca5f1f848ff68a10c8b9654c5dd3ecb0e0d5270fefcf5831",
+        "afterSha256": "f881277754e4084eee84b11c36d54d9728ad14472311d6afbfa196099677ce2c",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:b6168d06b1c4387b",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois sources et le précédent pour cette couleur de départ sont vérifiables. Le plan garde le changement à tester et distingue la nouvelle cellule de celle du précédent.",
+          "candidateSha256": "dfdb12df4647b29fe3a172ce5479cf8d900f77502d70a7ea68a392ca85b82120",
+          "legacySha256": "086d64e58b68a44b502dca7bb9558056d0adef54039cf36f1e9fa588aa94c1b5"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "747e64b21ecf870b0015c404de8497bc3ecd1254b47d31493f7bc88b4875c7a0",
+          "legacySha256": "e8bfe91fb46c6f7ce67df59a39437a547385686affd94a6a855c96ec4258a1e0"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "96b8c2464996f88ad6ffaab61556e38e497d5980d343dcfe134aefefeab5dc63",
+          "legacySha256": "a07734a8c52e9ed20f67077bba27e0a6fcd642f7b1ab14976f5b8eaa6cb9631e"
+        }
+      }
+    },
+    "53": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 12156636,
+        "bytes": 252474,
+        "summarySha256": "d3b5602a1b6d0840153adadc7c29368c6068de16ec1dd2f4069eea91c0d6c29b",
+        "beforeSha256": "f881277754e4084eee84b11c36d54d9728ad14472311d6afbfa196099677ce2c",
+        "afterSha256": "727800e473d732b4900a03bc90f64e5517be1f8843528c02667746855039a0ad",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:7f6afacdb7e0c525",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois sources et le précédent pour cette couleur de départ sont vérifiables. Le plan garde le changement à tester et distingue la nouvelle cellule de celle du précédent.",
+          "candidateSha256": "074a92e1751a62b3334780a4d781541396c8e53da1c94fd47462820bd3db4bbe",
+          "legacySha256": "34b1b8492a872ab9d66ca9bf0893e10632b336f12b87b48f028a906ca85b6cb6"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "8b9494230e8233a58f1c192461ba6e73be1129e98de9109544489f43d37c5c0a",
+          "legacySha256": "d2e62af02afbfcec3f91303fce3094cd02ce411ee9a8a410260f28db96bc47d6"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "c546440e07c2c5d2e27ac7237f7d3ababe418c2c51fa557fe51f33ff63e400c8",
+          "legacySha256": "78e260b013ca13f2a981e0b49860e48c37b8625419c91fa97bf8ae7e0b5581b9"
+        }
+      }
+    },
+    "54": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 12409110,
+        "bytes": 250029,
+        "summarySha256": "dbf8cffbcd016c21bf80d2fdef83712f53c7fd6ca3646da4cb4cd2854181fd1e",
+        "beforeSha256": "727800e473d732b4900a03bc90f64e5517be1f8843528c02667746855039a0ad",
+        "afterSha256": "104570c93b4684eb3d3bd2a54c5270f94441caf2bb15328d89490512817fb4bc",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:5d9287dbfc4bb346",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois sources et le précédent pour cette couleur de départ sont vérifiables. Le plan garde le changement à tester et distingue la nouvelle cellule de celle du précédent.",
+          "candidateSha256": "875fbb8d2de4cd5b91ac7d923556efddd45076d92aba8c300223713fcdf13870",
+          "legacySha256": "2af404062f6a18740b3305392c6df12428ea4f36ce0466b62bccf94354b95d28"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "db6c9e9be62ca3b90bbec4d85fc060bd6d6a6e310f9670510d327689d0f6db16",
+          "legacySha256": "7f4bd40c668d29f2334521f935f35e97253fae68debba15d92c6a69200d85e79"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "c1213045fb7b146916391a32e6d9f52a4937526200106cc9d189da62a240402c",
+          "legacySha256": "be19d169fd1ab97e2dffc2521e6dfe28ed2b8c6dcc426a0ed0258150bcbcb16e"
+        }
+      }
+    },
+    "55": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 12659139,
+        "bytes": 253101,
+        "summarySha256": "c0270a70fdb8aa6b0ba0961b206b316f61f50b834768d4d3fc522b386752a9b3",
+        "beforeSha256": "104570c93b4684eb3d3bd2a54c5270f94441caf2bb15328d89490512817fb4bc",
+        "afterSha256": "7df3e677757b7b84f63b95253c16b4f410809f282cfab2569a781d66b7d1556a",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:997b2c80a70890fa",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le texte donne les références visibles et délimite ce que les essais sur cette couleur n’ont pas encore montré. Le clic est présenté comme un test.",
+          "candidateSha256": "1f42de7a93dffe80c89f524dbf583d9b8d59409705e4d2eeb43f27b4606fd387",
+          "legacySha256": "de9f9b55c3197b7312932989c6b19507276810dfea0588dd3c9b13babf11feda"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "60f03872d04755b2caec145afd77ba5dfc380b408564d171faf901879ade0ffa",
+          "legacySha256": "9d5f2812535f62ab5240c834eee62788edcbf6dbbd2b2ecf38e13820d7ddb434"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "aec3ed77facfa9f4ab399fc170e2cdca8dca31e26100ff35746cb83cf5cf6f92",
+          "legacySha256": "c7be02b0c2a9097cdc6f0a4aa5e6c4699dbe7d59681878baa3edec9cda855148"
+        }
+      }
+    },
+    "56": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 12912240,
+        "bytes": 250913,
+        "summarySha256": "251a241d46f5fb5e45ba7acadd4a554df1b68a8f87f8599783ef8182f34b640e",
+        "beforeSha256": "7df3e677757b7b84f63b95253c16b4f410809f282cfab2569a781d66b7d1556a",
+        "afterSha256": "8ef9046268e0f6bc90068b4afe9bd8993c293e545e614e414c0350b3ce91bfb0",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:bbef2a8fdbec691e",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la prédiction à trois cellules précises et le réemploi à un changement déjà mesuré depuis la même couleur. La comparaison garde la différence entre les clics concordants et le total des essais.",
+          "candidateSha256": "df32e19ca1b05966ffdf1a40db11fa7de8d537dfa27c74563fe91d0d79da9485",
+          "legacySha256": "7fb0653de73e8bec624cf40ef47d13fe7952b11598ff98865b4c8b9bf4334362"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "82e8436e922ce199312ec4adaa1d892e2b3d0a0f14e06407a91921a7f207354e",
+          "legacySha256": "c3261d57a2c933463e6b31aeb94aa68d28f8da8f387b0feabb663c29b64f0ea5"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "b419e990d71ac28ef28c20395dfb5508de17eca6ed709917b002906e69df0ca8",
+          "legacySha256": "aa571a4a61c9de29081d94179fe6a775011d9ab94e06bd27e8be6106faad7e4c"
+        }
+      }
+    },
+    "57": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 13163153,
+        "bytes": 254777,
+        "summarySha256": "82f2a08c01bc297c8a7814c9734380cbe8ada8681bfd79d0af79a42cfcf50843",
+        "beforeSha256": "8ef9046268e0f6bc90068b4afe9bd8993c293e545e614e414c0350b3ce91bfb0",
+        "afterSha256": "d02577b32313b890ece28bc0b559a64987c4450d18237e5c45f6b3412ef253e8",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:98a6625e8698213a",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la prédiction à trois cellules précises et le réemploi à un changement déjà mesuré depuis la même couleur. La comparaison garde la différence entre les clics concordants et le total des essais.",
+          "candidateSha256": "dfa2934d86762d64583df96d76ba474830adef8cfa12e31488f099ba63e98577",
+          "legacySha256": "ea06af421ee673e225049d40d64f77be4cbc416fde9f33dfc67c9dbdb3f61ed0"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "3ee085f7042eabad1ca90cc8624a37fa206837f46f47f5e372078610053b4747",
+          "legacySha256": "a11b364235a7b7f350f9780034262e601b118e67b85ea9e610a979fa66eeda9c"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "cfe7fb798ddce1d1f96f2cb885ffc3962060ee68ebc80b321d0e4b0f4648f773",
+          "legacySha256": "615adbe5463a8636fccb0ff9efe3eff3d957fa6dbffd21f0c133555bcd0c6e28"
+        }
+      }
+    },
+    "58": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 13417930,
+        "bytes": 342174,
+        "summarySha256": "8c7f608623d1826695bd5290337e2a103c762ba2fd6980b2c1ba6afd9443a44c",
+        "beforeSha256": "d02577b32313b890ece28bc0b559a64987c4450d18237e5c45f6b3412ef253e8",
+        "afterSha256": "f13aaf820c2383ab5789db32e31f388aa06085e8a24493dde0a6ed24108246c4",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:4b74e0c522ebf3ce",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le texte donne les références visibles et délimite ce que les essais sur cette couleur n’ont pas encore montré. Le clic est présenté comme un test.",
+          "candidateSha256": "2cf6ed72a2ea458afad9f5730add73eac395c6014861acccbb43ecbbf17684c4",
+          "legacySha256": "9fc278a088403c3106989169d2bbc96bb3792279c025099818837896b08a2780"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "bfe7de88588f0ae51f1b08783266e1986e7eee4ce7422b580b4f6c45ed42ee5a",
+          "legacySha256": "0e41256b178012b53f2c2ffb61a0477fe1d3a40da4a19a491d13d302a70af5a8"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "L’image 2 de l’ancien plateau montre le changement local avec les deux couleurs et les autres cellules intactes. Les trois pixels extérieurs et la validation officielle du niveau sont rapportés séparément.",
+          "candidateSha256": "2e27eec9639409c407634fe0b7f6662e431ff10ec9bacac2c410768f89885e1a",
+          "legacySha256": "428cad1a7a3e8b84e7c1675a30342dc06661682e52ea1bc0776f6ad5c98c3672"
+        }
+      }
+    },
+    "59": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 13760104,
+        "bytes": 336392,
+        "summarySha256": "7668a2b89774e5b9a4c9772fc99b8085d576ae69fc2d33669aadd34605e8a6c8",
+        "beforeSha256": "f13aaf820c2383ab5789db32e31f388aa06085e8a24493dde0a6ed24108246c4",
+        "afterSha256": "a2ccf5e01eb8758318cc2cc7c91186b074a794d46fe0ced3bfa65d37d23ae837",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:0b8e5c7642e21c71",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "b5f6c7b86675e0237dfba4dcc484c9698927b87009faa3df51f47de9c64a2179",
+          "legacySha256": "ad1e13cca07daec3b38944b42cc5a16bc7a26bdc8273d68bed23783f124fb05f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "3ff9a2193648e548df9897b6addae211d6bce0a71ca98195e35584d0ee0a94a0",
+          "legacySha256": "c3261d57a2c933463e6b31aeb94aa68d28f8da8f387b0feabb663c29b64f0ea5"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "06f636ef34fddfaa93d85e3afe388574c9127932aee276cd849278cd388fb9cf",
+          "legacySha256": "e3f19e527c071996b35a5e2d7d879bc79ed0bcc0686b95fef083d346037d5a63"
+        }
+      }
+    },
+    "60": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 14096496,
+        "bytes": 252317,
+        "summarySha256": "673a9148b48cb07a89846db7d6d129d0d60088daf17c695dcf20fb3763b76d6e",
+        "beforeSha256": "a2ccf5e01eb8758318cc2cc7c91186b074a794d46fe0ced3bfa65d37d23ae837",
+        "afterSha256": "7fe4a1fa7c16b00c696ed6ecdf415bc63e9f6457626fadbc19c71adeca758140",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:cd225c3fbbd6693a",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois sources et le précédent pour cette couleur de départ sont vérifiables. Le plan garde le changement à tester et distingue la nouvelle cellule de celle du précédent.",
+          "candidateSha256": "1ff7be6a8de4973604abade070daa674025acd4f2e25bba4c5982ce4296e6338",
+          "legacySha256": "ea535a2ad8e11c0687e16b0336e2e9ec9eaff6da238900aeee9c109672444246"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "9be3315019ef33fe35393d59b830241cf49f0b732d764ec123efc4dd390aefdd",
+          "legacySha256": "eb6dce6ffd70828f44a178ad15e573efcf7cb45f457f6adfd4e3a8dabe1a08df"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "c335116a4be6c149e69bbb73f5983a3ea64d2b25fa4f7bda68c900a5b8c4af5b",
+          "legacySha256": "a2c87db811bbe11c5e43854085a5e0418b9f82ac98a6642c6a475afd520adc95"
+        }
+      }
+    },
+    "61": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 14348813,
+        "bytes": 249830,
+        "summarySha256": "0fcd7996e59b84d3f6176501e27976e794d35fdb3ede84238ca905ab5d9e0f7c",
+        "beforeSha256": "7fe4a1fa7c16b00c696ed6ecdf415bc63e9f6457626fadbc19c71adeca758140",
+        "afterSha256": "a911f15989de8106a59f92b8deab29671c6d9159c05a5864d33c87004c9dd5d5",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:ab1521d68fa78512",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "2a759488a2e583c19cde4c436dafef2fa5b96d445c78d07a8b7d6b5d9ad8098a",
+          "legacySha256": "b85339ff77f0d6a51faa95680f95bd2f9cd8e8daaf7f29e3278f781a169d4c27"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "29aa614ea85f238f1119e0d439118fef322ed512816bbb0a9bfd8091862bd289",
+          "legacySha256": "3ef8544e0576384625509587efc5a6914b539081603304ee27ec0dd791c771a0"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "2553bc476e98a46fd275421686310194a018702a34b0269fc51fbd0c664bdbdb",
+          "legacySha256": "546d5794a54e607d6158755fd7504edd743e59fc4500b5a8065a6f8dc060972e"
+        }
+      }
+    },
+    "62": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 14598643,
+        "bytes": 255162,
+        "summarySha256": "cb2475e6e2060b20dad13283f8aee1fb9fbf990f07ab4551742850d62d681cf2",
+        "beforeSha256": "a911f15989de8106a59f92b8deab29671c6d9159c05a5864d33c87004c9dd5d5",
+        "afterSha256": "eb33f1f607837a642c6f9b8a1d13e58ea75a895be6e94e9dbb843769fbefe9b2",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:c598b34b34c52962",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la prédiction à trois cellules précises et le réemploi à un changement déjà mesuré depuis la même couleur. La comparaison garde la différence entre les clics concordants et le total des essais.",
+          "candidateSha256": "5d4cf03546d40b684474912ca0134b76abfd75f34e3cc048b033afa5a1e49be4",
+          "legacySha256": "c461463ee518b6aefa9e622006c329ae96527ca7334818861808a3a1b80218de"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "cfe6f9cee67b9bcc383dfba98e5c9d119e3c31014aa38c9c5230709c4806c683",
+          "legacySha256": "c3261d57a2c933463e6b31aeb94aa68d28f8da8f387b0feabb663c29b64f0ea5"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "fd6a1d6e684eece5fd99379e78ff20803b6abf624d04ec4d537ac69a260f765a",
+          "legacySha256": "1b67df3bfff8e1fa289663e27961040409fd3dd62398fd082c9c8099109d1af9"
+        }
+      }
+    },
+    "63": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 14853805,
+        "bytes": 249424,
+        "summarySha256": "6a135458505f1495f610148ce02fb89f0d3c611e44df85bea4a16bba8e4a5e5c",
+        "beforeSha256": "eb33f1f607837a642c6f9b8a1d13e58ea75a895be6e94e9dbb843769fbefe9b2",
+        "afterSha256": "05fd01fbf70baa0062601846de88f81f5c2d963104495d02a67c9a2ba6a54bea",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:390e45f9a7626b95",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "a123f4c2e7e68496d77e0eaf6652b02866f3ff8b22d1b75589a50a21a5b74cf3",
+          "legacySha256": "300c8a7a8864486abeef8fd41a9060aa8805d60b51e21a2f7b4722a26b0de71b"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "127c76641b7d3beae1aaa6edacb42c77412debd10ada602dec0bbebd3e5f00e6",
+          "legacySha256": "c1f0cb7f921bccd4b589ae67965a783b268a07a9e5e07c287f97314010927e5e"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "72fab1dc9cf624aa636115bbab815c03302784611e0d06eb2dea478ffdfa6775",
+          "legacySha256": "ea75feacb38bf5b66ebc07e3bbbef9e7be12efb9ebbee717652bdb7b0ebaabc2"
+        }
+      }
+    },
+    "64": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 15103229,
+        "bytes": 248601,
+        "summarySha256": "96c233fdd88c2d6c120bddb8084c33b0e08e42cc8a1547e55af5c31922359da7",
+        "beforeSha256": "05fd01fbf70baa0062601846de88f81f5c2d963104495d02a67c9a2ba6a54bea",
+        "afterSha256": "b22969cf122c3836850974475460460fb3c2843685c1e876385ba4ef2a75e331",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:d8569b4adf1eadf5",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "fa8f1181556b2e25c799a798c7b2239a94ecb947dd01213549a8a67162092fa0",
+          "legacySha256": "afeee28d222afa409c9e611b1ae8a6cdefa6f294547d1107bd8e45d8790feeb1"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "2ba4ee5f6277e35ffdbd92db3db5739f74319dfb3c337dfa068748802aafbf86",
+          "legacySha256": "a0f8994effbc36344fa14653c9ac080a2ff8a648739de805416ed700d6435182"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "f69d61697839245c4e6183c0fde700943103ae5367c5992a9cf2bf798f8a887d",
+          "legacySha256": "b411601f50b69ae85095a6fa0f06f1afa4979853172357c0612137d6d5be0eb2"
+        }
+      }
+    },
+    "65": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 15351830,
+        "bytes": 255569,
+        "summarySha256": "706bd20758c91e6a43352c4c273b768e3955659c4165b51b928cc9d99eb1974d",
+        "beforeSha256": "b22969cf122c3836850974475460460fb3c2843685c1e876385ba4ef2a75e331",
+        "afterSha256": "dcccd3562e73d79ad6931f434507a819f3640c4dfa96ef1802e34568f40570bd",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:a29056c0a7557a5e",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la prédiction à trois cellules précises et le réemploi à un changement déjà mesuré depuis la même couleur. La comparaison garde la différence entre les clics concordants et le total des essais.",
+          "candidateSha256": "abc84082d4e424190c2fe73d59b0410c92084d7c39c265c394143dba56466182",
+          "legacySha256": "e8e42d09b4fb71453a3504e710e9d004783d47caf566ee13a37b4cb6819cf941"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "aa437e9b5d244b8fde7c18ede6a362692d6ff98b8e7b13c59604d235d6cd15be",
+          "legacySha256": "c3261d57a2c933463e6b31aeb94aa68d28f8da8f387b0feabb663c29b64f0ea5"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "6e8987f394c09abaea47b745369efcf4047a46a315a36b30f4108f8b6fda18f8",
+          "legacySha256": "b79f44f8290661d475e04c91ac96a697960b2b2a9b6e275eef8d638a9e8a61f3"
+        }
+      }
+    },
+    "66": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 15607399,
+        "bytes": 248728,
+        "summarySha256": "a2aa902ca2ecaa165b8717fe9d0f2e00411670b438bfcf3967ce96198f50d735",
+        "beforeSha256": "dcccd3562e73d79ad6931f434507a819f3640c4dfa96ef1802e34568f40570bd",
+        "afterSha256": "8dd523365f5d9da05a8d5eae6f2beabebe3a012af8d19052afff62f96caa7d33",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:1779096a17b727f1",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois cellules de référence sont nommées. La convergence des modèles et l’ordre des réparations expliquent le choix, sans présenter le clic comme déjà vérifié.",
+          "candidateSha256": "b41119db6f17777aea40851a05e0c69d70fef672247a22db1005aa471920b5bb",
+          "legacySha256": "8da601c8c4e3d258cbc6667971a68efd38e24f856c75dbe4d8c42d008a441938"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "6c98b48913fe5dc7665204bfc477508c6056757bf2543efcd6d519a0805ccb3f",
+          "legacySha256": "28ccf2640358025dc20fd0f4940cd19b20a4ea38fa8d6dccd57a20844fdd6178"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "a0599b10ca389befc042e5339796e3af994546ffb530ff4e2ab88c152b90e5b9",
+          "legacySha256": "99ddfc601042ad513886a8b9f74fb4d0adbc86f673cb8415dc74962599bfec4b"
+        }
+      }
+    },
+    "67": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 15856127,
+        "bytes": 260114,
+        "summarySha256": "66bd0cfc04ff17762e884d480470d5f68e4f379645443e525781683dceaeac12",
+        "beforeSha256": "8dd523365f5d9da05a8d5eae6f2beabebe3a012af8d19052afff62f96caa7d33",
+        "afterSha256": "3851586579d29c77d56c2a4bc5781383551c05efce5ecbde730187abaeb33981",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:dbd59ef0f6c85eeb",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois sources et le précédent pour cette couleur de départ sont vérifiables. Le plan garde le changement à tester et distingue la nouvelle cellule de celle du précédent.",
+          "candidateSha256": "3861abb2ce692e5797fb10155aa66efda392cf4ba65b10fbbca887b5c4adda70",
+          "legacySha256": "5efb1240f2c8b3c5863f3b144df049dd78fd719509d49771f9047740e3517ab8"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "87005a7d3e1d556306c0f881f026c6d0386c2c490de0347608cb0ad5ed745664",
+          "legacySha256": "d5aa5f771d59910f69e7f76cc3c2812ab7dcc7ece16659f0e7dfa78110c637fa"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "92f23e04d5c76bf230055b9e0e6caefde53be46f1c72beba85526cd4ad649392",
+          "legacySha256": "297ff6f0e370583fe037a55b4a353635c9d0cd25c88c98a42c12112de16c5928"
+        }
+      }
+    },
+    "68": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 16116241,
+        "bytes": 261627,
+        "summarySha256": "d6a7db707bd45b8962957976713ee8231d0a0ad9641f5053ec7d3b56b5732da0",
+        "beforeSha256": "3851586579d29c77d56c2a4bc5781383551c05efce5ecbde730187abaeb33981",
+        "afterSha256": "8ce4e44e5fef3927aaef6b44952ed073fefe2f0351966a27b100afceec533f05",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:735b73b442a84f3d",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le repère avant le plan distingue le nombre de retours indépendants de ceux vus depuis le début de la série. La case témoin et la couleur visée restent localisées.",
+          "candidateSha256": "c2f899e6e9d84970d2c77290704c10680b78099d65eb59f906dd9855b2aa1b48",
+          "legacySha256": "36575d0faee11c4a29e3d7b506cec4ce3fd83f12d7457eeef2a9f84ac5d59f23"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "6dbe3285d28b12d028fa09107e0800c4985fd3ad00c4926ffa540d4451ddad88",
+          "legacySha256": "8f8774cad39da28b2a398fdebbe5ab715dce0d0d33d0885857205bd973ace5bb"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "31e2c5a8797870c1acb9d381d881c73b2d36f153fbb48cab2193ee7d7718f1c7",
+          "legacySha256": "cc21b82965902511c3a8ae9bdcd75c139c678d97df94603629ee3fa6d16133f8"
+        }
+      }
+    },
+    "69": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 16377868,
+        "bytes": 251903,
+        "summarySha256": "ad223b9222ea2f34f06d4a44000797fefa056e5be1c94cbd20fec8b6286742bd",
+        "beforeSha256": "8ce4e44e5fef3927aaef6b44952ed073fefe2f0351966a27b100afceec533f05",
+        "afterSha256": "d267f258d47ab2bf946543449ff5aa16883e075bbbba2838a6e6a7178c71afb2",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:81ffc542bb03201a",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois sources et le précédent pour cette couleur de départ sont vérifiables. Le plan garde le changement à tester et distingue la nouvelle cellule de celle du précédent.",
+          "candidateSha256": "8c5063f41252c0332e6471f3b5e1dca28462fd7f84029e7e7d92ce87adb824fa",
+          "legacySha256": "b29b17fbed6e5264f710638177fddadcdba5ebcf223d1ba217f326bfd677f247"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "a7313d2302ab454a93d18d54d7ed9d125bf42f132cbac9e10c99f80a933b5565",
+          "legacySha256": "bee9584cccfd335195ec54a22b17593d6f048b1ce0fc4d8d36c04241e2b35026"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "c813558fe14023108167e8a3ac03845547d02f75fa17125417522815e5f35b4d",
+          "legacySha256": "f9f113cc51bdaa90de45653d9416b1d6f559fdaca9e1a8de7fd81f4252224240"
+        }
+      }
+    },
+    "70": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 16629771,
+        "bytes": 273361,
+        "summarySha256": "d703a9cf7cb8e3185270dd20f889514849b3b83ff7efc201ef75461f236d7de9",
+        "beforeSha256": "d267f258d47ab2bf946543449ff5aa16883e075bbbba2838a6e6a7178c71afb2",
+        "afterSha256": "ec3570279fb2d15a4b9c31fda402525125165a689ed36fcc4bfe073d48752fd2",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:749bec74d05bb03e",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la prédiction à trois cellules précises et le réemploi à un changement déjà mesuré depuis la même couleur. La comparaison garde la différence entre les clics concordants et le total des essais.",
+          "candidateSha256": "1cd861272788304b22b4a271187678af260318dd27addc5d5759979a8d436df4",
+          "legacySha256": "39bef291d4d1265c0cb0d8653b60cb365c1a719af162b415594e22b4ecc7670b"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "1f6bd83af05e73b5611cdc2baf5675956b46b8b660c0403f705676e1a36aeb7b",
+          "legacySha256": "8f8774cad39da28b2a398fdebbe5ab715dce0d0d33d0885857205bd973ace5bb"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "6145262dcfbde967d220edf71b1ce81d3c3acb77bc3c19a8ead7f3a26bd1befe",
+          "legacySha256": "5a623c11d96d4343d93e37981bda88cfdf2d66464a6ae1507d4c454a17071a72"
+        }
+      }
+    },
+    "71": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 16903132,
+        "bytes": 275148,
+        "summarySha256": "b693faa30f626ce0876ca4092f9f480d97a2e235045245fd1868ca378e30432c",
+        "beforeSha256": "ec3570279fb2d15a4b9c31fda402525125165a689ed36fcc4bfe073d48752fd2",
+        "afterSha256": "cb20eeb8b1a8a882ec4251b33a46a3314634e4655cf985ddbfdf42f8e6006f03",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:b1999ad59ec82483",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le décompte daté exclut le dernier clic du plan. Le manque de confirmation de la couleur visée reste explicite.",
+          "candidateSha256": "96a33691174b036257007c67507975fe2ab75cde7a90ae90883a6cf65f8e0eca",
+          "legacySha256": "e2d7a0d2ec05162923282057fb28d5ab10179be381287d0c331550d60cba391f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle porte uniquement sur la case et la couleur de cette étape. Les autres cases doivent garder leur teinte. La couleur du clic précédent ne remplace pas la prédiction actuelle.",
+          "candidateSha256": "7322d5dfb7317b9b01358de76af0f6fa81a5e318684627f72b237c0b697e058e",
+          "legacySha256": "5cef3991238eeea436f97513f405016cc2aab90536ccb4f6ad9cd15fde6a5c89"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La seconde image confirme uniquement le changement de cette cellule. Les deux teintes et le pixel de repère permettent de distinguer ce résultat du précédent. Le motif restant et les trois changements périphériques sont distingués.",
+          "candidateSha256": "8a89f654fce32153474d4e6bd958a2f0f6bfa6b4fec1186dc64483cc0c1be72e",
+          "legacySha256": "29ce106b2981ba0522ad9570ee673fcfbfe57073cb6da437fe4016e93c4855f5"
+        }
+      }
+    },
+    "72": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 17178280,
+        "bytes": 275438,
+        "summarySha256": "b44221fc1cb9d7ce841488ec25bd4cd1de8eb69b5d7110a600a87d31988e53c6",
+        "beforeSha256": "cb20eeb8b1a8a882ec4251b33a46a3314634e4655cf985ddbfdf42f8e6006f03",
+        "afterSha256": "2e36a316106a1a4faf6f15049b7930f0a574856a52ce02ee7a9aa12b9db2854e",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:dc5d3dc61eabb4fe",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La fraction porte explicitement sur les essais disponibles au départ. Le lecteur peut distinguer une réponse rare de la simple prédiction du motif.",
+          "candidateSha256": "13561dc4d2dc380047942eab6c2c92c83110e099ebf4b09f0ea7ab07c13baaad",
+          "legacySha256": "039363b4937add8988bc5310ad82fa4004df03b6522b733c965f80145b025cea"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "ba3b90d4093258c55276986e64fa2d8ba6c5bfdddb976bb9968d52716c445d0c",
+          "legacySha256": "8f8774cad39da28b2a398fdebbe5ab715dce0d0d33d0885857205bd973ace5bb"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "4172976961bbcae575796ae10425677113c030b0e8f8994972678dc69025ca7b",
+          "legacySha256": "08cf286c1d17406ee1932e2b67f80cc2de63a9739b2287aadf06462490ad12ed"
+        }
+      }
+    },
+    "73": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 17453718,
+        "bytes": 253346,
+        "summarySha256": "634c57aec8acccd09e091220110427e82010e259248226e7c5c7f68570492682",
+        "beforeSha256": "2e36a316106a1a4faf6f15049b7930f0a574856a52ce02ee7a9aa12b9db2854e",
+        "afterSha256": "ab89bbffffc67703e6ed5db874c915af6895712f09f569bc3a71b4933230c8ae",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:2d55a752df400290",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les trois sources et le précédent pour cette couleur de départ sont vérifiables. Le plan garde le changement à tester et distingue la nouvelle cellule de celle du précédent.",
+          "candidateSha256": "4fdca9d6ccf1e2d91de23256f26b3dc9a62b0007421341a481fd8bf0e2053fd7",
+          "legacySha256": "dece1bd3b6f484b7125339a597550f285fd81fa287ebfc340d83b7141b574b89"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "d61572447cba0c38a81ac71619addb3a961932732550bd1ea167008020c1f264",
+          "legacySha256": "28ccf2640358025dc20fd0f4940cd19b20a4ea38fa8d6dccd57a20844fdd6178"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "8b13411e4f16e1e653699b75ec04ccfeff8335a4f22d7013b1a6b90cd97d0181",
+          "legacySha256": "48ef63e0d4f828668c97f2ac3477b2139917256792b757daa88cda99898b377e"
+        }
+      }
+    },
+    "74": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 17707064,
+        "bytes": 259532,
+        "summarySha256": "b3a1770abdf09b449c8e2473b04d6972b9452d54e55fd557076df271d5a981a3",
+        "beforeSha256": "ab89bbffffc67703e6ed5db874c915af6895712f09f569bc3a71b4933230c8ae",
+        "afterSha256": "15a69ad9e8756662d65a503272e338fe6f025960086df51e67f14a464b9ccbef",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:4cbc8a2c47a71cc2",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la prédiction à trois cellules précises et le réemploi à un changement déjà mesuré depuis la même couleur. La comparaison garde la différence entre les clics concordants et le total des essais.",
+          "candidateSha256": "42fc15ad72e8d9c7cbabb30d292fc1abeff3aaaebce31f297cf94281a242c698",
+          "legacySha256": "01b5e67b9a5f8e2795147b4b4311dd5e760e5a0b071996d8eac6068d3177d912"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "3720f31cc3d867214f9908aefb1d3a6b768d9fb5535132b8dc1029256258ad52",
+          "legacySha256": "c3261d57a2c933463e6b31aeb94aa68d28f8da8f387b0feabb663c29b64f0ea5"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "26fe72166b80d7d1957e0e0bc284deb2c50160d5d1b7dfc5ccfebdcde1b00b49",
+          "legacySha256": "2cc4b26ce2c01e890d6e15542f866170311f0a228066c394bba3a7378d9255b9"
+        }
+      }
+    },
+    "75": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 17966596,
+        "bytes": 264628,
+        "summarySha256": "73a393025e3b22108a0d6f503160250566c912b717b185200b3de80d91ccf44a",
+        "beforeSha256": "15a69ad9e8756662d65a503272e338fe6f025960086df51e67f14a464b9ccbef",
+        "afterSha256": "efe81a0bb15e6f0578210bbec1b32734171b0b782abe15afe6a97e3b35806ce5",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:8139683f39560317",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la prédiction à trois cellules précises et le réemploi à un changement déjà mesuré depuis la même couleur. La comparaison garde la différence entre les clics concordants et le total des essais.",
+          "candidateSha256": "c152793b182cb882c0a3ca34749c959c40c734917ef4260dc0ecb1774a26a4a1",
+          "legacySha256": "0e6ea7548d3cd0e25c3be3d60926e1e04336752a891650d04a7c35641844f621"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "8501591e5cc9cc1c137ad1c77268e76d27965d35026256743b3cd6114e44f149",
+          "legacySha256": "c1f0cb7f921bccd4b589ae67965a783b268a07a9e5e07c287f97314010927e5e"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "dc944816001b704e3861d5d27199a749c01a960039a418bf8b1fb064f9d7cec6",
+          "legacySha256": "5fc0f55fa22b143127d702846bb3ad1e3e0fca8a9d7b6f3347b88a610f9caff2"
+        }
+      }
+    },
+    "76": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 18231224,
+        "bytes": 263733,
+        "summarySha256": "56a3df42a60ce1af20224467bc437a53024bb7e4a641332abdb8c151b435bf86",
+        "beforeSha256": "efe81a0bb15e6f0578210bbec1b32734171b0b782abe15afe6a97e3b35806ce5",
+        "afterSha256": "330a9ba50dadd8b1b61451a5596d496c7bdaea1f9f164990f9dc71f05608d453",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:f6b8c4bed6423da9",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la prédiction à trois cellules précises et le réemploi à un changement déjà mesuré depuis la même couleur. La comparaison garde la différence entre les clics concordants et le total des essais.",
+          "candidateSha256": "6dea316349d679e9092db5e3201dda6d54a5f50fb4960765e5c214a0ebe9f473",
+          "legacySha256": "5597e040190485cf0fbea835ea88b8438f851ba449ab9c8af5527b7daacb9073"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "8a10fee46ea675dc11d79bd1c0de06b4b6bc23b95e7f97403fabc569a71f3fd3",
+          "legacySha256": "c3261d57a2c933463e6b31aeb94aa68d28f8da8f387b0feabb663c29b64f0ea5"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "e51446d58f1111caf69a47d8ccf8136f227dc22863241d947c923c0362105be2",
+          "legacySha256": "b66d0cfe33b7a92bcd49d9f295a1f803a44f9280a7b04da3cf13a97ab8f95a37"
+        }
+      }
+    },
+    "77": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 18494957,
+        "bytes": 269254,
+        "summarySha256": "45b4979031571679564b901b806bccf38c6314351d49b059d27c366ea81fdfe1",
+        "beforeSha256": "330a9ba50dadd8b1b61451a5596d496c7bdaea1f9f164990f9dc71f05608d453",
+        "afterSha256": "e3e932af8511167bacd51fbf02e5d9b8457d9d6a253249bae33acc798ef232d3",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le candidat rattache la prédiction à trois cellules précises et le réemploi à un changement déjà mesuré depuis la même couleur. La comparaison garde la différence entre les clics concordants et le total des essais.",
+          "candidateSha256": "c4cbf3fd6e1c347ca445cb1fa30fc6ef2443add7356ab9584e428c8b329080f0",
+          "legacySha256": "d7b31ad8e20a07e71707730c4a6e3894014f90f286f8307cfba2709c68632a59"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle hérité donnait les deux couleurs et la stabilité du motif. Le candidat les conserve et ajoute le pixel de repère de la cellule avant le geste.",
+          "candidateSha256": "1742a15f753f63a3f4f31a548623e1bf95e6c44f0efe6cb2ebfec25643a7c552",
+          "legacySha256": "c1f0cb7f921bccd4b589ae67965a783b268a07a9e5e07c287f97314010927e5e"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La deuxième image montre toute la cellule passée de la couleur initiale à la teinte attendue. Le reste du motif est stable. Le candidat précise les trois pixels modifiés en dehors du motif en conservant le constat local.",
+          "candidateSha256": "e84ce41e690d9a47036748f555f3a566ebd7b65510c47c8b93462d9ac35db571",
+          "legacySha256": "e70fa0658a1dafa66158fb37b92431c74f32721be153a0ce114caa639a00a47a"
+        }
+      }
+    },
+    "78": {
+      "proof": {
+        "file": "SYME/native.jsonl.audit.jsonl",
+        "byteOffset": 18764211,
+        "bytes": 352711,
+        "summarySha256": "89b75a789a030eb94944464951c4a37cfe92f43685f47f5f2defd44192975f0d",
+        "beforeSha256": "e3e932af8511167bacd51fbf02e5d9b8457d9d6a253249bae33acc798ef232d3",
+        "afterSha256": "64006b2280c29da64400fde5b2dd9b40c262372c0c53719d927358e3a09a5b18",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Trois sources désignent le bleu. Les six corrections du vert n’avaient encore produit aucun bleu. La dernière correction se lit comme un test et la victoire reste à établir.",
+          "candidateSha256": "fde3e77e9dfae8a2e70704e0acd5bee6cccae06b0d5bf8dfd258f7b9d8edd2e4",
+          "legacySha256": "ab09540ea4d9b91de1d4ef76b1f314bdaf471a21cff7a0f60de6c858acf89d6f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle porte uniquement sur la case et la couleur de cette étape. Les autres cases doivent garder leur teinte. La couleur du clic précédent ne remplace pas la prédiction actuelle.",
+          "candidateSha256": "0e8880da48fc0b36e4842ad8dd74634a0a910ca7b58a737423f28cc0aeb301c0",
+          "legacySha256": "0e41256b178012b53f2c2ffb61a0477fe1d3a40da4a19a491d13d302a70af5a8"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "L’image 2 de l’ancien plateau montre le changement local avec les deux couleurs et les autres cellules intactes. Les trois pixels extérieurs et la validation officielle du niveau sont rapportés séparément.",
+          "candidateSha256": "2ba8eb2ed66dd71164cddbe92f7a5ef4e39a40191d9b7c5c8443ea9b95d34cdd",
+          "legacySha256": "428cad1a7a3e8b84e7c1675a30342dc06661682e52ea1bc0776f6ad5c98c3672"
+        }
+      }
+    }
+  }
+}
