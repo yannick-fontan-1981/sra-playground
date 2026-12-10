@@ -1,6 +1,14 @@
 # Lot 5 — dossier final pour l’intégration commune SIC
 
-## Décision et périmètre
+## Après la PR 319 · C13 et C14
+
+La [PR 319](https://github.com/yannick-fontan-1981/sra-playground/pull/319) a intégré le gel du lot 5 à `c1c976ed`. Le point commun vérifié est `8ba33093`. Les deux commits de cette série sont sur le lot 5 uniquement. Pour les reprendre ensemble, utiliser [9b020c4e](https://github.com/yannick-fontan-1981/sra-playground/commit/9b020c4e17f534996395b24084952826d95f2b0b) puis [ba07891a](https://github.com/yannick-fontan-1981/sra-playground/commit/ba07891a201a5c5b8c0a4275b2506f11b30594fc). Les producteurs concernés avaient les mêmes objets Git que sur main. Conserver la grammaire, le raccord des résultats et le registre du tronc commun. Requalifier chaque nouvelle formulation sur le SHA d’intégration. Les [dix écarts de texte](glob-ba07891a-delta.json) sont mesurés contre cadbd207, qui inclut déjà la correction des départs.
+
+**Chronologie vérifiée.** Le sélecteur transmet l’ordre réel et les compteurs à la proposition. A74 est disponible à la séquence 73, A75 à la séquence 74. Le Why et le Check sont figés avant la commande. Le retour de contrôle se lit dès son propre `actual_outcome`, après réception de la série d’images, sous `resolutionObservation`. Refuser une paire non liée, un retour tronqué ou une dernière image incohérente. [La revue et les contre-épreuves](glob-ba07891a-review.md) remplacent les réserves sur l’absence des deux raisons de C13. L’ancien défaut reste documenté ci-dessous pour les sources antérieures.
+
+Les retours de comparaison n’autorisent pas une lecture anticipée des 471 observations propres différées. Le clic en A75 ne fait partie ni du Check ni de la règle de sélection du pixel d’A74. La première lecture de la deuxième arrivée prévue en A78 vient du retour d’A77, lu avec les rôles inversés. Les 41 clics en A79 sont des continuations après un clic, toutes positions confondues. Garder la réserve sur les deux mouvements à la victoire. Voir les [seize gestes de C14](GLOB-C14.md).
+
+## Décision et périmètre historiques
 
 **Le prochain travail commun doit raccorder les preuves mesurées à la bonne action et à leur vrai moment de publication, puis qualifier Why, Check et Observed séparément.** Un texte composé ou un candidat propre jugé admissible n’est pas encore un champ blanc dans Playground.
 
@@ -154,7 +162,7 @@ Tests : approche/contact ; ancien apprentissage absent de la projection immédia
 
 A2 passe de **0 fenêtre exacte sur 1 749** à **une fenêtre en (30,21)** après changement de vue, tandis que la référence **8×8** est conservée. Le changement sert le plan parce qu’il localise désormais une sélection à tester.
 
-A31 a une correspondance unique **(8,6)** avant le clic. L’égalité du motif et l’acceptation officielle après soumission sont deux preuves distinctes. Ni un motif exact sans acceptation, ni un compteur sans témoin de l’ancien plateau ne doivent remplacer leur combinaison.
+[REWI A31 sur F](rswp-rewi-f-witnesses.md). Le retour A30 établit la fenêtre unique de coin (8,6). Le clic est en (12,10). Inclure le premier des cinq témoins de `facts.checked` dans les références directes avant de citer les quatre recherches négatives. Seul le retour A31 établit le gain. L’égalité du motif et l’acceptation officielle après soumission sont deux preuves distinctes. Ni un motif exact sans acceptation, ni un compteur sans témoin de l’ancien plateau ne doivent remplacer leur combinaison.
 
 Tests : zéro/une/plusieurs correspondances, référence changée, clic au mauvais endroit, témoin manquant, seule image du niveau suivant. Ouvrir **L1 A1→A2→A3 et L6 A31**, puis contrôler UPST/CATR.
 
@@ -162,7 +170,7 @@ Tests : zéro/une/plusieurs correspondances, référence changée, clic au mauva
 
 A67 ne lance pas trois activités interchangeables : le panneau 1 transforme **violet→orange dans la salle cyan**, le 2 **orange→brun dans la salle jaune**, et le 3 utilise le **brun avec le récepteur prêt dans la salle magenta**. Le stock et les états prêt/refroidissement du retour doivent être rattachés à la vraie image.
 
-A110 conserve une contradiction ouverte : l’hérité dit « ready stations », alors que `expected.hot=[true,true,true]` et le garde de l’observateur appellent un contrôle. **La projection hot ne prouve pas à elle seule que les récepteurs observés refroidissent.** Il faut mesurer la frame acceptée et résoudre ce désaccord.
+[Mesure A110 sur F](rswp-rewi-f-witnesses.md). Les stocks sont déjà vides à l’image 2. Les récepteurs clignotent ensemble à l’image 18 choisie par le garde. Ils restent sombres des images 21 à 28. « ready stations » est contredit pour l’image retenue. Le test `hot` détecte une différence avec le motif initial. Le double éclat ne peut être décrit qu’après le second et la stabilité exige les dernières images. Corriger au raccord commun et vérifier les trois salles indépendamment.
 
 Test décisif : mettre le stock projeté à zéro tout en gardant du matériel dans les pixels retournés doit produire une contradiction, jamais un stock réel vide. Les variantes de panneau restent couvertes. Ouvrir **L6 A61–68, puis A109–110**.
 
@@ -298,7 +306,7 @@ Le dossier [f-family-ownership.json](https://github.com/yannick-fontan-1981/sra-
 2. Implémenter **T01–T08** sur les14 adaptateurs et vérifier les nombres exacts de retours. Contrôler immédiatement les quatre exemples de publication différée.
 3. Raccorder le résultat propre avec identité et preuve complètes ; maintenir les trois décisions éditoriales séparées.
 4. Corriger les producteurs communs à la source du fait : commencer par les patches différés **DICO/REWI**, puis les fixtures **TEQU A27/28/50/51** et **TR87 A1–4/A27–30/A161/163/165/166**.
-5. Garder RSWP A110 en attente de mesure. Pour TRIA A14, raccorder les deux essais publiés ensemble, puis vérifier LS20 sur les lignes brutes indiquées.
+5. Vérifier la correction du retour de RSWP A110 sur les mesures conservées. Pour TRIA A14, raccorder les deux essais publiés ensemble, puis vérifier LS20 sur les lignes brutes indiquées.
 6. Rejouer depuis L1 les consommateurs touchés, vérifier parcours/budgets/trace et relire les actions modifiées dans l’ordre.
 7. Qualifier les textes exacts par champ seulement après cette revue. Actualiser la note uniquement pour le périmètre effectivement relu, puis sauvegarder SHA, résultat, preuves et prochaine action.
 8. Réserver l’intégration main, la campagne complète et la publication du site au rapprochement collectif.

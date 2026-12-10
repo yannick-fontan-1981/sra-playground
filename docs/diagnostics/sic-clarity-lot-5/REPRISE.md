@@ -1,6 +1,16 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
-## GLOB — dernière source vérifiée
+## Palier ba07891a · GLOB A74–79
+
+Source `ba07891a201a5c5b8c0a4275b2506f11b30594fc`, [run 48601933829 réussi](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601933829), artefact `16430843260`. Typage complet et 39 tests dans Actions. 111 tests ciblés en local. [Six niveaux et 79 gestes](glob-ba07891a-comparison.json), 759 images et 202 références. Zéro Why manquant sur les trois priorités. L’ordre de départage et les comptes ont été [contrôlés avant exécution](glob-ba07891a-controls.json). A75 conserve Space avec une arête depuis l’état précédent. Les deux clics sont à zéro. A74 et A76 inversent les mêmes 312 pixels.
+
+[Revue détaillée](glob-ba07891a-review.md). « 312 pixels changed. » devient notamment « Pixel (3, 45) changed from white to dark gray. Pixel (3, 45) became orange temporarily in frame 62 and frame 70. » Les autres régions et commandes suivent. 68 Why, 70 Check, 55 Observed admissibles et 12 propositions propres distinctes. **3,7/5** sur les composés. Aucune admission activée. REGN retrouve ses 132 gestes sur ce même SHA. Les essais locaux CATR et DC22 ont été interrompus au niveau 5. Les reprendre sur Actions. Aucun changement de main ou du site.
+
+[RSWP et REWI](rswp-rewi-f-witnesses.md) — 18 actions F contrôlées. À A110 les trois récepteurs clignotent dès l’image 18. À A31 le clic est en (12,10), le coin de la fenêtre en (8,6). Ajouter la référence directe manquante à A27 au raccord commun. Notes sur échantillons inchangées.
+
+**Prochaine action à ce palier** — GLOB A13, mesurer les décalages du marqueur hors de la boîte avant le clic. A19, A37–39, A60–61 et A70, conserver les cinq essais sans changement et les rectangles de même taille. A69, A72–73, attribuer chaque compte à son entrée. [Relecture et contrôles de C14](GLOB-C14.md).
+
+## GLOB — source antérieure cadbd207
 
 Branche `codex/sic-clarity-lot-5`. Source native **`cadbd207dbd18a2dd05d752fcbc917ee69c8112e`**, [run 48575696496 réussi](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48575696496), artefact `16420481147`. Typage et 39 tests réussis. Le rejeu depuis L1 avec un seul worker retrouve les 79 actions et six préfixes de F (4, 2, 4, 2, 19, 48). [759 images, 199 références et 77 cadrages vérifiés](glob-cadbd207-comparison.json). Aucun cadrage à A14 et A32. Aucun témoin futur, étranger ou introuvable.
 

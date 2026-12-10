@@ -1,5 +1,9 @@
 # Lot 5 — registre final des revues
 
+## Compléments postérieurs au gel commun
+
+Le [delta ba07891a](glob-ba07891a-review.md) s’applique à la revue intégrale cadbd207 ci-dessous. 68 Why, 70 Check et 55 Observed actifs admissibles, 12 retours propres proposés, 3,7/5. Les deux raisons manquantes des jeux prioritaires sont disponibles. Le [supplément RSWP et REWI](rswp-rewi-f-witnesses.md) qualifie les preuves de 18 gestes F. Les scores restent ceux des échantillons. Ces vérifications ne modifient aucune admission de la PR 319.
+
 ## Portée
 
 **21 jeux documentés : 14 revues complètes de producteurs propres et 7 dossiers pour l'intégration commune.** Les 14 parcours propres totalisent **85 niveaux, 1 677 actions et 5 031 champs actifs examinés**, sur leurs sources natives distinctes. Les **1 443 retours propres proposés** ont un verdict séparé. Il ne s'agit pas d'une nouvelle campagne complète des 109 jeux.
