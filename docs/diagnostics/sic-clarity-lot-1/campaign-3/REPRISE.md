@@ -1,0 +1,13 @@
+# Lot 1 · Campagne 3
+
+Branche `codex/sic-clarity-lot-1`. Départ vérifié le 10 décembre 2026 sur `6e3661b2`, 48 commits d’avance et aucun de retard sur `main` (`1e48ce6c`, PR #320 après l’intégration #319). Conserver les deux campagnes et les signatures communes. Aucune publication.
+
+## Série 1 en cours
+
+Repartir des [preuves de la campagne 2](../campaign-2/CONTROLES.md) et de la [comparaison](../campaign-2/BILAN-21.md). 3 939 blancs sur 11 661 champs, 476 triplets, 3,47/5. Ne compter une amélioration qu’après la comparaison des deux textes et de la preuve exacte du canal.
+
+- DC22 A42, A349, A515–570. Distinguer les commandes du panneau et les déplacements commandés à distance. Vérifier les étapes, le contact, les mesures et les appuis.
+- REGN A92. La destination prévue ne prouve ni une arrivée ni un transfert. Vérifier la continuité de la forme observée et les essais antérieurs.
+- SS04 A129–132. Le résumé écarte la page entière dès qu’une récupération n’est pas adressable. Distinguer la commande, son reset et la suivante.
+
+Prochaine action : recomposer les intentions depuis les seuls faits disponibles avant la commande et les observations depuis les retours archivés. Comparer aux textes hérités opération par opération, puis figer les décisions. Réexaminer les sept séries dans l’ordre. Vérifier les deux lectures, le résumé, le registre et la continuité. Synchroniser depuis main uniquement à la fin.
