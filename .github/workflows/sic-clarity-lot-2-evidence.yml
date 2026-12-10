@@ -21,15 +21,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - key: series6
-            run: 48487009279
-            artifact: sic-clarity-lot-2-a7382ae96a4e05159326c5b18dd4a37d1b59ea7c-attempt-1
-          - key: series7
-            run: 48487463707
-            artifact: sic-clarity-lot-2-eac52f907d0e1985727129e0da75be1443ff4f21-attempt-1
-          - key: series8
-            run: 48488819982
-            artifact: sic-clarity-lot-2-b1b076c9b4acbc7933f5737bfeaee02f15d1b74f-attempt-1
+          - key: series9
+            run: 48491114876
+            artifact: sic-clarity-lot-2-dd6b411537fe4ed755e428055e78fee84f6d0b5d-attempt-1
     env:
       SIC_LOT2_OUTPUT: /tmp/sic-lot2-evidence
     steps:
@@ -56,21 +50,5 @@ jobs:
         with:
           name: sic-lot2-evidence-${{ matrix.key }}-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: /tmp/sic-lot2-evidence/
-          if-no-files-found: error
-          retention-days: 30
-  review_inputs:
-    name: Retained editorial baselines
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - name: Read existing per-field verdicts
-        run: python3 scripts/sic-clarity-lot-2-export-prior-reviews.py /tmp/sic-lot2-prior
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sic-lot2-prior-reviews-${{ github.sha }}
-          path: /tmp/sic-lot2-prior/
           if-no-files-found: error
           retention-days: 30

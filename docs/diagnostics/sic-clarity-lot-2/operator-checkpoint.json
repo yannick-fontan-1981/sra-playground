@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "bee01ea5c0510a125c6967a932c0a1e0af705bde",
+  "head": "dd6b411537fe4ed755e428055e78fee84f6d0b5d",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -3127,7 +3127,7 @@
     }
   ],
   "series8": {
-    "status": "verified_pending_visual_delta",
+    "status": "verified_and_visually_reviewed",
     "games": [
       "CGWL"
     ],
@@ -3513,7 +3513,7 @@
     }
   ],
   "series9": {
-    "status": "requested",
+    "status": "verified_pending_visual_delta",
     "games": [
       "SEQN"
     ],
@@ -3521,6 +3521,159 @@
       "levels": 6,
       "actions": 46
     },
-    "reason": "Show every observed symbol strip in the proof, including reset or already-complete rows; words and decision unchanged."
-  }
+    "reason": "Show every observed symbol strip in the proof, including reset or already-complete rows; words and decision unchanged.",
+    "source": "dd6b411537fe4ed755e428055e78fee84f6d0b5d",
+    "run": 48491114876,
+    "job": 148961957407,
+    "results": [
+      {
+        "code": "SEQN",
+        "sourceSha": "dd6b411537fe4ed755e428055e78fee84f6d0b5d",
+        "status": "verified",
+        "problems": [],
+        "levels": 6,
+        "actions": 46,
+        "commandsByLevel": [
+          4,
+          7,
+          7,
+          9,
+          10,
+          9
+        ],
+        "trace": "01c45fc26789501146653109c428564964299ce525dbf0e0e36c9f68eedf838e",
+        "baselineTrace": "01c45fc26789501146653109c428564964299ce525dbf0e0e36c9f68eedf838e",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 46,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 46,
+          "qualified": 0,
+          "gaps": 46,
+          "operations": 46,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 46,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 4,
+              "timeline": 4,
+              "completedAt": 4
+            },
+            {
+              "level": 2,
+              "actions": 7,
+              "timeline": 7,
+              "completedAt": 11
+            },
+            {
+              "level": 3,
+              "actions": 7,
+              "timeline": 7,
+              "completedAt": 18
+            },
+            {
+              "level": 4,
+              "actions": 9,
+              "timeline": 9,
+              "completedAt": 27
+            },
+            {
+              "level": 5,
+              "actions": 10,
+              "timeline": 10,
+              "completedAt": 37
+            },
+            {
+              "level": 6,
+              "actions": 9,
+              "timeline": 9,
+              "completedAt": 46
+            }
+          ]
+        },
+        "wallMs": 13209,
+        "series": [],
+        "baselineSeries": []
+      }
+    ],
+    "artifact": {
+      "id": 16375105930,
+      "name": "sic-clarity-lot-2-dd6b411537fe4ed755e428055e78fee84f6d0b5d-attempt-1",
+      "size_in_bytes": 1913272,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16375105930",
+      "archive_download_url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16375105930/zip",
+      "expired": false,
+      "created_at": "2026-12-10T06:56:14Z",
+      "expires_at": "2027-01-09T06:56:14Z",
+      "updated_at": "2026-12-10T06:56:14Z",
+      "digest": "sha256:38b0d1bb3d73b6adcefbbc6b5924ed84728428cda93c3a83bf280d3888c16975",
+      "workflow_run": {
+        "id": 48491114876,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "codex/sic-clarity-lot-2",
+        "head_sha": "dd6b411537fe4ed755e428055e78fee84f6d0b5d"
+      }
+    }
+  },
+  "cgwlFinalEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cgwl-proof-delta-b1b076.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4b490f2f66ece64101528f7cba169c098c18af2"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cgwl-proof-delta-b1b076.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba06a46fa67771e41c31a7579da340d8af2895a5"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cgwl-b1-CGWL-A31-105.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a539623df7d454aa1b71642456570a27f565e3f"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cgwl-b1-CGWL-A106-128.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "574c671cb5392ccb680cc7c79421a955ee3358df"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cgwl-b1-CGWL-A129-167.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1b64455ccd326fca8cf80d88fb4fad73f78d159"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cgwl-b1-CGWL-A125-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c4e47a3e2d569f79820dd36a6bafaad9a283a6b"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cgwl-b1-CGWL-A125-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88183b46e698532caccf76a511891348f4cac7cf"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cgwl-b1-CGWL-A167-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0d8c2178658c5767572a3af59e882a5e78e7d12"
+    }
+  ]
 }
