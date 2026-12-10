@@ -1,5 +1,15 @@
 # SIC — clarté du lot 1
 
+## 10 décembre 2026 · Branche du lot 1 synchronisée avec main
+
+La [fusion `e1a28c5e`](https://github.com/yannick-fontan-1981/sra-playground/commit/e1a28c5e91de7e326e92ffeef737b044d81cc7cb) a pour parents le lot `7ee8e127bf40622821a37381199910741cd74774` et `main` sur `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. Les 25 commits propres au lot et les 201 commits entrants restent dans l’historique. Aucun changement sur `main` ni sur le site.
+
+Le manifeste du viewer avait été supprimé sur `main` et complété sur la branche. La page de revue et les 127 fichiers de son répertoire public restent ensemble sur la branche du lot, y compris les six archives que Git proposait de déplacer dans `tests/fixtures`. Les 21 archives correspondent au manifeste pour le jeu, la source et les verdicts. Les 2 421 autres changements de `main` sont repris à l’identique, y compris la grammaire commune et le registre d’admission.
+
+Sur `197e9e1a04407793ba0533134cc1d567727f531e`, les **67 tests locaux** ont réussi, dont 23 tests des choix et du reset et 44 tests des lectures expérimentales. Le [run 48616175495](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48616175495) a vérifié le bilan, l’archive navigateur, le typage strict et les comparaisons archivées. Le [contrôle de grammaire](../sic-clarity-integration/lot-1-observed/compare-grammar.mjs) lit désormais les deux révisions figées. Les 4 217 textes des séries 07 et 08 restent identiques, dont 774 blancs. Les 268 candidats absents le restent.
+
+Ces contrôles réutilisent les preuves de la première revue. Aucune admission transférée, aucun nouveau rejeu natif, navigateur ou de continuité. La prochaine étape proposée consiste à distinguer A130, le reset et A131 de SS04 dans le catalogue commun et à tester les trois opérations avant toute nouvelle admission.
+
 ## Lot 1 clôturé sur la branche de revue · 10 décembre 2026
 
 Le [bilan détaillé des 21 jeux](BILAN-21.md) et les [preuves de continuité](continuity-061acd6c/README.md) sont enregistrés sur `89c136bce8230101a8caafcc958ef86a4aa9955f`, vérifié sur GitHub. La dernière modification de synthèse ne change ni les sources de contrôle ni les catalogues. **136 niveaux, 3 886 commandes et un reset, 11 661 verdicts.** Les 1 970 blancs comprennent 523 Why, 1 430 Check et 17 Observed. Les 9 691 champs restants conservent l’hérité. REGN garde sa note provisoire.
