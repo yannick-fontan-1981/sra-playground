@@ -61,7 +61,7 @@ function launch(n, observed) {
     total: row.decisionFacts.route.legs.length }, true);
 }
 test('A partial trace stays partial and the receiver must change before the next scene', () => {
-  assert.match(read(launch(82, 2)), /frame 2.*2 of 4 planned relay legs/);
+  assert.match(read(launch(82, 2)), /frame 2.*2 of 4 planned relay legs.*SIC completed level 2/);
   assert.match(read(launch(117, 5)), /all 5 planned relay legs/);
   for (const mutate of [e => e.proof.observed++, e => e.proof.launched = 1,
     e => e.frames[2] = e.before, e => e.frames[2] = e.after, e => e.proof.beforeRef += '0']) {
@@ -84,7 +84,7 @@ test('Order, duplicates, allowance and the opposing line are all preserved', () 
   for (const row of candidates) assert.match(read(encounter(row)), /from front to back/);
   assert.match(read(encounter(queues[0])), /cyan and cyan.*1 reinforcement/);
   assert.match(read(encounter(queues[1])), /purple piece appeared at the back.*cyan, cyan, and purple.*orange and orange/);
-  assert.match(read(encounter(queues[2])), /Frame 2 shows that the opposing queue was empty.*purple.*matches the forecast/);
+  assert.match(read(encounter(queues[2])), /Frame 2 shows that the opposing queue was empty.*purple.*matches the forecast.*SIC completed level 2/);
 });
 test('Stale, contradicted, reordered, recolored or unrecorded evidence is rejected', () => {
   for (const mutate of [e => e.proof.queue.reverse(), e => e.proof.enemy[0][1]++, e => e.proof.quota = 2,

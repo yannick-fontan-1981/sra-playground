@@ -5,7 +5,7 @@ import type { NativeResolution } from './native-resolution.ts';
 import type { ObservedRelayChoiceFacts } from './choice-observed-relay-rationale.ts';
 import type { ReplenishmentClarityFacts } from './choice-replenishment-clarity.ts';
 import { firstSceneChange } from './completion-evidence.ts';
-import { action, color, count, noun, reference, sentences, site, termList, type Clause } from './reasoning-english.ts';
+import { action, color, count, noun, reference, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 
 type Boards = { before: NativeRows; after: NativeRows; frames?: readonly NativeRows[] };
 type Relay = { schema: 'sic.relay-observation.v1'; slot: number; body: string; phase: string;
@@ -63,7 +63,9 @@ function selected(f: ObservedRelayChoiceFacts, p: Relay, r: DirectionalReturn): 
   return sentences(...clauses);
 }
 
-function launch(f: ObservedRelayChoiceFacts, p: Launch, boards: Boards): Clause | undefined {
+const completion = (level: number) => action('complete', { subject: such('SIC'), object: reference('level', level), tense: 'past' });
+
+function launch(f: ObservedRelayChoiceFacts, p: Launch, boards: Boards, level: number): Clause | undefined {
   const frames = boards.frames;
   if (!frames || f.strategy !== 'launch_configured_relay_route' || f.command.action_ref !== f.calibration?.launch
     || !f.goal || !natural(p.total) || p.total !== f.route?.legs?.length || !natural(p.observed)
@@ -76,7 +78,7 @@ function launch(f: ObservedRelayChoiceFacts, p: Launch, boards: Boards): Clause 
     object: noun('appearance', { article: 'its' }), tense: 'past', destination: { preposition: 'in', term: reference('frame', p.frame + 1) } })];
   if (p.observed) clauses.push(action('be', { subject: noun('signal'), state: 'visible', tense: 'past',
     along: p.total === 1 ? noun('relayLeg') : count('relayLeg', p.observed, p.total, 'planned') }));
-  return sentences(...clauses);
+  return sentences(...clauses, completion(level));
 }
 
 function ordered(f: ReplenishmentClarityFacts, p: Queue, r: DirectionalReturn, boards: Boards, won: boolean): Clause | undefined {
@@ -116,6 +118,7 @@ function ordered(f: ReplenishmentClarityFacts, p: Queue, r: DirectionalReturn, b
   if (p.quota !== null) clauses.push(action('allow', { subject: room, object: count('reinforcement', p.quota) }));
   else clauses.push(action('match', { subject: noun('order', { modifier: 'observed' }), object: noun('forecast'),
     destination: { preposition: 'for', term: room } }));
+  if (won) clauses.push(completion(r.fromLevel));
   return sentences(...clauses);
 }
 
@@ -141,6 +144,6 @@ export function routeObservation(r: DirectionalReturn, plan: NativeResolution | 
   const f = choice.facts as unknown as ObservedRelayChoiceFacts;
   if (plan.family !== 'sic_configure_observed_relay_route' || choice.criterion !== 'relay_detail.' + f.strategy
     || f.command?.action_ref !== 'ACTION' + r.command) return;
-  if (won && p.schema === 'sic.relay-launch.v1') return launch(f, p, boards);
+  if (won && p.schema === 'sic.relay-launch.v1') return launch(f, p, boards, r.fromLevel);
   if (!won && p.schema === 'sic.relay-observation.v1' && c.reason === 'relay_selection_or_phase_confirmed') return selected(f, p, r);
 }

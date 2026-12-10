@@ -1,8 +1,9 @@
 [
   {
-    "name": "patrols",
+    "name": "terminal",
     "games": [
-      "SNAR"
+      "SELE",
+      "RECR"
     ]
   }
 ]
