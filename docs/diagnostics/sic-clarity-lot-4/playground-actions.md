@@ -34,11 +34,13 @@ Sens de rotation inconnu, témoin antérieur et raccordement confirmé dans la f
 
 ## AS66
 
-Pièces couplées, place libérée et passage terminal, historique F. [Revue](series-02/AS66-field-review-F.json) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
+Comparer le dernier retour et le point de départ du pas suivant avant d’attribuer un mouvement. [Revue](series-13/AS66-full-4f9d2632.md) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
 | L3 | 14 | 1 |
+| L6 | 91, 95, 110 | 12, 16, 31 |
+| L7 | 126–127 | 10–11 |
 | L9 | 147, 161 | 1, 15 |
 
 ## CN04
@@ -106,10 +108,13 @@ Filtre, sortie de recoloration et lancement par Space. Les encres 9 et 10 resten
 
 ## LS19
 
-Réserve, ravitaillement et contacts préservant la sortie, historique F. [Revue](series-04/LS19-field-review-F.json) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
+Rechercher le motif qui a bougé, puis comparer la réserve et la distance à la prochaine station. [Revue](series-13/LS19-full-4f9d2632.md) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
+| L4 | 79–81, 115, 122–123 | 1–3, 37, 44–45 |
+| L6 | 174–175, 204 | 1–2, 31 |
+| L7 | 242–243 | 22–23 |
 | L8 | 315, 317, 320, 322, 324–325 | 37, 39, 42, 44, 46–47 |
 
 ## MIND
@@ -127,30 +132,34 @@ Une règle au premier essai, puis les réponses distinctes de toutes les règles
 
 ## PORT
 
-Nouvelle paire, franchissements et sortie pendant une animation non stable. [Revue](PORT-review-b525faab.json.gz) · [Run b525faab](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479717980)
+Distinguer une sortie inverse prévue d’une liaison mesurée et suivre les portails sans paire. [Revue](series-12/PORT-review-0cbd3acd.md) · [Run 0cbd3acd](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48555376899)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
-| L6 | 104–105, 110–111, 114, 116 | 6–7, 12–13, 16, 18 |
+| L2 | 26–27 | 10–11 |
+| L4 | 63, 67 | 3, 7 |
+| L6 | 101, 104–105, 110–111, 114, 116 | 3, 6–7, 12–13, 16, 18 |
 
 ## S5I5
 
-Hypothèses de rotation et comparaison de la même barre bleue avec marqueur fixe. [Revue](S5I5-review-b525faab.json.gz) · [Run b525faab](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479717980)
+Distinguer un quart de tour d’un demi-tour et situer la partie visible de la jauge. [Revue](series-14/S5I5-native-review-39bb2c62.md) · [Run 39bb2c62](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48556879253)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
 | L5 | 124–125, 144–146 | 6–7, 26–28 |
 | L6 | 147 | 1 |
-| L8 | 218 | 2 |
+| L7 | 194–195, 209–210, 214 | 23–24, 38–39, 43 |
+| L8 | 218–219, 228, 235–236, 249 | 2–3, 12, 19–20, 33 |
 
 ## SC25
 
-Exemple, tir, ouverture, recharge après contact et incertitude terminale. [Revue](SC25-review-b525faab.json.gz) · [Run b525faab](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479717980)
+Comparer deux encoches, puis repérer le changement de taille qui prépare le transfert. [Revue](series-12/SC25-full-0cbd3acd.md) · [Run 0cbd3acd](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48555376899)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
 | L4 | 39, 50 | 5, 16 |
-| L6 | 111, 116, 122–123, 139–140, 152–153 | 5, 10, 16–17, 33–34, 46–47 |
+| L5 | 71–77, 96 | 10–16, 35 |
+| L6 | 111, 116, 122–123, 130, 139–140, 152–153 | 5, 10, 16–17, 24, 33–34, 46–47 |
 
 ## SERI
 
@@ -172,11 +181,11 @@ Marche de préparation puis poussée vers une destination, historique F. [Revue]
 
 ## SS02
 
-Poussée projetée au-delà du préfixe engagé, réalisation puis barrière ouverte, historique F. [Revue](series-06/SS02-review.json.gz) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
+Distinguer la fin du préfixe et la première poussée, puis repérer les marques déjà couvertes. [Revue](series-13/SS02-full-4f9d2632.md) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
-| L5 | 227, 243, 252 | 41, 57, 66 |
+| L5 | 227, 242–243, 252 | 41, 56–57, 66 |
 | L8 | 525 | 63 |
 
 ## TICT

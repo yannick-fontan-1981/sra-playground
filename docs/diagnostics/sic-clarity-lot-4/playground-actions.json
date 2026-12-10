@@ -191,14 +191,39 @@
       "game": "AS66",
       "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
       "runId": 48395000648,
-      "reviewFile": "series-02/AS66-field-review-F.json",
-      "purpose": "Pièces couplées, place libérée et passage terminal ; historique F.",
-      "numberingEvidence": "playground-anchors-source-bound.json",
+      "reviewFile": "series-13/AS66-full-4f9d2632.json.gz",
+      "purpose": "Comparer le dernier retour et le point de départ du pas suivant avant d’attribuer un mouvement.",
+      "numberingEvidence": "series-13/AS66-full-4f9d2632.json.gz",
       "anchors": [
         {
           "level": 3,
           "globalAction": 14,
           "localAction": 1
+        },
+        {
+          "level": 6,
+          "globalAction": 91,
+          "localAction": 12
+        },
+        {
+          "level": 6,
+          "globalAction": 95,
+          "localAction": 16
+        },
+        {
+          "level": 6,
+          "globalAction": 110,
+          "localAction": 31
+        },
+        {
+          "level": 7,
+          "globalAction": 126,
+          "localAction": 10
+        },
+        {
+          "level": 7,
+          "globalAction": 127,
+          "localAction": 11
         },
         {
           "level": 9,
@@ -825,10 +850,65 @@
       "game": "LS19",
       "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
       "runId": 48395000648,
-      "reviewFile": "series-04/LS19-field-review-F.json",
-      "purpose": "Réserve, ravitaillement et contacts préservant la sortie ; historique F.",
-      "numberingEvidence": "playground-anchors-source-bound.json",
+      "reviewFile": "series-13/LS19-full-4f9d2632.json.gz",
+      "purpose": "Rechercher le motif qui a bougé, puis comparer la réserve et la distance à la prochaine station.",
+      "numberingEvidence": "series-13/LS19-full-4f9d2632.json.gz",
       "anchors": [
+        {
+          "level": 4,
+          "globalAction": 79,
+          "localAction": 1
+        },
+        {
+          "level": 4,
+          "globalAction": 80,
+          "localAction": 2
+        },
+        {
+          "level": 4,
+          "globalAction": 81,
+          "localAction": 3
+        },
+        {
+          "level": 4,
+          "globalAction": 115,
+          "localAction": 37
+        },
+        {
+          "level": 4,
+          "globalAction": 122,
+          "localAction": 44
+        },
+        {
+          "level": 4,
+          "globalAction": 123,
+          "localAction": 45
+        },
+        {
+          "level": 6,
+          "globalAction": 174,
+          "localAction": 1
+        },
+        {
+          "level": 6,
+          "globalAction": 175,
+          "localAction": 2
+        },
+        {
+          "level": 6,
+          "globalAction": 204,
+          "localAction": 31
+        },
+        {
+          "level": 7,
+          "globalAction": 242,
+          "localAction": 22
+        },
+        {
+          "level": 7,
+          "globalAction": 243,
+          "localAction": 23
+        },
         {
           "level": 8,
           "globalAction": 315,
@@ -963,12 +1043,37 @@
     },
     {
       "game": "PORT",
-      "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
-      "runId": 48479717980,
-      "reviewFile": "PORT-review-b525faab.json.gz",
-      "purpose": "Nouvelle paire, franchissements et sortie pendant une animation non stable.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "0cbd3acde3adbd5c27c9aea7407f348d7f6c3b32",
+      "runId": 48555376899,
+      "reviewFile": "series-12/PORT-review-0cbd3acd.json.gz",
+      "purpose": "Distinguer une sortie inverse prévue d’une liaison mesurée et suivre les portails sans paire.",
+      "numberingEvidence": "series-12/receipt.json",
       "anchors": [
+        {
+          "level": 2,
+          "globalAction": 26,
+          "localAction": 10
+        },
+        {
+          "level": 2,
+          "globalAction": 27,
+          "localAction": 11
+        },
+        {
+          "level": 4,
+          "globalAction": 63,
+          "localAction": 3
+        },
+        {
+          "level": 4,
+          "globalAction": 67,
+          "localAction": 7
+        },
+        {
+          "level": 6,
+          "globalAction": 101,
+          "localAction": 3
+        },
         {
           "level": 6,
           "globalAction": 104,
@@ -1003,11 +1108,11 @@
     },
     {
       "game": "S5I5",
-      "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
-      "runId": 48479717980,
-      "reviewFile": "S5I5-review-b525faab.json.gz",
-      "purpose": "Hypothèses de rotation et comparaison de la même barre bleue avec marqueur fixe.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "39bb2c629a198fc8a1d2b2d4c1c1e800e1d3c96b",
+      "runId": 48556879253,
+      "reviewFile": "series-14/S5I5-native-review-39bb2c62.json.gz",
+      "purpose": "Distinguer un quart de tour d’un demi-tour et situer la partie visible de la jauge.",
+      "numberingEvidence": "series-14/receipt.json",
       "anchors": [
         {
           "level": 5,
@@ -1040,19 +1145,69 @@
           "localAction": 1
         },
         {
+          "level": 7,
+          "globalAction": 194,
+          "localAction": 23
+        },
+        {
+          "level": 7,
+          "globalAction": 195,
+          "localAction": 24
+        },
+        {
+          "level": 7,
+          "globalAction": 209,
+          "localAction": 38
+        },
+        {
+          "level": 7,
+          "globalAction": 210,
+          "localAction": 39
+        },
+        {
+          "level": 7,
+          "globalAction": 214,
+          "localAction": 43
+        },
+        {
           "level": 8,
           "globalAction": 218,
           "localAction": 2
+        },
+        {
+          "level": 8,
+          "globalAction": 219,
+          "localAction": 3
+        },
+        {
+          "level": 8,
+          "globalAction": 228,
+          "localAction": 12
+        },
+        {
+          "level": 8,
+          "globalAction": 235,
+          "localAction": 19
+        },
+        {
+          "level": 8,
+          "globalAction": 236,
+          "localAction": 20
+        },
+        {
+          "level": 8,
+          "globalAction": 249,
+          "localAction": 33
         }
       ]
     },
     {
       "game": "SC25",
-      "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
-      "runId": 48479717980,
-      "reviewFile": "SC25-review-b525faab.json.gz",
-      "purpose": "Exemple, tir, ouverture, recharge après contact et incertitude terminale.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "0cbd3acde3adbd5c27c9aea7407f348d7f6c3b32",
+      "runId": 48555376899,
+      "reviewFile": "series-12/SC25-full-0cbd3acd.json.gz",
+      "purpose": "Comparer deux encoches, puis repérer le changement de taille qui prépare le transfert.",
+      "numberingEvidence": "series-12/receipt.json",
       "anchors": [
         {
           "level": 4,
@@ -1063,6 +1218,46 @@
           "level": 4,
           "globalAction": 50,
           "localAction": 16
+        },
+        {
+          "level": 5,
+          "globalAction": 71,
+          "localAction": 10
+        },
+        {
+          "level": 5,
+          "globalAction": 72,
+          "localAction": 11
+        },
+        {
+          "level": 5,
+          "globalAction": 73,
+          "localAction": 12
+        },
+        {
+          "level": 5,
+          "globalAction": 74,
+          "localAction": 13
+        },
+        {
+          "level": 5,
+          "globalAction": 75,
+          "localAction": 14
+        },
+        {
+          "level": 5,
+          "globalAction": 76,
+          "localAction": 15
+        },
+        {
+          "level": 5,
+          "globalAction": 77,
+          "localAction": 16
+        },
+        {
+          "level": 5,
+          "globalAction": 96,
+          "localAction": 35
         },
         {
           "level": 6,
@@ -1083,6 +1278,11 @@
           "level": 6,
           "globalAction": 123,
           "localAction": 17
+        },
+        {
+          "level": 6,
+          "globalAction": 130,
+          "localAction": 24
         },
         {
           "level": 6,
@@ -1165,14 +1365,19 @@
       "game": "SS02",
       "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
       "runId": 48395000648,
-      "reviewFile": "series-06/SS02-review.json.gz",
-      "purpose": "Poussée projetée au-delà du préfixe engagé, réalisation puis barrière ouverte ; historique F.",
-      "numberingEvidence": "playground-anchors-source-bound.json",
+      "reviewFile": "series-13/SS02-full-4f9d2632.json.gz",
+      "purpose": "Distinguer la fin du préfixe et la première poussée, puis repérer les marques déjà couvertes.",
+      "numberingEvidence": "series-13/SS02-full-4f9d2632.json.gz",
       "anchors": [
         {
           "level": 5,
           "globalAction": 227,
           "localAction": 41
+        },
+        {
+          "level": 5,
+          "globalAction": 242,
+          "localAction": 56
         },
         {
           "level": 5,

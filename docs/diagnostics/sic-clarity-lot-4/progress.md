@@ -1,10 +1,20 @@
 # SIC — point de reprise du lot 4
 
-Branche `codex/sic-clarity-lot-4`, issue du main de la PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Dernier palier consolidé `6568ecba126890753873a2e692d428cbcb946483`. [Index](review-index.json) · [Actions Playground](playground-actions.md) · [Cas communs](common-integration.md).
+Branche `codex/sic-clarity-lot-4` issue de la PR #318 `966661d1`. [Index](review-index.json) · [Actions Playground](playground-actions.md) · [Cas communs](common-integration.md).
 
-**11 jeux relus intégralement sur 21, 1 792 actions et 5 376 champs examinés.** Les matrices proposent 986 Why, 1 358 Check et 17 Observed en blanc. Aucun changement au registre commun. Les 17 raisons encore absentes sur les trois priorités restent GARE A1–16 et PIPE A13. Le contrôle du viewer, le rapprochement des cinq lots, l'intégration sur main, la campagne complète et la publication restent à faire ensemble.
+**17 revues intégrales sur 21**, 2994 actions relues, 8982 champs, 1338 Why, 1717 Check et 19 Observed proposés en blanc. Aucune activation commune. Les 17 raisons encore absentes des priorités sont GARE A1–16 et PIPE A13.
 
-## Résultat vérifié
+## Derniers résultats vérifiés
+
+[Série 12](series-12/README.md) au SHA `0cbd3acde3adbd5c27c9aea7407f348d7f6c3b32`. 26 tests et 521 gestes, quatre contrôles F réussis. [PORT](series-12/PORT-review-0cbd3acd.md) A27 distingue la liaison mesurée de l’inverse attendu. [SC25](series-12/SC25-full-0cbd3acd.md) A71 retrouve l’autre encoche en (5, 45), neuf déplacements contre sept. 4,0/5 sur chacun des deux jeux entiers. S5I5 passe de 3,6 sur le reçu 12 à 4,0 sur le reçu 14, sur les 252 gestes.
+
+[Série 13](series-13/README.md) sur F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`. AS66, LS19 et SS02 relus sur 1 039 actions avec les preuves archivées. SKBN en cours. La cause du problème au début d’AS66 A127 est visible dès la fin d’A126.
+
+[Série 14](series-14/README.md) sur `39bb2c629a198fc8a1d2b2d4c1c1e800e1d3c96b`. Typage, 70 tests et les 865 gestes vérifiés depuis L1. Le Check de S5I5 A214 vise un pixel visible et la révision de WA30 A452 distingue la position attendue du retour précédent.
+
+**Prochaine action** — vérifier les attentes WA30 A379–380, le témoin de transport A387 réutilisé à A403, le bras coloré de S5I5 A219 et les demandes de FOGW A73–93 en série 15. Réunir les deux fichiers de tests distincts pour CN04 et PORT en série 16.
+
+## Paliers antérieurs
 
 [Série 11](series-11/README.md) sur `6568ecba`. Typage et 101 tests réussis. Les 654 gestes des 18 niveaux sont identiques à F sur les quatre contrôles. En GABA A357 l'ordre de livrer le groupe est remplacé par la séparation de la tuile, le blocage de Down et le détour Left. CRAF A91 nomme la recette à deux verts. ZIPP A1 indique la liaison à droite qui exclut le voisin du dessous. Les preuves et les décisions par champ sont dans les matrices.
 
@@ -18,13 +28,3 @@ Branche `codex/sic-clarity-lot-4`, issue du main de la PR #318 `966661d1a2537918
 | [ZIPP](series-11/ZIPP-native-review-6568ecba.md) | 6568ecba | 4,0 | 100 / 100 / 0 |
 
 [Série 10](series-10/README.md) · [Série 09](series-09/README.md) · [Série 08](series-08/README.md) · [Bilan antérieur sur d34b1d49](delivery.md). Les notes antérieures restent attribuées à leur propre source.
-
-## Nouvelle source vérifiée
-
-[Série 12](series-12/README.md) sur `0cbd3acde3adbd5c27c9aea7407f348d7f6c3b32`, 521 actions et 20 niveaux, 26 tests et quatre contrôles F au vert. SC25 retrouve l'autre encoche en (5,45), S5I5 distingue un demi-tour d'un quart de tour et PORT sépare la paire mesurée de l'hypothèse inverse. Les décomptes de l'index restent ceux du palier 11 en attendant les matrices.
-
-**Prochaine action** — reprendre S5I5 L7 A214, où le Check propose (13,−5), puis WA30 A174 et A570, pour localiser le contrôle de repos sans inventer de changement de couleur. Vérifier en parallèle les quatre revues F communes sans rejeu.
-
-## Gel suivant
-
-Série 13 réservée à la revue sur reçus F, sans nouveau passage. La série 14 soumet les corrections S5I5 / WA30. Prochaine action exacte, lire le reçu L1 sur le SHA du push, vérifier en priorité A214 et A249 de S5I5 sur les pixels visibles puis A174, A327, A452 et A570 de WA30. Garder séparées la position de la pièce à la sélection et la future prise au point de relais.
