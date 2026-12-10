@@ -529,14 +529,14 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
         // Only the just-recorded return can establish persistence or a cleared badge.
         const prev = proposal.sequence;
         const reset = sequence.lastReset?.ref === after.observation_ref ? sequence.lastReset : undefined;
-        const observed = sequence.receipts.find(item=>!item.confirmed && !prev.receipts.some(p=>p.badge===item.badge));
+        const newBadge = sequence.receipts.find(item=>!item.confirmed && !prev.receipts.some(p=>p.badge===item.badge));
         const held = sequence.receipts.find(item=>item.confirmed && prev.receipts.some(p=>p.badge===item.badge&&!p.confirmed));
-        const badge = observed ?? held;
+        const badge = newBadge ?? held;
         return { events: [], ...(result.evidence ? { reviewEvidence: result.evidence } : {}),
           resolutionObservation:{schema:'sic.request-return.v1',beforeRef:before.observation_ref,afterRef:after.observation_ref,
             stage:proposal.step.hold?'hold':'route',position:sequence.visible?sequence.at:null,
             ...(reset ? {reset:{site:reset.excluded,turn:reset.turn,cleared:reset.clearedRequests}} : {}),
-            ...(badge ? {badge:prev.badges[badge.badge]!.box,confirmed:!observed} : {})} };
+            ...(badge ? {badge:prev.badges[badge.badge]!.box,confirmed:!newBadge} : {})} };
       }
       if (isActivation(proposal)) {
         if (after.levels_completed > before.levels_completed && remembered && proposal.activation.target) {

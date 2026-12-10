@@ -1,31 +1,48 @@
 {
-  "series": "series-25c-prefix-and-new-board",
+  "series": "series-28b-return-scope",
   "games": [
-    "GABA",
-    "TICT"
+    "ZIPP",
+    "HPDL",
+    "FOGW"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-pivot-cargo-return.test.ts",
-    "tests/sic-pivot-cargo-single-clarity.test.ts",
-    "tests/sic-observed-line-placement.test.ts",
-    "tests/sic-passage-and-grid-return.test.ts"
+    "tests/sic-trace-forced-clarity.test.ts",
+    "tests/sic-choice-navigation-rationales.test.ts",
+    "tests/sic-reception-requests.test.ts",
+    "tests/sic-fogw-current-carrier.test.ts",
+    "tests/sic-reception-access-clarity.test.ts",
+    "tests/sic-choice-progress-rationales.test.ts",
+    "tests/sic-window-coverage-clarity.test.ts",
+    "tests/sic-lot4-series07-clarity.test.ts",
+    "tests/sic-choice-route-rationales.test.ts",
+    "tests/v6-trace-continuation.test.ts",
+    "tests/sic-field-progress-return.test.ts"
   ],
   "focus": {
-    "GABA": [
+    "ZIPP": [
       1,
-      2,
-      356,
-      357,
-      358
+      69,
+      83,
+      101
     ],
-    "TICT": [
-      19,
-      34,
-      40,
-      48,
-      49,
-      58
+    "HPDL": [
+      1,
+      26,
+      44,
+      45,
+      54
+    ],
+    "FOGW": [
+      3,
+      73,
+      86,
+      93,
+      135,
+      136,
+      137,
+      138,
+      156
     ]
   }
 }
