@@ -1,6 +1,255 @@
 {
-  "schema": "sic.lot5.reader-progress.v2",
+  "schema": "sic.lot5.reader-progress.v3",
   "info": {
+    "phase": "main-to-lot-5-final",
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "merge": "7baa15902b37fdeee8e9c5ef8189b3582b82e1dd",
+    "source": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+    "run": 48645959230,
+    "renderer": "d368b72708a12d923b0ec532797b9141808d5ba5",
+    "renderRun": 48648455906,
+    "typecheck": true,
+    "tests": 758,
+    "continuity": {
+      "kind": "archive",
+      "cases": 175,
+      "groups": 26,
+      "source": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+      "run": 48585764293
+    },
+    "reprojection": {
+      "source": "da9e580504e733b9e566c8fe701addaa3a850dfb",
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "run": 48648829205,
+      "result": "success",
+      "artifacts": [
+        {
+          "id": 16456034600,
+          "name": "sic-lot5-main-comparison-1",
+          "digest": "sha256:2eb240736bba8cc50bbc291dba2744802bca91acd5578a8528c096f65eaeddf3",
+          "expires_at": "2027-02-08T21:16:54Z"
+        }
+      ]
+    },
+    "artifacts": [
+      {
+        "id": 16457920248,
+        "name": "reader-LS20,LS19,TR87-1",
+        "digest": "sha256:1f471b1b09779c6e5d54ed5a5f869fa467c538418cacac1d6d314d837e738178",
+        "expires_at": "2027-02-08T21:13:03Z"
+      },
+      {
+        "id": 16457042308,
+        "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
+        "digest": "sha256:7c5ee146449a2a7a028d4c73430d340f6532fcfe94b1876cf03946a1d5e6632d",
+        "expires_at": "2027-02-08T21:15:45Z"
+      },
+      {
+        "id": 16456819065,
+        "name": "reader-SS01-1",
+        "digest": "sha256:ec0fcf7e97a2687adf01d3316e19f4052b98b33cb348b4086598e1192a344c08",
+        "expires_at": "2027-02-08T21:08:31Z"
+      },
+      {
+        "id": 16456664596,
+        "name": "reader-RSWP,REWI,UPST,CATR-1",
+        "digest": "sha256:7200c1a79dcaa9439d4115af69c7d20cb2a9982f727873370a848e9e6951d6c4",
+        "expires_at": "2027-02-08T21:10:12Z"
+      },
+      {
+        "id": 16456369786,
+        "name": "reader-SS06-1",
+        "digest": "sha256:cea67a04e1212d80a2aa4b316b06049fd3d944a2242737cec3e0def43f07c4b9",
+        "expires_at": "2027-02-08T21:06:19Z"
+      },
+      {
+        "id": 16455853340,
+        "name": "reader-VC33,TEQU,VALV,VOIS-1",
+        "digest": "sha256:77107ccf7fd34adb660d8909ce1798b34661b3a6c016de40539154559cc55d66",
+        "expires_at": "2027-02-08T21:08:46Z"
+      },
+      {
+        "id": 16455473418,
+        "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
+        "digest": "sha256:80310f8623d3f4b34cf9c72d6a40fe5069c303021cba1af8328948eb662c3e04",
+        "expires_at": "2027-02-08T21:07:53Z"
+      },
+      {
+        "id": 16455363296,
+        "name": "reader-SS08-1",
+        "digest": "sha256:53cffda0292e3810e99ca1ef08339c32e3b0d6d01a6e2167d350b981aed4f97e",
+        "expires_at": "2027-02-08T21:06:38Z"
+      },
+      {
+        "id": 16455353286,
+        "name": "reader-SC25-1",
+        "digest": "sha256:4f270060e102a6495dd6a1258047e05b2e8379f9848e4865442c6f8b4cb2083c",
+        "expires_at": "2027-02-08T21:06:15Z"
+      },
+      {
+        "id": 16455214606,
+        "name": "reader-SS09-1",
+        "digest": "sha256:94e5dc17075585581fa77243d4ab127aa2154cf02619da0d47ca2fa8c6b05afe",
+        "expires_at": "2027-02-08T21:12:57Z"
+      },
+      {
+        "id": 16455154268,
+        "name": "reader-WA30-1",
+        "digest": "sha256:6818d284e5140aa7109d0891e47d4c779592bd8b57f3b547d7262a41278c580f",
+        "expires_at": "2027-02-08T21:10:19Z"
+      },
+      {
+        "id": 16455078937,
+        "name": "reader-SS07-1",
+        "digest": "sha256:8df00fce3aecaaf09b1c37809ab29552ca1f03e9a5a06b155a8887cebee890a0",
+        "expires_at": "2027-02-08T21:10:40Z"
+      },
+      {
+        "id": 16454983785,
+        "name": "reader-REGN,DC22-1",
+        "digest": "sha256:40ca0f48434c6d1967b9b6de3e75b99cd25758b4fbac3b9a50c6b5821d7c4f9a",
+        "expires_at": "2027-02-08T21:09:34Z"
+      },
+      {
+        "id": 16454969090,
+        "name": "reader-SS05-1",
+        "digest": "sha256:2347a005ea0166b91f6fe6d685b3133092a8b7a9d549c4ba0f84c0cceae4acbe",
+        "expires_at": "2027-02-08T21:07:16Z"
+      },
+      {
+        "id": 16454739453,
+        "name": "reader-LP85-1",
+        "digest": "sha256:fd1749988d5c61725fc02501b22e87a5ad4562ad31c8bff313b38eb7d82c2955",
+        "expires_at": "2027-02-08T21:04:31Z"
+      }
+    ],
+    "renderArtifacts": [
+      {
+        "id": 16457635655,
+        "name": "verified-relay-1",
+        "digest": "sha256:5caebfd19e991a5f6806aa8b22c55a179ad54f526440ae030f1fb318f3bf7d29",
+        "expires_at": "2027-02-08T21:17:12Z"
+      },
+      {
+        "id": 16457218120,
+        "name": "verified-turns-1",
+        "digest": "sha256:850a4a7860df6e737ca0eb86892b11ee3efd6fcfa0221dd84609622f3c64709f",
+        "expires_at": "2027-02-08T21:19:11Z"
+      },
+      {
+        "id": 16455564565,
+        "name": "verified-route-1",
+        "digest": "sha256:29f79fd7d371018b16c23e8f19ee93e25b3ba2abb586b606bfffad0a240951d3",
+        "expires_at": "2027-02-08T21:15:11Z"
+      },
+      {
+        "id": 16455484735,
+        "name": "verified-probes-1",
+        "digest": "sha256:8d5098c6958bd93163991fcd00d56c695e3c3a55cb27bd86ee2162137ab4c936",
+        "expires_at": "2027-02-08T21:16:30Z"
+      },
+      {
+        "id": 16455249195,
+        "name": "verified-contacts-1",
+        "digest": "sha256:9e6ba8b9b8f2f55f168b2e30e6c69492fb25c5cf0bf1e9ddfa09a1b26c9ae0d4",
+        "expires_at": "2027-02-08T21:14:29Z"
+      }
+    ],
+    "results": {
+      "games": 21,
+      "levels": 134,
+      "actions": 3889,
+      "controls": 11,
+      "controlLevels": 79,
+      "controlActions": 3628,
+      "confirmed": 326,
+      "shared": 33,
+      "white": 4421,
+      "otherGames": [
+        "UPST",
+        "CATR",
+        "REGN",
+        "DC22",
+        "SS01",
+        "SS05",
+        "WA30",
+        "LS19",
+        "LP85",
+        "SC25",
+        "SS07"
+      ],
+      "comparison": {
+        "texts": [],
+        "color": [],
+        "proof": [],
+        "signature": [],
+        "counts": [],
+        "same": 771
+      },
+      "reprojection": [
+        326,
+        0,
+        31
+      ],
+      "differences": [],
+      "rechecked": 29,
+      "reprojectionDescription": "Les textes des 29 parcours sont également identiques."
+    },
+    "totals": {
+      "sampleActions": 226,
+      "sampleLevels": 61,
+      "levels": 134,
+      "actions": 3889,
+      "generated": [
+        3889,
+        2665,
+        3889
+      ],
+      "admitted": [
+        88,
+        73,
+        142
+      ],
+      "renewed": [
+        25,
+        7,
+        13
+      ],
+      "delta": [
+        63,
+        66,
+        129
+      ],
+      "reviewWhite": [
+        190,
+        197,
+        193
+      ],
+      "white": [
+        1629,
+        1636,
+        1156
+      ],
+      "orange": [
+        2260,
+        2253,
+        2733
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "discrepancies": 0,
+      "canvases": 11790,
+      "links": 36015,
+      "pixelMatches": 672,
+      "linksFollowed": 226
+    },
+    "details": "synchronisation-finale.json",
+    "next": "SS08 L6 A336. Comparer l’image 3 et le retour complet à la prévision des deux supports. Identifier le premier choix qui la révise. Puis LS20 A295 et A347, RSWP A62, A64, A66 et A109."
+  },
+  "priorToMerge": {
     "phase": "verified-panel-before-main-sync",
     "date": "2026-12-10",
     "branch": "codex/sic-clarity-lot-5",
@@ -245,7 +494,7 @@
     "nextMain": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
     "nextStep": "Check merge 7baa1590 from level 1 and compare the regenerated catalogue and rendered fields."
   },
-  "previous": {
+  "original": {
     "source": "7674863dd105f5b281389df3561dfa579904c443",
     "run": 48631086560,
     "artifacts": [
@@ -378,8 +627,8 @@
       },
       "progress": "A61–66 préparent le tour, A67 donne les trois opérations et distingue les motifs des récepteurs. A68 prépare déjà le prochain transfert. A109 règle le panneau 3. A110 sépare la disponibilité avant Space, les salles vides à l’image 2, les clignotements aux images 18 et 20 et l’arrêt aux images 21–28.",
       "hold": "A67 Check accumule les conjonctions. A62, A64, A66 et A109 Observed perdent le lien entre le réglage et son emploi.",
-      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
-      "nativeRun": 48635255005,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         3,
         8,
@@ -509,7 +758,9 @@
         "pixelMatches": 30,
         "linksFollowed": 10,
         "publicHash": "5a44523dbaf595414b430bc0f6eeb56c706fffe12811106baa13c8f8103ac0af"
-      }
+      },
+      "editorialNative": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "editorialRun": 48635255005
     },
     {
       "game": "REWI",
@@ -557,8 +808,8 @@
       },
       "progress": "A1–3 et A27–31 montrent la vue mobile et le témoin fixe. A30 trouve une seule fenêtre parmi 1 749. A31 place le coin à (8, 6), le clic à (12, 10) et constate le passage de cinq à six niveaux terminés.",
       "hold": "Le Why de navigation et le Check de recherche restent en orange quand ils perdent le départage et l’hypothèse d’un déplacement sans effet. A31 cite bien A27 et A30 dans la preuve du choix.",
-      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
-      "nativeRun": 48635255005,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         3,
         5,
@@ -687,7 +938,9 @@
         "pixelMatches": 22,
         "linksFollowed": 8,
         "publicHash": "3e8abdc8f85cb3bd7821249cd3597e79855947c1fa7a3a077ed22da441b6bf34"
-      }
+      },
+      "editorialNative": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "editorialRun": 48635255005
     },
     {
       "game": "LS20",
@@ -735,8 +988,8 @@
       },
       "progress": "A8 distingue la pièce du motif qui tourne. A295 permet de repérer la sortie rouge. A345 établit la couleur. A346 conditionne les deux contacts à la répétition de la rotation, situe la recharge et sépare les vingt gestes prévus du premier pas. A392 prépare l’arrivée. A393 mesure la position et les huit unités restantes.",
       "hold": "A295 Observed emploie l’entrée du transfert comme origine du mouvement et perd le lien réutilisable. A347 Why peut faire croire à un rapprochement géométrique immédiat.",
-      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
-      "nativeRun": 48635255005,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         15,
         45,
@@ -865,7 +1118,9 @@
         "pixelMatches": 21,
         "linksFollowed": 7,
         "publicHash": "25419c7f30ad3554958362fdf98be4211d14b8aa84d93fae39a7443c20ebd05e"
-      }
+      },
+      "editorialNative": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "editorialRun": 48635255005
     },
     {
       "game": "SS06",
@@ -913,8 +1168,8 @@
       },
       "progress": "A103 prépare la projection. A104 déplace la marque sans déplacer les pièces. A105 montre la pièce orange à sa destination à l’image 3 et la rouge fixe. A405 part de la colonne 13 et atteint la colonne 14, ligne 16, avant la clôture du niveau 8.",
       "hold": "Le déplacement du réflecteur dans Check n’a pas de constat distinct à A103. Le résultat limite sa portée aux deux pièces.",
-      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
-      "nativeRun": 48635255005,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         36,
         41,
@@ -1041,7 +1296,9 @@
         "pixelMatches": 12,
         "linksFollowed": 4,
         "publicHash": "b4fc074d72459ddaa3d41de3b26fb48b557975ad7603eb16e7350319e3d1b8cf"
-      }
+      },
+      "editorialNative": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "editorialRun": 48635255005
     },
     {
       "game": "SS09",
@@ -1089,8 +1346,8 @@
       },
       "progress": "A448 sépare partenaire mobile et appui. A449 décrit la marque et le pixel (48, 9) sans annoncer le départ. A450 donne l’arrivée de la pièce orange à l’image 3. Le contrôle interroge le maintien du passage.",
       "hold": "Le changement de position ne prouve pas à lui seul que le support a disparu. La mesure immédiate provient de l’image 3, l’inscription dans la trace a lieu à A465.",
-      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
-      "nativeRun": 48635255005,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         133,
         35,
@@ -1215,7 +1472,9 @@
         "pixelMatches": 9,
         "linksFollowed": 3,
         "publicHash": "2cb67d43c328fea006ce6f493873abf017338b4aa0ecc57f715e82013115ccf3"
-      }
+      },
+      "editorialNative": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "editorialRun": 48635255005
     },
     {
       "game": "SS08",
@@ -1263,8 +1522,8 @@
       },
       "progress": "A334 maintient l’appui. A335 prépare Up par la sélection de la pièce violette. A336 teste séparément le déplacement et les deux supports.",
       "hold": "A336 Observed se limite à 24 pixels. Le contrôle natif ne confirme pas la prédiction. Aucune conclusion favorable sur les deux supports.",
-      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
-      "nativeRun": 48635255005,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         42,
         51,
@@ -1389,7 +1648,9 @@
         "pixelMatches": 9,
         "linksFollowed": 3,
         "publicHash": "847f2438a5eb685e458733958a8845571e957ef7abaf6fee4dff9c7a5ee87c82"
-      }
+      },
+      "editorialNative": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "editorialRun": 48635255005
     },
     {
       "game": "GMAP",
@@ -1443,8 +1704,8 @@
       },
       "progress": "A13–15 situent les deux pièces restées en place à (32, 22) et (38, 34). L’immobilité concerne uniquement ces témoins.",
       "hold": "A16 ne résout pas la correspondance. Les Why perdent les essais déjà faits et les Check répètent les positions.",
-      "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
-      "nativeRun": 48641814209,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         5,
         7,
@@ -1568,7 +1829,9 @@
         "pixelMatches": 12,
         "linksFollowed": 4,
         "publicHash": "1d92cf2991b70dba6547d7a6c610dcffb507e6d7e8865a6e4d4ab4068d44bb0c"
-      }
+      },
+      "editorialNative": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "editorialRun": 48641814209
     },
     {
       "game": "TRIA",
@@ -1622,8 +1885,8 @@
       },
       "progress": "A1 vérifie la couleur à (28, 20) et distingue les deux couleurs observées du remplissage noir prévu. Le reste du motif est stable.",
       "hold": "A13–15, le nombre de pixels modifiés ne suffit pas à décrire le remplissage. Aucun Check composé en A14.",
-      "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
-      "nativeRun": 48641814209,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         15,
         14,
@@ -1747,7 +2010,9 @@
         "pixelMatches": 12,
         "linksFollowed": 4,
         "publicHash": "99495b142b0f5132e30ad6de76cea4ecf54eda751eb823d02de97ef92e0c6e85"
-      }
+      },
+      "editorialNative": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "editorialRun": 48641814209
     },
     {
       "game": "ONDE",
@@ -1801,8 +2066,8 @@
       },
       "progress": "A1 et A2 situent les décalages opposés d’une colonne. A8–9 montrent les deux jauges de part et d’autre de la cible. Pour les 37 champs déjà qualifiés d’A24 à A44, la comparaison avec le texte relu à 72ce3f1f n’a trouvé que le remplacement des fractions impossibles par la mesure et sa cible. A43 conserve la condition sur l’effet du bouton de gauche.",
       "hold": "L’écart de hauteur ne détermine pas à lui seul la prochaine commande. Le Why d’essai doit aussi expliquer le choix du motif et du sens.",
-      "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
-      "nativeRun": 48641814209,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         7,
         16,
@@ -1949,7 +2214,9 @@
         "pixelMatches": 66,
         "linksFollowed": 22,
         "publicHash": "6e2b36766a23a75e8502ddb43c018bbadb539e5cd0fcf433a643f10a52a2dc25"
-      }
+      },
+      "editorialNative": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "editorialRun": 48641814209
     },
     {
       "game": "DICO",
@@ -1997,8 +2264,8 @@
       },
       "progress": "Les témoins A1–4 et A28–30 distinguent le groupe visible, la zone de réponse initiale et le nombre de candidats gardés. A29 conserve les 64 hypothèses malgré le changement de groupe. A71 explicite le test.",
       "hold": "A71 Why perd l’ordre ligne-colonne. Son Observed rend moins bien l’effet de la soumission. Les premières commandes sont encore longues.",
-      "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
-      "nativeRun": 48641814209,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         5,
         6,
@@ -2128,7 +2395,9 @@
         "pixelMatches": 24,
         "linksFollowed": 8,
         "publicHash": "832ab29978735bb73b2e51cdd2703ab0918d5ff83d8d697ad5bd59dfa9db9a58"
-      }
+      },
+      "editorialNative": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "editorialRun": 48641814209
     },
     {
       "game": "CASC",
@@ -2182,8 +2451,8 @@
       },
       "progress": "A3 garde le curseur sur la garde et laisse son effet ouvert. La provenance du résultat est décisive pour les commandes d’un préfixe.",
       "hold": "A2, A67 et A68, le motif déplacé ne nomme pas le curseur. A67–68 n’ont ni nouveau Check ni recadrage convaincant.",
-      "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
-      "nativeRun": 48641814209,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         6,
         14,
@@ -2308,7 +2577,9 @@
         "pixelMatches": 8,
         "linksFollowed": 4,
         "publicHash": "ada151cffc4a23a003414b00fd7dc8c6c6a3785101d8eb667f23296dbb2b9c35"
-      }
+      },
+      "editorialNative": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "editorialRun": 48641814209
     },
     {
       "game": "GRAV",
@@ -2362,8 +2633,8 @@
       },
       "progress": "Les essais A1, A3 et A21 permettent de vérifier quand les commandes de direction deviennent pertinentes. A66 fournit le contrôle final.",
       "hold": "Le déplacement générique perd la forme rouge et les deux contacts antérieurs. A21 reste sans Check composé.",
-      "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
-      "nativeRun": 48641814209,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         11,
         32,
@@ -2489,7 +2760,9 @@
         "pixelMatches": 12,
         "linksFollowed": 4,
         "publicHash": "3b8efed77c6008480bbf52204bc1ac8937f54e4c8ecf787f879f9949821bb7f1"
-      }
+      },
+      "editorialNative": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "editorialRun": 48641814209
     },
     {
       "game": "KATA",
@@ -2543,8 +2816,8 @@
       },
       "progress": "A1 et A102 conservent la distinction entre sélection et rotation. Le test impose les deux observations pour réutiliser un effet.",
       "hold": "En A6, A22, A50 et A143, un constat disponible plus tard ne justifie pas une description détaillée au retour immédiat.",
-      "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
-      "nativeRun": 48641814209,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         8,
         11,
@@ -2674,7 +2947,9 @@
         "pixelMatches": 18,
         "linksFollowed": 6,
         "publicHash": "cd5e69e9614569d226cf3e38cd984970cc7d22e05201ddfb5ec66252338a2995"
-      }
+      },
+      "editorialNative": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "editorialRun": 48641814209
     },
     {
       "game": "TRCP",
@@ -2728,8 +3003,8 @@
       },
       "progress": "A1–54 couvrent les deux premiers niveaux. Pour les 48 ouvertures intermédiaires, la case suivante est repérée au centre et le nombre restant concorde avec le trajet. A6, A18, A24, A32, A43 et A54 terminent une connexion. La couleur mesurée et les sorties déjà remplies restent distinctes. Les mélanges d’A72 et A131 différencient désormais bleu clair, vert clair et cyan.",
       "hold": "Les Why d’A145, A148 et A216 restent longs et répètent plusieurs fois la destination des deux sorties. Il reste aussi à raccourcir la comparaison de couleur dominante.",
-      "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
-      "nativeRun": 48641814209,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         24,
         30,
@@ -2931,7 +3206,9 @@
         "pixelMatches": 231,
         "linksFollowed": 77,
         "publicHash": "be62268001f311c07169f0bb39b8f5e5d60c3ea3c8337feea4d04b4bd757589b"
-      }
+      },
+      "editorialNative": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "editorialRun": 48641814209
     },
     {
       "game": "MOTO",
@@ -2985,8 +3262,8 @@
       },
       "progress": "A3, A7, A9 et A14 distinguent la pose de la prochaine sélection. Les 171 champs du jeu sont contrôlés dans le panneau.",
       "hold": "La couverture complète en blanc ne constitue pas une note de 5 sur 5.",
-      "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
-      "nativeRun": 48641814209,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         6,
         7,
@@ -3112,7 +3389,9 @@
         "pixelMatches": 12,
         "linksFollowed": 4,
         "publicHash": "39c929ab3f84a06a76f1631234bccd6f0cb0f65291086e695eb664c5406d839b"
-      }
+      },
+      "editorialNative": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "editorialRun": 48641814209
     },
     {
       "game": "GLOB",
@@ -3166,8 +3445,8 @@
       },
       "progress": "A13 relie le trait vert à la sélection sans conclure sur une sélection invisible. A19, A37, A39 et A61 comparent la taille et précisent les cinq ou six couleurs. A59 rétablit la disposition. A60 et A61 distinguent le clic du test antérieur de Space. A69 puis A70 séparent le rétablissement des essais immobiles. Aux deux victoires, l’image et les deux déplacements sont nommés sans attribuer la cause du gain.",
       "hold": "A13 Observed perd l’intérêt du test de mouvement. A69 Check décrit moins clairement un changement fugitif. A72 et A73 Observed répètent l’immobilité.",
-      "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
-      "nativeRun": 48641814209,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         4,
         2,
@@ -3306,7 +3585,9 @@
         "pixelMatches": 54,
         "linksFollowed": 18,
         "publicHash": "9be9ecb638856bc942981093664f9deb70fea159e2338e9a5057b80bc3f6bace"
-      }
+      },
+      "editorialNative": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "editorialRun": 48641814209
     },
     {
       "game": "VC33",
@@ -3361,8 +3642,8 @@
       },
       "progress": "A26–27, A55, A92 et A190 nomment le transfert avant la clôture du niveau. Les contrôles A1 et A155 gardent leur portée antérieure.",
       "hold": "Seuls les cinq retours localisés disposent ici d’une nouvelle admission. La publication tardive ne suffit pas pour les autres.",
-      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
-      "nativeRun": 48635255005,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         5,
         9,
@@ -3494,7 +3775,9 @@
         "pixelMatches": 21,
         "linksFollowed": 7,
         "publicHash": "730bd8ecdddbd67939e67d93f8e6ef39d1e88243b25509d78fe7ce1234e29641"
-      }
+      },
+      "editorialNative": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "editorialRun": 48635255005
     },
     {
       "game": "TEQU",
@@ -3548,8 +3831,8 @@
       },
       "progress": "A27–28 et A50–51 réutilisent la mesure antérieure. A28 montre une arrivée en x=60 au lieu de la position visée en x=44. A51 distingue la pièce restée en place.",
       "hold": "Une indication de destination ne vaut pas constat. Conserver le contrôle négatif d’A28.",
-      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
-      "nativeRun": 48635255005,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         8,
         18,
@@ -3682,7 +3965,9 @@
         "pixelMatches": 27,
         "linksFollowed": 9,
         "publicHash": "c52b2ee412120b00b0e5365ac00d855cbcdf5af65073e0ebebe86906622172f8"
-      }
+      },
+      "editorialNative": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "editorialRun": 48635255005
     },
     {
       "game": "TR87",
@@ -3736,8 +4021,8 @@
       },
       "progress": "A1–4, A161, A163, A165 et A166 conservent les Why vérifiés et localisent les deux pièces à mesurer. A27–30 interrogent puis constatent l’immobilité du couple, sans l’étendre à tout le plateau.",
       "hold": "A27–30 Why n’explique pas suffisamment la succession des essais immobiles. Les autres résultats génériques restent réservés.",
-      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
-      "nativeRun": 48635255005,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         26,
         37,
@@ -3871,7 +4156,9 @@
         "pixelMatches": 36,
         "linksFollowed": 12,
         "publicHash": "24d4b172d6bea109ffd2671ba48dadc09f918226236fcfc0dcbe9b379ebedf7d"
-      }
+      },
+      "editorialNative": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "editorialRun": 48635255005
     },
     {
       "game": "VALV",
@@ -3926,8 +4213,8 @@
       },
       "progress": "A4, A25–26 et A48 gardent la séparation entre la réception et la baisse de stock, avec les images 6 et 7.",
       "hold": "Aucun gain éditorial établi sur ces témoins déjà qualifiés.",
-      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
-      "nativeRun": 48635255005,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         10,
         8,
@@ -4053,7 +4340,9 @@
         "pixelMatches": 12,
         "linksFollowed": 4,
         "publicHash": "f7bdc8cc31d4b3d863ec1e265b5aff1776ceefd14df46cc550f7aaad57babbe1"
-      }
+      },
+      "editorialNative": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "editorialRun": 48635255005
     },
     {
       "game": "VOIS",
@@ -4108,8 +4397,8 @@
       },
       "progress": "A181 et A185 situent la nouvelle sélection, gardent neuf pièces fixes et présentent Right ou Up comme un essai possible.",
       "hold": "Les inscriptions dans la trace du préfixe arrivent à A182 puis à A196. Seules les mesures immédiatement disponibles justifient les deux résultats.",
-      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
-      "nativeRun": 48635255005,
+      "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "nativeRun": 48645959230,
       "levelActions": [
         14,
         18,
@@ -4240,7 +4529,9 @@
         "pixelMatches": 24,
         "linksFollowed": 8,
         "publicHash": "382dead413f1c346b4792252efe6df5f5e5b35cce37cb04ac2f9b6b1a3699d93"
-      }
+      },
+      "editorialNative": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "editorialRun": 48635255005
     }
   ],
   "controls": [
@@ -4514,6 +4805,153 @@
     },
     {
       "current": {
+        "game": "SS01",
+        "levels": 8,
+        "actions": 444,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          444,
+          316,
+          444
+        ],
+        "white": [
+          6,
+          8,
+          8
+        ],
+        "orange": [
+          438,
+          436,
+          436
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "5c4deab69a609043eb97566bae15ee80b1c05186579341a8ec2a2df8e8023654"
+      },
+      "baseline": null,
+      "browser": [
+        "SS01",
+        444,
+        444,
+        0,
+        [],
+        1292,
+        2411
+      ]
+    },
+    {
+      "current": {
+        "game": "SS05",
+        "levels": 8,
+        "actions": 393,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          393,
+          287,
+          393
+        ],
+        "white": [
+          3,
+          3,
+          3
+        ],
+        "orange": [
+          390,
+          390,
+          390
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "40d65e3f528ea17f8380a64f1884d479127bfcd6f8cba274c172b8feb4de8df7"
+      },
+      "baseline": null,
+      "browser": [
+        "SS05",
+        393,
+        393,
+        0,
+        [],
+        1179,
+        4030
+      ]
+    },
+    {
+      "current": {
+        "game": "WA30",
+        "levels": 9,
+        "actions": 613,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          613,
+          610,
+          613
+        ],
+        "white": [
+          517,
+          592,
+          0
+        ],
+        "orange": [
+          96,
+          21,
+          613
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "77fbd17cb6386cc452c50233578576c42789ad235692d0f8f68b1242b067dee8"
+      },
+      "baseline": {
+        "game": "WA30",
+        "levels": 9,
+        "actions": 613,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          613,
+          610,
+          613
+        ],
+        "white": [
+          517,
+          592,
+          0
+        ],
+        "orange": [
+          96,
+          21,
+          613
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "77fbd17cb6386cc452c50233578576c42789ad235692d0f8f68b1242b067dee8"
+      },
+      "browser": [
+        "WA30",
+        613,
+        613,
+        0,
+        [],
+        1833,
+        7582
+      ]
+    },
+    {
+      "current": {
         "game": "LS19",
         "levels": 8,
         "actions": 332,
@@ -4621,6 +5059,46 @@
     },
     {
       "current": {
+        "game": "SC25",
+        "levels": 6,
+        "actions": 153,
+        "checks": true,
+        "failed": [],
+        "generated": [
+          153,
+          151,
+          153
+        ],
+        "white": [
+          151,
+          151,
+          0
+        ],
+        "orange": [
+          2,
+          2,
+          153
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "public": "3f77b206ea16b1256e9716902f55050a05588b68ea6505b8e241afeb6cd3121b"
+      },
+      "baseline": null,
+      "browser": [
+        "SC25",
+        153,
+        153,
+        0,
+        [],
+        483,
+        1944
+      ]
+    },
+    {
+      "current": {
         "game": "SS07",
         "levels": 8,
         "actions": 549,
@@ -4684,73 +5162,6 @@
         [],
         1647,
         7053
-      ]
-    },
-    {
-      "current": {
-        "game": "WA30",
-        "levels": 9,
-        "actions": 613,
-        "checks": true,
-        "failed": [],
-        "generated": [
-          613,
-          610,
-          613
-        ],
-        "white": [
-          517,
-          592,
-          0
-        ],
-        "orange": [
-          96,
-          21,
-          613
-        ],
-        "absent": [
-          0,
-          0,
-          0
-        ],
-        "public": "77fbd17cb6386cc452c50233578576c42789ad235692d0f8f68b1242b067dee8"
-      },
-      "baseline": {
-        "game": "WA30",
-        "levels": 9,
-        "actions": 613,
-        "checks": true,
-        "failed": [],
-        "generated": [
-          613,
-          610,
-          613
-        ],
-        "white": [
-          517,
-          592,
-          0
-        ],
-        "orange": [
-          96,
-          21,
-          613
-        ],
-        "absent": [
-          0,
-          0,
-          0
-        ],
-        "public": "77fbd17cb6386cc452c50233578576c42789ad235692d0f8f68b1242b067dee8"
-      },
-      "browser": [
-        "WA30",
-        613,
-        613,
-        0,
-        [],
-        1833,
-        7582
       ]
     }
   ]

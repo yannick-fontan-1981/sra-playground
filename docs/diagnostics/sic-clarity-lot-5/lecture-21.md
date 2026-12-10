@@ -1,39 +1,55 @@
-# Lot 5 · rendu de référence avant la PR 320
+# Lot 5 · bilan après la fusion de main
 
-Le panneau affiche **4421 champs blancs sur 11667** (37,89 %), 7246 orange et 0 absents. La référence synchronisée en affichait 4 163 en blanc (35,68 %). Le gain net de **258 champs** représente 3,44 % des 7 504 phrases orange du départ. Les signatures renouvelées ne gonflent pas ce gain.
+Le lot a remplacé **258 des 7 504 phrases préécrites** du départ, soit 3,44 %. Les renouvellements de signatures sont exclus du gain net.
 
 Les trois nombres par cellule suivent **Why / Check / Observed**. Une phrase produite peut rester en attente. La colonne des admissibles ne concerne que les actions relues pendant cette campagne. Elle inclut les formulations déjà qualifiées et conservées. Le registre des décisions de la campagne distingue les nouvelles qualifications et les renouvellements. Les blancs et les orange portent sur le jeu entier, mesurés sur toutes les pages du panneau.
+
+## Sources et vérifications
+
+**4 421 blancs, 7 246 orange, aucun absent** sur 11 667 champs. La campagne remplace 258 phrases préécrites, soit 63 Why, 66 Check et 129 Observed. Le blanc passe de 35,68 % à 37,89 %. Le registre confirme aussi 45 reconductions dans le lot et 23 Check de SS07. Les notes portent sur 226 décisions de 61 niveaux. Sur ces 678 champs, 580 sont blancs. Les autres gestes restent à relire dans leur contexte.
+
+**Synchronisation** — La branche `codex/sic-clarity-lot-5` contient `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` (PR 320) sans retard. La fusion `7baa1590` puis la restauration `79486372` conservent les travaux des deux parents. Le registre qualifié et le panneau sont vérifiés sur `d368b727`. Le générateur commun a été contrôlé sur `da9e5805`. Les commits suivants ne portent que sur les documents. Aucune fusion du lot vers main. Aucune publication du site. La version v382 citée au départ ne représente pas cette branche.
+
+**Vérifications** — Les [parcours natifs](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) reprennent depuis L1 sur `79486372`, un worker par groupe. Les 21 jeux couvrent 134 niveaux et 3 889 actions. Les 11 témoins ajoutent 79 niveaux et 3 628 gestes. Les reçus concordent avec F pour les actions, les effets et les préfixes, dans les budgets. La comparaison publique supplémentaire avec les archives de départ porte sur les 21 jeux et les sept témoins communs à ces archives. Le [contrôle final du panneau](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48648455906) réutilise ces mêmes reçus après la mise à jour de deux signatures, avec 758 tests, le typage et la continuité des 175 entrées archivées. Les [147 tests ciblés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959206) et le rejeu de GLOB, CATR, REGN et DC22 passent également.
+
+**Échec initial du contrôle de couleur** — Le premier rendu de SS01 A37 avait deux signatures invalidées. Le fait `gesture` figure désormais dans le choix de contrôle de la position indiquée. Retirer ce seul fait pour la comparaison restitue exactement les trois empreintes précédentes. L’activation utilise le choix complet. Le Why reste orange. Les Check et Observed retrouvent le blanc. Les 33 champs des onze témoins de SS01 et SS05 respectent la PR 320. Les deux signatures renouvelées sont hors lot et hors gain net.
+
+**Comparaison avant et après** — La [régénération du registre](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48648829205) contrôle les 326 décisions et les 31 champs blancs de la PR 320. Les 29 parcours comparables conservent leurs couleurs. Les phrases affichées n’ont pas changé pendant la synchronisation. Chromium a vérifié les textes et les styles des 11 667 champs du lot, les 672 images de l’échantillon pixel par pixel et 226 liens effectivement suivis. Le contrôle ouvre le panneau de production en chargeant les reçus conservés. Il ne constitue pas une publication du site ni une campagne neuve des 109 jeux.
+
+**Prochaine action** — SS08 L6 A336. Comparer l’image 3 et le retour complet à la prévision des deux supports. Identifier le premier choix qui la révise. Puis LS20 A295 et A347, RSWP A62, A64, A66 et A109. [Comparaison des textes](reader-field-review.json) · [Décisions signées](reader-admissions.json) · [Contrôle de fusion](synchronisation-finale.json).
+
+Les quinze groupes de la source fusionnée totalisent environ 3115 s de rejeu natif. Le pic mesuré atteint 10 groupes en même temps. Du premier démarrage de groupe au dernier contrôle natif, 843 s se sont écoulées. Jusqu’au dernier contrôle, comparaison de données comprise, le temps mural est de 1239 s. Le début d’un rejeu suit le dernier message de préparation Python et sa fin précède le début de l’étape suivante. La file initiale et les essais sur les arbres antérieurs sont exclus. Le registre des durées conserve les fenêtres de mesure.
 
 ## Revue humaine et rendu intégral
 
 | Jeu | Note initiale → extrait actuel / 5 | Revue initiale | Niv. / actions relus | Niv. / actions joués | Produits | Admis sur extrait | Activés dans la campagne | Blancs mesurés | Orange | Absents | % blanc | Gain net | % orange remplacé | Source native |
 |---|---|---|---:|---:|---|---|---|---|---:|---:|---:|---:|---:|---|
-| RSWP | 1,5 → 3,7 | extrait F | 1 / 10 | 6 / 110 | 110/80/110 | 10/9/6 | 10/9/6 | 10/9/6 = 25 | 305 | 0 | 7,58 % | 25 | 7,58 % | [2f0d331c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) |
-| REWI | 2,0 → 3,6 | extrait F | 2 / 8 | 6 / 31 | 31/31/31 | 2/2/8 | 2/2/8 | 2/2/8 = 12 | 81 | 0 | 12,90 % | 12 | 12,90 % | [2f0d331c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) |
-| LS20 | 2,2 → 3,9 | extrait F | 2 / 7 | 7 / 393 | 393/57/393 | 6/7/6 | 6/7/6 | 6/7/6 = 19 | 1160 | 0 | 1,61 % | 19 | 1,61 % | [2f0d331c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) |
-| SS06 | 2,2 → 4,0 | extrait F | 2 / 4 | 8 / 405 | 405/208/405 | 4/4/4 | 4/4/4 | 4/4/4 = 12 | 1203 | 0 | 0,99 % | 12 | 0,99 % | [2f0d331c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) |
-| SS09 | 2,4 → 3,9 | extrait F | 1 / 3 | 8 / 739 | 739/305/739 | 3/3/3 | 3/3/3 | 3/3/3 = 9 | 2208 | 0 | 0,41 % | 9 | 0,41 % | [2f0d331c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) |
-| SS08 | 2,7 → 3,5 | extrait F | 1 / 3 | 8 / 463 | 463/248/463 | 3/3/2 | 3/3/2 | 3/3/2 = 8 | 1381 | 0 | 0,58 % | 8 | 0,58 % | [2f0d331c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) |
-| GMAP | 2,9 → 3,2 | intégrale | 1 / 4 | 6 / 69 | 69/69/69 | 0/0/3 | 0/0/3 | 60/60/63 = 183 | 24 | 0 | 88,41 % | 3 | 11,11 % | [a71b81cf](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) |
-| TRIA | 3,0 → 3,2 | intégrale | 1 / 4 | 6 / 119 | 119/118/119 | 0/1/1 | 0/1/1 | 104/105/105 = 314 | 43 | 0 | 87,96 % | 2 | 4,44 % | [a71b81cf](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) |
-| ONDE | 3,4 → 3,9 | intégrale | 6 / 22 | 6 / 44 | 44/44/44 | 18/18/22 | 17/7/18 | 32/32/34 = 98 | 34 | 0 | 74,24 % | 5 | 12,82 % | [a71b81cf](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) |
-| DICO | 3,5 → 3,8 | extrait F | 3 / 8 | 6 / 71 | 71/71/71 | 3/3/7 | 3/3/7 | 3/3/7 = 13 | 200 | 0 | 6,10 % | 13 | 6,10 % | [a71b81cf](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) |
-| CASC | 3,7 → 3,7 | intégrale | 2 / 4 | 6 / 95 | 95/93/95 | 2/2/1 | 0/0/0 | 93/93/92 = 278 | 7 | 0 | 97,54 % | 0 | 0,00 % | [a71b81cf](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) |
-| GRAV | 3,7 → 3,7 | intégrale | 3 / 4 | 6 / 80 | 80/71/80 | 1/1/0 | 0/0/0 | 58/58/38 = 154 | 86 | 0 | 64,17 % | 0 | 0,00 % | [a71b81cf](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) |
-| KATA | 3,8 → 3,8 | intégrale | 5 / 6 | 6 / 144 | 144/144/144 | 6/6/2 | 0/0/0 | 144/144/52 = 340 | 92 | 0 | 78,70 % | 0 | 0,00 % | [a71b81cf](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) |
-| TRCP | 3,8 → 4,1 | intégrale | 6 / 77 | 6 / 240 | 240/240/240 | 74/77/77 | 14/5/56 | 237/240/240 = 717 | 3 | 0 | 99,58 % | 75 | 96,15 % | [a71b81cf](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) |
-| MOTO | 3,9 → 3,9 | intégrale | 3 / 4 | 6 / 57 | 57/57/57 | 4/4/4 | 0/0/0 | 57/57/57 = 171 | 0 | 0 | 100,00 % | 0 | — | [a71b81cf](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) |
-| GLOB | 3,9 → 4,2 | intégrale | 2 / 18 | 6 / 79 | 79/79/79 | 18/17/15 | 14/13/13 | 67/66/64 = 197 | 40 | 0 | 83,12 % | 40 | 50,00 % | [a71b81cf](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) |
-| VC33 | 3,9 → 4,0 | intégrale | 5 / 7 | 7 / 192 | 192/192/192 | 7/7/7 | 0/0/5 | 192/192/48 = 432 | 144 | 0 | 75,00 % | 5 | 3,36 % | [2f0d331c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) |
-| TEQU | 4,0 → 4,2 | intégrale | 5 / 9 | 6 / 106 | 106/106/106 | 9/9/9 | 4/4/4 | 106/106/106 = 318 | 0 | 0 | 100,00 % | 12 | 100,00 % | [2f0d331c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) |
-| TR87 | 4,0 → 4,1 | intégrale | 3 / 12 | 6 / 199 | 199/199/199 | 8/12/4 | 8/12/4 | 195/199/96 = 490 | 107 | 0 | 82,08 % | 16 | 13,01 % | [2f0d331c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) |
-| VALV | 4,1 → 4,1 | intégrale | 3 / 4 | 6 / 57 | 57/57/57 | 4/4/4 | 0/0/0 | 57/57/57 = 171 | 0 | 0 | 100,00 % | 0 | — | [2f0d331c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) |
-| VOIS | 4,1 → 4,1 | intégrale | 4 / 8 | 6 / 196 | 196/196/196 | 8/8/8 | 0/0/2 | 196/196/68 = 460 | 128 | 0 | 78,23 % | 2 | 1,54 % | [2f0d331c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) |
-| **Lot** | — | 14 intégrales, 7 extraits F | 61 / 226 | 134 / 3 889 | 3889/2665/3889 | 190/197/193 | 88/73/142 | 1629/1636/1156 = 4421 | 7246 | 0 | 37,89 % | 258 | 3,44 % | [9de51c1d](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48643419924) |
+| RSWP | 1,5 → 3,7 | extrait F | 1 / 10 | 6 / 110 | 110/80/110 | 10/9/6 | 10/9/6 | 10/9/6 = 25 | 305 | 0 | 7,58 % | 25 | 7,58 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| REWI | 2,0 → 3,6 | extrait F | 2 / 8 | 6 / 31 | 31/31/31 | 2/2/8 | 2/2/8 | 2/2/8 = 12 | 81 | 0 | 12,90 % | 12 | 12,90 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| LS20 | 2,2 → 3,9 | extrait F | 2 / 7 | 7 / 393 | 393/57/393 | 6/7/6 | 6/7/6 | 6/7/6 = 19 | 1160 | 0 | 1,61 % | 19 | 1,61 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| SS06 | 2,2 → 4,0 | extrait F | 2 / 4 | 8 / 405 | 405/208/405 | 4/4/4 | 4/4/4 | 4/4/4 = 12 | 1203 | 0 | 0,99 % | 12 | 0,99 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| SS09 | 2,4 → 3,9 | extrait F | 1 / 3 | 8 / 739 | 739/305/739 | 3/3/3 | 3/3/3 | 3/3/3 = 9 | 2208 | 0 | 0,41 % | 9 | 0,41 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| SS08 | 2,7 → 3,5 | extrait F | 1 / 3 | 8 / 463 | 463/248/463 | 3/3/2 | 3/3/2 | 3/3/2 = 8 | 1381 | 0 | 0,58 % | 8 | 0,58 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| GMAP | 2,9 → 3,2 | intégrale | 1 / 4 | 6 / 69 | 69/69/69 | 0/0/3 | 0/0/3 | 60/60/63 = 183 | 24 | 0 | 88,41 % | 3 | 11,11 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| TRIA | 3,0 → 3,2 | intégrale | 1 / 4 | 6 / 119 | 119/118/119 | 0/1/1 | 0/1/1 | 104/105/105 = 314 | 43 | 0 | 87,96 % | 2 | 4,44 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| ONDE | 3,4 → 3,9 | intégrale | 6 / 22 | 6 / 44 | 44/44/44 | 18/18/22 | 17/7/18 | 32/32/34 = 98 | 34 | 0 | 74,24 % | 5 | 12,82 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| DICO | 3,5 → 3,8 | extrait F | 3 / 8 | 6 / 71 | 71/71/71 | 3/3/7 | 3/3/7 | 3/3/7 = 13 | 200 | 0 | 6,10 % | 13 | 6,10 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| CASC | 3,7 → 3,7 | intégrale | 2 / 4 | 6 / 95 | 95/93/95 | 2/2/1 | 0/0/0 | 93/93/92 = 278 | 7 | 0 | 97,54 % | 0 | 0,00 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| GRAV | 3,7 → 3,7 | intégrale | 3 / 4 | 6 / 80 | 80/71/80 | 1/1/0 | 0/0/0 | 58/58/38 = 154 | 86 | 0 | 64,17 % | 0 | 0,00 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| KATA | 3,8 → 3,8 | intégrale | 5 / 6 | 6 / 144 | 144/144/144 | 6/6/2 | 0/0/0 | 144/144/52 = 340 | 92 | 0 | 78,70 % | 0 | 0,00 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| TRCP | 3,8 → 4,1 | intégrale | 6 / 77 | 6 / 240 | 240/240/240 | 74/77/77 | 14/5/56 | 237/240/240 = 717 | 3 | 0 | 99,58 % | 75 | 96,15 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| MOTO | 3,9 → 3,9 | intégrale | 3 / 4 | 6 / 57 | 57/57/57 | 4/4/4 | 0/0/0 | 57/57/57 = 171 | 0 | 0 | 100,00 % | 0 | — | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| GLOB | 3,9 → 4,2 | intégrale | 2 / 18 | 6 / 79 | 79/79/79 | 18/17/15 | 14/13/13 | 67/66/64 = 197 | 40 | 0 | 83,12 % | 40 | 50,00 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| VC33 | 3,9 → 4,0 | intégrale | 5 / 7 | 7 / 192 | 192/192/192 | 7/7/7 | 0/0/5 | 192/192/48 = 432 | 144 | 0 | 75,00 % | 5 | 3,36 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| TEQU | 4,0 → 4,2 | intégrale | 5 / 9 | 6 / 106 | 106/106/106 | 9/9/9 | 4/4/4 | 106/106/106 = 318 | 0 | 0 | 100,00 % | 12 | 100,00 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| TR87 | 4,0 → 4,1 | intégrale | 3 / 12 | 6 / 199 | 199/199/199 | 8/12/4 | 8/12/4 | 195/199/96 = 490 | 107 | 0 | 82,08 % | 16 | 13,01 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| VALV | 4,1 → 4,1 | intégrale | 3 / 4 | 6 / 57 | 57/57/57 | 4/4/4 | 0/0/0 | 57/57/57 = 171 | 0 | 0 | 100,00 % | 0 | — | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| VOIS | 4,1 → 4,1 | intégrale | 4 / 8 | 6 / 196 | 196/196/196 | 8/8/8 | 0/0/2 | 196/196/68 = 460 | 128 | 0 | 78,23 % | 2 | 1,54 % | [79486372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) |
+| **Lot** | — | 14 intégrales, 7 extraits F | 61 / 226 | 134 / 3 889 | 3889/2665/3889 | 190/197/193 | 88/73/142 | 1629/1636/1156 = 4421 | 7246 | 0 | 37,89 % | 258 | 3,44 % | [d368b727](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48648455906) |
 
 Chaque note actuelle est une appréciation éditoriale de l’extrait, sur cinq. La précision du choix, la place du geste dans le plan, le repérage visuel et le moment où la preuve est disponible comptent davantage que la couleur. Les deux colonnes de notes portent sur des périmètres différents. La note initiale de TR87 est 4,0 dans le registre de référence, 4,1 dans la consigne. Le tableau conserve le registre et indique 4,1 pour la lecture actuelle.
 
-Le [registre chiffré](lecture-21.json) fournit la répartition par niveau et par champ. Le [comparatif éditorial](reader-field-review.json) associe aux gestes relus le texte hérité, la composition précédente, la nouvelle, le verdict, la couleur et le texte effectivement rendu. Les [décisions signées](reader-admissions.json) renvoient aux deux sources natives. Les archives du [contrôle final](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48643419924) contiennent les comparaisons intégrales, les références citées, les vérifications du panneau et les dates de publication.
+Le [registre chiffré](lecture-21.json) fournit la répartition par niveau et par champ. Le [comparatif éditorial](reader-field-review.json) associe aux gestes relus le texte hérité, la composition précédente, la nouvelle, le verdict, la couleur et le texte effectivement rendu. Les [décisions signées](reader-admissions.json) conservent leurs sources éditoriales. La colonne de droite identifie le rejeu sur la fusion. Les archives du [contrôle final](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48648455906) contiennent les comparaisons intégrales, les références citées, les vérifications du panneau et les dates de publication.
 
 ## Décisions, réserves et prochaine action
 
@@ -255,12 +271,15 @@ Les inscriptions dans la trace du préfixe arrivent à A182 puis à A196. Seules
 | CATR | 6 / 121 | 38/101/36 | 38/101/36 | 0 |
 | REGN | 6 / 132 | 1/0/0 | 1/0/0 | 0 |
 | DC22 | 6 / 630 | 1/0/0 | 1/0/0 | 0 |
+| SS01 | 8 / 444 | hors mesure initiale | 6/8/8 | 0 |
+| SS05 | 8 / 393 | hors mesure initiale | 3/3/3 | 0 |
+| WA30 | 9 / 613 | 517/592/0 | 517/592/0 | 0 |
 | LS19 | 8 / 332 | 0/0/0 | 0/0/0 | 0 |
 | LP85 | 8 / 189 | hors mesure initiale | 20/23/0 | 0 |
+| SC25 | 6 / 153 | hors mesure initiale | 151/151/0 | 0 |
 | SS07 | 8 / 549 | 2/340/0 | 2/340/0 | 0 |
-| WA30 | 9 / 613 | 517/592/0 | 517/592/0 | 0 |
 
-LP85 est comparé à F pour les commandes et les préfixes. Il ne possède pas de double captation publique lors de la mesure initiale. Les 23 Check de SS07 reconduits à prédiction identique sont hors total du lot.
+LP85, SC25, SS01 et SS05 sont comparés à F. Ils ne figurent pas dans la double captation publique de départ. Les 23 Check de SS07 reconduits à prédiction identique sont hors total du lot.
 
 ## Lire les enchaînements
 
@@ -304,20 +323,3 @@ La palette de TRCP distingue le bleu clair #68ACEB, le vert clair #88CEA3 et le 
 
 Sur ONDE A8, « 6 of 4 pixels » devient « 6 pixels (target 4) ». La hauteur mesurée peut dépasser la cible. Les 37 champs précédemment qualifiés des niveaux suivants ont été vérifiés contre les formulations archivées. Seuls les dépassements changent.
 
-## Conditions de vérification
-
-Le [contrôle sur 9de51c1d](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48643419924) vérifie les 326 signatures sans confondre les nouvelles admissions et les reconductions. Chromium a rendu le panneau de production, ses styles et chaque page à partir des reçus natifs. Les textes, statuts et couleurs concordent sur tout le parcours. Sur les actions relues, 672 images ont été vérifiées pixel par pixel et 226 liens suivis. Le nombre total de canevas et de liens ne correspond pas au nombre de destinations ouvertes.
-
-Le [rejeu initial](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) est la source retenue pour onze jeux du lot. Le [dernier rejeu natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) porte sur les dix autres jeux après correction des pigments et des jauges. Les deux sources passent par le même registre final. GLOB et les témoins REGN, CATR et DC22 ont aussi un [contrôle ciblé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814235) avec 147 tests. Le typage, les 718 tests et la continuité sur 175 entrées archivées de main passent. La campagne de 109 jeux associée à la PR 319 reste une référence historique.
-
-**Nouvel état de main** — La [PR 320](https://github.com/yannick-fontan-1981/sra-playground/pull/320) est arrivée pendant le dernier contrôle. Les quatre commits jusqu’à `1e48ce6c` ont été fusionnés dans le lot 5 par `7baa1590`. Le bilan chiffré de cette section concerne le panneau vérifié avant cette fusion. [Rejeu sur la fusion](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645027465) et [comparaison du catalogue commun](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645577655) en cours.
-
-Les douze groupes natifs retenus avec témoins représentent environ 2509 s cumulées, avec un pic de 5 rejeux simultanés. Les fenêtres de mesure vont de la préparation Python terminée au début de l’étape suivante. Le contrôle final a pris 347 s du premier démarrage au dernier journal, installation et téléversement compris. Le temps écoulé entre le premier groupe retenu et ce dernier contrôle atteint 2523 s et inclut les revues intermédiaires. Les contrôles ciblés parallèles et les essais remplacés sont exclus du cumul des rejeux.
-
-## Rapprochement avec la PR 320
-
-La [PR 320](https://github.com/yannick-fontan-1981/sra-playground/pull/320) apporte les mesures de position et de contact de SS01 et SS05. Les deux parents du merge `7baa1590` sont `9de51c1d` puis `1e48ce6c`. Le premier assemblage a repris le différentiel depuis `f5880a64` au lieu du différentiel complet depuis `8ba33093`. Le typage a détecté l’absence de `recheck-response.ts`. Écarter les runs 48645027465, 48645027883 et 48645577655.
-
-L’inventaire complet compte 119 chemins du lot et 117 de main. Sur les 54 chemins antérieurs à la campagne omis de la première liste, 53 ont été restaurés dans `79486372`. Le dernier, `test-prepared-effects.ts`, était identique sur les deux parents. Les deux comparaisons distantes ne montrent aucun chemin perdu. Dans `choice-prepared-rationale.ts`, la marque ponctuelle et le trait mesuré conservent leurs propres conditions. Dans `resolution-reasoning.ts`, les observations de contact et de portage coexistent avec les lectures directes du lot 5. La grammaire commune conserve les deux contributions. Les 29 changements de signature de main et les 326 du lot ne se chevauchent pas.
-
-Le générateur du catalogue demande maintenant la signature relue en plus des contrôles de texte, de décision et de preuve. Le [rejeu complet sur la source restaurée](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) et la [régénération des champs](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48646033981) remplacent les premiers essais de fusion. Les mesures de départ restent disponibles ci-dessous.
