@@ -29,6 +29,8 @@ export interface ActorChoiceFacts {
   coverageCalibration?: { nearby: number; approach: number; unmeasuredDirection: boolean };
   coverageSelection?: { controls: number; blockedPassages: number; activeReturns?: number; selectedReturns?: number };
   battery?: BatteryDecision;
+  routeLeg?: { actor:number; from:ActorCell; end:ActorCell; moves:number; assigned?:ActorCell;
+    mirror?:ActorCell; event?:boolean; gates:readonly {cell:ActorCell;open:boolean}[] };
   relay?: { goals: readonly ActorCell[]; remaining: number; addedSupports: readonly ActorCell[]; movedLoads: readonly ActorCell[];
     swap?: 'actor' | 'object'; held?: { control: ActorCell; before: boolean; after: boolean }; passage?: ActorCell;
     future?: { kind: 'transfer' | 'contact' | 'support' | 'control' | 'destination'; at: ActorCell; target?: ActorCell; remaining: number;

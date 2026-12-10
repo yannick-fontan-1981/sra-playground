@@ -66,3 +66,39 @@ export function observedRelayPose(choice:ChoiceRationale|undefined,guard:Guard|n
   }
   return sentences(...lines);
 }
+
+import type { CapturedChoiceRationale } from './choice-rationale.ts';
+import type { DirectionalReturn } from './directional-return.ts';
+import { reference, such } from './reasoning-english.ts';
+
+// The reader checks the actual two shapes together. A matched selection
+// alone says nothing about the passive piece or the marker it lost.
+export function observedPair(c:CapturedChoiceRationale,r:DirectionalReturn,won:boolean,frames:number):Clause|undefined{
+  const g=r.nativeCheck, m=g?.observationFacts, f=c.facts as unknown as ActorChoiceFacts;
+  if(!g?.matched || !m || !c.criterion.startsWith('actors.') || c.invalid || !c.evidence.length
+    || r.sequence!==c.capturedAt.sequence+1 || r.fromLevel!==c.capturedAt.level || !g.observationRef
+    || m.beforeRef!==c.capturedAt.observationRef || m.afterRef!==g.observationRef || m.beforeRef===m.afterRef
+    || !g.observationRef.startsWith(r.sessionId+':epoch:') || !Array.isArray(m.pieces) || m.pieces.length!==2
+    || !Array.isArray(f.actors) || f.actors.length!==2)return;
+  const ps=m.pieces as {ink:number;cell:Cell}[];
+  if(!ps.every(p=>p && Number.isSafeInteger(p.ink) && p.ink>=0 && valid(p.cell)
+    && f.actors.some(a=>a.ink===p.ink)) || ps[0]!.ink===ps[1]!.ink || eq(ps[0]!.cell,ps[1]!.cell))return;
+  if(!won && g.reason==='actor_outcome_observed' && m.kind==='stationary_selection' && f.select!==undefined
+    && f.actor!==f.select && f.command==='ACTION6' && m.target===f.select && m.source===f.actor
+    && ps.every(p=>f.actors.some(a=>p.ink===a.ink&&valid(a.cell)&&eq(p.cell,a.cell)))){
+    const active=ps.find(p=>p.ink===f.select), other=ps.find(p=>p.ink===f.actor);
+    if(!active || !other)return;
+    return sentences(action('move',{subject:noun('mark',{modifier:'selection'}),tense:'past',
+      origin:piece(other.ink),destination:to(noun('piece',{ink:active.ink,location:at(active.cell)}))}),
+      action('stay',{subject:piece(other.ink),tense:'past',location:at(other.cell)}),
+      action('stay',{subject:piece(active.ink),tense:'past',location:at(active.cell)}));
+  }
+  if(won && g.reason==='official_boundary' && m.kind==='shared_arrival' && typeof m.frame==='number'
+    && Number.isSafeInteger(m.frame) && m.frame>=0 && m.frame<frames && f.goals?.length===2
+    && unique(f.goals) && ps.every(p=>f.goals.some(q=>eq(q,p.cell)))) {
+    const on=(p:typeof ps[number])=>action('occupy',{subject:piece(p.ink),
+      object:noun('destination',{modifier:'marked',location:at(p.cell)})});
+    return sentences(action('show',{subject:reference('frame',m.frame+1),content:relate('while',on(ps[0]!),on(ps[1]!))}),
+      action('complete',{subject:such('SIC'),object:reference('level',r.fromLevel),tense:'past'}));
+  }
+}

@@ -270,6 +270,86 @@ function relayReason(f:Facts,evidence:readonly string[]):Clause|undefined {
       tense:'can',destination:{preposition:'into',term:noun('square',{modifier:'vacated',location:at(origin)})}}));
 }
 
+// Only use contiguous steps assigned to this mover. A later effect in a
+// partner's turn cannot justify an approach or supply its distance.
+export function routeLegReason(f:Facts,evidence:readonly string[]):Clause|undefined {
+  const leg=f.routeLeg, relay=f.relay, future=relay?.future;
+  if(!leg || !relay || !evidence.length || leg.actor!==(f.select??f.actor) || !valid(leg.from)
+    || !valid(leg.end) || !Number.isInteger(leg.moves) || leg.moves<1 || leg.moves>relay.remaining
+    || f.revision || f.control || f.unsupported || f.contact || relay.held || f.actors.length!==2)return;
+  const ink=leg.actor, actor=piece(ink), goal=leg.assigned;
+  const assigned=goal && valid(goal) && relay.goals.some(g=>same(g,goal)) && relay.finalActors.some(p=>same(p,goal));
+  if(f.select!==undefined){
+    const next=f.next, member=f.actors.find(a=>a.ink===ink);
+    if(f.index || !member || !same(member.cell,leg.from) || !next?.to || next.actor!==ink || !same(next.from,leg.from)
+      || !displacement(f,evidence,next.command,next.from,next.to) || f.command!=='ACTION6' || f.actor===ink)return;
+    const select=action('select',{object:piece(ink,leg.from)});
+    const move=action('move',{subject:command(next.command),object:actor,tense:'would',destination:to(at(next.to))});
+    return assigned && f.goals.some(g=>same(g,f.from)) && !same(f.from,goal)
+      ? sentences(action('stay',{subject:piece(f.actor),tense:'must',destination:{preposition:'on',term:marked(f.from)}}),select,move)
+      : sentences(select,move);
+  }
+  if(!f.to || !same(leg.from,f.from))return;
+  const mirror=leg.mirror;
+  if(f.reflection && leg.event && future?.kind==='transfer' && future.remaining===0 && future.command===f.command
+    && same(future.at,f.from) && same(future.target,f.to) && f.reflection.landings.some(p=>same(p,f.to))
+    && mirror && valid(mirror) && !same(f.from,f.to)){
+    const [x,y]=mirror, dx=Math.abs(f.from[0]-x), dy=Math.abs(f.from[1]-y);
+    if((dx===0)===(dy===0) || dx!==Math.abs(f.to[1]-y) || dy!==Math.abs(f.to[0]-x))return;
+    const transfer=action('redirect',{subject:noun('reflector',{location:at(mirror)}),object:actor,
+      origin:at(f.from),destination:to(at(f.to)),instrument:command(f.command),tense:'would'});
+    if(relay.swap==='object' && same(future.objectFrom,[f.to]) && same(future.objectTo,[f.from])
+      && future.evidence && evidence.includes(future.evidence))return sentences(transfer,
+        action('move',{subject:noun('object',{location:at(f.to)}),tense:'would',destination:to(at(f.from))}));
+    if(!future.objectFrom?.length && !future.objectTo?.length && f.reflection.landings.length===1)
+      return assigned ? sentences(transfer,action('reach',{subject:actor,object:marked(goal),tense:'must'})) : transfer;
+    return;
+  }
+  const pose=f.forecast;
+  if(pose?.kind!=='pose' || pose.guard!=='relay_pose' || pose.selection || !assigned
+    || !displacement(f,evidence,f.command,f.from,f.to) || pose.actors.length!==2
+    || !pose.actors.some(a=>a.ink===ink && same(a.from,f.from) && same(a.to,f.to))
+    || !pose.actors.some(a=>a.ink!==ink && same(a.from,a.to))
+    || pose.groups.some(g=>!same(g.before,g.after)) || relay.movedLoads.length || relay.addedSupports.length)return;
+  const move=action('move',{subject:command(f.command),object:actor,tense:'would',destination:to(at(f.to))});
+  if(leg.event && future && future.remaining>0 && future.remaining<leg.moves && valid(future.at)
+    && future.command && /^ACTION[1-5]$/.test(future.command) && future.target && valid(future.target)){
+    if(future.remaining===1 && !same(f.to,future.at))return;
+    if(future.kind==='transfer' && mirror && valid(mirror) && !same(future.at,future.target)){
+      const alignment=action('reach',{subject:actor,object:at(future.at),tense:'must',
+        purpose:action('align',{destination:{preposition:'with',term:noun('reflector',{location:at(mirror)})}})});
+      const jump=action('move',{subject:command(future.command),object:actor,tense:'may',destination:to(at(future.target))});
+      return same(f.to,future.at)?sentences(move,jump):sentences(alignment,move);
+    }
+    if(future.kind==='contact' && future.objectFrom?.length===1 && future.objectTo?.length===1 && same(leg.end,goal)){
+      const origin=future.objectFrom[0]!, end=future.objectTo[0]!;
+      if(!valid(origin)||!valid(end)||!displacement(f,evidence,future.command,origin,end)
+        || !displacement(f,evidence,future.command,future.at,future.target))return;
+      const contact=action('move',{subject:command(future.command),object:noun('load',{location:at(origin)}),
+        tense:'would',destination:to(at(end))});
+      if(future.remaining===1)return sentences(move,contact,action('reach',{subject:actor,object:marked(goal),tense:'must',
+        destination:{preposition:'in',term:count('move',leg.moves-1,undefined,'additional')}}));
+    }
+  }
+  if(same(leg.end,goal) && leg.moves>2 && !same(goal,f.to)){
+    const arrival=action('reach',{subject:actor,object:marked(goal),tense:'can',
+      destination:{preposition:'in',term:count('move',leg.moves-1,undefined,'additional')}});
+    const next=f.next;
+    return next?.to && next.actor===ink && same(next.from,f.to) && displacement(f,evidence,next.command,next.from,next.to)
+      ? sentences(move,action('move',{subject:command(next.command),tense:'would',object:actor,destination:to(at(next.to))}),arrival)
+      : sentences(move,arrival);
+  }
+}
+
+function transferCheck(f:Facts):Clause|undefined {
+  const leg=f.routeLeg;
+  if(!leg || !f.to || !f.reflection || leg.gates.length>1 || f.select!==undefined)return;
+  const steps=[move(piece(f.actor),f.from,f.to)];
+  if(f.relay?.swap==='object')steps.push(move(noun('object'),f.to,f.from));
+  for(const gate of leg.gates)steps.push(check(action(gate.open?'open':'close',{subject:noun('passage',{location:at(gate.cell)})})));
+  return sentences(...steps);
+}
+
 // Accept a native choice or replay the same operation on a captured choice.
 // Preserve the native key order, including for receipts with a continuation.
 export function withImmediateActorObligations<T extends ChoiceRationale|undefined>(choice:T):T {
@@ -279,9 +359,10 @@ export function withImmediateActorObligations<T extends ChoiceRationale|undefine
     || !choice.evidence.length || !valid(f.from) || !Number.isInteger(f.actor)
     || !Number.isInteger(f.index) || f.index<0 || !Number.isInteger(f.planned) || f.index>=f.planned
     || f.actors.filter(a=>a.ink===f.actor).length!==1 || f.index===0&&!f.actors.some(a=>a.ink===f.actor&&same(a.cell,f.from)))return choice;
-  const expected=immediateActorCheck(f,choice.evidence);
+  const leg=routeLegReason(f,choice.evidence);
+  const expected=(leg && transferCheck(f)) ?? immediateActorCheck(f,choice.evidence);
   const clause=destinationReason(f,choice.evidence) ?? loadingReason(f,choice.evidence)
-    ?? (expected && (contactReason(f,choice.evidence) ?? relayReason(f,choice.evidence)));
+    ?? (expected && (contactReason(f,choice.evidence) ?? relayReason(f,choice.evidence))) ?? leg;
   if(!expected && !clause)return choice;
   const {capturedAt,continuation,...base}=choice as ChoiceRationale & {capturedAt?:unknown;continuation?:unknown};
   // Grammar nodes have optional properties. The native ledger accepts only explicit JSON.

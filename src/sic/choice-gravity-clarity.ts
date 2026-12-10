@@ -86,10 +86,14 @@ export function gravityClarityRationale(f: GravityClarityFacts, evidence: readon
       subject: noun('return', { modifier: 'earlier', evidenceActionRef: f.spreadingEvidence![0] }), tense: 'past',
       content: action('extend', { subject: noun('tile', { modifier: 'matching' }),
         destination: { preposition: 'into', term: noun('cell', { modifier: 'adjacent', plural: true }) } }) }));
-    if (s.newSupports.length) clauses.push(action('extend', { subject: noun('change', { modifier: 'projected' }),
+    if (!clauses.length && s.newSupports.length) clauses.push(action('extend', { subject: noun('change', { modifier: 'projected' }),
       destination: { preposition: 'into', term: noun('cell', { modifier: 'adjacent', plural: true }) }, tense: 'may' }));
+    // Keep the exact list in Check. In Why distinguish the immediate
+    // brake from preparing other supports without changing the current stop.
     clauses.push(action('clear', { object: tile, purpose: s.newSupports.length
-      ? action('prepare', { object: noun('support', { modifier: 'projected', ...(s.newSupports.length > 1 ? { plural: true as const } : {}), location: termList(...s.newSupports.map(cell)) }) })
+      ? action('prepare', { object: s.newSupports.length === 1
+        ? noun('support', {modifier:'projected', location:cell(s.newSupports[0]!)})
+        : count('support', s.newSupports.length, undefined, 'adjacent') })
       : action('open', { object: noun('passage', { location: cell(s.selected) }) }) }));
     checks.push(check(action('open', { subject: tile })));
     if (s.newSupports.length) checks.push(check(action('appear', { subject: noun('support', {
@@ -105,13 +109,24 @@ export function gravityClarityRationale(f: GravityClarityFacts, evidence: readon
   } else if (s.visibleExit && f.landing === f.exit) {
     clauses.push(action('align', { subject: stop, destination: { preposition: 'with',
       term: noun('exit', { modifier: 'visible', location: cell(s.visibleExit) }) } }));
+  } else if (s.support && s.landing && !f.frontier && s.supportPresentBefore &&
+      (!f.routeBasis || ['reachableStop','protected'].includes(f.routeBasis.kind))) {
+    clauses.push(action('move', { destination: { preposition: 'to', term: cell(s.selected) },
+      purpose: action('reach', { object: noun('stop', { article: 'a', modifier: 'protected' }) }) }));
   } else {
     clauses.push(action('reach', { subject: noun('move', { modifier: 'selected' }), object: stop, tense: 'may' }));
   }
 
   if (s.support && !f.frontier) {
-    clauses.push(action('stop', { subject: noun('support', { modifier: 'projected', location: cell(s.support) }),
-      object: piece, ...(s.landing ? { location: cell(s.landing) } : {}), tense: 'may' }));
+    const spread = f.edit === 'spread', existing = s.supportPresentBefore;
+    const newBrake = s.newSupports.some(([x,y]) => x === s.support![0] && y === s.support![1]);
+    const localMove = !f.edit && (!f.routeBasis || ['reachableStop','protected'].includes(f.routeBasis.kind));
+    const brake = noun('support', { modifier: spread && newBrake ? 'new'
+      : (spread || localMove) && existing ? 'visible' : 'projected', location: cell(s.support) });
+    clauses.push(spread && existing && f.at === f.landing && s.landing
+      ? action('hold', { subject: brake, object: piece, location: cell(s.landing), tense: 'should' })
+      : action('stop', { subject: brake, object: (spread || localMove) ? motion : piece,
+        ...(s.landing ? { location: cell(s.landing) } : {}), tense: 'may' }));
     // A projected neighbor may itself be the stop. Ask about it only once.
     if (!s.newSupports.some(([x,y]) => x === s.support![0] && y === s.support![1]))
       checks.push(check(s.supportPresentBefore
@@ -138,7 +153,7 @@ export function gravityClarityRationale(f: GravityClarityFacts, evidence: readon
     const goal = basis.kind === 'exit' && s.knownExit ? noun('exit', { modifier: s.visibleExit ? 'visible' : 'remembered',
       ...(s.visibleExit ? { location: cell(s.visibleExit) } : {}) })
       : basis.kind === 'frontier' ? noun('border', { of: noun('terrain', { modifier: 'known' }) })
-        : basis.kind === 'protected' ? noun('stop', { modifier: 'protected' }) : noun('stop', { modifier: 'next' });
+        : basis.kind === 'protected' ? noun('stop', { modifier: 'protected' }) : noun('stop', { modifier: 'intermediate' });
     clauses.push(action('reach', { subject: noun('route', { modifier: 'projected' }), object: goal, extent: count('command', basis.moves) }));
 
   }

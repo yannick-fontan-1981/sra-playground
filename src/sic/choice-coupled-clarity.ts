@@ -212,7 +212,18 @@ function directionProbe(f: CoupledClarityFacts, evidence:readonly string[]) {
 export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readonly string[]) {
   const measured = directionProbe(f,evidence);
   if (measured) return measured;
-  const s = f.sites, at = ([x, y]: NativePoint) => site(x + 1, y + 1, s.unit);
+  const s = f.sites;
+  // Auxiliary routes address the top-left pixel of each footprint.
+  // Pressure routes already use cell coordinates.
+  const grid = f.kind === 'auxiliary' ? f.field as AuxiliaryRoute['field'] | undefined : undefined;
+  const pixels = grid && [grid.top,grid.left,grid.pitch,grid.height,grid.width].every(Number.isSafeInteger)
+    && grid.pitch > 0 && grid.left >= 0 && grid.top >= 0 && grid.left + grid.width*grid.pitch <= 64
+    && grid.top + grid.height*grid.pitch <= 64 ? grid : undefined;
+  const at = ([x, y]: NativePoint) => pixels
+    ? site(pixels.left + x*pixels.pitch + 1, pixels.top + y*pixels.pitch + 1, 'pixel')
+    : site(x + 1, y + 1, s.unit);
+  const pairRoute = (pixels || f.kind === 'pressure') && Array.isArray(f.route)
+    && f.route.length === f.remaining && f.remaining > 0 && s.meeting && s.projected;
   const piece = (i: number) => noun('piece', { modifier: i === 0 ? 'first' : 'second', location: at(s.pieces[i]!) });
   const both = pair(piece(0), piece(1)), route = noun('route', { modifier: f.retained ? 'retained' : 'selected' });
   const passages = (item: Passage): Term => noun('passage', { ...(item.gates.length > 1 ? { plural: true } : {}),
@@ -248,8 +259,8 @@ export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readon
     checks.push(check(action('share', { subject: both, object: noun('color', { modifier: 'selection' }) })));
   } else if (f.selectedObstacle && obstacle) {
     criterion = 'move_obstacle';
-    clauses.push(action('move', { subject: obstacle, destination: { preposition: 'to', term: at(s.obstacle!.after) }, tense: 'may' }),
-      action('remain', { subject: both, manner: 'in place' }));
+    clauses.push(relate('while', action('move', { object: obstacle, destination: { preposition: 'to', term: at(s.obstacle!.after) } }),
+      action('remain', { subject: count('piece',2), manner: 'in place' })));
   } else if (s.obstacle?.heldMember !== undefined && obstacle && target) {
     criterion = 'obstacle_holds_member';
     const held = s.obstacle.heldMember, other = 1 - held;
@@ -289,6 +300,22 @@ export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readon
     if (s.laterHold && f.gapAfter >= f.gapBefore) clauses.push(action('project', { subject: route, content: action('remain', {
       subject: noun('piece', { modifier: s.laterHold.member === 0 ? 'first' : 'second', location: at(s.laterHold.piece) }), manner: 'in place',
       destination: { preposition: 'after', term: count('command', s.laterHold.commands) } } ) }));
+  } else if (target && pairRoute && /^ACTION[1-4]$/.test(f.input)) {
+    const cmd = input(Number(f.input.slice(6)));
+    const fixed = s.pieces.findIndex((p, i) => samePoint(p, target[i]!));
+    if (samePoint(target[0],target[1])) clauses.push(action('meet', { subject: both,
+      location: at(target[0]), tense: 'should', instrument:cmd }));
+    else if (fixed >= 0) clauses.push(relate('while', action('move', { subject: cmd,
+      object: noun('piece', {modifier:fixed===0?'second':'first'}), destination:{preposition:'to',term:at(target[1-fixed]!)}, tense:'should' }),
+      action('stay', {subject:noun('piece',{modifier:'other'}),location:at(target[fixed]!)})));
+    else {
+      const gap = (p:Locations) => Math.abs(p[0][0]-p[1][0])+Math.abs(p[0][1]-p[1][1]);
+      const prev=gap(s.pieces), next=gap(target);
+      if (prev === next) clauses.push(relate('while', action('move',{subject:cmd,object:count('piece',2),tense:'should'}),
+        action('remain',{subject:noun('spacing',{article:'their'}), state:'unchanged'})));
+      else clauses.push(action(next<prev?'reduce':'increase',{subject:cmd, object:noun('spacing',{of:noun('piece',{plural:true})}),
+        origin:count('cell',prev),destination:{preposition:'to',term:count('cell',next)},tense:'should'}));
+    }
   } else if (target) {
     clauses.push(action('project', { subject: noun('control', { modifier: 'measured', plural: true }),
       object: noun('position', { modifier: 'next', plural: true, location: termList(...target.map(at)) }) }));
@@ -296,7 +323,22 @@ export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readon
 
   if (f.select === 'obstacle' || f.selectedObstacle) {
     const preparation = s.obstacle;
-    if (preparation?.parking) clauses.push(action('prepare', { subject: route, object: noun('position', { of: obstacle!, location: at(preparation.parking) }) }));
+    if (preparation?.parking && pixels) {
+      clauses.push(action('move', { subject: route, object: noun('obstacle'),
+        destination: { preposition: 'to', term: at(preparation.parking) } }));
+      // Compare totals only at the original choice. Later prefixes have a
+      // different remaining budget. Equal starts must not imply a strict win.
+      const starts = f.alternatives as AuxiliaryRoute['startingChoices'];
+      if (f.select === 'obstacle' && starts?.kind === 'parking' && starts.planLength === f.remaining) {
+        const ties = starts.alternatives.filter(a => a.commands === f.remaining && a.first &&
+          a.first.auxiliary !== (f.route as AuxiliaryRoute['steps'])[0]?.auxiliary);
+        const longer = starts.alternatives.filter(a => a.commands > f.remaining).sort((a,b)=>a.commands-b.commands)[0];
+        if (ties.length) clauses.push(action('require', { subject: count('route',ties.length,undefined,'other'),
+          object: count('command',f.remaining) }));
+        if (longer) clauses.push(action('require',{subject:noun('route',{article:'a',modifier:'longer'}),
+          object:count('command',longer.commands-f.remaining,undefined,'additional')}));
+      }
+    } else if (preparation?.parking) clauses.push(action('prepare', { subject: route, object: noun('position', { of: obstacle!, location: at(preparation.parking) }) }));
     else if (preparation?.stoppingUse) clauses.push(action('use', { subject: route, object: noun('obstacle', { location: at(preparation.stoppingUse.obstacle) }),
       purpose: action('hold', { object: noun('piece', { location: at(preparation.stoppingUse.piece) }) }) }));
     else if (preparation?.nextStop) clauses.push(action('move', { subject: route, object: obstacle!, destination: { preposition: 'to', term: at(preparation.nextStop) } }));
@@ -306,25 +348,33 @@ export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readon
     if (cleared.evidence && evidence.includes(cleared.evidence)) clauses.push(action('show', {
       subject: noun('return', { modifier: 'earlier', evidenceActionRef: cleared.evidence }), tense: 'past',
       content: action('be', { subject: noun('tile', { location: at(cleared.cell) }), state: 'open' }) }));
-    clauses.push(action('cross', { subject: noun('piece'), object: noun('tile', { modifier: 'vacated', location: at(cleared.cell) }),
-      tense: 'may', destination: { preposition: 'after', term: count('command', cleared.commands) } }));
+    const crossing = pixels && pairRoute && (f.route as AuxiliaryRoute['steps'])[cleared.commands-1]?.position.members;
+    const index = crossing ? crossing.indexOf(cleared.cell[0]+cleared.cell[1]*pixels!.width) : -1;
+    const visitor = crossing && index>=0
+      ? crossing[0]===crossing[1]?count('piece',2):noun('piece',{modifier:index===0?'first':'second'})
+      : noun('piece');
+    clauses.push(action('cross', { subject: visitor, object: noun('tile', { modifier: 'vacated', location: at(cleared.cell) }),
+      tense: 'may', ...(pixels && cleared.commands===1 ? {instrument:input(Number(f.input.slice(6)))}
+        : {destination:{preposition:'after' as const,term:count('command',cleared.commands-(pixels?1:0),undefined,pixels?'additional':undefined)}}) }));
   }
   if (s.occupied.length && f.kind !== 'probe') for (const passage of s.occupied) {
     const plate = passage.plates.find(point => s.pieces.some((pieceAt, i) => samePoint(pieceAt, point) && target && samePoint(pieceAt, target[i]!)));
     if (plate) clauses.push(relate('while', action('remain', { subject: noun('piece', { location: at(plate) }), location: noun('plate', { location: at(plate) }) }),
       action('keep', { subject: noun('occupancy', { of: noun('plate', { location: at(plate) }) }), object: passages(passage), state: 'open', tense: passage.known ? 'can' : 'may' })));
   }
-  if (f.kind !== 'probe' && s.meeting) clauses.push(action('project', { subject: route,
+  if (f.kind !== 'probe' && s.meeting && !(pairRoute && f.remaining===1 && criterion==='route')) clauses.push(action('project', { subject: route,
     object: noun('meeting', { location: at(s.meeting) }), extent: count('command', f.remaining, undefined, 'remaining') }));
   if (target) {
     if (samePoint(target[0], target[1])) checks.push(check(action('form', { subject: both,
       object: noun('shape', { article: 'a', modifier: 'shared', location: at(target[0]) }) })));
+    else if (pairRoute && (f.selectedObstacle || f.select) && s.pieces.every((p,i)=>samePoint(p,target[i]!)))
+      checks.push(check(action('stay',{subject:count('piece',2),location:termList(...target.map(at))})));
     else for (let i = 0; i < 2; i++) checks.push(check(samePoint(s.pieces[i]!, target[i]!)
       ? action('remain', { subject: piece(i), location: at(target[i]!) })
       : action('reach', { subject: piece(i), object: at(target[i]!) })));
   }
-  if (s.obstacle && obstacle && !s.obstacle.clearedUse?.evidence) checks.push(check(samePoint(s.obstacle.before, s.obstacle.after)
-    ? action('remain', { subject: obstacle, location: at(s.obstacle.after) })
+  if (s.obstacle && obstacle && (!s.obstacle.clearedUse?.evidence || pairRoute)) checks.push(check(samePoint(s.obstacle.before, s.obstacle.after)
+    ? action('remain', { subject: obstacle, location:at(s.obstacle.after) })
     : action('reach', { subject: obstacle, object: at(s.obstacle.after) })));
   for (const passage of s.changes) checks.push(check(action(passage.open ? 'open' : 'close', { subject: passages(passage) })));
   for (const passage of s.crossings) checks.push(check(action('remain', { subject: passages(passage), state: 'open' })));

@@ -4659,6 +4659,24 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
     const actorLanding = linked.after.actors[linked.actor]!;
     const goals = actorDestinations(offer,h);
     const goal = endpoints.find(cell => goals.includes(decodeCell(cell)));
+    // Bind the next effect to its actual mover. The shared suffix may
+    // contain a different piece's transfer after this piece stops.
+    if (linkedIndex >= 0 && field && h.shape?.inks[linked.actor] === ink && relayLine[0] === linked) {
+      const turn = relayLine.findIndex(s=>s.actor!==linked.actor);
+      const leg = turn < 0 ? relayLine : relayLine.slice(0,turn);
+      const end = leg.at(-1)!.after.actors[linked.actor]!;
+      const event = future && leg.includes(future) ? future : undefined;
+      const route = event?.projected.length ? reflectedRoute(field,event,event.before.actors[event.actor]!,event.after.actors[event.actor]!) : undefined;
+      const assigned = endpoints[linked.actor];
+      facts.routeLeg = {actor:ink,from:point(decodeCell(linked.before.actors[linked.actor]!)),
+        end:point(decodeCell(end)),moves:leg.length,
+        ...(assigned!==undefined && goals.includes(decodeCell(assigned)) ? {assigned:point(decodeCell(assigned))} : {}),
+        ...(event ? {event:true} : {}), ...(route ? {mirror:point(decodeCell(route.center))} : {}),
+        gates:field.gates.flatMap(g=>{
+          const closed=relayGateClosed(g,linked.before,field.plate), later=relayGateClosed(g,linked.after,field.plate);
+          return closed===later ? [] : [{cell:point(decodeCell(g.cell)),open:!later}];
+        })};
+    }
     const passage = field?.gates.find(gate => gate.cell === actorLanding && !relayGateClosed(gate,linked.before,field.plate));
     facts.relay = { goals: goals.map(point), remaining: relayLine.length,
       addedSupports: linked.after.supports.filter(cell => !linked.before.supports.includes(cell)).map(cell => point(decodeCell(cell))),
@@ -6085,7 +6103,10 @@ function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[]
     const stillOnOldBoard = distinctAnchors.filter(({ cell, before }) => samePixels(pixelsAt(rows, cell), before)).length;
     return stillOnOldBoard > distinctAnchors.length / 2;
   });
-  return proof ? { resolutionCompletion: proof, reviewEvidence: goals.length === 1
+  return proof ? { resolutionCompletion: proof,
+    ...(step.relay && goals.length === 2 ? { resolutionObservation: {kind:'shared_arrival',frame:proof.frameIndex,
+      pieces:positions.map(p=>({ink:p.ink,cell:point(p.cell)}))} } : {}),
+    reviewEvidence: goals.length === 1
     ? 'The winning animation shows the controlled piece on the marked destination.'
     : 'The winning animation shows all of the marked destinations occupied together in one frame.' } : undefined;
 }
@@ -7114,7 +7135,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ? { ink: step.actor, from: point(prior.active.cell), to: point(scene.active.cell) } : undefined;
       const observed = interruption ? changedApproachResult : selection ?? (p.offer.kind === 'calibrate_actor_action'
         && prior && scene && prior.active.ink === step.actor ? describeCalibrationReturn(a, prior.active, scene.active) : undefined);
+      const handover = selection && selected && prior && scene && scene.active.marker != null
+        && prior.active.marker != null && prior.active.ink !== scene.active.ink && prior.actors.length===2
+        && scene.actors.length===2 && prior.actors.every(p=>scene.actors.some(q=>p.ink===q.ink && p.cell===q.cell))
+        ? {kind:'stationary_selection',beforeRef:b.observation_ref,afterRef:a.observation_ref,
+          source:prior.active.ink,target:scene.active.ink,pieces:scene.actors.map(p=>({ink:p.ink,cell:point(p.cell)}))} : undefined;
       return {matched,seal_prefix:sealed,...(observed?{observed}:{}), ...(actorMotion ? { actorMotion } : {}),
+        ...(handover?{resolutionObservation:handover}:{}),
         reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
@@ -7131,6 +7158,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ? occupiedCoverageFrame(h.cooperativeCoverage, frames ?? []) : undefined)
         ?? observeActorCompletion(first, frames ?? [], p, index, h, b.level_epoch !== a.level_epoch ? second : undefined)
         ?? describeUnverifiedActorArrival(first, p, index, h) : undefined;
+      if(b.level_epoch!==a.level_epoch && proof && 'resolutionObservation' in proof && proof.resolutionObservation) {
+        return {events:[],...proof,resolutionObservation:{...proof.resolutionObservation,beforeRef:b.observation_ref,afterRef:a.observation_ref}};
+      }
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[],...proof};
 
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;

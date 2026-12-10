@@ -21,7 +21,9 @@ function supportedRepair(f: FieldRepairFacts, evidence: readonly string[]): Clau
   const coords = (p:readonly number[]) => site(p[0]!+1,p[1]!+1,'pixel');
   const first = f.candidates[0];
   const targets = f.candidates.filter(o=>o.support===f.support);
-  if (!f.unchangedSources || f.fits < 1 || !valid(f.point) || !first || f.candidates.length < 2
+  if (!f.unchangedSources || f.fits < 1 || !valid(f.point) || !first || (f.candidates.length === 1
+      && (f.priorRewrites.length !== 1 || f.effectKnown || f.priorRewrites[0]?.expected === f.expected
+        || !Number.isSafeInteger(f.priorRewrites[0]?.expected)))
     || f.sources.length !== f.support || !f.support || !targets.length
     || !f.sources.every(s=>s.value===f.expected && valid(s.point) && s.point.join()!==f.point.join())
     || new Set(f.sources.map(s=>s.point.join())).size!==f.support
@@ -46,6 +48,16 @@ function supportedRepair(f: FieldRepairFacts, evidence: readonly string[]): Clau
     subject:noun('boardOrder',{article:undefined}),object:noun('cell',{article:'this'}),state:'first',
     destination:{preposition:'among',term:count('repair',targets.length,undefined,'tied')},
   }));
+  else if (f.candidates.length === 1) {
+    // A solitary candidate wins no comparison. Keep pattern agreement
+    // distinct from a previously witnessed rewrite to another colour.
+    explanation.push(action('change', { subject: noun('click', { article: 'a', modifier: 'earlier' }),
+      object: noun('cell', { article: 'a', ink: f.before }), manner: 'in place', tense: 'past',
+      destination: { preposition: 'to', term: color(f.priorRewrites[0]!.expected as number) } }));
+    explanation.push(check(action('change', { subject: noun('click', { article: 'this' }),
+      object: noun('cell', { modifier: 'selected' }), destination: { preposition: 'to', term: color(f.expected) } })));
+    return sentences(...explanation);
+  }
   else explanation.push(action('have',{subject:noun('repair',{article:'this'}),
     object:noun('support',{modifier:'highest'}),destination:{preposition:'among',term:count('repair',f.candidates.length,undefined,'eligible')}}));
   const prior = f.priorRewrites.length;

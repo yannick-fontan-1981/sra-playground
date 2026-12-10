@@ -1118,6 +1118,8 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
           const witness = pixels.length > 1 && observedPatternArrival(first, frames ?? [],
             { source, destination: tile(grid, grid.goal), mask: pixels, ink: grid.actor });
           if (witness) return { events: [], resolutionCompletion: witness,
+            resolutionObservation: { schema: 'sic.exit-arrival.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+              from: coordinate(last.position, grid), exit: coordinate(grid.goal, grid), frame: witness.frameIndex },
             reviewEvidence: 'The winning animation shows the controlled piece reach the marked exit.' };
         }
         return { events: [] };
@@ -1151,6 +1153,11 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
         const contrast = changedLanding ? ` The previously observed landing was at ${gridLocation(earlierLanding, grid)}.` : '';
         const observed = `The animation shows the piece enter the marker at ${gridLocation(entry, grid)} and slide to ${gridLocation(landing, grid)}.${contrast}${continuation}`;
         return { events: [], reviewEvidence: observed,
+          ...(comparison && !changedLanding && nextCell !== undefined && entryFrame >= 0 && entryFrame < comparison.frameIndex
+            ? { resolutionObservation: { schema: 'sic.marker-landing.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+              entry: coordinate(entry, grid), landing: coordinate(landing, grid), next: coordinate(nextCell, grid),
+              available: knownWalkCell(state, next, nextCell, 1) && !next.closedDoors?.includes(nextCell),
+              entryFrame, frame: comparison.frameIndex } } : {}),
           resolutionFinding: { verdict: changedLanding ? 'refuted' : 'supported', observed },
           ...(resolutionAnimation ? { resolutionAnimation } : {}) };
       }
