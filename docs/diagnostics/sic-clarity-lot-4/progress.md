@@ -240,3 +240,12 @@ MIND : la minimisation est explicitement limitée aux essais comparés, y compri
 Le run FOGW / WA30 `48481898597` sur `d2bb9230ca263f06a019e71bf52acae5dee4c097` a réussi ; archive 16370568883, SHA-256 `9321dd90b47bfc7819ac9b1a42384d5c4abc09a29ef0eca0faec6c68c366147a`, 57 022 893 octets. Revue du delta en cours avant nouvelle note.
 
 **Prochaine action exacte :** contrôler TypeScript et les quatre fichiers de tests du run déclenché par `series-02-04-craf-mind-final`, puis vérifier CRAF 106 actions / 6 niveaux et MIND 93 / 6, depuis le niveau 1 et contre F ; relire uniquement les textes modifiés après contrôle de l'identité des faits, commandes, retours et textes conservés. Terminer CN04 / HPDL et les deltas FOGW / WA30, puis figer la remise des 21 jeux. Aucun registre d'admission ni site n'a été publié.
+
+
+## HPDL vérifié, MIND historique archivé
+
+Source native `1bdb93530c95b7e3d682f3fb0fdefb2969759214`, run `48479980776`. HPDL : 54 actions / 6 niveaux, parcours et retours identiques à F ; revue de 18 actions, note 3,6/5, 11 Why et 14 Check éligibles, aucun Observed. À A26, le texte relie la capacité déjà obtenue 1→2 puis le passage attendu à 3 ; à A32–33, il distingue le changement immédiat de la couleur finale.
+
+La revue MIND sur ce même SHA reste historique : 32 actions, 3,4/5, 7 Why et 26 Check éligibles, aucun Observed. La comparaison non bornée reste orange sur cette source. La correction suivante est figée à `78666b5195d8e41e6f8d094ecdf0677781bf1d03` et doit recevoir son propre reçu. Les 50 actions et 150 champs des deux revues, leurs preuves publiques et les contrôles d'identité sont archivés dans `series-04/`.
+
+**Prochaine action :** récupérer CRAF/MIND sur `78666b51`, comparer les champs modifiés à leur revue précédente ; terminer FOGW/WA30 sur `d2bb9230`. HPDL est terminé pour son périmètre relu.
