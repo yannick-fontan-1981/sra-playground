@@ -1,10 +1,16 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Reprise ciblée des passages de SMLP et de l’insertion de STCK
+
+Le [rejeu STCK 06b](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48575234377) a pour source `57d9615ee57ec68932b72cb379e956c792c42adf`. Le contrôle hors ligne de SMLP situe la répétition dans le producteur de 05c, sur vingt Why. 05b est exempt de cette répétition et reste un historique autonome au commit `e523c3e2c0ad9842b149f27f161afbc8ef52b0d3`. Les tests reproduisent le doublon de 05c. Après correction, chaque objectif apparaît une seule fois et les trois clics doubles annoncent aussi le second effet. Les 156 tests locaux et la vérification TypeScript passent.
+
+**Prochaine action exacte — raccorder les reçus à leur source.** Vérifier les six niveaux de STCK 06b puis les six de SMLP 05d. Sur SMLP comparer les vingt Why de réglage à 05c en conservant exactement les autres champs. Relire ensemble A42–43, A48–49 et A56–57. Archiver les décisions SS05 et SU15 sur 06 en excluant STCK du comptage de ce run.
+
 ## Série 06 partielle et reprise de STCK
 
 Les neuf contrôles du [run 48573279281](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573279281), source `8618ee8cb0427c2986d7b9effb312e741e1f1416`, passent séparément sur SS05 (8 niveaux, 393 actions) et SU15 (9 niveaux, 122 actions). Le run global a échoué. STCK s’arrête en A7 au niveau 2. Le contrôle de l’insertion contenait des valeurs optionnelles impossibles à enregistrer. La régression a été reproduite avec splitNativeState et les 24 tests ciblés passent après correction.
 
-Le [run SMLP 48573726440](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573726440) sur `538305d500f6e0f4f757068039165e404a072e50` retrouve les 59 gestes et les images. Les Why reprennent les deux effets du clic précédent mais la dernière phrase des réglages apparaît deux fois. **Suspendre les propositions des Why de réglage de 05b et 05c**. Leurs Check sont indépendants.
+Le [run SMLP 48573726440](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573726440) sur `538305d500f6e0f4f757068039165e404a072e50` retrouve les 59 gestes et les images. Les Why reprennent les deux effets du clic précédent mais la dernière phrase des réglages apparaît deux fois. **Suspendre les propositions des vingt Why de réglage de 05c**. Leurs Check sont indépendants.
 
 **Prochaine action exacte — vérifier le rejeu 06b de STCK seul** sur le commit qui porte cette demande. Comparer ses 52 commandes aux six niveaux de F et relire l’insertion de A7 puis les exécutions. Pour SMLP, vérifier la composition après ajout de l’objectif dans le résumé natif et supprimer la répétition dans le producteur dédié.
 

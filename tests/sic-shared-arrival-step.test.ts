@@ -109,7 +109,10 @@ function interpret(f: Facts, s: Scene, p: TimingProof) {
   const c = captureChoiceRationale(sharedArrivalStepChoice(f, refs, s, p), {
     observationRef, level: 2, sequence: 9, stepIndex: 0 });
   assert.ok(c?.expected && c.goal && hasBoundWording(c.clause) && hasBoundWording(c.expected));
-  return [renderSentence(c.clause), renderSentence(c.expected)] as const;
+  const why = renderSentence(c.clause);
+  const goal = renderSentence(c.goal);
+  assert.equal(why.split(goal).length, 2, 'the rendered Why must state the goal exactly once');
+  return [why, renderSentence(c.expected)] as const;
 }
 test('a measured timing comparison identifies the passage, remaining edits and fixed pieces', () => {
   const [why, check] = interpret(selection, gate, gates);
@@ -158,4 +161,14 @@ test('one confirmed click can open one passage and close another before the rema
   assert.doesNotMatch(why, /predicted motion includes|plan begins|fewest changes/);
   const duplicate = { ...p, previous: { ref: observationRef, changes: [changes[0]!, changes[0]!] } };
   assert.deepEqual(sharedArrivalStepChoice(selection, refs, scene, duplicate), sharedArrivalChoice(selection, refs));
+});
+
+test('one click can change two passages and predicts the other effect before the click', () => {
+  const both = { ...gates, plan: [{ point: [8, 7], toggles: [[11, 7], [8, 7]] }, gates.plan[1]!] } as const;
+  const [why, check] = interpret(selection, gate, both);
+  assert.match(why, /Close the passage at pixel \(9, 8\).*synchronize.*The same click would open the passage at pixel \(12, 8\)\.$/);
+  assert.match(check, /\(9, 8\) closes and the passage at pixel \(12, 8\) opens/);
+  assert.doesNotMatch(interpret(selection, gate, gates)[0], /same click/);
+  const ambiguous = { ...gates, plan: [{ point: [8, 7], toggles: [[8, 7], [8, 7]] }, gates.plan[1]!] } as const;
+  assert.deepEqual(sharedArrivalStepChoice(selection, refs, gate, ambiguous), sharedArrivalChoice(selection, refs));
 });

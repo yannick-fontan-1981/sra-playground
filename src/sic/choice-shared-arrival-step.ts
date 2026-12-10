@@ -179,9 +179,11 @@ function timedChoice(f: Facts, scene: Scene, evidence: readonly string[], proof:
   const goal = action(first!.open ? 'close' : 'open', { object: passage(edit),
     purpose: action('synchronize', { object: pieces(scene), location: receiver(scene) }) });
   why.push(goal);
+  if (second) why.push(action(second.open ? 'close' : 'open', {
+    subject: noun('click', { modifier: 'same' }), tense: 'would', object: passage(second.point) }));
   const expected = check(relate('while', change, action('stay', { subject: pieces(scene),
     location: termList(...scene.actors.map(([, x, y]) => at([x, y]))) })));
-  return choiceRationale('shared-arrival.prepare-timing', sentences(...why, goal), { ...f, scene, proof }, evidence, { goal, expected });
+  return choiceRationale('shared-arrival.prepare-timing', sentences(...why), { ...f, scene, proof }, evidence, { goal, expected });
 }
 
 export function sharedArrivalStepChoice(f: Facts, evidence: readonly string[], scene: Scene, proof?: TimingProof) {
