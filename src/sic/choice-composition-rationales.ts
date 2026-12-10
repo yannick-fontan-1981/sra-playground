@@ -4,18 +4,48 @@ import type { OperandPlan } from './operand-composition.ts';
 import type { FieldForecast } from './compose-field-relations.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
-import { action, compareTerms, count, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, check, compareTerms, count, noun, pair, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 const command=(c:NativeCommand)=>commandTerm(c.action_ref==='ACTION6'?`${c.action_ref}:${c.data.x},${c.data.y}`:c.action_ref)!;
 type Ranked={command:NativeCommand;score:number[]};
-export function sequenceCompositionChoice(chosen:Ranked,alternative:Ranked|undefined,depth:number,evidence:readonly string[]) {
+// The matching history counts command types. The local board comparison and
+// the later exact-input count instead retain the coordinates of each click.
+function clickContinuation(chosen: Ranked, alternative: Ranked, difference: number, previous: readonly string[]) {
+  const address = ({ command: c }: Ranked) => c.action_ref === 'ACTION6'
+    ? noun('click', { article: 'a', location: site(c.data.x! + 1, c.data.y! + 1, 'pixel') }) : command(c);
+  const anchor = previous.length === 1
+    ? previous[0] === 'ACTION6' ? noun('click', { article: 'a' }) : commandTerm(previous[0]!)!
+    : noun('sequence', { of: count('command', previous.length, undefined, 'last') });
+  const occurrences = (item: Ranked) => action('follow', {
+    subject: commandTerm(item.command.action_ref)!, object: anchor, tense: 'past',
+    destination: { preposition: 'in', term: count('trial', item.score[difference]!) },
+  });
+  const tied = chosen.score[1] === 0
+    ? action('have', { subject: pair(address(chosen), address(alternative)),
+      object: noun('test', { article: 'no', modifier: 'recorded', plural: true }),
+      destination: { preposition: 'on', term: noun('board', { article: 'this' }) } })
+    : action('tie', { subject: pair(address(chosen), address(alternative)),
+      destination: { preposition: 'on', term: noun('board', { article: 'this' }) } });
+  return sentences(tied,
+    ...(previous.length === 1 ? [action('be', { subject: noun('command', { modifier: 'last' }), object: anchor, tense: 'past' })] : []),
+    action('count', { subject: such('SIC'), state: 'together',
+      object: noun('click', { article: undefined, plural: true, location: noun('position', { modifier: 'all' }) }) }),
+    relate('so', relate('and', occurrences(alternative), occurrences(chosen), 'comma'),
+      action('test', { subject: such('SIC'), object: address(chosen) }), 'comma'));
+}
+
+export function sequenceCompositionChoice(chosen:Ranked,alternative:Ranked|undefined,depth:number,evidence:readonly string[],
+  suffix: readonly string[] = []) {
   const difference=alternative?chosen.score.findIndex((value,index)=>value!==alternative.score[index]):-1;
+  const previous = difference >= 2 && difference <= depth + 1 && suffix.length === depth
+    && (chosen.command.action_ref === 'ACTION6' || alternative?.command.action_ref === 'ACTION6')
+    ? suffix.slice(1 - difference) : undefined;
   let criterion:string,why:Clause;
   if(!alternative){criterion='only_admitted_command';why=action('have',{subject:noun('comparison'),object:count('command',1,undefined,'eligible')});}
   else if(difference===0){criterion='untried_current_board';why=sentences(action('have',{subject:noun('board',{modifier:'current'}),object:noun('test',{of:command(chosen.command)}),negative:true}),
     action('have',{subject:noun('board',{modifier:'current'}),object:noun('return',{of:command(alternative.command)})}));}
   else if(difference===1){criterion='fewer_current_board_trials';why=relate('because',action('rank',{subject:command(chosen.command),state:'first',destination:{preposition:'before',term:command(alternative.command)}}),
     compareTerms(count('test',chosen.score[1]!),'is less than',count('test',alternative.score[1]!)));}
-  else if(difference>=2&&difference<=depth+1){criterion='fewer_matching_suffix_trials';why=sentences(action('match',{subject:noun('prefix',{modifier:'current'}),object:noun('suffix',{of:count('command',difference-1)})}),
+  else if(difference>=2&&difference<=depth+1){criterion='fewer_matching_suffix_trials';why=previous ? clickContinuation(chosen,alternative,difference,previous) : sentences(action('match',{subject:noun('prefix',{modifier:'current'}),object:noun('suffix',{of:count('command',difference-1)})}),
     compareTerms(count('return',chosen.score[difference]!),'is less than',count('return',alternative.score[difference]!)),
     action('rank',{subject:command(chosen.command),state:'first',destination:{preposition:'before',term:command(alternative.command)}}));}
   else if(difference===depth+2||difference===depth+3){criterion='fewer_total_trials';why=sentences(action('tie',{subject:noun('comparison',{modifier:'current'})}),
@@ -25,8 +55,13 @@ export function sequenceCompositionChoice(chosen:Ranked,alternative:Ranked|undef
     action('rank',{subject:noun('preference',{modifier:'stored'}),object:command(chosen.command),state:'first',destination:{preposition:'before',term:command(alternative.command)}}));}
   else {criterion='retained_input_order';why=sentences(action('tie',{subject:noun('comparison',{plural:true})}),
     action('rank',{subject:command(chosen.command),state:'first',instrument:noun('order',{of:noun('inputValue')})}));}
-  return choiceRationale('composition.'+criterion,why,{chosen,alternative:alternative??null,depth,difference},evidence,
-    {goal:action('test',{object:noun('continuation',{of:command(chosen.command)})})});
+  return choiceRationale('composition.'+criterion,why,{chosen,alternative:alternative??null,depth,difference,
+    ...(previous ? { matchingCommandTypes: previous } : {})},evidence,
+    {goal:action('test',{object:noun('continuation',{of:command(chosen.command)})}),
+      ...(previous ? { expected: sentences(
+        check(relate('or', action('move', { subject: command(chosen.command), object: noun('piece', { article: 'a' }) }),
+          action('change', { subject: noun('command', { modifier: 'available', plural: true }) }))),
+        action('compare', { object: noun('animation'), destination: { preposition: 'with', term: noun('board', { modifier: 'settled' }) } })) } : {})});
 }
 
 export function relationalCompositionChoice(facts:{command:NativeCommand;goal:{gap:number;actor:string;target:string};score:number[];

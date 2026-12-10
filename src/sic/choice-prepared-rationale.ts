@@ -21,13 +21,29 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   if (preview) {
     const destination = point(preview.indicated), command = commandTerm(preview.command) ?? second;
     if (!command) return;
-    return emit('recheck_witnessed_preview', sentences(
+    const prior = commandTerm(preview.witness.command);
+    const role = preview.gesture?.point;
+    const marker = noun('indicator', { modifier: 'current' });
+    const addressed = role === 'subject' ? noun('piece', { location: point(preview.from) }) : marker;
+    const witness = preview.witness;
+    const explained = prior && role && command.kind === 'input' && command.point && prior.kind === 'input' && prior.point
+      && preview.basis === 'observed_here' && witness.arrived.every((v,i) => v === witness.indicated[i])
+      && (role === 'subject' ? preview.from : preview.indicated).every((v,i) => Math.floor(v/2) === command.point![i])
+      ? sentences(
+        action('reach', { subject: noun('piece', { modifier: 'matching', location: point(witness.from) }),
+          object: noun('position', { modifier: 'marked', location: point(witness.arrived) }), tense: 'past',
+          destination: { preposition: 'after', term: noun('click', { article: 'a', location: site(prior.point[0]+1, prior.point[1]+1, 'pixel') }) } }),
+        action('mark', { subject: marker, object: destination }),
+        action('use', { subject: such('SIC'), object: noun('click', { article: 'a', location: site(command.point[0]+1, command.point[1]+1, 'pixel') }),
+          destination: { preposition: 'on', term: addressed }, purpose: action('test', { object: noun('arrival', { modifier: 'predicted' }) }) }))
+      : undefined;
+    return emit('recheck_witnessed_preview', explained ?? sentences(
       action('predict', { subject: noun('indicator', { modifier: 'matching' }), object: noun('arrival', { article: 'a' }), tense: 'past',
         ...(preview.basis === 'observed_in_previous_level' ? { destination: { preposition: 'in' as const, term: noun('level', { article: 'a', modifier: 'earlier' }) } } : {}) }),
       action('mark', { subject: noun('indicator', { modifier: 'current' }), object: destination }),
       action('test', { subject: command, object: noun('rule', { modifier: 'observed' }),
         destination: { preposition: 'at', term: noun('arrangement', { modifier: 'current' }) }, tense: 'can' })),
-      { preview: { basis: preview.basis, from: preview.from, indicated: preview.indicated, command: preview.command, peers: preview.peers, witness: preview.witness } },
+      { preview: { basis: preview.basis, gesture: preview.gesture, from: preview.from, indicated: preview.indicated, command: preview.command, peers: preview.peers, witness: preview.witness } },
       check(action('reach', { subject: noun('piece'), object: destination })), [...evidence, preview.witness.before, preview.witness.after],
       check(preview.peers.length ? relate('while',
         action('cover', { subject: noun('piece', { location: point(preview.from) }), object: destination }),
