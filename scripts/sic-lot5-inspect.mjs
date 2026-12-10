@@ -188,6 +188,14 @@ if(priorPath){
   }
   console.log('PUBLIC_MATCH '+compared);
 }
+const changed=new Set();
+if (previous) for(const [i,b] of table.entries()){
+  const a=previous[i];
+  if(b.fields.some((f,k)=>f.legacy!==a.fields[k].legacy||f.options[0]?.text!==a.fields[k].options[0]?.text
+      ||f.display.status!==a.fields[k].display.status)){
+    if(['ONDE','TRCP'].includes(b.game))changed.add(b.game+'-'+b.n);
+  }
+}
 const runs=readFileSync(folder+'/run.jsonl','utf8').trim().split('\n').map(JSON.parse);
 for(const r of runs){
   const a=table.filter(x=>x.game===r.code);
@@ -207,7 +215,7 @@ for(const r of runs){
     orange:count(f=>f.display.status==='prewritten'),absent:count(f=>f.display.status==='absent'),
     public:sha(a.map(x=>[x.n,x.command,x.before,x.after]))}));
   if(!checks.every(Boolean))process.exitCode=1;
-  for(const {n,fields,proof,criterion} of a.filter(x=>x.target)){
+  for(const {n,fields,proof,criterion} of a.filter(x=>x.target||changed.has(x.game+'-'+x.n))){
     console.log('READ '+JSON.stringify([r.code,n,proof,criterion,...fields.map(f=>[f.legacy,f.options[0]?.text,f.options[0]?.key,f.display.status,f.display.text])]));
   }
 }

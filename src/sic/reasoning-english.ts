@@ -254,26 +254,26 @@ export const compareTerms = (left: Term, relation: Extract<Clause, { kind: 'comp
   ({ kind: 'comparison', left, relation, right });
 export const sentences = (...clauses: readonly Clause[]): Clause => ({ kind: 'sentences', clauses });
 
-export function renderTerm(value: Term, palette: readonly string[] = []): string {
+export function renderTerm(value: Term, palette: readonly string[] = [], describeInk = colorName): string {
   switch (value.kind) {
-    case 'color': return colorName(value.ink, palette);
+    case 'color': return describeInk(value.ink, palette);
     case 'such': return value.value;
     case 'input': {
       const name = publicActionLabels['ACTION' + value.command] ?? 'command ' + value.command;
-      return value.point ? name + ' at ' + renderTerm(site(value.point[0] + 1, value.point[1] + 1, 'pixel'), palette) : name;
+      return value.point ? name + ' at ' + renderTerm(site(value.point[0] + 1, value.point[1] + 1, 'pixel'), palette, describeInk) : name;
     }
     case 'reference': return value.unit === 'reading' ? String(value.index) : value.unit + ' ' + value.index;
-    case 'pair': return renderTerm(value.left, palette) + ' and ' + renderTerm(value.right, palette);
-    case 'list': return new Intl.ListFormat('en', { type: 'conjunction' }).format(value.items.map(item => renderTerm(item, palette)));
+    case 'pair': return renderTerm(value.left, palette, describeInk) + ' and ' + renderTerm(value.right, palette, describeInk);
+    case 'list': return new Intl.ListFormat('en', { type: 'conjunction' }).format(value.items.map(item => renderTerm(item, palette, describeInk)));
     case 'site': return value.unit === 'cell' ? `row ${value.row}, column ${value.column}` : `pixel (${value.column}, ${value.row})`;
     case 'count': {
       const quantity = value.count === value.total && value.count > 1 ? (value.count === 2 ? 'both' : `all ${value.count}`)
         : value.total === undefined ? String(value.count) : `${value.count} of ${value.total}`;
-      const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
+      const ink = value.ink !== undefined && palette[value.ink] ? describeInk(value.ink, palette) : undefined;
       return [value.quantity === 'no' ? 'no' : [value.quantity, quantity].filter(Boolean).join(' '), ink, value.modifier, value.total !== undefined || value.count !== 1 ? pluralNoun(value.head) : nouns[value.head], value.state].filter(Boolean).join(' ');
     }
     case 'noun': {
-      const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
+      const ink = value.ink !== undefined && palette[value.ink] ? describeInk(value.ink, palette) : undefined;
       const quantifier = value.modifier === 'both' || value.modifier === 'all';
       const earlyModifier = quantifier || value.modifier === 'brightest' || value.modifier === 'selected'
         || value.modifier === 'larger' || value.modifier === 'smaller' || value.modifier === 'largest' || value.modifier === 'smallest';
@@ -288,9 +288,9 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
           : `${Math.abs(amount)} ${relative.unit}s ${phrase}`;
         return (!relative.dx && !relative.dy ? 'at' : !relative.dx ? (Math.abs(relative.dy) === 1 ? 'directly ' : '') + axis(relative.dy, vertical)
           : !relative.dy ? (Math.abs(relative.dx) === 1 ? 'directly ' : '') + axis(relative.dx, horizontal)
-            : axis(relative.dy, vertical) + ' and ' + axis(relative.dx, horizontal)) + ' ' + renderTerm(relative.anchor, palette);
+            : axis(relative.dy, vertical) + ' and ' + axis(relative.dx, horizontal)) + ' ' + renderTerm(relative.anchor, palette, describeInk);
       })();
-      return [quantifier ? undefined : article, body, value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette), position].filter(Boolean).join(' ');
+      return [quantifier ? undefined : article, body, value.of && `of ${renderTerm(value.of, palette, describeInk)}`, value.with && `with ${renderTerm(value.with, palette, describeInk)}`, value.containing && `containing ${renderTerm(value.containing, palette, describeInk)}`, value.location && 'at ' + renderTerm(value.location, palette, describeInk), position].filter(Boolean).join(' ');
     }
   }
 }
@@ -300,16 +300,16 @@ function plural(value: Term | undefined): boolean {
     || value?.kind === 'noun' && (value.plural === true || value.modifier === 'both' || value.modifier === 'all');
 }
 
-export function renderClause(clause: Clause, palette: readonly string[] = []): string {
+export function renderClause(clause: Clause, palette: readonly string[] = [], describeInk = colorName): string {
   if (clause.kind === 'sentences') return clause.clauses.map(part => {
-    const text = renderClause(part, palette); return text.charAt(0).toUpperCase() + text.slice(1);
+    const text = renderClause(part, palette, describeInk); return text.charAt(0).toUpperCase() + text.slice(1);
   }).join('. ');
   if (clause.kind === 'comparison') {
     const relation = plural(clause.left) ? { exceeds: 'exceed', 'is less than': 'are less than', equals: 'equal', 'is at most': 'are at most' }[clause.relation] : clause.relation;
-    return `${renderTerm(clause.left, palette)} ${relation} ${renderTerm(clause.right, palette)}`;
+    return `${renderTerm(clause.left, palette, describeInk)} ${relation} ${renderTerm(clause.right, palette, describeInk)}`;
   }
-  if (clause.kind === 'test') return `check ${clause.certainty} ${renderClause(clause.prediction, palette)}`;
-  if (clause.kind === 'link') return `${renderClause(clause.lead, palette)}${clause.punctuation === 'comma' ? ',' : clause.punctuation === 'semicolon' ? ';' : ''} ${clause.relation} ${renderClause(clause.follow, palette)}`;
+  if (clause.kind === 'test') return `check ${clause.certainty} ${renderClause(clause.prediction, palette, describeInk)}`;
+  if (clause.kind === 'link') return `${renderClause(clause.lead, palette, describeInk)}${clause.punctuation === 'comma' ? ',' : clause.punctuation === 'semicolon' ? ';' : ''} ${clause.relation} ${renderClause(clause.follow, palette, describeInk)}`;
   const { subject, object, origin, destination, tense, negative, state, manner, instrument, location, extent, along, purpose, content } = clause;
   const [base, singular, past] = verbs[clause.verb];
   const modal = tense === 'can' || tense === 'may' || tense === 'must' || tense === 'would' || tense === 'should';
@@ -323,8 +323,8 @@ export function renderClause(clause: Clause, palette: readonly string[] = []): s
   const modalPurpose = purpose?.kind === 'action' && purpose.tense
     && ['can','may','must','would','should'].includes(purpose.tense);
   const aim = purpose && (modalPurpose && purpose.kind === 'action'
-    ? 'so that ' + renderClause({ ...purpose, subject: purpose.subject ?? subject ?? such('SIC') }, palette)
-    : 'to ' + renderClause(purpose, palette));
+    ? 'so that ' + renderClause({ ...purpose, subject: purpose.subject ?? subject ?? such('SIC') }, palette, describeInk)
+    : 'to ' + renderClause(purpose, palette, describeInk));
   const complement = object && (clause.verb === 'agree' ? 'on' : clause.verb === 'differ' ? 'from' : undefined);
   // A single stationary mark has one position. Keep quantified comparisons
   // and multi-mark observations unchanged.
@@ -332,16 +332,24 @@ export function renderClause(clause: Clause, palette: readonly string[] = []): s
     && subject.count === 1 && !subject.quantity && destination?.preposition === 'in'
     && destination.term.kind === 'noun' && destination.term.head === 'position' && destination.term.modifier === 'same';
   const actor = singleStay ? noun(subject.head, { modifier: subject.modifier, ink: subject.ink }) : subject;
-  return [actor && renderTerm(actor, palette), verb, complement, object && renderTerm(object, palette), state, manner,
-    origin && `from ${renderTerm(origin, palette)}`,
-    along && `along ${renderTerm(along, palette)}`,
-    destination && `${destination.preposition} ${renderTerm(singleStay && destination.term.kind === 'noun' ? { ...destination.term, plural: undefined } : destination.term, palette)}`,
-    extent && 'over ' + renderTerm(extent, palette), location && 'at ' + renderTerm(location, palette), instrument && 'with ' + renderTerm(instrument, palette),
-    content && 'that ' + renderClause(content, palette), aim].filter(Boolean).join(' ');
+  // A marked height is a target, not an upper bound on the measured height.
+  const argument = (term: Term) => {
+    if (subject?.kind === 'noun' && subject.head === 'gauge' && term.kind === 'count'
+      && term.head === 'pixel' && term.total !== undefined && term.count > term.total) {
+      return renderTerm({ ...term, total: undefined }, palette, describeInk) + ' (target ' + term.total + ')';
+    }
+    return renderTerm(term, palette, describeInk);
+  };
+  return [actor && renderTerm(actor, palette, describeInk), verb, complement, object && argument(object), state, manner,
+    origin && `from ${argument(origin)}`,
+    along && `along ${renderTerm(along, palette, describeInk)}`,
+    destination && `${destination.preposition} ${argument(singleStay && destination.term.kind === 'noun' ? { ...destination.term, plural: undefined } : destination.term)}`,
+    extent && 'over ' + renderTerm(extent, palette, describeInk), location && 'at ' + argument(location), instrument && 'with ' + renderTerm(instrument, palette, describeInk),
+    content && 'that ' + renderClause(content, palette, describeInk), aim].filter(Boolean).join(' ');
 }
 
-export function renderSentence(clause: Clause, palette: readonly string[] = []): string {
-  const text = renderClause(clause, palette);
+export function renderSentence(clause: Clause, palette: readonly string[] = [], describeInk = colorName): string {
+  const text = renderClause(clause, palette, describeInk);
   return text.charAt(0).toUpperCase() + text.slice(1) + '.';
 }
 

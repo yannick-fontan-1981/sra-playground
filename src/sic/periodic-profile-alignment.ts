@@ -207,7 +207,8 @@ function totalsAfter(layout: Layout, sample: Sample, shifts: number[]): number[]
 }
 
 function gaugeReadings(layout: Layout, totals: number[]): string {
-  return layout.gauges.map((gauge, i) => ({ x: gauge.x, reading: `${totals[i]} of ${gauge.height}` }))
+  return layout.gauges.map((gauge, i) => ({ x: gauge.x, reading: totals[i]! > gauge.height
+    ? `${totals[i]} (target ${gauge.height})` : `${totals[i]} of ${gauge.height}` }))
     .sort((first, second) => first.x - second.x).map(({ reading }) => reading).join(', ');
 }
 
