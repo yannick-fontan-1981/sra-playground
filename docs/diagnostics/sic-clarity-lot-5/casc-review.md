@@ -115,3 +115,8 @@ No native CASC replay was started during this preparation. Raw local gate logs r
 Source `2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343`, run `48482008654`. **6 niveaux / 95 actions exacts F**, typage et **51/51 tests**. Delta de **32 Why** relu ; Why **93/95**, Check **93/95**, Observed affiché **0/95** ; **92 candidats immédiats + A2 différé** sont évalués séparément. Registre commun inchangé. Note affichée **3,7/5** sur **95 actions / 285 champs** ; hypothèse avec retours typés **4,4/5**, non attribuée au viewer. Les anciennes notes restent source liées.
 
 Voir `casc-2d56-review.json` et `casc-2d56-review.md` pour les comparaisons exactes, preuves, limites de reprise des rasters 7f et cadrages. Prochaine action : intégration commune des retours stricts/différés ; conserver A67–68 orange. Dans Playground, ouvrir L2 A7–18, L3 A33–38, L4 A43–55, L5 A63–68, L6 A74–95. Ne pas relancer CASC sans changement de source.
+
+
+## Supplément de preuve — contrôle des octets récupérés
+
+Le run **48486866050**, job **148947813644**, exécuté sur `db100123`, a rouvert les artefacts7f et2d56. Il a rehaché les **190 lignes brutes** des95actions et comparé les matrices `proof.before/after`, les frames publiques, les palettes, les commandes et les métadonnées : **aucune différence**. La revue visuelle complète7f est donc réutilisée sur identité exacte, en plus de la relecture des32Why2d56. Ce contrôle CI ferme la réserve des octets qui était restée ouverte lors de la coupure locale. La note3,7/5, les verdicts et l'absence d'admission automatique restent inchangés. Voir [manifest des preuves](proof-recovery-manifest.json).

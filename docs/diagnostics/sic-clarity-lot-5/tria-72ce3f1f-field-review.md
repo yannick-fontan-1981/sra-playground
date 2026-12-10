@@ -114,15 +114,24 @@ La première lacune reste **niveau 1, action 1**. Le Why de field-repair ne gard
 
 Les actions communes sont A1 field-repair ; A2–5, A7, A11–13 et A15 cavity-access ; A6 et A8–10 public-input ; A14 prepared-effects. Elles restent orange. A14 demande une mesure de Right seul, alors que son héritage mentionne deux essais : le futur raccord doit retrouver le moment de publication de la comparaison, pas la présenter comme le constat immédiat d'un seul geste. A15 doit garder « exact winning condition remains open » malgré l'avance du niveau.
 
-## Portée visuelle et empreintes
+## Portée visuelle et empreintes finales
 
-Les faits, textes, références et preuves des 119 paires ont été comparés. **Aucune nouvelle image brute 72ce n'a encore été ouverte dans cette passe, et les 119 lignes d'audit 72ce n'ont pas encore été re-hachées indépendamment.** L'environnement d'exécution était indisponible ; le reçu natif et les logs complets donnent les contrôles de source et de parcours. La comparaison brute et les images extraites sont en cours de récupération sur le job suivant.
+La récupération du run `48486866050`, job `148947813644`, a **re-haché les 238 lignes d'audit 9b/72ce**. Les 119 paires de preuves avant/après, images publiques et animations, palettes, commandes et métadonnées de preuve sont entièrement identiques entre les deux sources. Les 119 recadrages de preuve actuels sont localisés ; aucune action n'est dépourvue de locateur. Cette vérification a été exécutée en CI, pas dans l'environnement local indisponible.
 
-Les 12 actions inspectées visuellement sur 9b restent attribuées à 9b : A1, A17, A29, A33, A34, A64, A87, A88, A97, A110, A111 et A119. Leurs images ne sont pas rebaptisées 72ce. Le JSON fournit les ancres actuelles pour une inspection complémentaire précise.
+Les deux planches actuelles ont été ouvertes et relues : **A16, A25, A26, A33, A64, A87, A97, A98, A104, A110, A111 et A119**. Elles montrent 24 vues de plateau et 12 paires de recadrages natifs. La sélection A16, les deux atterrissages A25→26, les routes A97→98 et A104, les deux violettes A110→111 et les témoins terminaux A33/A64/A87/A119 correspondent aux faits décrits.
 
-Artefact 72ce : `16372366772`, 9172803 octets ; SHA-256 ZIP `cfdcfe1a01c2b5d4d08c85507d1092e47113e0b614dc90f55b9baf5670e8c067`. Audit : `lot5-artifacts/series-47-final.jsonl.audit.jsonl`.
+- [Planches TRIA 72ce — sélection, trajet et fins](images/tria-final-part1-72ce3f1f.png), SHA-256 `f11f6f9ce4b3a5104619b75dbba2aa72e37e131b3c2b5f64a9fe100168664aa4`.
+- [Planches TRIA 72ce — destinations et changement de plan](images/tria-final-part2-72ce3f1f.png), SHA-256 `f52534ba463801a0d8580a0ae158b18b4fbf5173daa554d9d96150b63892947b`.
 
-| Action | Niveau | Offset | Octets | SHA-256 de la ligne annoncé dans le rapport |
+**Portée conservée exactement :** A17 et A34 sont confirmées par les faits, les tests natifs, la comparaison brute exacte et leurs recadrages localisés ; elles ne sont pas déclarées fraîchement ouvertes dans ces planches. A29 avait été inspectée sur 9b et son image témoin est identique octet pour octet sur 72ce. Les anciennes images restent attribuées à 9b.
+
+Cette vérification visuelle ne change pas les verdicts de champ ni la note 3,0/5. La couverture structurelle recalculée vaut **23 moments sur 31, pour 24 variantes**. Ce dénombrement mesure la présence de faits dans les canaux ; il n'est ni une note éditoriale ni une admission blanche.
+
+Artefact natif 72ce : `16372366772`, 9172803 octets ; SHA-256 ZIP `cfdcfe1a01c2b5d4d08c85507d1092e47113e0b614dc90f55b9baf5670e8c067`. Artefact de récupération : `16373074394`, 28 941 493 octets ; SHA-256 ZIP `936bad451f31f2fdb9b8d1d8149b09171d2c0144b5ea33ec11699de5f9e77edb`.
+
+Audit courant : `lot5-artifacts/series-47-final.jsonl.audit.jsonl`.
+
+| Action | Niveau | Offset | Octets | SHA-256 re-vérifié en CI |
 |---|---:|---:|---:|---|
 | 17 | 2 | 15406983 | 205019 | `c4f1458b4cb500cd54b92b58a7edc41b0c4317c656e45543d981760d4a6981c3` |
 | 34 | 4 | 20605746 | 361054 | `61df78a317ba07938686a965ac35a326bd799c560e4d866aceb9d0f3b9ed6d70` |
@@ -131,10 +140,18 @@ Artefact 72ce : `16372366772`, 9172803 octets ; SHA-256 ZIP `cfdcfe1a01c2b5d4d08
 | 111 | 6 | 52446585 | 734354 | `0fe0fe0d24760f88f16af782ca3fff4053fa4038b9a89bb71395dfec021f67fc` |
 | 119 | 6 | 56524797 | 936364 | `e4efb6cba9fc1f87c0d24e876bf67c7e67503f97d1519db3575854f010ecad05` |
 
-Les références avant/après complètes, toutes les positions et les 119 locateurs sont conservés dans le JSON.
+Les références avant/après complètes, toutes les positions et les 119 locateurs sont conservés dans le JSON. Il garde aussi l'état de la revue avant récupération et les résultats ultérieurs, sans réécrire le ledger 9b.
 
 ## Prochaine action exacte
 
-Lire le résultat de la récupération et la comparaison brute 9b→72ce ; ouvrir les images effectivement extraites pour compléter uniquement ce périmètre visuel. Les ancres prévues sont A16, A25, A26, A33, A64, A87, A97, A98, A104, A110, A111 et A119 ; A17/A34 restent également documentées avec leurs locateurs pour les recadrages automatiques. Ajouter un supplément visuel sans écraser ce ledger source.
+Le périmètre propre TRIA est prêt pour le rapprochement commun ; aucune nouvelle source TRIA n'est demandée par cette revue. Dans Playground, ouvrir :
 
-Dans Playground, sélectionner **TRIA** et ouvrir dans cet ordre : **niveau 2 A16→17**, **niveau 4 A34→35**, **niveau 6 A97→98**, **A110→111**, puis **A119, image 54**. Comparer Why, Check et Observed séparément. Conserver les champs communs et Observed courant en orange. Revenir ensuite à **GMAP db100, niveau 6 A66→67** quand son reçu exact est disponible.
+| Niveau | Action globale | Geste dans le niveau | Question à relire |
+|---|---:|---:|---|
+| 2 | 16→17 | 1→2 | Sélection exposée puis marqueur déplacé : le retour répond-il à chaque partie de Check ? |
+| 4 | 34→35 | 1→2 | Sélection mesurée malgré le changement des panneaux, puis axe à mesurer. |
+| 6 | 97→98 | 10→11 | Prochain atterrissage distinct de la destination finale. |
+| 6 | 110→111 | 23→24 | Plan antérieur conditionnel, autre violette au premier départage, nouvelle destination choisie. |
+| 6 | 119 | 32 | Image 54 : disposition relative vérifiée avant d'ajouter le compteur officiel. |
+
+Lors du raccord commun, reprendre **niveau 1 A1** et **A14→15** : conserver la question concrète, le moment de publication du comparatif et l'incertitude de la condition gagnante. Why, Check et Observed sont à admettre séparément. Le texte hérité reste orange tant que le raccord commun n'a pas une preuve et une lecture suffisantes.

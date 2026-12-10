@@ -12710,5 +12710,22 @@
         }
       }
     }
-  ]
+  ],
+  "proofIdentityAddendum": {
+    "executingSourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+    "runId": 48486866050,
+    "jobId": 148947813644,
+    "sourceCompared": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+    "previousSource": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+    "actions": 95,
+    "rawLineHashesVerified": 190,
+    "proofBeforeAfterChanges": 0,
+    "publicFramesAndPaletteChanges": 0,
+    "commandChanges": 0,
+    "proofMetadataChanges": 0,
+    "implication": "The complete7f raster review can be reused for identical current proof/public matrices. The earlier local-executor interruption remains historical; this CI comparison closes its pending exact-byte gate.",
+    "ratingChanged": false,
+    "whiteAdmissionsChanged": false,
+    "evidence": "proof-recovery-manifest.json"
+  }
 }

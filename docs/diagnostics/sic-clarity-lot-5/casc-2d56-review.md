@@ -84,3 +84,8 @@ Le ledger `casc-2d56-review.json` contient chaque action, les trois paires de te
 ## Prochaine action exacte
 
 Aucune nouvelle exécution CASC n’est nécessaire tant que cette source ne change pas. Pour l’intégration commune, raccorder le lecteur/compositeur strict et traiter la publication différée séparément ; conserver A67–68 en orange jusqu’à correction du producteur commun. Ouvrir dans Playground : **L1 A1–6** (approche et premier résultat), **L2 A7–18** (prise de contrôle puis connexion dévoilée), **L3 A33–38**, **L4 A43–55** (relais vers le trou), **L5 A63–68** (sélection et deux actions communes), **L6 A74–95**, avec attention à **A82–83** puis aux activations de cibles. Aucun merge main ni publication du site.
+
+
+## Supplément de preuve — contrôle des octets récupérés
+
+Le run **48486866050**, job **148947813644**, exécuté sur `db100123`, a rouvert les artefacts7f et2d56. Il a rehaché les **190 lignes brutes** des95actions et comparé les matrices `proof.before/after`, les frames publiques, les palettes, les commandes et les métadonnées : **aucune différence**. La revue visuelle complète7f est donc réutilisée sur identité exacte, en plus de la relecture des32Why2d56. Ce contrôle CI ferme la réserve des octets qui était restée ouverte lors de la coupure locale. La note3,7/5, les verdicts et l'absence d'admission automatique restent inchangés. Voir [manifest des preuves](proof-recovery-manifest.json).
