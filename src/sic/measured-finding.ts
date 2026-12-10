@@ -1,8 +1,11 @@
+import { measureLineReturn, composeLineReturn } from './repeated-line-return.ts';
+import type { RepeatedLinearChoiceFacts } from './choice-repeated-linear-rationale.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { NativeResolution } from './native-resolution.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import { isReasoningClause, type Clause } from './reasoning-english.ts';
 import { catalogueFinding, radialFinding } from './catalogue-and-rotation-return.ts';
+import { readFramedSearchReturn, composeFramedSearchReturn } from './framed-search-explanation.ts';
 import { locatedReturn } from './located-return.ts';
 import { readTurnPostReturn, composeTurnPostReturn } from './arrange-turn-posts-rationale.ts';
 import { readFieldIsolationReturn, composeFieldIsolationReturn } from './field-isolation-clarity.ts';
@@ -84,6 +87,28 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
   if (!previous || !next || Number(previous[1]) + 1 !== Number(next[1])
     || (check.boardFingerprint && check.boardFingerprint !== next[2])) return;
   try {
+    if (check.family === 'sic_trial_repeated_linear_controls' && !won && check.reason === 'click_changed_interface'
+      && check.matched === null && receipt.command === 6 && boards && choice.criterion.startsWith('repeated_linear.input.')
+      && choice.facts.depth === 0 && facts.schema === 'sic.repeated-line-return.v1') {
+      const lines = choice.facts.repeatedLines as RepeatedLinearChoiceFacts;
+      if (JSON.stringify(lines.point) !== JSON.stringify(receipt.clickPosition)) return;
+      const measured = measureLineReturn(boards.before, boards.after, lines, before, after);
+      if (!measured || JSON.stringify(measured) !== JSON.stringify(facts)) return;
+      return composeLineReturn(measured);
+    }
+    if (check.family === 'sic_follow_stable_reference' && !won && check.reason === 'exact_window_not_accepted'
+      && check.matched === false && receipt.command === 6 && choice.criterion === 'view.submit_only_exact_window') {
+      const f = readFramedSearchReturn(facts, before, after);
+      if (f?.kind !== 'submission' || f.accepted || !f.selected || !receipt.clickPosition || !boards
+        || f.examined !== choice.facts.examined || JSON.stringify(f.image) !== JSON.stringify(choice.facts.image)
+        || JSON.stringify(f.reference) !== JSON.stringify(choice.facts.reference)
+        || JSON.stringify(f.selected) !== JSON.stringify(choice.facts.window)) return;
+      const [x, y] = f.selected, [l, t] = f.reference;
+      if (receipt.clickPosition[0] !== x + Math.floor(f.sampleRows[0]!.length / 2)
+        || receipt.clickPosition[1] !== y + Math.floor(f.sampleRows.length / 2)
+        || !f.sampleRows.every((row, j) => row.every((v, i) => v === boards.before[y+j]?.[x+i] && v === boards.before[t+1+j]?.[l+1+i]))) return;
+      return composeFramedSearchReturn(f);
+    }
     const report = reports.get(check.family);
     const finding = report ? inRange(facts, receipt, won, boards) && report(facts, before, after)
       : check.family === 'sic_catalogue_comparison' ? !won && catalogueFinding(receipt, choice)

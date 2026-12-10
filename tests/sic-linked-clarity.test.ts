@@ -41,7 +41,7 @@ test('an initial marker experiment remains a question until a measured return ex
   const learned = render(linkedMarkerChoice({ ...facts, intent: 'align', coupling: earlier }, evidence));
   assert.match(learned.why, /earlier return confirmed/);
   assert.match(learned.check, /active mark.*pixel \(13, 9\)/);
-  assert.match(learned.check, /projected center at pixel \(12, 7\)/);
+  assert.match(learned.check, /projected midpoint at pixel \(12, 7\)/);
   assert.equal(learned.captured.facts.rule, 'floor_mean_of_two_marker_positions');
   assert.deepEqual(learned.captured.facts.grammarDependency, ['midpoint']);
 });
@@ -184,4 +184,22 @@ test('a successful linked-group pickup proof retains source, old piece, new piec
   for (const [x, y] of [[15, 10], pickupCenter, anchors[0], anchors[1], point])
     assert.ok(left <= x && x <= right && top <= y && y <= bottom);
   assert.ok(right - left > 4 && bottom - top > 4);
+});
+
+test('only a consistent projection names the contributing points and rounds a fractional mean down', () => {
+  const moved = render(linkedGroupRouteChoice({ ...base, move: [8,9], confirmedAt: null }, evidence));
+  assert.match(moved.why, /midpoint of pixel \(9, 10\) and pixel \(14, 16\) would be at pixel \(11, 13\)/);
+  assert.match(moved.why, /rounds down each coordinate/);
+  const four = render(linkedGroupRouteChoice({ ...base, anchors: [[3,5],[13,15],[1,1],[15,19]],
+    nextCenter: [9,11], remaining: 1 }, evidence));
+  assert.match(four.why, /average position of all 4 markers/);
+  assert.doesNotMatch(four.why, /midpoint|rounds down|should become/);
+  const inconsistent = render(linkedGroupRouteChoice({ ...base, nextCenter: [8, 9] }, evidence));
+  assert.doesNotMatch(inconsistent.why, /midpoint|average position|rounds down/);
+});
+
+test('the measured pickup and its forecast distinguish painted and retained quarters', () => {
+  const { check } = render(linkedGroupRouteChoice(base, evidence));
+  assert.match(check, /upper left quarter of the piece becomes green/);
+  assert.match(check, /lower right quarter of the piece stays unchanged/);
 });

@@ -1,9 +1,11 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-18-compare-returned-pieces-to-known-frames",
-  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "series": "campaign-2-series-01-markers-doors-and-revision",
+  "baseSha": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
+    "R11L",
+    "UPST",
     "CATR"
   ],
   "requestedFromLevel": 1,
@@ -11,10 +13,20 @@
   "revision": 1,
   "previousRuns": [
     {
+      "game": "R11L",
+      "sourceSha": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+      "runId": 48573613590
+    },
+    {
+      "game": "UPST",
+      "sourceSha": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+      "runId": 48573613590
+    },
+    {
       "game": "CATR",
-      "sourceSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
-      "runId": 48550034475
+      "sourceSha": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+      "runId": 48573613590
     }
   ],
-  "notes": "The previous run covers all 121 actions. Match targetBefore and seated against the decision frames, including 44, 45 and 49. Recheck all F prefixes and unchanged inherited and composed fields."
+  "notes": "Replay three changed fact producers. Verify all 290 actions and F prefixes. Rebind previously reviewed fields only after checking the rendered words and their evidence against the common replay."
 }

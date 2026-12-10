@@ -2,7 +2,7 @@ import { composeCompartmentGrowthChoice } from './choice-compartment-growth-rati
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedSettledRegions } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { selectTimedCompartment } from './timed-compartment-growth.ts';
@@ -521,12 +521,37 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
   const reserve: NativeBox = [spent, meter.row, spent, meter.row];
   const animation = observedCompletionFrame(frames, encloseReturnRegions(passage, [reserve]), frame =>
     openGates(layout, frame).includes(gate) === expectedOpen && readMeter(frame, meter) === turns - 1);
+  let settled: ReturnType<typeof observedSettledRegions>;
   let extra = '';
   let unresolved = false;
   let resolutionObservation: Readonly<Record<string, unknown>> | undefined;
   if (phase === 'stage_growth' || phase === 'advance_growth' || phase === 'prepare_route') {
     const size = choice.focus[0]?.area ?? 0;
-    const largest = Math.max(0, ...readInhabitants(layout, second).filter(sprite => sprite.color === proposal.grower).map(sprite => sprite.area));
+    const candidates = readInhabitants(layout, second).filter(sprite => sprite.color === proposal.grower);
+    const largest = Math.max(0, ...candidates.map(sprite => sprite.area));
+    const leaders = candidates.filter(sprite => sprite.area === largest);
+    const tracked = choice.focus[0], leader = leaders[0];
+    // Measure the end of the turn, not the earlier frame where the latch
+    // first moved. Never use the next choice as evidence for this return.
+    if (tracked && leader && leaders.length === 1 && tracked.color === proposal.grower
+      && readMeter(first, meter) === turns && readMeter(second, meter) === turns - 1) {
+      const open = openGates(layout, second);
+      const closed = choice.route.filter(step => !open.includes(step)).map(step => step.point);
+      settled = observedSettledRegions(first, second, [
+        { label: expectedOpen ? 'Opened passage' : 'Closed passage', box: passage },
+        { label: 'Turn spent', box: reserve },
+        { label: 'Previous size', box: tracked.box },
+        { label: 'Largest piece after the turn', box: leader.box },
+        { label: 'Reference', box: choice.threshold.box },
+        ...closed.map(([x,y]) => ({ label: 'Closed on the route', box: [x,y,x,y] as NativeBox })),
+      ]);
+      if (settled) resolutionObservation = {
+        schema: 'sic.compartment-progress.v1', beforeObservationRef: before.observation_ref,
+        afterObservationRef: after.observation_ref, gate: gate.point, opened: open.includes(gate), floor: layout.floor,
+        turnsBefore: turns, turnsAfter: turns - 1, slot: [spent, meter.row], pending: meter.pending, spent: meter.spent,
+        largest: { box: leader.box, color: leader.color, area: leader.area }, closed,
+      };
+    }
     unresolved = largest <= size && phase !== 'prepare_route';
     extra = largest > size ? ` The largest piece in the tracked growth state now covers ${largest} pixels, up from ${size}.`
       : ' Growth is still unconfirmed.';
@@ -566,7 +591,7 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
   return { events: [], reviewEvidence: observed,
     ...(resolutionObservation ? { resolutionObservation } : {}),
     ...(unresolved ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}),
-    ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites' as const, focus: [
+    ...(settled ? { resolutionAnimation: settled } : animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites' as const, focus: [
       { label: expectedOpen ? 'Opened passage' : 'Closed passage', box: passage },
       { label: 'Turn spent', box: reserve },
     ] } } : {}) };

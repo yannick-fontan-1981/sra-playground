@@ -738,6 +738,10 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
       const proof = matched ? observedTrackedRegions(frames ?? [], second, focus)
         ?? observedSettledRegions(first, second, focus) : undefined;
       return { events: [], ...(proof ? { resolutionAnimation: proof } : {}),
+        ...(matched && acquired && group.bodyPattern ? { resolutionObservation: {
+          ...observedLink, kind: 'painted', actual: centroid(points), activeMarker: points[move.index]!,
+          before: uniformQuarters(group.bodyPattern, radius), after: uniformQuarters(acquired, radius),
+        } } : {}),
         ...(matched && !touching && !acquired ? { resolutionObservation: {
           ...observedLink, kind: selecting ? 'selected' : 'moved',
           actual: centroid(points), activeMarker: points[move.index]!,
