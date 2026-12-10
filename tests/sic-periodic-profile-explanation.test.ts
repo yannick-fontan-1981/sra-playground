@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import type { NativeObservation } from '../src/logos-engine/v6-native-types.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { createSicPeriodicProfileAlignment } from '../src/sic/periodic-profile-alignment.ts';
+import { capturePeriodicProfileReturn, composePeriodicProfileReturn, periodicProfileExplanation, readPeriodicProfileReturn,
+  type PeriodicProfileLayout } from '../src/sic/periodic-profile-explanation.ts';
+import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
+
+const fixture = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-periodic-profile-choice-f.json.gz', import.meta.url))).toString());
+const sample = (sequence: number) => fixture.samples.find((s: any) => s.sequence === sequence);
+// Landmark boxes and colors are synthetic. These three gauge columns are the
+// unique columns satisfying both F41 and F44 recorded before/after sum vectors.
+const layout: PeriodicProfileLayout = { selectors: [[2, 2, 5, 4], [9, 2, 12, 4], [16, 2, 19, 4]],
+  buttons: [[43, 0, 51, 6], [54, 0, 62, 6]], colors: [7, 8, 9], top: 8, bottom: 48,
+  gauges: [11, 33, 54].map((x, i) => ({ x, base: 61, height: [7, 2, 3][i]!, box: [x - 4, 61 - [7, 2, 3][i]!, x + 4, 61] })) };
+const observation = (sequence: number) => ({ observation_ref: sample(sequence).decisionRef, level_epoch: 6, levels_completed: 5, state: 'NOT_FINISHED' }) as NativeObservation;
+const rotate = (profile: number[], amount: number) => profile.map((_, x) => profile[((x - amount) % profile.length + profile.length) % profile.length]!);
+const current = (f: any) => ({ profiles: f.profiles, selected: f.previousSelected, totals: f.totals });
+const control = (sequence: number) => ({ action_ref: sample(sequence).facts.input, data: sequence === 44 ? { x: 47, y: 3 } : {} });
+const result = (sequence: number) => {
+  const s = sample(sequence), f = s.facts, before = observation(sequence);
+  return capturePeriodicProfileReturn({ before, after: { ...before, observation_ref: before.observation_ref.replace(`revision:${sequence}`, `revision:${sequence + 1}`),
+    ...(sequence === 44 ? { state: 'WIN', levels_completed: 6 } : {}) }, layout, previous: current(f),
+    returned: { profiles: f.profiles.map((profile: number[], i: number) => rotate(profile, f.shifts[i])), selected: f.selected, totals: f.predicted },
+    expectedShifts: f.shifts, expectedSelected: f.selected, frameIndex: sequence === 44 ? 2 : null,
+    reverseWasKnown: f.reverseConfirmed, reverseTestedHere: f.left, routeNeedsReverse: f.conditionalReverse });
+};
+const text = (f: ReturnType<typeof result>) => {
+  const clause = composePeriodicProfileReturn(f); assert.ok(isReasoningClause(clause)); return renderSentence(clause);
+};
+
+test('F41 preserves the temporary gap increase, complete conditional continuation and a separate Check', () => {
+  const s = sample(41), facts = { ...s.facts, layout, control: control(41) }, copy = structuredClone(facts);
+  const choice = periodicProfileExplanation(facts, s.locations.knownCitedEvidence);
+  assert.deepEqual(facts, copy);
+  assert.ok(captureChoiceRationale(choice, { observationRef: s.decisionRef, sequence: 40, level: 6, stepIndex: 0 }));
+  const why = renderSentence(choice.clause), check = renderSentence(choice.expected!);
+  assert.match(why, /gap from 10 pixels to 12 pixels/);
+  assert.match(why, /shortest route of 4 commands/);
+  assert.match(why, /remaining sequence uses Right, Click at pixel \(48, 4\), and Click at pixel \(48, 4\)/);
+  assert.match(why, /if the leftmost button.*reverses the measured shifts/);
+  assert.match(check, /3 of 7 pixels/); assert.match(check, /1 of 2 pixels/); assert.match(check, /10 of 3 pixels/);
+});
+
+test('F41 observed values verify only the current shift while the later reverse remains unconfirmed', () => {
+  const f = result(41);
+  assert.ok(readPeriodicProfileReturn(f, f.beforeRef, f.afterRef));
+  assert.deepEqual(f.actualShifts, [1, 0, 0]);
+  assert.equal(f.predictionMatched, true);
+  assert.equal(f.reverseTestedHere, false); assert.equal(f.remainingReverseUnconfirmed, true);
+  const observed = text(f);
+  assert.match(observed, /rightward shift of 1 column/);
+  assert.match(observed, /3 of 7 pixels/); assert.match(observed, /1 of 2 pixels/); assert.match(observed, /10 of 3 pixels/);
+  assert.match(observed, /supports the prediction of the current step/);
+  assert.match(observed, /reverse shift.*remains unconfirmed/);
+  assert.doesNotMatch(observed, /all targets|completion of level/);
+});
+
+test('F44 terminal readings are retained independently of official progress', () => {
+  const f = result(44);
+  assert.ok(readPeriodicProfileReturn(f, f.beforeRef, f.afterRef));
+  assert.deepEqual(f.actualShifts, [-1, -2, -3]);
+  assert.deepEqual(f.returned!.totals, [7, 2, 3]);
+  assert.equal(f.completedLevel, 6); assert.equal(f.frameIndex, 2);
+  const observed = text(f);
+  for (const n of [1, 2, 3]) assert.match(observed, new RegExp(`leftward shift of ${n} column`));
+  assert.match(observed, /all 7 pixels/); assert.match(observed, /both pixels/); assert.match(observed, /all 3 pixels/);
+  assert.match(observed, /game recorded the completion of level 6/);
+});
+
+test('a terminal record with no usable frame cannot turn the projected gauges into observed heights', () => {
+  const s = sample(44), f = s.facts, family = createSicPeriodicProfileAlignment(), before = observation(44);
+  const after = { ...before, observation_ref: before.observation_ref.replace('revision:44', 'revision:45'), levels_completed: 6, state: 'WIN' };
+  const proposal = { local: { epoch: 6, layout, gain: f.gain, refs: [], stopped: false, leftReverseRef: before.observation_ref },
+    current: current(f), step: { action: control(44), strategy: f.strategy, selected: f.selected, shifts: f.shifts, box: layout.buttons[0], routeLength: 1 }, needId: 'test' };
+  for (const frames of [[], [[[0]]]]) {
+    const record = family.record!(before, after, control(44), [], [], proposal as any, 0, frames) as any;
+    const proof = readPeriodicProfileReturn(record.resolutionObservation, before.observation_ref, after.observation_ref);
+    assert.ok(proof); assert.equal(proof.returned, null); assert.equal(proof.actualShifts, null);
+    assert.match(text(proof), /does not confirm the height of the gauges/);
+    assert.doesNotMatch(text(proof), /gauge at pixel.*shows|leftward shift/);
+  }
+});
+
+test('the reader rejects forged totals, incompatible shifts and malformed samples', () => {
+  const f = result(41), read = (value: unknown) => readPeriodicProfileReturn(value, f.beforeRef, f.afterRef);
+  assert.equal(read({ ...f, afterRef: 'future' }), undefined);
+  assert.equal(read({ ...f, returned: { ...f.returned, totals: [7, 2, 3] } }), undefined);
+  assert.equal(read({ ...f, actualShifts: [-1, 0, 0] }), undefined);
+  assert.equal(read({ ...f, returned: { ...f.returned, profiles: [null] } }), undefined);
+  assert.equal(read({ ...f, returned: null, actualShifts: null, predictionMatched: true }), undefined);
+  assert.equal(read({ ...f, reverseTestedHere: true }), undefined);
+});
