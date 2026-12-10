@@ -58,3 +58,11 @@ Les autres champs restent en réserve. Un simple nombre de pixels ne remplace pa
 |---|---|---:|---|---|
 | SS01 | 36, 32, 42, 79, 61, 116, 37, 41 | 600 | 1 reset, 0 undo | `fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044` |
 | SS05 | 36, 65, 51, 87, 31, 26, 59, 38 | 1217 | 0 reset, 0 undo | `abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7` |
+
+## Contrôle après synchronisation
+
+Le commit `2868b7ed` réunit `12383a06` et `1e48ce6c`. Les 15 conflits de contenu ont été résolus en conservant la grammaire commune, les preuves des autres lots et les producteurs de cette branche. Les empreintes de huit fichiers ont été réconciliées. Le contrôle historique reconstitue les catalogues originaux octet par octet. Les 942 champs témoins et les cinq reprises conservent leurs verdicts.
+
+L’[archive synchronisée](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48657135928/artifacts/16460699892) a pour SHA-256 `17b30b08171a82132f03706f49eed25b26f0f02bca8acf1efe8990ef4d35078d`. Les 837 gestes retrouvent les mêmes images et l’ensemble des 891 signatures retenues. Les textes comparés aux deux gels ne diffèrent qu’au Why et au Check de SS01 L3 A69, hors des admissions. Le contrôle composé y devient disponible. Le [calcul avant synchronisation](series-18-coverage-before-sync.json) comptait 61 moments complets sur 88. Le [calcul après synchronisation](series-18-coverage.json) en compte 62. SS05 conserve 26 moments complets sur 36. Les deux notes arrondies sont inchangées.
+
+La première vérification du navigateur exigeait trois images même en cas de transition immédiate. À A366, le reçu confirme une unique image du niveau suivant. Le panneau ne montre que la décision et le dernier état antérieur. Le contrôle révisé exige une transition officielle, le mouvement projeté et la réserve orange du résultat pour accepter ces deux vues. Il vérifie toujours les pixels des trois images des autres cibles.

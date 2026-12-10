@@ -20,8 +20,8 @@ Le [barème](../sic-choice-rationale-109/explainability-rubric.md) donne le mêm
 | [PRTL](prtl-native-review-ff9333.json) | `ff9333` | A8–25 | 3,0 | 4,0 | 2,0 | 3,0 | 5,0 | **3,4** |
 | [SIGN](sign-native-review-804e4e.json) | `804e4e` | 29 gestes | 3,5 | 3,5 | 3,0 | 3,0 | 3,4 | **3,3** |
 | [SMLP](series-14-SMLP-review.json) | `1249f740` | 59 gestes, 27/27 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
-| [SS01](series-18.md) | `4e150e33` | 444 gestes, 61/88 moments | 3,4 | 3,8 | 3,0 | 3,9 | 3,5 | **3,5** |
-| [SS05](series-18.md) | `4e150e33` | 393 gestes, 26/36 moments | 3,6 | 3,8 | 3,2 | 3,8 | 3,6 | **3,6** |
+| [SS01](series-18.md) | `2868b7ed` | 444 gestes, 62/88 moments | 3,4 | 3,8 | 3,0 | 3,9 | 3,5 | **3,5** |
+| [SS05](series-18.md) | `2868b7ed` | 393 gestes, 26/36 moments | 3,6 | 3,8 | 3,2 | 3,8 | 3,6 | **3,6** |
 | [STCK](series-11-STCK-review.json) | `0d2bc0fc` | 52 gestes, 20/30 moments | 3,5 | 4,0 | 3,0 | 3,5 | 3,3 | **3,5** |
 | [SU15](series-15-SU15-review.json) | `e8319a47` | 122 gestes, 49/49 moments | 3,0 | 3,3 | 2,7 | 3,0 | 5,0 | **3,4** |
 | [SYME](series-13-SYME-review.json) | `e3ecfceb` | 78 gestes, 29/29 moments | 4,2 | 4,7 | 4,3 | 4,8 | 5,0 | **4,6** |
@@ -37,7 +37,7 @@ Les [deux revues intégrales](series-18.md) remplacent les deux notes de la sér
 | SS01 | 84 | 274 | 42 | 22 (1,7 %) → 400 (30,0 %) | 1310 (98,3 %) → 932 (70,0 %) |
 | SS05 | 104 | 287 | 100 | 9 (0,8 %) → 491 (41,6 %) | 1170 (99,2 %) → 688 (58,4 %) |
 
-Le calcul des [moments décisifs](series-18-coverage.json) emploie le même sélecteur sur les événements d’exécution de la série 18. Extraire son artefact et exécuter `node docs/diagnostics/sic-clarity-lot-3/audit-18.mjs <dossier-extrait>`. Comparer le fichier produit à `series-18-coverage.json`. Les deux lignes correspondantes du calcul historique demeurent celles de la série 16.
+Le rejeu [après synchronisation](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48657135928/artifacts/16460699892) ajoute un Check à SS01 A69. Le taux passe de 61/88 à 62/88 et la note de couverture reste 3,5 au dixième. Le calcul des [moments décisifs](series-18-coverage.json) emploie le même sélecteur sur les événements d’exécution de la série 18. Extraire son artefact et exécuter `node docs/diagnostics/sic-clarity-lot-3/audit-18.mjs <dossier-extrait>`. Comparer le fichier produit à `series-18-coverage.json`. Les deux lignes correspondantes du calcul historique demeurent celles de la série 16.
 
 ## Limites et vérification
 

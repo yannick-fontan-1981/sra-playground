@@ -54,6 +54,18 @@ const samplesFile = file('field-review-viewer.json');
 if (process.argv[3] === '--check-browser') checkBrowser();
 else project();
 
+// A winning command can return only the next level. The viewer retains
+// the final known board and the projected move in that case, not a fabricated
+// after-image. Require the native transition and an explicit editorial reserve.
+function expectedImages(sample) {
+  const { step } = sample;
+  assert.ok(step.decisionBoard?.rows && step.proof?.before, sampleId(sample));
+  if (step.proof.after) return 3;
+  assert.ok(step.completed && step.proof.projectedMove && step.proof.after === null, sampleId(sample));
+  assert.equal(sample.expected.result.status, 'prewritten');
+  return 2;
+}
+
 function project() {
   mkdirSync(projection, { recursive: true });
   // Keep a negative colour control even if every selected field has passed review.
@@ -61,6 +73,7 @@ function project() {
   const data = createProjection(source.sourceSha, projection, {
     ...targets, SS01: [...new Set([...targets.SS01, ...controls])],
   });
+  const transitions = new Set();
   for (const game of source.games) {
     const code = game.code;
     assert.equal(game.verified, true);
@@ -71,6 +84,9 @@ function project() {
       if (row.kind !== 'action') continue;
       assert.equal(row.code, code);
       assert.equal(row.sequence, ++sequence);
+      if (row.summary.completed && row.receipt.toLevel === row.receipt.fromLevel + 1
+        && row.publicAfter.frames.length === 1 && row.publicAfter.levelsCompleted > row.publicBefore.levelsCompleted)
+        transitions.add(address(code, row.sequence));
       data.ingest(row);
     }
     assert.equal(sequence, game.actions);
@@ -114,7 +130,7 @@ function project() {
   }
   for (const sample of selected) {
     const key = sampleId(sample), row = reviewed.get(key);
-    assert.ok(sample.step.decisionBoard?.rows && sample.step.proof?.before && sample.step.proof?.after, key);
+    if (expectedImages(sample) === 2) assert.ok(transitions.has(key), key + ' missing transition');
     if (!row) continue;
     for (const [label, field] of Object.entries(fields)) {
       const expected = sample.expected[field], admitted = row.approved.includes(label);
@@ -139,11 +155,11 @@ function checkBrowser() {
   assert.equal(viewer.sourceSha, source.sourceSha);
   assert.equal(viewer.registry, hash(readFileSync(registry)));
   assert.equal(viewer.fields, selected.length * 3);
-  assert.equal(viewer.images, selected.length * 3);
+  assert.equal(viewer.images, selected.reduce((total,s) => total + expectedImages(s), 0));
   assert.deepEqual(viewer.cases.map(c => address(c.game,c.action)), selected.map(sampleId));
   for (const id of ids) assert.ok(selected.some(c => sampleId(c) === id), id);
-  for (const entry of viewer.cases) {
-    assert.equal(entry.images, 3);
+  for (const [i,entry] of viewer.cases.entries()) {
+    assert.equal(entry.images, expectedImages(selected[i]));
     assert.deepEqual(Object.keys(entry.fields), Object.values(fields));
     assert.ok(entry.links.length && entry.links.every(l => l.target > 0 && l.targetLevel > 0));
   }

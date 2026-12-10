@@ -1,8 +1,8 @@
 {
   "SS01": {
     "series": "18",
-    "source": "4e150e339e9c67a20b45757a5d8c498ebf0bd8f6",
-    "complete": 61,
+    "source": "2868b7ed1355731d882b7761a592b6ab7c89b621",
+    "complete": 62,
     "total": 88,
     "score": 3.5,
     "moments": [
@@ -181,12 +181,6 @@
         "prior": true
       },
       {
-        "id": "SS01:L3:action:69",
-        "triplet": false,
-        "facts": true,
-        "prior": true
-      },
-      {
         "id": "SS01:L3:action:75",
         "triplet": false,
         "facts": true,
@@ -262,7 +256,7 @@
   },
   "SS05": {
     "series": "18",
-    "source": "4e150e339e9c67a20b45757a5d8c498ebf0bd8f6",
+    "source": "2868b7ed1355731d882b7761a592b6ab7c89b621",
     "complete": 26,
     "total": 36,
     "score": 3.6,

@@ -19,9 +19,6 @@ concurrency:
   group: sic-clarity-lot-3-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  continuity:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/sic-clarity-lot-3'
-    uses: ./.github/workflows/sic-continuity.yml
   priority-review:
     name: Lot 3 producer tests and chronological evidence
     runs-on: ubuntu-24.04

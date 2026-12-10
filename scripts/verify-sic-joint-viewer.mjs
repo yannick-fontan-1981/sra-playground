@@ -47,13 +47,16 @@ try {
     const payload=JSON.parse(gunzipSync(read('field-review-viewer/'+game+'.json.gz')));
     assert.equal(payload.sourceSha,sourceSha);
     await page.goto('http://127.0.0.1:5179/retained.html');
-    await page.evaluate(async({levels,palette,game})=>{
+    // Send the retained JSON once. Serializing every pixel as a separate
+    // Playwright protocol object exhausts memory on a full trajectory.
+    await page.evaluate(async(raw)=>{
+      const {levels,palette,game}=JSON.parse(raw);
       await Promise.all([import('/src/styles.css'),import('/src/sra-agent.css')]);
       const {renderResolutionSummary}=await import('/src/sic/panel.ts');
       const panel=document.querySelector('.sic-panel');
       panel.innerHTML='<div id="sic-summary-pane" data-summary-view="full"><div data-sic-summary-content></div></div>';
       renderResolutionSummary(panel,levels,palette,game);
-    },payload);
+    },JSON.stringify(payload));
     for(const sample of cases.filter(x=>x.game===game)) {
       const {sequence:n,level,expected,step}=sample;
       const v={game,level,action:n,fields:{},images:0,links:[]};
