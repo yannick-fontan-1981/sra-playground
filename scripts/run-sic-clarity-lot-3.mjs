@@ -18,8 +18,9 @@ assert.equal(new Set(request.games).size, request.games.length);
 for (const code of request.games) assert.ok(allowed.includes(code), 'Only the assigned lot can run');
 const witnesses = request.witnessGames ?? [];
 assert.ok(Array.isArray(witnesses) && witnesses.length <= 1);
-assert.ok(witnesses.every(code => ['PRTL', 'KA59', 'LF52'].includes(code) && !request.games.includes(code)),
-  'One modified priority game may accompany a small series as an explicit witness');
+assert.ok(witnesses.every(code => !request.games.includes(code) && (['PRTL', 'KA59', 'LF52'].includes(code)
+  || code === 'DNOI' && request.games.includes('SYME'))),
+  'One priority game or the shared repair witness for SYME may accompany the series');
 const scheduled = [...witnesses, ...request.games];
 const output = resolve(process.argv[2] ?? 'qualification/sic-clarity-lot-3');
 mkdirSync(output, { recursive: true });
@@ -117,7 +118,8 @@ for (const code of scheduled) {
     assert.equal(reading.length, native.actions, code + ': full chronological reading export');
   } catch (error) { errors.push(String(error)); }
   const game = { code, sourceSha: sha, startedAt, finishedAt: new Date().toISOString(),
-    role: witnesses.includes(code) ? 'modified_priority_witness' : 'requested_series',
+    role: !witnesses.includes(code) ? 'requested_series'
+      : code === 'DNOI' ? 'shared_producer_witness' : 'modified_priority_witness',
     processExit: processResult.status, errors, verified: errors.length === 0,
     levels: native?.levels ?? null, actions: native?.actions ?? null,
     counts: native?.levelStats?.map(level => level.actions) ?? [], audit: native?.rationaleAudit ?? null,

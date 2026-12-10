@@ -1,5 +1,13 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · SYME et témoin DNOI, préparation de la série 10
+
+Dernière tête vérifiée `41d013f31d7f76489e1ef789cfe2f21c13f6f9bd`, [TN36 09](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48602292364). Le [run WEAV 08](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601499493) a réussi sur `6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb`. Son artefact 16431436961 vérifié contient les 199 gestes, 235 images de retour et les neuf contrôles réussis. Les 199 paires d’empreintes publiques, les commandes, les continuations, les textes hérités et les budgets concordent avec 07. Quatre Why, aucun Check et 195 Observed diffèrent. TypeScript global et 130 tests CI réussis. Le contrôle local de continuité reproduit les six niveaux de 07. Les essais locaux de collecte WEAV et TN36 interrompus ne sont pas des sources de qualification.
+
+Le [prototype](syme-field-repair.patch) est conservé pour référence. La variante de travail vérifie la preuve de chaque couleur séparément, les étapes déjà prévues, les cellules sources et la totalité du changement local. Le producteur des réparations est identique sur main 8ba33093 et le lot avant changement. Son composeur diffère. Le choix adapté conserve la base 1 de main et distingue les confirmations du clic courant de celles du premier clic du plan. Le lot autorise DNOI uniquement comme témoin de SYME. Les 58 tests locaux des réparations, de la grammaire spatiale et des choix passent.
+
+**Suite immédiate** — contrôler les 59 gestes de DNOI et les 78 de SYME sur un seul SHA depuis L1. Relire A1, A26–27, A31, A71, A78 de SYME. Archiver la lecture de WEAV et TN36. Aucun changement des notes ni du total historique avant les verdicts.
+
 ## 10 décembre · TN36, préparation du gel 09
 
 Dernière tête contrôlée `6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb`. Le [run WEAV 48601499493](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601499493) est demandé sur ce SHA. Le contrôle local de continuité de son code, depuis L1, retrouve exactement les six lignes de la référence 07. Les 199 commandes incluent dix gestes en continuation au niveau 1. Contrôle de l’archive et lecture des 50 actions en cours. Les 479 propositions et les 1 252 hérités de 03–07 restent le dernier bilan éditorial.

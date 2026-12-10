@@ -1,3 +1,4 @@
+import { fieldRepairReturn } from './field-repair-return.ts';
 import { observedCodeReturn } from './code-route-return.ts';
 import { composeCrossingReturn, readCrossingReturn } from './crossing-return.ts';
 import type { DirectionalReturn } from './directional-return.ts';
@@ -351,7 +352,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const crossingFinding = crossing && (won
     ? crossing.completion?.level === receipt.fromLevel && !!boards?.frames?.[crossing.completion.frameIndex]
     : !crossing.completion) ? composeCrossingReturn(crossing) : undefined;
-  const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
+  const fieldFinding = observedFieldReturn(plan, receipt, won, boards) ?? fieldRepairReturn(receipt, choice, won, boards);
   const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
     : inputFinding ?? routeFinding ?? codeFinding ?? crossingFinding ?? fieldFinding ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {

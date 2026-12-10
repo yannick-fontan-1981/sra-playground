@@ -217,3 +217,7 @@ Au contrôle de main `8ba33093`, le composeur du choix `choice-crossing-step.ts`
 ## TN36 · préparations et bordures
 
 Les trois producteurs partagés de sélection ont les mêmes blobs sur main `8ba33093` et le lot avant 09. La mesure des contours demande deux anneaux disjoints entourant chacun un symbole. Le retour vérifie séparément leur permutation de couleurs et les deux intérieurs. Une pièce pleine ne suffit pas. La démonstration peut faire bouger un autre sujet. Conserver ce cas lors de la reprise SS01. Pour les programmes, reporter le producteur de 07 avec les ajouts de 09. Raccorder les mesures `sic.program-return.v1` sans écraser le routage des observations de main. Les commandes et leurs critères de sélection restent inchangés.
+
+## SYME et DNOI · écart de la PR #319
+
+Le producteur de départ est identique (blob `10c4cfbd`). Le composeur spatial de main tient déjà compte des coordonnées humaines de DNOI. La variante du lot conserve ces repères, les preuves propres à chaque couleur et les contrôles de la zone extérieure. À la reprise, conserver les autres travaux du composeur de main et contrôler dans le viewer les coordonnées affichées à partir de 1. Ainsi, les points bruts (16,30) et (44,26) de SYME A27 se lisent (17,31) et (45,27). DNOI reste un témoin extérieur aux 21 jeux et aux sommes éditoriales.
