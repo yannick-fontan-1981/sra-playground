@@ -1,0 +1,20 @@
+{
+  "schema": "sic.clarity-lot-2-request.v1",
+  "series": "series-18-compare-returned-pieces-to-known-frames",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "games": [
+    "CATR"
+  ],
+  "requestedFromLevel": 1,
+  "parallelWorkers": 1,
+  "revision": 1,
+  "previousRuns": [
+    {
+      "game": "CATR",
+      "sourceSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+      "runId": 48550034475
+    }
+  ],
+  "notes": "The previous run covers all 121 actions. Match targetBefore and seated against the decision frames, including 44, 45 and 49. Recheck all F prefixes and unchanged inherited and composed fields."
+}

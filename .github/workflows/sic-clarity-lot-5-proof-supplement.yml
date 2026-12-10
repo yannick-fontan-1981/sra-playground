@@ -1,0 +1,38 @@
+name: SIC lot 5 archived VALV relay proof
+on:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths:
+      - '.github/workflows/sic-clarity-lot-5-proof-supplement.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archived-proof:
+    name: Reopen three VALV relay frames from verified 8c8add9f
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the already verified native receipt
+        uses: actions/download-artifact@v4
+        with:
+          name: sic-clarity-lot-5-8c8add9f485006b1a4569ab78b6042096802424a-attempt-1
+          run-id: 48494141710
+          github-token: ${{ github.token }}
+          path: lot5-artifacts
+      - name: Extract only three retained public frame pairs
+        run: |
+          python3 -m venv /tmp/lot5-proof-venv
+          /tmp/lot5-proof-venv/bin/pip --disable-pip-version-check install --quiet Pillow==10.4.0
+          /tmp/lot5-proof-venv/bin/python -m py_compile scripts/sic-clarity-lot-5-proof-recovery.py
+          /tmp/lot5-proof-venv/bin/python scripts/sic-clarity-lot-5-proof-recovery.py --relay-only
+      - name: Retain the supplementary image and its source binding
+        uses: actions/upload-artifact@v4
+        with:
+          name: sic-lot5-valv-relay-proof-${{ github.sha }}
+          path: |
+            lot5-artifacts/review-images/valv-final-incoming-relay.png
+            lot5-artifacts/review-images/manifest.json
+          if-no-files-found: error
+          retention-days: 90

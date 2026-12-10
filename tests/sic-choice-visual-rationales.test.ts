@@ -32,9 +32,13 @@ test('coverage: a pending capacity enables a covering model; the same prepared m
     edit: { field: 'capacity', current: 1, desired: 2, expected: 2, reused: true } };
   const prepare = windowCoverageChoice(facts, evidence);
   const launch = windowCoverageChoice({ ...facts, cost: 1, eligibleCosts: [1, 3], edit: null }, evidence);
-  assert.match(text(prepare), /model predicts.*all 4 pieces.*minimizes.*2 commands.*requires 2 slots/);
+  assert.match(text(prepare), /requires 2 slots.*from 1 slot to 2 slots.*model predicts.*all 4 pieces.*minimizes.*2 commands/);
+  assert.match(text(prepare), /route of 2 commands includes 1 launch/);
   assert.match(text(prepare), /earlier return supported/);
-  assert.match(text(launch), /observed setting matches.*check whether/);
+  assert.match(text(launch), /current settings match the modeled arrangement.*4 captures for all 4 pieces.*launch tests the prediction/i);
+  const checkLaunch = resolutionSentence(launch.expected, palette);
+  assert.match(checkLaunch, /check whether the receivers process all 4 pieces.*check whether the level advances/i);
+  assert.doesNotMatch(text(launch), /level advanced|captured all/i);
   assert.notEqual(text(prepare), text(launch));
   assertSource(prepare); assertSource(launch);
 });

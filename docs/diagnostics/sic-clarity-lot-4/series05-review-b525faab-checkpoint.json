@@ -1,0 +1,534 @@
+{
+  "schema": "sic.clarity-lot4.editorial-series.v2",
+  "sourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+  "precedingNativeSha": "e331b3a0f9923bc8ff1ec095373a72d1e0535d24",
+  "runId": 48479717980,
+  "artifactId": 16370232344,
+  "artifactSha256": "d0d6c31518310c6c00a5bb83743de938a3f5e7fa7f66a61d9510082eb0c82aa8",
+  "artifactBytes": 41704901,
+  "nativeActions": 521,
+  "nativeLevels": 20,
+  "actionsReviewed": 162,
+  "judgments": 486,
+  "changedFieldsReviewed": 140,
+  "unchangedFieldsReusedByIdentity": 345,
+  "unchangedFieldsRereviewedByErratum": 1,
+  "codeBlobs": {
+    "src/sic/choice-paired-passage-rationale.ts": "e4794d95ce8623b6e4c2e0a61c483e89b5557d15",
+    "src/sic/choice-gauge-rationale.ts": "98777d702e9db73eaed569030435a54dfc2b9a63",
+    "src/sic/choice-cue-rationale.ts": "4e3d0251d347c043c7f1c9ff1106f31b8dbf3260",
+    "tests/sic-choice-lot4-series5.test.ts": "42a2f866d208de7a35589dcbe5b16418fb8d3c85"
+  },
+  "targetedTests": 17,
+  "games": {
+    "PORT": {
+      "rating": 3.8,
+      "ratingSourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "reviewedActions": 39,
+      "reviewedSequences": [
+        1,
+        2,
+        3,
+        4,
+        15,
+        16,
+        17,
+        18,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        79,
+        80,
+        81,
+        82,
+        83,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ],
+      "totals": {
+        "Why": {
+          "eligible_white_after_integration": 33,
+          "retain_legacy_orange": 6
+        },
+        "Check": {
+          "eligible_white_after_integration": 39
+        },
+        "Observed": {
+          "retain_legacy_orange": 39
+        }
+      },
+      "reviewProvenanceCounts": {
+        "native_delta_reread": 60,
+        "reused_after_complete_native_identity": 57
+      },
+      "nativeActions": 116,
+      "nativeLevels": 6,
+      "trace": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+      "json": "PORT-review-b525faab.json.gz",
+      "markdown": "PORT-review-b525faab.md",
+      "playgroundAnchors": [
+        {
+          "level": 1,
+          "sequences": [
+            1,
+            2,
+            3,
+            4,
+            15,
+            16
+          ],
+          "purpose": "Apprentissage des ouvertures, approche, puis sortie sans visite restante."
+        },
+        {
+          "level": 4,
+          "sequences": [
+            61,
+            62,
+            63,
+            64
+          ],
+          "purpose": "Limite du producteur préparé commun puis reprise du plan propre."
+        },
+        {
+          "level": 6,
+          "sequences": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "purpose": "Chaîne entière : reconfiguration A104, traversées A105/A107/A110/A111/A113, puis sortie A114–116. A116 sépare animation et avancement."
+        }
+      ],
+      "newVisualSequences": [],
+      "reusedVisualSequences": [
+        104,
+        116
+      ],
+      "scopedMechanicalPresence": {
+        "complete": 11,
+        "moments": 11
+      }
+    },
+    "S5I5": {
+      "rating": 4.0,
+      "ratingSourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "reviewedActions": 61,
+      "reviewedSequences": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        25,
+        26,
+        27,
+        51,
+        52,
+        53,
+        67,
+        68,
+        69,
+        106,
+        107,
+        108,
+        109,
+        118,
+        119,
+        123,
+        124,
+        125,
+        126,
+        127,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        171,
+        172,
+        173,
+        174,
+        175,
+        180,
+        181,
+        182,
+        183,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252
+      ],
+      "totals": {
+        "Why": {
+          "eligible_white_after_integration": 61
+        },
+        "Check": {
+          "eligible_white_after_integration": 61
+        },
+        "Observed": {
+          "retain_legacy_orange": 60,
+          "eligible_white_after_integration": 1
+        }
+      },
+      "reviewProvenanceCounts": {
+        "native_delta_reread": 39,
+        "reused_after_complete_native_identity": 144
+      },
+      "nativeActions": 252,
+      "nativeLevels": 8,
+      "trace": "c722a6f5f89b9ae5ad6dcf31ae248dd7bf78f2e9ef515f37ff7709999d74db37",
+      "json": "S5I5-review-b525faab.json.gz",
+      "markdown": "S5I5-review-b525faab.md",
+      "playgroundAnchors": [
+        {
+          "level": 1,
+          "sequences": [
+            1,
+            7,
+            8,
+            9,
+            12,
+            13
+          ],
+          "purpose": "Jauges identifiées, commandes inconnues et écrêtage de longueur."
+        },
+        {
+          "level": 2,
+          "sequences": [
+            14,
+            15,
+            16,
+            17,
+            25,
+            26,
+            27,
+            51
+          ],
+          "purpose": "Commande sans effet, effet mesuré, test du retour puis route vers la cible."
+        },
+        {
+          "level": 5,
+          "sequences": [
+            123,
+            124,
+            125,
+            126,
+            127,
+            144,
+            145,
+            146
+          ],
+          "purpose": "Déplacer un marqueur déjà aligné pour dégager l’autre assemblage, puis le restaurer."
+        },
+        {
+          "level": 6,
+          "sequences": [
+            147,
+            148,
+            149,
+            171
+          ],
+          "purpose": "Pivot encore inconnu : un Check, deux destinations alternatives."
+        },
+        {
+          "level": 8,
+          "sequences": [
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252
+          ],
+          "purpose": "Même barre bleue pour départager les sens quand le marqueur ne bouge pas ; alignement final."
+        }
+      ],
+      "newVisualSequences": [
+        218
+      ],
+      "reusedVisualSequences": [
+        7,
+        14,
+        16,
+        124,
+        125,
+        146,
+        147,
+        181,
+        217,
+        252
+      ],
+      "scopedMechanicalPresence": {
+        "complete": 30,
+        "moments": 30
+      }
+    },
+    "SC25": {
+      "rating": 3.7,
+      "ratingSourceSha": "b525faabad37ac45a63c6fc51a8fb4ca7983f799",
+      "reviewedActions": 62,
+      "reviewedSequences": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        46,
+        47,
+        48,
+        49,
+        50,
+        60,
+        61,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        119,
+        120,
+        121,
+        122,
+        123,
+        136,
+        137,
+        138,
+        139,
+        140,
+        143,
+        144,
+        145,
+        146,
+        147,
+        150,
+        151,
+        152,
+        153
+      ],
+      "totals": {
+        "Why": {
+          "eligible_white_after_integration": 60,
+          "retain_legacy_orange": 2
+        },
+        "Check": {
+          "eligible_white_after_integration": 60,
+          "retain_legacy_orange": 2
+        },
+        "Observed": {
+          "retain_legacy_orange": 62
+        }
+      },
+      "reviewProvenanceCounts": {
+        "reused_after_complete_native_identity": 144,
+        "native_delta_reread": 41,
+        "unchanged_text_reread_editorial_erratum": 1
+      },
+      "nativeActions": 153,
+      "nativeLevels": 6,
+      "trace": "6743f1973788f1eede609cadb43601837687215dfa6f384f2158dfe5aa7d05fd",
+      "json": "SC25-review-b525faab.json.gz",
+      "markdown": "SC25-review-b525faab.md",
+      "playgroundAnchors": [
+        {
+          "level": 1,
+          "sequences": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            16,
+            17
+          ],
+          "purpose": "Démonstration temporaire, correspondance exemple/panneau, réduction, déplacement puis limite du contact final."
+        },
+        {
+          "level": 3,
+          "sequences": [
+            23,
+            24,
+            25,
+            26,
+            34
+          ],
+          "purpose": "Préparer l’alignement, appliquer le motif et tester le tir lié à une barrière."
+        },
+        {
+          "level": 4,
+          "sequences": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            60,
+            61
+          ],
+          "purpose": "Empreinte étroite, maintien de direction, tir puis recharge future A50."
+        },
+        {
+          "level": 6,
+          "sequences": [
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            119,
+            120,
+            121,
+            122,
+            123
+          ],
+          "purpose": "A111 conserve une comparaison sans inventer la direction ; A116 borne la route ; A122→A123 sépare ouverture et recharge."
+        },
+        {
+          "level": 6,
+          "sequences": [
+            136,
+            137,
+            138,
+            139,
+            140,
+            143,
+            144,
+            145,
+            146,
+            147,
+            150,
+            151,
+            152,
+            153
+          ],
+          "purpose": "Seconde ouverture, recharge A140, transfert sans imposer une petite taille, trajet par les ouvertures et contact final non vérifié."
+        }
+      ],
+      "newVisualSequences": [
+        50,
+        123,
+        140
+      ],
+      "reusedVisualSequences": [
+        1,
+        20,
+        26,
+        40,
+        115,
+        122,
+        139,
+        146,
+        153
+      ],
+      "scopedMechanicalPresence": {
+        "complete": 22,
+        "moments": 24
+      }
+    }
+  },
+  "admission": "Éligibilité éditoriale seulement. Aucun registre de qualification ni rendu modifié ; aucune activation automatique du blanc.",
+  "nextExactAction": "Sauvegarder cette revue liée à b525faab sur la branche du lot 4. Au rapprochement commun, traiter les cas de retours, de coordonnées et de préparation listés, puis relire ces ancres sur le SHA réellement intégré. Aucun autre rejeu privé requis pour cette remise.",
+  "totals": {
+    "eligible_white_after_integration": 315,
+    "retain_legacy_orange": 171
+  }
+}

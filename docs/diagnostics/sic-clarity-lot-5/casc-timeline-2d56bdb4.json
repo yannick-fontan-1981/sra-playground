@@ -1,0 +1,151 @@
+{
+  "schema": "sic.lot5-casc-timeline.v1",
+  "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+  "runId": 48482008654,
+  "artifactId": 16371312545,
+  "archiveSha256": "64f8d357fedad5b656ce0229ff1d500877df8b42ddf2850fe3c500171f6b5639",
+  "scope": "Offline receipt check on the first four actions only. No UI admission or replay.",
+  "action2Publication": {
+    "file": "lot5-artifacts/series-235-final.jsonl.audit.jsonl",
+    "offset": 48747991,
+    "bytes": 154298,
+    "sha256": "10051403c5da95062a4a467a2fd25beb91fb904569fd2b5a7eeae0ffbaf8e833",
+    "jsonPointer": "/acquiredState/trace/14/facts",
+    "publishedAtAction": 3,
+    "phase": "sealed_prefix",
+    "family": "sic_gated_cascade",
+    "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:502b2d254afd022c",
+    "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:064c46e20a3d0d30"
+  },
+  "action3Continuation": {
+    "action": 2,
+    "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:064c46e20a3d0d30",
+    "matched": true,
+    "reason": "cursor_landing_confirmed",
+    "guard": "cascade_step_bound"
+  },
+  "checks": {
+    "regeneratedChoices": 4,
+    "remeasuredPublicReturns": 4,
+    "prematureReaderCalls": 0,
+    "frozenAction2Unchanged": true,
+    "futureEvidenceRejected": true,
+    "swappedWhyRejected": true,
+    "swappedCheckRejected": true,
+    "contradictedContinuationRejected": true
+  },
+  "timeline": [
+    {
+      "action": 1,
+      "input": {
+        "id": 1
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c751a15869573d1",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:502b2d254afd022c",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c751a15869573d1"
+        ],
+        "file": "lot5-artifacts/series-235-final.jsonl.audit.jsonl",
+        "offset": 48516761,
+        "bytes": 103739,
+        "sha256": "ea73ddb74b8e1610283ddc0bd583f188f72a337e0ecaf7c7a71eb038f0d77ecd"
+      },
+      "inherited": {
+        "why": "Two directed chains enter the same junction. The route moves the cursor to column 21, row 14 to test whether blocking the earlier arrival leaves the branch aligned with the target at column 49, row 18. The competing branch has 3 links to the junction and the branch toward the target has 4. The approach takes 3 moves from this position.",
+        "check": "Check whether the cursor moves to the square starting at column 13, row 14.",
+        "observed": "The cursor reached column 13, row 14."
+      },
+      "why": "2 incoming branches meet at the junction at pixel (21, 18). 3 competing connections are less than 4 required connections. The planned approach uses 3 commands. SIC uses Up to approach the guard at pixel (21, 14). The planned occupancy at the guard at pixel (21, 14) may hold the competing arrival at the junction at pixel (21, 18) to preserve the route toward the target at pixel (49, 18).",
+      "check": "Check that the cursor reaches pixel (13, 14).",
+      "activeObserved": "A pattern moved from pixel (13, 18) to pixel (13, 14).",
+      "statusAtAction": "immediate",
+      "measuredCandidate": "The cursor reached pixel (13, 14). SIC can continue the approach toward the guard at pixel (21, 14).",
+      "publishedAtAction": 1
+    },
+    {
+      "action": 2,
+      "input": {
+        "id": 4
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:502b2d254afd022c",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:064c46e20a3d0d30",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:502b2d254afd022c"
+        ],
+        "file": "lot5-artifacts/series-235-final.jsonl.audit.jsonl",
+        "offset": 48620500,
+        "bytes": 127491,
+        "sha256": "87fd5b1e6d75aca1b5d87857a93667bed0bcf2c93d36389842721b49a15262be"
+      },
+      "inherited": {
+        "why": "Two directed chains enter the same junction. The route moves the cursor to column 21, row 14 to test whether blocking the earlier arrival leaves the branch aligned with the target at column 49, row 18. The competing branch has 3 links to the junction and the branch toward the target has 4. The approach takes 2 moves from this position.",
+        "check": "Check whether the cursor moves to the square starting at column 17, row 14.",
+        "observed": "The cursor reached column 17, row 14."
+      },
+      "why": "2 incoming branches meet at the junction at pixel (21, 18). 3 competing connections are less than 4 required connections. The planned approach uses 2 commands. SIC uses Right to approach the guard at pixel (21, 14). The planned occupancy at the guard at pixel (21, 14) may hold the competing arrival at the junction at pixel (21, 18) to preserve the route toward the target at pixel (49, 18).",
+      "check": "Check that the cursor reaches pixel (17, 14).",
+      "activeObserved": "A pattern moved from pixel (13, 14) to pixel (17, 14).",
+      "statusAtAction": "missing",
+      "measuredCandidate": "The cursor reached pixel (17, 14). SIC can continue the approach toward the guard at pixel (21, 14).",
+      "publishedAtAction": 3
+    },
+    {
+      "action": 3,
+      "input": {
+        "id": 4
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:064c46e20a3d0d30",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:cd42377b843f4893",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:502b2d254afd022c"
+        ],
+        "file": "lot5-artifacts/series-235-final.jsonl.audit.jsonl",
+        "offset": 48747991,
+        "bytes": 154298,
+        "sha256": "10051403c5da95062a4a467a2fd25beb91fb904569fd2b5a7eeae0ffbaf8e833"
+      },
+      "inherited": {
+        "why": "Two directed chains enter the same junction. The route moves the cursor to column 21, row 14 to test whether blocking the earlier arrival leaves the branch aligned with the target at column 49, row 18. The competing branch has 3 links to the junction and the branch toward the target has 4. The approach takes 1 move from this position.",
+        "check": "Check whether the cursor moves to the square starting at column 21, row 14.",
+        "observed": "The cursor reached column 21, row 14."
+      },
+      "why": "The return of action 2 supported the prediction. 2 incoming branches meet at the junction at pixel (21, 18). 3 competing connections are less than 4 required connections. The planned approach uses 1 command. SIC uses Right to approach the guard at pixel (21, 14). The planned occupancy at the guard at pixel (21, 14) may hold the competing arrival at the junction at pixel (21, 18) to preserve the route toward the target at pixel (49, 18).",
+      "check": "Check that the cursor reaches pixel (21, 14).",
+      "activeObserved": "A pattern moved from pixel (17, 14) to pixel (21, 14).",
+      "statusAtAction": "immediate",
+      "measuredCandidate": "The cursor reached pixel (21, 14). The cursor occupies the guard at pixel (21, 14). The effect of the occupancy remains unconfirmed.",
+      "publishedAtAction": 3
+    },
+    {
+      "action": 4,
+      "input": {
+        "id": 5
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:cd42377b843f4893",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:d70d3c1ab8818f3c",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:cd42377b843f4893"
+        ],
+        "file": "lot5-artifacts/series-235-final.jsonl.audit.jsonl",
+        "offset": 48902289,
+        "bytes": 388738,
+        "sha256": "55afe6f67b2b723006246c7db2f8ee60271af276add2dcf613b36b49f6c0d17a"
+      },
+      "inherited": {
+        "why": "The cursor now occupies column 21, row 14 on the shorter branch. SIC tests whether holding that arrival back lets the longer branch continue from the junction toward the target at column 49, row 18. The competing branch has 3 links to the junction and the branch toward the target has 4.",
+        "check": "Check which branch reaches the junction and whether the target changes to the activated appearance.",
+        "observed": "The reaction changed 4 cells along the projected branch. A new target activation remains unverified."
+      },
+      "why": "3 competing connections are less than 4 required connections. The cursor occupies the guard at pixel (21, 14). Check whether the occupancy holds the earlier arrival at the junction at pixel (21, 18). Keep the guard at pixel (21, 14) in place. SIC uses Space to test the activation of the target at pixel (49, 18) through the prepared route.",
+      "check": "Compare the arrivals at the junction at pixel (21, 18). Check whether the target at pixel (49, 18) shows the active appearance. Check whether the next square changes on the planned route.",
+      "activeObserved": "71 pixels changed.",
+      "statusAtAction": "immediate",
+      "measuredCandidate": "4 squares changed on the planned branch. The changed squares include the square at pixel (5, 18) and the square at pixel (9, 18). The activation of the target at pixel (49, 18) remains unconfirmed. SIC can test the activation of the target at pixel (49, 18) with the next advance.",
+      "publishedAtAction": 4
+    }
+  ]
+}

@@ -1,0 +1,657 @@
+{
+  "schema": "sic.clarity.lot5.series-review.v1",
+  "branch": "codex/sic-clarity-lot-5",
+  "preparedAgainst": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "referenceRunId": 48395000648,
+  "series": [
+    "ONDE",
+    "REWI",
+    "RSWP"
+  ],
+  "fullChronologyReviewed": false,
+  "replayPerformed": false,
+  "newWhiteAdmission": false,
+  "historicalRatingsUnchanged": {
+    "ONDE": {
+      "score": 2.3,
+      "maxScore": 5,
+      "provisional": true,
+      "scope": {
+        "reviewedSamples": 3,
+        "totalOperations": 44,
+        "sampledVariants": 3,
+        "observedVariants": 15,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "reviewedSamples": [
+        "ONDE:L1:action:3",
+        "ONDE:L6:action:41",
+        "ONDE:L6:action:44"
+      ]
+    },
+    "REWI": {
+      "score": 2,
+      "maxScore": 5,
+      "provisional": true,
+      "scope": {
+        "reviewedSamples": 2,
+        "totalOperations": 31,
+        "sampledVariants": 2,
+        "observedVariants": 3,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "reviewedSamples": [
+        "REWI:L1:action:2",
+        "REWI:L6:action:31"
+      ]
+    },
+    "RSWP": {
+      "score": 1.5,
+      "maxScore": 5,
+      "provisional": true,
+      "scope": {
+        "reviewedSamples": 2,
+        "totalOperations": 110,
+        "sampledVariants": 2,
+        "observedVariants": 17,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "reviewedSamples": [
+        "RSWP:L6:action:67",
+        "RSWP:L6:action:110"
+      ]
+    }
+  },
+  "ownership": {
+    "ONDE": {
+      "sic_public_input_exploration": {
+        "actions": 23,
+        "consumers": [
+          "UPST",
+          "TRIA",
+          "TRCP",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "ONDE",
+          "LS20",
+          "LF52",
+          "GRAV",
+          "GORI",
+          "GMAP",
+          "GLOB",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ],
+        "outsideLot5": [
+          "UPST",
+          "THER",
+          "SS05",
+          "SS04",
+          "SS03",
+          "SS02",
+          "SS01",
+          "SMLP",
+          "SERI",
+          "SEQN",
+          "SELE",
+          "REGN",
+          "RECR",
+          "LF52",
+          "GORI",
+          "FITE",
+          "DC22",
+          "CONN",
+          "COMB",
+          "CATR"
+        ]
+      },
+      "sic_verify_periodic_profile_alignment": {
+        "actions": 21,
+        "consumers": [
+          "ONDE"
+        ],
+        "outsideLot5": []
+      }
+    },
+    "REWI": {
+      "sic_follow_stable_reference": {
+        "actions": 31,
+        "consumers": [
+          "UPST",
+          "REWI",
+          "CATR"
+        ],
+        "outsideLot5": [
+          "UPST",
+          "CATR"
+        ]
+      }
+    },
+    "RSWP": {
+      "sic_verify_matching_panel_configuration": {
+        "actions": 110,
+        "consumers": [
+          "RSWP"
+        ],
+        "outsideLot5": []
+      }
+    }
+  },
+  "implementation": {
+    "ONDE": "Own periodic-profile producer connected; shared public-input exploration untouched.",
+    "REWI": "Helper and tests only. Shared producer restored to main; proposed diff saved separately. Consumers UPST/CATR require common integration.",
+    "RSWP": "Facts-only helper and tests; shared panel producer and grammar untouched. No English composer while ready/cooling state lacks a faithful grammar contract."
+  },
+  "validation": {
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "ondeRewiTypecheckExit": 0,
+    "finalTypecheckExit": 137,
+    "finalTypecheckReason": "Process killed without a TypeScript diagnostic; no further concurrent global typecheck. Coordinator final source gate required."
+  },
+  "nextExactActions": {
+    "ONDE": "Freeze source SHA, replay from level1, compare all44 native actions, read L6 actions39–44 in order. Score only fields/actions actually reviewed.",
+    "REWI": "Common integration: replay from level1 REWI and other consumers UPST/CATR after agreement; read REWI L1 actions1–3 and L6 action31; verify zero/one/multiple matches, reference change and accepted submission.",
+    "RSWP": "Common integration: inspect L6 actions61–68, then109–110. Recover actual winning-frame stock and hot flags; resolve inherited ready-stations wording against expected.hot=[true,true,true]."
+  },
+  "comparisons": [
+    {
+      "game": "REWI",
+      "sequence": 31,
+      "level": 6,
+      "legacy": {
+        "reason": "The area beginning at row 6, column 8 is the only one of 1749 positions that matches the 8 × 8 sample pixel for pixel. Selecting it tests whether an exact match is the level condition. The 4 earlier views searched for this sample yielded zero exact matches.",
+        "expectation": "If the game accepts this match, the level counter should advance.",
+        "result": "The board at submission shows the framed sample and the same pixel pattern at the clicked position. The game accepted the selection. The game recorded another completed level."
+      },
+      "candidateF": {
+        "reason": "1 of 1749 windows matches the sample of 8 horizontal pixels and 8 vertical pixels. Check whether the selection of the unique match at pixel (8, 6) satisfies the condition of the level. 4 searched views do not contain the match of the sample of 8 horizontal pixels and 8 vertical pixels.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "proposed": {
+        "code": "REWI",
+        "sequence": 31,
+        "why": "1 of 1749 windows matches the reference sample of 8 horizontal pixels and 8 vertical pixels. The selection at pixel (8, 6) tests the condition of the level. 4 searched views do not contain the exact match.",
+        "check": "Check whether the game records level completion after the selection at pixel (8, 6).",
+        "observed": null,
+        "landmarks": "recorded F choice facts"
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-10-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b535aea14f706652319c73c68d514761a46ed0f0e43fe5c67b610d435c0c80be",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 243053835,
+          "bytes": 308058,
+          "sha256": "d980ee8247c388523213fb0839210442681073d2419985b1aebd705ecac34fdf"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-10-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b535aea14f706652319c73c68d514761a46ed0f0e43fe5c67b610d435c0c80be",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 477025976,
+          "bytes": 201276,
+          "sha256": "ef17c6537c4b0757c0a20322b7096871418eaa839b0bb7323f7dbdeae7fe3ec9"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:ca99f65fc6cf913f",
+        "sourceChoiceSha256": "d6cf47f923bd54610df9ab24d24ce265cd79e712db0ad862834d79ebfc85aa58",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:ca99f65fc6cf913f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:9ed518eefeb4198d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:2efe9ad8cf157327",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:7ff56e1829173c59"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:ca99f65fc6cf913f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:9ed518eefeb4198d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:2efe9ad8cf157327",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:7ff56e1829173c59"
+        ],
+        "beforeSha256": "074f8d8557567266d06e7dedeea7dfe01819300e18ff101cb59e2b81cd798bc3",
+        "publicCommandSha256": "68ad988fc765d0bc3bb81fa1b4d26769aed8eb63ed0bbf7f296bb70af5bb7b40",
+        "acquired": {
+          "artifact": "choice-rationale-lot-10-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b535aea14f706652319c73c68d514761a46ed0f0e43fe5c67b610d435c0c80be",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 477227252,
+          "bytes": 87630,
+          "sha256": "812d0b3e69199475df954e8ec811b038cccc0d142dd40ae805e6d408cbcd25fc"
+        }
+      },
+      "admitted": false
+    },
+    {
+      "game": "REWI",
+      "sequence": 2,
+      "level": 1,
+      "legacy": {
+        "reason": "SIC checked 1749 positions in the current image and found zero exact matches for the 8 × 8 sample. The 2 distinct views searched for this sample yielded zero exact matches. A new view could expose the matching part. Left already changed the larger view while the sample stayed fixed. SIC repeats that direction to bring a different view into comparison.",
+        "expectation": "Check whether the larger view changes while the framed sample stays fixed. Compare the new view for an exact match if it does.",
+        "result": "The larger view changed and the framed sample stayed in place. Of 1749 positions checked, only the area starting at row 21, column 30 matches the sample pixel for pixel."
+      },
+      "candidateF": {
+        "reason": "0 of 1749 windows match the sample of 8 horizontal pixels and 8 vertical pixels. Left changed the view while the sample of 8 horizontal pixels and 8 vertical pixels remained unchanged. Check whether Left reveals the new view to find the match of the sample of 8 horizontal pixels and 8 vertical pixels. 2 searched views do not contain the match of the sample of 8 horizontal pixels and 8 vertical pixels.",
+        "expectation": null,
+        "result": "192 pixels changed. The return supported the prediction after Left."
+      },
+      "proposed": {
+        "code": "REWI",
+        "sequence": 2,
+        "why": "0 of 1749 windows match the reference sample of 8 horizontal pixels and 8 vertical pixels. Left changed the larger view while the reference sample remained unchanged. Left may reveal the new view to find the exact match of the reference sample. 2 searched views do not contain the exact match.",
+        "check": "Check whether the larger view changes while the reference sample remains unchanged. Compare the returned view with the reference sample to find the exact match.",
+        "observed": null,
+        "landmarks": "recorded F choice facts"
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-10-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b535aea14f706652319c73c68d514761a46ed0f0e43fe5c67b610d435c0c80be",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 236711573,
+          "bytes": 93227,
+          "sha256": "516cf5e73ab4d2ed244a48cca71b21dfd17697bf0d9c840865baf6317560e396"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-10-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b535aea14f706652319c73c68d514761a46ed0f0e43fe5c67b610d435c0c80be",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 471453862,
+          "bytes": 58956,
+          "sha256": "c4142e8468c5108a4a8e7b8b28b931cd48e2d8f3429e41e62f57fd8b70ba3779"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0b714aa8042c9738",
+        "sourceChoiceSha256": "268aefd9b785e58e745df98f2c904f9328e8ba8aeb19141fd72b449010ea182b",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0b714aa8042c9738",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:470ca6d4cd27a31e"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0b714aa8042c9738",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:470ca6d4cd27a31e"
+        ],
+        "beforeSha256": "804db84a00b515f3149c0bdb6769692233709a14901238d7d2591f25588a0e24",
+        "publicCommandSha256": "a22883e93273fa52419f3f34bb7e1125f2cd14a1f32561e419adc15324916c4b",
+        "acquired": {
+          "artifact": "choice-rationale-lot-10-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "b535aea14f706652319c73c68d514761a46ed0f0e43fe5c67b610d435c0c80be",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 471512818,
+          "bytes": 12030,
+          "sha256": "8623e9bba87334482aad8667c89a8ce1bd4ba1a0b186fbf7243998cd568d381c"
+        }
+      },
+      "admitted": false
+    },
+    {
+      "game": "ONDE",
+      "sequence": 44,
+      "level": 6,
+      "legacy": {
+        "reason": "The gauges read 3 of 7, 3 of 2, 8 of 3 pixels from left to right. Reuse the observed response to the left button. The patterns shifted 1, 2, and 3 columns left, in the order of their selectors. This measured move reaches every target.",
+        "expectation": "After this move the gauges should read 7 of 7, 2 of 2, 3 of 3 pixels, from left to right.",
+        "result": "The patterns shifted 1, 2, and 3 columns left, in the order of their selectors. The winning animation shows every gauge reaching its marked height. From left to right, the readings are 7 of 7, 2 of 2, 3 of 3 pixels. The game recorded another completed level."
+      },
+      "candidateF": {
+        "reason": "3 gauges have the gap of 10 pixels. The earlier returns supported the shift of Click. The model projects the gap of 0 pixels. The search found the shortest route of 1 command to the modeled sums match all targets.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "proposed": {
+        "code": "ONDE",
+        "sequence": 44,
+        "why": "The gauge at pixel (12, 62) shows 3 of 7 pixels. The gauge at pixel (34, 62) shows 3 of 2 pixels. The gauge at pixel (55, 62) shows 8 of 3 pixels. The earlier returns supported the shift of Click at pixel (48, 4). The pattern at pixel (4, 4) would match a leftward shift of 1 column. The pattern at pixel (11, 4) would match a leftward shift of 2 columns. The pattern at pixel (18, 4) would match a leftward shift of 3 columns. The search found the shortest route of 1 command to the match of all targets.",
+        "check": "The gauge at pixel (12, 62) should show all 7 pixels. The gauge at pixel (34, 62) should show both pixels. The gauge at pixel (55, 62) should show all 3 pixels.",
+        "observed": "The pattern at pixel (4, 4) matched a leftward shift of 1 column. The pattern at pixel (11, 4) matched a leftward shift of 2 columns. The pattern at pixel (18, 4) matched a leftward shift of 3 columns. The gauge at pixel (12, 62) shows all 7 pixels. The gauge at pixel (34, 62) shows both pixels. The gauge at pixel (55, 62) shows all 3 pixels. The return supports the prediction of the current step. The return supports the reverse shift of the leftmost button at pixel (48, 4). The game recorded the completion of level 6.",
+        "landmarks": "synthetic test geometry; vector facts from F"
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 268359143,
+          "bytes": 524883,
+          "sha256": "a41771332ca6a75628b89658699e370ad1634702f6583c5b063976e2077bcd77"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 514558186,
+          "bytes": 402387,
+          "sha256": "f851f77eccd53e4ffc6c0f9e2c9952e18d501544a2e95497587c8a2a02efa6e3"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:652e100f15adad67",
+        "sourceChoiceSha256": "1ae7859dd34acbf0a8ea41cdd456eb402c1a166089acb8cdad7a86fb85844d9e",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:652e100f15adad67",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:d40c879a97f92482",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:54b0c499af38571a"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:652e100f15adad67",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:d40c879a97f92482",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:54b0c499af38571a"
+        ],
+        "beforeSha256": "ae95d088c7008ad6a88ca6c2e0c9e1237535caf2d80b514f799985c2cd6e06e6",
+        "publicCommandSha256": "725495865401f6c230f2869e38856edc4d41e4cfebec21d735a24c60a83f897c",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 514960573,
+          "bytes": 96983,
+          "sha256": "7bc654125a883f910a8c49e4bf8a48fc639190312baad29e2f92f7758494925a"
+        }
+      },
+      "admitted": false
+    },
+    {
+      "game": "ONDE",
+      "sequence": 3,
+      "level": 1,
+      "legacy": {
+        "reason": "A click on the black shape at row 63, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 63, column 32 or Click at row 41, column 32. The test order puts the larger visible shape first (166 versus 64 pixels). There are 30 other inputs to test on this board.",
+        "expectation": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+        "result": "After the click at row 63, column 32 in this arrangement, the final board and available inputs matched those before the test."
+      },
+      "candidateF": {
+        "reason": "The effect of Click at the black shape at pixel (32, 63) is unknown in this arrangement. Click at pixel (32, 63) and Click at pixel (32, 41) have no recorded test in this comparison. The larger black shape at pixel (32, 63) ranks before the dark gray shape at pixel (32, 41) because 166 pixels exceed 64 pixels. This comparison has 30 other inputs to test.",
+        "expectation": "Check whether the black shape at pixel (32, 63) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+        "result": "The selected black shape at pixel (32, 63) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 63). The board stayed unchanged in 1 observed frame. All 4 available commands stayed unchanged. This test did not show a visible response in this arrangement. 30 other inputs have no recorded test in this arrangement."
+      },
+      "proposed": null,
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 256812210,
+          "bytes": 128428,
+          "sha256": "ac61cbd997efa0afded5c03e8c06eaf9ce54c52d5f979511924aeb8bda8c958a"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 503929000,
+          "bytes": 90856,
+          "sha256": "fcaf0edac48396297b2c34e9664332c4ca87b6162b61b6aca89631d011196d87"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f5c3dcb0500da209",
+        "sourceChoiceSha256": "0cf873a4880c503581ab714d55be9b0655a04a8d1c8a1894f368e0531d32c755",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f5c3dcb0500da209"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f5c3dcb0500da209"
+        ],
+        "beforeSha256": "3c661c200c652c5d4ffbff3d2c889e24bc7e24fd03f368325276614bd765d0e7",
+        "publicCommandSha256": "3fcce471ae4daf0893a508d8c935197d7fcdc877140e202c8df196bfaadeeca6",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 504019856,
+          "bytes": 16225,
+          "sha256": "c89756f8285181a0f9ebce9afc4910d5b1a8e76125bbf117390295a4ab917b2d"
+        }
+      },
+      "admitted": false
+    },
+    {
+      "game": "ONDE",
+      "sequence": 41,
+      "level": 6,
+      "legacy": {
+        "reason": "The gauges read 3 of 7, 1 of 2, 8 of 3 pixels from left to right. Reuse Right to shift pattern 1 from the left. The shortest route the model found takes 4 commands if the left control reverses the measured shifts. Search order breaks the tie with another shortest route. The total gap to the marks grows from 10 to 12 pixels on this step. Then press Right → click the left shared button → click the left shared button. The gauges should reach 7 of 7, 2 of 2, 3 of 3 pixels.",
+        "expectation": "After this move the gauges should read 3 of 7, 1 of 2, 10 of 3 pixels, from left to right.",
+        "result": "Pattern 1 shifted 1 column right. Gauge heights are now 3 of 7, 1 of 2, 10 of 3 pixels, from left to right."
+      },
+      "candidateF": {
+        "reason": "3 gauges have the gap of 10 pixels. The earlier returns supported the shift of Right. The model projects the gap of 12 pixels. The current step may increase the gap to enable the following shift. The search found the shortest route of 4 commands to the modeled sums match all targets. The forecast requires the hypothesis of the reverse shift. The order of the search resolves the tie of the shortest routes.",
+        "expectation": null,
+        "result": "93 pixels changed. The return supported the prediction after Right."
+      },
+      "proposed": {
+        "code": "ONDE",
+        "sequence": 41,
+        "why": "The gauge at pixel (12, 62) shows 3 of 7 pixels. The gauge at pixel (34, 62) shows 1 of 2 pixels. The gauge at pixel (55, 62) shows 8 of 3 pixels. The earlier returns supported the shift of Right. The pattern at pixel (4, 4) would match a rightward shift of 1 column. The current step would increase the total gap from 10 pixels to 12 pixels. The search found the shortest route of 4 commands to the match of all targets if the leftmost button at pixel (48, 4) reverses the measured shifts. The remaining sequence uses Right, Click at pixel (48, 4), and Click at pixel (48, 4). The order of the search resolves the tie of the shortest routes.",
+        "check": "The gauge at pixel (12, 62) should show 3 of 7 pixels. The gauge at pixel (34, 62) should show 1 of 2 pixels. The gauge at pixel (55, 62) should show 10 of 3 pixels.",
+        "observed": "The pattern at pixel (4, 4) matched a rightward shift of 1 column. The gauge at pixel (12, 62) shows 3 of 7 pixels. The gauge at pixel (34, 62) shows 1 of 2 pixels. The gauge at pixel (55, 62) shows 10 of 3 pixels. The return supports the prediction of the current step. The reverse shift of the leftmost button at pixel (48, 4) remains unconfirmed.",
+        "landmarks": "synthetic test geometry; vector facts from F"
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 267434021,
+          "bytes": 307238,
+          "sha256": "68d13f389f1f530dc2e28b70b1031c4b6f9f340b18e7b97d4fcd4a4be8254714"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 513716712,
+          "bytes": 184420,
+          "sha256": "3763218b2bfc31be24e472035ba075bca39664f627a5106eb2c34999605ec534"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+        "sourceChoiceSha256": "6257745a764241ecd2bd54b63d29d43bb6704a87e4f74749d3e400b952464447",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:177d009a3b269b6e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:70b7b529acdd9700",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:177d009a3b269b6e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2"
+        ],
+        "beforeSha256": "f5e9755594e89bde9dbd545b62dc7f0e68557cff7fd260349fc199bc3b492785",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 513901132,
+          "bytes": 93966,
+          "sha256": "0a669e4e4b4432044f9103827acfeb88d822de7b1846fc2d54dcc11b2093e3d9"
+        }
+      },
+      "admitted": false
+    },
+    {
+      "game": "RSWP",
+      "sequence": 110,
+      "level": 6,
+      "legacy": {
+        "reason": "SIC found a schedule that uses all the remaining material in 1 turn, starting with this assignment. The search examined schedules with the lowest estimated total number of turns first. The plan has panel 1 use the ready receiver in the magenta room for brown material. The plan has panel 2 use the ready receiver in the cyan room for brown material. The plan has panel 3 use the ready receiver in the yellow room for brown material. Run these jobs together and compare the stock afterward.",
+        "expectation": "Panel 1 should show the magenta room. Panel 2 should show the cyan room. Panel 3 should show the yellow room. The cyan room should contain no pieces of material. Its receiver should be cooling. The yellow room should contain no pieces of material. Its receiver should be cooling. The magenta room should contain no pieces of material. Its receiver should be cooling.",
+        "result": "The winning animation shows the predicted material counts, worker positions and ready stations. The game recorded another completed level."
+      },
+      "candidateF": {
+        "reason": "The selected schedule reserved 3 activities and the projected schedule may complete the remaining stock over 1 turn and the search ranks the selected schedule first with the least turn.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "proposed": null,
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 286531773,
+          "bytes": 564602,
+          "sha256": "b3541eb06cac2bfe3274b89527adb3f629a0b9236964caa6ad5ab326e0844748"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 524100282,
+          "bytes": 436822,
+          "sha256": "1cd65af15695124e65a454072c9d5cbe99753aea01bf43cdb5b56785d08e79b4"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:31196ac206770a03",
+        "sourceChoiceSha256": "06b52ae7ff0247f30f26b4a513f895872d3f739e303864509b42de88e4f3d005",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:31196ac206770a03",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:106:frame:f46c986213926587",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:107:frame:016c69db90279cd1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:108:frame:beb8ebab241f8a85",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:f6932dc024c18ac5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:25bd7d970687f266",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:b9c8d0c59685582c"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:31196ac206770a03",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:106:frame:f46c986213926587",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:107:frame:016c69db90279cd1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:108:frame:beb8ebab241f8a85",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:f6932dc024c18ac5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:25bd7d970687f266",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:b9c8d0c59685582c"
+        ],
+        "beforeSha256": "8931d63203bc37b1ace372cbdadf2e45e3406d11b717985db6759ffb42020927",
+        "publicCommandSha256": "e8e98768123683faf07ea4586bb803ae43def7f89bf7887be08af614bd910827",
+        "acquired": {
+          "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 524537104,
+          "bytes": 107434,
+          "sha256": "604ba7c4e7f91d328459ef78cbb4f6d569b05f7bb1efcbc6dbef3d63dcd9dd84"
+        }
+      },
+      "admitted": false
+    },
+    {
+      "game": "RSWP",
+      "sequence": 67,
+      "level": 6,
+      "legacy": {
+        "reason": "SIC found a schedule that uses all the remaining material in 10 turns, starting with this assignment. The search gave extra weight to reducing the work that would remain. The plan has panel 1 turn purple material into orange material in the cyan room. The plan has panel 2 turn orange material into brown material in the yellow room. The plan has panel 3 use the ready receiver in the magenta room for brown material. Run these jobs together and compare the stock afterward.",
+        "expectation": "Panel 1 should show the cyan room. Panel 2 should show the yellow room. Panel 3 should show the magenta room. The cyan room should contain 1 purple piece and 2 orange pieces. Its receiver should be ready. The yellow room should contain 1 orange piece and 2 brown pieces. Its receiver should be ready. The magenta room should contain 1 orange piece and 1 brown piece. Its receiver should be cooling.",
+        "result": "Panel 1 shows the cyan room. Panel 2 shows the yellow room. Panel 3 shows the magenta room. The cyan room contains 1 purple piece and 2 orange pieces. Its receiver is ready. The yellow room contains 1 orange piece and 2 brown pieces. The magenta room contains 1 orange piece and 1 brown piece. Its receiver is cooling."
+      },
+      "candidateF": {
+        "reason": "The selected schedule reserved 3 activities and the projected schedule may complete the remaining stock over 10 turns and the search ranks the selected schedule first with the remaining work.",
+        "expectation": null,
+        "result": "121 pixels changed. The return supported the prediction after Space."
+      },
+      "proposed": null,
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 266539026,
+          "bytes": 640832,
+          "sha256": "b2139bb690bb60f113c444c6194f36e71ee8afbc8d79b2f2fff61c2b156490aa"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 504431795,
+          "bytes": 523889,
+          "sha256": "b7af68ec7c9795a577ae24b96e55b15262e4894e4baf2551bcd412f21d4f8184"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:748fd9e4081c4106",
+        "sourceChoiceSha256": "c3cf0184c5452d2e0371d11f2683d11ffa323591cde253ddaf3ec52099f8b769",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:748fd9e4081c4106",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:816095d301402f3c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:1ffff013b98b81b4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:7ee50ba4139d4bd1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:41870e17a668a411",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:25bd7d970687f266",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:b9c8d0c59685582c"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:748fd9e4081c4106",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:816095d301402f3c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:1ffff013b98b81b4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:7ee50ba4139d4bd1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:41870e17a668a411",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:25bd7d970687f266",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:b9c8d0c59685582c"
+        ],
+        "beforeSha256": "e84311c7c2b639dc77d51a44376c2e6e5bae332b50b76db6faa3a4304246ac42",
+        "publicCommandSha256": "e8e98768123683faf07ea4586bb803ae43def7f89bf7887be08af614bd910827",
+        "acquired": {
+          "artifact": "choice-rationale-lot-20-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "79b431e5cad0f14b55787c17899d6030db0aed75e49bd887fb1ca59db8879a76",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 504955684,
+          "bytes": 106686,
+          "sha256": "d25d08547e237bb2482a7f106d3d270b2c457842899687e788e988adff037683"
+        }
+      },
+      "admitted": false
+    }
+  ],
+  "commonCases": [
+    {
+      "id": "RSWP110-ready-versus-cooling",
+      "source": "src/sic/panel-matching.ts winning workshop branch",
+      "legacy": "The winning animation shows the predicted material counts, worker positions and ready stations.",
+      "expectedHot": [
+        true,
+        true,
+        true
+      ],
+      "finding": "The accepted workshop witness must match expected hot states, yet the inherited fixed sentence says ready. Read the public witness frame before asserting the actual cooldown state.",
+      "proposedTest": "A winning frame with three empty stocks and hot=true must say cooling; removing that public frame leaves official completion only, and must not reuse expected values as Observed."
+    },
+    {
+      "id": "workshop-receiver-grammar",
+      "source": "src/sic/reasoning-english.ts",
+      "requestedForms": [
+        "receiver is ready",
+        "receiver is cooling"
+      ],
+      "currentAction": "Facts-only helper records the exact enums. No invalid noun/state or free-text escape was introduced. Keep inherited orange until agreed grammar and proof binding."
+    },
+    {
+      "id": "REWI-shared-consumers",
+      "consumers": [
+        "UPST",
+        "REWI",
+        "CATR"
+      ],
+      "patch": "docs/diagnostics/sic-clarity-lot-5/shared-integration/rewi-producer.patch",
+      "test": "Keep the same native commands and pre-command facts in all consumers; a matching rectangle is a conditional submission until official acceptance."
+    }
+  ]
+}

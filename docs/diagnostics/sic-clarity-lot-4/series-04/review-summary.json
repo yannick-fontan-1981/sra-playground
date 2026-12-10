@@ -1,0 +1,123 @@
+{
+  "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+  "scope": {
+    "HPDL": {
+      "actions": [
+        1,
+        2,
+        3,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        51,
+        52,
+        53,
+        54
+      ],
+      "reviewed": 18,
+      "nativeTotal": 54,
+      "fullLevels": [
+        1,
+        5
+      ],
+      "grade": 3.6,
+      "previousSameScopeF": 1.6,
+      "axes": {
+        "clarity": 3.0,
+        "fidelity": 3.5,
+        "continuity": 4.0,
+        "traceability": 4.5,
+        "decisiveCoverage": 3.0
+      },
+      "qualification": "L1 and L5 complete, L6 tail A51–54 only; score is the editorial mean of five stated axes, not the rate of white fields or mechanical presence.",
+      "fieldCounts": {
+        "Why": {
+          "white": 11,
+          "orange": 7
+        },
+        "Check": {
+          "white": 14,
+          "orange": 4
+        },
+        "Observed": {
+          "white": 0,
+          "orange": 18
+        }
+      }
+    },
+    "MIND": {
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "reviewed": 32,
+      "nativeTotal": 93,
+      "fullLevels": [
+        1,
+        6
+      ],
+      "grade": 3.4,
+      "previousSameScopeF": 2.1,
+      "axes": {
+        "clarity": 3.5,
+        "fidelity": 2.5,
+        "continuity": 4.0,
+        "traceability": 4.5,
+        "decisiveCoverage": 2.5
+      },
+      "qualification": "Only L1 and L6 scored. A69 is a proof witness outside the grade. The comparison-boundary omission remains in this native source.",
+      "fieldCounts": {
+        "Why": {
+          "white": 7,
+          "orange": 25
+        },
+        "Check": {
+          "white": 26,
+          "orange": 6
+        },
+        "Observed": {
+          "white": 0,
+          "orange": 32
+        }
+      }
+    }
+  }
+}

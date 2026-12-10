@@ -4,7 +4,8 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { observedCommandLabel } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
-import { periodicChoiceRationale } from './choice-view-rationales.ts';
+import { periodicProfileExplanation, capturePeriodicProfileReturn, samePeriodicProfileLayout } from './periodic-profile-explanation.ts';
+import { publicCompletionFrames } from './observed-role-completion.ts';
 
 export const periodicProfileAlignmentId = 'sic_verify_periodic_profile_alignment';
 export const periodicProfileStrategies = {
@@ -107,6 +108,37 @@ function measure(rows: NativeRows): { layout: Layout; sample: Sample } | null {
     colors: units.map(part => part.color), gauges, top, bottom };
   const sample = readSample(rows, layout);
   return sample ? { layout, sample } : null;
+}
+
+/** An empty gauge has a narrower foot than a filled gauge. Re-discovering the
+ * full layout can therefore omit a previously measured gauge. Verify its
+ * retained target marks and foot on the returned raster, then read all sums. */
+function sampleOnRetainedLayout(rows: NativeRows, layout: Layout): Sample | null {
+  const found = measure(rows);
+  if (found && samePeriodicProfileLayout(found.layout, layout)) return found.sample;
+  const head = geometricComponents(rows.slice(0, Math.floor(rows.length / 8)));
+  if (!layout.selectors.every((box, i) => head.some(part => part.rectangular && part.color === layout.colors[i] && equal(part.bbox, box)))) return null;
+  const controls = layout.buttons.map(box => head.find(part => equal(part.bbox, box)));
+  if (!controls[0] || !controls[1] || controls[0].color !== controls[1].color || layout.top !== layout.buttons[0][3] + 2) return null;
+  const background = rows[0]![0];
+  const divider = rows.findIndex((row, y) => y > rows.length / 2 && y < rows.length * 0.8
+    && row[0] !== background && row.every(value => value === row[0]));
+  if (divider !== layout.bottom) return null;
+  const gaugeBackground = rows[layout.bottom + 1]?.[0];
+  if (gaugeBackground === undefined) return null;
+  for (const gauge of layout.gauges) {
+    const [left, top, right, base] = gauge.box;
+    if (base !== gauge.base || gauge.x !== (left + right) / 2 || base - top !== gauge.height) return null;
+    const levels = rows.slice(layout.bottom + 1, base + 1).flatMap((row, i) => {
+      const ink = row[left];
+      return ink !== undefined && ink !== gaugeBackground && [left + 1, right - 1, right].every(x => row[x] === ink)
+        ? [i + layout.bottom + 1] : [];
+    });
+    const foot = rows[base]?.[gauge.x];
+    if (levels.length !== 1 || levels[0] !== top || foot === undefined || foot === gaugeBackground
+      || [gauge.x - 1, gauge.x + 1].some(x => rows[base]?.[x] !== foot)) return null;
+  }
+  return readSample(rows, layout);
 }
 
 function measuredShifts(before: Sample, after: Sample): number[] | null {
@@ -214,7 +246,8 @@ function explainStep(state: Local, current: Sample, step: Step, inputs: Directio
   const alternatives = gain && step.routeLength ? compareFirstMoves(layout, current, step, gain, inputs, step.routeLength) : [];
   const difference = (values: number[]) => layout.gauges.reduce((sum, gauge, i) => sum + Math.abs(values[i]! - gauge.height), 0);
   const forecastTotals = step.shifts ? totalsAfter(layout, current, step.shifts) : null;
-  const choice = periodicChoiceRationale({ strategy: step.strategy, input: step.action.action_ref, selected: step.selected,
+  const choice = periodicProfileExplanation({ strategy: step.strategy, input: step.action.action_ref, selected: step.selected,
+    layout, control: step.action,
     previousSelected: current.selected, shifts: step.shifts, gain, profiles: current.profiles, totals: current.totals,
     targets: layout.gauges.map(gauge => gauge.height), predicted: forecastTotals, beforeGap: difference(current.totals),
     afterGap: forecastTotals ? difference(forecastTotals) : null, routeLength: step.routeLength, left: usesLeftControl(layout, step),
@@ -441,8 +474,24 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
     },
     record(before, after, _action, _first, second, proposal, _index, frames = []) {
       const state = proposal.local;
+      const compatibleSample = (rows: NativeRows) => {
+        if (!rows.length || !Array.isArray(rows[0]) || !rows[0].length
+          || rows.some(row => !Array.isArray(row) || row.length !== rows[0]!.length || row.some(value => !Number.isSafeInteger(value)))) return null;
+        try {
+          return sampleOnRetainedLayout(rows, state.layout);
+        } catch { return null; }
+      };
+      const returnedExplanation = (returned: Sample | null, frameIndex: number | null) => capturePeriodicProfileReturn({ before, after,
+        layout: state.layout, previous: proposal.current, returned, expectedShifts: proposal.step.shifts,
+        expectedSelected: proposal.step.selected, frameIndex, reverseWasKnown: !!state.leftReverseRef,
+        reverseTestedHere: usesLeftControl(state.layout, proposal.step),
+        routeNeedsReverse: !!(usesLeftControl(state.layout, proposal.step) || proposal.step.followUp?.some(step => step.usesLeftControl)) });
       if (after.levels_completed > before.levels_completed) {
         const { layout } = state;
+        const publicFrames = new Set(publicCompletionFrames(before, after, second, frames));
+        const measuredClosing = frames.map((frame, frameIndex) => ({ frameIndex, sample: publicFrames.has(frame) ? compatibleSample(frame) : null }))
+          .find(({ sample }) => sample && satisfied(layout, sample.totals) && shiftReturn(proposal, sample));
+        const resolutionObservation = returnedExplanation(measuredClosing?.sample ?? null, measuredClosing?.frameIndex ?? null);
         const closing = frames.findIndex(frame => {
           const sample = readSample(frame, state.layout);
           return sample !== null && satisfied(state.layout, sample.totals) && shiftReturn(proposal, sample) !== null;
@@ -458,11 +507,11 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
           if (image) {
             const shifts = shiftReturn(proposal, readSample(frames[closing]!, layout));
             const motion = shifts && proposal.step.action.action_ref === 'ACTION6' ? `${sharedShiftDescription(shifts)} ` : '';
-            return { events: [], resolutionCompletion: { ...image, focus },
+            return { events: [], resolutionCompletion: { ...image, focus }, resolutionObservation,
               reviewEvidence: `${motion}The winning animation shows every gauge reaching its marked height. From left to right, the readings are ${gaugeReadings(layout, layout.gauges.map(gauge => gauge.height))} pixels.` };
           }
         }
-        return { events: [] };
+        return { events: [], resolutionObservation };
       }
       if (before.level_epoch !== after.level_epoch) return { events: [] };
       const shifts = shiftReturn(proposal, readSample(second, state.layout));
@@ -472,7 +521,8 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
         ...(!state.gain && shifts ? { gainRef: after.observation_ref } : {}),
         ...(confirmedLeft ? { leftReverseRef: after.observation_ref } : {}) };
       const resolutionAnimation = shifts && observedTrackedRegions(frames, second, gaugeFocus(state.layout, proposal.step));
-      return { events: [], ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      return { events: [], resolutionObservation: returnedExplanation(compatibleSample(second), null),
+        ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ known, refs, witness, local, directionRefs }),
     restore(value: NativeRecord) {

@@ -1,0 +1,22 @@
+{
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "gamesScanned": 109,
+  "consumers": {
+    "window-coverage.": {
+      "HPDL": {
+        "count": 54,
+        "families": [
+          "sic_window_coverage"
+        ]
+      }
+    },
+    "feedback.": {
+      "MIND": {
+        "count": 93,
+        "families": [
+          "sic_verify_ordered_feedback"
+        ]
+      }
+    }
+  }
+}

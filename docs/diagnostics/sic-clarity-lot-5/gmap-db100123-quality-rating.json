@@ -1,0 +1,447 @@
+{
+  "schema": "sic.clarity-lot-5.quality-rating.v1",
+  "game": "GMAP",
+  "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+  "rating": {
+    "value": 2.9,
+    "outOf": 5,
+    "scope": "69 actions /207 currently composed fields on db100, plus60 proposed returns reviewed separately. Prior complete7f/2d reviews retained after exact field/fact/proof comparison; A66 requalified on this source.",
+    "previousValue": 2.9,
+    "reason": "Current composed Why/Check/Observed remain identical to2d and7f, so the2.9/5 rating is unchanged. The sole remaining own proposed-return reservation atA66 is resolved. No credit as if the proposed returns were already displayed.",
+    "historicalSample": {
+      "value": 2.2,
+      "outOf": 5,
+      "actions": [
+        1,
+        67,
+        69
+      ],
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "directlyComparable": false
+    }
+  },
+  "counts": {
+    "why": {
+      "passCandidate": 60,
+      "retainOrange": 9
+    },
+    "check": {
+      "passCandidate": 60,
+      "retainOrange": 9
+    },
+    "observed": {
+      "passCandidate": 0,
+      "retainOrange": 69
+    },
+    "proposedObserved": {
+      "passCandidatePendingCommonIntegration": 60,
+      "retainOrange": 0,
+      "absentCommon": 9
+    }
+  },
+  "whiteAdmissions": 0,
+  "nativeResult": {
+    "code": "GMAP",
+    "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+    "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "checks": {
+      "source": true,
+      "cleanSource": true,
+      "fromL1": true,
+      "completed": true,
+      "actions": true,
+      "publicEffects": true,
+      "levelPrefixes": true,
+      "budgets": true,
+      "auditComplete": true
+    },
+    "levels": 6,
+    "actions": 69,
+    "levelActions": [
+      5,
+      7,
+      17,
+      9,
+      14,
+      17
+    ],
+    "missingWhy": 0,
+    "invalidChoice": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "untraceableEvidence": 0,
+    "sourceTreeFingerprint": "f6df1658c615e4f3f08efd9bebdf01871a9b923112b216adee91723fdaa49536",
+    "trace": "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2",
+    "verified": true
+  },
+  "artifact": {
+    "run": 48486866050,
+    "job": 148947813644,
+    "artifactId": 16373074394,
+    "zipBytes": 28941493,
+    "zipSha256": "936bad451f31f2fdb9b8d1d8149b09171d2c0144b5ea33ec11699de5f9e77edb",
+    "auditMember": "lot5-artifacts/series-7b-final.jsonl.audit.jsonl"
+  },
+  "scope": {
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69
+    ],
+    "textFields": 207,
+    "ownReturns": 60,
+    "carriedForwardFromFull7fReview": 69,
+    "previous2dDeltaReviewRetained": true,
+    "freshlyReadDeltaActions": [
+      66
+    ],
+    "freshlyReadNextDecisions": [
+      67
+    ],
+    "freshPublicBoardsVisuallyInspected": [
+      33,
+      42,
+      47,
+      56,
+      66,
+      69
+    ],
+    "publicBoardViewsOpened": 12,
+    "nativeProofCropPairsOpened": 6,
+    "rawAuditRowsIndependentlyRehashed": 69,
+    "comparisonRowsIndependentlyRehashed": 138,
+    "rawHashVerificationExecutor": "Exact-source CI proof recovery in run48486866050, job148947813644.",
+    "limitations": "Fresh visual inspection covers the six listed actions, not all69. Every action's complete public frames, palette, commands and proof match2d exactly; unchanged editorial verdicts are carried from the completed earlier reviews."
+  },
+  "decisiveCoverage": {
+    "operations": 69,
+    "variants": 12,
+    "coverage": {
+      "numerator": 17,
+      "denominator": 18,
+      "score": 4.7
+    },
+    "moments": [
+      {
+        "id": "GMAP:L1:action:1",
+        "level": 1,
+        "sequence": 1,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L1:action:3",
+        "level": 1,
+        "sequence": 3,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L1:action:5",
+        "level": 1,
+        "sequence": 5,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L2:action:12",
+        "level": 2,
+        "sequence": 12,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L3:action:13",
+        "level": 3,
+        "sequence": 13,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": false,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L3:action:17",
+        "level": 3,
+        "sequence": 17,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L3:action:19",
+        "level": 3,
+        "sequence": 19,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L3:action:21",
+        "level": 3,
+        "sequence": 21,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L4:action:30",
+        "level": 4,
+        "sequence": 30,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L5:action:45",
+        "level": 5,
+        "sequence": 45,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L6:action:68",
+        "level": 6,
+        "sequence": 68,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L6:action:69",
+        "level": 6,
+        "sequence": 69,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L2:action:6",
+        "level": 2,
+        "sequence": 6,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L3:action:29",
+        "level": 3,
+        "sequence": 29,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L4:action:38",
+        "level": 4,
+        "sequence": 38,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L5:action:39",
+        "level": 5,
+        "sequence": 39,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L5:action:52",
+        "level": 5,
+        "sequence": 52,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "GMAP:L6:action:53",
+        "level": 6,
+        "sequence": 53,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      }
+    ],
+    "method": "Structural retained-fact presence only; not the editorial /5 score or white admission."
+  },
+  "remainingOwnReservation": null,
+  "commonActions": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "nextExactAction": "At common integration open GMAP L1 A3→5, then L6 A66→67 and A69. Keep current generic Observed orange; integrate the own retained return without weakening uncertainty or importing final success. The nine common actions remain outside the own-producer qualification. No additional GMAP replay is required for this reviewed source."
+}

@@ -1,0 +1,1995 @@
+{
+  "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+  "kind": "archived-public-observation-verification",
+  "nativeRunId": 48479980776,
+  "HPDL": [
+    {
+      "sequence": 1,
+      "kind": "edit",
+      "field": "capacity",
+      "current": 1,
+      "desired": 2,
+      "expected": 2,
+      "reused": false,
+      "receiver": 0,
+      "point": [
+        14,
+        30
+      ],
+      "receiverBox": [
+        6,
+        25,
+        22,
+        32
+      ],
+      "cycleDomain": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "increment": 1,
+      "remainingAfter": 0,
+      "measuredCurrent": 1,
+      "measuredAfter": 2,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a736549b36c7d3a0",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:46cbe974f0dac225",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 3
+    },
+    {
+      "sequence": 2,
+      "kind": "edit",
+      "field": "filter",
+      "current": 8,
+      "desired": 9,
+      "expected": 9,
+      "reused": false,
+      "receiver": 1,
+      "point": [
+        41,
+        27
+      ],
+      "receiverBox": [
+        38,
+        25,
+        54,
+        32
+      ],
+      "cycleDomain": [
+        8,
+        9
+      ],
+      "increment": 1,
+      "remainingAfter": 0,
+      "measuredCurrent": 8,
+      "measuredAfter": 9,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:46cbe974f0dac225",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:dc35b3a8046dae06",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 2
+    },
+    {
+      "sequence": 3,
+      "kind": "launch",
+      "commandsIncludingLaunch": 1,
+      "units": 4,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:dc35b3a8046dae06",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:067bf9a1b294d07d",
+      "officialProgress": true,
+      "frames": 78,
+      "nativeGuard": {
+        "family": "sic_window_coverage",
+        "matched": true,
+        "reason": "official_boundary",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:067bf9a1b294d07d",
+        "boardFingerprint": "067bf9a1b294d07d",
+        "recoveryNeed": {
+          "id": "sic-need:d335a03fb9285b599eb89c8b8283cfb2018c8d86fe9ecc852e93ee49650972e9",
+          "status": "satisfied"
+        }
+      }
+    },
+    {
+      "sequence": 24,
+      "kind": "edit",
+      "field": "second_field",
+      "current": 14,
+      "desired": 9,
+      "expected": 15,
+      "reused": false,
+      "receiver": 0,
+      "point": [
+        15,
+        13
+      ],
+      "receiverBox": [
+        2,
+        11,
+        18,
+        18
+      ],
+      "cycleDomain": [
+        14,
+        15,
+        9
+      ],
+      "increment": 1,
+      "remainingAfter": 1,
+      "measuredCurrent": 14,
+      "measuredAfter": 15,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:24:frame:b5933c7dd87763fb",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:25:frame:5b45270d0199a9b7",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 11
+    },
+    {
+      "sequence": 25,
+      "kind": "edit",
+      "field": "second_field",
+      "current": 15,
+      "desired": 9,
+      "expected": 9,
+      "reused": false,
+      "receiver": 0,
+      "point": [
+        15,
+        13
+      ],
+      "receiverBox": [
+        2,
+        11,
+        18,
+        18
+      ],
+      "cycleDomain": [
+        14,
+        15,
+        9
+      ],
+      "increment": 1,
+      "remainingAfter": 0,
+      "measuredCurrent": 15,
+      "measuredAfter": 9,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:25:frame:5b45270d0199a9b7",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:26:frame:6339f1036e90aad0",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 10
+    },
+    {
+      "sequence": 26,
+      "kind": "edit",
+      "field": "capacity",
+      "current": 1,
+      "desired": 3,
+      "expected": 2,
+      "reused": false,
+      "receiver": 1,
+      "point": [
+        30,
+        16
+      ],
+      "receiverBox": [
+        22,
+        11,
+        38,
+        18
+      ],
+      "cycleDomain": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "increment": 1,
+      "remainingAfter": 1,
+      "measuredCurrent": 1,
+      "measuredAfter": 2,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:26:frame:6339f1036e90aad0",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:27:frame:b33363de4cfd02a3",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 9
+    },
+    {
+      "sequence": 27,
+      "kind": "edit",
+      "field": "capacity",
+      "current": 2,
+      "desired": 3,
+      "expected": 3,
+      "reused": false,
+      "receiver": 1,
+      "point": [
+        30,
+        16
+      ],
+      "receiverBox": [
+        22,
+        11,
+        38,
+        18
+      ],
+      "cycleDomain": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "increment": 1,
+      "remainingAfter": 0,
+      "measuredCurrent": 2,
+      "measuredAfter": 3,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:27:frame:b33363de4cfd02a3",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:28:frame:e037b0f871e9d168",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 8
+    },
+    {
+      "sequence": 28,
+      "kind": "edit",
+      "field": "filter",
+      "current": 8,
+      "desired": 11,
+      "expected": 11,
+      "reused": false,
+      "receiver": 1,
+      "point": [
+        25,
+        13
+      ],
+      "receiverBox": [
+        22,
+        11,
+        38,
+        18
+      ],
+      "cycleDomain": [
+        8,
+        11
+      ],
+      "increment": 1,
+      "remainingAfter": 0,
+      "measuredCurrent": 8,
+      "measuredAfter": 11,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:28:frame:e037b0f871e9d168",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:29:frame:77e453fed526b031",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 7
+    },
+    {
+      "sequence": 29,
+      "kind": "edit",
+      "field": "filter",
+      "current": 9,
+      "desired": 14,
+      "expected": 11,
+      "reused": false,
+      "receiver": 3,
+      "point": [
+        9,
+        29
+      ],
+      "receiverBox": [
+        6,
+        27,
+        22,
+        34
+      ],
+      "cycleDomain": [
+        9,
+        11,
+        14
+      ],
+      "increment": 1,
+      "remainingAfter": 1,
+      "measuredCurrent": 9,
+      "measuredAfter": 11,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:29:frame:77e453fed526b031",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:30:frame:67c6ddd3fc43aa00",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 6
+    },
+    {
+      "sequence": 30,
+      "kind": "edit",
+      "field": "filter",
+      "current": 11,
+      "desired": 14,
+      "expected": 14,
+      "reused": false,
+      "receiver": 3,
+      "point": [
+        9,
+        29
+      ],
+      "receiverBox": [
+        6,
+        27,
+        22,
+        34
+      ],
+      "cycleDomain": [
+        9,
+        11,
+        14
+      ],
+      "increment": 1,
+      "remainingAfter": 0,
+      "measuredCurrent": 11,
+      "measuredAfter": 14,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:30:frame:67c6ddd3fc43aa00",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:31:frame:8486886b3c1102d6",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 5
+    },
+    {
+      "sequence": 31,
+      "kind": "edit",
+      "field": "capacity",
+      "current": 1,
+      "desired": 2,
+      "expected": 2,
+      "reused": false,
+      "receiver": 4,
+      "point": [
+        34,
+        32
+      ],
+      "receiverBox": [
+        26,
+        27,
+        42,
+        34
+      ],
+      "cycleDomain": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "increment": 1,
+      "remainingAfter": 0,
+      "measuredCurrent": 1,
+      "measuredAfter": 2,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:31:frame:8486886b3c1102d6",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:32:frame:5946a11834514ed7",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 4
+    },
+    {
+      "sequence": 32,
+      "kind": "edit",
+      "field": "second_field",
+      "current": 9,
+      "desired": 14,
+      "expected": 8,
+      "reused": false,
+      "receiver": 5,
+      "point": [
+        59,
+        29
+      ],
+      "receiverBox": [
+        46,
+        27,
+        62,
+        34
+      ],
+      "cycleDomain": [
+        9,
+        8,
+        14
+      ],
+      "increment": 1,
+      "remainingAfter": 1,
+      "measuredCurrent": 9,
+      "measuredAfter": 8,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:32:frame:5946a11834514ed7",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:4ff980e55d0e1d78",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 3
+    },
+    {
+      "sequence": 33,
+      "kind": "edit",
+      "field": "second_field",
+      "current": 8,
+      "desired": 14,
+      "expected": 14,
+      "reused": false,
+      "receiver": 5,
+      "point": [
+        59,
+        29
+      ],
+      "receiverBox": [
+        46,
+        27,
+        62,
+        34
+      ],
+      "cycleDomain": [
+        9,
+        8,
+        14
+      ],
+      "increment": 1,
+      "remainingAfter": 0,
+      "measuredCurrent": 8,
+      "measuredAfter": 14,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:4ff980e55d0e1d78",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:e283bf7ced1596a1",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 2
+    },
+    {
+      "sequence": 34,
+      "kind": "launch",
+      "commandsIncludingLaunch": 1,
+      "units": 13,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:e283bf7ced1596a1",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:35:frame:f886fbfc63e692c0",
+      "officialProgress": true,
+      "frames": 190,
+      "nativeGuard": {
+        "family": "sic_window_coverage",
+        "matched": true,
+        "reason": "official_boundary",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:35:frame:f886fbfc63e692c0",
+        "boardFingerprint": "f886fbfc63e692c0",
+        "recoveryNeed": {
+          "id": "sic-need:21bf976158479c7ac5289b0404d7950999517a477d525af3940a3ec8bf19cda0",
+          "status": "satisfied"
+        }
+      }
+    },
+    {
+      "sequence": 51,
+      "kind": "edit",
+      "field": "filter",
+      "current": 9,
+      "desired": 15,
+      "expected": 15,
+      "reused": false,
+      "receiver": 6,
+      "point": [
+        5,
+        45
+      ],
+      "receiverBox": [
+        2,
+        43,
+        18,
+        50
+      ],
+      "cycleDomain": [
+        14,
+        9,
+        15
+      ],
+      "increment": 1,
+      "remainingAfter": 0,
+      "measuredCurrent": 9,
+      "measuredAfter": 15,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:b21c283b172b581a",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:7c8668a905a65aa5",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 4
+    },
+    {
+      "sequence": 52,
+      "kind": "edit",
+      "field": "filter",
+      "current": 12,
+      "desired": 11,
+      "expected": 14,
+      "reused": false,
+      "receiver": 7,
+      "point": [
+        25,
+        45
+      ],
+      "receiverBox": [
+        22,
+        43,
+        38,
+        50
+      ],
+      "cycleDomain": [
+        12,
+        14,
+        11
+      ],
+      "increment": 1,
+      "remainingAfter": 1,
+      "measuredCurrent": 12,
+      "measuredAfter": 14,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:7c8668a905a65aa5",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:03ce80cc9448f688",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 3
+    },
+    {
+      "sequence": 53,
+      "kind": "edit",
+      "field": "filter",
+      "current": 14,
+      "desired": 11,
+      "expected": 11,
+      "reused": false,
+      "receiver": 7,
+      "point": [
+        25,
+        45
+      ],
+      "receiverBox": [
+        22,
+        43,
+        38,
+        50
+      ],
+      "cycleDomain": [
+        12,
+        14,
+        11
+      ],
+      "increment": 1,
+      "remainingAfter": 0,
+      "measuredCurrent": 14,
+      "measuredAfter": 11,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:03ce80cc9448f688",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:37502c5c132fbec8",
+      "sequencePreserved": true,
+      "otherSettingsPreserved": true,
+      "cycleMatches": true,
+      "commandsIncludingLaunch": 2
+    },
+    {
+      "sequence": 54,
+      "kind": "launch",
+      "commandsIncludingLaunch": 1,
+      "units": 18,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:37502c5c132fbec8",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:264424d8db3a6fa3",
+      "officialProgress": true,
+      "frames": 262,
+      "nativeGuard": {
+        "family": "sic_window_coverage",
+        "matched": true,
+        "reason": "official_boundary",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:264424d8db3a6fa3",
+        "boardFingerprint": "264424d8db3a6fa3",
+        "recoveryNeed": {
+          "id": "sic-need:98e8c6fb4cca0855a1bf194f9e2abb5e96d349f275841b3e92e1eabad6456d74",
+          "status": "satisfied"
+        }
+      }
+    }
+  ],
+  "MIND": [
+    {
+      "sequence": 1,
+      "kind": "entry",
+      "value": 8,
+      "palettePoint": [
+        4,
+        54
+      ],
+      "destination": [
+        4,
+        46
+      ],
+      "prefix": [],
+      "slotPoints": null,
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:38a98b347eb0eff5",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:4a70b75fcfecc53f",
+      "candidatesBeforeEntry": null,
+      "conditionalWorstResidual": null,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 2,
+      "kind": "entry",
+      "value": 14,
+      "palettePoint": [
+        4,
+        54
+      ],
+      "destination": [
+        10,
+        46
+      ],
+      "prefix": [
+        8
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:4a70b75fcfecc53f",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:6df5671e666d6365",
+      "candidatesBeforeEntry": 27,
+      "conditionalWorstResidual": 2,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 3,
+      "kind": "entry",
+      "value": 9,
+      "palettePoint": [
+        4,
+        54
+      ],
+      "destination": [
+        16,
+        46
+      ],
+      "prefix": [
+        8,
+        14
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:6df5671e666d6365",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:73cdb7a6b5595c70",
+      "candidatesBeforeEntry": 27,
+      "conditionalWorstResidual": 2,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 4,
+      "kind": "submission",
+      "submittedValues": [
+        8,
+        14,
+        9
+      ],
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:73cdb7a6b5595c70",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:5c7fc6d05dd7864d",
+      "accepted": false,
+      "enteredRowCleared": true,
+      "nativeGuard": {
+        "family": "sic_verify_ordered_feedback",
+        "matched": null,
+        "reason": "measure_entry_or_feedback_return",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:5c7fc6d05dd7864d",
+        "boardFingerprint": "5c7fc6d05dd7864d"
+      }
+    },
+    {
+      "sequence": 5,
+      "kind": "entry",
+      "value": 8,
+      "palettePoint": [
+        4,
+        54
+      ],
+      "destination": [
+        4,
+        46
+      ],
+      "prefix": [],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:5c7fc6d05dd7864d",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:6effb6a22bf9d346",
+      "candidatesBeforeEntry": 2,
+      "conditionalWorstResidual": 1,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 6,
+      "kind": "entry",
+      "value": 9,
+      "palettePoint": [
+        10,
+        54
+      ],
+      "destination": [
+        10,
+        46
+      ],
+      "prefix": [
+        8
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:6effb6a22bf9d346",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:fd7fbc15f2dfc991",
+      "candidatesBeforeEntry": 2,
+      "conditionalWorstResidual": 1,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 7,
+      "kind": "entry",
+      "value": 14,
+      "palettePoint": [
+        4,
+        54
+      ],
+      "destination": [
+        16,
+        46
+      ],
+      "prefix": [
+        8,
+        9
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:fd7fbc15f2dfc991",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:22c4c91446fbb7ab",
+      "candidatesBeforeEntry": 2,
+      "conditionalWorstResidual": 1,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 8,
+      "kind": "submission",
+      "submittedValues": [
+        8,
+        9,
+        14
+      ],
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:22c4c91446fbb7ab",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:7d3ab73ccf443c9f",
+      "accepted": true,
+      "enteredRowCleared": false,
+      "nativeGuard": {
+        "family": "sic_verify_ordered_feedback",
+        "matched": true,
+        "reason": "official_boundary",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:7d3ab73ccf443c9f",
+        "boardFingerprint": "7d3ab73ccf443c9f",
+        "recoveryNeed": {
+          "id": "sic-need:35c6caacafb5ca72eb71b523e66340806d571070ab4cdc055eafda111e8f5508",
+          "status": "satisfied"
+        }
+      }
+    },
+    {
+      "sequence": 70,
+      "kind": "entry",
+      "value": 8,
+      "palettePoint": [
+        4,
+        54
+      ],
+      "destination": [
+        4,
+        46
+      ],
+      "prefix": [],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:760eebff33bf89a7",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:b7c2e1afaa287553",
+      "candidatesBeforeEntry": 7776,
+      "conditionalWorstResidual": 155,
+      "evaluatedTrials": 52,
+      "comparisonCountAbsent": false
+    },
+    {
+      "sequence": 71,
+      "kind": "entry",
+      "value": 14,
+      "palettePoint": [
+        10,
+        54
+      ],
+      "destination": [
+        10,
+        46
+      ],
+      "prefix": [
+        8
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:b7c2e1afaa287553",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:76906f57ebe67199",
+      "candidatesBeforeEntry": 7776,
+      "conditionalWorstResidual": 155,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 72,
+      "kind": "entry",
+      "value": 9,
+      "palettePoint": [
+        16,
+        54
+      ],
+      "destination": [
+        16,
+        46
+      ],
+      "prefix": [
+        8,
+        14
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:76906f57ebe67199",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ef81b24ee7c03aa9",
+      "candidatesBeforeEntry": 7776,
+      "conditionalWorstResidual": 155,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 73,
+      "kind": "entry",
+      "value": 6,
+      "palettePoint": [
+        22,
+        54
+      ],
+      "destination": [
+        22,
+        46
+      ],
+      "prefix": [
+        8,
+        14,
+        9
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:73:frame:ef81b24ee7c03aa9",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:e9f856961a48915e",
+      "candidatesBeforeEntry": 7776,
+      "conditionalWorstResidual": 155,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 74,
+      "kind": "entry",
+      "value": 12,
+      "palettePoint": [
+        28,
+        54
+      ],
+      "destination": [
+        28,
+        46
+      ],
+      "prefix": [
+        8,
+        14,
+        9,
+        6
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:e9f856961a48915e",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:4d41c7f3bfb8f32e",
+      "candidatesBeforeEntry": 7776,
+      "conditionalWorstResidual": 155,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 75,
+      "kind": "submission",
+      "submittedValues": [
+        8,
+        14,
+        9,
+        6,
+        12
+      ],
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:4d41c7f3bfb8f32e",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:6772fc8a2a0c7f7d",
+      "accepted": false,
+      "enteredRowCleared": true,
+      "nativeGuard": {
+        "family": "sic_verify_ordered_feedback",
+        "matched": null,
+        "reason": "measure_entry_or_feedback_return",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:6772fc8a2a0c7f7d",
+        "boardFingerprint": "6772fc8a2a0c7f7d"
+      }
+    },
+    {
+      "sequence": 76,
+      "kind": "entry",
+      "value": 9,
+      "palettePoint": [
+        16,
+        54
+      ],
+      "destination": [
+        4,
+        46
+      ],
+      "prefix": [],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:6772fc8a2a0c7f7d",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:aed80e4733a91b68",
+      "candidatesBeforeEntry": 104,
+      "conditionalWorstResidual": 12,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 77,
+      "kind": "entry",
+      "value": 12,
+      "palettePoint": [
+        28,
+        54
+      ],
+      "destination": [
+        10,
+        46
+      ],
+      "prefix": [
+        9
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:aed80e4733a91b68",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:7f939917147ad7ee",
+      "candidatesBeforeEntry": 104,
+      "conditionalWorstResidual": 12,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 78,
+      "kind": "entry",
+      "value": 8,
+      "palettePoint": [
+        4,
+        54
+      ],
+      "destination": [
+        16,
+        46
+      ],
+      "prefix": [
+        9,
+        12
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:7f939917147ad7ee",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:79:frame:37c510468861472c",
+      "candidatesBeforeEntry": 104,
+      "conditionalWorstResidual": 12,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 79,
+      "kind": "entry",
+      "value": 7,
+      "palettePoint": [
+        34,
+        54
+      ],
+      "destination": [
+        22,
+        46
+      ],
+      "prefix": [
+        9,
+        12,
+        8
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:79:frame:37c510468861472c",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:80:frame:cf44a3bab40d2575",
+      "candidatesBeforeEntry": 104,
+      "conditionalWorstResidual": 12,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 80,
+      "kind": "entry",
+      "value": 12,
+      "palettePoint": [
+        28,
+        54
+      ],
+      "destination": [
+        28,
+        46
+      ],
+      "prefix": [
+        9,
+        12,
+        8,
+        7
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:80:frame:cf44a3bab40d2575",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:81:frame:bac8d96b9c12dec7",
+      "candidatesBeforeEntry": 104,
+      "conditionalWorstResidual": 12,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 81,
+      "kind": "submission",
+      "submittedValues": [
+        9,
+        12,
+        8,
+        7,
+        12
+      ],
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:81:frame:bac8d96b9c12dec7",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:2f203103ac86780d",
+      "accepted": false,
+      "enteredRowCleared": true,
+      "nativeGuard": {
+        "family": "sic_verify_ordered_feedback",
+        "matched": null,
+        "reason": "measure_entry_or_feedback_return",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:2f203103ac86780d",
+        "boardFingerprint": "2f203103ac86780d"
+      }
+    },
+    {
+      "sequence": 82,
+      "kind": "entry",
+      "value": 14,
+      "palettePoint": [
+        10,
+        54
+      ],
+      "destination": [
+        4,
+        46
+      ],
+      "prefix": [],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:2f203103ac86780d",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:b59777baffb60908",
+      "candidatesBeforeEntry": 12,
+      "conditionalWorstResidual": 2,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 83,
+      "kind": "entry",
+      "value": 6,
+      "palettePoint": [
+        22,
+        54
+      ],
+      "destination": [
+        10,
+        46
+      ],
+      "prefix": [
+        14
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:83:frame:b59777baffb60908",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:b56a29722a8790a4",
+      "candidatesBeforeEntry": 12,
+      "conditionalWorstResidual": 2,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 84,
+      "kind": "entry",
+      "value": 6,
+      "palettePoint": [
+        22,
+        54
+      ],
+      "destination": [
+        16,
+        46
+      ],
+      "prefix": [
+        14,
+        6
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:84:frame:b56a29722a8790a4",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:85:frame:5042fcfdfaf995a4",
+      "candidatesBeforeEntry": 12,
+      "conditionalWorstResidual": 2,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 85,
+      "kind": "entry",
+      "value": 12,
+      "palettePoint": [
+        28,
+        54
+      ],
+      "destination": [
+        22,
+        46
+      ],
+      "prefix": [
+        14,
+        6,
+        6
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:85:frame:5042fcfdfaf995a4",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:a8799f92edc1991a",
+      "candidatesBeforeEntry": 12,
+      "conditionalWorstResidual": 2,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 86,
+      "kind": "entry",
+      "value": 12,
+      "palettePoint": [
+        28,
+        54
+      ],
+      "destination": [
+        28,
+        46
+      ],
+      "prefix": [
+        14,
+        6,
+        6,
+        12
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:86:frame:a8799f92edc1991a",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:87:frame:48680f386ad4c4ea",
+      "candidatesBeforeEntry": 12,
+      "conditionalWorstResidual": 2,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 87,
+      "kind": "submission",
+      "submittedValues": [
+        14,
+        6,
+        6,
+        12,
+        12
+      ],
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:87:frame:48680f386ad4c4ea",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:88:frame:8230e8241bcd8ad6",
+      "accepted": false,
+      "enteredRowCleared": true,
+      "nativeGuard": {
+        "family": "sic_verify_ordered_feedback",
+        "matched": null,
+        "reason": "measure_entry_or_feedback_return",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:88:frame:8230e8241bcd8ad6",
+        "boardFingerprint": "8230e8241bcd8ad6"
+      }
+    },
+    {
+      "sequence": 88,
+      "kind": "entry",
+      "value": 7,
+      "palettePoint": [
+        34,
+        54
+      ],
+      "destination": [
+        4,
+        46
+      ],
+      "prefix": [],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:88:frame:8230e8241bcd8ad6",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:89:frame:8cdac8f4b8cea75b",
+      "candidatesBeforeEntry": 2,
+      "conditionalWorstResidual": 1,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 89,
+      "kind": "entry",
+      "value": 8,
+      "palettePoint": [
+        4,
+        54
+      ],
+      "destination": [
+        10,
+        46
+      ],
+      "prefix": [
+        7
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:89:frame:8cdac8f4b8cea75b",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:90:frame:8e7a8d9f08c8f341",
+      "candidatesBeforeEntry": 2,
+      "conditionalWorstResidual": 1,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 90,
+      "kind": "entry",
+      "value": 7,
+      "palettePoint": [
+        34,
+        54
+      ],
+      "destination": [
+        16,
+        46
+      ],
+      "prefix": [
+        7,
+        8
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:90:frame:8e7a8d9f08c8f341",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:91:frame:dc7065d7e93ce879",
+      "candidatesBeforeEntry": 2,
+      "conditionalWorstResidual": 1,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 91,
+      "kind": "entry",
+      "value": 9,
+      "palettePoint": [
+        16,
+        54
+      ],
+      "destination": [
+        22,
+        46
+      ],
+      "prefix": [
+        7,
+        8,
+        7
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:91:frame:dc7065d7e93ce879",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:92:frame:871cc368b51114a4",
+      "candidatesBeforeEntry": 2,
+      "conditionalWorstResidual": 1,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 92,
+      "kind": "entry",
+      "value": 12,
+      "palettePoint": [
+        28,
+        54
+      ],
+      "destination": [
+        28,
+        46
+      ],
+      "prefix": [
+        7,
+        8,
+        7,
+        9
+      ],
+      "slotPoints": [
+        [
+          4,
+          46
+        ],
+        [
+          10,
+          46
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          28,
+          46
+        ]
+      ],
+      "prefixPreserved": true,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:92:frame:871cc368b51114a4",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:93:frame:ee1f1005651f1cf7",
+      "candidatesBeforeEntry": 2,
+      "conditionalWorstResidual": 1,
+      "evaluatedTrials": null,
+      "comparisonCountAbsent": true
+    },
+    {
+      "sequence": 93,
+      "kind": "submission",
+      "submittedValues": [
+        7,
+        8,
+        7,
+        9,
+        12
+      ],
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:93:frame:ee1f1005651f1cf7",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:94:frame:10f2c0fa369359e2",
+      "accepted": true,
+      "enteredRowCleared": false,
+      "nativeGuard": {
+        "family": "sic_verify_ordered_feedback",
+        "matched": true,
+        "reason": "official_boundary",
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:94:frame:10f2c0fa369359e2",
+        "boardFingerprint": "10f2c0fa369359e2",
+        "recoveryNeed": {
+          "id": "sic-need:1056dc5be102b267b95faef81a0f6374c5b3e52b0c80c8f129e8b508749c088f",
+          "status": "satisfied"
+        }
+      }
+    }
+  ],
+  "submissionWitnesses": [
+    {
+      "usedAt": 8,
+      "establishedAt": 4,
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:5c7fc6d05dd7864d",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:73cdb7a6b5595c70",
+      "command": "ACTION5",
+      "outcome": "feedback",
+      "values": [
+        8,
+        14,
+        9
+      ],
+      "bothReferencesCited": true,
+      "actualPublicReturnMatchesOutcome": true,
+      "witnessLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 85257410,
+        "bytes": 126020,
+        "sha256": "47fa332ab1e8895d765801e785b2af3549a898f2b604188019c776816f2066b4"
+      },
+      "beforePublicSha256": "9bdaadc19ba76c8c1c8aa8c336119ee0a95c9e826c0a814397cfacae09c7adce",
+      "afterPublicSha256": "b56289b44acb457b1eae844354f490ff8e9fc10853c4ceeb22c18a315e94f662"
+    },
+    {
+      "usedAt": 75,
+      "establishedAt": 69,
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:760eebff33bf89a7",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:bd54a00df2847bbc",
+      "command": "ACTION5",
+      "outcome": "accepted",
+      "values": [
+        14,
+        12,
+        9,
+        8,
+        6
+      ],
+      "bothReferencesCited": true,
+      "actualPublicReturnMatchesOutcome": true,
+      "witnessLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 102821405,
+        "bytes": 590145,
+        "sha256": "939e3f698dde5de43d4ed840c28e987a8a9fc68ed915b64d0f32c45b339b9eef"
+      },
+      "beforePublicSha256": "808da19313c9a2ec451984820eb75e4ab7703e8a5f84e9f6eb827baa15c785b9",
+      "afterPublicSha256": "822cd1b80baaba86b85c136561bd32a9a1e568df22e53d166704ade6c31d2d41"
+    },
+    {
+      "usedAt": 81,
+      "establishedAt": 75,
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:6772fc8a2a0c7f7d",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:4d41c7f3bfb8f32e",
+      "command": "ACTION5",
+      "outcome": "feedback",
+      "values": [
+        8,
+        14,
+        9,
+        6,
+        12
+      ],
+      "bothReferencesCited": true,
+      "actualPublicReturnMatchesOutcome": true,
+      "witnessLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 105010741,
+        "bytes": 285172,
+        "sha256": "9b07161ee1da53df9d7ac3611127d69748820f18b6d5ab5be0ffe4e8eb623d9f"
+      },
+      "beforePublicSha256": "3f95952efc19a467edb7ff32770c70c2da1275df2e927d99a581a41faabcf6b5",
+      "afterPublicSha256": "9ecc96dc93a264d31ea5f767f350046b00ac27cdc1dfcd47df4551c4fe705952"
+    },
+    {
+      "usedAt": 87,
+      "establishedAt": 81,
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:82:frame:2f203103ac86780d",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:81:frame:bac8d96b9c12dec7",
+      "command": "ACTION5",
+      "outcome": "feedback",
+      "values": [
+        9,
+        12,
+        8,
+        7,
+        12
+      ],
+      "bothReferencesCited": true,
+      "actualPublicReturnMatchesOutcome": true,
+      "witnessLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 106607491,
+        "bytes": 246579,
+        "sha256": "a8000bc0ede7a8239ae2e9b62447d2d156a2d8c59fa0a62c6931ccba77a81a16"
+      },
+      "beforePublicSha256": "511397d25ab03f5e0e0dd9456a96bf8bc91ba553d7c795b300841d921f1af6f0",
+      "afterPublicSha256": "a2a0b240cd59828fe1cb271c20c7866d0c4c9b08f71a92ccfa997888b5b5937f"
+    },
+    {
+      "usedAt": 93,
+      "establishedAt": 87,
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:88:frame:8230e8241bcd8ad6",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:87:frame:48680f386ad4c4ea",
+      "command": "ACTION5",
+      "outcome": "feedback",
+      "values": [
+        14,
+        6,
+        6,
+        12,
+        12
+      ],
+      "bothReferencesCited": true,
+      "actualPublicReturnMatchesOutcome": true,
+      "witnessLocation": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 108141194,
+        "bytes": 248878,
+        "sha256": "22d082a513dc62f8b34d4fd62ff67032cbc0843a8afd45ff320ad4b1b12d963d"
+      },
+      "beforePublicSha256": "b77cd8fd81f3aef19184a6fec6ca0ee3b7975a88889fa1374b8a5c052d983b21",
+      "afterPublicSha256": "3d805204ea2bd658e4c14b42340c6be2d0330727fb378de15db1a3943de2c44a"
+    }
+  ],
+  "summary": {
+    "inspectedRows": 50,
+    "extraUnscoredWitnessRows": [
+      69
+    ],
+    "receiverTransitions": 15,
+    "launches": 3,
+    "entries": 26,
+    "submissions": 6,
+    "durableWitnesses": 5,
+    "assertionsPassed": true
+  }
+}

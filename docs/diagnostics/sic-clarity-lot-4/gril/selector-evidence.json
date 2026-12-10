@@ -1,0 +1,118 @@
+[
+  {
+    "sequence": 40,
+    "witness": 29,
+    "fromInk": 8,
+    "toInk": 9,
+    "center": [
+      22,
+      5
+    ],
+    "receipt": {
+      "file": "candidate.jsonl.audit.jsonl",
+      "offset": 12018562,
+      "bytes": 278690,
+      "sha256": "630ffbc4f8054c2f17f607b2126349162d7deaa0cecdd89d95c0ceaf26a70c9f"
+    },
+    "before": "957ba9b8c927962cc73b97df98d1d1f142c35e049cdf8286a0df33b7b13dd97f",
+    "after": "6a539cd7c59e3fadf8ce100e1d4de9b7892b99b089d1c482f5292d84ecfa9caa",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "legacy": {
+      "reason": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 22, row 5. Click at row 5, column 22 produced the earlier arrival and can test whether the marker still works here.",
+      "expectation": "Check whether the piece at column 12, row 5 covers column 22, row 5 while the matching pieces stay in place.",
+      "result": "The predicted piece moved and covered the indicated position at column 22, row 5. The matching pieces kept their positions."
+    },
+    "composed": {
+      "reason": "The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (22, 5). Click at pixel (22, 5) can test the observed rule at the current arrangement.",
+      "expectation": "Check whether the piece at pixel (12, 5) covers pixel (22, 5).",
+      "result": "The tracked piece at pixel (12, 5) moved to pixel (22, 5). It covered the indicated position at pixel (22, 5)."
+    }
+  },
+  {
+    "sequence": 41,
+    "witness": 32,
+    "fromInk": 9,
+    "toInk": 11,
+    "center": [
+      32,
+      5
+    ],
+    "receipt": {
+      "file": "candidate.jsonl.audit.jsonl",
+      "offset": 12297252,
+      "bytes": 279258,
+      "sha256": "36aafe059195ee68dfc53b9a5d05e0414b1b3bbe367de9e9e4bb4725de079616"
+    },
+    "before": "6a539cd7c59e3fadf8ce100e1d4de9b7892b99b089d1c482f5292d84ecfa9caa",
+    "after": "090531360a38437be34cebb2db83c6f4409a3ac522344b043a1fa66a412d6370",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "legacy": {
+      "reason": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 32, row 5. Click at row 5, column 32 produced the earlier arrival and can test whether the marker still works here.",
+      "expectation": "Check whether the piece at column 22, row 5 covers column 32, row 5 while the matching pieces stay in place.",
+      "result": "The predicted piece moved and covered the indicated position at column 32, row 5. The matching pieces kept their positions."
+    },
+    "composed": {
+      "reason": "The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (32, 5). Click at pixel (32, 5) can test the observed rule at the current arrangement.",
+      "expectation": "Check whether the piece at pixel (22, 5) covers pixel (32, 5).",
+      "result": "The tracked piece at pixel (22, 5) moved to pixel (32, 5). It covered the indicated position at pixel (32, 5)."
+    }
+  },
+  {
+    "sequence": 42,
+    "witness": 35,
+    "fromInk": 11,
+    "toInk": 15,
+    "center": [
+      42,
+      5
+    ],
+    "receipt": {
+      "file": "candidate.jsonl.audit.jsonl",
+      "offset": 12576510,
+      "bytes": 286715,
+      "sha256": "b2b349dae5d59cb4047c7c3cd976ef5f29a322bec9b17268b971c74774949289"
+    },
+    "before": "090531360a38437be34cebb2db83c6f4409a3ac522344b043a1fa66a412d6370",
+    "after": "defb2e38e0727ba07842a0acb4203936edfac5fabe23dc8488e202dae72aa184",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "legacy": {
+      "reason": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 42, row 5. Click at row 5, column 42 produced the earlier arrival and can test whether the marker still works here.",
+      "expectation": "Check whether the piece at column 32, row 5 covers column 42, row 5 while the matching pieces stay in place.",
+      "result": "The predicted piece moved and covered the indicated position at column 42, row 5. The matching pieces kept their positions."
+    },
+    "composed": {
+      "reason": "The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (42, 5). Click at pixel (42, 5) can test the observed rule at the current arrangement.",
+      "expectation": "Check whether the piece at pixel (32, 5) covers pixel (42, 5).",
+      "result": "The tracked piece at pixel (32, 5) moved to pixel (42, 5). It covered the indicated position at pixel (42, 5)."
+    }
+  },
+  {
+    "sequence": 43,
+    "witness": null,
+    "fromInk": 15,
+    "toInk": 8,
+    "center": [
+      12,
+      5
+    ],
+    "receipt": {
+      "file": "candidate.jsonl.audit.jsonl",
+      "offset": 12863225,
+      "bytes": 379307,
+      "sha256": "a49d23f3b2519f32d9c1bb5c0a92045226ea60e9788c40a0e01bbb74ab86801e"
+    },
+    "before": "defb2e38e0727ba07842a0acb4203936edfac5fabe23dc8488e202dae72aa184",
+    "after": "7cfdccce56564c2f054597569c99749a28e961f41531fd09b979e2f205b81f8a",
+    "criterion": "catalogue.joint.read_unseen_cards",
+    "legacy": {
+      "reason": "SIC needs to see this shape’s cards before it can compare the possible arrangements of the overlapping shapes.",
+      "expectation": "The visible field should stay fixed while this shape’s catalogue opens.",
+      "result": "The intended catalogue opened while the visible field stayed fixed."
+    },
+    "composed": {
+      "reason": "SIC did not compare the red cards. Click at pixel (12, 5) can open the red cards with the red control at pixel (12, 5) to compare the possible arrangements of the visible shapes.",
+      "expectation": "Check whether Click at pixel (12, 5) shows the red cards while the visible shapes stay in place.",
+      "result": "342 pixels changed. The return supported the prediction after Click."
+    }
+  }
+]

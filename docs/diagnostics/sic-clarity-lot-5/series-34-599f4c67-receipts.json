@@ -1,0 +1,102 @@
+{
+  "schema": "sic.lot5-comparison.v1",
+  "comparisons": [
+    {
+      "code": "GRAV",
+      "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "checks": {
+        "source": true,
+        "cleanSource": true,
+        "fromL1": true,
+        "completed": true,
+        "actions": true,
+        "publicEffects": true,
+        "levelPrefixes": true,
+        "budgets": true,
+        "auditComplete": true
+      },
+      "levels": 6,
+      "actions": 80,
+      "levelActions": [
+        11,
+        32,
+        6,
+        8,
+        13,
+        10
+      ],
+      "missingWhy": 0,
+      "invalidChoice": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "untraceableEvidence": 0,
+      "sourceTreeFingerprint": "9f7a75d62bd22ab6ab19dac3cc1329a4b105fec4d403b9e34c8318008b5709f1",
+      "trace": "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e",
+      "verified": true
+    },
+    {
+      "code": "KATA",
+      "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "checks": {
+        "source": true,
+        "cleanSource": true,
+        "fromL1": true,
+        "completed": false,
+        "actions": false,
+        "publicEffects": false,
+        "levelPrefixes": false,
+        "budgets": false,
+        "auditComplete": true
+      },
+      "levels": 0,
+      "actions": 2,
+      "levelActions": [
+        2
+      ],
+      "missingWhy": 1,
+      "invalidChoice": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "untraceableEvidence": 0,
+      "sourceTreeFingerprint": "9f7a75d62bd22ab6ab19dac3cc1329a4b105fec4d403b9e34c8318008b5709f1",
+      "trace": "d3ce413e24882208bb808cbc69776b55f959d843fc93d20ad6e8b2a72a62b30d",
+      "verified": false
+    },
+    {
+      "code": "ONDE",
+      "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "checks": {
+        "source": true,
+        "cleanSource": true,
+        "fromL1": true,
+        "completed": true,
+        "actions": true,
+        "publicEffects": true,
+        "levelPrefixes": true,
+        "budgets": true,
+        "auditComplete": true
+      },
+      "levels": 6,
+      "actions": 44,
+      "levelActions": [
+        7,
+        16,
+        3,
+        6,
+        6,
+        6
+      ],
+      "missingWhy": 0,
+      "invalidChoice": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "untraceableEvidence": 0,
+      "sourceTreeFingerprint": "9f7a75d62bd22ab6ab19dac3cc1329a4b105fec4d403b9e34c8318008b5709f1",
+      "trace": "4726ae331e4ae3dfb7a0e084d8b4577e2754384724a1f191fa507b56b79afc59",
+      "verified": true
+    }
+  ]
+}

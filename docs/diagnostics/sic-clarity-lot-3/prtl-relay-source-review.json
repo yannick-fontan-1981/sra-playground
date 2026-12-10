@@ -1,0 +1,3948 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "game": "PRTL",
+  "series": "series-03-relay",
+  "basis": {
+    "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+    "runId": "48471243479",
+    "nativeActionsRead": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "level": 2,
+    "freshReplayForThisPatch": false
+  },
+  "scope": {
+    "text": "All 18 L2 relay actions A8–25, exact inherited Why/Check/Observed and current composed previews, in sequence. A7 prepared input remains outside this producer slice.",
+    "images": "All 18 native before/after image pairs at source86c99; no claim about uncaptured animation frames.",
+    "nativeBehavior": "Tests restore the actual A8 state and replay the 18 captured public transitions through the changed family, comparing each original command, point, chosen branch and actor and then serializing/restoring state. This is a recorded-transition test, not a fresh level-1 campaign.",
+    "admission": false,
+    "ratingUpdate": null
+  },
+  "sourceFiles": [
+    {
+      "path": "src/sic/link-openings.ts",
+      "sha256": "fecc24d6330449531168295a9db6ba9b5c9ebfd04c941919f2c3a2b1a2bfe39d"
+    },
+    {
+      "path": "src/sic/choice-relay-link-rationale.ts",
+      "sha256": "f4cfcf89ab180115a578baeb07ea0a709bde92fe632c310f5c7fb202c35fbf72"
+    },
+    {
+      "path": "tests/sic-choice-relay-link-rationale.test.ts",
+      "sha256": "935ede0a14dae96a0ece3575bd9c38184052ed887dfd86982e1af0d8813f19bc"
+    },
+    {
+      "path": "tests/fixtures/sic-relay-native-86c99.json.gz",
+      "sha256": "b4fd5bb63961d8fc427931a941192b96f8c7dbc13a50f8cc48ae5d57bf6503cb"
+    }
+  ],
+  "changes": [
+    {
+      "defect": "18 relay choices lacked dynamic Why and Check, forcing a novice to infer how the two pairs connect the start compartment to the exit.",
+      "correction": "Retain the selected relay route, its departure/arrival compartments, current leg, visible endpoint symbols and control state. Explain the immediate missing endpoint, the number of planned transfers and the exit compartment; preserve select/place/walk/settle commands unchanged."
+    },
+    {
+      "defect": "The crossing fact would leave the rolling local refs; a later walkRef is not proof of that crossing.",
+      "correction": "Retain relayCrossing only after the existing linked_crossing_observed return, with actual before/after actor boxes and returned observation ref. Add that exact witness to later candidate evidence, preserve it through state serialization and leave it unchanged after ordinary walk returns. A20 verifies the A13 witness has left local.refs but remains cited."
+    },
+    {
+      "defect": "The second pair reuses symbols already placed elsewhere; placement alone hides the operation and its visible effect.",
+      "correction": "A16–19 explicitly prepare/test repositioning from the old opening to the new opening and independently check disappearance at the old opening, appearance at the new one and the observed peer position."
+    },
+    {
+      "defect": "After crossing the actor is still falling; immediately configuring the next pair or walking to the goal would omit the required landing.",
+      "correction": "A14–15 and A21–24 cite the genuine preceding crossing and the unconfirmed landing. Down continues the observed fall. The landing is required before the next placement or approach to the exit, matching relayChoice ordering."
+    }
+  ],
+  "coordinateReview": {
+    "display": "One-based pixel (x, y).",
+    "firstLandingSurface": "pixel (35, 30), native relay floor y=29. It is a visual anchor on the landing surface, not the exact final actor centre.",
+    "secondLandingSurface": "pixel (53, 56), native relay floor y=55.",
+    "legacyStandingStrip": "Legacy target row29/55 identifies the strip just above that floor; the new phrase names the visible floor itself. Native images checked on all fall and landing actions.",
+    "pairedCompartment": "Checks say reach the compartment containing the next opening or exit, without claiming the actor must land at its centre."
+  },
+  "validation": {
+    "tests": {
+      "command": "node --experimental-strip-types --test tests/sic-choice-relay-link-rationale.test.ts tests/sic-plate-link.test.ts",
+      "passed": 28,
+      "failed": 0,
+      "log": "prtl-relay-source-checks/prtl-relay-native-tests.log"
+    },
+    "sourceTypecheck": {
+      "passed": true,
+      "log": "prtl-relay-source-checks/prtl-relay-typecheck.log",
+      "command": "node --max-old-space-size=1536 node_modules/typescript/bin/tsc --noEmit --skipLibCheck --allowImportingTsExtensions --target ES2022 --module ESNext --moduleResolution Bundler --strict --noUncheckedIndexedAccess --verbatimModuleSyntax --isolatedModules --lib ES2022,DOM,DOM.Iterable src/sic/choice-relay-link-rationale.ts src/sic/link-openings.ts"
+    },
+    "rendered": 18,
+    "counterexamples": [
+      "missing evidence",
+      "wrong current command/target/control",
+      "partial symbol pixels",
+      "broken compartment route or wrong goal compartment",
+      "missing endpoint before walking",
+      "unwitnessed, wrong-leg or uncited crossing",
+      "fall claimed after support is already established",
+      "premature goal approach",
+      "ordinary later walk must not rewrite crossing proof"
+    ],
+    "syntheticCase": "The later ordinary walk is a constructed test counterexample only; it is not counted among the 18 native actions or described as a native observation."
+  },
+  "images": [
+    "prtl-relay-source-images/actions-8-13.png",
+    "prtl-relay-source-images/actions-14-19.png",
+    "prtl-relay-source-images/actions-20-25.png"
+  ],
+  "commonIntegrationCases": [
+    {
+      "producer": "common Observed rendering / resultFromResolution",
+      "actions": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "gap": "Pixel counts and a supported label omit the actual control activation, symbol relocation, crossing, landing or exit-contact outcome.",
+      "proposedTest": "Use these captured native transitions and preserve legacy semantic observations independently of the pre-action rationale; change the decisive after pixels and require the observed claim to change while Why stays fixed."
+    }
+  ],
+  "limits": [
+    "No shared grammar/render/observation or admission registry changed.",
+    "No fresh level-1 run has executed this relay source yet.",
+    "The route and placement requirement are described as the chosen plan, without presenting the untested link as a learned rule.",
+    "PRTL other missing families (load, flight, plateLink, remaining local support operations) are outside this patch."
+  ],
+  "actions": [
+    {
+      "action": 8,
+      "facts": {
+        "kind": "select",
+        "command": 6,
+        "actor": [
+          11,
+          52,
+          13,
+          53
+        ],
+        "target": [
+          4,
+          2,
+          11,
+          4
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 0,
+        "footGap": 2,
+        "route": [
+          {
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "point": [
+                  3,
+                  51
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "point": [
+                  34,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 29
+          },
+          {
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "point": [
+                  34,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "point": [
+                  53,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "floor": 55
+          }
+        ],
+        "point": [
+          7,
+          3
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:3b39682e4c2593a1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:69fd7709c6d4e5a2"
+      ],
+      "legacy": {
+        "Why": "The marked surface at row 51, column 4 needs its link symbol. Select the control at row 4, column 8 to make that symbol available for placement.",
+        "Check": "The chosen control should become active.",
+        "Observed": "The selection mark appeared above the control at row 4, column 8."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "53 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 1196151,
+        "bytes": 117968,
+        "summarySha256": "62f3d7988c194d305fa0da2441b5f8c8ca31d8f336bed156b2fd315ff4a2825e",
+        "beforeSha256": "d4cdea0184173485c3efb8c1afad2044579f4def47dd12b3d5eba5948e278ecc",
+        "afterSha256": "56534b134b1f3817cb3922ea304fa538125967749c79ede9a5b0a65bb1897085",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The planned route requires 2 remaining transfers to reach the compartment containing the marked exit at pixel (55, 51). The planned transfer connects the marked opening at pixel (4, 51) to the marked opening at pixel (34, 11). The next compartment contains the marked opening at pixel (34, 30). The marked opening at pixel (4, 51) lacks its symbol. The planned transfer requires both openings. Select the control at pixel (8, 4) to prepare the placement of the symbol at pixel (4, 51).",
+        "check": "Check whether the control at pixel (8, 4) is active. Check whether the moving piece stays at pixel (13, 53).",
+        "observed": "53 pixels changed. The return supported the prediction after Click."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 9,
+      "facts": {
+        "kind": "place",
+        "command": 6,
+        "actor": [
+          11,
+          52,
+          13,
+          53
+        ],
+        "target": [
+          3,
+          47,
+          3,
+          54
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 0,
+        "leg": 0,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              }
+            ]
+          }
+        ],
+        "point": [
+          3,
+          51
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:69fd7709c6d4e5a2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:69fd7709c6d4e5a2"
+      ],
+      "legacy": {
+        "Why": "Test whether the selected symbol appears on the marked surface at row 51, column 4. The planned transfer needs both openings.",
+        "Check": "The selected symbol should appear on the targeted opening.",
+        "Observed": "The selected symbol is visible on the marked surface at row 51, column 4. The moving piece stayed at row 53, column 13."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "16 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 1314119,
+        "bytes": 162211,
+        "summarySha256": "fddd5be47ac72e2a7c18cc3a23a111c361f695786a07ffd11be9fa71e5262709",
+        "beforeSha256": "56534b134b1f3817cb3922ea304fa538125967749c79ede9a5b0a65bb1897085",
+        "afterSha256": "39dbc764e4dc267fef81c8deabe3ebb8d1c65a6e6081e354e620964a92d40ca9",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The planned route requires 2 remaining transfers to reach the compartment containing the marked exit at pixel (55, 51). The planned transfer connects the marked opening at pixel (4, 51) to the marked opening at pixel (34, 11). The next compartment contains the marked opening at pixel (34, 30). The marked opening at pixel (4, 51) lacks its symbol. The planned transfer requires both openings. Test the placement of the selected symbol on the marked opening at pixel (4, 51).",
+        "check": "Check whether the selected symbol appears on the marked opening at pixel (4, 51). Check whether the moving piece stays at pixel (13, 53).",
+        "observed": "16 pixels changed. The return supported the prediction after Click."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 10,
+      "facts": {
+        "kind": "select",
+        "command": 6,
+        "actor": [
+          11,
+          52,
+          13,
+          53
+        ],
+        "target": [
+          17,
+          2,
+          24,
+          4
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 1,
+        "selectedIndex": 0,
+        "leg": 0,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              }
+            ]
+          }
+        ],
+        "point": [
+          20,
+          3
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:5a25ef0e8c056839",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:69fd7709c6d4e5a2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:69fd7709c6d4e5a2"
+      ],
+      "legacy": {
+        "Why": "The marked surface at row 11, column 34 needs its link symbol. Select the control at row 4, column 21 to make that symbol available for placement.",
+        "Check": "The chosen control should become active.",
+        "Observed": "The selection mark appeared above the control at row 4, column 21."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "53 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 1476330,
+        "bytes": 165241,
+        "summarySha256": "339573281ac8f869dfc0bacb1fadbef63e94ae7a37ce86378f2091d73115386d",
+        "beforeSha256": "39dbc764e4dc267fef81c8deabe3ebb8d1c65a6e6081e354e620964a92d40ca9",
+        "afterSha256": "e890bc7efd6282df5d1982345e0ce0a2d89630a1ebcbb70f8d7885058b015540",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The planned route requires 2 remaining transfers to reach the compartment containing the marked exit at pixel (55, 51). The planned transfer connects the marked opening at pixel (4, 51) to the marked opening at pixel (34, 11). The next compartment contains the marked opening at pixel (34, 30). The marked opening at pixel (34, 11) lacks its symbol. The planned transfer requires both openings. Select the control at pixel (21, 4) to prepare the placement of the symbol at pixel (34, 11).",
+        "check": "Check whether the control at pixel (21, 4) is active. Check whether the moving piece stays at pixel (13, 53).",
+        "observed": "53 pixels changed. The return supported the prediction after Click."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 11,
+      "facts": {
+        "kind": "place",
+        "command": 6,
+        "actor": [
+          11,
+          52,
+          13,
+          53
+        ],
+        "target": [
+          30,
+          10,
+          37,
+          10
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 1,
+        "selectedIndex": 1,
+        "leg": 0,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          }
+        ],
+        "point": [
+          34,
+          10
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:4a7fa7fa55b4b0c3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:69fd7709c6d4e5a2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:69fd7709c6d4e5a2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:5a25ef0e8c056839"
+      ],
+      "legacy": {
+        "Why": "Test whether the selected symbol appears on the marked surface at row 11, column 34. The planned transfer needs both openings.",
+        "Check": "The selected symbol should appear on the targeted opening.",
+        "Observed": "The selected symbol is visible on the marked surface at row 11, column 34. The moving piece stayed at row 53, column 13."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "16 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 1641571,
+        "bytes": 184498,
+        "summarySha256": "38681e96d4c5177ca89599b8ddd487b0ba5fe841651379915a868aadaf68c44f",
+        "beforeSha256": "e890bc7efd6282df5d1982345e0ce0a2d89630a1ebcbb70f8d7885058b015540",
+        "afterSha256": "dc2ef25e702a1b7bcb809584392ada25660bacfe438acef84ee88fa326713206",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The planned route requires 2 remaining transfers to reach the compartment containing the marked exit at pixel (55, 51). The planned transfer connects the marked opening at pixel (4, 51) to the marked opening at pixel (34, 11). The next compartment contains the marked opening at pixel (34, 30). The marked opening at pixel (34, 11) lacks its symbol. The planned transfer requires both openings. Test the placement of the selected symbol on the marked opening at pixel (34, 11).",
+        "check": "Check whether the selected symbol appears on the marked opening at pixel (34, 11). Check whether the symbol of the control at pixel (8, 4) stays at pixel (4, 51). Check whether the moving piece stays at pixel (13, 53).",
+        "observed": "16 pixels changed. The return supported the prediction after Click."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 12,
+      "facts": {
+        "kind": "walk",
+        "command": 3,
+        "actor": [
+          11,
+          52,
+          13,
+          53
+        ],
+        "target": [
+          3,
+          47,
+          3,
+          54
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 0,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:593ff62d3dd23307",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:69fd7709c6d4e5a2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:69fd7709c6d4e5a2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:5a25ef0e8c056839",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:4a7fa7fa55b4b0c3"
+      ],
+      "legacy": {
+        "Why": "Move left toward the marked opening at row 51, column 4. Check whether this step approaches the entrance or transfers the piece through the link.",
+        "Check": "Compare where the moving piece starts and ends to see how this input changes its approach.",
+        "Observed": "The moving piece went from row 53, column 13 to row 53, column 8."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "22 pixels changed. The return supported the prediction after Left."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 1826069,
+        "bytes": 229837,
+        "summarySha256": "d71936a6e1ba2eeb08ea8c210c90fb0f27421446ef6546dfb2356dce3dee5fc8",
+        "beforeSha256": "dc2ef25e702a1b7bcb809584392ada25660bacfe438acef84ee88fa326713206",
+        "afterSha256": "49f1df76fd91d8ab59c132e2f48fd98b4108c543a69a8ef40cf76657d5634236",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The planned route requires 2 remaining transfers to reach the compartment containing the marked exit at pixel (55, 51). The planned transfer connects the marked opening at pixel (4, 51) to the marked opening at pixel (34, 11). The next compartment contains the marked opening at pixel (34, 30). Both paired openings have their symbols. Use Left to approach the marked opening at pixel (4, 51).",
+        "check": "Check whether the moving piece approaches the marked opening at pixel (4, 51) or the moving piece reaches the compartment containing the marked opening at pixel (34, 30).",
+        "observed": "22 pixels changed. The return supported the prediction after Left."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 13,
+      "facts": {
+        "kind": "walk",
+        "command": 3,
+        "actor": [
+          6,
+          52,
+          8,
+          53
+        ],
+        "target": [
+          3,
+          47,
+          3,
+          54
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 0,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:06234f2556a37220",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:69fd7709c6d4e5a2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:5a25ef0e8c056839",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:4a7fa7fa55b4b0c3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:593ff62d3dd23307"
+      ],
+      "legacy": {
+        "Why": "Move left toward the marked opening at row 51, column 4. Check whether this step approaches the entrance or transfers the piece through the link.",
+        "Check": "Compare where the moving piece starts and ends to see how this input changes its approach.",
+        "Observed": "The moving piece went from row 53, column 8 to row 15, column 35. It reached the other side of the linked openings."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "22 pixels changed. The return supported the prediction after Left."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 2055906,
+        "bytes": 261059,
+        "summarySha256": "ca693417e8dec2606edf200ff6516ed0bcf0b7ae318a76baa2b817478ae1fab2",
+        "beforeSha256": "49f1df76fd91d8ab59c132e2f48fd98b4108c543a69a8ef40cf76657d5634236",
+        "afterSha256": "6a4b531419e81094be896e07dd6d37c70e6182314607ff07a771f2f4a3b63c7d",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The planned route requires 2 remaining transfers to reach the compartment containing the marked exit at pixel (55, 51). The planned transfer connects the marked opening at pixel (4, 51) to the marked opening at pixel (34, 11). The next compartment contains the marked opening at pixel (34, 30). Both paired openings have their symbols. Use Left to approach the marked opening at pixel (4, 51).",
+        "check": "Check whether the moving piece approaches the marked opening at pixel (4, 51) or the moving piece reaches the compartment containing the marked opening at pixel (34, 30).",
+        "observed": "22 pixels changed. The return supported the prediction after Left."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 14,
+      "facts": {
+        "kind": "settle",
+        "command": 2,
+        "actor": [
+          33,
+          14,
+          35,
+          15
+        ],
+        "target": [
+          26,
+          28,
+          43,
+          28
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 1,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          }
+        ],
+        "crossing": {
+          "leg": 1,
+          "from": [
+            6,
+            52,
+            8,
+            53
+          ],
+          "to": [
+            33,
+            14,
+            35,
+            15
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:5a25ef0e8c056839",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:4a7fa7fa55b4b0c3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:593ff62d3dd23307",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:06234f2556a37220"
+      ],
+      "legacy": {
+        "Why": "Let the piece settle toward the landing at row 29, column 35. Check whether it ends at the height of the observed support before choosing the next move.",
+        "Check": "Check where the moving piece appears or lands when the current motion continues.",
+        "Observed": "The moving piece went from row 15, column 35 to row 24, column 31."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "22 pixels changed. The return supported the prediction after Down."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 2316965,
+        "bytes": 262448,
+        "summarySha256": "e77723d11a6130c415c63ab0309099b49a486a87860d259b6a8e040da03a7703",
+        "beforeSha256": "6a4b531419e81094be896e07dd6d37c70e6182314607ff07a771f2f4a3b63c7d",
+        "afterSha256": "337792d68e1b11d6f39d4095a0df65401f69c805137a40835a28dfdb4d05f165",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "Action 13 moved the moving piece from pixel (8, 53) to pixel (35, 15). The contact with the landing at pixel (35, 30) remains unconfirmed. Use Down to continue the fall toward the landing at pixel (35, 30). The plan requires the observed landing before the next placement at pixel (34, 30).",
+        "check": "Check whether the moving piece approaches the landing at pixel (35, 30) or the moving piece reaches the landing at pixel (35, 30). Check whether the moving piece stays in the compartment containing the marked opening at pixel (34, 30).",
+        "observed": "22 pixels changed. The return supported the prediction after Down."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 15,
+      "facts": {
+        "kind": "settle",
+        "command": 2,
+        "actor": [
+          29,
+          23,
+          31,
+          24
+        ],
+        "target": [
+          26,
+          28,
+          43,
+          28
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 1,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          }
+        ],
+        "crossing": {
+          "leg": 1,
+          "from": [
+            6,
+            52,
+            8,
+            53
+          ],
+          "to": [
+            33,
+            14,
+            35,
+            15
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:ca36071b33380194",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:4a7fa7fa55b4b0c3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:593ff62d3dd23307",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:06234f2556a37220",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6"
+      ],
+      "legacy": {
+        "Why": "Let the piece settle toward the landing at row 29, column 35. Check whether it ends at the height of the observed support before choosing the next move.",
+        "Check": "Check where the moving piece appears or lands when the current motion continues.",
+        "Observed": "The moving piece went from row 24, column 31 to row 27, column 29."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "20 pixels changed. The return supported the prediction after Down."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 2579413,
+        "bytes": 261345,
+        "summarySha256": "ed580aacf51975eeb82cc9bee6d8073e1ee0c3d180832ebbd23f10a7ce2cc2d7",
+        "beforeSha256": "337792d68e1b11d6f39d4095a0df65401f69c805137a40835a28dfdb4d05f165",
+        "afterSha256": "ef5fd0a22f505f7750aa493ee1be57f69ec3c96306c01c613877e5987466dca8",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The observed crossing moved the moving piece from pixel (8, 53) to pixel (35, 15). The contact with the landing at pixel (35, 30) remains unconfirmed. Use Down to continue the fall toward the landing at pixel (35, 30). The plan requires the observed landing before the next placement at pixel (34, 30).",
+        "check": "Check whether the moving piece approaches the landing at pixel (35, 30) or the moving piece reaches the landing at pixel (35, 30). Check whether the moving piece stays in the compartment containing the marked opening at pixel (34, 30).",
+        "observed": "20 pixels changed. The return supported the prediction after Down."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 16,
+      "facts": {
+        "kind": "select",
+        "command": 6,
+        "actor": [
+          27,
+          26,
+          29,
+          27
+        ],
+        "target": [
+          4,
+          2,
+          11,
+          4
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 1,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          }
+        ],
+        "point": [
+          7,
+          3
+        ],
+        "crossing": {
+          "leg": 1,
+          "from": [
+            6,
+            52,
+            8,
+            53
+          ],
+          "to": [
+            33,
+            14,
+            35,
+            15
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:40805687b13f035a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:593ff62d3dd23307",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:06234f2556a37220",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:ca36071b33380194"
+      ],
+      "legacy": {
+        "Why": "The marked surface at row 30, column 34 needs its link symbol. Select the control at row 4, column 8 to make that symbol available for placement.",
+        "Check": "The chosen control should become active.",
+        "Observed": "The selection mark appeared above the control at row 4, column 8."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "53 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 2840758,
+        "bytes": 225659,
+        "summarySha256": "d973c66d7cfc45af4a1c2d7912f1f9dfa977d35d5b1f1a8bc1de6846800e95bc",
+        "beforeSha256": "ef5fd0a22f505f7750aa493ee1be57f69ec3c96306c01c613877e5987466dca8",
+        "afterSha256": "652b697b8ad014d5fd99bd9df994133a3e0014b8da3dc60d0d87a44d4983392f",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The moving piece has the observed support in the compartment containing the marked opening at pixel (34, 30). The planned route requires 1 remaining transfer to reach the compartment containing the marked exit at pixel (55, 51). The planned transfer connects the marked opening at pixel (34, 30) to the marked opening at pixel (53, 11). The marked opening at pixel (34, 30) lacks its symbol. The planned transfer requires both openings. Select the control at pixel (8, 4) to prepare the repositioning of the symbol from pixel (4, 51) to pixel (34, 30).",
+        "check": "Check whether the control at pixel (8, 4) is active. Check whether the moving piece stays at pixel (29, 27).",
+        "observed": "53 pixels changed. The return supported the prediction after Click."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 17,
+      "facts": {
+        "kind": "place",
+        "command": 6,
+        "actor": [
+          27,
+          26,
+          29,
+          27
+        ],
+        "target": [
+          30,
+          29,
+          37,
+          29
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 0,
+        "leg": 1,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              }
+            ]
+          }
+        ],
+        "point": [
+          34,
+          29
+        ],
+        "crossing": {
+          "leg": 1,
+          "from": [
+            6,
+            52,
+            8,
+            53
+          ],
+          "to": [
+            33,
+            14,
+            35,
+            15
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:7c1fa72cfb7b20c5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:06234f2556a37220",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:ca36071b33380194",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:40805687b13f035a"
+      ],
+      "legacy": {
+        "Why": "Test whether the selected symbol appears on the marked surface at row 30, column 34. The planned transfer needs both openings.",
+        "Check": "The selected symbol should appear on the targeted opening.",
+        "Observed": "The selected symbol is visible on the marked surface at row 30, column 34. The moving piece stayed at row 27, column 29."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "28 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 3066417,
+        "bytes": 226956,
+        "summarySha256": "04ab48baa14650979c4ea0ae4367995964ee41824f44760e4d54705285ead692",
+        "beforeSha256": "652b697b8ad014d5fd99bd9df994133a3e0014b8da3dc60d0d87a44d4983392f",
+        "afterSha256": "5db36c82681d0242621fb687952b8d84385cee98d7ba60dcbac0c7a97d71ccf6",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The planned route requires 1 remaining transfer to reach the compartment containing the marked exit at pixel (55, 51). The planned transfer connects the marked opening at pixel (34, 30) to the marked opening at pixel (53, 11). The marked opening at pixel (34, 30) lacks its symbol. The planned transfer requires both openings. Test the repositioning of the selected symbol from pixel (4, 51) to pixel (34, 30).",
+        "check": "Check whether the selected symbol appears on the marked opening at pixel (34, 30). Check whether the symbol at pixel (4, 51) disappears. Check whether the moving piece stays at pixel (29, 27).",
+        "observed": "28 pixels changed. The return supported the prediction after Click."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 18,
+      "facts": {
+        "kind": "select",
+        "command": 6,
+        "actor": [
+          27,
+          26,
+          29,
+          27
+        ],
+        "target": [
+          17,
+          2,
+          24,
+          4
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 1,
+        "selectedIndex": 0,
+        "leg": 1,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              }
+            ]
+          }
+        ],
+        "point": [
+          20,
+          3
+        ],
+        "crossing": {
+          "leg": 1,
+          "from": [
+            6,
+            52,
+            8,
+            53
+          ],
+          "to": [
+            33,
+            14,
+            35,
+            15
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:7f2cc25cb6f6c9c7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:ca36071b33380194",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:40805687b13f035a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:7c1fa72cfb7b20c5"
+      ],
+      "legacy": {
+        "Why": "The marked surface at row 11, column 53 needs its link symbol. Select the control at row 4, column 21 to make that symbol available for placement.",
+        "Check": "The chosen control should become active.",
+        "Observed": "The selection mark appeared above the control at row 4, column 21."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "53 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 3293373,
+        "bytes": 229856,
+        "summarySha256": "8b813c115d3087bf2dc8c246bd6414014acf796872cdd78998d7e9cd8a696b6d",
+        "beforeSha256": "5db36c82681d0242621fb687952b8d84385cee98d7ba60dcbac0c7a97d71ccf6",
+        "afterSha256": "6242dd283e5cf72571c46e3dc6aad49edc0aadfa59e93005038aa6345e278fb4",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The planned route requires 1 remaining transfer to reach the compartment containing the marked exit at pixel (55, 51). The planned transfer connects the marked opening at pixel (34, 30) to the marked opening at pixel (53, 11). The marked opening at pixel (53, 11) lacks its symbol. The planned transfer requires both openings. Select the control at pixel (21, 4) to prepare the repositioning of the symbol from pixel (34, 11) to pixel (53, 11).",
+        "check": "Check whether the control at pixel (21, 4) is active. Check whether the moving piece stays at pixel (29, 27).",
+        "observed": "53 pixels changed. The return supported the prediction after Click."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 19,
+      "facts": {
+        "kind": "place",
+        "command": 6,
+        "actor": [
+          27,
+          26,
+          29,
+          27
+        ],
+        "target": [
+          49,
+          10,
+          56,
+          10
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 1,
+        "selectedIndex": 1,
+        "leg": 1,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          }
+        ],
+        "point": [
+          53,
+          10
+        ],
+        "crossing": {
+          "leg": 1,
+          "from": [
+            6,
+            52,
+            8,
+            53
+          ],
+          "to": [
+            33,
+            14,
+            35,
+            15
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:24ae0b6bc4539f23",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:ca36071b33380194",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:40805687b13f035a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:7c1fa72cfb7b20c5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:7f2cc25cb6f6c9c7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6"
+      ],
+      "legacy": {
+        "Why": "Test whether the selected symbol appears on the marked surface at row 11, column 53. The planned transfer needs both openings.",
+        "Check": "The selected symbol should appear on the targeted opening.",
+        "Observed": "The selected symbol is visible on the marked surface at row 11, column 53. The moving piece stayed at row 27, column 29."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "28 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 3523229,
+        "bytes": 244155,
+        "summarySha256": "4431e73cf57fae2803f916608646ca48db2e9fa803b06f5fd3d9887dd6c49f60",
+        "beforeSha256": "6242dd283e5cf72571c46e3dc6aad49edc0aadfa59e93005038aa6345e278fb4",
+        "afterSha256": "ec81c44e60ba959e93062101f9b18d1bcdcf9fb683b82e7a121aed37d9c4ba2f",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The planned route requires 1 remaining transfer to reach the compartment containing the marked exit at pixel (55, 51). The planned transfer connects the marked opening at pixel (34, 30) to the marked opening at pixel (53, 11). The marked opening at pixel (53, 11) lacks its symbol. The planned transfer requires both openings. Test the repositioning of the selected symbol from pixel (34, 11) to pixel (53, 11).",
+        "check": "Check whether the selected symbol appears on the marked opening at pixel (53, 11). Check whether the symbol at pixel (34, 11) disappears. Check whether the symbol of the control at pixel (8, 4) stays at pixel (34, 30). Check whether the moving piece stays at pixel (29, 27).",
+        "observed": "28 pixels changed. The return supported the prediction after Click."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 20,
+      "facts": {
+        "kind": "walk",
+        "command": 4,
+        "actor": [
+          27,
+          26,
+          29,
+          27
+        ],
+        "target": [
+          30,
+          29,
+          37,
+          29
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 1,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          }
+        ],
+        "crossing": {
+          "leg": 1,
+          "from": [
+            6,
+            52,
+            8,
+            53
+          ],
+          "to": [
+            33,
+            14,
+            35,
+            15
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:4e83f11ab53b0c60",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:40805687b13f035a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:7c1fa72cfb7b20c5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:7f2cc25cb6f6c9c7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:24ae0b6bc4539f23",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:a446f41464ae61d6"
+      ],
+      "legacy": {
+        "Why": "Move right toward the marked opening at row 30, column 34. Check whether this step approaches the entrance or transfers the piece through the link.",
+        "Check": "Compare where the moving piece starts and ends to see how this input changes its approach.",
+        "Observed": "The moving piece went from row 27, column 29 to row 13, column 52. It reached the other side of the linked openings."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "22 pixels changed. The return supported the prediction after Right."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 3767384,
+        "bytes": 301503,
+        "summarySha256": "9966269fa41610bc102387fcaf9272c83eb7f37413d875e6961d020a17d787f3",
+        "beforeSha256": "ec81c44e60ba959e93062101f9b18d1bcdcf9fb683b82e7a121aed37d9c4ba2f",
+        "afterSha256": "c2a8f17abc18ac54e414db4994127c808a26e93e4df5a710cfc963404f6fc304",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The planned route requires 1 remaining transfer to reach the compartment containing the marked exit at pixel (55, 51). The planned transfer connects the marked opening at pixel (34, 30) to the marked opening at pixel (53, 11). Both paired openings have their symbols. Use Right to approach the marked opening at pixel (34, 30).",
+        "check": "Check whether the moving piece approaches the marked opening at pixel (34, 30) or the moving piece reaches the compartment containing the marked exit at pixel (55, 51).",
+        "observed": "22 pixels changed. The return supported the prediction after Right."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 21,
+      "facts": {
+        "kind": "settle",
+        "command": 2,
+        "actor": [
+          50,
+          12,
+          52,
+          13
+        ],
+        "target": [
+          46,
+          54,
+          59,
+          54
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 2,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          }
+        ],
+        "crossing": {
+          "leg": 2,
+          "from": [
+            27,
+            26,
+            29,
+            27
+          ],
+          "to": [
+            50,
+            12,
+            52,
+            13
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:9ed7f8e826575f44"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:9ed7f8e826575f44",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:7c1fa72cfb7b20c5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:7f2cc25cb6f6c9c7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:24ae0b6bc4539f23",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:4e83f11ab53b0c60"
+      ],
+      "legacy": {
+        "Why": "Let the piece settle toward the landing at row 55, column 53. Check whether it ends at the height of the observed support before choosing the next move.",
+        "Check": "Check where the moving piece appears or lands when the current motion continues.",
+        "Observed": "The moving piece went from row 13, column 52 to row 18, column 56."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "22 pixels changed. The return supported the prediction after Down."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 4068887,
+        "bytes": 314809,
+        "summarySha256": "730c60f567973ea0862155e14a6bd2aa8ea5e7a6da748d28bbca2320f829142a",
+        "beforeSha256": "c2a8f17abc18ac54e414db4994127c808a26e93e4df5a710cfc963404f6fc304",
+        "afterSha256": "5a13665f355b09521ed3c850aa328ec9a3cb27f34a3f7b1df5f8a1293ecb3c43",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "Action 20 moved the moving piece from pixel (29, 27) to pixel (52, 13). The contact with the landing at pixel (53, 56) remains unconfirmed. Use Down to continue the fall toward the landing at pixel (53, 56). The plan requires the observed landing to approach the marked exit at pixel (55, 51).",
+        "check": "Check whether the moving piece approaches the landing at pixel (53, 56) or the moving piece reaches the landing at pixel (53, 56). Check whether the moving piece stays in the compartment containing the marked exit at pixel (55, 51).",
+        "observed": "22 pixels changed. The return supported the prediction after Down."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 22,
+      "facts": {
+        "kind": "settle",
+        "command": 2,
+        "actor": [
+          54,
+          17,
+          56,
+          18
+        ],
+        "target": [
+          46,
+          54,
+          59,
+          54
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 2,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          }
+        ],
+        "crossing": {
+          "leg": 2,
+          "from": [
+            27,
+            26,
+            29,
+            27
+          ],
+          "to": [
+            50,
+            12,
+            52,
+            13
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:9ed7f8e826575f44"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:6f8f0cf3123888a1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:7f2cc25cb6f6c9c7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:24ae0b6bc4539f23",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:4e83f11ab53b0c60",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:9ed7f8e826575f44"
+      ],
+      "legacy": {
+        "Why": "Let the piece settle toward the landing at row 55, column 53. Check whether it ends at the height of the observed support before choosing the next move.",
+        "Check": "Check where the moving piece appears or lands when the current motion continues.",
+        "Observed": "The moving piece went from row 18, column 56 to row 28, column 59."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "22 pixels changed. The return supported the prediction after Down."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 4383696,
+        "bytes": 308592,
+        "summarySha256": "3c3e7db1f58d4d44563fc68b779d449f894047f7e9e825aebbfcfac6a8c920f6",
+        "beforeSha256": "5a13665f355b09521ed3c850aa328ec9a3cb27f34a3f7b1df5f8a1293ecb3c43",
+        "afterSha256": "091ca70577d3cabbc5a332b8ff1da1ebff44fc5d277c2f84a5f5d6a9813dbfcd",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The observed crossing moved the moving piece from pixel (29, 27) to pixel (52, 13). The contact with the landing at pixel (53, 56) remains unconfirmed. Use Down to continue the fall toward the landing at pixel (53, 56). The plan requires the observed landing to approach the marked exit at pixel (55, 51).",
+        "check": "Check whether the moving piece approaches the landing at pixel (53, 56) or the moving piece reaches the landing at pixel (53, 56). Check whether the moving piece stays in the compartment containing the marked exit at pixel (55, 51).",
+        "observed": "22 pixels changed. The return supported the prediction after Down."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 23,
+      "facts": {
+        "kind": "settle",
+        "command": 2,
+        "actor": [
+          57,
+          27,
+          59,
+          28
+        ],
+        "target": [
+          46,
+          54,
+          59,
+          54
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 2,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          }
+        ],
+        "crossing": {
+          "leg": 2,
+          "from": [
+            27,
+            26,
+            29,
+            27
+          ],
+          "to": [
+            50,
+            12,
+            52,
+            13
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:9ed7f8e826575f44"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:5395c3dcb3909644",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:24ae0b6bc4539f23",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:4e83f11ab53b0c60",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:9ed7f8e826575f44",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:6f8f0cf3123888a1"
+      ],
+      "legacy": {
+        "Why": "Let the piece settle toward the landing at row 55, column 53. Check whether it ends at the height of the observed support before choosing the next move.",
+        "Check": "Check where the moving piece appears or lands when the current motion continues.",
+        "Observed": "The moving piece went from row 28, column 59 to row 42, column 59."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "A pattern moved from pixel (58, 27) to pixel (58, 41). The return supported the prediction after Down."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 4692288,
+        "bytes": 309911,
+        "summarySha256": "70ad43ef98ac8ab29ac891e83cc1ffaf192ceb01fce75016a681181aae8fb5ef",
+        "beforeSha256": "091ca70577d3cabbc5a332b8ff1da1ebff44fc5d277c2f84a5f5d6a9813dbfcd",
+        "afterSha256": "53c521a0a5d25b2130d6e0a285efc10244487c288390ca8641ad4fc64036cd91",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The observed crossing moved the moving piece from pixel (29, 27) to pixel (52, 13). The contact with the landing at pixel (53, 56) remains unconfirmed. Use Down to continue the fall toward the landing at pixel (53, 56). The plan requires the observed landing to approach the marked exit at pixel (55, 51).",
+        "check": "Check whether the moving piece approaches the landing at pixel (53, 56) or the moving piece reaches the landing at pixel (53, 56). Check whether the moving piece stays in the compartment containing the marked exit at pixel (55, 51).",
+        "observed": "A pattern moved from pixel (58, 27) to pixel (58, 41). The return supported the prediction after Down."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 24,
+      "facts": {
+        "kind": "settle",
+        "command": 2,
+        "actor": [
+          57,
+          41,
+          59,
+          42
+        ],
+        "target": [
+          46,
+          54,
+          59,
+          54
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 2,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          }
+        ],
+        "crossing": {
+          "leg": 2,
+          "from": [
+            27,
+            26,
+            29,
+            27
+          ],
+          "to": [
+            50,
+            12,
+            52,
+            13
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:9ed7f8e826575f44"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:24:frame:966aced41de0e22f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:4e83f11ab53b0c60",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:9ed7f8e826575f44",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:6f8f0cf3123888a1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:5395c3dcb3909644"
+      ],
+      "legacy": {
+        "Why": "Let the piece settle toward the landing at row 55, column 53. Check whether it ends at the height of the observed support before choosing the next move.",
+        "Check": "Check where the moving piece appears or lands when the current motion continues.",
+        "Observed": "The moving piece went from row 42, column 59 to row 53, column 59."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "A pattern moved from pixel (58, 41) to pixel (58, 52). The return supported the prediction after Down."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 5002199,
+        "bytes": 310915,
+        "summarySha256": "f7f892d8b23670da3975f850aeeca30e0aaafc352b94a7fa5c21fc9d04119b4b",
+        "beforeSha256": "53c521a0a5d25b2130d6e0a285efc10244487c288390ca8641ad4fc64036cd91",
+        "afterSha256": "638c6738464e4db694ba58e1d913b27261cb632bc24676c6695cc098edbffc00",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The observed crossing moved the moving piece from pixel (29, 27) to pixel (52, 13). The contact with the landing at pixel (53, 56) remains unconfirmed. Use Down to continue the fall toward the landing at pixel (53, 56). The plan requires the observed landing to approach the marked exit at pixel (55, 51).",
+        "check": "Check whether the moving piece approaches the landing at pixel (53, 56) or the moving piece reaches the landing at pixel (53, 56). Check whether the moving piece stays in the compartment containing the marked exit at pixel (55, 51).",
+        "observed": "A pattern moved from pixel (58, 41) to pixel (58, 52). The return supported the prediction after Down."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    },
+    {
+      "action": 25,
+      "facts": {
+        "kind": "walk",
+        "command": 3,
+        "actor": [
+          57,
+          52,
+          59,
+          53
+        ],
+        "target": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "goal": [
+          53,
+          47,
+          56,
+          54
+        ],
+        "chosenIndex": 0,
+        "selectedIndex": 1,
+        "leg": 2,
+        "footGap": 2,
+        "route": [
+          {
+            "arrival": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "departure": [
+              4,
+              11,
+              23,
+              54
+            ],
+            "floor": 29,
+            "pair": [
+              {
+                "box": [
+                  3,
+                  47,
+                  3,
+                  54
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  3,
+                  51
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  30,
+                  10,
+                  37,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  34,
+                  10
+                ],
+                "symbolPixels": 0,
+                "present": false,
+                "controlActive": true
+              }
+            ]
+          },
+          {
+            "arrival": [
+              46,
+              11,
+              59,
+              54
+            ],
+            "departure": [
+              26,
+              11,
+              43,
+              28
+            ],
+            "floor": 55,
+            "pair": [
+              {
+                "box": [
+                  30,
+                  29,
+                  37,
+                  29
+                ],
+                "button": [
+                  4,
+                  2,
+                  11,
+                  4
+                ],
+                "color": 9,
+                "point": [
+                  34,
+                  29
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": false
+              },
+              {
+                "box": [
+                  49,
+                  10,
+                  56,
+                  10
+                ],
+                "button": [
+                  17,
+                  2,
+                  24,
+                  4
+                ],
+                "color": 12,
+                "point": [
+                  53,
+                  10
+                ],
+                "symbolPixels": 8,
+                "present": true,
+                "controlActive": true
+              }
+            ]
+          }
+        ],
+        "crossing": {
+          "leg": 2,
+          "from": [
+            27,
+            26,
+            29,
+            27
+          ],
+          "to": [
+            50,
+            12,
+            52,
+            13
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:9ed7f8e826575f44"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:5e14a2d45462e9e3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:9ed7f8e826575f44",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:6f8f0cf3123888a1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:5395c3dcb3909644",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:24:frame:966aced41de0e22f"
+      ],
+      "legacy": {
+        "Why": "The observed crossing put the piece on this side of the layout. Move left toward the outlined exit at row 51, column 55.",
+        "Check": "Watch for progress toward the outlined exit and check whether the level advances on contact.",
+        "Observed": "The winning animation shows the moving piece overlapping the outlined exit. Part of the outline stays visible around the piece. The game recorded another completed level."
+      },
+      "oldCandidate": {
+        "Why": null,
+        "Check": null,
+        "Observed": "SIC completed level 2."
+      },
+      "proof": {
+        "file": "PRTL/native.jsonl.audit.jsonl",
+        "byteOffset": 5313114,
+        "bytes": 311491,
+        "summarySha256": "5844366c1dd40ceea7c7a2f86bc4ccd49c7b67fa7fdf6cca46810b3b90fee97e",
+        "beforeSha256": "638c6738464e4db694ba58e1d913b27261cb632bc24676c6695cc098edbffc00",
+        "afterSha256": "c66d5ae77e2f34b404fe707caa6b77beeb91cc1afe5b491ae3876df079546703",
+        "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f"
+      },
+      "candidate": {
+        "why": "The observed crossing moved the moving piece from pixel (29, 27) to pixel (52, 13). The moving piece has the observed support in the compartment containing the marked exit at pixel (55, 51). Use Left to approach the marked exit at pixel (55, 51).",
+        "check": "Check whether the moving piece approaches the marked exit at pixel (55, 51). Check whether the contact with the marked exit at pixel (55, 51) advances the level.",
+        "observed": "SIC completed level 2."
+      },
+      "level": 2,
+      "fieldReview": {
+        "Why": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The route, current missing endpoint or witnessed landing, command and purpose are explicit; only facts actually used by relayChoice/relayReturn are retained. All exact rendered text was read chronologically."
+        },
+        "Check": {
+          "verdict": "candidate_after_source_and_recorded_transition_review_pending_fresh_native_replay",
+          "reason": "The independent immediate check names the active control, placed/repositioned symbol, entrance or landing; approach permits either progress or arrival and never turns a compartment centre into an exact landing prediction."
+        },
+        "Observed": {
+          "verdict": "retain_legacy_orange",
+          "reason": "The existing generic observation loses selection/placement/crossing/support or exit-contact details retained by the legacy observation. This patch does not change the common result producer."
+        }
+      }
+    }
+  ],
+  "nextExactAction": "Freeze these four source/test paths on codex/sic-clarity-lot-3; run PRTL from level 1 in series03 and compare full 6-level trajectory/budgets with F. Then read all newly composed L2 A8–25 fields and image proofs in order before proposing any exact field admission."
+}

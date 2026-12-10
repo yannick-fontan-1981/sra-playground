@@ -1,0 +1,1165 @@
+{
+  "schema": "sic.lot2.review-index.v1",
+  "status": "lot_review_complete_common_admission_pending",
+  "assemblyParentSha": "3d054e2ff4a8cf059086e526cb745acca6521e77",
+  "branch": "codex/sic-clarity-lot-2",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "scope": {
+    "games": 22,
+    "levels": 143,
+    "distinctActions": 3888,
+    "fieldSlots": 11664,
+    "scopeOfNativeVerification": "Separate source-bound serial L1 runs; no single final-HEAD campaign.",
+    "browserValidated": false
+  },
+  "admission": {
+    "registryChanged": false,
+    "countsAreProposals": true,
+    "displayCounts": null,
+    "policy": "Independent per-field review proposals only. Unproposed slots include missing candidates and do not measure displayed orange strings. No pooled, cross-source rating."
+  },
+  "pending": [],
+  "games": [
+    {
+      "game": "R11L",
+      "levels": 6,
+      "actions": 97,
+      "fields": 291,
+      "commandsByLevel": [
+        3,
+        12,
+        20,
+        17,
+        19,
+        26
+      ],
+      "score": 3.5,
+      "nativeSource": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+      "run": 48550034475,
+      "report": "r11l-proof-delta-046ec049.md",
+      "proposals": {
+        "why": 41,
+        "check": 85,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact. Le rejeu 4373f85f vérifie uniquement la transmission des observations. Les trois champs par action sont identiques à ceux du reçu 046. Aucun changement de note ni d’admission.",
+      "fieldReviewFiles": [
+        "r11l-actions-5c4e6597.json",
+        "r11l-proof-delta-046ec049.json"
+      ],
+      "nativeArtifact": {
+        "run": 48550034475,
+        "job": 149165830161,
+        "artifactId": 16406863294,
+        "artifactDigest": "sha256:9cec3d6843f0cee8b05e72bcfcc8482bf09593f818d27d3240308553d526f6bf",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550034475"
+      },
+      "traceVerification": {
+        "report": "series17-4373f85f-report.json",
+        "sourceSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+        "trace": "9d722ffd662f7dafcbf0182fcc14344246915ade70812874646a1385c02a9092",
+        "baselineTrace": "9d722ffd662f7dafcbf0182fcc14344246915ade70812874646a1385c02a9092",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 97,
+        "missingWhy": 0,
+        "coverageComplete": true
+      },
+      "reviewedTextSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "transportReview": "common-candidates/observed-priority/native-verification.md",
+      "isolatedCandidates": "common-candidates/observed-priority/candidate-review.json"
+    },
+    {
+      "game": "UPST",
+      "levels": 6,
+      "actions": 72,
+      "fields": 216,
+      "commandsByLevel": [
+        19,
+        4,
+        11,
+        7,
+        14,
+        17
+      ],
+      "score": 3,
+      "nativeSource": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+      "run": 48550034475,
+      "report": "upst-delta-046-review.md",
+      "proposals": {
+        "why": 50,
+        "check": 59,
+        "observed": 14
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "5c4e65977e91c78c68fa8b3ecca7304e4fb63659",
+      "ratingScope": "Note complète 3,0 conservée sur 5c ; le delta 046 relit seulement trois champs. Aucun nouveau score global attribué à 046. Le rejeu 4373f85f vérifie uniquement la transmission des observations. Les trois champs par action sont identiques à ceux du reçu 046. Aucun changement de note ni d’admission.",
+      "fieldReviewFiles": [
+        "upst-actions-review.json",
+        "upst-delta-046-review.json"
+      ],
+      "nativeArtifact": {
+        "run": 48550034475,
+        "job": 149165830161,
+        "artifactId": 16406863294,
+        "artifactDigest": "sha256:9cec3d6843f0cee8b05e72bcfcc8482bf09593f818d27d3240308553d526f6bf",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550034475"
+      },
+      "traceVerification": {
+        "report": "series17-4373f85f-report.json",
+        "sourceSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+        "trace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
+        "baselineTrace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 72,
+        "missingWhy": 0,
+        "coverageComplete": true
+      },
+      "reviewedTextSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "transportReview": "common-candidates/observed-priority/native-verification.md",
+      "isolatedCandidates": "common-candidates/observed-priority/candidate-review.json"
+    },
+    {
+      "game": "CATR",
+      "levels": 6,
+      "actions": 121,
+      "fields": 363,
+      "commandsByLevel": [
+        32,
+        4,
+        5,
+        6,
+        66,
+        8
+      ],
+      "score": 3.3,
+      "nativeSource": "cb1edceabd04ab5cf431d932367d3a9a02271fd6",
+      "run": 48551471206,
+      "report": "catr-review.md",
+      "proposals": {
+        "why": 38,
+        "check": 106,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact. Le rejeu cb1edcea vérifie uniquement la transmission des observations. Les trois champs par action sont identiques à ceux du reçu 046. Aucun changement de note ni d’admission.",
+      "fieldReviewFiles": [
+        "catr-field-review-046ec049.json"
+      ],
+      "nativeArtifact": {
+        "run": 48551471206,
+        "job": 149169340461,
+        "artifactId": 16406359189,
+        "artifactDigest": "sha256:d88dfb1e73c053606a8cdc744532963a8a4546bb043de5c8a1bd3a43307d65c5",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551471206"
+      },
+      "traceVerification": {
+        "report": "series18-cb1edcea-report.json",
+        "sourceSha": "cb1edceabd04ab5cf431d932367d3a9a02271fd6",
+        "trace": "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93",
+        "baselineTrace": "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 121,
+        "missingWhy": 0,
+        "coverageComplete": true
+      },
+      "reviewedTextSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "transportReview": "common-candidates/observed-priority/native-verification.md",
+      "isolatedCandidates": "common-candidates/observed-priority/candidate-review.json"
+    },
+    {
+      "game": "AR25",
+      "levels": 8,
+      "actions": 255,
+      "fields": 765,
+      "commandsByLevel": [
+        17,
+        11,
+        40,
+        22,
+        28,
+        53,
+        37,
+        47
+      ],
+      "score": 4.2,
+      "nativeSource": "98fad8daecf669d72878416491c0d373c90f23a1",
+      "run": 48480804182,
+      "report": "ar25-delta-127b6c07-98fad8da.md",
+      "proposals": {
+        "why": 255,
+        "check": 255,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "98fad8daecf669d72878416491c0d373c90f23a1",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "ar25-actions-874aeb06.json",
+        "ar25-delta-874aeb06-127b6c07.json",
+        "ar25-delta-127b6c07-98fad8da.json"
+      ],
+      "nativeArtifact": {
+        "run": 48480804182,
+        "job": 148927631974,
+        "artifactId": 16370493982,
+        "artifactDigest": "sha256:09d97d9a889c6f90d428a34ef34b38fdea4cf91524c3439344d80b491a51e5b3",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48480804182"
+      },
+      "traceVerification": {
+        "report": "series5a-98-report.json",
+        "sourceSha": "98fad8daecf669d72878416491c0d373c90f23a1",
+        "trace": "943997fc739b7cbe9c9361daacf563489df89aebd5ac2ed638de23a1d57a7a90",
+        "baselineTrace": "943997fc739b7cbe9c9361daacf563489df89aebd5ac2ed638de23a1d57a7a90",
+        "sameFTrace": true,
+        "levels": 8,
+        "actions": 255,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "BP35",
+      "levels": 9,
+      "actions": 397,
+      "fields": 1191,
+      "commandsByLevel": [
+        16,
+        47,
+        34,
+        19,
+        32,
+        42,
+        46,
+        51,
+        110
+      ],
+      "score": 3.3,
+      "nativeSource": "127b6c07d7823b3e7a0ab589dd573d70110dbf76",
+      "run": 48475960666,
+      "report": "bp35-delta-127-review.md",
+      "proposals": {
+        "why": 162,
+        "check": 262,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "127b6c07d7823b3e7a0ab589dd573d70110dbf76",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "bp35-delta-127-review.json.gz"
+      ],
+      "nativeArtifact": {
+        "run": 48475960666,
+        "job": 148911473232,
+        "artifactId": 16368601549,
+        "artifactDigest": "sha256:5fa1c67485fa2fc7f6dcb5d8505058b00613a37ad9794746148731f7db1f49c5",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475960666"
+      },
+      "traceVerification": {
+        "report": "series2-127b6c07-report.json",
+        "sourceSha": "127b6c07d7823b3e7a0ab589dd573d70110dbf76",
+        "trace": "2bb8a8821410f494a366540b02717f15aa4324f6038e8440742ed5a748419735",
+        "baselineTrace": "2bb8a8821410f494a366540b02717f15aa4324f6038e8440742ed5a748419735",
+        "sameFTrace": true,
+        "levels": 9,
+        "actions": 397,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "CATL",
+      "levels": 6,
+      "actions": 48,
+      "fields": 144,
+      "commandsByLevel": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "score": 3.9,
+      "nativeSource": "dcbcd84b121e55a51857781de9980ca40c570c91",
+      "run": 48475070372,
+      "report": "catl-review.md",
+      "proposals": {
+        "why": 32,
+        "check": 48,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "dcbcd84b121e55a51857781de9980ca40c570c91",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "catl-field-review-874aeb06.json",
+        "catl-field-delta-dcbcd84b.json"
+      ],
+      "nativeArtifact": {
+        "run": 48475070372,
+        "job": null,
+        "artifactId": 16368360781,
+        "artifactDigest": "sha256:b63c8446f7408f587c6aa7fcb95867ac12d1d63ccd9170cbf660dc30d15f1bc2",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475070372"
+      },
+      "traceVerification": {
+        "report": "CATL-dcbcd84b-result.json",
+        "sourceSha": "dcbcd84b121e55a51857781de9980ca40c570c91",
+        "trace": "af1f95da9d4c8f1b78b2fd1124321b7dddf89c7e5296a10ccb11a94e49f17bd4",
+        "baselineTrace": "af1f95da9d4c8f1b78b2fd1124321b7dddf89c7e5296a10ccb11a94e49f17bd4",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 48,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "CGWL",
+      "levels": 6,
+      "actions": 167,
+      "fields": 501,
+      "commandsByLevel": [
+        15,
+        16,
+        15,
+        18,
+        61,
+        42
+      ],
+      "score": 3.6,
+      "nativeSource": "b1b076c9b4acbc7933f5737bfeaee02f15d1b74f",
+      "run": 48488819982,
+      "report": "cgwl-proof-delta-b1b076.md",
+      "proposals": {
+        "why": 107,
+        "check": 149,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "b1b076c9b4acbc7933f5737bfeaee02f15d1b74f",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "cgwl-delta-98fad8da.json.gz",
+        "cgwl-proof-delta-b1b076.json"
+      ],
+      "nativeArtifact": {
+        "run": 48488819982,
+        "job": 148954337067,
+        "artifactId": 16374421721,
+        "artifactDigest": "sha256:c9b6b52cabf84ececadcdf585652173b9922631867e3f39a040352befe977fa0",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48488819982"
+      },
+      "traceVerification": {
+        "report": "series8-b1b076-report.json",
+        "sourceSha": "b1b076c9b4acbc7933f5737bfeaee02f15d1b74f",
+        "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+        "baselineTrace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 167,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "COLM",
+      "levels": 6,
+      "actions": 103,
+      "fields": 309,
+      "commandsByLevel": [
+        17,
+        17,
+        20,
+        23,
+        10,
+        16
+      ],
+      "score": 3.6,
+      "nativeSource": "eac52f907d0e1985727129e0da75be1443ff4f21",
+      "run": 48487463707,
+      "report": "colm-delta-c410d7e4-eac52f90.md",
+      "proposals": {
+        "why": 67,
+        "check": 94,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "eac52f907d0e1985727129e0da75be1443ff4f21",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "colm-actions-c410d7e4.json",
+        "colm-delta-c410d7e4-eac52f90.json"
+      ],
+      "nativeArtifact": {
+        "run": 48487463707,
+        "job": 148951761401,
+        "artifactId": 16373466549,
+        "artifactDigest": "sha256:ab481c64c16be5644ba07a6d1323d2aaf34de3372d4272389a482e523a207241",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487463707"
+      },
+      "traceVerification": {
+        "report": "series7-eac52f-report.json",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "trace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+        "baselineTrace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 103,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "COMB",
+      "levels": 6,
+      "actions": 90,
+      "fields": 270,
+      "commandsByLevel": [
+        8,
+        7,
+        11,
+        15,
+        23,
+        26
+      ],
+      "score": 3.7,
+      "nativeSource": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "run": 48482544000,
+      "report": "comb-review.md",
+      "proposals": {
+        "why": 86,
+        "check": 86,
+        "observed": 5
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "comb-field-review-d693e563.json"
+      ],
+      "nativeArtifact": {
+        "run": 48482544000,
+        "job": 148933437044,
+        "artifactId": 16371366380,
+        "artifactDigest": "sha256:5f83de94492e63ba850b1bfab3ba5eb5ac9c24657862e070b8108e1681b9a9b0",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48482544000"
+      },
+      "traceVerification": {
+        "report": "operator-checkpoint.json#series5b.results",
+        "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+        "trace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+        "baselineTrace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 90,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "CONN",
+      "levels": 6,
+      "actions": 66,
+      "fields": 198,
+      "commandsByLevel": [
+        29,
+        5,
+        10,
+        4,
+        9,
+        9
+      ],
+      "score": 3.3,
+      "nativeSource": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
+      "run": 48479635078,
+      "report": "conn-delta-5eeb12da.md",
+      "proposals": {
+        "why": 7,
+        "check": 66,
+        "observed": 12
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "conn-field-review-c410d7e4.json",
+        "conn-delta-5eeb12da.json"
+      ],
+      "nativeArtifact": {
+        "run": 48479635078,
+        "job": 148923720964,
+        "artifactId": 16368974465,
+        "artifactDigest": "sha256:c96b409638d86e28b09d0432259849397b07f190d494c80e9fe98fe5ada15a6c",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479635078"
+      },
+      "traceVerification": {
+        "report": "conn-5eeb12da-report.json",
+        "sourceSha": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
+        "trace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+        "baselineTrace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 66,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "CWSE",
+      "levels": 6,
+      "actions": 195,
+      "fields": 585,
+      "commandsByLevel": [
+        4,
+        5,
+        40,
+        31,
+        36,
+        79
+      ],
+      "score": 3.9,
+      "nativeSource": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "run": 48482544000,
+      "report": "cwse-delta-b209-d693.md",
+      "proposals": {
+        "why": 177,
+        "check": 141,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "cwse-field-review-b2094b93.json.gz",
+        "cwse-delta-b209-d693.json"
+      ],
+      "nativeArtifact": {
+        "run": 48482544000,
+        "job": 148933437044,
+        "artifactId": 16371366380,
+        "artifactDigest": "sha256:5f83de94492e63ba850b1bfab3ba5eb5ac9c24657862e070b8108e1681b9a9b0",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48482544000"
+      },
+      "traceVerification": {
+        "report": "operator-checkpoint.json#series5b.results",
+        "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+        "trace": "6c91655b9494547ad9303fcb7e0199842229e8d173816885f4ad25bef53f4682",
+        "baselineTrace": "6c91655b9494547ad9303fcb7e0199842229e8d173816885f4ad25bef53f4682",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 195,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "DNOI",
+      "levels": 6,
+      "actions": 59,
+      "fields": 177,
+      "commandsByLevel": [
+        3,
+        6,
+        8,
+        12,
+        18,
+        12
+      ],
+      "score": 1.6,
+      "nativeSource": "b2094b937aa7d163b4b596fdf704271511840e4f",
+      "run": 48477801292,
+      "report": "dnoi-review.md",
+      "proposals": {
+        "why": 0,
+        "check": 0,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "b2094b937aa7d163b4b596fdf704271511840e4f",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "dnoi-field-review-b2094b93.json.gz"
+      ],
+      "nativeArtifact": {
+        "run": 48477801292,
+        "job": 148917567623,
+        "artifactId": 16369423354,
+        "artifactDigest": "sha256:a292aae87e86704cdc8255d491e22c56a3752cb9b407c46fc4428a6c907d27bf",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48477801292"
+      },
+      "traceVerification": {
+        "report": "series4-b2094b93-report.json",
+        "sourceSha": "b2094b937aa7d163b4b596fdf704271511840e4f",
+        "trace": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393",
+        "baselineTrace": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 59,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "LOGI",
+      "levels": 6,
+      "actions": 30,
+      "fields": 90,
+      "commandsByLevel": [
+        2,
+        2,
+        3,
+        9,
+        5,
+        9
+      ],
+      "score": 4,
+      "nativeSource": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+      "run": 48483478029,
+      "report": "logi-review.md",
+      "proposals": {
+        "why": 30,
+        "check": 30,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "logi-field-review-a988df13.json"
+      ],
+      "nativeArtifact": {
+        "run": 48483478029,
+        "job": 148936834074,
+        "artifactId": 16371950911,
+        "artifactDigest": "sha256:3f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029"
+      },
+      "traceVerification": {
+        "report": "series5c-a988-report.json",
+        "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+        "trace": "b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d",
+        "baselineTrace": "b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 30,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "M0R0",
+      "levels": 6,
+      "actions": 210,
+      "fields": 630,
+      "commandsByLevel": [
+        19,
+        27,
+        57,
+        11,
+        49,
+        47
+      ],
+      "score": 1.6,
+      "nativeSource": "b2094b937aa7d163b4b596fdf704271511840e4f",
+      "run": 48477801292,
+      "report": "m0r0-review.md",
+      "proposals": {
+        "why": 0,
+        "check": 0,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "b2094b937aa7d163b4b596fdf704271511840e4f",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "m0r0-actions-review.json.gz"
+      ],
+      "nativeArtifact": {
+        "run": 48477801292,
+        "job": 148917567623,
+        "artifactId": 16369423354,
+        "artifactDigest": "sha256:a292aae87e86704cdc8255d491e22c56a3752cb9b407c46fc4428a6c907d27bf",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48477801292"
+      },
+      "traceVerification": {
+        "report": "series4-b2094b93-report.json",
+        "sourceSha": "b2094b937aa7d163b4b596fdf704271511840e4f",
+        "trace": "d52f4f1d457c15cef26f2e207f68d5aa33b6df93ca2d756f9a095580200dfa53",
+        "baselineTrace": "d52f4f1d457c15cef26f2e207f68d5aa33b6df93ca2d756f9a095580200dfa53",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 210,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "MEMO",
+      "levels": 6,
+      "actions": 60,
+      "fields": 180,
+      "commandsByLevel": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "score": 3.8,
+      "nativeSource": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+      "run": 48483478029,
+      "report": "memo-delta-98-a988.md",
+      "proposals": {
+        "why": 60,
+        "check": 0,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "memo-field-review-98fad8da.json.gz",
+        "memo-delta-98-a988.json"
+      ],
+      "nativeArtifact": {
+        "run": 48483478029,
+        "job": 148936834074,
+        "artifactId": 16371950911,
+        "artifactDigest": "sha256:3f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029"
+      },
+      "traceVerification": {
+        "report": "series5c-a988-report.json",
+        "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+        "trace": "07bdf38a8695e76c7c529246c227239f9bd089dfe53b732945fe94f8823d4968",
+        "baselineTrace": "07bdf38a8695e76c7c529246c227239f9bd089dfe53b732945fe94f8823d4968",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 60,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "RE86",
+      "levels": 8,
+      "actions": 561,
+      "fields": 1683,
+      "commandsByLevel": [
+        26,
+        47,
+        61,
+        52,
+        76,
+        46,
+        98,
+        155
+      ],
+      "score": 4.4,
+      "nativeSource": "bd7359e19d5cfd8358f7f853a3975dffd5f0b03d",
+      "run": 48549146496,
+      "report": "re86-review-bd7359e1.md",
+      "proposals": {
+        "why": 561,
+        "check": 561,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "bd7359e19d5cfd8358f7f853a3975dffd5f0b03d",
+      "ratingScope": "561 actions, dix Pourquoi de forme relus avec les treize témoins et les revues précédentes. 74 moments mécaniques. Check et Observed inchangés.",
+      "fieldReviewFiles": [
+        "re86-delta-bd7359e1.json",
+        "re86-delta-6e0047b4.json",
+        "re86-delta-65c45cd3.json",
+        "re86-delta-d693e563-3c2eb27f.json",
+        "re86-delta-3c2eb27f-L1.json",
+        "re86-delta-3c2eb27f-L2.json",
+        "re86-delta-3c2eb27f-L3.json",
+        "re86-delta-3c2eb27f-L4.json",
+        "re86-delta-3c2eb27f-L5.json",
+        "re86-delta-3c2eb27f-L6.json",
+        "re86-delta-3c2eb27f-L7.json",
+        "re86-delta-3c2eb27f-L8.json"
+      ],
+      "nativeArtifact": {
+        "run": 48549146496,
+        "job": 149162320002,
+        "artifactId": 16406203233,
+        "artifactDigest": "sha256:ec62ca79ef4877c4b5b3549dfe566f1e5cb9504ac7c6290b4a04f7c74776bd38",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48549146496"
+      },
+      "traceVerification": {
+        "report": "series16-bd7359e1-report.json",
+        "sourceSha": "bd7359e19d5cfd8358f7f853a3975dffd5f0b03d",
+        "trace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+        "baselineTrace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+        "sameFTrace": true,
+        "levels": 8,
+        "actions": 561,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "RECR",
+      "levels": 6,
+      "actions": 134,
+      "fields": 402,
+      "commandsByLevel": [
+        3,
+        29,
+        31,
+        11,
+        15,
+        45
+      ],
+      "score": 3.7,
+      "nativeSource": "eac52f907d0e1985727129e0da75be1443ff4f21",
+      "run": 48487463707,
+      "report": "recr-delta-eac52f.md",
+      "proposals": {
+        "why": 107,
+        "check": 121,
+        "observed": 61
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "eac52f907d0e1985727129e0da75be1443ff4f21",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "recr-actions-review.json",
+        "recr-delta-eac52f.json"
+      ],
+      "nativeArtifact": {
+        "run": 48487463707,
+        "job": 148951761401,
+        "artifactId": 16373466549,
+        "artifactDigest": "sha256:ab481c64c16be5644ba07a6d1323d2aaf34de3372d4272389a482e523a207241",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487463707"
+      },
+      "traceVerification": {
+        "report": "series7-eac52f-report.json",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "trace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+        "baselineTrace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 134,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "SELE",
+      "levels": 6,
+      "actions": 117,
+      "fields": 351,
+      "commandsByLevel": [
+        36,
+        11,
+        23,
+        12,
+        14,
+        21
+      ],
+      "score": 3.8,
+      "nativeSource": "eac52f907d0e1985727129e0da75be1443ff4f21",
+      "run": 48487463707,
+      "report": "sele-review.md",
+      "proposals": {
+        "why": 88,
+        "check": 93,
+        "observed": 27
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "eac52f907d0e1985727129e0da75be1443ff4f21",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "sele-field-review-eac52f90.json"
+      ],
+      "nativeArtifact": {
+        "run": 48487463707,
+        "job": 148951761401,
+        "artifactId": 16373466549,
+        "artifactDigest": "sha256:ab481c64c16be5644ba07a6d1323d2aaf34de3372d4272389a482e523a207241",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487463707"
+      },
+      "traceVerification": {
+        "report": "series7-eac52f-report.json",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "trace": "6aff4e85b7cebed8180d46dd14bdb1ce481d4afc3887f83b37e8435787f69022",
+        "baselineTrace": "6aff4e85b7cebed8180d46dd14bdb1ce481d4afc3887f83b37e8435787f69022",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 117,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "SEQN",
+      "levels": 6,
+      "actions": 46,
+      "fields": 138,
+      "commandsByLevel": [
+        4,
+        7,
+        7,
+        9,
+        10,
+        9
+      ],
+      "score": 3.9,
+      "nativeSource": "dd6b411537fe4ed755e428055e78fee84f6d0b5d",
+      "run": 48491114876,
+      "report": "seqn-review.md",
+      "proposals": {
+        "why": 42,
+        "check": 42,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "dd6b411537fe4ed755e428055e78fee84f6d0b5d",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "seqn-field-review-dd6b4115.json"
+      ],
+      "nativeArtifact": {
+        "run": 48491114876,
+        "job": 148961957407,
+        "artifactId": 16375105930,
+        "artifactDigest": "sha256:38b0d1bb3d73b6adcefbbc6b5924ed84728428cda93c3a83bf280d3888c16975",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48491114876"
+      },
+      "traceVerification": {
+        "report": "series9-dd6b4115-report.json",
+        "sourceSha": "dd6b411537fe4ed755e428055e78fee84f6d0b5d",
+        "trace": "01c45fc26789501146653109c428564964299ce525dbf0e0e36c9f68eedf838e",
+        "baselineTrace": "01c45fc26789501146653109c428564964299ce525dbf0e0e36c9f68eedf838e",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 46,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "SK48",
+      "levels": 8,
+      "actions": 348,
+      "fields": 1044,
+      "commandsByLevel": [
+        19,
+        39,
+        33,
+        33,
+        33,
+        69,
+        80,
+        42
+      ],
+      "score": 4,
+      "nativeSource": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
+      "run": 48506315389,
+      "report": "sk48-review-24cb2043.md",
+      "proposals": {
+        "why": 332,
+        "check": 338,
+        "observed": 1
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
+      "ratingScope": "348 actions, 137 Why et 13 Check modifiés relus contre l’hérité et 65c45cd3. 14 témoins mobiles, preuves, animations, autres champs et 8 préfixes vérifiés. 180/184 moments dont 171/173 mécaniques.",
+      "fieldReviewFiles": [
+        "sk48-actions-review-24cb2043.json",
+        "sk48-field-review-24cb2043-L1.json",
+        "sk48-field-review-24cb2043-L2.json",
+        "sk48-field-review-24cb2043-L3.json",
+        "sk48-field-review-24cb2043-L4.json",
+        "sk48-field-review-24cb2043-L5.json",
+        "sk48-field-review-24cb2043-L6.json",
+        "sk48-field-review-24cb2043-L7.json",
+        "sk48-field-review-24cb2043-L8.json",
+        "sk48-actions-review-65c45cd3.json",
+        "sk48-field-review-65c45cd3-L1.json",
+        "sk48-field-review-65c45cd3-L2.json",
+        "sk48-field-review-65c45cd3-L3.json",
+        "sk48-field-review-65c45cd3-L4.json",
+        "sk48-field-review-65c45cd3-L5.json",
+        "sk48-field-review-65c45cd3-L6.json",
+        "sk48-field-review-65c45cd3-L7.json",
+        "sk48-field-review-65c45cd3-L8.json"
+      ],
+      "nativeArtifact": {
+        "run": 48506315389,
+        "job": 149012998133,
+        "artifactId": 16384746059,
+        "artifactDigest": "sha256:bd662cb11cbef17247d0de7b8270411529a70a504088da5dde27b60f2cd9abed",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48506315389"
+      },
+      "traceVerification": {
+        "report": "series14-24cb2043-report.json",
+        "sourceSha": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
+        "trace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+        "baselineTrace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+        "sameFTrace": true,
+        "levels": 8,
+        "actions": 348,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "SNAR",
+      "levels": 6,
+      "actions": 163,
+      "fields": 489,
+      "commandsByLevel": [
+        16,
+        24,
+        23,
+        36,
+        35,
+        29
+      ],
+      "score": 4.1,
+      "nativeSource": "8216c070312c77c6eb4ed8a8881638178767f7b7",
+      "run": 48548855768,
+      "report": "snar-review-8216c070.md",
+      "proposals": {
+        "why": 163,
+        "check": 163,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "8216c070312c77c6eb4ed8a8881638178767f7b7",
+      "ratingScope": "163 actions, seul Why A105 change. Huit paires relues, 89 distinctes avec les revues précédentes. Check et Observed inchangés.",
+      "fieldReviewFiles": [
+        "snar-delta-8216c070.json",
+        "snar-field-review-65c45cd3.json"
+      ],
+      "nativeArtifact": {
+        "run": 48548855768,
+        "job": 149160137432,
+        "artifactId": 16408142183,
+        "artifactDigest": "sha256:6e64f7a4b4ac5827eeb014640eb04d7ba69b67b2c3c13ed85195051055180121",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48548855768"
+      },
+      "traceVerification": {
+        "report": "series15-8216c070-report.json",
+        "sourceSha": "8216c070312c77c6eb4ed8a8881638178767f7b7",
+        "trace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+        "baselineTrace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 163,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    },
+    {
+      "game": "SS07",
+      "levels": 8,
+      "actions": 549,
+      "fields": 1647,
+      "commandsByLevel": [
+        54,
+        59,
+        28,
+        73,
+        69,
+        45,
+        87,
+        134
+      ],
+      "score": 2.5,
+      "nativeSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "run": 48487009279,
+      "report": "ss07-review.md",
+      "proposals": {
+        "why": 2,
+        "check": 340,
+        "observed": 0
+      },
+      "reviewStatus": "complete_for_named_source",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "fieldReviewFiles": [
+        "ss07-actions-review.json",
+        "ss07-review-level-1.json",
+        "ss07-review-level-2.json",
+        "ss07-review-level-3.json",
+        "ss07-review-level-4.json",
+        "ss07-review-level-5.json",
+        "ss07-review-level-6.json",
+        "ss07-review-level-7.json",
+        "ss07-review-level-8.json"
+      ],
+      "nativeArtifact": {
+        "run": 48487009279,
+        "job": 148948287316,
+        "artifactId": 16374130584,
+        "artifactDigest": "sha256:1e96b406a0e73f671c03045e3f517ca878cbd78105c714409e3e25e29709e954",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487009279"
+      },
+      "traceVerification": {
+        "report": "series6-a738-report.json",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "trace": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+        "baselineTrace": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+        "sameFTrace": true,
+        "levels": 8,
+        "actions": 549,
+        "missingWhy": 0,
+        "coverageComplete": true
+      }
+    }
+  ],
+  "totals": {
+    "games": 22,
+    "levels": 143,
+    "distinctActions": 3888,
+    "fieldSlots": 11664,
+    "missingWhy": 0,
+    "invalidChoices": 0,
+    "futureEvidence": 0,
+    "untraceableEvidence": 0,
+    "foreignEvidence": 0,
+    "why": 2407,
+    "check": 3039,
+    "observed": 120,
+    "proposedFields": 5566,
+    "notProposed": 6098
+  }
+}

@@ -1,0 +1,1335 @@
+{
+  "schema": "sic.lot-admission-validation.v1",
+  "lot": 3,
+  "scope": "Existing renderer with explicit proposed registry; no global registration or viewer publication.",
+  "catalogueSha256": "9a85a7e4d0c91fcf2df35c77ab3fd2a775fc9ddc8c56d135f6e7079c394ed2f0",
+  "comparisonsSha256": "b328af49888d57769aae6f69e36cc705951e50f0fb74955eafe5ab6445c25518",
+  "counts": {
+    "actions": 44,
+    "fields": 132,
+    "proposedQualifiedFields": 58,
+    "retainedPrewrittenFields": 74
+  },
+  "validations": [
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 1,
+      "field": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-1.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 1,
+      "field": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-1.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 1,
+      "field": "result",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-1.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 2,
+      "field": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-2.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 2,
+      "field": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-2.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 2,
+      "field": "result",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-2.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 3,
+      "field": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-3.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 3,
+      "field": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-3.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 3,
+      "field": "result",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-3.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 4,
+      "field": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-4.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 4,
+      "field": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-4.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 4,
+      "field": "result",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-4.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 5,
+      "field": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-5.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 5,
+      "field": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-5.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 5,
+      "field": "result",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-5.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 6,
+      "field": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-6.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 6,
+      "field": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-6.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 6,
+      "field": "result",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-6.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 7,
+      "field": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-7.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 7,
+      "field": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-7.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 7,
+      "field": "result",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-7.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 8,
+      "field": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-8.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 8,
+      "field": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-8.json.gz"
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "action": 8,
+      "field": "result",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-8.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 1,
+      "action": 1,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-1.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 1,
+      "action": 1,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-1.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 1,
+      "action": 1,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-1.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 1,
+      "action": 2,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-2.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 1,
+      "action": 2,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-2.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 1,
+      "action": 2,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-2.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 1,
+      "action": 3,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-3.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 1,
+      "action": 3,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-3.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 1,
+      "action": 3,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-3.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 4,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-4.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 4,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-4.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 4,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-4.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 5,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-5.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 5,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-5.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 5,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-5.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 6,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-6.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 6,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-6.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 6,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-6.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 7,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-7.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 7,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-7.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 2,
+      "action": 7,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-7.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 8,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-8.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 8,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-8.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 8,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-8.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 9,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-9.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 9,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-9.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 9,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-9.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 10,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-10.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 10,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-10.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 10,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-10.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 11,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-11.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 11,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-11.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 11,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-11.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 12,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-12.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 12,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-12.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 3,
+      "action": 12,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-12.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 13,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-13.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 13,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-13.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 13,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-13.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 14,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-14.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 14,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-14.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 14,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-14.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 15,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-15.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 15,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-15.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 15,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-15.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 16,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-16.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 16,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-16.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 16,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-16.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 17,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-17.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 17,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-17.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 17,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-17.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 18,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-18.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 18,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-18.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 4,
+      "action": 18,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-18.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 19,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-19.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 19,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-19.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 19,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-19.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 20,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-20.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 20,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-20.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 20,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-20.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 21,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-21.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 21,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-21.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 21,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-21.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 22,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-22.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 22,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-22.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 22,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-22.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 23,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-23.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 23,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-23.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 23,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-23.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 24,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-24.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 24,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-24.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 24,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-24.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 25,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-25.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 25,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-25.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 5,
+      "action": 25,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-25.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 26,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-26.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 26,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-26.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 26,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-26.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 27,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-27.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 27,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-27.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 27,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-27.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 28,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-28.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 28,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-28.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 28,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-28.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 29,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-29.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 29,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-29.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 29,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-29.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 30,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-30.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 30,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-30.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 30,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-30.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 31,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-31.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 31,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-31.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 31,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-31.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 32,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-32.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 32,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-32.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 32,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-32.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 33,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-33.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 33,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-33.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 33,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-33.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 34,
+      "field": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-34.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 34,
+      "field": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-34.json.gz"
+    },
+    {
+      "game": "AMZE",
+      "level": 6,
+      "action": 34,
+      "field": "result",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-34.json.gz"
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 288,
+      "field": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-288.json.gz"
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 288,
+      "field": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-288.json.gz"
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 288,
+      "field": "result",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-288.json.gz"
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 289,
+      "field": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "composed_qualified",
+      "rejectedIfProofMissingOrFactsChanged": true,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-289.json.gz"
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 289,
+      "field": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-289.json.gz"
+    },
+    {
+      "game": "KA59",
+      "level": 7,
+      "action": 289,
+      "field": "result",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "statusWithProposedRegistry": "prewritten",
+      "rejectedIfProofMissingOrFactsChanged": false,
+      "source": "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-289.json.gz"
+    }
+  ]
+}

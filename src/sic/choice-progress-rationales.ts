@@ -128,24 +128,7 @@ export function chartChoiceRationale(facts: ChartChoiceFacts, evidence: readonly
   return choiceRationale(facts.prerequisite ? 'chart.test_missing_link_color' : facts.provisional ? 'chart.test_suggested_connection' : 'chart.shared_shortest_direction', clause, { ...facts }, evidence);
 }
 
-export interface SupportChoiceFacts {
-  selection: boolean; source: number; destination: number; target: number; extent: number; receiving: number | null;
-  nextExposed: number | null; configuration: readonly (readonly number[])[]; expected: readonly (readonly number[])[];
-  route: readonly unknown[]; traversalOrder: number; traversalOrders: readonly (readonly number[])[]; stateBound: number; depthBound: number; known: boolean;
-}
-export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: readonly string[]) {
-  const compatible = facts.receiving === null ? action('remain', { subject: noun('support', { modifier: 'receiving' }), state: 'empty' })
-    : compareTerms(count('pixel', facts.extent, undefined, 'exposed'), 'is less than', count('pixel', facts.receiving, undefined, 'receiving'));
-  let clause: Clause = relate('so', compatible, facts.selection
-    ? action('enable', { subject: noun('selection', { of: noun('piece', { modifier: 'exposed' }) }), object: noun('transfer', { modifier: 'next' }) })
-    : action('preserve', { subject: noun('placement', { modifier: 'modeled' }), object: noun('order', { of: noun('width', { plural: true }) }) }));
-  if (facts.nextExposed !== null) clause = sentences(clause,
-    action('expose', { subject: noun('transfer', { modifier: 'modeled' }), object: noun('piece', { of: count('pixel', facts.nextExposed) }),
-      purpose: action('enable', { object: noun('transfer', { modifier: 'following' }) }) }));
-  clause = sentences(clause, action('use', { subject: noun('search'), object: noun('route', { modifier: 'first', of: count('transfer', facts.route.length) }),
-    instrument: noun('order', { modifier: 'declared' }), destination: { preposition: 'toward', term: noun('support', { modifier: 'marked' }) } }));
-  return choiceRationale(facts.selection ? 'supports.select_exposed_transfer' : 'supports.place_on_wider_or_empty_receiver', clause, { ...facts }, evidence);
-}
+export { supportChoiceRationale, type SupportChoiceFacts } from './choice-ordered-support-rationale.ts';
 
 export interface ReplenishmentChoiceFacts {
   engage: boolean; known: boolean; final: boolean; selectedInk: number | null; selectedType: number | null; quota: number | null;

@@ -1,0 +1,131 @@
+# Reprise — SIC explicabilité, lot 3
+
+## Série 05 du 10 décembre 2026
+
+Source rejouée **`804e4edd7e6b09ebf88bf7788dabdab68be0bf8d`**, [run 48563648553](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48563648553), [rapport](evidence-804e4e/report.json) et [manifeste](evidence-804e4e/manifest.json) de l’artefact `16413573538`. Empreinte SHA-256 `a8f0921b689c6dea97fd21566da21fa7cd7f1c242ba60c1bbcc16c54cd6d9fa6`. Les trois reçus depuis L1 retrouvent les 20 niveaux, 774 actions, traces et budgets de F. Les 2 322 champs ont été confrontés aux résumés et aux empreintes des images avant et après le geste. La récupération autonome de SS01, comptée séparément, est conservée dans [reset.json.gz](evidence-804e4e/SS01/reset.json.gz). La revue LP85 04b a été sauvegardée au commit `83267da0ab7d4f746be781d45afb8211d2fcc8bd`.
+
+| Jeu | Niveaux | Gestes | Candidats Why / Check / Observed | Revue du producteur |
+| --- | ---: | ---: | ---: | --- |
+| SIGN | 6 | 271 | 271 / 158 / 271 | [Approche et préparation du contact](sign-source-review.json) |
+| SMLP | 6 | 59 | 59 / 38 / 59 | [Arrivées sur le récepteur](smlp-source-review.json) |
+| SS01 | 8 | 444 | 444 / 15 / 444 | [Producteur commun inchangé](ss01-source-review.json) |
+
+Le [prototype SS01](ss01-prepared-physical-step.patch) est réservé à l’intégration commune. Les tests du prototype ne qualifient aucun texte de ce rejeu.
+
+### Lecture de la série 05 et continuité
+
+Branche `codex/sic-clarity-lot-3`. Reçus archivés au commit `dbc3c18027e3738c23b2850e74cb4ae88da330a5`. [Index des comparaisons](series-05-verification.json), vérificateur et journaux locaux au commit **`afc911cc80fd15abb6e2c1c26f87bca87fbaea25`**. La source du rejeu reste `804e4edd`. Chaque proposition renvoie au texte anglais de cette action, à son empreinte et à ses preuves. Les notes concernent uniquement les candidats relus.
+
+| Revue | Actions | Why proposés | Check proposés | Observed proposés | Hérités | Note sur 5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [SIGN](sign-native-review-804e4e.json) | 29 | 18 | 20 | 0 | 49 | 3,3 |
+| [SMLP](smlp-native-review-804e4e.json) | 59 | 27 | 35 | 0 | 115 | 3,1 |
+| [SS01](ss01-native-review-804e4e.json) | 44 | 0 | 1 | 2 | 129 | 1,9 |
+| Total | 132 | 45 | 56 | 2 | 293 | |
+
+- **SIGN.** A105 conserve trois déplacements jusqu’à la marque et deux emplacements remplis sur quatre. A270 change un voyant de préparation sur deux. Le compteur revient à trois sur quatre. [A271](evidence-804e4e/SIGN/action-271.json.gz) réutilise ce retour pour justifier la deuxième pression sur Space, curseur maintenu ligne 22, colonne 28. L’image 4 confirme le remplissage. Le composé Observed ne donne que la fin du niveau.
+- **SMLP.** A1 montre deux approches aux images 49 et 65. A2 égalise les longueurs à 17 pas et A3 vérifie la simultanéité. A13 compare deux formes de 47 et 16 pixels. De A5 à A27, répéter quatre fois « stayed unchanged » à chaque essai masque la suite. Les couleurs de plusieurs formes sont aussi mal nommées. À [A59](evidence-804e4e/SMLP/action-59.json.gz), les huit modèles prévoient cinq arrivées au pas 24. Les cinq couleurs approchent le récepteur à l’image 72 et quittent son voisinage à l’image 73. L’hérité seul décrit ce résultat.
+- **SS01.** A37 contrôle la couverture du point (43,31) et constate que la pièce le manque. A39 prépare une poussée ultérieure. A442 déplace le pair sur sa marque, ligne 6, colonne 5. Le marcheur suit les cases 146, 147 et 148. À A443, Observed situe le mouvement de trois pixels et retire une cible erronée. À [A444](evidence-804e4e/SS01/action-444.json.gz), le marcheur rejoint la ligne 7, colonne 17. Les deux Why lui attribuent encore la marque de l’autre pièce. L’hérité reste en orange avec cette erreur signalée.
+
+**[Reset SS01 après A279](ss01-recovery-804e4e.json), hors des 396 champs.** Le jeu autorise Undo. Pour ce blocage, la politique de SIC choisit Reset. Le Why composé ne distingue pas ces deux faits et ne situe pas le miroir. Le contrôle de présentation hors ligne retrouve le Why hérité et les validations antérieures de Check et Observed. L’image de retour est identique à celle d’avant A251, avec cinq niveaux acquis. Les retours de A278 et A307 coïncident. En [A308](evidence-804e4e/SS01/action-308.json.gz), le plan écarte la poussée vers le haut et déplace la croix vers le bas, de 158 à 180. Le [supplément](evidence-804e4e/SS01/frontier.json.gz) conserve la poussée écartée et les deux destinations du relais.
+
+TypeScript et 130 tests CI réussis. Les contrôles locaux couvrent 40 tests ciblés, 22 tests de récupération et de présentation et huit contre-épreuves sur les données. Sur les mêmes sources `src` et `scripts`, le contrôle de continuité en mode SIC seul passe sur SIGN (117 commandes en continuation sur 271, six niveaux) et SS01 (243 sur 444, huit niveaux). Le premier essai local SIGN en mode de secours est exclu. [Manifeste](validation-local-04b-05-manifest.json) et [archive des journaux locaux](validation-local-04b-05.zip). Les journaux natifs complets restent dans les deux artefacts GitHub.
+
+### Bilan sans double comptage et prochaine action
+
+En remplaçant les 33 décisions LP85 de 04 par les 34 de 04b, les séries 03 à 05 donnent **337 actions et 1 011 champs**. Les 261 propositions se répartissent en 113 Why, 146 Check et 2 Observed. Les 750 autres champs restent hérités. Ce périmètre exclut le reset autonome, CAVA 02b et le [dossier d’intégration des 58 champs](review-lot3.json). Ce dernier est inchangé et revérifié sur 44 actions. Aucun ajout au registre, aucune fusion sur main ni publication du site. Le contrôle complet de continuité reste à faire avant intégration.
+
+Depuis la racine, exécuter `node docs/diagnostics/sic-clarity-lot-3/verify-series.mjs` pour vérifier les quatre séries archivées et la présentation du reset. Le vérificateur affiche les deux passages de LP85 séparément. Le [dossier commun](COMMON-INTEGRATION.md) recense les corrections qui exigent une intervention sur les producteurs partagés.
+
+**Prochaine action exacte — SMLP L3 A32–37, sur les preuves existantes.** Ouvrir [A32](evidence-804e4e/SMLP/action-32.json.gz), les quatre clics A33–36 et [A37](evidence-804e4e/SMLP/action-37.json.gz). Dans `src/sic/shared-arrival.ts` et `src/sic/choice-shared-arrival-step.ts`, rattacher chaque clic à la porte choisie, aux positions qui doivent rester stables et au pas prévu avant le geste. Vérifier les bascules réelles et expliquer pourquoi A37 lance alors que huit des douze ordres compatibles prévoient une arrivée commune au pas 18. Tester une porte voisine, une position modifiée, une référence absente et un désaccord entre modèles. Si le producteur change, rejouer SMLP seul depuis L1 et comparer aux 59 décisions de 05. Le prototype SS01 reste séparé. La [série 06](series-06-prereview.json) réunit ensuite SS05, STCK et SU15. Contrôler d’abord leurs reçus F et les séquences SS05 A1–2, A103 et A393, STCK A1–5 et A52, SU15 A1–2, A9 et A122.
+
+## Rejeu LP85 vérifié le 10 décembre 2026
+
+Source **`26a616e971b3258216a4489f9d7b485e8073df65`**, [run 48562912677](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48562912677). L’artefact `16414120510` donne 8 niveaux, 189 commandes et 189 paires d’observations identiques à la série 04. Les trois champs de A61, A182 et A189 restent identiques. A12 identifie maintenant le contrôle essayé en A10. A183 rattache la nouvelle mesure au gris clair de A182. A184 explique pourquoi une deuxième mesure est utile et A185 réemploie les deux contrôles sur le chemin de cinq clics. Sur 34 actions, 20 Why et 23 Check sont proposés, 59 champs dont tous les Observed restent hérités. Ce deuxième passage remplace la revue LP85 précédente pour ces actions. Dossier des 58 inchangé.
+
+[Revue 04b](lp85-native-review-26a616.json) et [index](series-04b-verification.json). La note sur les 34 actions est de **3,8/5**. Le contrôle hors ligne relie les [mesures](evidence-26a616/LP85/measurements.json.gz) et leurs empreintes aux paquets de chaque geste. Cinq Why et 29 Check sur les 189 gestes ont changé. Les deux mesures donnent chacune une seule permutation compatible. Le trajet retenu à A185 utilise (50,35) deux fois puis (50,30). A182 garde l’ancien Why en orange car l’hypothèse sans ce clic suppose la suite inchangée. A187 doit encore expliquer le maintien du jaune en (7,16) pendant le détour. Les 18 tests ciblés, TypeScript et 130 tests CI sont passés. [Manifeste du rejeu](evidence-26a616/manifest.json).
+
+## Archives du 10 décembre 2026 avant le rejeu LP85
+
+Branche `codex/sic-clarity-lot-3`. Dernière source exécutée **`b6a4e480fb7bc05af4a810be92c9eb00b77a67b4`**, [run 48551496193](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551496193), série 04. La revue de la série 03 est conservée au commit `ee1c4f8b02b55107066cf71d14f6e0d6e4d83b6e`. Les commits documentaires ultérieurs ne sont pas des sources rejouées.
+
+### Série 04 depuis L1
+
+[Rapport](evidence-b6a4e4/report.json) et [manifeste](evidence-b6a4e4/manifest.json) de l’artefact `16407748890`, SHA-256 `f92ddb147b43a95559170196648bdf8e14937beb16d32cd9cf4663581f767d0c`. Les trois reçus confirment **20 niveaux, 348 actions**, les mêmes parcours et budgets que F, sans récupération. Les 1 044 champs exportés ont été vérifiés contre les données natives, les images et les résumés par empreinte et les textes par recomposition. Ce contrôle ne les qualifie pas pour le lecteur.
+
+| Jeu | Niveaux | Actions | Candidats Why / Check / Observed | Producteur relu avant le gel |
+| --- | ---: | ---: | ---: | --- |
+| LKEY | 6 | 119 | 119 / 36 / 119 | [Profils et récepteurs](lkey-source-review.json) |
+| LP85 | 8 | 189 | 189 / 189 / 189 | [Permutations de couleurs](lp85-source-review.json) |
+| POLA | 6 | 40 | 40 / 4 / 40 | [Orientation et occupation de la cible](pola-source-review.json) |
+
+TypeScript global et 130 tests CI réussis. Les 29 tests locaux ciblés ont également réussi sur le SHA gelé. Le contrôle local de continuité de LKEY passe sur les six niveaux et retrouve 78 commandes en continuation sur 119. [Manifeste local](validation-local-04-manifest.json). Le contrôle complet de continuité, le registre commun, main et la publication restent à l’intégration. Le dossier initial LF52/AMZE/KA59 reste inchangé avec 58 champs proposés et 74 hérités sur les 44 actions contrôlées.
+
+### Résultats de lecture de la série 04
+
+Les reçus sont sauvegardés en `2ef83c157ac7da4e8eff4e9a65922a39971e9a52`. [L’index des 117 actions](series-04-verification.json) rattache chaque proposition à son texte exact et à son paquet. Les notes portent sur les phrases composées du périmètre relu. Les notes F et les champs du viewer restent inchangés.
+
+| Revue | Actions | Why proposés | Check proposés | Observed proposés | Hérités | Note sur 5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [LKEY](lkey-native-review-b6a4e4.json) | 44 | 13 | 13 | 0 | 106 | 3,2 |
+| [LP85](lp85-native-review-b6a4e4.json) | 33 | 15 | 22 | 0 | 62 | 3,4 |
+| [POLA](pola-native-review-b6a4e4.json) | 40 | 4 | 4 | 0 | 112 | 2,2 |
+| Total | 117 | 32 | 39 | 0 | 280 | |
+
+- **LKEY.** A1 situe le profil de la deuxième ligne et le récepteur de la première, tous deux de hauteurs 3, 1, 4. A2 doit faire apparaître le point blanc de prise avant le transport A3. En fin de L6, A115–116 dépassent le récepteur pour rejoindre l’outil. A117 change l’ordre des hauteurs. A118 peut alors ramener le profil. À A119, la deuxième image montre le cadre vert et le remplissage. Le score seul ne les établit pas.
+- **LP85.** A12 doit être rattaché à A10, malgré l’essai intermédiaire A11. A61 perd temporairement une correspondance. A110 ne permet pas de réduire les douze possibilités. À A182 en L8, le jaune prévu au pixel (19,19) ne vient pas. Le gris clair contredit la permutation retenue. A183–184 mesurent deux autres contrôles et A185 retrouve une route en cinq clics. A189 permet de vérifier les trois marques jaunes. Le lien entre le refus et les deux nouveaux essais manque encore dans le composé.
+- **POLA.** À A23, la cible est occupée à l’image 2 sur 4. À A38, elle l’est à l’image 3 sur 5. Elle redevient libre dans les deux cas. À A40, l’occupation persiste des images 3 à 5. Le « stays empty » hérité mérite également une correction. La comparaison du mouvement et de l’arrêt reste nécessaire avant toute admission du résultat.
+
+### Contrôle historique avant 04b
+
+Depuis la racine, exécuter `node docs/diagnostics/sic-clarity-lot-3/verify-series.mjs` pour vérifier les index, leurs rapports, les paquets et le rendu anglais sans rejeu. Les tests négatifs refusent un texte proposé d’empreinte différente, un paquet emprunté à une autre action, un verdict altéré et un reçu tronqué. Le [dossier initial](admission-validation.json) se vérifie séparément par `node scripts/validate-sic-clarity-lot-3-admissions.mjs`. Les journaux locaux sont dans [l’archive de validation](validation-local-04.zip). Les journaux des rejeux restent dans les artefacts GitHub.
+
+Sur les séries 03 et 04, **204 actions et 612 champs relus** donnent **63 Why et 89 Check proposés**, aucun Observed proposé et 460 champs à garder en orange. Ces 152 propositions n’ont pas été ajoutées au dossier des 58 ni au registre commun. Le périmètre CAVA 02b est séparé. Aucun déploiement ni contrôle du viewer publié sur ces SHA.
+
+**Consigne de départ 04b, exécutée — LP85 L8 A182–185.** Partir de [A182](evidence-b6a4e4/LP85/action-182.json.gz) et [A183](evidence-b6a4e4/LP85/action-183.json.gz). Dans `src/sic/slot-permutation.ts`, conserver au moment de la révision le contrôle en cause, le pixel, les couleurs prédite et observée, la référence du retour et le nombre de permutations encore compatibles. Dans `src/sic/choice-slot-step.ts`, expliquer pourquoi la mesure reprend seulement si cette preuve préalable a effectivement écarté la projection. Préserver la raison de A182 telle qu’elle était avant le clic. Tester un retour conforme, un autre contrôle, une autre disposition et une référence absente. Vérifier aussi A12, A61 et A189. Rejouer LP85 seul depuis L1 après la correction. La prochaine série de nouveaux jeux reste [SIGN, SMLP et SS01](series-05-prereview.json).
+
+## Série 03 et rapprochement de 02b
+
+Branche `codex/sic-clarity-lot-3`. La série 03 a été exécutée sur **`ff933315143588f9bc1b4aeaa82186ba5986479e`**, run [48476898139](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48476898139), tentative 1. Les commits de documentation qui suivent ne portent pas les résultats de ce rejeu.
+
+**CAVA 02b est déjà relu.** La [revue](cava-native-review-4ebc92.json) de `4ebc92f7b5eae6224257e79c839f13c9114fb75d` a été recoupée avec les cinq paquets A39, A41, A72, A74 et A76, les 15 paires de textes et les empreintes des images et résumés. Cinq Why et cinq Check sont proposés. Les cinq Observed restent hérités. A72 garde le risque de disparition du support. A74 vérifie la collecte encore incertaine, A76 réemploie le transfert observé. Les sauts ordinaires A73 et A75 restent à traiter dans le producteur commun. Note provisoire sur ces cinq transferts uniquement, **3,9/5**.
+
+### Série 03 depuis L1
+
+[Rapport](evidence-ff9333/report.json) et [manifeste](evidence-ff9333/manifest.json) de l’artefact `16368876387`, SHA-256 `aeb919deaf16de742ee5ddbdec7870aedc4a02c9e94f84cacbd0cfdc86163e70`. Les quatre reçus ont été comparés à F. Même nombre de gestes par niveau, mêmes traces, zéro récupération, budgets identiques et respectés. Sur les **580 actions des 24 niveaux**, les 1 740 champs ont été recomposés et comparés à l’export, les empreintes des résumés et des observations avant/après vérifiées aux offsets natifs. Ce contrôle mécanique reste distinct de la lecture éditoriale. TypeScript global et 130 tests CI réussis. Les journaux restent dans les artefacts.
+
+| Jeu | Niveaux | Actions | Candidats Why / Check / Observed | Why absents |
+| --- | ---: | ---: | ---: | ---: |
+| PRTL témoin | 6 | 108 | 50 / 50 / 108 | 58 |
+| DAME | 6 | 65 | 65 / 61 / 65 | 0 |
+| ELAS | 6 | 268 | 268 / 195 / 268 | 0 |
+| LIFE | 6 | 139 | 139 / 89 / 139 | 0 |
+
+Les chronologies complètes et les paquets ciblés sont conservés sous `evidence-ff9333/`. A105 d’ELAS et 30 paquets LIFE absents du choix initial ont été reconstruits à partir des lignes natives, sans nouveau rejeu. Le manifeste les distingue. Les propositions restent séparées du registre global. Le dossier LF52/AMZE/KA59 conserve exactement 58 champs, 74 hérités sur 44 actions sous registre explicite de test.
+
+- [DAME](dame-native-review-ff9333.json) L1 A1–7 et L6 A64–65. A1 ignore encore les offres. A2 teste celle de gauche. A3 peut alors prévoir les trois captures. A5 ne dit pas que le clic précédent a révélé l’arrivée. Aux deux fins, vérifier l’animation avant la transition de plateau.
+- [ELAS](elas-native-review-ff9333.json) L5 A92–105 et L6 A268. Le stationnement de l’orange précède la couverture en A105. L’arrivée du bleu au-dessus de l’orange demande un contrôle visuel spécifique.
+- [PRTL](prtl-native-review-ff9333.json) L2 A8–25. Les témoins A13 et A20 subsistent. À A25 le lecteur doit encore deviner que le personnage se trouve désormais à droite de la sortie.
+- [LIFE](life-native-review-ff9333.json) Les quinze chaînes sélection → combinaison → ouverture ont été relues sur six niveaux. A29–30 et A47–48 exigent encore d’expliquer pourquoi le clic permet de reconnaître davantage de pièces.
+
+### Verdicts éditoriaux de la série 03
+
+[L’index vérifié](series-03-verification.json) lie les quatre rapports à leurs empreintes, aux paquets et aux textes. Les 81 propositions restent hors registre. Aucun nouveau blanc activé.
+
+| Jeu | Actions relues | Why proposés | Check proposés | Observed proposés | Hérités |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DAME | 9 | 3 | 9 | 0 | 15 |
+| ELAS | 15 | 1 | 14 | 0 | 30 |
+| LIFE | 45 | 19 | 15 | 0 | 101 |
+| PRTL | 18 | 8 | 12 | 0 | 34 |
+| Total | 87 | 31 | 50 | 0 | 180 |
+
+Les notes de ces périmètres sont de 3,6/5 pour DAME, 3,6/5 pour ELAS, 3,5/5 pour LIFE et 3,4/5 pour PRTL. Sur ELAS, les cinq axes valent 3 pour la clarté, 4 pour la fidélité, 2,5 pour l’enchaînement, 3,5 pour les preuves et 5 pour les quinze triplets présents sur quinze. La prochaine case et le stationnement sont distincts, mais le retour de couverture n’explique pas le changement de couleur visible.
+
+## Références antérieures
+
+La branche part de `966661d1a2537918c5bb9be20f980efafdabd2ef` sur main (PR #318). La référence des parcours reste F, source `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run [48395000648](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648). [L’historique jusqu’au gel 03](https://github.com/yannick-fontan-1981/sra-playground/blob/ff933315143588f9bc1b4aeaa82186ba5986479e/docs/diagnostics/sic-clarity-lot-3/REPRISE.md) conserve les premiers reçus, les notes et les repères d’action par jeu. Les tâches de reprise de cet historique sont remplacées par celle du présent document.
+
+- [Dossier d’intégration des 58 champs](review-lot3.json) et [comparaisons éditoriales](editorial-comparisons.json). LF52 propose 16 champs, AMZE 40 et KA59 2.
+- [Autres verdicts 02b pour PRTL et CLRS](native-02b-prtl-clrs-review.json). Ces 23 propositions sont également distinctes du dossier initial.
+- [Cas pour l’intégration commune](COMMON-INTEGRATION.md). Conserver les producteurs partagés, le rendu, la grammaire commune et les décisions d’admission pour le rapprochement des cinq lots.

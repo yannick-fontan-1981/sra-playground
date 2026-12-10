@@ -11,7 +11,8 @@ import { observedTrackedRegions } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { regionChanged } from './observed-click-regions.ts';
 import { describeMeasuredPatch, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { chartChoiceRationale } from './choice-progress-rationales.ts';
+import { chartRouteExplanation, measureChartCompletion, measureChartRoomChange, measureChartSlotGain } from './chart-route-explanation.ts';
+import { measureChartSlotConsumption, measureChartUnchangedRoom, measureChartRegisteredView } from './chart-route-continuation-explanation.ts';
 
 export const chartRouteId = 'sic_chart_route';
 export const learnChartRouteId = 'sic_follow_observed_links';
@@ -31,7 +32,8 @@ type Local = { chart: MeasuredChart; positions: ChartPoint[]; open: string[]; vi
   evidence: string[]; frame: string; startFrame?: string; chartFrame?: string; chartRooms?: string[]; chartBoardRef?: string;
   unlocatedView?: boolean; witnessedMarks?: readonly [ink: number, observation: string][] };
 type Proposal = NativeProposal & { local: Local; edges: ChartEdge[]; attempt: string; needId: string; landingOptions: number;
-  goalTarget?: ChartPoint; prerequisiteInk?: number; chartBoard?: true };
+  goalTarget?: ChartPoint; prerequisiteInk?: number; chartBoard?: true;
+  explanationTarget: { point: ChartPoint; ink: number } };
 const same = (a: ChartPoint, b: ChartPoint) => a[0] === b[0] && a[1] === b[1];
 const chartLocation = (point: ChartPoint) => boardPixelLocation(...point);
 const positionList = new Intl.ListFormat('en', { type: 'conjunction' });
@@ -305,10 +307,12 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         ...(isPrerequisite ? [{ label: 'Marker to test before heading to the destination', box: offer.target.bbox }] : []),
       ] : null;
       return { status: 'proposed', kind: family, actions, local, edges: offer.edges, attempt: offer.attempt, needId: need.id, landingOptions,
+        explanationTarget: { point: offer.target.center, ink: offer.target.inside! },
         ...(goalTarget ? { goalTarget } : {}), ...(isPrerequisite && offer.distance === 1 ? { prerequisiteInk: offer.target.inside! } : {}),
         ...(boardFocus ? { chartBoard: true as const } : {}),
         steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected, projectedPaths, alternatives,
-          choice: chartChoiceRationale({ prerequisite: isPrerequisite, provisional, input: offer.action.action_ref,
+          choice: chartRouteExplanation({ prerequisite: isPrerequisite, provisional, input: offer.action.action_ref,
+            positionKnowledge: fresh ? 'initial' : local.chartFrame === observation.frame_hash ? 'marked' : 'inferred',
             positions, target: offer.target.center, targetInk: offer.target.inside!, held, blocked, open: local.open,
             visited, routes: offer.routes.map(route => route!), distance: offer.distance, landingOptions,
             offers: offers.map(candidate => ({ prerequisite: candidate.target !== goals[0], target: candidate.target.center,
@@ -363,6 +367,8 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         const observed = transition ? 'The transition animation alternates two views without showing where the move ended.'
           : 'The return provides no position mark that confirms where the move ended.';
         return { events: [], reviewEvidence: `The chart predicted that ${direction} would reach the marker matching the start from ${paths}. ${inference} ${observed}`,
+          ...(target ? { resolutionObservation: measureChartCompletion({ before, after, input: command.action_ref,
+            target, targetInk: proposal.explanationTarget.ink, edges, alternatingViews: !!transition }) } : {}),
           ...(transition ? { resolutionAnimation: transition } : {}) };
       }
       const from = chartInventory(first, local.chart);
@@ -386,7 +392,8 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const open = reset ? [] : [...basis.open], visited = reset ? [] : [...basis.visited];
       const gained = to.filter(value => !from.includes(value));
       const located = positions.length === 1 ? chart.nodes.find(candidate => same(candidate.center, positions[0]!)) : null;
-      let opening: { color: number; animation?: NativeReturnAnimation; side: string } | undefined;
+      let opening: { color: number; animation?: NativeReturnAnimation; side: string; edge: ChartEdge; bounds: NativeBox;
+        beforeFrameIndex: number | null } | undefined;
       if (positions.length === 1) {
         const point = positions[0]!;
         if (located?.inside != null && gained.includes(located.inside)) visited.push(chartPointKey(point));
@@ -398,7 +405,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
             const { index, bounds } = link.admission, [dx, dy] = link.edge.delta;
             const side = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'bottom' : 'top';
             const comparison = observedTrackedRegions(frames.slice(index), second, [{ label: `Cleared ${side} boundary`, box: bounds }]);
-            opening = { color, side, ...(comparison ? { animation: {
+            opening = { color, side, edge: link.edge, bounds, beforeFrameIndex: index ? index - 1 : null, ...(comparison ? { animation: {
               ...comparison, frameIndex: comparison.frameIndex + index,
               ...(index ? { beforeFrameIndex: index - 1 } : {}),
             } } : {}) };
@@ -436,6 +443,9 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
           const observed = `A visible slot gained ${color}, the color predicted from the chosen marker.${local.unlocatedView
             ? ' This supports the route to the marker after the earlier room change left the intermediate position unverified.' : ''}`;
           return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+            resolutionObservation: measureChartSlotGain({ before, after, input: command.action_ref, first, second,
+              sourceChart: local.chart, returnedChart: chart, marker: proposal.explanationTarget.point, ink: prerequisiteInk,
+              intermediatePositionUnconfirmed: local.unlocatedView === true }),
             ...(animation ? { resolutionAnimation: animation } : {}) };
         }
       }
@@ -450,7 +460,9 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         return { events: [], reviewEvidence: `The returned chart marks the starting room at ${chartLocation(anchor.current)} as the current position.`,
           ...(resolutionAnimation ? { resolutionAnimation } : {}) };
       }
-      if (!reviewEvidence && changed) return describeUnlocatedRoom(first, second, frames, local.chart.field_bottom, positions, !!anchor);
+      if (!reviewEvidence && changed) return { ...describeUnlocatedRoom(first, second, frames, local.chart.field_bottom, positions, !!anchor),
+        resolutionObservation: measureChartRoomChange({ before, after, input: command.action_ref, first, second,
+          fieldBottom: local.chart.field_bottom, predictedRooms: positions, unregisteredMark: !!anchor }) };
       const unchanged = `The room display stayed the same. SIC keeps ${positions.length} possible ${positions.length === 1 ? 'position' : 'positions'} because this view cannot confirm whether the move crossed the chart link.`;
       const observed = reviewEvidence || unchanged;
       const width = second[0]?.length;
@@ -459,7 +471,16 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const resolutionAnimation = opening?.animation
         ? { ...opening.animation, ...(acquiredMark ? { supportingObservationRef: acquiredMark } : {}) }
         : registration?.animation ?? comparedRoom;
-      return { events: [], reviewEvidence: observed,
+      const resolutionObservation = opening ? measureChartSlotConsumption({ before, after, input: command.action_ref,
+        first, second, frames, sourceChart: local.chart, returnedChart: chart, ink: opening.color, edge: opening.edge,
+        bounds: opening.bounds, beforeFrameIndex: opening.beforeFrameIndex, frameIndex: opening.animation?.frameIndex ?? null,
+        ...(acquiredMark ? { acquiredMarkRef: acquiredMark } : {}), recordedOpen: state.open })
+        : registration && fragment ? measureChartRegisteredView({ before, after, input: command.action_ref, first, second,
+          sourceChart: local.chart, returnedChart: state.chart, earlierCandidates: plausible, previousOpen: local.open, returnedOpen: state.open,
+          previousVisits: local.visited, returnedVisits: state.visited, returnedChartRooms: state.chartRooms })
+          : !reviewEvidence && !changed ? measureChartUnchangedRoom({ before, after, input: command.action_ref, first, second,
+            fieldBottom: chart.field_bottom, previousRooms: local.positions, attemptedRooms: edges.map(edge => edge.to), possibleRooms: positions }) : undefined;
+      return { events: [], reviewEvidence: observed, ...(resolutionObservation ? { resolutionObservation } : {}),
         ...(opening || registration ? { resolutionFinding: { verdict: 'supported', observed } as const }
           : !reviewEvidence ? { resolutionFinding: { verdict: 'undecided', observed } as const } : {}),
         ...(resolutionAnimation ? { resolutionAnimation } : {}) };

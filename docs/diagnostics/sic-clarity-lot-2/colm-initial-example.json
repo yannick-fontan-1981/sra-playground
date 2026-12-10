@@ -1,0 +1,45 @@
+{
+  "scope": "Native initial public frame fixture, producer-only replay; full COLM run pending",
+  "frameSha256": "9d4a4267497767523469da17ab2b360ec596e6586b14f76669f21a35ebc12ef6",
+  "why": "Up ranks first among 5 unmeasured controls. Measure the effect of Up on the group of 3 cells at row 1, column 4 to prepare the placement.",
+  "check": "Compare the column at row 1, column 4, the order of the group of 3 cells at row 1, column 4, and the settled cells after Up.",
+  "facts": {
+    "phase": "probe",
+    "control": null,
+    "ambiguity": 0,
+    "eligibleProbes": 5,
+    "measured": false,
+    "rules": 0,
+    "clearingRules": 0,
+    "rank": [],
+    "alternativeRank": null,
+    "horizon": null,
+    "currentColumn": 3,
+    "nextColumn": null,
+    "placementColumn": 3,
+    "beforeValues": [
+      8,
+      11,
+      8
+    ],
+    "afterValues": null,
+    "display": {
+      "input": "ACTION1",
+      "rows": [
+        0,
+        1,
+        2
+      ],
+      "continued": false,
+      "selectedStart": null,
+      "selectedCommands": null,
+      "alternativeStart": null,
+      "alternativeCommands": null,
+      "lookedAheadGroups": 1,
+      "immediateClears": [],
+      "landing": []
+    },
+    "grammarDependency": []
+  },
+  "sourceFixture": "tests/fixtures/sic-queued-control-transfer-public.json.gz"
+}

@@ -1,4 +1,6 @@
 import { markerChoiceRationale, type MarkerChoiceFacts } from './choice-structure-rationales.ts';
+import { markerPlacementChoice, type MarkerPlacementDisplay } from './choice-marker-placement-rationale.ts';
+import { markerBoardFocus, markerReturnComparison } from './marker-proof-focus.ts';
 import {
   acquireConstellation, constellationAgreement, constellationBodyPixels, constellationCursorAt, constellationFocus,
   constellationJointGoal, constellationMaterial, constellationMechanicalPoseOptions, constellationMinus, constellationOutside,
@@ -37,7 +39,8 @@ const phaseLabels = {
 type MarkerAssignment = { ink: number; sites: readonly Point[] };
 type Step = { action: NativeCommand; cursor: Point; mode: 'acquire' | 'calibrate' | 'cycle' | 'move';
   poses?: readonly Point[]; expected_after: readonly Point[] | null; acquisition_focus_projection?: Point; unobserved_support_pixels?: number;
-  materialContact?: MaterialContact; oppositeUnmeasured?: true; markerAssignment?: MarkerAssignment; acquisitionCandidates?: MarkerChoiceFacts['acquisitionCandidates'] };
+  materialContact?: MaterialContact; oppositeUnmeasured?: true; markerAssignment?: MarkerAssignment;
+  acquisitionCandidates?: MarkerChoiceFacts['acquisitionCandidates']; excludedProbes?: MarkerPlacementDisplay['excludedProbes'] };
 type PlacementExplanation = { pose: Point; markers: number; color: string; assignment: MarkerAssignment };
 type RigidProposal = NativeProposal & { steps: readonly Step[]; measured: NativeRecord; count: number; needId: string; dismissedContacts?: readonly string[] };
 type Proposal = RigidProposal | StopProposal;
@@ -184,7 +187,7 @@ function observeMarkerCompletion(measured: ConstellationEvidence, step: Step, fr
       + (clipped ? ' Part of the projected outline extends outside the visible board.' : '') } : undefined;
 }
 
-export function nextMarkerProbe(measured: ConstellationEvidence, rows: NativeRows, cursor: Point, inputs: readonly string[]): Step | null {
+export function nextMarkerProbe(measured: ConstellationEvidence, rows: NativeRows, cursor: Point, inputs: readonly string[], retainProbeExclusions = false): Step | null {
   const model = measured.model!;
   const untried = (input: string) => !measured.tried.has(JSON.stringify([input, cursor]));
   const unknown = inputs.find(input => !measured.motion.has(input) && input !== measured.selector && untried(input));
@@ -193,18 +196,32 @@ export function nextMarkerProbe(measured: ConstellationEvidence, rows: NativeRow
     const origin = measured.samples[0]!.focus;
     const offsets = measured.samples.map(sample => constellationMinus(sample.focus, origin));
     const contactRisk = markerAcquisitionRisk(measured, rows, cursor);
+    const exclusions: NonNullable<MarkerPlacementDisplay['excludedProbes']>[number][] = [];
     const candidates = [...measured.motion].flatMap(([input, vector]) => {
       const point = constellationPlus(cursor, vector), [x, y] = point;
-      if (!inputs.includes(input) || !untried(input) || constellationOutside(new PointSet([point]), model).size
-        || measured.bodies.some((body, i) => constellationBodyPixels(body, measured.poses[i]!).has(point))) return [];
+      // Same short-circuit order as the acquisition filter. Retain the first
+      // actual rejection rather than reconstructing it from missing ranks.
+      const reason = !inputs.includes(input) ? 'unavailable' as const
+        : !untried(input) ? 'already_tested' as const
+        : constellationOutside(new PointSet([point]), model).size ? 'outside' as const
+        : measured.bodies.some((body, i) => constellationBodyPixels(body, measured.poses[i]!).has(point)) ? 'occupied' as const
+        : null;
+      if (reason) { if (retainProbeExclusions) exclusions.push({ input, point, reason }); return []; }
       const independent = offsets.some(offset => vector[0] * offset[1] !== vector[1] * offset[0]);
       const risk = contactRisk(point), backgroundMatching = rows[y]![x] === model.background;
       return [{ input, point, rank: 4 * risk + 2 * Number(!independent) + Number(!backgroundMatching), risk, independent, backgroundMatching }];
     });
     candidates.sort((a, b) => a.rank - b.rank);
     const choice = candidates[0];
-    return choice ? { action: command(choice.input), cursor, mode: 'acquire', expected_after: null,
-      acquisition_focus_projection: choice.point, acquisitionCandidates: candidates } : null;
+    if (!choice) return null;
+    const displacement = constellationMinus(choice.point, cursor);
+    const excludedProbes = exclusions.filter(({ point }) => {
+      const opposite = constellationMinus(point, cursor);
+      return opposite[0] === -displacement[0] && opposite[1] === -displacement[1];
+    });
+    return { action: command(choice.input), cursor, mode: 'acquire', expected_after: null,
+      acquisition_focus_projection: choice.point, acquisitionCandidates: candidates,
+      ...(excludedProbes.length ? { excludedProbes } : {}) };
   }
   if (measured.motion.size < 4) {
     const vectors = [...measured.motion.values()];
@@ -363,11 +380,13 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
         const sites = [...targets].filter(point => body.mask.has(constellationMinus(point, pose)));
         return sites.length ? { pose, markers: sites.length, color: colorName(color, palette), assignment: { ink: color, sites } } : undefined;
       };
-      if (!measured.complete) step = nextMarkerProbe(measured, rows, cursor, keys);
+      if (!measured.complete) step = nextMarkerProbe(measured, rows, cursor, keys, true);
       else if (active !== null && constellationAgreement(rows, model, measured.bodies, measured.poses, cursor, active)) {
         if (model.materialRegions) {
           const next = nextMarkerMaterialMove(measured, keys, dismissed);
           if (next?.kind === 'cycle' && measured.selector && keys.includes(measured.selector)) {
+            // The material planner cycles only after this piece fits its assigned color and pose.
+            placement = explainPlacement(measured.poses[active]!, measured.bodies[active]!.color, active);
             step = { action: command(measured.selector), cursor, mode: 'cycle', poses: measured.poses, expected_after: null };
           } else if (next?.kind === 'move') {
             const poses = [...measured.poses];
@@ -446,15 +465,28 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       const focusColor = colorName(model.focus_color, observation.palette ?? []);
       return { status: 'proposed', kind: verifyMarkerPlacementId, actions,
         steps: steps.map((leg, index) => {
+          const before = leg.poses, projected = leg.expected_after;
+          const otherProjections = active !== null && leg.mode === 'move' && placement && !colorSource
+            && !leg.materialContact && choiceComparisons[index]?.routeCommands !== undefined
+            && before && projected && before.length === projected.length && before.length === measured.bodies.length
+            ? before.flatMap((point, i) => i === active ? [] : [{ before: point, projected: projected[i]! }])
+            : undefined;
           const explanation = { ...explainMarkerStep(leg, active, placement, colorSource, measured.selector === leg.action.action_ref, focusColor, evidence),
-            choice: markerChoiceRationale({ mode: leg.mode, command: leg.action.action_ref, active, cursor: leg.cursor,
+            boardFocus: markerBoardFocus(rows),
+            choice: markerPlacementChoice({ mode: leg.mode, command: leg.action.action_ref, active, cursor: leg.cursor,
               knownSelector: measured.selector === leg.action.action_ref, complete: measured.complete, acquisitionProjection: leg.acquisition_focus_projection,
               oppositeUnmeasured: !!leg.oppositeUnmeasured, contact: leg.materialContact ? { expected: leg.materialContact.expected, color: leg.materialContact.region.color, box: leg.materialContact.region.box } : undefined,
               source: colorSource, placement: placement ? { pose: placement.pose, markers: placement.markers, ink: placement.assignment.ink } : undefined,
               from: active === null ? undefined : leg.poses?.[active] ?? leg.cursor, next: active === null ? undefined : leg.expected_after?.[active],
               acquiredControls: [...measured.motion], unmeasured: keys.filter(key => !measured.motion.has(key) && key !== measured.selector
                 && !measured.tried.has(JSON.stringify([key, leg.cursor]))), assignment: placement?.assignment, acquisitionCandidates: leg.acquisitionCandidates,
-              ...choiceComparisons[index] }, evidence) };
+              ...choiceComparisons[index] }, { highlightInk: model.focus_color,
+              pieceInk: active === null ? null : measured.bodies[active]!.color,
+              ...(leg.unobserved_support_pixels === undefined ? {} : { unobservedSupportPixels: leg.unobserved_support_pixels }),
+              ...(otherProjections?.length ? { otherProjections } : {}),
+              ...(leg.excludedProbes?.length ? { excludedProbes: leg.excludedProbes } : {}),
+              ...(leg.acquisition_focus_projection ? { backgroundInk: model.background,
+                acquisitionOffsets: measured.samples.map(sample => constellationMinus(sample.focus, measured.samples[0]!.focus)) } : {}) }, evidence) };
           const compared = comparisons[index];
           return { ...leg, ...(placement ? { markerAssignment: placement.assignment } : {}), resolutionExplanation: compared ? { ...explanation, why: `${explanation.why} ${compared.why}`,
             ...(compared.alternatives.length ? { alternatives: compared.alternatives } : {}) } : explanation };
@@ -517,9 +549,9 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
         const local = index > 0 && stopMemory?.epoch === before.level_epoch ? stopMemory : proposal.stopMemory;
         const step = proposal.stopSteps[index]!;
         stopMemory = observeStopPlacement(local, step, second, after.observation_ref);
-        const comparison = stopMemory.scene === step.expected
+        const comparison = (stopMemory.scene === step.expected
           ? observeStopSelection(local.scene, step.expected, second, frames) ?? observeStopShapeContact(local.scene, step, second, frames)
-          : undefined;
+          : undefined) ?? markerReturnComparison(first, second, frames);
         return { events: [], ...(stopMemory.layout.contactReturns !== local.layout.contactReturns
           ? { reviewEvidence: 'The return identifies which source supplied the color, while the contour matches the projection.' } : {}),
           ...(comparison ? { resolutionAnimation: comparison } : {}), ...proof };
@@ -542,7 +574,8 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       measured.events = [];
       snapshot = measured.state();
       count = proposal.count + index + 1;
-      return { events: [], ...(fit ? { resolutionAnimation: fit } : {}), ...proof };
+      const comparison = fit ?? markerReturnComparison(first, second, frames);
+      return { events: [], ...(comparison ? { resolutionAnimation: comparison } : {}), ...proof };
     },
     state: () => ({ snapshot, count, dismissedContacts, ...(stopMemory ? { stopMemory } : {}) }),
     restore(value) {

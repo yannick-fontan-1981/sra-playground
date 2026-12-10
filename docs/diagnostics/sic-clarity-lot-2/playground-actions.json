@@ -1,0 +1,1854 @@
+{
+  "schema": "sic.lot2.playground-actions.v1",
+  "preparedFromHead": "3d054e2ff4a8cf059086e526cb745acca6521e77",
+  "numbering": "Action number is global to the continuous L1 session; localAction is only a cross-check within its level.",
+  "uiSourceFiles": [
+    "src/main.ts",
+    "src/sic/panel.ts"
+  ],
+  "browserValidated": false,
+  "games": [
+    {
+      "game": "R11L",
+      "actions": [
+        {
+          "sequence": 1,
+          "level": 1,
+          "localAction": 1
+        },
+        {
+          "sequence": 2,
+          "level": 1,
+          "localAction": 2
+        },
+        {
+          "sequence": 3,
+          "level": 1,
+          "localAction": 3
+        },
+        {
+          "sequence": 42,
+          "level": 4,
+          "localAction": 7
+        },
+        {
+          "sequence": 43,
+          "level": 4,
+          "localAction": 8
+        },
+        {
+          "sequence": 44,
+          "level": 4,
+          "localAction": 9
+        },
+        {
+          "sequence": 52,
+          "level": 4,
+          "localAction": 17
+        },
+        {
+          "sequence": 53,
+          "level": 5,
+          "localAction": 1
+        },
+        {
+          "sequence": 97,
+          "level": 6,
+          "localAction": 26
+        }
+      ],
+      "purpose": "L1 A1–3 : geste sur le marqueur, sélection, puis effet lié. L4 A42–44 : refus, nouvelle sélection et déplacement suivant. A52 conserve la réserve sur le centre final ; A53 et A97 montrent les acquisitions de couleur et contacts."
+    },
+    {
+      "game": "UPST",
+      "actions": [
+        {
+          "sequence": 28,
+          "level": 3,
+          "localAction": 5
+        },
+        {
+          "sequence": 38,
+          "level": 4,
+          "localAction": 4
+        },
+        {
+          "sequence": 39,
+          "level": 4,
+          "localAction": 5
+        },
+        {
+          "sequence": 40,
+          "level": 4,
+          "localAction": 6
+        },
+        {
+          "sequence": 50,
+          "level": 5,
+          "localAction": 9
+        },
+        {
+          "sequence": 62,
+          "level": 6,
+          "localAction": 7
+        },
+        {
+          "sequence": 72,
+          "level": 6,
+          "localAction": 17
+        }
+      ],
+      "purpose": "A28 : accessibilité nouvellement créée, sans annoncer une rencontre immédiate. A38–39 : pièces de même taille, pas une pièce plus petite. A40 : avancer le temps sans couper la route. A50/A62 : tailles égales mais passages encore à préparer ; A72 : rencontre finale."
+    },
+    {
+      "game": "CATR",
+      "actions": [
+        {
+          "sequence": 33,
+          "level": 2,
+          "localAction": 1
+        },
+        {
+          "sequence": 35,
+          "level": 2,
+          "localAction": 3
+        },
+        {
+          "sequence": 43,
+          "level": 4,
+          "localAction": 2
+        },
+        {
+          "sequence": 44,
+          "level": 4,
+          "localAction": 3
+        },
+        {
+          "sequence": 45,
+          "level": 4,
+          "localAction": 4
+        },
+        {
+          "sequence": 46,
+          "level": 4,
+          "localAction": 5
+        },
+        {
+          "sequence": 49,
+          "level": 5,
+          "localAction": 2
+        },
+        {
+          "sequence": 50,
+          "level": 5,
+          "localAction": 3
+        },
+        {
+          "sequence": 52,
+          "level": 5,
+          "localAction": 5
+        },
+        {
+          "sequence": 53,
+          "level": 5,
+          "localAction": 6
+        },
+        {
+          "sequence": 54,
+          "level": 5,
+          "localAction": 7
+        },
+        {
+          "sequence": 55,
+          "level": 5,
+          "localAction": 8
+        },
+        {
+          "sequence": 71,
+          "level": 5,
+          "localAction": 24
+        },
+        {
+          "sequence": 74,
+          "level": 5,
+          "localAction": 27
+        },
+        {
+          "sequence": 105,
+          "level": 5,
+          "localAction": 58
+        },
+        {
+          "sequence": 106,
+          "level": 5,
+          "localAction": 59
+        },
+        {
+          "sequence": 111,
+          "level": 5,
+          "localAction": 64
+        },
+        {
+          "sequence": 113,
+          "level": 5,
+          "localAction": 66
+        },
+        {
+          "sequence": 114,
+          "level": 6,
+          "localAction": 1
+        },
+        {
+          "sequence": 121,
+          "level": 6,
+          "localAction": 8
+        }
+      ],
+      "purpose": "A33 et A35 montrent le sens des commandes du panneau. À A44–46 puis A49–50, comparer les cadres connus avant chaque clic avec la découverte du cadre suivant. A52–55 et A74 montrent l’absence de progression même quand tous les cadres connus sont occupés. A105–106 demandent encore un lien avec la reprise. À A111, le bleu et l’orange s’écartent sans permuter. A121 montre la fin."
+    },
+    {
+      "game": "AR25",
+      "actions": [
+        {
+          "sequence": 19,
+          "level": 2,
+          "localAction": 2
+        },
+        {
+          "sequence": 33,
+          "level": 3,
+          "localAction": 5
+        },
+        {
+          "sequence": 79,
+          "level": 4,
+          "localAction": 11
+        },
+        {
+          "sequence": 132,
+          "level": 6,
+          "localAction": 14
+        },
+        {
+          "sequence": 133,
+          "level": 6,
+          "localAction": 15
+        },
+        {
+          "sequence": 209,
+          "level": 8,
+          "localAction": 1
+        },
+        {
+          "sequence": 210,
+          "level": 8,
+          "localAction": 2
+        },
+        {
+          "sequence": 225,
+          "level": 8,
+          "localAction": 17
+        },
+        {
+          "sequence": 226,
+          "level": 8,
+          "localAction": 18
+        },
+        {
+          "sequence": 255,
+          "level": 8,
+          "localAction": 47
+        }
+      ],
+      "purpose": "A225→226 : après Espace, le marqueur est en (41, 41) au lieu de (23, 23). Le déplacement vers la gauche vise donc (38, 41). Le retour générique perd la pièce concernée."
+    },
+    {
+      "game": "BP35",
+      "actions": [
+        {
+          "sequence": 5,
+          "level": 1,
+          "localAction": 5
+        },
+        {
+          "sequence": 65,
+          "level": 3,
+          "localAction": 2
+        },
+        {
+          "sequence": 100,
+          "level": 4,
+          "localAction": 3
+        },
+        {
+          "sequence": 156,
+          "level": 6,
+          "localAction": 8
+        },
+        {
+          "sequence": 184,
+          "level": 6,
+          "localAction": 36
+        },
+        {
+          "sequence": 197,
+          "level": 7,
+          "localAction": 7
+        },
+        {
+          "sequence": 237,
+          "level": 8,
+          "localAction": 1
+        },
+        {
+          "sequence": 242,
+          "level": 8,
+          "localAction": 6
+        },
+        {
+          "sequence": 274,
+          "level": 8,
+          "localAction": 38
+        },
+        {
+          "sequence": 288,
+          "level": 9,
+          "localAction": 1
+        },
+        {
+          "sequence": 395,
+          "level": 9,
+          "localAction": 108
+        },
+        {
+          "sequence": 397,
+          "level": 9,
+          "localAction": 110
+        }
+      ],
+      "purpose": "A237 : le témoin de propagation réfute l’inversion. A288–395 : portée du témoin conservé pendant le niveau. A242 : origine de caméra 55→65 ; ne pas prendre une coordonnée locale pour une position du monde."
+    },
+    {
+      "game": "CATL",
+      "actions": [
+        {
+          "sequence": 1,
+          "level": 1,
+          "localAction": 1
+        },
+        {
+          "sequence": 8,
+          "level": 1,
+          "localAction": 8
+        },
+        {
+          "sequence": 17,
+          "level": 3,
+          "localAction": 1
+        },
+        {
+          "sequence": 24,
+          "level": 3,
+          "localAction": 8
+        },
+        {
+          "sequence": 39,
+          "level": 5,
+          "localAction": 7
+        },
+        {
+          "sequence": 41,
+          "level": 6,
+          "localAction": 1
+        },
+        {
+          "sequence": 48,
+          "level": 6,
+          "localAction": 8
+        }
+      ],
+      "purpose": "A39 : le motif rouge–jaune–rouge rompt la continuité. Deux règles compatibles désignent le repère orange (57, 53). Vérifier le septième repère, sans prétendre voir la séquence suivante."
+    },
+    {
+      "game": "CGWL",
+      "actions": [
+        {
+          "sequence": 31,
+          "level": 2,
+          "localAction": 16
+        },
+        {
+          "sequence": 58,
+          "level": 4,
+          "localAction": 12
+        },
+        {
+          "sequence": 64,
+          "level": 4,
+          "localAction": 18
+        },
+        {
+          "sequence": 76,
+          "level": 5,
+          "localAction": 12
+        },
+        {
+          "sequence": 77,
+          "level": 5,
+          "localAction": 13
+        },
+        {
+          "sequence": 93,
+          "level": 5,
+          "localAction": 29
+        },
+        {
+          "sequence": 94,
+          "level": 5,
+          "localAction": 30
+        },
+        {
+          "sequence": 105,
+          "level": 5,
+          "localAction": 41
+        },
+        {
+          "sequence": 106,
+          "level": 5,
+          "localAction": 42
+        },
+        {
+          "sequence": 113,
+          "level": 5,
+          "localAction": 49
+        },
+        {
+          "sequence": 125,
+          "level": 5,
+          "localAction": 61
+        },
+        {
+          "sequence": 128,
+          "level": 6,
+          "localAction": 3
+        },
+        {
+          "sequence": 129,
+          "level": 6,
+          "localAction": 4
+        },
+        {
+          "sequence": 147,
+          "level": 6,
+          "localAction": 22
+        },
+        {
+          "sequence": 155,
+          "level": 6,
+          "localAction": 30
+        },
+        {
+          "sequence": 167,
+          "level": 6,
+          "localAction": 42
+        }
+      ],
+      "purpose": "A76→77 et A93→94 : la paire refusée doit être lisible. A105/A113/A128/A129/A147/A155 : garder les partenaires protégés dans le cadre. A125/A167 : vérifier l’animation de fin conservée."
+    },
+    {
+      "game": "COLM",
+      "actions": [
+        {
+          "sequence": 1,
+          "level": 1,
+          "localAction": 1
+        },
+        {
+          "sequence": 7,
+          "level": 1,
+          "localAction": 7
+        },
+        {
+          "sequence": 9,
+          "level": 1,
+          "localAction": 9
+        },
+        {
+          "sequence": 18,
+          "level": 2,
+          "localAction": 1
+        },
+        {
+          "sequence": 20,
+          "level": 2,
+          "localAction": 3
+        },
+        {
+          "sequence": 21,
+          "level": 2,
+          "localAction": 4
+        },
+        {
+          "sequence": 27,
+          "level": 2,
+          "localAction": 10
+        },
+        {
+          "sequence": 42,
+          "level": 3,
+          "localAction": 8
+        },
+        {
+          "sequence": 43,
+          "level": 3,
+          "localAction": 9
+        },
+        {
+          "sequence": 73,
+          "level": 4,
+          "localAction": 19
+        },
+        {
+          "sequence": 103,
+          "level": 6,
+          "localAction": 16
+        }
+      ],
+      "purpose": "A27 : aucun effacement annoncé lorsqu’il n’est pas prévu. A38–43 : réfutations et reprise. A73 : compléter le groupe déjà à sa destination. A103 : distinguer l’animation et le niveau suivant."
+    },
+    {
+      "game": "COMB",
+      "actions": [
+        {
+          "sequence": 9,
+          "level": 2,
+          "localAction": 1
+        },
+        {
+          "sequence": 90,
+          "level": 6,
+          "localAction": 26
+        }
+      ],
+      "purpose": "A9 : début du plan après exploration. A90 : comparaison finale et animation. Le focus du plateau de décision est élargi ; les images de retour conservées ne sont pas prétendues modifiées."
+    },
+    {
+      "game": "CONN",
+      "actions": [
+        {
+          "sequence": 42,
+          "level": 3,
+          "localAction": 8
+        },
+        {
+          "sequence": 44,
+          "level": 3,
+          "localAction": 10
+        },
+        {
+          "sequence": 66,
+          "level": 6,
+          "localAction": 9
+        }
+      ],
+      "purpose": "A44 : trois coups gagnent. La recherche depuis le centre examine la colonne 3 avant 2 et 6. Chercher la diagonale jaune dans l’animation ; « SIC completed level 3 » ne la décrit pas."
+    },
+    {
+      "game": "CWSE",
+      "actions": [
+        {
+          "sequence": 8,
+          "level": 2,
+          "localAction": 4
+        },
+        {
+          "sequence": 13,
+          "level": 3,
+          "localAction": 4
+        },
+        {
+          "sequence": 39,
+          "level": 3,
+          "localAction": 30
+        },
+        {
+          "sequence": 40,
+          "level": 3,
+          "localAction": 31
+        },
+        {
+          "sequence": 41,
+          "level": 3,
+          "localAction": 32
+        },
+        {
+          "sequence": 42,
+          "level": 3,
+          "localAction": 33
+        },
+        {
+          "sequence": 58,
+          "level": 4,
+          "localAction": 9
+        },
+        {
+          "sequence": 64,
+          "level": 4,
+          "localAction": 15
+        },
+        {
+          "sequence": 73,
+          "level": 4,
+          "localAction": 24
+        },
+        {
+          "sequence": 93,
+          "level": 5,
+          "localAction": 13
+        },
+        {
+          "sequence": 123,
+          "level": 6,
+          "localAction": 7
+        },
+        {
+          "sequence": 132,
+          "level": 6,
+          "localAction": 16
+        },
+        {
+          "sequence": 195,
+          "level": 6,
+          "localAction": 79
+        }
+      ],
+      "purpose": "A39–42 : quantités de récepteurs effectivement visées. A13/A123 : géométrie diagonale encore commune. A58/A73/A132 : la continuation simulée peut réussir sans le geste actuel ; ne pas le présenter comme indispensable."
+    },
+    {
+      "game": "DNOI",
+      "actions": [
+        {
+          "sequence": 1,
+          "level": 1,
+          "localAction": 1
+        },
+        {
+          "sequence": 12,
+          "level": 3,
+          "localAction": 3
+        },
+        {
+          "sequence": 14,
+          "level": 3,
+          "localAction": 5
+        },
+        {
+          "sequence": 17,
+          "level": 3,
+          "localAction": 8
+        },
+        {
+          "sequence": 23,
+          "level": 4,
+          "localAction": 6
+        },
+        {
+          "sequence": 24,
+          "level": 4,
+          "localAction": 7
+        },
+        {
+          "sequence": 42,
+          "level": 5,
+          "localAction": 13
+        },
+        {
+          "sequence": 48,
+          "level": 6,
+          "localAction": 1
+        },
+        {
+          "sequence": 59,
+          "level": 6,
+          "localAction": 12
+        }
+      ],
+      "purpose": "A42 et A59 : transformations de couleurs différentes ; ne pas généraliser une réécriture précédente à toute paire. Le candidat de producteur commun est isolé et n’est pas crédité à la note native."
+    },
+    {
+      "game": "LOGI",
+      "actions": [
+        {
+          "sequence": 19,
+          "level": 5,
+          "localAction": 3
+        },
+        {
+          "sequence": 20,
+          "level": 5,
+          "localAction": 4
+        },
+        {
+          "sequence": 21,
+          "level": 5,
+          "localAction": 5
+        },
+        {
+          "sequence": 27,
+          "level": 6,
+          "localAction": 6
+        },
+        {
+          "sequence": 28,
+          "level": 6,
+          "localAction": 7
+        },
+        {
+          "sequence": 29,
+          "level": 6,
+          "localAction": 8
+        },
+        {
+          "sequence": 30,
+          "level": 6,
+          "localAction": 9
+        }
+      ],
+      "purpose": "A19–21 : révision des hypothèses. A29→30 : la cible semble atteinte mais reste grise ; les hypothèses passent de quatre à deux avant la décision suivante."
+    },
+    {
+      "game": "M0R0",
+      "actions": [
+        {
+          "sequence": 3,
+          "level": 1,
+          "localAction": 3
+        },
+        {
+          "sequence": 5,
+          "level": 1,
+          "localAction": 5
+        },
+        {
+          "sequence": 19,
+          "level": 1,
+          "localAction": 19
+        },
+        {
+          "sequence": 47,
+          "level": 3,
+          "localAction": 1
+        },
+        {
+          "sequence": 73,
+          "level": 3,
+          "localAction": 27
+        },
+        {
+          "sequence": 105,
+          "level": 4,
+          "localAction": 2
+        },
+        {
+          "sequence": 111,
+          "level": 4,
+          "localAction": 8
+        },
+        {
+          "sequence": 120,
+          "level": 5,
+          "localAction": 6
+        },
+        {
+          "sequence": 125,
+          "level": 5,
+          "localAction": 11
+        },
+        {
+          "sequence": 181,
+          "level": 6,
+          "localAction": 18
+        },
+        {
+          "sequence": 198,
+          "level": 6,
+          "localAction": 35
+        },
+        {
+          "sequence": 210,
+          "level": 6,
+          "localAction": 47
+        }
+      ],
+      "purpose": "A3 : identité de motif (20→15 et 40→45). A181 : obstacle, pas plaque. A198 : l’ouverture est utilisée plus tard et ne doit pas être masquée par le seul maintien courant. Candidat commun isolé."
+    },
+    {
+      "game": "MEMO",
+      "actions": [
+        {
+          "sequence": 6,
+          "level": 1,
+          "localAction": 6
+        },
+        {
+          "sequence": 7,
+          "level": 1,
+          "localAction": 7
+        },
+        {
+          "sequence": 32,
+          "level": 4,
+          "localAction": 2
+        },
+        {
+          "sequence": 33,
+          "level": 4,
+          "localAction": 3
+        },
+        {
+          "sequence": 41,
+          "level": 5,
+          "localAction": 1
+        },
+        {
+          "sequence": 42,
+          "level": 5,
+          "localAction": 2
+        },
+        {
+          "sequence": 43,
+          "level": 5,
+          "localAction": 3
+        },
+        {
+          "sequence": 60,
+          "level": 6,
+          "localAction": 10
+        }
+      ],
+      "purpose": "A6→7, A32→33 et A41–43 : acquisition puis réutilisation des règles. Le Check doit distinguer la bande de progression de l’indicateur de niveau. Observed doit nommer la règle apprise."
+    },
+    {
+      "game": "RE86",
+      "actions": [
+        {
+          "sequence": 5,
+          "level": 1,
+          "localAction": 5
+        },
+        {
+          "sequence": 6,
+          "level": 1,
+          "localAction": 6
+        },
+        {
+          "sequence": 7,
+          "level": 1,
+          "localAction": 7
+        },
+        {
+          "sequence": 8,
+          "level": 1,
+          "localAction": 8
+        },
+        {
+          "sequence": 20,
+          "level": 1,
+          "localAction": 20
+        },
+        {
+          "sequence": 25,
+          "level": 1,
+          "localAction": 25
+        },
+        {
+          "sequence": 26,
+          "level": 1,
+          "localAction": 26
+        },
+        {
+          "sequence": 33,
+          "level": 2,
+          "localAction": 7
+        },
+        {
+          "sequence": 51,
+          "level": 2,
+          "localAction": 25
+        },
+        {
+          "sequence": 79,
+          "level": 3,
+          "localAction": 6
+        },
+        {
+          "sequence": 82,
+          "level": 3,
+          "localAction": 9
+        },
+        {
+          "sequence": 140,
+          "level": 4,
+          "localAction": 6
+        },
+        {
+          "sequence": 143,
+          "level": 4,
+          "localAction": 9
+        },
+        {
+          "sequence": 154,
+          "level": 4,
+          "localAction": 20
+        },
+        {
+          "sequence": 155,
+          "level": 4,
+          "localAction": 21
+        },
+        {
+          "sequence": 163,
+          "level": 4,
+          "localAction": 29
+        },
+        {
+          "sequence": 164,
+          "level": 4,
+          "localAction": 30
+        },
+        {
+          "sequence": 179,
+          "level": 4,
+          "localAction": 45
+        },
+        {
+          "sequence": 180,
+          "level": 4,
+          "localAction": 46
+        },
+        {
+          "sequence": 186,
+          "level": 4,
+          "localAction": 52
+        },
+        {
+          "sequence": 191,
+          "level": 5,
+          "localAction": 5
+        },
+        {
+          "sequence": 192,
+          "level": 5,
+          "localAction": 6
+        },
+        {
+          "sequence": 201,
+          "level": 5,
+          "localAction": 15
+        },
+        {
+          "sequence": 214,
+          "level": 5,
+          "localAction": 28
+        },
+        {
+          "sequence": 215,
+          "level": 5,
+          "localAction": 29
+        },
+        {
+          "sequence": 238,
+          "level": 5,
+          "localAction": 52
+        },
+        {
+          "sequence": 262,
+          "level": 5,
+          "localAction": 76
+        },
+        {
+          "sequence": 263,
+          "level": 6,
+          "localAction": 1
+        },
+        {
+          "sequence": 266,
+          "level": 6,
+          "localAction": 4
+        },
+        {
+          "sequence": 288,
+          "level": 6,
+          "localAction": 26
+        },
+        {
+          "sequence": 387,
+          "level": 7,
+          "localAction": 79
+        },
+        {
+          "sequence": 407,
+          "level": 8,
+          "localAction": 1
+        },
+        {
+          "sequence": 411,
+          "level": 8,
+          "localAction": 5
+        },
+        {
+          "sequence": 412,
+          "level": 8,
+          "localAction": 6
+        },
+        {
+          "sequence": 419,
+          "level": 8,
+          "localAction": 13
+        },
+        {
+          "sequence": 420,
+          "level": 8,
+          "localAction": 14
+        },
+        {
+          "sequence": 430,
+          "level": 8,
+          "localAction": 24
+        },
+        {
+          "sequence": 448,
+          "level": 8,
+          "localAction": 42
+        },
+        {
+          "sequence": 449,
+          "level": 8,
+          "localAction": 43
+        },
+        {
+          "sequence": 450,
+          "level": 8,
+          "localAction": 44
+        },
+        {
+          "sequence": 451,
+          "level": 8,
+          "localAction": 45
+        },
+        {
+          "sequence": 452,
+          "level": 8,
+          "localAction": 46
+        },
+        {
+          "sequence": 458,
+          "level": 8,
+          "localAction": 52
+        },
+        {
+          "sequence": 459,
+          "level": 8,
+          "localAction": 53
+        },
+        {
+          "sequence": 460,
+          "level": 8,
+          "localAction": 54
+        },
+        {
+          "sequence": 461,
+          "level": 8,
+          "localAction": 55
+        },
+        {
+          "sequence": 462,
+          "level": 8,
+          "localAction": 56
+        },
+        {
+          "sequence": 463,
+          "level": 8,
+          "localAction": 57
+        },
+        {
+          "sequence": 464,
+          "level": 8,
+          "localAction": 58
+        },
+        {
+          "sequence": 465,
+          "level": 8,
+          "localAction": 59
+        },
+        {
+          "sequence": 466,
+          "level": 8,
+          "localAction": 60
+        },
+        {
+          "sequence": 489,
+          "level": 8,
+          "localAction": 83
+        },
+        {
+          "sequence": 490,
+          "level": 8,
+          "localAction": 84
+        },
+        {
+          "sequence": 494,
+          "level": 8,
+          "localAction": 88
+        },
+        {
+          "sequence": 495,
+          "level": 8,
+          "localAction": 89
+        },
+        {
+          "sequence": 496,
+          "level": 8,
+          "localAction": 90
+        },
+        {
+          "sequence": 533,
+          "level": 8,
+          "localAction": 127
+        },
+        {
+          "sequence": 560,
+          "level": 8,
+          "localAction": 154
+        },
+        {
+          "sequence": 561,
+          "level": 8,
+          "localAction": 155
+        }
+      ],
+      "purpose": "A5 montre l’ultime commande non mesurée. À A33, regarder la case qui exclut Left. A79 et A82 montrent deux exclusions distinctes. A155–163 et A201 distinguent approche et arrivée. À A186 et A262, le niveau suivant est déjà affiché, consulter la dernière image de l’animation. Comparer A266 à A411–412. Le changement de taille prépare le contact magenta de A430. À A419, on voit du vert avant le cyan de A420. A448–452 préparent le passage A458–466. A494–496 préparent le jaune. À A533, vérifier la largeur de quatre pixels. A560–561 distinguent dernier mouvement et couverture."
+    },
+    {
+      "game": "RECR",
+      "actions": [
+        {
+          "sequence": 1,
+          "level": 1,
+          "localAction": 1
+        },
+        {
+          "sequence": 2,
+          "level": 1,
+          "localAction": 2
+        },
+        {
+          "sequence": 3,
+          "level": 1,
+          "localAction": 3
+        },
+        {
+          "sequence": 4,
+          "level": 2,
+          "localAction": 1
+        },
+        {
+          "sequence": 5,
+          "level": 2,
+          "localAction": 2
+        },
+        {
+          "sequence": 10,
+          "level": 2,
+          "localAction": 7
+        },
+        {
+          "sequence": 24,
+          "level": 2,
+          "localAction": 21
+        },
+        {
+          "sequence": 34,
+          "level": 3,
+          "localAction": 2
+        },
+        {
+          "sequence": 56,
+          "level": 3,
+          "localAction": 24
+        },
+        {
+          "sequence": 63,
+          "level": 3,
+          "localAction": 31
+        },
+        {
+          "sequence": 67,
+          "level": 4,
+          "localAction": 4
+        },
+        {
+          "sequence": 72,
+          "level": 4,
+          "localAction": 9
+        },
+        {
+          "sequence": 73,
+          "level": 4,
+          "localAction": 10
+        },
+        {
+          "sequence": 74,
+          "level": 4,
+          "localAction": 11
+        },
+        {
+          "sequence": 75,
+          "level": 5,
+          "localAction": 1
+        },
+        {
+          "sequence": 81,
+          "level": 5,
+          "localAction": 7
+        },
+        {
+          "sequence": 86,
+          "level": 5,
+          "localAction": 12
+        },
+        {
+          "sequence": 90,
+          "level": 6,
+          "localAction": 1
+        },
+        {
+          "sequence": 116,
+          "level": 6,
+          "localAction": 27
+        },
+        {
+          "sequence": 134,
+          "level": 6,
+          "localAction": 45
+        }
+      ],
+      "purpose": "A24/A34 et A90/A116 : préparer une absence puis le réapprovisionnement. A63/A67/A81 : conserver tous les objets ordonnés, y compris les occurrences répétées. A134 : retour final."
+    },
+    {
+      "game": "SELE",
+      "actions": [
+        {
+          "sequence": 14,
+          "level": 1,
+          "localAction": 14
+        },
+        {
+          "sequence": 44,
+          "level": 2,
+          "localAction": 8
+        },
+        {
+          "sequence": 45,
+          "level": 2,
+          "localAction": 9
+        },
+        {
+          "sequence": 46,
+          "level": 2,
+          "localAction": 10
+        },
+        {
+          "sequence": 49,
+          "level": 3,
+          "localAction": 2
+        },
+        {
+          "sequence": 50,
+          "level": 3,
+          "localAction": 3
+        },
+        {
+          "sequence": 74,
+          "level": 4,
+          "localAction": 4
+        },
+        {
+          "sequence": 77,
+          "level": 4,
+          "localAction": 7
+        },
+        {
+          "sequence": 79,
+          "level": 4,
+          "localAction": 9
+        },
+        {
+          "sequence": 82,
+          "level": 4,
+          "localAction": 12
+        },
+        {
+          "sequence": 117,
+          "level": 6,
+          "localAction": 21
+        }
+      ],
+      "purpose": "A44 : sélection réciproque entre relais. A45–46 : orientation du relais courant encore à mesurer. A49–50 : rattacher l’essai antérieur réellement acquis. A74/A77/A79 : Check sur le relais nouvellement choisi. A82 : deux segments observés sur quatre prédits, réserve conservée."
+    },
+    {
+      "game": "SEQN",
+      "actions": [
+        {
+          "sequence": 5,
+          "level": 2,
+          "localAction": 1
+        },
+        {
+          "sequence": 8,
+          "level": 2,
+          "localAction": 4
+        },
+        {
+          "sequence": 21,
+          "level": 4,
+          "localAction": 3
+        },
+        {
+          "sequence": 22,
+          "level": 4,
+          "localAction": 4
+        },
+        {
+          "sequence": 23,
+          "level": 4,
+          "localAction": 5
+        },
+        {
+          "sequence": 29,
+          "level": 5,
+          "localAction": 2
+        },
+        {
+          "sequence": 30,
+          "level": 5,
+          "localAction": 3
+        },
+        {
+          "sequence": 31,
+          "level": 5,
+          "localAction": 4
+        },
+        {
+          "sequence": 42,
+          "level": 6,
+          "localAction": 5
+        },
+        {
+          "sequence": 46,
+          "level": 6,
+          "localAction": 9
+        }
+      ],
+      "purpose": "A21–23 et A29–31 : la commande peut réinitialiser une autre ligne avant la suite. A22 : [0,3,1]→[1,4,0] ; A30 : la première ligne est réinitialisée. Les crops doivent montrer toutes les lignes, pas seulement la tuile actionnée."
+    },
+    {
+      "game": "SK48",
+      "actions": [
+        {
+          "sequence": 1,
+          "level": 1,
+          "localAction": 1
+        },
+        {
+          "sequence": 4,
+          "level": 1,
+          "localAction": 4
+        },
+        {
+          "sequence": 5,
+          "level": 1,
+          "localAction": 5
+        },
+        {
+          "sequence": 11,
+          "level": 1,
+          "localAction": 11
+        },
+        {
+          "sequence": 12,
+          "level": 1,
+          "localAction": 12
+        },
+        {
+          "sequence": 13,
+          "level": 1,
+          "localAction": 13
+        },
+        {
+          "sequence": 19,
+          "level": 1,
+          "localAction": 19
+        },
+        {
+          "sequence": 43,
+          "level": 2,
+          "localAction": 24
+        },
+        {
+          "sequence": 52,
+          "level": 2,
+          "localAction": 33
+        },
+        {
+          "sequence": 58,
+          "level": 2,
+          "localAction": 39
+        },
+        {
+          "sequence": 91,
+          "level": 3,
+          "localAction": 33
+        },
+        {
+          "sequence": 92,
+          "level": 4,
+          "localAction": 1
+        },
+        {
+          "sequence": 93,
+          "level": 4,
+          "localAction": 2
+        },
+        {
+          "sequence": 94,
+          "level": 4,
+          "localAction": 3
+        },
+        {
+          "sequence": 95,
+          "level": 4,
+          "localAction": 4
+        },
+        {
+          "sequence": 96,
+          "level": 4,
+          "localAction": 5
+        },
+        {
+          "sequence": 97,
+          "level": 4,
+          "localAction": 6
+        },
+        {
+          "sequence": 98,
+          "level": 4,
+          "localAction": 7
+        },
+        {
+          "sequence": 102,
+          "level": 4,
+          "localAction": 11
+        },
+        {
+          "sequence": 105,
+          "level": 4,
+          "localAction": 14
+        },
+        {
+          "sequence": 120,
+          "level": 4,
+          "localAction": 29
+        },
+        {
+          "sequence": 124,
+          "level": 4,
+          "localAction": 33
+        },
+        {
+          "sequence": 125,
+          "level": 5,
+          "localAction": 1
+        },
+        {
+          "sequence": 157,
+          "level": 5,
+          "localAction": 33
+        },
+        {
+          "sequence": 158,
+          "level": 6,
+          "localAction": 1
+        },
+        {
+          "sequence": 159,
+          "level": 6,
+          "localAction": 2
+        },
+        {
+          "sequence": 161,
+          "level": 6,
+          "localAction": 4
+        },
+        {
+          "sequence": 162,
+          "level": 6,
+          "localAction": 5
+        },
+        {
+          "sequence": 172,
+          "level": 6,
+          "localAction": 15
+        },
+        {
+          "sequence": 213,
+          "level": 6,
+          "localAction": 56
+        },
+        {
+          "sequence": 226,
+          "level": 6,
+          "localAction": 69
+        },
+        {
+          "sequence": 249,
+          "level": 7,
+          "localAction": 23
+        },
+        {
+          "sequence": 255,
+          "level": 7,
+          "localAction": 29
+        },
+        {
+          "sequence": 261,
+          "level": 7,
+          "localAction": 35
+        },
+        {
+          "sequence": 262,
+          "level": 7,
+          "localAction": 36
+        },
+        {
+          "sequence": 290,
+          "level": 7,
+          "localAction": 64
+        },
+        {
+          "sequence": 306,
+          "level": 7,
+          "localAction": 80
+        },
+        {
+          "sequence": 307,
+          "level": 8,
+          "localAction": 1
+        },
+        {
+          "sequence": 311,
+          "level": 8,
+          "localAction": 5
+        },
+        {
+          "sequence": 312,
+          "level": 8,
+          "localAction": 6
+        },
+        {
+          "sequence": 313,
+          "level": 8,
+          "localAction": 7
+        },
+        {
+          "sequence": 322,
+          "level": 8,
+          "localAction": 16
+        },
+        {
+          "sequence": 327,
+          "level": 8,
+          "localAction": 21
+        },
+        {
+          "sequence": 343,
+          "level": 8,
+          "localAction": 37
+        },
+        {
+          "sequence": 348,
+          "level": 8,
+          "localAction": 42
+        }
+      ],
+      "purpose": "A12→13 : les trois pièces se déplacent ensemble. A43 : distinguer geste, futur contact et simulation sans commande. A92–98 : témoins d’autres niveaux, deux essais différents. A124 : guides de réception. A255 : support mobile, pièce fixe. A261→262 : la pointe rentre sans les cubes. A307 et A348 : deux supports, puis deux ordres. A172, A213, A249, A290, A327 et A343 : voir le retrait prévu après l’extension. A261 prépare un retrait sur un autre support. A102 et A120 : vérifier que les pièces restent en place. A105 : la bleue change de ligne. A162 : déplacer le support vers la droite, puis préparer son allongement."
+    },
+    {
+      "game": "SNAR",
+      "actions": [
+        {
+          "sequence": 6,
+          "level": 1,
+          "localAction": 6
+        },
+        {
+          "sequence": 7,
+          "level": 1,
+          "localAction": 7
+        },
+        {
+          "sequence": 8,
+          "level": 1,
+          "localAction": 8
+        },
+        {
+          "sequence": 9,
+          "level": 1,
+          "localAction": 9
+        },
+        {
+          "sequence": 10,
+          "level": 1,
+          "localAction": 10
+        },
+        {
+          "sequence": 11,
+          "level": 1,
+          "localAction": 11
+        },
+        {
+          "sequence": 12,
+          "level": 1,
+          "localAction": 12
+        },
+        {
+          "sequence": 16,
+          "level": 1,
+          "localAction": 16
+        },
+        {
+          "sequence": 33,
+          "level": 2,
+          "localAction": 17
+        },
+        {
+          "sequence": 34,
+          "level": 2,
+          "localAction": 18
+        },
+        {
+          "sequence": 103,
+          "level": 5,
+          "localAction": 4
+        },
+        {
+          "sequence": 104,
+          "level": 5,
+          "localAction": 5
+        },
+        {
+          "sequence": 105,
+          "level": 5,
+          "localAction": 6
+        },
+        {
+          "sequence": 106,
+          "level": 5,
+          "localAction": 7
+        },
+        {
+          "sequence": 110,
+          "level": 5,
+          "localAction": 11
+        },
+        {
+          "sequence": 111,
+          "level": 5,
+          "localAction": 12
+        },
+        {
+          "sequence": 114,
+          "level": 5,
+          "localAction": 15
+        },
+        {
+          "sequence": 115,
+          "level": 5,
+          "localAction": 16
+        },
+        {
+          "sequence": 123,
+          "level": 5,
+          "localAction": 24
+        },
+        {
+          "sequence": 139,
+          "level": 6,
+          "localAction": 5
+        },
+        {
+          "sequence": 140,
+          "level": 6,
+          "localAction": 6
+        },
+        {
+          "sequence": 142,
+          "level": 6,
+          "localAction": 8
+        },
+        {
+          "sequence": 144,
+          "level": 6,
+          "localAction": 10
+        },
+        {
+          "sequence": 149,
+          "level": 6,
+          "localAction": 15
+        },
+        {
+          "sequence": 158,
+          "level": 6,
+          "localAction": 24
+        },
+        {
+          "sequence": 159,
+          "level": 6,
+          "localAction": 25
+        },
+        {
+          "sequence": 162,
+          "level": 6,
+          "localAction": 28
+        },
+        {
+          "sequence": 163,
+          "level": 6,
+          "localAction": 29
+        }
+      ],
+      "purpose": "A8–11 relient le mouvement passé au retour immobile. A33–34 montrent le refus puis le détour. À A103–106, comparer le passage supérieur qui reste occupé et celui qui vient de s’ouvrir à droite après Space. À A114–115, la cible reste la même. Vérifier les passages écartés à A123, A140, A149, A158–159, puis l’arrivée A163."
+    },
+    {
+      "game": "SS07",
+      "actions": [
+        {
+          "sequence": 1,
+          "level": 1,
+          "localAction": 1
+        },
+        {
+          "sequence": 5,
+          "level": 1,
+          "localAction": 5
+        },
+        {
+          "sequence": 6,
+          "level": 1,
+          "localAction": 6
+        },
+        {
+          "sequence": 7,
+          "level": 1,
+          "localAction": 7
+        },
+        {
+          "sequence": 41,
+          "level": 1,
+          "localAction": 41
+        },
+        {
+          "sequence": 43,
+          "level": 1,
+          "localAction": 43
+        },
+        {
+          "sequence": 50,
+          "level": 1,
+          "localAction": 50
+        },
+        {
+          "sequence": 55,
+          "level": 2,
+          "localAction": 1
+        },
+        {
+          "sequence": 115,
+          "level": 3,
+          "localAction": 2
+        },
+        {
+          "sequence": 162,
+          "level": 4,
+          "localAction": 21
+        },
+        {
+          "sequence": 174,
+          "level": 4,
+          "localAction": 33
+        },
+        {
+          "sequence": 221,
+          "level": 5,
+          "localAction": 7
+        },
+        {
+          "sequence": 287,
+          "level": 6,
+          "localAction": 4
+        },
+        {
+          "sequence": 293,
+          "level": 6,
+          "localAction": 10
+        },
+        {
+          "sequence": 320,
+          "level": 6,
+          "localAction": 37
+        },
+        {
+          "sequence": 347,
+          "level": 7,
+          "localAction": 19
+        },
+        {
+          "sequence": 367,
+          "level": 7,
+          "localAction": 39
+        },
+        {
+          "sequence": 368,
+          "level": 7,
+          "localAction": 40
+        },
+        {
+          "sequence": 392,
+          "level": 7,
+          "localAction": 64
+        },
+        {
+          "sequence": 416,
+          "level": 8,
+          "localAction": 1
+        },
+        {
+          "sequence": 417,
+          "level": 8,
+          "localAction": 2
+        },
+        {
+          "sequence": 498,
+          "level": 8,
+          "localAction": 83
+        },
+        {
+          "sequence": 549,
+          "level": 8,
+          "localAction": 134
+        }
+      ],
+      "purpose": "A5–7 : approche, contact puis retrait ; l’objet reste fixe. A41–50 : l’effet futur appartient à un autre acteur. A221/A347 : miroir et sujet réellement réfléchi. A367–368 : occupation puis libération. A416–417 : sélection maintenant, mouvement ensuite. A498 : appuis chargés avant libération ; un ancien témoin ne prouve pas leur présence actuelle."
+    }
+  ]
+}

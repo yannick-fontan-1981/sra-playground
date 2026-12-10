@@ -12,7 +12,8 @@ export type ReceptionSequence = {
   inactiveEntry?: { hash: string; at: NativePoint };
   badges: Badge[]; supports: NativePoint[]; walls: string[]; blocked: string[]; failures: string[]; exhausted: string[];
   receipts: Receipt[]; tick: number; waits: number; target: NativePoint | null; evidence: string[];
-  lastReset?: { ref: string; excluded: NativePoint; turn: number };
+  lastReset?: { ref: string; excluded: NativePoint; turn: number; clearedRequests?: NativeBox[] };
+  crossingEvidence?: { ref: string; site: NativePoint; tick: number }[];
 };
 export type ReceptionSequenceStep = { input: string; to: NativePoint; support: NativePoint }
   & ({ hold: true; distance?: never } | { hold: false; distance: number });
@@ -113,7 +114,11 @@ export function recordReceptionSequence(state: ReceptionSequence, step: Receptio
   const restart = state.inactiveEntry?.hash === frameHash ? state.inactiveEntry.at : state.start;
   if (reset) return { next: { ...state, tick: 0, at: restart, visible: true, receipts: [], exhausted: [], waits: 0, target: null,
     failures: [...state.failures, `${tick}/${key(step.to)}`], evidence,
-    lastReset: { ref, excluded: step.to, turn: tick } },
+    lastReset: { ref, excluded: step.to, turn: tick, clearedRequests: state.receipts.flatMap(receipt => {
+      const region = state.badges[receipt.badge]!.box;
+      return samePixels(receipt.pixels, pixels(rows, region)) ? [] : [region];
+    }) },
+    crossingEvidence: [...(state.crossingEvidence ?? []), { ref, site: step.to, tick }] },
     evidence: `The board returned to the starting scene. On turn ${tick}, SIC had projected a landing at ${boardPixelLocation(...step.to)}. The route search will exclude that position at that turn.` };
 
   const { readings, receipts: retained, changed: newBadges } = receptionBadgesAtReturn(state, rows);

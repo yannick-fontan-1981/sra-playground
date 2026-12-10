@@ -1,0 +1,41 @@
+name: SIC clarity lot 4 targeted evidence
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-4/request.json
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sic-clarity-lot-4
+  cancel-in-progress: false
+jobs:
+  evidence:
+    name: Lot 4 targeted producer checks and chronological replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      OUTPUT_DIRECTORY: /tmp/sic-clarity-lot-4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Prepare pinned dependencies
+        run: |
+          npm ci
+          node scripts/prepare-python.mjs
+      - name: Verify the requested series on this exact commit
+        run: node scripts/sic-clarity-lot-4-series.mjs docs/diagnostics/sic-clarity-lot-4/request.json "$OUTPUT_DIRECTORY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-clarity-lot-4-${{ github.sha }}-${{ github.run_attempt }}
+          path: /tmp/sic-clarity-lot-4/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,4 +1,4 @@
-import { populationPlacementChoice } from './choice-visual-rationales.ts';
+import { populationClarityChoice, populationUnconfirmedColors, populationPlacementReturnFocus, measurePopulationPlacementReturn, type PopulationPlacementIntent } from './population-placement-clarity.ts';
 import { maximumInjectiveMatching } from '../logos-engine/v5-reference-population-calculus.ts';
 import { composeVacancyMoves } from './vacancy-composition.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -8,7 +8,7 @@ import { measureReferencePopulation, referencePopulationCellKey, referencePopula
   referencePopulationPaths, referencePopulationPoint,
   type ReferencePopulationCell } from '../logos-engine/v6-reference-population-observation.ts';
 import { sicNeedId } from './need-identity.ts';
-import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions, observedSettledRegions } from './completion-evidence.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
@@ -213,6 +213,35 @@ export function measureTransferredPopulationSelection(first: NativeRows, second:
   return null;
 }
 
+/** A committed prefix can end before the next selection. Consult the full
+ * retained order, and only name the next piece when its leg really leads
+ * into the vacancy made by this one-step placement. No return is assumed. */
+export function nextPopulationPlacementPiece(step: Choice, ordered: readonly Choice[] | undefined,
+  occupied: ReadonlySet<string>): Cell | undefined {
+  if (!ordered || !step.ordered || !step.slot || !occupied.has(key(step.cell))) return;
+  const index = ordered.indexOf(step), selecting = step.command.action_ref === 'ACTION6';
+  if (index < 0 || selecting && (step.expected || step.placementOrder !== 'move_vacancy')) return;
+  const moveIndex = index + Number(selecting), move = ordered[moveIndex], next = ordered[moveIndex + 1];
+  if (!move?.ordered || !move.expected || !move.slot || !cardinal.includes(move.command.action_ref)
+    || key(move.cell) !== key(step.cell) || key(move.slot) !== key(step.slot) || key(move.expected) !== key(step.slot)
+    || distance(move.cell, move.expected) !== 1 || occupied.has(key(move.expected))) return;
+  if (!next?.ordered || next.command.action_ref !== 'ACTION6' || next.expected || next.placementOrder !== 'move_vacancy'
+    || !next.slot || key(next.slot) !== key(step.cell) || key(next.cell) === key(step.cell) || !occupied.has(key(next.cell))) return;
+  const blocked = new Set(occupied);
+  blocked.delete(key(step.cell));
+  blocked.add(key(move.expected));
+  blocked.delete(key(next.cell));
+  let cursor = next.cell;
+  for (const part of ordered.slice(moveIndex + 2)) {
+    if (part.command.action_ref === 'ACTION6') break;
+    if (!part.ordered || !part.slot || !part.expected || !cardinal.includes(part.command.action_ref)
+      || key(part.cell) !== key(cursor) || key(part.slot) !== key(step.cell)
+      || distance(cursor, part.expected) !== 1 || blocked.has(key(part.expected))) return;
+    cursor = part.expected;
+  }
+  return key(cursor) === key(step.cell) ? next.cell : undefined;
+}
+
 function orderReferencePlacements(scene: Scene, controls: Controls, deadline: number, positions?: Cell[], useVacancy=false): Choice[] | null {
   const targets = positions ?? scene.target.map(([row, col]): Cell => [row, col]);
   if(useVacancy && positions){
@@ -289,6 +318,27 @@ export function assessPopulationSupport(scene: Pick<Scene, 'target'>, cells: rea
   }
   if (observedEffect && unknown.size) refs.add(observedEffect);
   return { evidence: [...refs], unknownMasks: [...unknown.keys()] };
+}
+
+/** Keep the original support plan intact. Its initial unknowns can have been
+ * measured since planning. Only a response used by the current support check
+ * can explain a previously unresolved color. The stored law has no old site. */
+function placementColorFacts(scene: Pick<Scene, 'target'>, support: Support | null | undefined,
+  assessment: Pick<Support, 'unknownMasks' | 'evidence'> | null | undefined, neighborhood: Neighborhood | undefined) {
+  const original = support?.unknownMasks ?? [], cells = support?.cells ?? [];
+  const pending = new Set(assessment?.unknownMasks ?? original);
+  const witnessedColors: NonNullable<PopulationPlacementIntent['witnessedColors']>[number][] = [];
+  for (const target of populationUnconfirmedColors(scene.target, cells, original)) {
+    const { local_direction_mask: mask } = referencePopulationNeighborhood(target.cell, new Set(target.neighbors.map(key)));
+    if (pending.has(mask)) continue;
+    const observed = neighborhood?.[mask];
+    if (observed && observed.appearance === target.appearance && observed.ref && assessment?.evidence.includes(observed.ref)) {
+      witnessedColors.push({ ...target, mask, evidenceRef: observed.ref });
+    } else pending.add(mask);
+  }
+  const unknownMasks = [...pending];
+  return { unknownMasks, unconfirmedColors: populationUnconfirmedColors(scene.target, cells, unknownMasks),
+    ...(witnessedColors.length ? { witnessedColors } : {}) };
 }
 
 // Build an arrangement that changes one stationary subject's neighborhood.
@@ -459,7 +509,9 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         frame: observation.frame_hash, stopped: false,
         ...(transferred?.neighborhood ? { neighborhood: transferred.neighborhood } : {}),
         ...(transferred?.neighborEffectRef ? { neighborEffectRef: transferred.neighborEffectRef } : {}) };
-      if (local.support && !assessPopulationSupport(scene, local.support.cells, local.neighborhood ?? {}, local.neighborEffectRef)) {
+      const retainedSupport = local.support;
+      const supportCheck = retainedSupport && assessPopulationSupport(scene, retainedSupport.cells, local.neighborhood ?? {}, local.neighborEffectRef);
+      if (retainedSupport && !supportCheck) {
         local = { ...local, support: null, ordered: [] };
       }
       const surplus = scene.population - scene.target.length;
@@ -558,7 +610,8 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         pick = { command: { action_ref: 'ACTION6', data: referencePopulationPoint(scene, cell) }, cell, slot: null, expected: null };
       }
       const ref = observation.observation_ref;
-      const evidence: [string, ...string[]] = [ref, ...new Set([...local.evidence, ...(local.support?.evidence ?? [])].filter(value => value !== ref))];
+      const evidence: [string, ...string[]] = [ref, ...new Set([...local.evidence, ...(local.support?.evidence ?? []),
+        ...(local.neighborEffectRef ? [local.neighborEffectRef] : [])].filter(value => value !== ref))];
       const trial = probe ?? pick;
       const mode = execution?.reasoningMode ?? (move ? 'solving' : 'exploration');
       const facts = { routeSupported: !!move, eligibleProbe: !!trial, knownInteraction: false, mode };
@@ -567,6 +620,9 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       if (!decision || (strategy !== 'P07' && strategy !== 'P05')) return null;
       const choice = strategy === 'P07' ? move : trial;
       if (!choice) return null;
+      const colorFacts = placementColorFacts(scene, local.support,
+        local.support === retainedSupport ? supportCheck : local.support, local.neighborhood);
+      const choiceEvidence = [...evidence, ...(colorFacts.witnessedColors ?? []).map(color => color.evidenceRef)];
       const phase = strategy === 'P07' ? 'move_to_assigned_slot'
         : choice === pick ? 'select_unplaced_piece' : 'test_selected_displacement';
       const supportMove = local.support?.cells.some(cell => choice.slot && key(choice.slot) === key(cell));
@@ -588,19 +644,46 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         ...(choice.inquiry?{roleArrangementForecast:{stationary:choice.inquiry.stationary,actor:choice.cell,
           destination:choice.slot,expectedMask:choice.inquiry.mask,reference:scene.reference_digest}}:{}),
         ...(planned.length > 1 ? { route: planned } : {}),
-        steps: planned.map(step => ({ action: step.command, expected_after: (step.ordered || planned.length > 1) && step.expected
+        steps: planned.map(step => {
+          const stepOrder = route.includes(step) ? route : local.ordered;
+          const at = stepOrder?.indexOf(step) ?? -1;
+          const nextArrival = at >= 0 && step.slot && (!step.expected || key(step.expected) !== key(step.slot))
+            ? stepOrder!.slice(at + 1).findIndex(next => next.expected && key(next.expected) === key(step.slot!)) : -1;
+          const stepOccupied = new Set(scene.bodies.map(body => key(key(body.cell) === key(choice.cell) ? step.cell : body.cell)));
+          const stepEmpty = targets.filter(target => !stepOccupied.has(key(target)));
+          const nextPiece = nextPopulationPlacementPiece(step, local.ordered, stepOccupied);
+          // Only the intended actor moves in this prefix. A new neighboring
+          // arrangement is a forecast for the Check, never an observation.
+          const projected = new Set(stepOccupied);
+          if (step.expected) {
+            projected.delete(key(step.cell));
+            projected.add(key(step.expected));
+          }
+          const projectColor = <T extends { readonly cell: Readonly<Cell> }>(target: T) => step.expected && projected.has(key(target.cell))
+            ? { ...target, projectedMask: referencePopulationNeighborhood(target.cell, projected).local_direction_mask } : target;
+          const entrances = step.slot ? scene.floor.filter(cell => distance(cell, step.slot!) === 1) : [];
+          const candidates = unsettled.map(cell => ({ cell, distance: empty.length ? Math.min(...empty.map(slot => distance(cell, slot))) : 0 }));
+          const intent: PopulationPlacementIntent = {
+            phase: step.command.action_ref === 'ACTION6' ? 'select'
+              : step === choice && phase === 'test_selected_displacement' ? 'probe' : step.expected ? 'move' : 'probe',
+            command: Number(step.command.action_ref.slice(6)), cell: step.cell, slot: step.slot, expected: step.expected,
+            ordered: !!step.ordered, order: step.placementOrder ?? null, retainsSlot: !!step.retainsSlot,
+            ...(nextPiece ? { nextPiece } : {}),
+            support: !!local.support?.cells.some(cell => step.slot && key(cell) === key(step.slot)), inquiry: step.inquiry ?? null,
+            controls: Object.keys(controls).length, available: available.length, emptySlots: stepEmpty, active: local.active,
+            candidates, selectedDistance: empty.length ? Math.min(...empty.map(slot => distance(step.cell, slot))) : null,
+            constrained: entrances.length > 0 && entrances.every(cell => targets.some(target => key(target) === key(cell))),
+            changedNeighbors: local.changedNeighbors ?? [], neighborEffectRef: local.neighborEffectRef ?? null,
+            unknownMasks: colorFacts.unknownMasks, unconfirmedColors: colorFacts.unconfirmedColors.map(projectColor),
+            ...(colorFacts.witnessedColors ? { witnessedColors: colorFacts.witnessedColors.map(projectColor) } : {}),
+            stepsToSlot: nextArrival >= 0 ? nextArrival + 1 : null,
+            nextCommand: at >= 0 && stepOrder?.[at + 1] ? Number(stepOrder[at + 1]!.command.action_ref.slice(6)) : null,
+          };
+          return { action: step.command, expected_after: (step.ordered || planned.length > 1) && step.expected
           ? cellBox(scene, step.expected) : null, ...(binding && step.command.action_ref === 'ACTION6' ? { point_binding: binding } : {}),
           resolutionExplanation: { ...explainReferenceStep(scene, step, local.support, route.includes(step) ? route : local.ordered),
-            choice: populationPlacementChoice({ phase: step.command.action_ref === 'ACTION6' ? 'select'
-                : step === choice && phase === 'test_selected_displacement' ? 'probe' : step.expected ? 'move' : 'probe',
-              cell: step.cell, slot: step.slot, expected: step.expected, ordered: !!step.ordered, order: step.placementOrder ?? null,
-              retainsSlot: !!step.retainsSlot, support: !!local.support?.cells.some(cell => step.slot && key(cell) === key(step.slot)),
-              inquiry: !!step.inquiry, changedNeighbors: local.changedNeighbors?.length ?? 0, controls: Object.keys(controls).length,
-              available: available.length, emptySlots: empty.length, active: local.active,
-              distances: empty.length ? unsettled.map(cell => Math.min(...empty.map(slot => distance(cell, slot)))) : [],
-              selectedDistance: empty.length ? Math.min(...empty.map(slot => distance(step.cell, slot))) : null,
-              constrained: !!step.slot && scene.floor.filter(cell => distance(cell, step.slot!) === 1)
-                .every(cell => targets.some(target => key(cell) === key(target))) }, evidence) } })),
+            choice: populationClarityChoice(intent, choiceEvidence) } };
+        }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -621,7 +704,7 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
           piece: cellBox(scene, choice.cell), target: choice.slot ? cellBox(scene, choice.slot) : scene.zone_box,
           reference: scene.reference_box,
           ...(supportMove ? { supportingPlacement: true } : {}),
-          ...(local.support?.unknownMasks?.length ? { untestedNeighborMasks: local.support.unknownMasks } : {}),
+          ...(colorFacts.unknownMasks.length ? { untestedNeighborMasks: colorFacts.unknownMasks } : {}),
           ...(multipleSupports ? { supportPositions: local.support!.cells.map(cell => cellBox(scene, cell)) } : {}),
           ...(predictedNeighbors.length ? { predictedNeighbors } : {}),
           ...(local.changedNeighbors?.length ? { neighbors: local.changedNeighbors.map(cell => cellBox(scene, cell)) } : {}) },
@@ -671,6 +754,14 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
     record(before, after, _command, first, second, proposal, index, animation) {
       const { strategy } = proposal, choice = proposal.route?.[index] ?? proposal.choice;
       const local = (index > 0 && state?.frame === before.frame_hash ? state : null) ?? proposal.local;
+      const explanation = proposal.steps?.[index]?.resolutionExplanation as { choice?: { facts?: PopulationPlacementIntent } } | undefined;
+      const intent = explanation?.choice?.facts;
+      const observed = (scene: Scene, returned: NativeRows | null, selected: Cell | null = null,
+        completion?: { level: number; animationFrame?: number }) => {
+        const resolutionObservation = intent && measurePopulationPlacementReturn(intent, scene, first, returned,
+          before.observation_ref, after.observation_ref, selected, completion);
+        return resolutionObservation ? { resolutionObservation } : {};
+      };
       if (after.levels_completed > before.levels_completed && choice.expected && Object.keys(local.controls).length >= 2) {
         const expected = new Set(local.scene.bodies.map(body => key(key(body.cell) === key(choice.cell) ? choice.expected! : body.cell)));
         if (local.scene.target.every(([y, x]) => expected.has(key([y, x])))) {
@@ -684,10 +775,19 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       }
       if (after.levels_completed > before.levels_completed) {
         const proof = observeReferenceMatch(local.scene, first, animation ?? []);
-        if (proof) return { events: [], resolutionCompletion: proof,
-          reviewEvidence: `The winning animation shows all ${local.scene.target.length} reference positions occupied by pieces of the matching colors.` };
+        const boundary = firstSceneChange(first, animation ?? []);
+        const frame = proof && (boundary < 0 || proof.frameIndex < boundary) ? animation?.[proof.frameIndex] : undefined;
+        const completion = { level: before.levels_completed + 1, ...(frame && proof ? { animationFrame: proof.frameIndex + 1 } : {}) };
+        if (proof) {
+          const result = observed(local.scene, frame ?? null, null, completion);
+          const focus = result.resolutionObservation ? populationPlacementReturnFocus(result.resolutionObservation) : [];
+          return { events: [], ...result, resolutionCompletion: { ...proof,
+            bounds: encloseReturnRegions(proof.bounds, focus.map(({ box }) => box)), ...(focus.length ? { focus } : {}) },
+            reviewEvidence: `The winning animation shows all ${local.scene.target.length} reference positions occupied by pieces of the matching colors.` };
+        }
+        if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...observed(local.scene, null, null, completion) };
       }
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...observed(local.scene, null) };
       const evidence = [...local.evidence.slice(-4), after.observation_ref];
       const current = { ...local, frame: after.frame_hash, evidence };
       if (choice.command.action_ref === 'ACTION6') {
@@ -702,11 +802,15 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
           const observed = selected && key(selected) === key(choice.cell)
             ? `A selection mark appeared on the piece at ${referenceSquare(choice.cell)}. The pieces stayed in the same cells.`
             : `A mark appeared on the clicked piece at ${referenceSquare(choice.cell)} while the pieces stayed in the same cells. SIC uses that mark as a selection cue.`;
-          const visual = observedTrackedRegions(animation ?? [], second, [{ label: 'Selected piece', box: cellBox(local.scene, choice.cell) }]);
-          return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+          const resolutionObservation = intent && measurePopulationPlacementReturn(intent, measured!, first, second,
+            before.observation_ref, after.observation_ref, selected);
+          const focus = resolutionObservation ? populationPlacementReturnFocus(resolutionObservation)
+            : [{ label: 'Selected piece', box: cellBox(local.scene, choice.cell) }];
+          const visual = observedTrackedRegions(animation ?? [], second, focus) ?? observedSettledRegions(first, second, focus);
+          return { events: [], ...(resolutionObservation ? { resolutionObservation } : {}), reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
             ...(visual ? { resolutionAnimation: visual } : {}) };
         }
-        return { events: [] };
+        return { events: [], ...observed(measured ?? local.scene, second, selected) };
       }
       const measured = compareMovement(local.scene, choice.cell, second), destination = measured?.destination;
       const tried = [...local.tried, JSON.stringify([choice.command.action_ref, choice.cell])];
@@ -726,18 +830,19 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         ...(exhaustedSupport ? { support: null, rejectedSupport: [...(local.rejectedSupport ?? []), supportAttempt(local.scene, local.support!.cells)] } : {}),
         ...(assignment || local.assignment ? { assignment } : {}),
         probes: (local.probes ?? 0) + Number(strategy === 'test_selected_displacement' || contradicted) };
-      if (!measured || !destination) return { events: [] };
+      if (!measured || !destination) return { events: [], ...observed(local.scene, second) };
       const appearance = (scene: Scene, cell: Cell) => scene.bodies.find(body => key(body.cell) === key(cell))!.appearance;
       const color = (ink: number) => colorName(ink, after.palette ?? before.palette ?? []);
       const movement = `The ${color(appearance(local.scene, choice.cell))} piece moved from ${referenceSquare(choice.cell)} to ${referenceSquare(destination)}.`;
       const changes = neighbors.slice(0, 2).map(cell => `The piece at ${referenceSquare(cell)} stayed there and changed from ${color(appearance(local.scene, cell))} to ${color(appearance(measured.next, cell))}.`);
       const further = neighbors.length > 2 ? ` ${neighbors.length - 2} other stationary neighbors also changed color.` : '';
       const reviewEvidence = [movement, ...changes].join(' ') + further;
-      const focus = [{ label: 'Piece before the move', box: cellBox(local.scene, choice.cell) },
-        { label: 'Piece after the move', box: cellBox(local.scene, destination) },
-        ...neighbors.slice(0, 2).map(cell => ({ label: `Neighbor at ${referenceSquare(cell)}`, box: cellBox(local.scene, cell) }))];
-      const resolutionAnimation = observedTrackedRegions(animation ?? [], second, focus);
-      return { events: [], reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      const result = observed(local.scene, second);
+      const focus = result.resolutionObservation ? populationPlacementReturnFocus(result.resolutionObservation)
+        : [{ label: 'Piece before the move', box: cellBox(local.scene, choice.cell) }, { label: 'Piece after the move', box: cellBox(local.scene, destination) },
+          ...neighbors.map(cell => ({ label: `Neighbor at ${referenceSquare(cell)}`, box: cellBox(local.scene, cell) }))];
+      const resolutionAnimation = observedTrackedRegions(animation ?? [], second, focus) ?? observedSettledRegions(first, second, focus);
+      return { events: [], ...result, reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state, witness }),
     restore(value: NativeRecord) {

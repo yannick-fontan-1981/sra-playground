@@ -1,0 +1,2707 @@
+{
+  "schema": "sic.clarity-lot-5.tria-review.v1",
+  "branch": "codex/sic-clarity-lot-5",
+  "inspectionBaseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "sourceRunId": 48395000648,
+  "sourceScope": {
+    "levels": 6,
+    "actions": 119,
+    "factSamples": [
+      1,
+      2,
+      88,
+      97,
+      119
+    ],
+    "factVariants": 5,
+    "observedVariants": 19,
+    "pairedLegacy": [
+      1,
+      97,
+      119
+    ]
+  },
+  "historicalRating": {
+    "score": 2.0,
+    "maxScore": 5,
+    "scope": "Three paired F actions A1,A97,A119 only",
+    "changed": false
+  },
+  "deliverySha": "Recorded by the root agent at atomic branch freeze",
+  "nativeReplay": "pending; no full native TRIA run performed in this checkout",
+  "whiteAdmissions": 0,
+  "plannerChanges": false,
+  "rendererChanges": false,
+  "returnSchema": "sic.observed-actuator-return.v1",
+  "reader": "readObservedActuatorReturn",
+  "composer": "composeObservedActuatorReturn",
+  "tests": {
+    "command": "node --test tests/sic-observed-actuator-explanation.test.ts",
+    "exitCode": 0,
+    "passed": 9,
+    "scope": "F choice facts and retained synthetic public reference transitions; no claim of native F return parity",
+    "globalTypecheck": "not run concurrently; root validates at freeze"
+  },
+  "commonCases": [
+    {
+      "sequence": 1,
+      "producer": "field-repair.ts",
+      "defect": "Mixed-color returned cell and change outside pattern are lost behind 39 pixels + contradiction.",
+      "test": "Keep unknown or multicolor target distinct from expected black; preserve other pattern cells; report outside changes separately.",
+      "status": "deferred, no shared edit"
+    },
+    {
+      "sequence": 2,
+      "producer": "cavity-access.ts",
+      "defect": "460 candidate openings and generic pixel change leave the new investigation unexplained.",
+      "test": "Show candidate role, actual accessed gap or failed entrance, and the previous contradictory repair return.",
+      "status": "deferred, no shared edit"
+    },
+    {
+      "sequence": 97,
+      "producer": "reasoning-english.ts / common qualification",
+      "defect": "Composed tie-break sentence remains more abstract than legacy first differing piece position then its destination; do not auto-admit Why.",
+      "test": "Human read of complete Why/Check/Observed across actions96–98; compare each field and retain legacy if tie-break detail becomes ambiguous.",
+      "status": "case only; no grammar edits"
+    }
+  ],
+  "nextExactAction": "Freeze with VC33/VOIS, run TRIA from level1 on one SHA, compare six-level action route to F119; inspect L1 A1–3 then L6 A88,A96–98,A118–119; collect actual resolutionObservation and independently review three fields.",
+  "samples": [
+    {
+      "id": "TRIA:L1:action:1",
+      "sequence": 1,
+      "level": 1,
+      "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+      "legacy": {
+        "reason": "The supported patterns agree that the cell at (27, 19) should be black. The corresponding cells include (3, 1) and (3, 7), which have that color. This click tests whether the cell can change in place.",
+        "expectation": "Check that the cell changes from blue to black and the rest of the pattern stays unchanged.",
+        "result": "The selected cell at (27, 19) is no longer a single color. The predicted black fill did not appear. The rest of the pattern stayed unchanged. The area outside the pattern also changed."
+      },
+      "composedF": {
+        "reason": "12 retained models agree the black color at the selected cell. The blue color differs the black color. 68 corresponding cells show the black color. 2 eligible repairs have the equal support. The column-then-row order ranks the selected repair first among 2 eligible repairs. Check whether the click restores the correspondence in place.",
+        "expectation": null,
+        "result": "39 pixels changed. The return contradicted the prediction after Click."
+      },
+      "candidateChoice": null,
+      "facts": {
+        "point": [
+          27,
+          19
+        ],
+        "before": 9,
+        "expected": 5,
+        "fits": 12,
+        "support": 68,
+        "sources": [
+          {
+            "point": [
+              3,
+              1
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              3,
+              7
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              3,
+              13
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              3,
+              19
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              3,
+              25
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              3,
+              31
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              3,
+              37
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              9,
+              1
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              9,
+              7
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              9,
+              13
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              9,
+              19
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              9,
+              25
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              9,
+              31
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              9,
+              37
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              15,
+              1
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              15,
+              7
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              15,
+              13
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              15,
+              19
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              15,
+              25
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              15,
+              31
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              15,
+              37
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              21,
+              1
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              21,
+              7
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              21,
+              13
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              21,
+              19
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              21,
+              25
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              21,
+              31
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              21,
+              37
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              27,
+              1
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              27,
+              7
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              27,
+              13
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              27,
+              25
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              27,
+              31
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              27,
+              37
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              33,
+              1
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              33,
+              7
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              33,
+              13
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              33,
+              25
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              33,
+              31
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              33,
+              37
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              39,
+              1
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              39,
+              7
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              39,
+              13
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              39,
+              19
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              39,
+              25
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              39,
+              31
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              39,
+              37
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              45,
+              1
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              45,
+              7
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              45,
+              13
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              45,
+              19
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              45,
+              25
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              45,
+              31
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              45,
+              37
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              51,
+              1
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              51,
+              7
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              51,
+              13
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              51,
+              19
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              51,
+              25
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              51,
+              31
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              51,
+              37
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              57,
+              1
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              57,
+              7
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              57,
+              13
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              57,
+              19
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              57,
+              25
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              57,
+              31
+            ],
+            "value": 5
+          },
+          {
+            "point": [
+              57,
+              37
+            ],
+            "value": 5
+          }
+        ],
+        "effectKnown": false,
+        "priorRewrites": [],
+        "candidates": [
+          {
+            "point": [
+              27,
+              19
+            ],
+            "support": 68
+          },
+          {
+            "point": [
+              33,
+              19
+            ],
+            "support": 68
+          },
+          {
+            "point": [
+              30,
+              19
+            ],
+            "support": 62
+          }
+        ],
+        "continuation": false,
+        "unchangedSources": true,
+        "modelInputs": {
+          "policy": {
+            "exclude_observed_control_interface": true,
+            "isometries": [
+              "horizontal",
+              "vertical",
+              "half_turn",
+              "diagonal",
+              "antidiagonal"
+            ],
+            "maximum_hypothetically_omitted_values": 2,
+            "question": "Can this cell be repaired by a local intervention so that its value agrees with the unanimous geometric or repeated-pattern correspondences while intact distinctions are preserved?"
+          },
+          "fields": [
+            {
+              "xs": [
+                3,
+                6,
+                9,
+                12,
+                15,
+                18,
+                21,
+                24,
+                27,
+                30,
+                33,
+                36,
+                39,
+                42,
+                45,
+                48,
+                51,
+                54,
+                57
+              ],
+              "ys": [
+                1,
+                4,
+                7,
+                10,
+                13,
+                16,
+                19,
+                22,
+                25,
+                28,
+                31,
+                34,
+                37,
+                40
+              ],
+              "size": [
+                3,
+                3
+              ],
+              "values": [
+                [
+                  "3,1",
+                  5
+                ],
+                [
+                  "3,4",
+                  4
+                ],
+                [
+                  "3,7",
+                  5
+                ],
+                [
+                  "3,10",
+                  4
+                ],
+                [
+                  "3,13",
+                  5
+                ],
+                [
+                  "3,16",
+                  4
+                ],
+                [
+                  "3,19",
+                  5
+                ],
+                [
+                  "3,22",
+                  4
+                ],
+                [
+                  "3,25",
+                  5
+                ],
+                [
+                  "3,28",
+                  4
+                ],
+                [
+                  "3,31",
+                  5
+                ],
+                [
+                  "3,34",
+                  4
+                ],
+                [
+                  "3,37",
+                  5
+                ],
+                [
+                  "3,40",
+                  4
+                ],
+                [
+                  "6,1",
+                  4
+                ],
+                [
+                  "6,4",
+                  5
+                ],
+                [
+                  "6,7",
+                  4
+                ],
+                [
+                  "6,10",
+                  5
+                ],
+                [
+                  "6,13",
+                  4
+                ],
+                [
+                  "6,16",
+                  5
+                ],
+                [
+                  "6,19",
+                  4
+                ],
+                [
+                  "6,22",
+                  5
+                ],
+                [
+                  "6,25",
+                  4
+                ],
+                [
+                  "6,28",
+                  5
+                ],
+                [
+                  "6,31",
+                  4
+                ],
+                [
+                  "6,34",
+                  5
+                ],
+                [
+                  "6,37",
+                  4
+                ],
+                [
+                  "6,40",
+                  5
+                ],
+                [
+                  "9,1",
+                  5
+                ],
+                [
+                  "9,4",
+                  4
+                ],
+                [
+                  "9,7",
+                  5
+                ],
+                [
+                  "9,10",
+                  4
+                ],
+                [
+                  "9,13",
+                  5
+                ],
+                [
+                  "9,16",
+                  4
+                ],
+                [
+                  "9,19",
+                  5
+                ],
+                [
+                  "9,22",
+                  4
+                ],
+                [
+                  "9,25",
+                  5
+                ],
+                [
+                  "9,28",
+                  4
+                ],
+                [
+                  "9,31",
+                  5
+                ],
+                [
+                  "9,34",
+                  4
+                ],
+                [
+                  "9,37",
+                  5
+                ],
+                [
+                  "9,40",
+                  4
+                ],
+                [
+                  "12,1",
+                  4
+                ],
+                [
+                  "12,4",
+                  5
+                ],
+                [
+                  "12,7",
+                  4
+                ],
+                [
+                  "12,10",
+                  5
+                ],
+                [
+                  "12,13",
+                  4
+                ],
+                [
+                  "12,16",
+                  5
+                ],
+                [
+                  "12,19",
+                  4
+                ],
+                [
+                  "12,22",
+                  5
+                ],
+                [
+                  "12,25",
+                  4
+                ],
+                [
+                  "12,28",
+                  5
+                ],
+                [
+                  "12,31",
+                  4
+                ],
+                [
+                  "12,34",
+                  5
+                ],
+                [
+                  "12,37",
+                  4
+                ],
+                [
+                  "12,40",
+                  5
+                ],
+                [
+                  "15,1",
+                  5
+                ],
+                [
+                  "15,4",
+                  4
+                ],
+                [
+                  "15,7",
+                  5
+                ],
+                [
+                  "15,10",
+                  4
+                ],
+                [
+                  "15,13",
+                  5
+                ],
+                [
+                  "15,16",
+                  4
+                ],
+                [
+                  "15,19",
+                  5
+                ],
+                [
+                  "15,22",
+                  4
+                ],
+                [
+                  "15,25",
+                  5
+                ],
+                [
+                  "15,28",
+                  4
+                ],
+                [
+                  "15,31",
+                  5
+                ],
+                [
+                  "15,34",
+                  4
+                ],
+                [
+                  "15,37",
+                  5
+                ],
+                [
+                  "15,40",
+                  4
+                ],
+                [
+                  "18,1",
+                  4
+                ],
+                [
+                  "18,4",
+                  5
+                ],
+                [
+                  "18,7",
+                  4
+                ],
+                [
+                  "18,10",
+                  5
+                ],
+                [
+                  "18,13",
+                  4
+                ],
+                [
+                  "18,16",
+                  5
+                ],
+                [
+                  "18,19",
+                  4
+                ],
+                [
+                  "18,22",
+                  5
+                ],
+                [
+                  "18,25",
+                  4
+                ],
+                [
+                  "18,28",
+                  5
+                ],
+                [
+                  "18,31",
+                  4
+                ],
+                [
+                  "18,34",
+                  5
+                ],
+                [
+                  "18,37",
+                  4
+                ],
+                [
+                  "18,40",
+                  5
+                ],
+                [
+                  "21,1",
+                  5
+                ],
+                [
+                  "21,4",
+                  4
+                ],
+                [
+                  "21,7",
+                  5
+                ],
+                [
+                  "21,10",
+                  4
+                ],
+                [
+                  "21,13",
+                  5
+                ],
+                [
+                  "21,16",
+                  4
+                ],
+                [
+                  "21,19",
+                  5
+                ],
+                [
+                  "21,22",
+                  4
+                ],
+                [
+                  "21,25",
+                  5
+                ],
+                [
+                  "21,28",
+                  4
+                ],
+                [
+                  "21,31",
+                  5
+                ],
+                [
+                  "21,34",
+                  4
+                ],
+                [
+                  "21,37",
+                  5
+                ],
+                [
+                  "21,40",
+                  4
+                ],
+                [
+                  "24,1",
+                  4
+                ],
+                [
+                  "24,4",
+                  5
+                ],
+                [
+                  "24,7",
+                  4
+                ],
+                [
+                  "24,10",
+                  5
+                ],
+                [
+                  "24,13",
+                  4
+                ],
+                [
+                  "24,16",
+                  5
+                ],
+                [
+                  "24,19",
+                  4
+                ],
+                [
+                  "24,22",
+                  5
+                ],
+                [
+                  "24,25",
+                  4
+                ],
+                [
+                  "24,28",
+                  5
+                ],
+                [
+                  "24,31",
+                  4
+                ],
+                [
+                  "24,34",
+                  5
+                ],
+                [
+                  "24,37",
+                  4
+                ],
+                [
+                  "24,40",
+                  5
+                ],
+                [
+                  "27,1",
+                  5
+                ],
+                [
+                  "27,4",
+                  4
+                ],
+                [
+                  "27,7",
+                  5
+                ],
+                [
+                  "27,10",
+                  4
+                ],
+                [
+                  "27,13",
+                  5
+                ],
+                [
+                  "27,16",
+                  4
+                ],
+                [
+                  "27,19",
+                  9
+                ],
+                [
+                  "27,22",
+                  4
+                ],
+                [
+                  "27,25",
+                  5
+                ],
+                [
+                  "27,28",
+                  4
+                ],
+                [
+                  "27,31",
+                  5
+                ],
+                [
+                  "27,34",
+                  4
+                ],
+                [
+                  "27,37",
+                  5
+                ],
+                [
+                  "27,40",
+                  4
+                ],
+                [
+                  "30,1",
+                  4
+                ],
+                [
+                  "30,4",
+                  5
+                ],
+                [
+                  "30,7",
+                  4
+                ],
+                [
+                  "30,10",
+                  5
+                ],
+                [
+                  "30,13",
+                  4
+                ],
+                [
+                  "30,16",
+                  5
+                ],
+                [
+                  "30,19",
+                  2
+                ],
+                [
+                  "30,22",
+                  5
+                ],
+                [
+                  "30,25",
+                  4
+                ],
+                [
+                  "30,28",
+                  5
+                ],
+                [
+                  "30,31",
+                  4
+                ],
+                [
+                  "30,34",
+                  5
+                ],
+                [
+                  "30,37",
+                  4
+                ],
+                [
+                  "30,40",
+                  5
+                ],
+                [
+                  "33,1",
+                  5
+                ],
+                [
+                  "33,4",
+                  4
+                ],
+                [
+                  "33,7",
+                  5
+                ],
+                [
+                  "33,10",
+                  4
+                ],
+                [
+                  "33,13",
+                  5
+                ],
+                [
+                  "33,16",
+                  4
+                ],
+                [
+                  "33,19",
+                  9
+                ],
+                [
+                  "33,22",
+                  4
+                ],
+                [
+                  "33,25",
+                  5
+                ],
+                [
+                  "33,28",
+                  4
+                ],
+                [
+                  "33,31",
+                  5
+                ],
+                [
+                  "33,34",
+                  4
+                ],
+                [
+                  "33,37",
+                  5
+                ],
+                [
+                  "33,40",
+                  4
+                ],
+                [
+                  "36,1",
+                  4
+                ],
+                [
+                  "36,4",
+                  5
+                ],
+                [
+                  "36,7",
+                  4
+                ],
+                [
+                  "36,10",
+                  5
+                ],
+                [
+                  "36,13",
+                  4
+                ],
+                [
+                  "36,16",
+                  5
+                ],
+                [
+                  "36,19",
+                  4
+                ],
+                [
+                  "36,22",
+                  5
+                ],
+                [
+                  "36,25",
+                  4
+                ],
+                [
+                  "36,28",
+                  5
+                ],
+                [
+                  "36,31",
+                  4
+                ],
+                [
+                  "36,34",
+                  5
+                ],
+                [
+                  "36,37",
+                  4
+                ],
+                [
+                  "36,40",
+                  5
+                ],
+                [
+                  "39,1",
+                  5
+                ],
+                [
+                  "39,4",
+                  4
+                ],
+                [
+                  "39,7",
+                  5
+                ],
+                [
+                  "39,10",
+                  4
+                ],
+                [
+                  "39,13",
+                  5
+                ],
+                [
+                  "39,16",
+                  4
+                ],
+                [
+                  "39,19",
+                  5
+                ],
+                [
+                  "39,22",
+                  4
+                ],
+                [
+                  "39,25",
+                  5
+                ],
+                [
+                  "39,28",
+                  4
+                ],
+                [
+                  "39,31",
+                  5
+                ],
+                [
+                  "39,34",
+                  4
+                ],
+                [
+                  "39,37",
+                  5
+                ],
+                [
+                  "39,40",
+                  4
+                ],
+                [
+                  "42,1",
+                  4
+                ],
+                [
+                  "42,4",
+                  5
+                ],
+                [
+                  "42,7",
+                  4
+                ],
+                [
+                  "42,10",
+                  5
+                ],
+                [
+                  "42,13",
+                  4
+                ],
+                [
+                  "42,16",
+                  5
+                ],
+                [
+                  "42,19",
+                  4
+                ],
+                [
+                  "42,22",
+                  5
+                ],
+                [
+                  "42,25",
+                  4
+                ],
+                [
+                  "42,28",
+                  5
+                ],
+                [
+                  "42,31",
+                  4
+                ],
+                [
+                  "42,34",
+                  5
+                ],
+                [
+                  "42,37",
+                  4
+                ],
+                [
+                  "42,40",
+                  5
+                ],
+                [
+                  "45,1",
+                  5
+                ],
+                [
+                  "45,4",
+                  4
+                ],
+                [
+                  "45,7",
+                  5
+                ],
+                [
+                  "45,10",
+                  4
+                ],
+                [
+                  "45,13",
+                  5
+                ],
+                [
+                  "45,16",
+                  4
+                ],
+                [
+                  "45,19",
+                  5
+                ],
+                [
+                  "45,22",
+                  4
+                ],
+                [
+                  "45,25",
+                  5
+                ],
+                [
+                  "45,28",
+                  4
+                ],
+                [
+                  "45,31",
+                  5
+                ],
+                [
+                  "45,34",
+                  4
+                ],
+                [
+                  "45,37",
+                  5
+                ],
+                [
+                  "45,40",
+                  4
+                ],
+                [
+                  "48,1",
+                  4
+                ],
+                [
+                  "48,4",
+                  5
+                ],
+                [
+                  "48,7",
+                  4
+                ],
+                [
+                  "48,10",
+                  5
+                ],
+                [
+                  "48,13",
+                  4
+                ],
+                [
+                  "48,16",
+                  5
+                ],
+                [
+                  "48,19",
+                  4
+                ],
+                [
+                  "48,22",
+                  5
+                ],
+                [
+                  "48,25",
+                  4
+                ],
+                [
+                  "48,28",
+                  5
+                ],
+                [
+                  "48,31",
+                  4
+                ],
+                [
+                  "48,34",
+                  5
+                ],
+                [
+                  "48,37",
+                  4
+                ],
+                [
+                  "48,40",
+                  5
+                ],
+                [
+                  "51,1",
+                  5
+                ],
+                [
+                  "51,4",
+                  4
+                ],
+                [
+                  "51,7",
+                  5
+                ],
+                [
+                  "51,10",
+                  4
+                ],
+                [
+                  "51,13",
+                  5
+                ],
+                [
+                  "51,16",
+                  4
+                ],
+                [
+                  "51,19",
+                  5
+                ],
+                [
+                  "51,22",
+                  4
+                ],
+                [
+                  "51,25",
+                  5
+                ],
+                [
+                  "51,28",
+                  4
+                ],
+                [
+                  "51,31",
+                  5
+                ],
+                [
+                  "51,34",
+                  4
+                ],
+                [
+                  "51,37",
+                  5
+                ],
+                [
+                  "51,40",
+                  4
+                ],
+                [
+                  "54,1",
+                  4
+                ],
+                [
+                  "54,4",
+                  5
+                ],
+                [
+                  "54,7",
+                  4
+                ],
+                [
+                  "54,10",
+                  5
+                ],
+                [
+                  "54,13",
+                  4
+                ],
+                [
+                  "54,16",
+                  5
+                ],
+                [
+                  "54,19",
+                  4
+                ],
+                [
+                  "54,22",
+                  5
+                ],
+                [
+                  "54,25",
+                  4
+                ],
+                [
+                  "54,28",
+                  5
+                ],
+                [
+                  "54,31",
+                  4
+                ],
+                [
+                  "54,34",
+                  5
+                ],
+                [
+                  "54,37",
+                  4
+                ],
+                [
+                  "54,40",
+                  5
+                ],
+                [
+                  "57,1",
+                  5
+                ],
+                [
+                  "57,4",
+                  4
+                ],
+                [
+                  "57,7",
+                  5
+                ],
+                [
+                  "57,10",
+                  4
+                ],
+                [
+                  "57,13",
+                  5
+                ],
+                [
+                  "57,16",
+                  4
+                ],
+                [
+                  "57,19",
+                  5
+                ],
+                [
+                  "57,22",
+                  4
+                ],
+                [
+                  "57,25",
+                  5
+                ],
+                [
+                  "57,28",
+                  4
+                ],
+                [
+                  "57,31",
+                  5
+                ],
+                [
+                  "57,34",
+                  4
+                ],
+                [
+                  "57,37",
+                  5
+                ],
+                [
+                  "57,40",
+                  4
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 73675114,
+          "bytes": 91939,
+          "sha256": "fb2eeab6d124f2c3a5a8c76e74c6f517874549c6df3104dbbfd9c432b4990522"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 146122022,
+          "bytes": 66987,
+          "sha256": "1767e2b2f9702b43bd7a38ed08cfb0eee831168c30e400a0cec5d8f8a1e16144"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a3db269ad73475b8",
+        "sourceChoiceSha256": "e96fe8d54e565361d0521e6075c219e56fe85a3395ead1882f20905f281e88bc",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a3db269ad73475b8"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a3db269ad73475b8"
+        ],
+        "beforeSha256": "2da3222018946a2b4727d987212f897efcdd6b2b5f7de8e5b4b7911e604d84f9",
+        "publicCommandSha256": "6701f903ba75f7a66f9b5fe9ea23a4e26fdc784a35d08c414a8f93a9b5261532",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 146189009,
+          "bytes": 5461,
+          "sha256": "c1a29b9b41d7c0b990aa9d5d379ee548194a1d22c4929a1ea6eadbffb8983926"
+        }
+      },
+      "review": {
+        "Why": "pending native full-context review; retain orange",
+        "Check": "separate candidate where own actuator producer, pending native review",
+        "Observed": "typed measuring helper tested only on retained synthetic public transitions; actual TRIA return must be replayed"
+      }
+    },
+    {
+      "id": "TRIA:L1:action:2",
+      "sequence": 2,
+      "level": 1,
+      "criterion": "cavity-access.measured-stop-or-contrasting-control.v1",
+      "legacy": null,
+      "composedF": {
+        "reason": "The paired border marks 460 candidate openings so check whether the piece enters the candidate opening. The effect of Up is unknown in this arrangement. Up and Down have no recorded test in this comparison. The test order ranks Up first. This comparison has 3 other inputs to test.",
+        "expectation": null,
+        "result": "36 pixels changed."
+      },
+      "candidateChoice": null,
+      "facts": {
+        "strategy": "compare_access_to_slot",
+        "distance": null,
+        "priorTests": 0,
+        "firstTests": 0,
+        "unmeasured": 0,
+        "slots": 460,
+        "revised": false,
+        "openingEvidence": null,
+        "stoppingEvidence": null,
+        "candidates": [],
+        "temporal": null,
+        "geometry": null,
+        "frontier": {
+          "comparison": {
+            "probe": "ACTION1",
+            "alternative": "ACTION2",
+            "witnessedReturns": 0,
+            "alternativeReturns": 0,
+            "otherInputs": 3,
+            "nearestAlternatives": [
+              {
+                "action": "ACTION2",
+                "returns": 0,
+                "deferred": false
+              },
+              {
+                "action": "ACTION3",
+                "returns": 0,
+                "deferred": false
+              },
+              {
+                "action": "ACTION4",
+                "returns": 0,
+                "deferred": false
+              }
+            ],
+            "evidence": [],
+            "criterion": "encounter_order"
+          },
+          "depth": 0,
+          "target": null,
+          "peer": null,
+          "previousChange": null
+        }
+      },
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 73767053,
+          "bytes": 104779,
+          "sha256": "92e346fa507bee08ca39dbb9b98253d335fc9ba0d18eb63c2da4839fa772610f"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 146194470,
+          "bytes": 76453,
+          "sha256": "bf425b32ba5e7982a8fdaa3aabeb53eef49dc0ff91380a9272e3103c25aa9e95"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:83f1e16e85183a92",
+        "sourceChoiceSha256": "2f26f39d344e29d60406d8aced33c8ed8d8e161fa3aba1321f1d16e983135759",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:83f1e16e85183a92"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:83f1e16e85183a92"
+        ],
+        "beforeSha256": "dbde4e2cd11bc6b60718f7f3802254849f94eafa99fae42d9880a4c968991f71",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 146270923,
+          "bytes": 10864,
+          "sha256": "7a32740143fc8e4d2a9c6f05be322382ee18e52247d004a78eeeb87a1f64a5eb"
+        }
+      },
+      "review": {
+        "Why": "pending native full-context review; retain orange",
+        "Check": "separate candidate where own actuator producer, pending native review",
+        "Observed": "typed measuring helper tested only on retained synthetic public transitions; actual TRIA return must be replayed"
+      }
+    },
+    {
+      "id": "TRIA:L6:action:88",
+      "sequence": 88,
+      "level": 6,
+      "criterion": "actuators.select_displaced_piece",
+      "legacy": null,
+      "composedF": {
+        "reason": "The selected arrangement needs the piece at row 8, column 11 at row 5, column 13 and the selection can reveal the marks of the controls.",
+        "expectation": null,
+        "result": "120 pixels changed. The return supported the prediction after Click."
+      },
+      "candidateChoice": {
+        "sequence": 88,
+        "why": "The piece at row 8, column 11 must reach the destination of the selected arrangement at row 5, column 13. The selection of the piece at row 8, column 11 can reveal the marks of the controls.",
+        "check": "Check whether the selection is at row 8, column 11. Check whether all 9 pieces keep the positions."
+      },
+      "facts": {
+        "kind": "select",
+        "piece": [
+          10,
+          7
+        ],
+        "goal": [
+          12,
+          4
+        ],
+        "unknownPieces": 9,
+        "controls": {
+          "15/5d975db5187c69a3786ddcde81626ae4a501e8aa9dbe379d51b6dbd3a87d01e8": [
+            2,
+            2
+          ],
+          "15/a01a4db26f30b8047c48e09bf619a273922fc4d08b558636f880715187c71e49": [
+            18,
+            4
+          ],
+          "15/d3d9f29629b7162d6c4d36eedfdfa228415255d326cd31a0f165a6034d539aea": [
+            6,
+            6
+          ],
+          "8/5d975db5187c69a3786ddcde81626ae4a501e8aa9dbe379d51b6dbd3a87d01e8": [
+            3,
+            3
+          ],
+          "8/a01a4db26f30b8047c48e09bf619a273922fc4d08b558636f880715187c71e49": [
+            8,
+            13
+          ],
+          "8/d3d9f29629b7162d6c4d36eedfdfa228415255d326cd31a0f165a6034d539aea": [
+            9,
+            9
+          ],
+          "9/5d975db5187c69a3786ddcde81626ae4a501e8aa9dbe379d51b6dbd3a87d01e8": [
+            1,
+            1
+          ],
+          "9/a01a4db26f30b8047c48e09bf619a273922fc4d08b558636f880715187c71e49": [
+            9,
+            9
+          ],
+          "9/d3d9f29629b7162d6c4d36eedfdfa228415255d326cd31a0f165a6034d539aea": [
+            3,
+            3
+          ]
+        },
+        "destination": {
+          "target": [
+            [
+              10,
+              3,
+              8
+            ],
+            [
+              10,
+              4,
+              15
+            ],
+            [
+              10,
+              5,
+              9
+            ],
+            [
+              11,
+              3,
+              9
+            ],
+            [
+              11,
+              4,
+              8
+            ],
+            [
+              11,
+              6,
+              15
+            ],
+            [
+              12,
+              3,
+              8
+            ],
+            [
+              12,
+              4,
+              15
+            ],
+            [
+              12,
+              5,
+              9
+            ]
+          ],
+          "already_preserved": [
+            [
+              10,
+              3,
+              8
+            ]
+          ],
+          "remove": [
+            [
+              1,
+              7,
+              15
+            ],
+            [
+              2,
+              7,
+              15
+            ],
+            [
+              3,
+              11,
+              8
+            ],
+            [
+              5,
+              4,
+              8
+            ],
+            [
+              10,
+              7,
+              15
+            ],
+            [
+              12,
+              11,
+              9
+            ],
+            [
+              17,
+              5,
+              9
+            ],
+            [
+              18,
+              4,
+              9
+            ]
+          ],
+          "add": [
+            [
+              10,
+              4,
+              15
+            ],
+            [
+              10,
+              5,
+              9
+            ],
+            [
+              11,
+              3,
+              9
+            ],
+            [
+              11,
+              4,
+              8
+            ],
+            [
+              11,
+              6,
+              15
+            ],
+            [
+              12,
+              3,
+              8
+            ],
+            [
+              12,
+              4,
+              15
+            ],
+            [
+              12,
+              5,
+              9
+            ]
+          ],
+          "relation": "same_typed_relative_displacements_as_visible_model",
+          "terminal_role": "hypothesis_until_observed_boundary"
+        }
+      },
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 101610226,
+          "bytes": 472467,
+          "sha256": "67aab39a67ffef87269c95a82a69da89e2b31548857f4a65e4e2a6c88bd2a2d0"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 172969224,
+          "bytes": 374731,
+          "sha256": "18183de47d5d53a884be7ae402442ea7a3988c0b399f4e754f45eb5351ec819c"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:88:frame:ff0d91ac33075546",
+        "sourceChoiceSha256": "afa15dbb3598a1976df44fd6c7ec2206d562c817cd963c851e6bbf168f686209",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:88:frame:ff0d91ac33075546",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:cd5447102729bfd8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:84b97bcb71196c8e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:60f2ef696c489f1e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:1697185235f09f75",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:02c8bd69c202cb0c"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:88:frame:ff0d91ac33075546",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:cd5447102729bfd8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:84b97bcb71196c8e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:60f2ef696c489f1e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:1697185235f09f75",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:02c8bd69c202cb0c"
+        ],
+        "beforeSha256": "fd7ab89abc83c86f74b437377a7ad61b83a70a11cddb67f71a34437f434d3977",
+        "publicCommandSha256": "ee9e08c174a27a9f1bd283d15a4553ad0b153160c9f5026419846f9a2c5944d1",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 173343955,
+          "bytes": 90976,
+          "sha256": "582a3dd54df8d11e74f6964f99a73c96ddf6ca6c8b2308f2ff043ec32e141b8b"
+        }
+      },
+      "review": {
+        "Why": "pending native full-context review; retain orange",
+        "Check": "separate candidate where own actuator producer, pending native review",
+        "Observed": "typed measuring helper tested only on retained synthetic public transitions; actual TRIA return must be replayed"
+      }
+    },
+    {
+      "id": "TRIA:L6:action:97",
+      "sequence": 97,
+      "level": 6,
+      "criterion": "actuators.compose_measured_route",
+      "legacy": {
+        "reason": "The arrangement needs this piece at row 7, column 11. SIC found a route there in 2 clicks using measured controls. Of the reachable arrangements compared, this one uses the fewest clicks in total (15). Equal totals are ordered by the first differing piece position and then its destination, using row and column order. Moving the control mark from row 3, column 3 to row 3, column 1 in its panel should put the selected piece at row 12, column 11.",
+        "expectation": "The selected piece lands at row 12, column 11 and the other pieces keep their positions.",
+        "result": "The selected piece reached row 12, column 11 while the other pieces kept their positions."
+      },
+      "composedF": {
+        "reason": "The route of 2 clicks can reach the destination at row 7, column 11 with the measured effects and the selected arrangement minimizes the count of 15 clicks among the compared arrangements and the selected arrangement ranks first with the order of the row and the column and the measured effect can move the selected piece to row 12, column 11.",
+        "expectation": null,
+        "result": "58 pixels changed. The return supported the prediction after Click."
+      },
+      "candidateChoice": {
+        "sequence": 97,
+        "why": "Click at pixel (4, 58) should move the mark of the control from the cell of the panel at row 3, column 3 to the cell of the panel at row 3, column 1. The measured effects predict the next landing at row 12, column 11. The route of 2 clicks can reach the planned destination at row 7, column 11 with the measured effects. The selected arrangement minimizes the count of 15 clicks among the compared arrangements. The order of the row and the column compares the position of each piece before the destination of each piece. The first mismatch of the placements resolves the tie of the cost.",
+        "check": "Check whether the selected piece reaches the next landing at row 12, column 11. Check whether 8 other pieces keep the positions."
+      },
+      "facts": {
+        "kind": "place",
+        "pad": "5d975db5187c69a3786ddcde81626ae4a501e8aa9dbe379d51b6dbd3a87d01e8",
+        "nextMarker": [
+          0,
+          2
+        ],
+        "gains": [
+          1,
+          1
+        ],
+        "expected": [
+          10,
+          11
+        ],
+        "routeClicks": 2,
+        "arrangementClicks": 15,
+        "arrangementTie": true,
+        "selected": [
+          12,
+          11
+        ],
+        "goal": [
+          10,
+          6
+        ],
+        "marker": [
+          2,
+          2
+        ],
+        "unknownPieces": 0,
+        "controls": {
+          "15/5d975db5187c69a3786ddcde81626ae4a501e8aa9dbe379d51b6dbd3a87d01e8": [
+            2,
+            2
+          ],
+          "15/a01a4db26f30b8047c48e09bf619a273922fc4d08b558636f880715187c71e49": [
+            18,
+            4
+          ],
+          "15/d3d9f29629b7162d6c4d36eedfdfa228415255d326cd31a0f165a6034d539aea": [
+            6,
+            6
+          ],
+          "8/5d975db5187c69a3786ddcde81626ae4a501e8aa9dbe379d51b6dbd3a87d01e8": [
+            3,
+            3
+          ],
+          "8/a01a4db26f30b8047c48e09bf619a273922fc4d08b558636f880715187c71e49": [
+            8,
+            13
+          ],
+          "8/d3d9f29629b7162d6c4d36eedfdfa228415255d326cd31a0f165a6034d539aea": [
+            9,
+            9
+          ],
+          "9/5d975db5187c69a3786ddcde81626ae4a501e8aa9dbe379d51b6dbd3a87d01e8": [
+            1,
+            1
+          ],
+          "9/a01a4db26f30b8047c48e09bf619a273922fc4d08b558636f880715187c71e49": [
+            9,
+            9
+          ],
+          "9/d3d9f29629b7162d6c4d36eedfdfa228415255d326cd31a0f165a6034d539aea": [
+            3,
+            3
+          ]
+        },
+        "destination": {
+          "add": [
+            [
+              10,
+              4,
+              15
+            ],
+            [
+              10,
+              5,
+              9
+            ],
+            [
+              11,
+              3,
+              9
+            ],
+            [
+              11,
+              4,
+              8
+            ],
+            [
+              11,
+              6,
+              15
+            ],
+            [
+              12,
+              3,
+              8
+            ],
+            [
+              12,
+              4,
+              15
+            ],
+            [
+              12,
+              5,
+              9
+            ]
+          ],
+          "already_preserved": [
+            [
+              10,
+              3,
+              8
+            ]
+          ],
+          "relation": "same_typed_relative_displacements_as_visible_model",
+          "remove": [
+            [
+              1,
+              7,
+              15
+            ],
+            [
+              2,
+              7,
+              15
+            ],
+            [
+              3,
+              11,
+              8
+            ],
+            [
+              5,
+              4,
+              8
+            ],
+            [
+              10,
+              7,
+              15
+            ],
+            [
+              12,
+              11,
+              9
+            ],
+            [
+              17,
+              5,
+              9
+            ],
+            [
+              18,
+              4,
+              9
+            ]
+          ],
+          "target": [
+            [
+              10,
+              3,
+              8
+            ],
+            [
+              10,
+              4,
+              15
+            ],
+            [
+              10,
+              5,
+              9
+            ],
+            [
+              11,
+              3,
+              9
+            ],
+            [
+              11,
+              4,
+              8
+            ],
+            [
+              11,
+              6,
+              15
+            ],
+            [
+              12,
+              3,
+              8
+            ],
+            [
+              12,
+              4,
+              15
+            ],
+            [
+              12,
+              5,
+              9
+            ]
+          ],
+          "terminal_role": "hypothesis_until_observed_boundary"
+        }
+      },
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 104179127,
+          "bytes": 288014,
+          "sha256": "c3a707b9597644b36b0d6418a07b1634967e0512c9ca8ac0f0b24b4862504a3c"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 175481042,
+          "bytes": 184715,
+          "sha256": "6bcc8475ec9b6785fad716a5d89b6a044845ca4ca27eb309a1fb7a1ce675d767"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:97:frame:a86e4e1455831dae",
+        "sourceChoiceSha256": "5c717b8bfb88f54323ae6373361295137c3afa4fcea7a9f30e818ac3ecfee22f",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:97:frame:a86e4e1455831dae",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:8e6bc82ab8c8e487",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:91:frame:11941767e00bdc79",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:92:frame:d4e59133627103b7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:93:frame:074d7c11496a8480",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:94:frame:597042615a241dd1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:95:frame:a12148c008261cd6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:96:frame:dd1941abfeb07154"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:97:frame:a86e4e1455831dae",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:8e6bc82ab8c8e487",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:91:frame:11941767e00bdc79",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:92:frame:d4e59133627103b7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:93:frame:074d7c11496a8480",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:94:frame:597042615a241dd1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:95:frame:a12148c008261cd6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:96:frame:dd1941abfeb07154"
+        ],
+        "beforeSha256": "7d540b4f1540bbfb5b7bf12f555be774f96aa252c90f1e8a333b41c1f46eea8f",
+        "publicCommandSha256": "79369f031da7aeee87811edcfc17647e556cbd1e0e9e1f23a1d2527c061b8aa9",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 175665757,
+          "bytes": 94428,
+          "sha256": "99d2d0b45e7be225d07e854df3107c9c1bcedb0a526ac0c8477bde7ee5467b1a"
+        }
+      },
+      "review": {
+        "Why": "pending native full-context review; retain orange",
+        "Check": "separate candidate where own actuator producer, pending native review",
+        "Observed": "typed measuring helper tested only on retained synthetic public transitions; actual TRIA return must be replayed"
+      }
+    },
+    {
+      "id": "TRIA:L6:action:119",
+      "sequence": 119,
+      "level": 6,
+      "criterion": "actuators.compose_measured_route",
+      "legacy": {
+        "reason": "The arrangement needs this piece at row 6, column 10. SIC found a route there in 1 click using measured controls. Of the reachable arrangements compared, this one uses the fewest clicks in total (1). Moving the control mark from row 2, column 1 to row 3, column 3 in its panel should put the selected piece at row 6, column 10.",
+        "expectation": "The selected piece lands at row 6, column 10 and the other pieces keep their positions.",
+        "result": "The winning animation shows the pieces in the relative positions displayed by the example. The game recorded another completed level."
+      },
+      "composedF": {
+        "reason": "The route of 1 click can reach the destination at row 6, column 10 with the measured effects and the selected arrangement minimizes the count of 1 click among the compared arrangements and the measured effect can move the selected piece to row 6, column 10.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "candidateChoice": {
+        "sequence": 119,
+        "why": "Click at pixel (40, 58) should move the mark of the control from the cell of the panel at row 2, column 1 to the cell of the panel at row 3, column 3. The measured effects predict the next landing at row 6, column 10. The route of 1 click can reach the planned destination at row 6, column 10 with the measured effects. The next landing matches the planned destination. The selected arrangement minimizes the count of 1 click among the compared arrangements.",
+        "check": "Check whether the selected piece reaches the next landing at row 6, column 10. Check whether 8 other pieces keep the positions."
+      },
+      "facts": {
+        "kind": "place",
+        "pad": "a01a4db26f30b8047c48e09bf619a273922fc4d08b558636f880715187c71e49",
+        "nextMarker": [
+          2,
+          2
+        ],
+        "gains": [
+          8,
+          13
+        ],
+        "expected": [
+          9,
+          5
+        ],
+        "routeClicks": 1,
+        "arrangementClicks": 1,
+        "selected": [
+          12,
+          6
+        ],
+        "goal": [
+          9,
+          5
+        ],
+        "marker": [
+          0,
+          1
+        ],
+        "unknownPieces": 0,
+        "controls": {
+          "15/5d975db5187c69a3786ddcde81626ae4a501e8aa9dbe379d51b6dbd3a87d01e8": [
+            2,
+            2
+          ],
+          "15/a01a4db26f30b8047c48e09bf619a273922fc4d08b558636f880715187c71e49": [
+            18,
+            4
+          ],
+          "15/d3d9f29629b7162d6c4d36eedfdfa228415255d326cd31a0f165a6034d539aea": [
+            6,
+            6
+          ],
+          "8/5d975db5187c69a3786ddcde81626ae4a501e8aa9dbe379d51b6dbd3a87d01e8": [
+            3,
+            3
+          ],
+          "8/a01a4db26f30b8047c48e09bf619a273922fc4d08b558636f880715187c71e49": [
+            8,
+            13
+          ],
+          "8/d3d9f29629b7162d6c4d36eedfdfa228415255d326cd31a0f165a6034d539aea": [
+            9,
+            9
+          ],
+          "9/5d975db5187c69a3786ddcde81626ae4a501e8aa9dbe379d51b6dbd3a87d01e8": [
+            1,
+            1
+          ],
+          "9/a01a4db26f30b8047c48e09bf619a273922fc4d08b558636f880715187c71e49": [
+            9,
+            9
+          ],
+          "9/d3d9f29629b7162d6c4d36eedfdfa228415255d326cd31a0f165a6034d539aea": [
+            3,
+            3
+          ]
+        },
+        "destination": {
+          "add": [
+            [
+              10,
+              4,
+              15
+            ],
+            [
+              10,
+              5,
+              9
+            ],
+            [
+              11,
+              3,
+              9
+            ],
+            [
+              11,
+              4,
+              8
+            ],
+            [
+              11,
+              6,
+              15
+            ],
+            [
+              12,
+              3,
+              8
+            ],
+            [
+              12,
+              4,
+              15
+            ],
+            [
+              12,
+              5,
+              9
+            ]
+          ],
+          "already_preserved": [
+            [
+              10,
+              3,
+              8
+            ]
+          ],
+          "relation": "same_typed_relative_displacements_as_visible_model",
+          "remove": [
+            [
+              1,
+              7,
+              15
+            ],
+            [
+              2,
+              7,
+              15
+            ],
+            [
+              3,
+              11,
+              8
+            ],
+            [
+              5,
+              4,
+              8
+            ],
+            [
+              10,
+              7,
+              15
+            ],
+            [
+              12,
+              11,
+              9
+            ],
+            [
+              17,
+              5,
+              9
+            ],
+            [
+              18,
+              4,
+              9
+            ]
+          ],
+          "target": [
+            [
+              10,
+              3,
+              8
+            ],
+            [
+              10,
+              4,
+              15
+            ],
+            [
+              10,
+              5,
+              9
+            ],
+            [
+              11,
+              3,
+              9
+            ],
+            [
+              11,
+              4,
+              8
+            ],
+            [
+              11,
+              6,
+              15
+            ],
+            [
+              12,
+              3,
+              8
+            ],
+            [
+              12,
+              4,
+              15
+            ],
+            [
+              12,
+              5,
+              9
+            ]
+          ],
+          "terminal_role": "hypothesis_until_observed_boundary"
+        }
+      },
+      "evidence": {
+        "detail": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 113618170,
+          "bytes": 887010,
+          "sha256": "95a3197038bdca7bcdd8a707b85dde95c6d887fe949e33848e9123c6f458749a"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 184756953,
+          "bytes": 765462,
+          "sha256": "dd2772c3553374b28597073dde2d9bb2391e852cb098373c5c0edaf6eec17daa"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:119:frame:fb3efb1d36c1e9b3",
+        "sourceChoiceSha256": "da4bbeb1c73a1035706e8a7fbe48101fdb14ddbefb0c730a76d76cbfa6fd4e7d",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:119:frame:fb3efb1d36c1e9b3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:a45f200c1c65fdcd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54a097a5da2db03e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:f3b9fbee224d1694",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:8343862a4d942e15",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:115:frame:b09a8122bd7b3d09",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:116:frame:1945037a9020ba7f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:117:frame:479a38bdb30d1ec1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:118:frame:d4e0c2f8a7083530"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:119:frame:fb3efb1d36c1e9b3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:a45f200c1c65fdcd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54a097a5da2db03e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:f3b9fbee224d1694",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:8343862a4d942e15",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:115:frame:b09a8122bd7b3d09",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:116:frame:1945037a9020ba7f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:117:frame:479a38bdb30d1ec1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:118:frame:d4e0c2f8a7083530"
+        ],
+        "beforeSha256": "e728c1e3e3fae82e3f5a3cf44e2d1ae466d17239007b7432246ac81fdde6083c",
+        "publicCommandSha256": "d97e14f3f9a0be59b59d434dacb06b4077eb73034558ee6ac10828fcb954df0c",
+        "acquired": {
+          "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 185522415,
+          "bytes": 98934,
+          "sha256": "e245891b6ea45d053284d44a86e08847a83c05cf5b66c04363a8f2cc61cc4e4d"
+        }
+      },
+      "review": {
+        "Why": "pending native full-context review; retain orange",
+        "Check": "separate candidate where own actuator producer, pending native review",
+        "Observed": "typed measuring helper tested only on retained synthetic public transitions; actual TRIA return must be replayed"
+      }
+    }
+  ]
+}

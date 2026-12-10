@@ -1,0 +1,39 @@
+{
+  "schema": "sic.lot4.series-checkpoint.v1",
+  "series": 2,
+  "branch": "codex/sic-clarity-lot-4",
+  "precedingHead": "822f7bb72ed008baf0704e9d6761283b1546147c",
+  "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "nativeRun": 48395000648,
+  "qualification": "Existing F evidence reviewed; no replay or shared-producer changes. Ratings apply only to listed actions.",
+  "games": [
+    {
+      "game": "AS66",
+      "actionsRead": 25,
+      "total": 161,
+      "fields": 75,
+      "rating": 1.4,
+      "completeGame": false
+    },
+    {
+      "game": "CN04",
+      "actionsRead": 68,
+      "total": 240,
+      "fields": 204,
+      "rating": 1.7,
+      "completeGame": false
+    },
+    {
+      "game": "CRAF",
+      "actionsRead": 63,
+      "total": 106,
+      "fields": 189,
+      "rating": 1.5,
+      "completeGame": false
+    }
+  ],
+  "totalActionsRead": 156,
+  "totalFieldsRead": 468,
+  "admittedFields": 0,
+  "nextAction": "Read FOGW/GABA/HANO retained chains; prioritize targeted run 48469574987 on 822f7bb7, then judge modified priority fields before new ratings."
+}

@@ -1,0 +1,274 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "game": "PRTL",
+  "scope": "Complete the missing selection, pair-entry test and witnessed-exit dependency of the first level. Native replay still required.",
+  "priorNativeSource": "51b3e647199084b91c6d11f389c343887aaac0ab",
+  "priorActions": [
+    2,
+    4,
+    5,
+    6
+  ],
+  "sourceFiles": [
+    "src/sic/choice-basic-link-rationale.ts",
+    "src/sic/link-openings.ts"
+  ],
+  "change": "Retain a factual crossing witness from the already classified public return. No decision, command order, geometry or native guard changes.",
+  "examples": [
+    {
+      "facts": {
+        "kind": "select",
+        "command": 6,
+        "point": [
+          20,
+          3
+        ],
+        "actor": [
+          11,
+          51,
+          13,
+          54
+        ],
+        "target": [
+          17,
+          2,
+          24,
+          4
+        ],
+        "goal": [
+          48,
+          47,
+          52,
+          54
+        ],
+        "selectedIndex": 0,
+        "chosenIndex": 1,
+        "openings": [
+          {
+            "box": [
+              3,
+              47,
+              3,
+              54
+            ],
+            "point": [
+              3,
+              50
+            ],
+            "button": [
+              4,
+              2,
+              11,
+              4
+            ],
+            "present": true,
+            "symbolPixels": 8,
+            "controlActive": true
+          },
+          {
+            "box": [
+              60,
+              47,
+              60,
+              54
+            ],
+            "point": [
+              60,
+              50
+            ],
+            "button": [
+              17,
+              2,
+              24,
+              4
+            ],
+            "present": false,
+            "symbolPixels": 0,
+            "controlActive": false
+          }
+        ]
+      },
+      "Why": "The marked surface at pixel (61, 51) lacks the symbol of the control at pixel (21, 4). The planned transfer requires both openings at pixel (4, 51) and pixel (61, 51). Select the control at pixel (21, 4) to prepare the placement of the symbol at pixel (61, 51).",
+      "Check": "Check whether the control at pixel (21, 4) is active. Check whether the moving piece stays at pixel (13, 53).",
+      "evidenceScope": "Synthetic counterexample fixture; not a native admission."
+    },
+    {
+      "facts": {
+        "kind": "walk",
+        "command": 3,
+        "actor": [
+          11,
+          51,
+          13,
+          54
+        ],
+        "target": [
+          3,
+          47,
+          3,
+          54
+        ],
+        "goal": [
+          48,
+          47,
+          52,
+          54
+        ],
+        "selectedIndex": 0,
+        "chosenIndex": 0,
+        "openings": [
+          {
+            "box": [
+              3,
+              47,
+              3,
+              54
+            ],
+            "point": [
+              3,
+              50
+            ],
+            "button": [
+              4,
+              2,
+              11,
+              4
+            ],
+            "present": true,
+            "symbolPixels": 8,
+            "controlActive": true
+          },
+          {
+            "box": [
+              60,
+              47,
+              60,
+              54
+            ],
+            "point": [
+              60,
+              50
+            ],
+            "button": [
+              17,
+              2,
+              24,
+              4
+            ],
+            "present": true,
+            "symbolPixels": 8,
+            "controlActive": false
+          }
+        ]
+      },
+      "Why": "Both openings at pixel (4, 51) and pixel (61, 51) have their symbols. Use Left to approach the marked opening at pixel (4, 51). The entry at pixel (4, 51) tests the transfer through the paired opening at pixel (61, 51).",
+      "Check": "Check whether the moving piece approaches the marked opening at pixel (4, 51) or the moving piece transfers through the paired opening at pixel (61, 51).",
+      "evidenceScope": "Synthetic counterexample fixture; not a native admission."
+    },
+    {
+      "facts": {
+        "kind": "walk",
+        "command": 3,
+        "actor": [
+          56,
+          51,
+          58,
+          54
+        ],
+        "target": [
+          48,
+          47,
+          52,
+          54
+        ],
+        "goal": [
+          48,
+          47,
+          52,
+          54
+        ],
+        "selectedIndex": 0,
+        "chosenIndex": 1,
+        "openings": [
+          {
+            "box": [
+              3,
+              47,
+              3,
+              54
+            ],
+            "point": [
+              3,
+              50
+            ],
+            "button": [
+              4,
+              2,
+              11,
+              4
+            ],
+            "present": true,
+            "symbolPixels": 8,
+            "controlActive": true
+          },
+          {
+            "box": [
+              60,
+              47,
+              60,
+              54
+            ],
+            "point": [
+              60,
+              50
+            ],
+            "button": [
+              17,
+              2,
+              24,
+              4
+            ],
+            "present": true,
+            "symbolPixels": 8,
+            "controlActive": false
+          }
+        ],
+        "crossing": {
+          "from": [
+            6,
+            51,
+            8,
+            54
+          ],
+          "to": [
+            56,
+            51,
+            58,
+            54
+          ],
+          "ref": "basic-link-test:epoch:1:revision:5:frame:abc"
+        }
+      },
+      "Why": "The observed crossing moved the moving piece from pixel (8, 53) to pixel (58, 53). Use Left to approach the marked exit at pixel (51, 51).",
+      "Check": "Check whether the moving piece approaches the marked exit at pixel (51, 51). Check whether the contact with the marked exit at pixel (51, 51) advances the level.",
+      "evidenceScope": "Synthetic counterexample fixture; not a native admission."
+    }
+  ],
+  "validation": {
+    "tests": "tests/sic-choice-basic-link-rationale.test.ts",
+    "passed": 4,
+    "typecheck": "Strict targeted TypeScript for helper and link-openings passed.",
+    "negativeCases": [
+      "selected control already active",
+      "partner already marked",
+      "wrong command direction",
+      "exit changed to other side",
+      "missing or foreign crossing evidence",
+      "different current actor position than the witnessed crossing"
+    ]
+  },
+  "admissionChanged": false,
+  "ratingsChanged": false,
+  "nextAction": "Replay PRTL from L1 as the explicit series-02 witness, then read all six first-level actions in order with their actual images. Keep generic Observed orange."
+}

@@ -7,50 +7,7 @@ const command = (ref: string) => input(Number(ref.replace(/^ACTION/, '')));
 const cell = ([x, y]: readonly number[]) => site(x! + 1, y! + 1);
 const pixel = ([x, y]: readonly number[]) => site(x! + 1, y! + 1, 'pixel');
 
-export interface CargoChoiceFacts {
-  intent: 'move' | 'attach' | 'turn' | 'drop'; known: boolean; input: string;
-  at: { actor: NativePoint; cargo: NativePoint[][]; held: number; delivered: number };
-  next: { actor: NativePoint; cargo: NativePoint[][]; held: number; delivered: number };
-  subject: number; nextInteraction?: { intent: 'move' | 'attach' | 'turn' | 'drop'; subject: number; actor: NativePoint; cargo: NativePoint[][] };
-  approach: number | null; placement?: NativePoint[]; fitsAfterTurn: boolean; turningCell: boolean;
-  plan?: { length: number; method: 'shorter_sequences_first' | 'compare_placements' }; index: number; totalSteps: number;
-  floor: string[]; destinations: string[][]; pivot: string[];
-}
-export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly string[]) {
-  const tiles = count('tile', facts.subject >= 0 ? facts.next.cargo[facts.subject]!.length : facts.at.held >= 0 ? facts.at.cargo[facts.at.held]!.length : 0);
-  let clause: Clause;
-  if (facts.intent === 'attach') clause = relate('so',
-    action('have', { subject: noun('actor'), object: count('group', 1, undefined, 'unaddressed'), location: noun('cell', { modifier: 'adjacent' }) }),
-    action('test', { subject: command(facts.input), object: noun('transfer', { of: tiles }), tense: facts.known ? 'can' : 'may' }));
-  else if (facts.intent === 'turn') clause = all([
-    action('occupy', { subject: noun('actor'), object: noun('cell', { modifier: 'marked' }) }),
-    action('fit', { subject: noun('rotation', { modifier: 'modeled' }), object: noun('cell', { modifier: 'free', plural: true }) }),
-    facts.fitsAfterTurn ? relate('and', action('match', { subject: noun('orientation', { modifier: 'current' }), object: noun('receiver'), negative: true }),
-      action('match', { subject: noun('orientation', { modifier: 'projected' }), object: noun('receiver') }))
-      : action('preserve', { subject: noun('rotation', { modifier: 'modeled' }), object: noun('route', { modifier: 'compatible' }) }),
-  ]);
-  else if (facts.intent === 'drop') clause = relate('so',
-    action('match', { subject: tiles, object: noun('receiver', { modifier: 'compatible', plural: true }) }),
-    action('leave', { subject: noun('release'), object: tiles, location: noun('receiver', { modifier: 'compatible', plural: true }), tense: facts.known ? 'can' : 'may' }));
-  else {
-    const next = facts.nextInteraction;
-    clause = relate('so', action('preserve', { subject: noun('route', { modifier: 'modeled' }), object: noun('cell', { modifier: 'free', plural: true }) }),
-      next?.intent === 'attach' ? action('approach', { subject: noun('actor'), object: noun('group', { modifier: 'next' }), tense: facts.known ? 'can' : 'may',
-        purpose: action('test', { object: noun('transfer', { of: noun('tile', { plural: true }) }) }) })
-        : next?.intent === 'turn' ? action('reach', { subject: noun('actor'), object: noun('cell', { modifier: 'marked' }), tense: facts.known ? 'can' : 'may',
-          purpose: action('change', { object: noun('orientation', { of: noun('tile', { plural: true }) }) }) })
-          : next?.intent === 'drop' ? action('align', { subject: noun('route', { modifier: 'modeled' }), object: noun('tile', { plural: true }), tense: 'can',
-            destination: { preposition: 'with', term: noun('receiver', { plural: true }) } })
-            : action('preserve', { subject: noun('move', { modifier: 'modeled' }), object: noun('arrangement', { modifier: 'compatible' }) }));
-  }
-  if (facts.index === 0 && facts.plan?.length === facts.totalSteps) clause = relate('and', clause,
-    facts.plan.method === 'shorter_sequences_first'
-      ? action('rank', { subject: noun('route', { modifier: 'complete' }), state: 'first', destination: { preposition: 'among', term: noun('sequence', { modifier: 'compared', plural: true }) },
-        instrument: noun('order', { of: noun('length') }), extent: count('command', facts.plan.length) })
-      : action('minimize', { subject: noun('route', { modifier: 'selected' }), object: noun('count', { of: noun('command', { plural: true }) }),
-        destination: { preposition: 'among', term: noun('route', { modifier: 'compared', plural: true }) } }));
-  return choiceRationale(`cargo.${facts.intent}_${facts.known ? 'measured' : 'modeled'}`, clause, { ...facts }, evidence);
-}
+export { cargoChoiceRationale, type CargoChoiceFacts } from './choice-pivot-cargo-rationale.ts';
 
 export interface PortChoiceFacts {
   strategy: string; input: string; part: number | null; active: number | null;

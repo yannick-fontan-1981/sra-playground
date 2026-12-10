@@ -1,12 +1,14 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { observedPatternArrival, observedTrackedRegions } from './completion-evidence.ts';
+import { observedPatternArrival, observedSettledRegions, observedTrackedRegions } from './completion-evidence.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
-import { gridChoiceRationale } from './choice-navigation-rationales.ts';
+import { gridChoiceRationale, type GridChoiceFacts } from './choice-navigation-rationales.ts';
+import { revealedGridChoiceRationale, type GridObstacleGate } from './choice-revealed-grid-rationale.ts';
 
 export const navigateRevealedGridId = 'sic_navigate_revealed_grid';
 
@@ -21,7 +23,9 @@ type Cell = 'wall' | 'free';
 type Reading = { position: number; obstacle: number | null; obstacles: number[]; risk: number[];
   memory: Partial<Record<number, Cell>>; charges: number; sentries?: number[]; sentryRisk?: number[];
   closedDoors?: number[]; landings?: Record<number, number>; failedEntrances?: number[]; nextHazards?: number[] };
-type Motion = { from: number; at: number };
+type Motion = { from: number; at: number; beforeRef?: string; afterRef?: string };
+type WaitOpening = { from: number; crossing: number; doors: number[]; command: string; beforeRef: string; afterRef: string };
+type EntryRejection = { from: number; target: number; command: string; beforeRef: string; afterRef: string };
 type RailTrack = { at: number; shifted: number[]; period?: number };
 type RailClock = { turn: number; rails: Record<string, RailTrack>; crossed: number[]; visits: number[]; scans: number[];
   gateGoal?: number; gateEntry?: { gate: number; from: number } };
@@ -31,7 +35,7 @@ type StationaryControl = { input: string; at: number; wall: number; before: stri
 type GuardedHold = { role: StationaryControl; rail: string; period: number; count: number; target: number };
 type CompletedNavigation = { epoch: number; score: number; before: string; after: string; actor: number; tint: number; inputs: string[] };
 type State = { epoch: number; score?: number; grid: Grid; last: Reading; previousObstacle: number | null; motions?: Motion[]; refs: string[]; consecutiveWaits: number; timing?: Timing; completed?: CompletedNavigation; stationary?: StationaryControl;
-  openingSources?: Partial<Record<number, string>> };
+  openingSources?: Partial<Record<number, string>>; readingRef?: string; previousObstacleRef?: string | null; previousObstacleAfterRef?: string | null; entryRejection?: EntryRejection | null; waitOpening?: WaitOpening | null };
 type Choice = { action: NativeCommand; kind: 'pulse' | 'wait' | 'move'; target: number; uncertain: boolean; entry?: number; selectedBy?: string;
   avoided?: { target:number; blocked:boolean; threatened:boolean } };
 type Walk = { action: string; target: number; entry?: number; cost?:number };
@@ -284,13 +288,13 @@ function axisDistance(a: number, b: number, grid: Grid): number {
   return Math.abs(x - u) + Math.abs(y - v);
 }
 
-function track(previous: Reading, current: Reading, grid: Grid, motions: Motion[] = []): Motion[] {
+function track(previous: Reading, current: Reading, grid: Grid, motions: Motion[] = [], beforeRef?: string, afterRef?: string): Motion[] {
   const old = previous.obstacles ?? [];
   return current.obstacles.flatMap(at => {
     const nearby = old.filter(from => axisDistance(from, at, grid) <= 1);
     if (nearby.length !== 1 || current.obstacles.filter(other => axisDistance(nearby[0]!, other, grid) <= 1).length !== 1) return [];
     const from = nearby[0]!;
-    if (at !== from) return [{ from, at }];
+    if (at !== from) return [{ from, at, ...(beforeRef && afterRef ? { beforeRef, afterRef } : {}) }];
     const known = motions.find(motion => motion.at === at);
     return known ? [known] : [];
   });
@@ -508,19 +512,19 @@ export function projectRecalledNavigation(transfer: NavigationAcquisition, previ
   if (!grid || grid.actor !== transfer.grid.actor || grid.tint !== transfer.grid.tint || grid.mechanisms) return null;
   const last = read(rows, grid, previous?.last);
   if (!last) return null;
-  const local: State = previous ? { ...previous, last } : { epoch: observation.level_epoch, score: observation.levels_completed, grid, last, previousObstacle: null,
+  const local: State = previous ? { ...previous, last, readingRef: observation.observation_ref } : { epoch: observation.level_epoch, score: observation.levels_completed, grid, last, readingRef: observation.observation_ref, previousObstacle: null,
     refs: transfer.pulse ? [transfer.pulse, transfer.movement] : [transfer.movement], consecutiveWaits: 0 };
   const path = route(last, grid), choice = choose(local, path);
   if (!choice) return null;
   return { local, choice, box: tile(grid, choice.target), goal: tile(grid, grid.goal),
-    rationale: gridChoiceRationale({ branch: choice.selectedBy ?? 'weighted_route', command: choice.action.action_ref,
+    rationale: detailedNavigationChoice({ branch: choice.selectedBy ?? 'weighted_route', command: choice.action.action_ref,
       kind: choice.kind, from: coordinate(last.position, grid), target: coordinate(choice.target, grid), destination: coordinate(grid.goal, grid),
       uncertain: choice.uncertain, charges: last.charges, unknown: path?.filter(step => !last.memory[step.target]).length ?? Number(!last.memory[choice.target]),
       blocked: false, predictedDanger: !!last.nextHazards?.includes(choice.target), currentSafe: !last.nextHazards?.includes(last.position),
       waits: local.consecutiveWaits, ...(path ? { path: path.map(step => ({ target: coordinate(step.target, grid), cost: step.cost })) } : {}),
       ...(choice.avoided?{avoided:{...choice.avoided,target:coordinate(choice.avoided.target,grid)}}:{}),
       ...(local.openingSources?.[choice.target] ? { openingEvidence: local.openingSources[choice.target] } : {}),
-      riskCells: last.risk.length, patrolCells: last.sentryRisk?.length ?? 0, failedEntrances: last.failedEntrances?.length ?? 0 },
+      riskCells: last.risk.length, patrolCells: last.sentryRisk?.length ?? 0, failedEntrances: last.failedEntrances?.length ?? 0 }, local, path, 0,
       [observation.observation_ref, ...local.refs, ...(local.openingSources?.[choice.target] ? [local.openingSources[choice.target]!] : [])]),
     novelty: !previous && (!!grid.multipleSentries !== !!transfer.grid.multipleSentries || grid.size !== transfer.grid.size || grid.pitch !== transfer.grid.pitch) };
 }
@@ -531,11 +535,18 @@ export function observeRecalledNavigation({ local, choice }: NonNullable<ReturnT
   if (!next) return { matched: false, local, stopped: true };
   const matched = choice.kind === 'pulse' ? next.charges < local.last.charges && Object.keys(next.memory).length > Object.keys(local.last.memory).length
     : choice.kind === 'move' ? next.position === choice.target : null;
+  let entryRejection: EntryRejection | null = null;
   if (choice.kind === 'move' && next.position === local.last.position
-    && !next.obstacles.includes(choice.target) && !next.risk.includes(choice.target)) next.memory[choice.target] = 'wall';
-  return { matched, stopped: false, local: { ...local, last: next,
+    && !next.obstacles.includes(choice.target) && !next.risk.includes(choice.target)) {
+    next.memory[choice.target] = 'wall';
+    if (local.readingRef) entryRejection = { from: local.last.position, target: choice.target, command: choice.action.action_ref,
+      beforeRef: local.readingRef, afterRef: ref };
+  }
+  return { matched, stopped: false, local: { ...local, last: next, readingRef: ref, entryRejection,
     previousObstacle: next.obstacle !== local.last.obstacle ? local.last.obstacle : local.previousObstacle,
-    ...(local.grid.actorPixels ? { motions: track(local.last, next, local.grid, local.motions) } : {}),
+    previousObstacleRef: (next.obstacle !== local.last.obstacle ? local.readingRef : local.previousObstacleRef) ?? null,
+    previousObstacleAfterRef: (next.obstacle !== local.last.obstacle ? ref : local.previousObstacleAfterRef) ?? null,
+    ...(local.grid.actorPixels ? { motions: track(local.last, next, local.grid, local.motions, local.readingRef, ref) } : {}),
     refs: [...local.refs.slice(-4), ref], consecutiveWaits: choice.kind === 'wait' ? local.consecutiveWaits + 1 : 0 } };
 }
 
@@ -561,10 +572,13 @@ function acquireNavigationStep(local: State, choice: Choice, after: NativeObserv
   const clock = timing?.clock;
   const didNotEnter = next.position === local.last.position || !!clock && next.position !== contact && frames.length > 0
     && !frames.some(frame => showsActor(frame, local.grid, contact));
+  let entryRejection: EntryRejection | null = null;
   if (!reset && !ejected && choice.kind === 'move' && didNotEnter
     && !next.obstacles.includes(contact) && !next.risk.includes(contact) && !next.closedDoors?.includes(contact)
     && (!timing || !local.last.sentries?.includes(contact) && !next.sentries?.includes(contact))) {
     next.memory[contact] = 'wall';
+    if (next.position === local.last.position) entryRejection = { from: local.last.position, target: contact,
+      command: choice.action.action_ref, beforeRef, afterRef: after.observation_ref };
   }
   const scanned = !reset && choice.kind === 'pulse' && !!local.grid.mechanisms?.pads[contact];
   const entered = clock && !reset && next.position !== local.last.position && local.grid.mechanisms?.doors[next.position] !== undefined
@@ -585,8 +599,21 @@ function acquireNavigationStep(local: State, choice: Choice, after: NativeObserv
     && local.last.memory[heldWall] === 'wall' && visibleStaticWall(second, local.grid, heldWall)
     ? { input: choice.action.action_ref, at: next.position, wall: heldWall,
       before: beforeRef, after: after.observation_ref } : local.stationary;
-  const state: State = { ...local, ...noteMeasuredOpenings(local, next, after.observation_ref), ...(stationary ? { stationary } : {}), score: after.levels_completed, last: next, previousObstacle: next.obstacle !== local.last.obstacle ? local.last.obstacle : local.previousObstacle,
-    ...(local.grid.actorPixels ? { motions: track(local.last, next, local.grid, local.motions) } : {}),
+  // A door is stored as free terrain even while closed. Only its measured
+  // closed-to-open edge can explain a new first step after a stationary wait.
+  const openedDoors = !reset && choice.kind === 'wait' && choice.action.action_ref === 'ACTION5' && next.position === local.last.position
+    && local.last.obstacles.includes(contact) && next.obstacles.includes(contact)
+    ? local.last.closedDoors?.filter(cell => cell !== contact && local.grid.mechanisms?.doors[cell] !== undefined
+      && next.closedDoors && !next.closedDoors.includes(cell)) : undefined;
+  const waitOpening: WaitOpening | null = openedDoors?.length ? {
+    from: local.last.position, crossing: contact, doors: openedDoors, command: choice.action.action_ref,
+    beforeRef, afterRef: after.observation_ref,
+  } : null;
+  const state: State = { ...local, ...(waitOpening || local.waitOpening ? { waitOpening } : {}), ...noteMeasuredOpenings(local, next, after.observation_ref), ...(stationary ? { stationary } : {}), score: after.levels_completed, last: next, readingRef: after.observation_ref, entryRejection,
+    previousObstacle: next.obstacle !== local.last.obstacle ? local.last.obstacle : local.previousObstacle,
+    previousObstacleRef: (next.obstacle !== local.last.obstacle ? beforeRef : local.previousObstacleRef) ?? null,
+    previousObstacleAfterRef: (next.obstacle !== local.last.obstacle ? after.observation_ref : local.previousObstacleAfterRef) ?? null,
+    ...(local.grid.actorPixels ? { motions: track(local.last, next, local.grid, local.motions, beforeRef, after.observation_ref) } : {}),
     ...(timing ? { timing: { start: timing.start, patrols: updateTracks(reset ? [] : timing.patrols, next.sentries ?? [], local.grid),
       walls: updateTracks(reset ? [] : timing.walls, next.obstacles, local.grid),
       scannedPads: reset ? [] : scanned ? [...timing.scannedPads, contact] : timing.scannedPads,
@@ -752,6 +779,84 @@ function explainNavigationStep({ grid, last, openingSources }: State, choice: Ch
   };
 }
 
+/** Narrative capture of the exact occupancy/forecast/approach predicates used
+ * by choose, chooseTimed and chooseWithPulseReserve. It never changes a choice. */
+function capturedObstacleGate(local: State, checkedCells: readonly number[]): GridObstacleGate | null {
+  if (!local.readingRef) return null;
+  const { grid, last, timing } = local, checked = [...new Set(checkedCells)];
+  const motions = timing ? [] : grid.actorPixels ? local.motions ?? []
+    : last.obstacle !== null && local.previousObstacle !== null
+      ? [{ from: local.previousObstacle, at: last.obstacle, beforeRef: local.previousObstacleRef, afterRef: local.previousObstacleAfterRef }] : [];
+  const approaching = !timing && checked.some(target => grid.actorPixels
+    ? local.motions?.some(({ at, from }) => target === 2 * at - from && axisDistance(at, target, grid) === 1)
+    : last.obstacle !== null && local.previousObstacle !== null && target === 2 * last.obstacle - local.previousObstacle);
+  return { mode: timing ? 'timed' : 'classic', capturedRef: local.readingRef,
+    checked: checked.map(cell => coordinate(cell, grid)),
+    occupied: checked.filter(cell => last.obstacles.includes(cell)).map(cell => coordinate(cell, grid)),
+    patrol: timing ? checked.filter(cell => last.sentries?.includes(cell)).map(cell => coordinate(cell, grid)) : [],
+    projected: timing ? checked.filter(cell => last.nextHazards?.includes(cell)).map(cell => coordinate(cell, grid)) : [],
+    approaching: !!approaching, neighborRequired: !!grid.actorPixels,
+    motions: motions.flatMap(motion => motion.beforeRef && motion.afterRef ? [{ from: coordinate(motion.from, grid),
+      at: coordinate(motion.at, grid), beforeRef: motion.beforeRef, afterRef: motion.afterRef }] : []) };
+}
+
+function detailedNavigationChoice(facts: GridChoiceFacts, local: State, path: readonly Walk[] | null | undefined,
+  stepIndex: number, evidence: readonly string[], initialPath: readonly Walk[] | null | undefined = path) {
+  const { grid, last, timing } = local;
+  const cell = ([x, y]: NativePoint) => y * grid.columns + x;
+  const from = cell(facts.from), target = cell(facts.target), entry = cell(facts.marker ?? facts.target);
+  // A held command does not consume a movement leg.
+  const remaining = path?.slice(facts.kind === 'move' ? stepIndex : 0) ?? null;
+  const remainingRoute = remaining?.map(leg => ({ target: coordinate(leg.target, grid), known: last.memory[leg.target] === 'free',
+    ...(leg.entry === undefined ? {} : { entry: coordinate(leg.entry, grid) }),
+    ...(leg.cost === undefined ? {} : { cost: leg.cost }) })) ?? null;
+  const direction = directions.find(([command]) => command === facts.command);
+  const adjacent = direction ? from + direction[1] + direction[2] * grid.columns : undefined;
+  const holdingWall = facts.kind === 'wait' && adjacent !== undefined && last.memory[adjacent] === 'wall'
+    ? coordinate(adjacent, grid) : null;
+  const first = initialPath?.[0];
+  const initialChecked = first ? [first.target, first.entry ?? first.target] : [entry, target];
+  const obstacleGate = stepIndex === 0 && facts.kind !== 'pulse'
+    ? capturedObstacleGate(local, facts.kind === 'wait' ? initialChecked : [target, entry]) : null;
+  const avoidedGate = facts.avoided ? capturedObstacleGate(local, initialChecked) : null;
+  const rejected = local.entryRejection;
+  const entryRejection = facts.kind === 'move' && stepIndex === 0 && rejected && rejected.afterRef === local.readingRef
+    && rejected.from === from && rejected.target !== entry && last.memory[rejected.target] === 'wall'
+    ? { ...rejected, from: coordinate(rejected.from, grid), target: coordinate(rejected.target, grid), mapValue: 'wall' as const } : null;
+  const previous = local.waitOpening;
+  const waitOpening = previous && previous.afterRef === local.readingRef && previous.from === from && facts.waits > 0
+    && facts.kind === 'move' && facts.branch === 'timed_route' && !facts.avoided && stepIndex === 0
+    && first?.target === target && first.action === facts.command && entry === target && previous.doors.includes(entry)
+    && last.closedDoors && !last.closedDoors.includes(entry) && last.obstacles.includes(previous.crossing)
+    && !hazardOnNextMove(last, entry)
+    ? { from: facts.from, crossing: coordinate(previous.crossing, grid), opened: coordinate(entry, grid),
+      command: previous.command, beforeRef: previous.beforeRef, afterRef: previous.afterRef } : null;
+  const factsEvidence = [...new Set([...evidence,
+    ...(waitOpening ? [waitOpening.beforeRef, waitOpening.afterRef] : []),
+    ...[obstacleGate, avoidedGate].flatMap(gate => gate ? [gate.capturedRef, ...gate.motions.flatMap(motion => [motion.beforeRef, motion.afterRef])] : []),
+    ...(entryRejection ? [entryRejection.beforeRef, entryRejection.afterRef] : [])])];
+  const clock = timing?.clock;
+  return revealedGridChoiceRationale({ ...facts, exit: coordinate(grid.goal, grid), entry: coordinate(entry, grid),
+    readingRef: local.readingRef, obstacleGate, avoidedGate, entryRejection, ...(waitOpening ? { waitOpening } : {}),
+    targetKnown: last.memory[target] === 'free', entryKnown: last.memory[entry] === 'free', stepIndex,
+    remainingRoute, remainingUnknown: remainingRoute?.filter(leg => !leg.known).length ?? Number(!last.memory[target]),
+    reserveSites: grid.charges, markerDirection: grid.mechanisms?.pads[entry] ?? null, holdingWall,
+    obstacles: last.obstacles.map(index => coordinate(index, grid)), patrols: (last.sentries ?? []).map(index => coordinate(index, grid)),
+    nextHazards: (last.nextHazards ?? []).map(index => coordinate(index, grid)),
+    destinationClosed: !!last.closedDoors?.includes(cell(facts.destination)),
+    pulseContext: clock ? { crossed: clock.crossed.length, nearbyScans: clock.scans.filter(index => axisDistance(index, from, grid) <= 2).length,
+      unknownNextFive: path?.slice(0, 5).filter(leg => !last.memory[leg.target]).length ?? 0,
+      atRecordedRisk: last.risk.includes(from), currentThreatened: !!last.nextHazards?.includes(from) } : null,
+    remainingHold: facts.hold ? facts.hold.count - stepIndex : null }, factsEvidence) ?? gridChoiceRationale(facts, evidence);
+}
+function navigationDetailFocus(grid: Grid, from: number, entry: number, destination: number) {
+  const reserve = grid.charges.map(([x, y]): NativeBox => [x, y, x, y]);
+  return [{ label: 'Controlled piece before the command', box: tile(grid, from) },
+    { label: 'Next entrance or crossing', box: tile(grid, entry) },
+    { label: destination === grid.goal ? 'Marked exit' : 'Current route destination', box: tile(grid, destination) },
+    { label: 'Map and pulse reserve', box: encloseReturnRegions(grid.box, reserve) }];
+}
+
 function nextNavigationHazards(local: State, rows: NativeRows): number[] {
   const timing = local.timing;
   return !timing ? [] : timing.clock
@@ -797,7 +902,7 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
       if (timing) last.nextHazards = [...new Set(timing.clock
         ? [...forecastTracks(timing.patrols), ...scheduledRailHazards(rows, grid, timing.clock)]
         : forecastTracks([...timing.walls, ...timing.patrols]))];
-      const local: State = prior ? { ...prior, last } : { epoch: observation.level_epoch, score: observation.levels_completed, grid, last, previousObstacle: null,
+      const local: State = prior ? { ...prior, last, readingRef: observation.observation_ref } : { epoch: observation.level_epoch, score: observation.levels_completed, grid, last, readingRef: observation.observation_ref, previousObstacle: null,
         refs: !normal && inherited ? inherited.refs : [], consecutiveWaits: 0, ...(timing ? { timing } : {}),
         ...(inherited?.completed ? { completed: inherited.completed } : {}) };
       const destination = navigationDestination(local);
@@ -849,9 +954,11 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
         steps: actions.map((action, index) => ({ action, expected_after: choice.kind === 'move' ? tile(grid, walk[index]?.target ?? choice.target) : null,
           resolutionExplanation: { ...explainNavigationStep(local, choice, destination, walk[index - 1]?.target ?? last.position,
             index === 0 && conditionalExit ? undefined : walk[index], path),
+            boardFocus: navigationDetailFocus(grid, walk[index - 1]?.target ?? last.position,
+              walk[index]?.entry ?? choice.entry ?? walk[index]?.target ?? choice.target, destination),
             choice:(()=>{const leg=walk[index],target=leg?.target??choice.target,entry=leg?.entry??choice.entry??target;
               const pathForChoice=selectedPath??(path?.[0]?.target===choice.target&&path[0].action===choice.action.action_ref?path:null);
-              return gridChoiceRationale({branch:hold?'hold_observed_period':index>0?'continue_guarded_route':choice.selectedBy??'selected_route',
+              return detailedNavigationChoice({branch:hold?'hold_observed_period':index>0?'continue_guarded_route':choice.selectedBy??'selected_route',
                 command:action.action_ref,kind:leg?'move':choice.kind,from:coordinate(walk[index-1]?.target??last.position,grid),
                 target:coordinate(target,grid),destination:coordinate(destination,grid),uncertain:index===0&&choice.uncertain,
                 charges:last.charges,unknown:pathForChoice?.filter(item=>!last.memory[item.target]).length??Number(!last.memory[target]),
@@ -864,7 +971,8 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
                 ...(local.openingSources?.[target]?{openingEvidence:local.openingSources[target]}:{}),
                 ...(hold?{hold:{period:hold.period,count:hold.count,proof:hold.role.after}}:{}),
                 riskCells:last.risk.length,patrolCells:last.sentryRisk?.length??0,failedEntrances:last.failedEntrances?.length??0},
-                [...new Set([...evidence,...(local.openingSources?.[target]?[local.openingSources[target]!]:[])])]);})() } })),
+                local, pathForChoice ?? (choice.kind !== 'move' ? path : null), index,
+                [...new Set([...evidence,...(local.openingSources?.[target]?[local.openingSources[target]!]:[])])], path);})() } })),
         sicSituationCard: { strategy: selected.id, need: 'Find a passable route to the exit', situation, evidence, agenda: entries, mode,
           triggerCard: card, actor: tile(grid, last.position), target, exit: tile(grid, grid.goal),
           obstacle: last.obstacle === null ? null : tile(grid, last.obstacle),
@@ -917,7 +1025,7 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
       if ((!moved && !blocked) || next.charges !== previous.charges
         || Object.entries(previous.memory).some(([cell, value]) => next.memory[Number(cell)] !== value)) return;
       const timing = initialTiming(first, grid, previous);
-      const local: State = { epoch: before.level_epoch, score: before.levels_completed, grid, last: previous,
+      const local: State = { epoch: before.level_epoch, score: before.levels_completed, grid, last: previous, readingRef: before.observation_ref,
         previousObstacle: null, refs: [...inherited.refs.slice(-3), before.observation_ref], consecutiveWaits: 0,
         ...(timing ? { timing } : {}), ...(inherited.completed ? { completed: inherited.completed } : {}) };
       const choice: Choice = { action: command, kind: 'move', target, uncertain: previous.memory[target] === undefined };
@@ -1058,7 +1166,9 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
           : returned.position === choice.target ? 'The piece reached the projected tile.'
             : returned.position === local.last.position ? 'The piece stayed in place. The projected entry remains unverified.'
               : 'The piece landed on a different tile. The next route uses the observed position.');
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+      const focus = navigationDetailFocus(local.grid, local.last.position, choice.entry ?? choice.target, navigationDestination(local));
+      const resolutionAnimation = observedTrackedRegions(frames, second, focus) ?? observedSettledRegions(first, second, focus);
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

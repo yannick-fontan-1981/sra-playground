@@ -7,7 +7,7 @@ import { colorName } from './contact-discoveries.ts';
 import { chooseFromFeedback, feedbackChoiceFacts, feedbackChoiceModule } from './feedback-choice-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { visualRelation, visualRelationDescriptions } from './visual-sequence-relations.ts';
-import { patternChoiceRationale, type PatternChoiceFacts } from './choice-family-rationales.ts';
+import { visualPatternChoiceRationale, type VisualPatternChoiceFacts } from './choice-visual-pattern.ts';
 
 export const visualPatternId = 'sic_visual_pattern';
 export const verifyPatternChoiceId = 'sic_verify_pattern_choice';
@@ -79,13 +79,13 @@ export async function uniquePatternOption(observation: NativeObservation, rows: 
   let relation: ReturnType<typeof visualRelation> = null;
   let cycles: string | null = null;
   let pattern = '';
-  let patternLaws: PatternChoiceFacts['laws'];
+  let patternLaws: VisualPatternChoiceFacts['laws'];
   for (const option of options) {
     const explanation = await explainVisual(cards, active.missing, option.raster, background, config);
     if (!explanation) continue;
     if (choice) return null;
     choice = option;
-    patternLaws = explanation as PatternChoiceFacts['laws'];
+    patternLaws = explanation as VisualPatternChoiceFacts['laws'];
     pattern = describePattern(explanation, active.missing, observation.palette ?? []);
     if (!strict) cycles = combinedCycles(explanation);
   }
@@ -142,7 +142,8 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: verifyPatternChoiceId, actions, target, preserve, expected: choice.raster, needId: need.id,
         steps: [{ action: command, expected_after: null, point_binding: binding,
           resolutionExplanation: {
-            choice: patternChoiceRationale({ options: options.length, missing: active.missing,
+            choice: visualPatternChoiceRationale({ options: options.length, missing: active.missing,
+              cards: active.boxes, target, option: choice.box,
               laws: patternLaws, relation: relation?.kind, orbit: relation?.orbit }, evidence),
             why: `${reading} Only one of the ${options.length} available cards fits at position ${active.missing + 1}.`,
             expected: 'The missing space should show the chosen card. The other cards should stay the same.',

@@ -1,0 +1,3947 @@
+{
+  "schema": "sic.clarity-lot-2.isolated-candidate.v1",
+  "game": "M0R0",
+  "active": false,
+  "sourceFactsSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "note": "Isolated text composition from five frozen F sample facts. This is not a native execution. No field admission. Pressure opened/closed lists were absent in the samples and are conservatively reconstructed as unknown.",
+  "actions": [
+    {
+      "sequence": 1,
+      "level": 1,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bb1341069e852a7c",
+      "old": {
+        "reason": "Up ranks first among 4 unmeasured commands so Up can measure the displacement of 2 pieces to predict the meeting.",
+        "expectation": null,
+        "result": "100 pixels changed."
+      },
+      "candidate": {
+        "why": "The first piece at pixel (20, 50) and the second piece at pixel (40, 50) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (20, 50) and the second piece at pixel (40, 50) to predict the meeting.",
+        "check": "Check whether the first piece at pixel (20, 50) moves. Check whether the second piece at pixel (40, 50) moves. Measure the displacement of the first piece at pixel (20, 50) and the second piece at pixel (40, 50). Compare the direction of the first piece at pixel (20, 50) with the direction of the second piece at pixel (40, 50)."
+      },
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "coupled_clarity.measure_direction",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "share",
+              "subject": {
+                "kind": "pair",
+                "left": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "first",
+                  "location": {
+                    "kind": "site",
+                    "column": 20,
+                    "row": 50,
+                    "unit": "pixel"
+                  }
+                },
+                "right": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "second",
+                  "location": {
+                    "kind": "site",
+                    "column": 40,
+                    "row": 50,
+                    "unit": "pixel"
+                  }
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "appearance",
+                "article": "the",
+                "modifier": "same"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "lack",
+              "subject": {
+                "kind": "input",
+                "command": 1
+              },
+              "object": {
+                "kind": "noun",
+                "head": "comparison",
+                "article": "a",
+                "modifier": "recorded"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "rank",
+              "subject": {
+                "kind": "input",
+                "command": 1
+              },
+              "state": "first",
+              "destination": {
+                "preposition": "in",
+                "term": {
+                  "kind": "noun",
+                  "head": "order",
+                  "article": "the",
+                  "of": {
+                    "kind": "list",
+                    "items": [
+                      {
+                        "kind": "input",
+                        "command": 1
+                      },
+                      {
+                        "kind": "input",
+                        "command": 2
+                      },
+                      {
+                        "kind": "input",
+                        "command": 3
+                      },
+                      {
+                        "kind": "input",
+                        "command": 4
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "object": {
+                "kind": "input",
+                "command": 1
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "measure",
+                "object": {
+                  "kind": "noun",
+                  "head": "displacement",
+                  "article": "the",
+                  "of": {
+                    "kind": "pair",
+                    "left": {
+                      "kind": "noun",
+                      "head": "piece",
+                      "article": "the",
+                      "modifier": "first",
+                      "location": {
+                        "kind": "site",
+                        "column": 20,
+                        "row": 50,
+                        "unit": "pixel"
+                      }
+                    },
+                    "right": {
+                      "kind": "noun",
+                      "head": "piece",
+                      "article": "the",
+                      "modifier": "second",
+                      "location": {
+                        "kind": "site",
+                        "column": 40,
+                        "row": 50,
+                        "unit": "pixel"
+                      }
+                    }
+                  }
+                },
+                "purpose": {
+                  "kind": "action",
+                  "verb": "predict",
+                  "object": {
+                    "kind": "noun",
+                    "head": "meeting",
+                    "article": "the"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "facts": {
+          "kind": "probe",
+          "input": "ACTION1",
+          "untested": [
+            "ACTION1",
+            "ACTION2",
+            "ACTION3",
+            "ACTION4"
+          ],
+          "samples": [],
+          "previous": [
+            [
+              49,
+              19,
+              53,
+              23
+            ],
+            [
+              49,
+              39,
+              53,
+              43
+            ]
+          ],
+          "route": null,
+          "remaining": 1,
+          "retained": true,
+          "gapBefore": 20,
+          "alternatives": [],
+          "sites": {
+            "unit": "pixel",
+            "pieces": [
+              [
+                19,
+                49
+              ],
+              [
+                39,
+                49
+              ]
+            ],
+            "projected": null,
+            "meeting": null,
+            "matchingAppearance": true,
+            "changes": [],
+            "crossings": [],
+            "occupied": []
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bb1341069e852a7c"
+        ],
+        "expected": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "move",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "first",
+                  "location": {
+                    "kind": "site",
+                    "column": 20,
+                    "row": 50,
+                    "unit": "pixel"
+                  }
+                }
+              },
+              "certainty": "whether"
+            },
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "move",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "second",
+                  "location": {
+                    "kind": "site",
+                    "column": 40,
+                    "row": 50,
+                    "unit": "pixel"
+                  }
+                }
+              },
+              "certainty": "whether"
+            },
+            {
+              "kind": "action",
+              "verb": "measure",
+              "object": {
+                "kind": "noun",
+                "head": "displacement",
+                "article": "the",
+                "of": {
+                  "kind": "pair",
+                  "left": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the",
+                    "modifier": "first",
+                    "location": {
+                      "kind": "site",
+                      "column": 20,
+                      "row": 50,
+                      "unit": "pixel"
+                    }
+                  },
+                  "right": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the",
+                    "modifier": "second",
+                    "location": {
+                      "kind": "site",
+                      "column": 40,
+                      "row": 50,
+                      "unit": "pixel"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "compare",
+              "object": {
+                "kind": "noun",
+                "head": "direction",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "first",
+                  "location": {
+                    "kind": "site",
+                    "column": 20,
+                    "row": 50,
+                    "unit": "pixel"
+                  }
+                }
+              },
+              "destination": {
+                "preposition": "with",
+                "term": {
+                  "kind": "noun",
+                  "head": "direction",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the",
+                    "modifier": "second",
+                    "location": {
+                      "kind": "site",
+                      "column": 40,
+                      "row": 50,
+                      "unit": "pixel"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:bb1341069e852a7c",
+          "sequence": 1,
+          "level": 1,
+          "stepIndex": 0
+        }
+      }
+    },
+    {
+      "sequence": 164,
+      "level": 6,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:164:frame:eb89d450a099d382",
+      "old": {
+        "reason": "Up ranks first among 4 unmeasured commands so Up can measure the displacement of 2 pieces to predict the meeting.",
+        "expectation": null,
+        "result": "64 pixels changed."
+      },
+      "candidate": {
+        "why": "The first piece at row 6, column 5 and the second piece at row 6, column 11 share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at row 6, column 5 and the second piece at row 6, column 11 to predict the meeting.",
+        "check": "Check whether the first piece at row 6, column 5 moves. Check whether the second piece at row 6, column 11 moves. Measure the displacement of the first piece at row 6, column 5 and the second piece at row 6, column 11. Compare the direction of the first piece at row 6, column 5 with the direction of the second piece at row 6, column 11. Check whether the occupancy of the marked plate changes the matching passage."
+      },
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "coupled_clarity.measure_direction",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "share",
+              "subject": {
+                "kind": "pair",
+                "left": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "first",
+                  "location": {
+                    "kind": "site",
+                    "column": 5,
+                    "row": 6,
+                    "unit": "cell"
+                  }
+                },
+                "right": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "second",
+                  "location": {
+                    "kind": "site",
+                    "column": 11,
+                    "row": 6,
+                    "unit": "cell"
+                  }
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "appearance",
+                "article": "the",
+                "modifier": "same"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "lack",
+              "subject": {
+                "kind": "input",
+                "command": 1
+              },
+              "object": {
+                "kind": "noun",
+                "head": "comparison",
+                "article": "a",
+                "modifier": "recorded"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "rank",
+              "subject": {
+                "kind": "input",
+                "command": 1
+              },
+              "state": "first",
+              "destination": {
+                "preposition": "in",
+                "term": {
+                  "kind": "noun",
+                  "head": "order",
+                  "article": "the",
+                  "of": {
+                    "kind": "list",
+                    "items": [
+                      {
+                        "kind": "input",
+                        "command": 1
+                      },
+                      {
+                        "kind": "input",
+                        "command": 2
+                      },
+                      {
+                        "kind": "input",
+                        "command": 3
+                      },
+                      {
+                        "kind": "input",
+                        "command": 4
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "test",
+              "object": {
+                "kind": "input",
+                "command": 1
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "measure",
+                "object": {
+                  "kind": "noun",
+                  "head": "displacement",
+                  "article": "the",
+                  "of": {
+                    "kind": "pair",
+                    "left": {
+                      "kind": "noun",
+                      "head": "piece",
+                      "article": "the",
+                      "modifier": "first",
+                      "location": {
+                        "kind": "site",
+                        "column": 5,
+                        "row": 6,
+                        "unit": "cell"
+                      }
+                    },
+                    "right": {
+                      "kind": "noun",
+                      "head": "piece",
+                      "article": "the",
+                      "modifier": "second",
+                      "location": {
+                        "kind": "site",
+                        "column": 11,
+                        "row": 6,
+                        "unit": "cell"
+                      }
+                    }
+                  }
+                },
+                "purpose": {
+                  "kind": "action",
+                  "verb": "predict",
+                  "object": {
+                    "kind": "noun",
+                    "head": "meeting",
+                    "article": "the"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "facts": {
+          "kind": "probe",
+          "input": "ACTION1",
+          "untested": [
+            "ACTION1",
+            "ACTION2",
+            "ACTION3",
+            "ACTION4"
+          ],
+          "samples": {},
+          "previous": [
+            79,
+            85
+          ],
+          "route": [],
+          "remaining": 0,
+          "selectedObstacle": false,
+          "knownSelection": false,
+          "field": {
+            "unit": 4,
+            "origin": [
+              2,
+              2
+            ],
+            "width": 15,
+            "height": 15,
+            "floor": 5,
+            "paint": 10,
+            "terrain": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              null,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              6,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              12,
+              5,
+              5,
+              null,
+              5,
+              5,
+              14,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              null,
+              14,
+              14,
+              14,
+              null,
+              null,
+              null,
+              12,
+              12,
+              12,
+              null,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              14,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              7,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              null,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "gateOf": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              1,
+              1,
+              1,
+              -1,
+              -1,
+              -1,
+              0,
+              0,
+              0,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "relations": [
+              {
+                "ink": 12,
+                "plates": [
+                  49
+                ],
+                "gates": [
+                  114,
+                  115,
+                  116
+                ]
+              },
+              {
+                "ink": 14,
+                "plates": [
+                  55,
+                  154
+                ],
+                "gates": [
+                  108,
+                  109,
+                  110
+                ]
+              }
+            ]
+          },
+          "alternatives": [],
+          "sites": {
+            "unit": "cell",
+            "pieces": [
+              [
+                4,
+                5
+              ],
+              [
+                10,
+                5
+              ]
+            ],
+            "projected": null,
+            "meeting": null,
+            "matchingAppearance": true,
+            "changes": [],
+            "crossings": [],
+            "occupied": []
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:164:frame:eb89d450a099d382"
+        ],
+        "expected": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "move",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "first",
+                  "location": {
+                    "kind": "site",
+                    "column": 5,
+                    "row": 6,
+                    "unit": "cell"
+                  }
+                }
+              },
+              "certainty": "whether"
+            },
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "move",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "second",
+                  "location": {
+                    "kind": "site",
+                    "column": 11,
+                    "row": 6,
+                    "unit": "cell"
+                  }
+                }
+              },
+              "certainty": "whether"
+            },
+            {
+              "kind": "action",
+              "verb": "measure",
+              "object": {
+                "kind": "noun",
+                "head": "displacement",
+                "article": "the",
+                "of": {
+                  "kind": "pair",
+                  "left": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the",
+                    "modifier": "first",
+                    "location": {
+                      "kind": "site",
+                      "column": 5,
+                      "row": 6,
+                      "unit": "cell"
+                    }
+                  },
+                  "right": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the",
+                    "modifier": "second",
+                    "location": {
+                      "kind": "site",
+                      "column": 11,
+                      "row": 6,
+                      "unit": "cell"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "compare",
+              "object": {
+                "kind": "noun",
+                "head": "direction",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "first",
+                  "location": {
+                    "kind": "site",
+                    "column": 5,
+                    "row": 6,
+                    "unit": "cell"
+                  }
+                }
+              },
+              "destination": {
+                "preposition": "with",
+                "term": {
+                  "kind": "noun",
+                  "head": "direction",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the",
+                    "modifier": "second",
+                    "location": {
+                      "kind": "site",
+                      "column": 11,
+                      "row": 6,
+                      "unit": "cell"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "change",
+                "subject": {
+                  "kind": "noun",
+                  "head": "occupancy",
+                  "article": "the",
+                  "of": {
+                    "kind": "noun",
+                    "head": "plate",
+                    "article": "the",
+                    "modifier": "marked"
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "passage",
+                  "article": "the",
+                  "modifier": "matching"
+                }
+              },
+              "certainty": "whether"
+            }
+          ]
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:164:frame:eb89d450a099d382",
+          "sequence": 164,
+          "level": 6,
+          "stepIndex": 0
+        }
+      }
+    },
+    {
+      "sequence": 210,
+      "level": 6,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:210:frame:5713826b07e905c3",
+      "old": {
+        "reason": "The plate may hold the piece to keep the passage open while the other piece can change the spacing and the selected route projects the meeting over 1 remaining command.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "candidate": {
+        "why": "The movable obstacle at row 12, column 5 blocks the projected move of the second piece at row 11, column 5. The first piece at row 10, column 5 can move to row 11, column 5 with Down. The selected route projects the meeting at row 11, column 5 over 1 remaining command.",
+        "check": "Check whether the first piece at row 10, column 5 and the second piece at row 11, column 5 form a shared shape at row 11, column 5. Check whether the movable obstacle at row 12, column 5 remains at row 12, column 5."
+      },
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "coupled_clarity.obstacle_holds_member",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "block",
+              "subject": {
+                "kind": "noun",
+                "head": "obstacle",
+                "article": "the",
+                "modifier": "movable",
+                "location": {
+                  "kind": "site",
+                  "column": 5,
+                  "row": 12,
+                  "unit": "cell"
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "move",
+                "article": "the",
+                "modifier": "projected",
+                "of": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "second",
+                  "location": {
+                    "kind": "site",
+                    "column": 5,
+                    "row": 11,
+                    "unit": "cell"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "move",
+              "subject": {
+                "kind": "noun",
+                "head": "piece",
+                "article": "the",
+                "modifier": "first",
+                "location": {
+                  "kind": "site",
+                  "column": 5,
+                  "row": 10,
+                  "unit": "cell"
+                }
+              },
+              "destination": {
+                "preposition": "to",
+                "term": {
+                  "kind": "site",
+                  "column": 5,
+                  "row": 11,
+                  "unit": "cell"
+                }
+              },
+              "tense": "can",
+              "instrument": {
+                "kind": "input",
+                "command": 2
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "project",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "selected"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "meeting",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 5,
+                  "row": 11,
+                  "unit": "cell"
+                }
+              },
+              "extent": {
+                "kind": "count",
+                "head": "command",
+                "count": 1,
+                "modifier": "remaining"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "kind": "pressure",
+          "input": "ACTION2",
+          "untested": [],
+          "samples": {
+            "ACTION1": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "ACTION2": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "ACTION3": [
+              [
+                -1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "ACTION4": [
+              [
+                1,
+                0
+              ],
+              [
+                -1,
+                0
+              ]
+            ]
+          },
+          "previous": [
+            139,
+            154
+          ],
+          "projected": [
+            154,
+            154
+          ],
+          "route": [
+            {
+              "action": {
+                "action_ref": "ACTION2",
+                "data": {}
+              },
+              "changes": [],
+              "command": "ACTION2",
+              "gateCrossings": [],
+              "heldMember": 1,
+              "pose": {
+                "cell": 169,
+                "positions": [
+                  154,
+                  154
+                ],
+                "selected": false
+              },
+              "positions": [
+                154,
+                154
+              ]
+            }
+          ],
+          "remaining": 1,
+          "selectedObstacle": false,
+          "knownSelection": true,
+          "held": 1,
+          "holder": 154,
+          "field": {
+            "floor": 5,
+            "gateOf": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              1,
+              1,
+              1,
+              -1,
+              -1,
+              -1,
+              0,
+              0,
+              0,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "height": 15,
+            "origin": [
+              2,
+              2
+            ],
+            "paint": 10,
+            "relations": [
+              {
+                "gates": [
+                  114,
+                  115,
+                  116
+                ],
+                "ink": 12,
+                "plates": [
+                  49
+                ]
+              },
+              {
+                "gates": [
+                  108,
+                  109,
+                  110
+                ],
+                "ink": 14,
+                "plates": [
+                  55,
+                  154
+                ]
+              }
+            ],
+            "terrain": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              null,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              6,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              12,
+              5,
+              5,
+              null,
+              5,
+              5,
+              14,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              null,
+              14,
+              14,
+              14,
+              null,
+              null,
+              null,
+              12,
+              12,
+              12,
+              null,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              14,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              6,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              7,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              null,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "unit": 4,
+            "width": 15
+          },
+          "alternatives": [],
+          "sites": {
+            "unit": "cell",
+            "pieces": [
+              [
+                4,
+                9
+              ],
+              [
+                4,
+                10
+              ]
+            ],
+            "projected": [
+              [
+                4,
+                10
+              ],
+              [
+                4,
+                10
+              ]
+            ],
+            "meeting": [
+              4,
+              10
+            ],
+            "matchingAppearance": true,
+            "changes": [],
+            "crossings": [],
+            "occupied": [],
+            "obstacle": {
+              "before": [
+                4,
+                11
+              ],
+              "after": [
+                4,
+                11
+              ],
+              "heldMember": 1,
+              "stoppingUse": {
+                "obstacle": [
+                  4,
+                  11
+                ],
+                "piece": [
+                  4,
+                  10
+                ],
+                "member": 1,
+                "commands": 1
+              }
+            }
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:210:frame:5713826b07e905c3"
+        ],
+        "expected": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "form",
+                "subject": {
+                  "kind": "pair",
+                  "left": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the",
+                    "modifier": "first",
+                    "location": {
+                      "kind": "site",
+                      "column": 5,
+                      "row": 10,
+                      "unit": "cell"
+                    }
+                  },
+                  "right": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the",
+                    "modifier": "second",
+                    "location": {
+                      "kind": "site",
+                      "column": 5,
+                      "row": 11,
+                      "unit": "cell"
+                    }
+                  }
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "shape",
+                  "article": "a",
+                  "modifier": "shared",
+                  "location": {
+                    "kind": "site",
+                    "column": 5,
+                    "row": 11,
+                    "unit": "cell"
+                  }
+                }
+              },
+              "certainty": "whether"
+            },
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "remain",
+                "subject": {
+                  "kind": "noun",
+                  "head": "obstacle",
+                  "article": "the",
+                  "modifier": "movable",
+                  "location": {
+                    "kind": "site",
+                    "column": 5,
+                    "row": 12,
+                    "unit": "cell"
+                  }
+                },
+                "location": {
+                  "kind": "site",
+                  "column": 5,
+                  "row": 12,
+                  "unit": "cell"
+                }
+              },
+              "certainty": "whether"
+            }
+          ]
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:210:frame:5713826b07e905c3",
+          "sequence": 210,
+          "level": 6,
+          "stepIndex": 0
+        }
+      }
+    },
+    {
+      "sequence": 5,
+      "level": 1,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:fe53d78df592f831",
+      "old": {
+        "reason": "20 cells equal 20 cells and the projected route can reduce the spacing after 12 commands and the selected route projects the meeting over 15 remaining commands.",
+        "expectation": null,
+        "result": "100 pixels changed. The return supported the prediction after Up."
+      },
+      "candidate": {
+        "why": "The spacing of the first piece at pixel (20, 50) and the second piece at pixel (40, 50) remains unchanged. The selected route can reduce the current spacing after 12 commands. The selected route projects that the second piece at pixel (40, 45) remains in place after 2 commands. The selected route projects the meeting at pixel (30, 10) over 15 remaining commands.",
+        "check": "Check whether the first piece at pixel (20, 50) reaches pixel (20, 45). Check whether the second piece at pixel (40, 50) reaches pixel (40, 45)."
+      },
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "coupled_clarity.prepare_approach",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "remain",
+              "subject": {
+                "kind": "noun",
+                "head": "spacing",
+                "article": "the",
+                "of": {
+                  "kind": "pair",
+                  "left": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the",
+                    "modifier": "first",
+                    "location": {
+                      "kind": "site",
+                      "column": 20,
+                      "row": 50,
+                      "unit": "pixel"
+                    }
+                  },
+                  "right": {
+                    "kind": "noun",
+                    "head": "piece",
+                    "article": "the",
+                    "modifier": "second",
+                    "location": {
+                      "kind": "site",
+                      "column": 40,
+                      "row": 50,
+                      "unit": "pixel"
+                    }
+                  }
+                }
+              },
+              "state": "unchanged"
+            },
+            {
+              "kind": "action",
+              "verb": "reduce",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "selected"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "spacing",
+                "article": "the",
+                "modifier": "current"
+              },
+              "tense": "can",
+              "destination": {
+                "preposition": "after",
+                "term": {
+                  "kind": "count",
+                  "head": "command",
+                  "count": 12
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "project",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "selected"
+              },
+              "content": {
+                "kind": "action",
+                "verb": "remain",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "second",
+                  "location": {
+                    "kind": "site",
+                    "column": 40,
+                    "row": 45,
+                    "unit": "pixel"
+                  }
+                },
+                "manner": "in place",
+                "destination": {
+                  "preposition": "after",
+                  "term": {
+                    "kind": "count",
+                    "head": "command",
+                    "count": 2
+                  }
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "project",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "selected"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "meeting",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 30,
+                  "row": 10,
+                  "unit": "pixel"
+                }
+              },
+              "extent": {
+                "kind": "count",
+                "head": "command",
+                "count": 15,
+                "modifier": "remaining"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "kind": "pair",
+          "input": "ACTION1",
+          "untested": [],
+          "samples": [
+            {
+              "first": [
+                -5,
+                0
+              ],
+              "input": "ACTION1",
+              "second": [
+                -5,
+                0
+              ]
+            },
+            {
+              "first": [
+                5,
+                0
+              ],
+              "input": "ACTION2",
+              "second": [
+                5,
+                0
+              ]
+            },
+            {
+              "first": [
+                0,
+                -5
+              ],
+              "input": "ACTION3",
+              "second": [
+                0,
+                5
+              ]
+            },
+            {
+              "first": [
+                0,
+                5
+              ],
+              "input": "ACTION4",
+              "second": [
+                0,
+                -5
+              ]
+            }
+          ],
+          "previous": [
+            [
+              49,
+              19,
+              53,
+              23
+            ],
+            [
+              49,
+              39,
+              53,
+              43
+            ]
+          ],
+          "projected": [
+            [
+              44,
+              19,
+              48,
+              23
+            ],
+            [
+              44,
+              39,
+              48,
+              43
+            ]
+          ],
+          "route": {
+            "actions": [
+              "ACTION1",
+              "ACTION1",
+              "ACTION3",
+              "ACTION1",
+              "ACTION3",
+              "ACTION1",
+              "ACTION1",
+              "ACTION1",
+              "ACTION1",
+              "ACTION1",
+              "ACTION4",
+              "ACTION4",
+              "ACTION4",
+              "ACTION1",
+              "ACTION4"
+            ],
+            "expected": [
+              [
+                [
+                  44,
+                  19,
+                  48,
+                  23
+                ],
+                [
+                  44,
+                  39,
+                  48,
+                  43
+                ]
+              ],
+              [
+                [
+                  39,
+                  19,
+                  43,
+                  23
+                ],
+                [
+                  44,
+                  39,
+                  48,
+                  43
+                ]
+              ],
+              [
+                [
+                  39,
+                  14,
+                  43,
+                  18
+                ],
+                [
+                  44,
+                  44,
+                  48,
+                  48
+                ]
+              ],
+              [
+                [
+                  34,
+                  14,
+                  38,
+                  18
+                ],
+                [
+                  39,
+                  44,
+                  43,
+                  48
+                ]
+              ],
+              [
+                [
+                  34,
+                  14,
+                  38,
+                  18
+                ],
+                [
+                  39,
+                  49,
+                  43,
+                  53
+                ]
+              ],
+              [
+                [
+                  29,
+                  14,
+                  33,
+                  18
+                ],
+                [
+                  34,
+                  49,
+                  38,
+                  53
+                ]
+              ],
+              [
+                [
+                  24,
+                  14,
+                  28,
+                  18
+                ],
+                [
+                  29,
+                  49,
+                  33,
+                  53
+                ]
+              ],
+              [
+                [
+                  19,
+                  14,
+                  23,
+                  18
+                ],
+                [
+                  24,
+                  49,
+                  28,
+                  53
+                ]
+              ],
+              [
+                [
+                  14,
+                  14,
+                  18,
+                  18
+                ],
+                [
+                  19,
+                  49,
+                  23,
+                  53
+                ]
+              ],
+              [
+                [
+                  14,
+                  14,
+                  18,
+                  18
+                ],
+                [
+                  14,
+                  49,
+                  18,
+                  53
+                ]
+              ],
+              [
+                [
+                  14,
+                  19,
+                  18,
+                  23
+                ],
+                [
+                  14,
+                  44,
+                  18,
+                  48
+                ]
+              ],
+              [
+                [
+                  14,
+                  24,
+                  18,
+                  28
+                ],
+                [
+                  14,
+                  39,
+                  18,
+                  43
+                ]
+              ],
+              [
+                [
+                  14,
+                  24,
+                  18,
+                  28
+                ],
+                [
+                  14,
+                  34,
+                  18,
+                  38
+                ]
+              ],
+              [
+                [
+                  9,
+                  24,
+                  13,
+                  28
+                ],
+                [
+                  9,
+                  34,
+                  13,
+                  38
+                ]
+              ],
+              [
+                [
+                  9,
+                  29,
+                  13,
+                  33
+                ],
+                [
+                  9,
+                  29,
+                  13,
+                  33
+                ]
+              ]
+            ]
+          },
+          "remaining": 15,
+          "retained": false,
+          "gapBefore": 20,
+          "gapAfter": 20,
+          "approachAfter": 12,
+          "held": -1,
+          "alternatives": [
+            {
+              "action": "ACTION1",
+              "pieces": [
+                [
+                  44,
+                  19,
+                  48,
+                  23
+                ],
+                [
+                  44,
+                  39,
+                  48,
+                  43
+                ]
+              ]
+            },
+            {
+              "action": "ACTION2",
+              "pieces": [
+                [
+                  54,
+                  19,
+                  58,
+                  23
+                ],
+                [
+                  54,
+                  39,
+                  58,
+                  43
+                ]
+              ]
+            },
+            {
+              "action": "ACTION3",
+              "pieces": [
+                [
+                  49,
+                  14,
+                  53,
+                  18
+                ],
+                [
+                  49,
+                  44,
+                  53,
+                  48
+                ]
+              ]
+            },
+            {
+              "action": "ACTION4",
+              "pieces": [
+                [
+                  49,
+                  24,
+                  53,
+                  28
+                ],
+                [
+                  49,
+                  34,
+                  53,
+                  38
+                ]
+              ]
+            }
+          ],
+          "sites": {
+            "unit": "pixel",
+            "pieces": [
+              [
+                19,
+                49
+              ],
+              [
+                39,
+                49
+              ]
+            ],
+            "projected": [
+              [
+                19,
+                44
+              ],
+              [
+                39,
+                44
+              ]
+            ],
+            "meeting": [
+              29,
+              9
+            ],
+            "matchingAppearance": true,
+            "changes": [],
+            "crossings": [],
+            "occupied": [],
+            "laterHold": {
+              "piece": [
+                39,
+                44
+              ],
+              "member": 1,
+              "commands": 2
+            }
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:fe53d78df592f831"
+        ],
+        "expected": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "reach",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "first",
+                  "location": {
+                    "kind": "site",
+                    "column": 20,
+                    "row": 50,
+                    "unit": "pixel"
+                  }
+                },
+                "object": {
+                  "kind": "site",
+                  "column": 20,
+                  "row": 45,
+                  "unit": "pixel"
+                }
+              },
+              "certainty": "whether"
+            },
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "reach",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "second",
+                  "location": {
+                    "kind": "site",
+                    "column": 40,
+                    "row": 50,
+                    "unit": "pixel"
+                  }
+                },
+                "object": {
+                  "kind": "site",
+                  "column": 40,
+                  "row": 45,
+                  "unit": "pixel"
+                }
+              },
+              "certainty": "whether"
+            }
+          ]
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:fe53d78df592f831",
+          "sequence": 5,
+          "level": 1,
+          "stepIndex": 0
+        }
+      }
+    },
+    {
+      "sequence": 125,
+      "level": 5,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:e15b3a0d31c9554e",
+      "old": {
+        "reason": "The projected meeting at row 2, column 8 requires the departure of the held piece at row 13, column 4 and the retained suffix does not use the passage before the next opening and the held piece may release the plate at row 13, column 4 to reach the projected meeting at row 2, column 8 and the selected route projects the meeting over 39 remaining commands.",
+        "expectation": null,
+        "result": "162 pixels changed. The return supported the prediction after Left."
+      },
+      "candidate": {
+        "why": "The release of the plate at row 13, column 4 may close the passages at row 6, column 11 and row 10, column 11. The selected route does not cross the passages at row 6, column 11 and row 10, column 11 before the next opening. The selected route projects the meeting at row 2, column 8 over 39 remaining commands.",
+        "check": "Check whether the first piece at row 13, column 4 reaches row 13, column 5. Check whether the second piece at row 9, column 12 reaches row 9, column 11. Check whether the passages at row 6, column 11 and row 10, column 11 close."
+      },
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "coupled_clarity.release_plate",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "close",
+              "subject": {
+                "kind": "noun",
+                "head": "release",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "plate",
+                  "article": "the",
+                  "location": {
+                    "kind": "site",
+                    "column": 4,
+                    "row": 13,
+                    "unit": "cell"
+                  }
+                }
+              },
+              "object": {
+                "kind": "noun",
+                "head": "passage",
+                "article": "the",
+                "plural": true,
+                "location": {
+                  "kind": "list",
+                  "items": [
+                    {
+                      "kind": "site",
+                      "column": 11,
+                      "row": 6,
+                      "unit": "cell"
+                    },
+                    {
+                      "kind": "site",
+                      "column": 11,
+                      "row": 10,
+                      "unit": "cell"
+                    }
+                  ]
+                }
+              },
+              "tense": "may"
+            },
+            {
+              "kind": "action",
+              "verb": "cross",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "selected"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "passage",
+                "article": "the",
+                "plural": true,
+                "location": {
+                  "kind": "list",
+                  "items": [
+                    {
+                      "kind": "site",
+                      "column": 11,
+                      "row": 6,
+                      "unit": "cell"
+                    },
+                    {
+                      "kind": "site",
+                      "column": 11,
+                      "row": 10,
+                      "unit": "cell"
+                    }
+                  ]
+                }
+              },
+              "negative": true,
+              "destination": {
+                "preposition": "before",
+                "term": {
+                  "kind": "noun",
+                  "head": "opening",
+                  "article": "the",
+                  "modifier": "next"
+                }
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "project",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "selected"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "meeting",
+                "article": "the",
+                "location": {
+                  "kind": "site",
+                  "column": 8,
+                  "row": 2,
+                  "unit": "cell"
+                }
+              },
+              "extent": {
+                "kind": "count",
+                "head": "command",
+                "count": 39,
+                "modifier": "remaining"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "kind": "pressure",
+          "input": "ACTION3",
+          "untested": [],
+          "samples": {
+            "ACTION1": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ],
+            "ACTION2": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "ACTION3": [
+              [
+                1,
+                0
+              ],
+              [
+                -1,
+                0
+              ]
+            ],
+            "ACTION4": [
+              [
+                -1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "previous": [
+            183,
+            131
+          ],
+          "projected": [
+            184,
+            130
+          ],
+          "route": [
+            {
+              "command": "ACTION3",
+              "positions": [
+                184,
+                130
+              ],
+              "changes": [
+                0
+              ],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                169,
+                115
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION4",
+              "positions": [
+                169,
+                116
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION4",
+              "positions": [
+                169,
+                117
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                154,
+                102
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION4",
+              "positions": [
+                153,
+                103
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION4",
+              "positions": [
+                152,
+                104
+              ],
+              "changes": [
+                2
+              ],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                137,
+                104
+              ],
+              "changes": [],
+              "gateCrossings": [
+                2
+              ]
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                122,
+                104
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                123,
+                103
+              ],
+              "changes": [
+                2
+              ],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION2",
+              "positions": [
+                123,
+                118
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION4",
+              "positions": [
+                122,
+                118
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION4",
+              "positions": [
+                121,
+                118
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION4",
+              "positions": [
+                120,
+                118
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                105,
+                103
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                90,
+                103
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                91,
+                102
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                92,
+                101
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                93,
+                100
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                94,
+                99
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                95,
+                98
+              ],
+              "changes": [
+                1
+              ],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                80,
+                98
+              ],
+              "changes": [],
+              "gateCrossings": [
+                1
+              ]
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                65,
+                98
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                50,
+                98
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                35,
+                98
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                20,
+                98
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                21,
+                98
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION4",
+              "positions": [
+                20,
+                99
+              ],
+              "changes": [
+                1
+              ],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION4",
+              "positions": [
+                19,
+                100
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION4",
+              "positions": [
+                18,
+                101
+              ],
+              "changes": [
+                0
+              ],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                18,
+                86
+              ],
+              "changes": [],
+              "gateCrossings": [
+                0
+              ]
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                18,
+                71
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                18,
+                56
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                18,
+                41
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION1",
+              "positions": [
+                18,
+                26
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                19,
+                25
+              ],
+              "changes": [
+                0
+              ],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                20,
+                24
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                21,
+                23
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                22,
+                22
+              ],
+              "changes": [],
+              "gateCrossings": []
+            }
+          ],
+          "remaining": 39,
+          "selectedObstacle": false,
+          "knownSelection": false,
+          "changed": 0,
+          "intendedOpen": false,
+          "knownGate": false,
+          "passageDependency": {
+            "kind": "release",
+            "plate": [
+              3,
+              12
+            ],
+            "member": 0,
+            "meeting": [
+              7,
+              1
+            ],
+            "unusedUntil": "reopening",
+            "commands": 39
+          },
+          "field": {
+            "floor": 5,
+            "gateOf": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              1,
+              1,
+              1,
+              -1,
+              -1,
+              -1,
+              -1,
+              0,
+              0,
+              0,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              2,
+              2,
+              2,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              0,
+              0,
+              0,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "height": 15,
+            "origin": [
+              2,
+              2
+            ],
+            "paint": 10,
+            "relations": [
+              {
+                "gates": [
+                  85,
+                  86,
+                  87,
+                  145,
+                  146,
+                  147
+                ],
+                "ink": 15,
+                "plates": [
+                  18,
+                  183
+                ]
+              },
+              {
+                "gates": [
+                  78,
+                  79,
+                  80
+                ],
+                "ink": 14,
+                "plates": [
+                  98
+                ]
+              },
+              {
+                "gates": [
+                  137,
+                  138,
+                  139
+                ],
+                "ink": 12,
+                "plates": [
+                  104
+                ]
+              }
+            ],
+            "terrain": [
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              null,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              5,
+              5,
+              5,
+              15,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              6,
+              6,
+              6,
+              14,
+              14,
+              14,
+              6,
+              null,
+              7,
+              7,
+              15,
+              15,
+              15,
+              7,
+              7,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              14,
+              5,
+              5,
+              5,
+              5,
+              5,
+              12,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              7,
+              5,
+              5,
+              5,
+              5,
+              5,
+              7,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              6,
+              6,
+              12,
+              12,
+              12,
+              6,
+              6,
+              null,
+              7,
+              7,
+              15,
+              15,
+              15,
+              7,
+              7,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              6,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              15,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              null,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              6,
+              null,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "unit": 4,
+            "width": 15
+          },
+          "alternatives": [
+            {
+              "command": "ACTION1",
+              "positions": [
+                183,
+                116
+              ],
+              "changes": [],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION3",
+              "positions": [
+                184,
+                130
+              ],
+              "changes": [
+                0
+              ],
+              "gateCrossings": []
+            },
+            {
+              "command": "ACTION4",
+              "positions": [
+                182,
+                132
+              ],
+              "changes": [
+                0
+              ],
+              "gateCrossings": []
+            }
+          ],
+          "sites": {
+            "unit": "cell",
+            "pieces": [
+              [
+                3,
+                12
+              ],
+              [
+                11,
+                8
+              ]
+            ],
+            "projected": [
+              [
+                4,
+                12
+              ],
+              [
+                10,
+                8
+              ]
+            ],
+            "meeting": [
+              7,
+              1
+            ],
+            "matchingAppearance": true,
+            "changes": [
+              {
+                "plates": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    12
+                  ]
+                ],
+                "gates": [
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    9
+                  ]
+                ],
+                "open": false,
+                "known": false
+              }
+            ],
+            "crossings": [],
+            "occupied": []
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:e15b3a0d31c9554e"
+        ],
+        "expected": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "reach",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "first",
+                  "location": {
+                    "kind": "site",
+                    "column": 4,
+                    "row": 13,
+                    "unit": "cell"
+                  }
+                },
+                "object": {
+                  "kind": "site",
+                  "column": 5,
+                  "row": 13,
+                  "unit": "cell"
+                }
+              },
+              "certainty": "whether"
+            },
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "reach",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "modifier": "second",
+                  "location": {
+                    "kind": "site",
+                    "column": 12,
+                    "row": 9,
+                    "unit": "cell"
+                  }
+                },
+                "object": {
+                  "kind": "site",
+                  "column": 11,
+                  "row": 9,
+                  "unit": "cell"
+                }
+              },
+              "certainty": "whether"
+            },
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "close",
+                "subject": {
+                  "kind": "noun",
+                  "head": "passage",
+                  "article": "the",
+                  "plural": true,
+                  "location": {
+                    "kind": "list",
+                    "items": [
+                      {
+                        "kind": "site",
+                        "column": 11,
+                        "row": 6,
+                        "unit": "cell"
+                      },
+                      {
+                        "kind": "site",
+                        "column": 11,
+                        "row": 10,
+                        "unit": "cell"
+                      }
+                    ]
+                  }
+                }
+              },
+              "certainty": "whether"
+            }
+          ]
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:e15b3a0d31c9554e",
+          "sequence": 125,
+          "level": 5,
+          "stepIndex": 0
+        }
+      }
+    }
+  ]
+}

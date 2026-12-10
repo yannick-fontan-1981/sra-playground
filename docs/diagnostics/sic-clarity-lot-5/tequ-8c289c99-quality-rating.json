@@ -1,0 +1,39 @@
+{
+  "game": "TEQU",
+  "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+  "runId": 48481924547,
+  "scope": "All native actions in chronological order. Current composed Why, Check and Observed scored; proposed typed Observed reviewed separately and excluded from active score.",
+  "score": 4,
+  "axes": {
+    "clarity": {
+      "score": 4,
+      "reason": "Named marks, horizontal spans, widths and modeled contacts connect the gesture to the current stage. Four shared marker-rule Why fields still omit which command caused the earlier arrival."
+    },
+    "fidelity": {
+      "score": 3,
+      "reason": "102 Why and106 Check pass. Only4 active Observed pass;102 typed results remain separate from the common renderer."
+    },
+    "continuity": {
+      "score": 3.5,
+      "reason": "Stage transitions distinguish source contribution, combination and support placement. Generic active results still break the causal chain."
+    },
+    "evidence": {
+      "score": 4.5,
+      "reason": "All106 raw line hashes and public Before/After arrays checked. Fourteen decisive public pairs inspected, including absent old-board final effect at A8."
+    },
+    "decisiveCoverage": {
+      "score": 5,
+      "numerator": 24,
+      "denominator": 24,
+      "variants": 14,
+      "method": "Existing selectDecisiveMoments; structural presence is not human admission."
+    }
+  },
+  "historical": {
+    "F": {
+      "score": 2,
+      "scope": "Historical sample-based rating retained; not reattributed to this native source."
+    }
+  },
+  "admission": "No automatic white display. Only per-field candidates for common integration; inherited orange remains where the proposed wording loses useful facts."
+}

@@ -1,0 +1,3035 @@
+{
+  "schema": "sic.explanation-editorial-comparisons.v1",
+  "lot": 3,
+  "status": "reviewed_exact_fields_for_common_integration_not_activated",
+  "examples": [
+    {
+      "id": "lot3-lf52-150118-1-reason",
+      "channel": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 1,
+      "clauseShapeSha256": "a731be05d2d31ee1ff17d07c5efc0ef6dd1ae9e44ea714c05425f749c406a4f1",
+      "composedText": "The modeled jump may move the green piece at pixel (20, 21) to the open landing at pixel (32, 21) over the green piece at pixel (26, 21). Select the green piece at pixel (20, 21) to prepare the next jump. The shortest route uses 4 modeled jumps to leave 1 piece.",
+      "composedTextSha256": "6d85c47c8ff327741999a9beee7134e145633b63c7f913d8644066ddd2939859",
+      "legacyText": "The piece at board position (19, 20) can jump over the piece at board position (25, 20) to the open square at board position (31, 20). Select it to prepare that jump.",
+      "verdict": "approved",
+      "reviewNotes": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (20, 21), crosses pixel (26, 21) and lands on the open site pixel (32, 21).",
+        "The native choice retains 5 occupied sites and 4 modeled jumps ending with one piece.",
+        "The current command is select; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-1.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-1.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The native choice retains 5 occupied sites and 4 modeled jumps ending with one piece."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (20, 21), crosses pixel (26, 21) and lands on the open site pixel (32, 21)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current select stage is distinguished from the subsequent jump; the free landing and occupied source are known before the command."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-1-expectation",
+      "channel": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 1,
+      "clauseShapeSha256": "6ecadc71a3e898db0163d0a2e68180ade47d7f450fdf6267ae01ee6bcf56f720",
+      "composedText": "Check whether the selection outline appears around the green piece at pixel (20, 21) while all 5 pieces stay in place.",
+      "composedTextSha256": "6ecfb204b8966bd8b67d3f4b75c7cc4ee45d5d8110234fa415a284ccc904ddf4",
+      "legacyText": "Check for the selection outline around this piece while the pieces stay in place.",
+      "verdict": "approved",
+      "reviewNotes": "The separate check names the selected source or landing and removed piece; selection preserves all positions and jump checks remain immediate.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (20, 21), crosses pixel (26, 21) and lands on the open site pixel (32, 21).",
+        "The native choice retains 5 occupied sites and 4 modeled jumps ending with one piece.",
+        "The current command is select; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-1.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-1.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact LF52 action 1; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (20, 21), crosses pixel (26, 21) and lands on the open site pixel (32, 21)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-2-reason",
+      "channel": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 2,
+      "clauseShapeSha256": "73d4d532fb8c88a506590d515d644068baa503685aed835ab4c2d39ad3e2a72f",
+      "composedText": "The return of action 1 supported the prediction. The modeled jump may move the selected green piece at pixel (20, 21) to the open landing at pixel (32, 21) over the green piece at pixel (26, 21). The modeled jump may remove the green piece at pixel (26, 21) to reduce 5 pieces to 4 pieces. The shortest route uses 4 modeled jumps to leave 1 piece.",
+      "composedTextSha256": "8223be1c9231b09820095c2cd4694aafe4cdd43795eaa3e580b54fbbe726b5f3",
+      "legacyText": "The landing at board position (31, 20) is open and this jump is on a shortest measured route to one remaining piece.",
+      "verdict": "approved",
+      "reviewNotes": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (20, 21), crosses pixel (26, 21) and lands on the open site pixel (32, 21).",
+        "The native choice retains 5 occupied sites and 4 modeled jumps ending with one piece.",
+        "The current command is jump; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-2.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-2.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The native choice retains 5 occupied sites and 4 modeled jumps ending with one piece."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (20, 21), crosses pixel (26, 21) and lands on the open site pixel (32, 21)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current jump stage is distinguished from the subsequent jump; the free landing and occupied source are known before the command."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-2-expectation",
+      "channel": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 2,
+      "clauseShapeSha256": "6ff53efb781fadcadfcc772b5bb9096b973d6b30849ad03e14f4a6e42c2246d1",
+      "composedText": "Check whether the selected green piece at pixel (20, 21) moves to pixel (32, 21). Check whether the green piece at pixel (26, 21) disappears.",
+      "composedTextSha256": "7554c8dadfa7c678cadb6442aa2764e5ba54cc17e298882b12a4a0b31d9ecaeb",
+      "legacyText": "The jumping piece should reach board position (31, 20) and the piece at board position (25, 20) should disappear.",
+      "verdict": "approved",
+      "reviewNotes": "The separate check names the selected source or landing and removed piece; selection preserves all positions and jump checks remain immediate.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (20, 21), crosses pixel (26, 21) and lands on the open site pixel (32, 21).",
+        "The native choice retains 5 occupied sites and 4 modeled jumps ending with one piece.",
+        "The current command is jump; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-2.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-2.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact LF52 action 2; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (20, 21), crosses pixel (26, 21) and lands on the open site pixel (32, 21)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-3-reason",
+      "channel": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 3,
+      "clauseShapeSha256": "a731be05d2d31ee1ff17d07c5efc0ef6dd1ae9e44ea714c05425f749c406a4f1",
+      "composedText": "The return of action 2 supported the prediction. The modeled jump may move the green piece at pixel (32, 21) to the open landing at pixel (44, 21) over the green piece at pixel (38, 21). Select the green piece at pixel (32, 21) to prepare the next jump. The shortest route uses 3 modeled jumps to leave 1 piece.",
+      "composedTextSha256": "1e217c524c3d7723b30b29865ac7d31dafd9ac907a321f2d705a6a391b13f767",
+      "legacyText": "The piece at board position (31, 20) can jump over the piece at board position (37, 20) to the open square at board position (43, 20). Select it to prepare that jump.",
+      "verdict": "approved",
+      "reviewNotes": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (32, 21), crosses pixel (38, 21) and lands on the open site pixel (44, 21).",
+        "The native choice retains 4 occupied sites and 3 modeled jumps ending with one piece.",
+        "The current command is select; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-3.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-3.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The native choice retains 4 occupied sites and 3 modeled jumps ending with one piece."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (32, 21), crosses pixel (38, 21) and lands on the open site pixel (44, 21)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current select stage is distinguished from the subsequent jump; the free landing and occupied source are known before the command."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-3-expectation",
+      "channel": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 3,
+      "clauseShapeSha256": "6ecadc71a3e898db0163d0a2e68180ade47d7f450fdf6267ae01ee6bcf56f720",
+      "composedText": "Check whether the selection outline appears around the green piece at pixel (32, 21) while all 4 pieces stay in place.",
+      "composedTextSha256": "29f372136425ad93a9218ed29fabe06a3eddc462be7099f1203b2b67aedbcb79",
+      "legacyText": "Check for the selection outline around this piece while the pieces stay in place.",
+      "verdict": "approved",
+      "reviewNotes": "The separate check names the selected source or landing and removed piece; selection preserves all positions and jump checks remain immediate.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (32, 21), crosses pixel (38, 21) and lands on the open site pixel (44, 21).",
+        "The native choice retains 4 occupied sites and 3 modeled jumps ending with one piece.",
+        "The current command is select; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-3.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-3.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact LF52 action 3; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (32, 21), crosses pixel (38, 21) and lands on the open site pixel (44, 21)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-4-reason",
+      "channel": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 4,
+      "clauseShapeSha256": "73d4d532fb8c88a506590d515d644068baa503685aed835ab4c2d39ad3e2a72f",
+      "composedText": "The return of action 3 supported the prediction. The modeled jump may move the selected green piece at pixel (32, 21) to the open landing at pixel (44, 21) over the green piece at pixel (38, 21). The modeled jump may remove the green piece at pixel (38, 21) to reduce 4 pieces to 3 pieces. The shortest route uses 3 modeled jumps to leave 1 piece.",
+      "composedTextSha256": "66ee2cdfcc5c690b380bbbe259809e15ee371b69f0026599b1087544ccc2e74d",
+      "legacyText": "The landing at board position (43, 20) is open and this jump is on a shortest measured route to one remaining piece.",
+      "verdict": "approved",
+      "reviewNotes": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (32, 21), crosses pixel (38, 21) and lands on the open site pixel (44, 21).",
+        "The native choice retains 4 occupied sites and 3 modeled jumps ending with one piece.",
+        "The current command is jump; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-4.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-4.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The native choice retains 4 occupied sites and 3 modeled jumps ending with one piece."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (32, 21), crosses pixel (38, 21) and lands on the open site pixel (44, 21)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current jump stage is distinguished from the subsequent jump; the free landing and occupied source are known before the command."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-4-expectation",
+      "channel": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 4,
+      "clauseShapeSha256": "6ff53efb781fadcadfcc772b5bb9096b973d6b30849ad03e14f4a6e42c2246d1",
+      "composedText": "Check whether the selected green piece at pixel (32, 21) moves to pixel (44, 21). Check whether the green piece at pixel (38, 21) disappears.",
+      "composedTextSha256": "02d283adac99e695e7af5043f9c301a355d3e690ab803a01cb3d9bba2ce06789",
+      "legacyText": "The jumping piece should reach board position (43, 20) and the piece at board position (37, 20) should disappear.",
+      "verdict": "approved",
+      "reviewNotes": "The separate check names the selected source or landing and removed piece; selection preserves all positions and jump checks remain immediate.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (32, 21), crosses pixel (38, 21) and lands on the open site pixel (44, 21).",
+        "The native choice retains 4 occupied sites and 3 modeled jumps ending with one piece.",
+        "The current command is jump; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-4.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-4.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact LF52 action 4; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (32, 21), crosses pixel (38, 21) and lands on the open site pixel (44, 21)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-5-reason",
+      "channel": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 5,
+      "clauseShapeSha256": "a731be05d2d31ee1ff17d07c5efc0ef6dd1ae9e44ea714c05425f749c406a4f1",
+      "composedText": "The return of action 4 supported the prediction. The modeled jump may move the green piece at pixel (44, 21) to the open landing at pixel (44, 33) over the green piece at pixel (44, 27). Select the green piece at pixel (44, 21) to prepare the next jump. The shortest route uses 2 modeled jumps to leave 1 piece.",
+      "composedTextSha256": "b665ac22948cd92864bc7bebeb79f5da5cc2934969b840a300ef17e6872100d2",
+      "legacyText": "The piece at board position (43, 20) can jump over the piece at board position (43, 26) to the open square at board position (43, 32). Select it to prepare that jump.",
+      "verdict": "approved",
+      "reviewNotes": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (44, 21), crosses pixel (44, 27) and lands on the open site pixel (44, 33).",
+        "The native choice retains 3 occupied sites and 2 modeled jumps ending with one piece.",
+        "The current command is select; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-5.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-5.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The native choice retains 3 occupied sites and 2 modeled jumps ending with one piece."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (44, 21), crosses pixel (44, 27) and lands on the open site pixel (44, 33)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current select stage is distinguished from the subsequent jump; the free landing and occupied source are known before the command."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-5-expectation",
+      "channel": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 5,
+      "clauseShapeSha256": "6ecadc71a3e898db0163d0a2e68180ade47d7f450fdf6267ae01ee6bcf56f720",
+      "composedText": "Check whether the selection outline appears around the green piece at pixel (44, 21) while all 3 pieces stay in place.",
+      "composedTextSha256": "456566eba1397f83e55fe07910238f30aa091edb367bc8e08eac22a4ee744179",
+      "legacyText": "Check for the selection outline around this piece while the pieces stay in place.",
+      "verdict": "approved",
+      "reviewNotes": "The separate check names the selected source or landing and removed piece; selection preserves all positions and jump checks remain immediate.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (44, 21), crosses pixel (44, 27) and lands on the open site pixel (44, 33).",
+        "The native choice retains 3 occupied sites and 2 modeled jumps ending with one piece.",
+        "The current command is select; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-5.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-5.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact LF52 action 5; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (44, 21), crosses pixel (44, 27) and lands on the open site pixel (44, 33)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-6-reason",
+      "channel": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 6,
+      "clauseShapeSha256": "73d4d532fb8c88a506590d515d644068baa503685aed835ab4c2d39ad3e2a72f",
+      "composedText": "The return of action 5 supported the prediction. The modeled jump may move the selected green piece at pixel (44, 21) to the open landing at pixel (44, 33) over the green piece at pixel (44, 27). The modeled jump may remove the green piece at pixel (44, 27) to reduce 3 pieces to 2 pieces. The shortest route uses 2 modeled jumps to leave 1 piece.",
+      "composedTextSha256": "78559c1aac87088568e899c50727186a9cca3c222d1de44bc2951de4bd1e0209",
+      "legacyText": "The landing at board position (43, 32) is open and this jump is on a shortest measured route to one remaining piece.",
+      "verdict": "approved",
+      "reviewNotes": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (44, 21), crosses pixel (44, 27) and lands on the open site pixel (44, 33).",
+        "The native choice retains 3 occupied sites and 2 modeled jumps ending with one piece.",
+        "The current command is jump; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-6.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-6.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The native choice retains 3 occupied sites and 2 modeled jumps ending with one piece."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (44, 21), crosses pixel (44, 27) and lands on the open site pixel (44, 33)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current jump stage is distinguished from the subsequent jump; the free landing and occupied source are known before the command."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-6-expectation",
+      "channel": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 6,
+      "clauseShapeSha256": "6ff53efb781fadcadfcc772b5bb9096b973d6b30849ad03e14f4a6e42c2246d1",
+      "composedText": "Check whether the selected green piece at pixel (44, 21) moves to pixel (44, 33). Check whether the green piece at pixel (44, 27) disappears.",
+      "composedTextSha256": "d6ef68d22c77786f73f52f1a93ac8c58b0795e0c903f90c4fbac42e1b56ee529",
+      "legacyText": "The jumping piece should reach board position (43, 32) and the piece at board position (43, 26) should disappear.",
+      "verdict": "approved",
+      "reviewNotes": "The separate check names the selected source or landing and removed piece; selection preserves all positions and jump checks remain immediate.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (44, 21), crosses pixel (44, 27) and lands on the open site pixel (44, 33).",
+        "The native choice retains 3 occupied sites and 2 modeled jumps ending with one piece.",
+        "The current command is jump; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-6.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-6.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact LF52 action 6; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (44, 21), crosses pixel (44, 27) and lands on the open site pixel (44, 33)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-7-reason",
+      "channel": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 7,
+      "clauseShapeSha256": "a731be05d2d31ee1ff17d07c5efc0ef6dd1ae9e44ea714c05425f749c406a4f1",
+      "composedText": "The return of action 6 supported the prediction. The modeled jump may move the green piece at pixel (44, 33) to the open landing at pixel (44, 45) over the green piece at pixel (44, 39). Select the green piece at pixel (44, 33) to prepare the next jump. The shortest route uses 1 modeled jump to leave 1 piece.",
+      "composedTextSha256": "2ac7cd6c1563a42a0c4339445c9e33d895cbf2bb0bd13acfb3aa6d10969f18f3",
+      "legacyText": "The piece at board position (43, 32) can jump over the piece at board position (43, 38) to the open square at board position (43, 44). Select it to prepare that jump.",
+      "verdict": "approved",
+      "reviewNotes": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (44, 33), crosses pixel (44, 39) and lands on the open site pixel (44, 45).",
+        "The native choice retains 2 occupied sites and 1 modeled jumps ending with one piece.",
+        "The current command is select; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-7.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-7.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The native choice retains 2 occupied sites and 1 modeled jumps ending with one piece."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (44, 33), crosses pixel (44, 39) and lands on the open site pixel (44, 45)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current select stage is distinguished from the subsequent jump; the free landing and occupied source are known before the command."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-7-expectation",
+      "channel": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 7,
+      "clauseShapeSha256": "6ecadc71a3e898db0163d0a2e68180ade47d7f450fdf6267ae01ee6bcf56f720",
+      "composedText": "Check whether the selection outline appears around the green piece at pixel (44, 33) while both pieces stay in place.",
+      "composedTextSha256": "4c818a15fd54559acb925f4dde7016db693906f2cb371184947d29db422b77e9",
+      "legacyText": "Check for the selection outline around this piece while the pieces stay in place.",
+      "verdict": "approved",
+      "reviewNotes": "The separate check names the selected source or landing and removed piece; selection preserves all positions and jump checks remain immediate.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (44, 33), crosses pixel (44, 39) and lands on the open site pixel (44, 45).",
+        "The native choice retains 2 occupied sites and 1 modeled jumps ending with one piece.",
+        "The current command is select; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-7.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-7.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact LF52 action 7; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (44, 33), crosses pixel (44, 39) and lands on the open site pixel (44, 45)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-8-reason",
+      "channel": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 8,
+      "clauseShapeSha256": "73d4d532fb8c88a506590d515d644068baa503685aed835ab4c2d39ad3e2a72f",
+      "composedText": "The return of action 7 supported the prediction. The modeled jump may move the selected green piece at pixel (44, 33) to the open landing at pixel (44, 45) over the green piece at pixel (44, 39). The modeled jump may remove the green piece at pixel (44, 39) to reduce 2 pieces to 1 piece. The shortest route uses 1 modeled jump to leave 1 piece.",
+      "composedTextSha256": "ac0c51f81116e5a78a42e53c19d24a38c95d15f5d9e878611d33ef6e3cf94ba7",
+      "legacyText": "The landing at board position (43, 44) is open and this jump is on a shortest measured route to one remaining piece.",
+      "verdict": "approved",
+      "reviewNotes": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (44, 33), crosses pixel (44, 39) and lands on the open site pixel (44, 45).",
+        "The native choice retains 2 occupied sites and 1 modeled jumps ending with one piece.",
+        "The current command is jump; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-8.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-8.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The specific source, crossed piece, open landing and route to one piece are explicit; may preserves the untested model status."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The native choice retains 2 occupied sites and 1 modeled jumps ending with one piece."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (44, 33), crosses pixel (44, 39) and lands on the open site pixel (44, 45)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current jump stage is distinguished from the subsequent jump; the free landing and occupied source are known before the command."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-lf52-150118-8-expectation",
+      "channel": "expectation",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "LF52",
+      "level": 1,
+      "sequence": 8,
+      "clauseShapeSha256": "6ff53efb781fadcadfcc772b5bb9096b973d6b30849ad03e14f4a6e42c2246d1",
+      "composedText": "Check whether the selected green piece at pixel (44, 33) moves to pixel (44, 45). Check whether the green piece at pixel (44, 39) disappears.",
+      "composedTextSha256": "62c38fe1a16f533db8136da1143b4c85487cb089d52ec83cd0f690e8520d4a3e",
+      "legacyText": "The jumping piece should reach board position (43, 44) and the piece at board position (43, 38) should disappear.",
+      "verdict": "approved",
+      "reviewNotes": "The separate check names the selected source or landing and removed piece; selection preserves all positions and jump checks remain immediate.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The modeled jump starts at pixel (44, 33), crosses pixel (44, 39) and lands on the open site pixel (44, 45).",
+        "The native choice retains 2 occupied sites and 1 modeled jumps ending with one piece.",
+        "The current command is jump; the earlier mode was not promoted to a measured removal."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:8c3509a81bc0b33c",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-8.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/LF52/action-8.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact LF52 action 8; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The modeled jump starts at pixel (44, 33), crosses pixel (44, 39) and lands on the open site pixel (44, 45)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/lf52-native-review-150118.json"
+    },
+    {
+      "id": "lot3-amze-86c99-1-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 1,
+      "sequence": 1,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (20, 20) points toward the highlighted landing at pixel (20, 32) directly below the current arrow. The arrow at pixel (20, 32) points toward the next landing at pixel (44, 32) directly to the right of this arrow. The visible arrows suggest the route of 3 jumps to the exit at pixel (44, 44). The route at pixel (20, 32) requires 3 jumps while the route at pixel (20, 44) requires 4 jumps.",
+      "composedTextSha256": "9bebdbe6b2515eddb1b7eafe61535ea868d70579bc22f64f5c0e17911f4d2b6d",
+      "legacyText": "The current arrow points down to this marked landing. Its arrow points right toward row 32, column 44. The visible arrows suggest a route to the exit in 3 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (20, 20) points toward the clicked landing pixel (20, 32).",
+        "The retained arrow chain ends at pixel (44, 44) after 3 jumps including this click.",
+        "The landing arrow points toward pixel (44, 32); its direction is retained before the click, and the alternative costs are 3, 4 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0859ffa1372ea6ac",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-1.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-1.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (44, 44) after 3 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (20, 20) points toward the clicked landing pixel (20, 32)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-2-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 1,
+      "sequence": 2,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (20, 32) points toward the highlighted landing at pixel (44, 32) directly to the right of the current arrow. The arrow at pixel (44, 32) points toward the next landing at pixel (44, 44) directly below this arrow. The visible arrows suggest the route of 2 jumps to the exit at pixel (44, 44). The route at pixel (44, 32) requires 2 jumps while the route at pixel (32, 32) requires 3 jumps.",
+      "composedTextSha256": "4f2527e698642e40c7fafde28be21334ba1799a6a0f600a52648ff1a728edd2a",
+      "legacyText": "The current arrow points right to this marked landing. Its arrow points down toward row 44, column 44. The visible arrows suggest a route to the exit in 2 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (20, 32) points toward the clicked landing pixel (44, 32).",
+        "The retained arrow chain ends at pixel (44, 44) after 2 jumps including this click.",
+        "The landing arrow points toward pixel (44, 44); its direction is retained before the click, and the alternative costs are 2, 3 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:8576dfc4049a454e",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-2.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-2.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (44, 44) after 2 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (20, 32) points toward the clicked landing pixel (44, 32)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-3-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 1,
+      "sequence": 3,
+      "clauseShapeSha256": "1180c9cfc6deac92264fe0f25162a657cf2ffe05c007db9119243a404aab1f79",
+      "composedText": "The return of action 2 supported the prediction. The projected arrow at pixel (44, 32) points toward the visible exit at pixel (44, 44) directly below the projected arrow. Use Click at pixel (44, 44) to test the completion of the level.",
+      "composedTextSha256": "c5384eacdac32b763f0727e2b2efba42eef1a6add15aaadc105aabc0eb0590c2",
+      "legacyText": "The arrow at the projected landing points straight toward the exit. The next click is bound to that arrow after the landing is observed.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (44, 32) points toward the clicked landing pixel (44, 44).",
+        "The retained arrow chain ends at pixel (44, 44) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:8576dfc4049a454e",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-3.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-3.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (44, 44) after 1 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (44, 32) points toward the clicked landing pixel (44, 44)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-3-expectation",
+      "channel": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 1,
+      "sequence": 3,
+      "clauseShapeSha256": "7ff18896b7dc7494d7c463b1ba771e388323be101bf6557c582533a64e13e9f3",
+      "composedText": "Check whether the selection outline appears around the exit at pixel (44, 44). Check whether the game advances the level.",
+      "composedTextSha256": "3e65985d0af607f2a587162086b3bbb1f45661905d7f3c30869268ea1f2028ed",
+      "legacyText": "Check whether the selection outline surrounds the exit marker and the game advances.",
+      "verdict": "approved",
+      "reviewNotes": "The terminal check now names the exit location and separates the physical outline from official progression.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (44, 32) points toward the clicked landing pixel (44, 44).",
+        "The retained arrow chain ends at pixel (44, 44) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:8576dfc4049a454e",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-3.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-3.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact AMZE action 3; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (44, 32) points toward the clicked landing pixel (44, 44)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-4-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 2,
+      "sequence": 4,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (14, 14) points toward the highlighted landing at pixel (38, 14) directly to the right of the current arrow. The arrow at pixel (38, 14) points toward the next landing at pixel (38, 50) directly below this arrow. The visible arrows suggest the route of 4 jumps to the exit at pixel (50, 50). The route at pixel (38, 14) requires 4 jumps while the route at pixel (26, 14) requires 5 jumps.",
+      "composedTextSha256": "9805b4f6178b93df0619ef70a19d87540127e72c400d33023689f0581144fc65",
+      "legacyText": "The current arrow points right to this marked landing. Its arrow points down toward row 50, column 38. The visible arrows suggest a route to the exit in 4 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (14, 14) points toward the clicked landing pixel (38, 14).",
+        "The retained arrow chain ends at pixel (50, 50) after 4 jumps including this click.",
+        "The landing arrow points toward pixel (38, 50); its direction is retained before the click, and the alternative costs are 4, 5, 5 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:dff8c3376e8eca2d",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-4.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-4.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (50, 50) after 4 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (14, 14) points toward the clicked landing pixel (38, 14)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-5-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 2,
+      "sequence": 5,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (38, 14) points toward the highlighted landing at pixel (38, 50) directly below the current arrow. The arrow at pixel (38, 50) points toward the next landing at pixel (14, 50) directly to the left of this arrow. The visible arrows suggest the route of 3 jumps to the exit at pixel (50, 50). The route at pixel (38, 50) requires 3 jumps while the route at pixel (38, 26) requires 4 jumps.",
+      "composedTextSha256": "a89fc4544a17b83cf891221689edd73e6352d566dd5c6b9b86015b1e019cc570",
+      "legacyText": "The current arrow points down to this marked landing. Its arrow points left toward row 50, column 14. The visible arrows suggest a route to the exit in 3 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (38, 14) points toward the clicked landing pixel (38, 50).",
+        "The retained arrow chain ends at pixel (50, 50) after 3 jumps including this click.",
+        "The landing arrow points toward pixel (14, 50); its direction is retained before the click, and the alternative costs are 3, 4, 5 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:07cbd2134dfc2ba8",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-5.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-5.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (50, 50) after 3 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (38, 14) points toward the clicked landing pixel (38, 50)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-6-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 2,
+      "sequence": 6,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (38, 50) points toward the highlighted landing at pixel (14, 50) directly to the left of the current arrow. The arrow at pixel (14, 50) points toward the next landing at pixel (50, 50) directly to the right of this arrow. The visible arrows suggest the route of 2 jumps to the exit at pixel (50, 50). The route at pixel (14, 50) requires 2 jumps while the route at pixel (26, 50) requires 3 jumps.",
+      "composedTextSha256": "3c8412dc30b76589a10a8b078bcba9bd08f7c7d09fb5d7ace3be9329d6c9a265",
+      "legacyText": "The current arrow points left to this marked landing. Its arrow points right toward row 50, column 50. The visible arrows suggest a route to the exit in 2 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (38, 50) points toward the clicked landing pixel (14, 50).",
+        "The retained arrow chain ends at pixel (50, 50) after 2 jumps including this click.",
+        "The landing arrow points toward pixel (50, 50); its direction is retained before the click, and the alternative costs are 2, 3 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:602621c6509c4f6e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:07cbd2134dfc2ba8",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-6.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-6.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (50, 50) after 2 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (38, 50) points toward the clicked landing pixel (14, 50)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-7-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 2,
+      "sequence": 7,
+      "clauseShapeSha256": "1180c9cfc6deac92264fe0f25162a657cf2ffe05c007db9119243a404aab1f79",
+      "composedText": "The return of action 6 supported the prediction. The projected arrow at pixel (14, 50) points toward the visible exit at pixel (50, 50) directly to the right of the projected arrow. Use Click at pixel (50, 50) to test the completion of the level.",
+      "composedTextSha256": "6efd88bc6e34e0ba318de05e793553bbbc1e9624bded9c54bf6c9114a8eb42bc",
+      "legacyText": "The arrow at the projected landing points straight toward the exit. The next click is bound to that arrow after the landing is observed.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (14, 50) points toward the clicked landing pixel (50, 50).",
+        "The retained arrow chain ends at pixel (50, 50) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:602621c6509c4f6e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:07cbd2134dfc2ba8",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-7.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-7.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (50, 50) after 1 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (14, 50) points toward the clicked landing pixel (50, 50)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-7-expectation",
+      "channel": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 2,
+      "sequence": 7,
+      "clauseShapeSha256": "7ff18896b7dc7494d7c463b1ba771e388323be101bf6557c582533a64e13e9f3",
+      "composedText": "Check whether the selection outline appears around the exit at pixel (50, 50). Check whether the game advances the level.",
+      "composedTextSha256": "9be1896c5f78346c4df3dc0decd5490fa416f6690c13467aa7728bed0d1e8dce",
+      "legacyText": "Check whether the selection outline surrounds the exit marker and the game advances.",
+      "verdict": "approved",
+      "reviewNotes": "The terminal check now names the exit location and separates the physical outline from official progression.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (14, 50) points toward the clicked landing pixel (50, 50).",
+        "The retained arrow chain ends at pixel (50, 50) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:602621c6509c4f6e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:07cbd2134dfc2ba8",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-7.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-7.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact AMZE action 7; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (14, 50) points toward the clicked landing pixel (50, 50)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-8-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 3,
+      "sequence": 8,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (14, 50) points toward the highlighted landing at pixel (14, 26) directly above the current arrow. The arrow at pixel (14, 26) points toward the next landing at pixel (26, 26) directly to the right of this arrow. The visible arrows suggest the route of 5 jumps to the exit at pixel (50, 14). The route at pixel (14, 26) requires 5 jumps while the route at pixel (14, 14) requires 6 jumps.",
+      "composedTextSha256": "57d150c7787a06adf5afe7207edd9889efa831488b94d2a5b43fad3b82605ea4",
+      "legacyText": "The current arrow points up to this marked landing. Its arrow points right toward row 26, column 26. The visible arrows suggest a route to the exit in 5 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (14, 50) points toward the clicked landing pixel (14, 26).",
+        "The retained arrow chain ends at pixel (50, 14) after 5 jumps including this click.",
+        "The landing arrow points toward pixel (26, 26); its direction is retained before the click, and the alternative costs are 5, 6, 7 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:8:frame:7e7d9cc355e21efb",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-8.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-8.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (50, 14) after 5 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (14, 50) points toward the clicked landing pixel (14, 26)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-9-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 3,
+      "sequence": 9,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (14, 26) points toward the highlighted landing at pixel (26, 26) directly to the right of the current arrow. The arrow at pixel (26, 26) points toward the next landing at pixel (26, 50) directly below this arrow. The visible arrows suggest the route of 4 jumps to the exit at pixel (50, 14). The route at pixel (26, 26) requires 4 jumps while the route at pixel (38, 26) requires 5 jumps.",
+      "composedTextSha256": "263aad5fff739fceb99644f21638f7c77962508f780c67c59e818fa884be4b3e",
+      "legacyText": "The current arrow points right to this marked landing. Its arrow points down toward row 50, column 26. The visible arrows suggest a route to the exit in 4 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (14, 26) points toward the clicked landing pixel (26, 26).",
+        "The retained arrow chain ends at pixel (50, 14) after 4 jumps including this click.",
+        "The landing arrow points toward pixel (26, 50); its direction is retained before the click, and the alternative costs are 4, 5, 5 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:9:frame:dac7c4d92decbbec",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-9.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-9.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (50, 14) after 4 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (14, 26) points toward the clicked landing pixel (26, 26)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-10-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 3,
+      "sequence": 10,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (26, 26) points toward the highlighted landing at pixel (26, 50) directly below the current arrow. The arrow at pixel (26, 50) points toward the next landing at pixel (50, 50) directly to the right of this arrow. The visible arrows suggest the route of 3 jumps to the exit at pixel (50, 14). The route at pixel (26, 50) requires 3 jumps while the route at pixel (26, 38) requires 8 jumps.",
+      "composedTextSha256": "558486777874e1685978a2c10f08c2e5cd0e8e3b90ff71526178a5f557fdc2a2",
+      "legacyText": "The current arrow points down to this marked landing. Its arrow points right toward row 50, column 50. The visible arrows suggest a route to the exit in 3 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (26, 26) points toward the clicked landing pixel (26, 50).",
+        "The retained arrow chain ends at pixel (50, 14) after 3 jumps including this click.",
+        "The landing arrow points toward pixel (50, 50); its direction is retained before the click, and the alternative costs are 3, 8 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:10:frame:00b106d10eee73ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:9:frame:dac7c4d92decbbec",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-10.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-10.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (50, 14) after 3 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (26, 26) points toward the clicked landing pixel (26, 50)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-11-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 3,
+      "sequence": 11,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (26, 50) points toward the highlighted landing at pixel (50, 50) directly to the right of the current arrow. The arrow at pixel (50, 50) points toward the next landing at pixel (50, 14) directly above this arrow. The visible arrows suggest the route of 2 jumps to the exit at pixel (50, 14). The route at pixel (50, 50) requires 2 jumps while the route at pixel (38, 50) requires 3 jumps.",
+      "composedTextSha256": "d75a23fe1b4768a348902ad62866dd898cbc54019e4a079b67f4656bed8a9f1b",
+      "legacyText": "The current arrow points right to this marked landing. Its arrow points up toward row 14, column 50. The visible arrows suggest a route to the exit in 2 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (26, 50) points toward the clicked landing pixel (50, 50).",
+        "The retained arrow chain ends at pixel (50, 14) after 2 jumps including this click.",
+        "The landing arrow points toward pixel (50, 14); its direction is retained before the click, and the alternative costs are 2, 3 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:65245965f60ad271",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:9:frame:dac7c4d92decbbec",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:10:frame:00b106d10eee73ca",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-11.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-11.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (50, 14) after 2 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (26, 50) points toward the clicked landing pixel (50, 50)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-12-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 3,
+      "sequence": 12,
+      "clauseShapeSha256": "1180c9cfc6deac92264fe0f25162a657cf2ffe05c007db9119243a404aab1f79",
+      "composedText": "The return of action 11 supported the prediction. The projected arrow at pixel (50, 50) points toward the visible exit at pixel (50, 14) directly above the projected arrow. Use Click at pixel (50, 14) to test the completion of the level.",
+      "composedTextSha256": "ca9a129a626d39879d2f79374672a3d89e85efe25dc7dc22d3862b78703c9f0a",
+      "legacyText": "The arrow at the projected landing points straight toward the exit. The next click is bound to that arrow after the landing is observed.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (50, 50) points toward the clicked landing pixel (50, 14).",
+        "The retained arrow chain ends at pixel (50, 14) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:65245965f60ad271",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:9:frame:dac7c4d92decbbec",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:10:frame:00b106d10eee73ca",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-12.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-12.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (50, 14) after 1 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (50, 50) points toward the clicked landing pixel (50, 14)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-12-expectation",
+      "channel": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 3,
+      "sequence": 12,
+      "clauseShapeSha256": "7ff18896b7dc7494d7c463b1ba771e388323be101bf6557c582533a64e13e9f3",
+      "composedText": "Check whether the selection outline appears around the exit at pixel (50, 14). Check whether the game advances the level.",
+      "composedTextSha256": "6c8814085930dc22f3f61bb75bb0cb8bfe651b8c6100b572b946bb33dfe04a6d",
+      "legacyText": "Check whether the selection outline surrounds the exit marker and the game advances.",
+      "verdict": "approved",
+      "reviewNotes": "The terminal check now names the exit location and separates the physical outline from official progression.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (50, 50) points toward the clicked landing pixel (50, 14).",
+        "The retained arrow chain ends at pixel (50, 14) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:65245965f60ad271",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:9:frame:dac7c4d92decbbec",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:10:frame:00b106d10eee73ca",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-12.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-12.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact AMZE action 12; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (50, 50) points toward the clicked landing pixel (50, 14)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-13-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 4,
+      "sequence": 13,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (52, 12) points toward the highlighted landing at pixel (52, 42) directly below the current arrow. The arrow at pixel (52, 42) points toward the next landing at pixel (22, 42) directly to the left of this arrow. The visible arrows suggest the route of 6 jumps to the exit at pixel (12, 52). The route at pixel (52, 42) requires 6 jumps while the route at pixel (52, 52) requires 7 jumps.",
+      "composedTextSha256": "699a534b4a4ae17bbb48c7694edb9d7fb2b863bc4aa6eb4b827f30d22b4a072d",
+      "legacyText": "The current arrow points down to this marked landing. Its arrow points left toward row 42, column 22. The visible arrows suggest a route to the exit in 6 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (52, 12) points toward the clicked landing pixel (52, 42).",
+        "The retained arrow chain ends at pixel (12, 52) after 6 jumps including this click.",
+        "The landing arrow points toward pixel (22, 42); its direction is retained before the click, and the alternative costs are 6, 7, 8, 8 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:13:frame:e8f7df36a48bf333",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-13.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-13.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (12, 52) after 6 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (52, 12) points toward the clicked landing pixel (52, 42)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-14-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 4,
+      "sequence": 14,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (52, 42) points toward the highlighted landing at pixel (22, 42) directly to the left of the current arrow. The arrow at pixel (22, 42) points toward the next landing at pixel (22, 22) directly above this arrow. The visible arrows suggest the route of 5 jumps to the exit at pixel (12, 52). The route at pixel (22, 42) requires 5 jumps while the route at pixel (32, 42) requires 6 jumps.",
+      "composedTextSha256": "48f985c30649e7ca55e58983ad0ed98ee448829212d4356accc19f1b6ee517e0",
+      "legacyText": "The current arrow points left to this marked landing. Its arrow points up toward row 22, column 22. The visible arrows suggest a route to the exit in 5 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (52, 42) points toward the clicked landing pixel (22, 42).",
+        "The retained arrow chain ends at pixel (12, 52) after 5 jumps including this click.",
+        "The landing arrow points toward pixel (22, 22); its direction is retained before the click, and the alternative costs are 5, 6, 7, 9 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:ac556553eea8cccd",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-14.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-14.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (12, 52) after 5 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (52, 42) points toward the clicked landing pixel (22, 42)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-15-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 4,
+      "sequence": 15,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (22, 42) points toward the highlighted landing at pixel (22, 22) directly above the current arrow. The arrow at pixel (22, 22) points toward the next landing at pixel (22, 52) directly below this arrow. The visible arrows suggest the route of 4 jumps to the exit at pixel (12, 52). The route at pixel (22, 22) requires 4 jumps while the route at pixel (22, 12) requires 8 jumps.",
+      "composedTextSha256": "43aa5ee6180ec3e9e5863762bd99cb4686bf293ce44a20a77d22ef1d9234cda5",
+      "legacyText": "The current arrow points up to this marked landing. Its arrow points down toward row 52, column 22. The visible arrows suggest a route to the exit in 4 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (22, 42) points toward the clicked landing pixel (22, 22).",
+        "The retained arrow chain ends at pixel (12, 52) after 4 jumps including this click.",
+        "The landing arrow points toward pixel (22, 52); its direction is retained before the click, and the alternative costs are 4, 8, 9 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:15:frame:765448614a08309d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:ac556553eea8cccd",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-15.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-15.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (12, 52) after 4 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (22, 42) points toward the clicked landing pixel (22, 22)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-16-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 4,
+      "sequence": 16,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (22, 22) points toward the highlighted landing at pixel (22, 52) directly below the current arrow. The arrow at pixel (22, 52) points toward the next landing at pixel (42, 52) directly to the right of this arrow. The visible arrows suggest the route of 3 jumps to the exit at pixel (12, 52). The route at pixel (22, 52) requires 3 jumps while the route at pixel (22, 42) requires 5 jumps.",
+      "composedTextSha256": "504957190e0eebc35b21f1435d117a0d4bd7da17608a0f8df21b23d6794b55ca",
+      "legacyText": "The current arrow points down to this marked landing. Its arrow points right toward row 52, column 42. The visible arrows suggest a route to the exit in 3 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (22, 22) points toward the clicked landing pixel (22, 52).",
+        "The retained arrow chain ends at pixel (12, 52) after 3 jumps including this click.",
+        "The landing arrow points toward pixel (42, 52); its direction is retained before the click, and the alternative costs are 3, 5, 9 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:16:frame:5b797553cd7c300d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:ac556553eea8cccd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:15:frame:765448614a08309d",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-16.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-16.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (12, 52) after 3 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (22, 22) points toward the clicked landing pixel (22, 52)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-17-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 4,
+      "sequence": 17,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (22, 52) points toward the highlighted landing at pixel (42, 52) directly to the right of the current arrow. The arrow at pixel (42, 52) points toward the next landing at pixel (12, 52) directly to the left of this arrow. The visible arrows suggest the route of 2 jumps to the exit at pixel (12, 52). The route at pixel (42, 52) requires 2 jumps while the route at pixel (32, 52) requires 6 jumps.",
+      "composedTextSha256": "5692be449b8e37812b5182af5750c6855902137da8e11a258d88c1514cb73a3c",
+      "legacyText": "The current arrow points right to this marked landing. Its arrow points left toward row 52, column 12. The visible arrows suggest a route to the exit in 2 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (22, 52) points toward the clicked landing pixel (42, 52).",
+        "The retained arrow chain ends at pixel (12, 52) after 2 jumps including this click.",
+        "The landing arrow points toward pixel (12, 52); its direction is retained before the click, and the alternative costs are 2, 6, 7 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:17:frame:219e2d7afcd88460",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:ac556553eea8cccd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:15:frame:765448614a08309d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:16:frame:5b797553cd7c300d",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-17.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-17.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (12, 52) after 2 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (22, 52) points toward the clicked landing pixel (42, 52)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-18-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 4,
+      "sequence": 18,
+      "clauseShapeSha256": "1180c9cfc6deac92264fe0f25162a657cf2ffe05c007db9119243a404aab1f79",
+      "composedText": "The return of action 17 supported the prediction. The projected arrow at pixel (42, 52) points toward the visible exit at pixel (12, 52) directly to the left of the projected arrow. Use Click at pixel (12, 52) to test the completion of the level.",
+      "composedTextSha256": "cf39879ac2aab3b1ee825d23353c828d88fd3692303d7ba50052ee67a30eb6bd",
+      "legacyText": "The arrow at the projected landing points straight toward the exit. The next click is bound to that arrow after the landing is observed.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (42, 52) points toward the clicked landing pixel (12, 52).",
+        "The retained arrow chain ends at pixel (12, 52) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:17:frame:219e2d7afcd88460",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:ac556553eea8cccd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:15:frame:765448614a08309d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:16:frame:5b797553cd7c300d",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-18.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-18.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (12, 52) after 1 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (42, 52) points toward the clicked landing pixel (12, 52)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-18-expectation",
+      "channel": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 4,
+      "sequence": 18,
+      "clauseShapeSha256": "7ff18896b7dc7494d7c463b1ba771e388323be101bf6557c582533a64e13e9f3",
+      "composedText": "Check whether the selection outline appears around the exit at pixel (12, 52). Check whether the game advances the level.",
+      "composedTextSha256": "7a1f1cc4dcf691394598da9c10802207b7f327bd413a38a30e534100142a181c",
+      "legacyText": "Check whether the selection outline surrounds the exit marker and the game advances.",
+      "verdict": "approved",
+      "reviewNotes": "The terminal check now names the exit location and separates the physical outline from official progression.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (42, 52) points toward the clicked landing pixel (12, 52).",
+        "The retained arrow chain ends at pixel (12, 52) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:17:frame:219e2d7afcd88460",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:ac556553eea8cccd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:15:frame:765448614a08309d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:16:frame:5b797553cd7c300d",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-18.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-18.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact AMZE action 18; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (42, 52) points toward the clicked landing pixel (12, 52)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-19-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 5,
+      "sequence": 19,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (12, 12) points toward the highlighted landing at pixel (42, 12) directly to the right of the current arrow. The arrow at pixel (42, 12) points toward the next landing at pixel (42, 22) directly below this arrow. The visible arrows suggest the route of 7 jumps to the exit at pixel (52, 52). The route at pixel (42, 12) requires 7 jumps while the route at pixel (52, 12) requires 8 jumps.",
+      "composedTextSha256": "1b57831bdf63956c21e21141ba1bf822f5e8e494b3d2efc90047da099aee2faa",
+      "legacyText": "The current arrow points right to this marked landing. Its arrow points down toward row 22, column 42. The visible arrows suggest a route to the exit in 7 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (12, 12) points toward the clicked landing pixel (42, 12).",
+        "The retained arrow chain ends at pixel (52, 52) after 7 jumps including this click.",
+        "The landing arrow points toward pixel (42, 22); its direction is retained before the click, and the alternative costs are 7, 8, 9, 9 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:19:frame:aca2c8b338e708c2",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-19.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-19.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 52) after 7 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (12, 12) points toward the clicked landing pixel (42, 12)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-20-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 5,
+      "sequence": 20,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (42, 12) points toward the highlighted landing at pixel (42, 22) directly below the current arrow. The arrow at pixel (42, 22) points toward the next landing at pixel (12, 22) directly to the left of this arrow. The visible arrows suggest the route of 6 jumps to the exit at pixel (52, 52). The route at pixel (42, 22) requires 6 jumps while the route at pixel (42, 32) requires 7 jumps.",
+      "composedTextSha256": "7b4a0af2f828d6a9cf34ce05476fbdb1ad13e6a561b565fff4fae5c7f71d6826",
+      "legacyText": "The current arrow points down to this marked landing. Its arrow points left toward row 22, column 12. The visible arrows suggest a route to the exit in 6 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (42, 12) points toward the clicked landing pixel (42, 22).",
+        "The retained arrow chain ends at pixel (52, 52) after 6 jumps including this click.",
+        "The landing arrow points toward pixel (12, 22); its direction is retained before the click, and the alternative costs are 6, 7, 7, 7 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:a4a2cf678ee99e42",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-20.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-20.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 52) after 6 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (42, 12) points toward the clicked landing pixel (42, 22)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-21-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 5,
+      "sequence": 21,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (42, 22) points toward the highlighted landing at pixel (12, 22) directly to the left of the current arrow. The arrow at pixel (12, 22) points toward the next landing at pixel (12, 42) directly below this arrow. The visible arrows suggest the route of 5 jumps to the exit at pixel (52, 52). The route at pixel (12, 22) requires 5 jumps while the route at pixel (32, 22) requires 10 jumps.",
+      "composedTextSha256": "e190a222cb7e8aa2d2199a9082db4f6b270156d9e4264258edc0a0586e984357",
+      "legacyText": "The current arrow points left to this marked landing. Its arrow points down toward row 42, column 12. The visible arrows suggest a route to the exit in 5 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (42, 22) points toward the clicked landing pixel (12, 22).",
+        "The retained arrow chain ends at pixel (52, 52) after 5 jumps including this click.",
+        "The landing arrow points toward pixel (12, 42); its direction is retained before the click, and the alternative costs are 5, 10, 10 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:6deea644c2d9fdcc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:a4a2cf678ee99e42",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-21.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-21.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 52) after 5 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (42, 22) points toward the clicked landing pixel (12, 22)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-22-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 5,
+      "sequence": 22,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (12, 22) points toward the highlighted landing at pixel (12, 42) directly below the current arrow. The arrow at pixel (12, 42) points toward the next landing at pixel (52, 42) directly to the right of this arrow. The visible arrows suggest the route of 4 jumps to the exit at pixel (52, 52). The route at pixel (12, 42) requires 4 jumps while the route at pixel (12, 52) requires 5 jumps.",
+      "composedTextSha256": "a5689ab8dbe2025be3028199d85a64516f18b808ae64a055de8ba617413f62a8",
+      "legacyText": "The current arrow points down to this marked landing. Its arrow points right toward row 42, column 52. The visible arrows suggest a route to the exit in 4 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (12, 22) points toward the clicked landing pixel (12, 42).",
+        "The retained arrow chain ends at pixel (52, 52) after 4 jumps including this click.",
+        "The landing arrow points toward pixel (52, 42); its direction is retained before the click, and the alternative costs are 4, 5, 6 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:22:frame:ece72a6aca83e45a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:a4a2cf678ee99e42",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:6deea644c2d9fdcc",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-22.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-22.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 52) after 4 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (12, 22) points toward the clicked landing pixel (12, 42)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-23-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 5,
+      "sequence": 23,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (12, 42) points toward the highlighted landing at pixel (52, 42) directly to the right of the current arrow. The arrow at pixel (52, 42) points toward the next landing at pixel (52, 22) directly above this arrow. The visible arrows suggest the route of 3 jumps to the exit at pixel (52, 52). The route at pixel (52, 42) requires 3 jumps while the route at pixel (22, 42) requires 5 jumps.",
+      "composedTextSha256": "2f7fe9759b35bd5794cd1cabe5e968bffc68ac15035002717590f30255c5508e",
+      "legacyText": "The current arrow points right to this marked landing. Its arrow points up toward row 22, column 52. The visible arrows suggest a route to the exit in 3 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (12, 42) points toward the clicked landing pixel (52, 42).",
+        "The retained arrow chain ends at pixel (52, 52) after 3 jumps including this click.",
+        "The landing arrow points toward pixel (52, 22); its direction is retained before the click, and the alternative costs are 3, 5, 5, 7 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:23:frame:94042adeb7b50bba",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:a4a2cf678ee99e42",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:6deea644c2d9fdcc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:22:frame:ece72a6aca83e45a",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-23.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-23.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 52) after 3 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (12, 42) points toward the clicked landing pixel (52, 42)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-24-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 5,
+      "sequence": 24,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (52, 42) points toward the highlighted landing at pixel (52, 22) directly above the current arrow. The arrow at pixel (52, 22) points toward the next landing at pixel (52, 52) directly below this arrow. The visible arrows suggest the route of 2 jumps to the exit at pixel (52, 52). The route at pixel (52, 22) requires 2 jumps while the route at pixel (52, 32) requires 7 jumps.",
+      "composedTextSha256": "2ca765318adc1f9561ec231a97bf997e72483b0a6fc842287b6428a2530da2b7",
+      "legacyText": "The current arrow points up to this marked landing. Its arrow points down toward row 52, column 52. The visible arrows suggest a route to the exit in 2 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (52, 42) points toward the clicked landing pixel (52, 22).",
+        "The retained arrow chain ends at pixel (52, 52) after 2 jumps including this click.",
+        "The landing arrow points toward pixel (52, 52); its direction is retained before the click, and the alternative costs are 2, 7, 8 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:24:frame:8dd89ef2353a1c98",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:a4a2cf678ee99e42",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:6deea644c2d9fdcc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:22:frame:ece72a6aca83e45a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:23:frame:94042adeb7b50bba",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-24.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-24.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 52) after 2 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (52, 42) points toward the clicked landing pixel (52, 22)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-25-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 5,
+      "sequence": 25,
+      "clauseShapeSha256": "1180c9cfc6deac92264fe0f25162a657cf2ffe05c007db9119243a404aab1f79",
+      "composedText": "The return of action 24 supported the prediction. The projected arrow at pixel (52, 22) points toward the visible exit at pixel (52, 52) directly below the projected arrow. Use Click at pixel (52, 52) to test the completion of the level.",
+      "composedTextSha256": "d4a41c13093b945d00780de62617462207963d9e5988b5d8988abbf1574fe3d9",
+      "legacyText": "The arrow at the projected landing points straight toward the exit. The next click is bound to that arrow after the landing is observed.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (52, 22) points toward the clicked landing pixel (52, 52).",
+        "The retained arrow chain ends at pixel (52, 52) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:24:frame:8dd89ef2353a1c98",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:a4a2cf678ee99e42",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:6deea644c2d9fdcc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:22:frame:ece72a6aca83e45a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:23:frame:94042adeb7b50bba",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-25.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-25.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 52) after 1 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (52, 22) points toward the clicked landing pixel (52, 52)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-25-expectation",
+      "channel": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 5,
+      "sequence": 25,
+      "clauseShapeSha256": "7ff18896b7dc7494d7c463b1ba771e388323be101bf6557c582533a64e13e9f3",
+      "composedText": "Check whether the selection outline appears around the exit at pixel (52, 52). Check whether the game advances the level.",
+      "composedTextSha256": "fcd5663f2f41ba07ae09677d69bc35755c78cf4ba319d271978b2023c53c7be7",
+      "legacyText": "Check whether the selection outline surrounds the exit marker and the game advances.",
+      "verdict": "approved",
+      "reviewNotes": "The terminal check now names the exit location and separates the physical outline from official progression.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (52, 22) points toward the clicked landing pixel (52, 52).",
+        "The retained arrow chain ends at pixel (52, 52) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:24:frame:8dd89ef2353a1c98",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:a4a2cf678ee99e42",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:6deea644c2d9fdcc",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:22:frame:ece72a6aca83e45a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:23:frame:94042adeb7b50bba",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-25.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-25.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact AMZE action 25; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (52, 22) points toward the clicked landing pixel (52, 52)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-26-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 6,
+      "sequence": 26,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (12, 52) points toward the highlighted landing at pixel (12, 36) directly above the current arrow. The arrow at pixel (12, 36) points toward the next landing at pixel (28, 36) directly to the right of this arrow. The visible arrows suggest the route of 9 jumps to the exit at pixel (52, 12). The route at pixel (12, 36) requires 9 jumps while the route at pixel (12, 44) requires 10 jumps.",
+      "composedTextSha256": "61a61f389d8bce2c81fd7b4622d74717b7c7514edc98f5b5d8bb8917fad056ee",
+      "legacyText": "The current arrow points up to this marked landing. Its arrow points right toward row 36, column 28. The visible arrows suggest a route to the exit in 9 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (12, 52) points toward the clicked landing pixel (12, 36).",
+        "The retained arrow chain ends at pixel (52, 12) after 9 jumps including this click.",
+        "The landing arrow points toward pixel (28, 36); its direction is retained before the click, and the alternative costs are 9, 10, 10, 10, 11 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:6af986764a0b388e",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-26.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-26.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 12) after 9 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (12, 52) points toward the clicked landing pixel (12, 36)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-27-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 6,
+      "sequence": 27,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (12, 36) points toward the highlighted landing at pixel (28, 36) directly to the right of the current arrow. The arrow at pixel (28, 36) points toward the next landing at pixel (28, 28) directly above this arrow. The visible arrows suggest the route of 8 jumps to the exit at pixel (52, 12). The route at pixel (28, 36) requires 8 jumps while the route at pixel (20, 36) requires 9 jumps.",
+      "composedTextSha256": "350658a2a0a3a5cd9ea587f32c3bb5adbe1333de4b45a6ab75509b491e8c3a80",
+      "legacyText": "The current arrow points right to this marked landing. Its arrow points up toward row 28, column 28. The visible arrows suggest a route to the exit in 8 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (12, 36) points toward the clicked landing pixel (28, 36).",
+        "The retained arrow chain ends at pixel (52, 12) after 8 jumps including this click.",
+        "The landing arrow points toward pixel (28, 28); its direction is retained before the click, and the alternative costs are 8, 9, 9, 10, 10 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:f8fe2db7fe6b25fd",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-27.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-27.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 12) after 8 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (12, 36) points toward the clicked landing pixel (28, 36)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-28-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 6,
+      "sequence": 28,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (28, 36) points toward the highlighted landing at pixel (28, 28) directly above the current arrow. The arrow at pixel (28, 28) points toward the next landing at pixel (20, 28) directly to the left of this arrow. The visible arrows suggest the route of 7 jumps to the exit at pixel (52, 12). The route at pixel (28, 28) requires 7 jumps while the route at pixel (28, 12) requires 8 jumps.",
+      "composedTextSha256": "c10bb8f6400e87c921c4cc836ee7c46581095c7f553b90dccba9602df545cf39",
+      "legacyText": "The current arrow points up to this marked landing. Its arrow points left toward row 28, column 20. The visible arrows suggest a route to the exit in 7 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (28, 36) points toward the clicked landing pixel (28, 28).",
+        "The retained arrow chain ends at pixel (52, 12) after 7 jumps including this click.",
+        "The landing arrow points toward pixel (20, 28); its direction is retained before the click, and the alternative costs are 7, 8, 9 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:25dd49e7b3d35e09",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:f8fe2db7fe6b25fd",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-28.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-28.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 12) after 7 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (28, 36) points toward the clicked landing pixel (28, 28)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-29-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 6,
+      "sequence": 29,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (28, 28) points toward the highlighted landing at pixel (20, 28) directly to the left of the current arrow. The arrow at pixel (20, 28) points toward the next landing at pixel (44, 28) directly to the right of this arrow. The visible arrows suggest the route of 6 jumps to the exit at pixel (52, 12). The route at pixel (20, 28) requires 6 jumps while the route at pixel (12, 28) requires 10 jumps.",
+      "composedTextSha256": "61f0b98d77dd2f35b154dd8e00629decd439be1a65f7dba12c4782181c3a1e3e",
+      "legacyText": "The current arrow points left to this marked landing. Its arrow points right toward row 28, column 44. The visible arrows suggest a route to the exit in 6 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (28, 28) points toward the clicked landing pixel (20, 28).",
+        "The retained arrow chain ends at pixel (52, 12) after 6 jumps including this click.",
+        "The landing arrow points toward pixel (44, 28); its direction is retained before the click, and the alternative costs are 6, 10 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:91e9c71f3f2f4e37",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:f8fe2db7fe6b25fd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:25dd49e7b3d35e09",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-29.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-29.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 12) after 6 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (28, 28) points toward the clicked landing pixel (20, 28)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-30-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 6,
+      "sequence": 30,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (20, 28) points toward the highlighted landing at pixel (44, 28) directly to the right of the current arrow. The arrow at pixel (44, 28) points toward the next landing at pixel (44, 44) directly below this arrow. The visible arrows suggest the route of 5 jumps to the exit at pixel (52, 12). The route at pixel (44, 28) requires 5 jumps while the route at pixel (52, 28) requires 6 jumps.",
+      "composedTextSha256": "4f166e3331794b3a24523857b0f950dbf3b71f8e3209e8fb5a97aebb59aa7d2f",
+      "legacyText": "The current arrow points right to this marked landing. Its arrow points down toward row 44, column 44. The visible arrows suggest a route to the exit in 5 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (20, 28) points toward the clicked landing pixel (44, 28).",
+        "The retained arrow chain ends at pixel (52, 12) after 5 jumps including this click.",
+        "The landing arrow points toward pixel (44, 44); its direction is retained before the click, and the alternative costs are 5, 6, 7, 10 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:2a97922e0ab1530a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:f8fe2db7fe6b25fd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:25dd49e7b3d35e09",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:91e9c71f3f2f4e37",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-30.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-30.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 12) after 5 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (20, 28) points toward the clicked landing pixel (44, 28)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-31-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 6,
+      "sequence": 31,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (44, 28) points toward the highlighted landing at pixel (44, 44) directly below the current arrow. The arrow at pixel (44, 44) points toward the next landing at pixel (44, 12) directly above this arrow. The visible arrows suggest the route of 4 jumps to the exit at pixel (52, 12). The route at pixel (44, 44) requires 4 jumps while the route at pixel (44, 52) requires 8 jumps.",
+      "composedTextSha256": "4b4b0f7de8aedfb5177a4d49380912f0a16c71654e00c2e63507db45839d301d",
+      "legacyText": "The current arrow points down to this marked landing. Its arrow points up toward row 12, column 44. The visible arrows suggest a route to the exit in 4 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (44, 28) points toward the clicked landing pixel (44, 44).",
+        "The retained arrow chain ends at pixel (52, 12) after 4 jumps including this click.",
+        "The landing arrow points toward pixel (44, 12); its direction is retained before the click, and the alternative costs are 4, 8, 10 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:aded6aae77cd415e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:f8fe2db7fe6b25fd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:25dd49e7b3d35e09",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:91e9c71f3f2f4e37",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:2a97922e0ab1530a",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-31.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-31.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 12) after 4 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (44, 28) points toward the clicked landing pixel (44, 44)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-32-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 6,
+      "sequence": 32,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (44, 44) points toward the highlighted landing at pixel (44, 12) directly above the current arrow. The arrow at pixel (44, 12) points toward the next landing at pixel (36, 12) directly to the left of this arrow. The visible arrows suggest the route of 3 jumps to the exit at pixel (52, 12). The route at pixel (44, 12) requires 3 jumps while the route at pixel (44, 20) requires 4 jumps.",
+      "composedTextSha256": "5c9629f3716adc96cd1a12bb1a51e1a00e2e42379e1c11def1e1b99586d15b87",
+      "legacyText": "The current arrow points up to this marked landing. Its arrow points left toward row 12, column 36. The visible arrows suggest a route to the exit in 3 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (44, 44) points toward the clicked landing pixel (44, 12).",
+        "The retained arrow chain ends at pixel (52, 12) after 3 jumps including this click.",
+        "The landing arrow points toward pixel (36, 12); its direction is retained before the click, and the alternative costs are 3, 4, 5, 10 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:32:frame:943ce5e547753046",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:f8fe2db7fe6b25fd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:25dd49e7b3d35e09",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:91e9c71f3f2f4e37",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:2a97922e0ab1530a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:aded6aae77cd415e",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-32.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-32.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 12) after 3 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (44, 44) points toward the clicked landing pixel (44, 12)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-33-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 6,
+      "sequence": 33,
+      "clauseShapeSha256": "7935c573b85e1623afb673c65566a4f9e3b899e10d39879e6c4fcb6dcdeaa897",
+      "composedText": "The current arrow at pixel (44, 12) points toward the highlighted landing at pixel (36, 12) directly to the left of the current arrow. The arrow at pixel (36, 12) points toward the next landing at pixel (52, 12) directly to the right of this arrow. The visible arrows suggest the route of 2 jumps to the exit at pixel (52, 12). The route at pixel (36, 12) requires 2 jumps while the route at pixel (20, 12) requires 7 jumps.",
+      "composedTextSha256": "d768eb8e2286686c4c9e203818e1b9fc1e7d58f96ee2ec492c9a3acf8ac2542d",
+      "legacyText": "The current arrow points left to this marked landing. Its arrow points right toward row 12, column 52. The visible arrows suggest a route to the exit in 2 jumps, including this jump.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (44, 12) points toward the clicked landing pixel (36, 12).",
+        "The retained arrow chain ends at pixel (52, 12) after 2 jumps including this click.",
+        "The landing arrow points toward pixel (52, 12); its direction is retained before the click, and the alternative costs are 2, 7, 8, 10 jumps."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:33:frame:da76b406f5633e0e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:25dd49e7b3d35e09",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:91e9c71f3f2f4e37",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:2a97922e0ab1530a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:aded6aae77cd415e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:32:frame:943ce5e547753046",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-33.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-33.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 12) after 2 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (44, 12) points toward the clicked landing pixel (36, 12)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-34-reason",
+      "channel": "reason",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 6,
+      "sequence": 34,
+      "clauseShapeSha256": "1180c9cfc6deac92264fe0f25162a657cf2ffe05c007db9119243a404aab1f79",
+      "composedText": "The return of action 33 supported the prediction. The projected arrow at pixel (36, 12) points toward the visible exit at pixel (52, 12) directly to the right of the projected arrow. Use Click at pixel (52, 12) to test the completion of the level.",
+      "composedTextSha256": "7947266d219e40f5b1cefc1eee819b97da5c6cd8fbb6525630d6afc5705c389d",
+      "legacyText": "The arrow at the projected landing points straight toward the exit. The next click is bound to that arrow after the landing is observed.",
+      "verdict": "approved",
+      "reviewNotes": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (36, 12) points toward the clicked landing pixel (52, 12).",
+        "The retained arrow chain ends at pixel (52, 12) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:33:frame:da76b406f5633e0e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:25dd49e7b3d35e09",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:91e9c71f3f2f4e37",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:2a97922e0ab1530a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:aded6aae77cd415e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:32:frame:943ce5e547753046",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-34.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-34.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "Origin, landing, next direction, exit and actual route comparison are identified in an intelligible chronological chain."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained arrow chain ends at pixel (52, 12) after 1 jumps including this click."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (36, 12) points toward the clicked landing pixel (52, 12)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The currently selected or freshly verified projected arrow determines the next permitted click."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-amze-86c99-34-expectation",
+      "channel": "expectation",
+      "sourceSha": "86c99cef217e1076358c89f5e5a08c2ba1d5256f",
+      "game": "AMZE",
+      "level": 6,
+      "sequence": 34,
+      "clauseShapeSha256": "7ff18896b7dc7494d7c463b1ba771e388323be101bf6557c582533a64e13e9f3",
+      "composedText": "Check whether the selection outline appears around the exit at pixel (52, 12). Check whether the game advances the level.",
+      "composedTextSha256": "85d1e2366e420441585b88aa4a1433647f99ccdfe847264a3dd71214a5399998",
+      "legacyText": "Check whether the selection outline surrounds the exit marker and the game advances.",
+      "verdict": "approved",
+      "reviewNotes": "The terminal check now names the exit location and separates the physical outline from official progression.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The current/projected arrow at pixel (36, 12) points toward the clicked landing pixel (52, 12).",
+        "The retained arrow chain ends at pixel (52, 12) after 1 jumps including this click.",
+        "The actual preceding return satisfied the continuation guard before the exit click."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:33:frame:da76b406f5633e0e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:25dd49e7b3d35e09",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:91e9c71f3f2f4e37",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:2a97922e0ab1530a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:aded6aae77cd415e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:32:frame:943ce5e547753046",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-34.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-86c99/AMZE/action-34.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": false,
+          "explanation": "The purpose is stated in Why for the same exact AMZE action 34; this field verifies the immediate physical consequence."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The mark, movement, disappearance or official progression to compare is stated separately."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The current/projected arrow at pixel (36, 12) points toward the clicked landing pixel (52, 12)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "This is a post-command check of the current command, not a statement that a future effect has already happened."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/amze-native-review-86c99.json"
+    },
+    {
+      "id": "lot3-ka59-150118-288-reason",
+      "channel": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "KA59",
+      "level": 7,
+      "sequence": 288,
+      "clauseShapeSha256": "c71a6614228a84b4611292e4fac814ae81bcf5e1067ca05bddcdf8cd43a0d93c",
+      "composedText": "The return of action 287 supported the prediction. The obstacle at pixel (19, 25) blocks the direct approach to the matching opening at pixel (25, 25). The projected approach moves the controlled piece from pixel (10, 25) to pixel (10, 28). The retained route uses the passage at pixel (16, 31) to reach the matching opening at pixel (25, 25) after 9 commands. The yellow piece at pixel (10, 37) stays in the matching opening.",
+      "composedTextSha256": "29352d58e6a8365dd5d828007e010b194d03ba83c3c135f85367166768a23a64",
+      "legacyText": "The plan moves this piece through the available gap in 9 moves before selecting the other piece.",
+      "verdict": "approved",
+      "reviewNotes": "The obstruction, detour passage, downstream opening and preserved already placed payload explain the loss of direct distance.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The direct approach to pixel (25, 25) is obstructed at pixel (19, 25).",
+        "The retained plan reaches the free passage pixel (16, 31) before entering the matching opening after 9 remaining commands.",
+        "The already placed payload remains at its matching opening; the detour is justified by the verified future consumer, not by the current return."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:286:frame:1e331bd34bd05006",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:281:frame:6d5ea3eca64728a6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:282:frame:a9a5ea45ab4a5fdd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:283:frame:7e7b6deeb226bb0a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:284:frame:225325d8474bc66b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:285:frame:8886e5fc254d001d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:f48181deb02cfb2a",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-288.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-288.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The obstruction, detour passage, downstream opening and preserved already placed payload explain the loss of direct distance."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained plan reaches the free passage pixel (16, 31) before entering the matching opening after 9 remaining commands."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The direct approach to pixel (25, 25) is obstructed at pixel (19, 25)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The payload is already placed and the direct approach is blocked, so the controlled piece takes this detour before fitting."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/ka59-native-review-150118.json"
+    },
+    {
+      "id": "lot3-ka59-150118-289-reason",
+      "channel": "reason",
+      "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+      "game": "KA59",
+      "level": 7,
+      "sequence": 289,
+      "clauseShapeSha256": "d7affe8bbe372ae0f6d53df78eb63f1d32f39c62ffa9be61b541f108bf17aa15",
+      "composedText": "The return of action 288 supported the prediction. The obstacle at pixel (19, 25) blocks the direct approach to the matching opening at pixel (25, 25). The obstacle at pixel (19, 28) blocks the direct approach to the matching opening at pixel (25, 25). The projected approach moves the controlled piece from pixel (10, 28) to pixel (10, 31). The retained route uses the passage at pixel (16, 31) to reach the matching opening at pixel (25, 25) after 8 commands. The yellow piece at pixel (10, 37) stays in the matching opening.",
+      "composedTextSha256": "339b9b4bec9e1aa2459da886d20b78a0093d3145aad87b9ba1589e636e74d447",
+      "legacyText": "The plan moves this piece through the available gap in 8 moves before selecting the other piece.",
+      "verdict": "approved",
+      "reviewNotes": "The obstruction, detour passage, downstream opening and preserved already placed payload explain the loss of direct distance.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
+      "faithfulToDecision": true,
+      "decisiveFacts": [
+        "The direct approach to pixel (25, 25) is obstructed at pixel (19, 25), pixel (19, 28).",
+        "The retained plan reaches the free passage pixel (16, 31) before entering the matching opening after 8 remaining commands.",
+        "The already placed payload remains at its matching opening; the detour is justified by the verified future consumer, not by the current return."
+      ],
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:286:frame:1e331bd34bd05006",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:281:frame:6d5ea3eca64728a6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:282:frame:a9a5ea45ab4a5fdd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:283:frame:7e7b6deeb226bb0a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:284:frame:225325d8474bc66b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:285:frame:8886e5fc254d001d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:f48181deb02cfb2a",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-289.json.gz#/choice",
+        "docs/diagnostics/sic-clarity-lot-3/evidence-150118/KA59/action-289.json.gz#/before"
+      ],
+      "questions": {
+        "why": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The obstruction, detour passage, downstream opening and preserved already placed payload explain the loss of direct distance."
+        },
+        "how": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The retained plan reaches the free passage pixel (16, 31) before entering the matching opening after 8 remaining commands."
+        },
+        "where": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The direct approach to pixel (25, 25) is obstructed at pixel (19, 25), pixel (19, 28)."
+        },
+        "when": {
+          "applicable": true,
+          "answered": true,
+          "explanation": "The payload is already placed and the direct approach is blocked, so the controlled piece takes this detour before fitting."
+        }
+      },
+      "manualReviewDocument": "docs/diagnostics/sic-clarity-lot-3/ka59-native-review-150118.json"
+    }
+  ]
+}

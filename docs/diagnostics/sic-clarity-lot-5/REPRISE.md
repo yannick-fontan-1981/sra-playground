@@ -1,0 +1,45 @@
+# SIC — lot 5 — reprise du 10 décembre 2026
+
+## Série de vérification des preuves communes
+
+Depuis `efb0a8cc8a22522ebf59327ff88bbba0e93785c7`, relecture des archives CASC `2d56bdb4`, GLOB `7f8293b2` et TRIA `72ce3f1f`. [Trois contrôles reproductibles](common-integration-final.md#trois-contrôles-hors-ligne-avant-le-raccord-commun) ont réussi. Aucune nouvelle admission ni renotation. TRIA L1 A14 passe de « 36 pixels changed » à une comparaison vérifiable des deux Right, chacun de trois colonnes. Le témoin est publié à A14 dans la trace acquise, entrées 96–97. La phrase attend le raccord commun. Dans GLOB L6 A74–76, le même total masque deux changements inverses. Dans CASC L1 A2–3 le résultat détaillé reste différé jusqu’à A3.
+
+**Prochaine action du lot** — reprendre le producteur des départs de GLOB L1 A1–4, L2 A5–6 et L3 A7–10. Relier les mesures d’A2 au choix d’A3, vérifier la sélection du point d’essai puis rejouer depuis L1 et comparer les 79 actions.
+
+## Palier antérieur VALV et VOIS
+
+Branche `codex/sic-clarity-lot-5`, base `966661d1a2537918c5bb9be20f980efafdabd2ef` avec la PR #318. Dernière source native **`a59347e0cfd97cff345e0896a72583728bb5d618`**. [Rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) depuis le niveau 1. Les deux jeux ont terminé les 12 niveaux et les 253 actions attendus. Les commandes, les retours publics et les préfixes par niveau concordent avec F `4f9d2632`. Typage et 48 tests ciblés réussis. Aucun témoin futur, étranger ou introuvable.
+
+**Prochaine action commune** — après rapprochement et gel d’un SHA commun, commencer par CASC L1 A2 puis A3. Refuser la lecture du résultat à A2. À A3, vérifier que `/acquiredState/trace/14/facts` conserve les deux références d’A2 et n’altère ni son Why ni son Check. Exécuter ensuite T01–T08 pour les 14 lecteurs, vérifier les preuves dans le viewer et reprendre les deux raisons communes de GLOB L6 g43–44 / A74–75. Les [cas et tests communs](common-integration-final.md) et la [lecture croisée des cinq lots](rapprochement-5-lots.md) identifient les dépendances.
+
+## Résultat de la relecture
+
+| Jeu et source | Portée | Note précédente | Note actuelle | Why et Check admissibles | Observed actif admissible | Retours mesurés proposés |
+|---|---|---|---|---|---|---|
+| [VALV](valv-a59347e0-field-review.json) | 6 niveaux, 57 gestes | 3,7/5 sur `8c8add9f` | **4,1/5** | 57 et 57 | 0 sur 57 | 57 immédiats |
+| [VOIS](vois-a59347e0-field-review.json) | 6 niveaux, 196 gestes | 3,9/5 sur `db100123` | **4,1/5** | 196 et 196 | 0 sur 196 | 66 immédiats, 130 différés |
+
+Les deux notes portent sur les champs actuellement composés. La mention du geste suivant et la chronologie des preuves améliorent la continuité. Le résultat générique reste souvent insuffisant. Les autres notes sont inchangées. Les 253 Observed hérités restent à conserver en orange. Les propositions mesurées demandent encore le raccord commun. Aucune nouvelle admission au blanc, modification de main, campagne des 109 jeux ou publication du site.
+
+## Actions à ouvrir dans Playground
+
+Lancer SIC depuis L1 à la source indiquée et ouvrir **Resolution Summary**. Les gestes g sont locaux au niveau. A désigne la séquence du reçu. Le [guide complet](PLAYGROUND-OPEN.md) donne les 231 repères des 21 jeux. Les extraits anglais ci-dessous sont reliés aux textes intégraux et à leurs preuves dans les deux revues.
+
+### VALV
+
+- **L1 g2–5 / A2–5**. L’héritage d’A2 demande de comparer « the direction and appearance » sans situer les champs. Le Check nomme (15,25), (51,24), (51,61) une fois chacun. À A4, l’ancien composé anticipait « the test of the aligned control ». Le nouveau Why dit « SIC needs a control to keep a field unchanged during the next trial. » Avant le geste, `gate` et `other` sont nuls. Après concordance des trois apparences initiales, « preserve the other field » devient « preserve the field at pixel (51, 24) ». Le contrôle (51,34) et ce champ sont ceux d’A5. [Voir les six gestes](images/valv-fields.png).
+- **L3 g6–8 / A24–26**. À A25, le résultat composé actif dit « 15 pixels changed. » L’héritage chiffre déjà la source et le stockage. Le retour proposé précise que le vide descend de 18 à 9, que les récepteurs restent à 81 chacun et que « The compartment meets the limit of 9 empty pixels, so SIC can use Click at pixel (33, 52) to test the release of material. » Comparer les [images 6 et 7 d’A26](images/valv-concise-threshold.png) pour constater que les trois récepteurs passent à 63 pixels vides.
+- **L5 g5–6 / A34–35**, **g12–13 / A41–42** et **L6 g14–15 / A56–57**. Une perte à la source peut laisser la destination inconnue. L’essai suivant est justifié par le seuil encore atteint et l’absence de libération confirmée. Pour A57, vérifier les images 7 et 8 et utiliser la vue complète pour la source et le relais.
+
+### VOIS
+
+- **L5 g26–27 / A115–116** et **L6 g44–45 / A169–170**. Le texte nomme la pièce qui doit occuper la case libérée. Le plan retenu avant le geste fournit le trajet de cette pièce. Sur les douze décisions concernées, la case de départ est la destination du trajet suivant.
+- **L6 g54–60 / A179–185**. L’ancien résumé prolongeait l’incertitude après la mesure. Le retour d’A180 montre la pièce de (5,10) passer du brun au violet avec trois voisins. À A181, « Action 180 showed purple for this arrangement. » À A182, l’héritage mentionne seulement la case à remplir. Le Why ajoute « The move should free the cell at row 5, column 11 for the piece at row 5, column 10. » Le Check demande la couleur de (5,10) sans imposer le violet. Le résultat actif « 63 pixels changed. » manque le changement décisif. Le candidat précise « The piece at row 5, column 10 stayed in the same cell while its color changed from purple to orange. »
+- **L6 g70–71 / A195–196**. A184 a libéré (5,10) pour la pièce en (11,5). La preuve de sélection d’A185 est publiée à A196. L’arrivée en (5,10) rétablit les trois voisins et le violet. Vérifier les [images du témoin](images/vois-concise-witness.png) puis celles de [sa réutilisation](images/vois-concise-reuse.png). Les Why de L6 passent de 125 à 59 mots en médiane.
+
+## Contrôles et historique
+
+- Les [253 choix et 12 passages de relais](placement-links-a59347e0.json) ont été contrôlés sur les faits bruts et le plan antérieur. Le [script de vérification](verify-placement-links.py) accepte le ZIP du run et son SHA-256. Les [506 lignes et 253 cadrages](proof-recovery-concise-a59347e0.json) concordent avec le point précédent. [Moments décisifs](decisive-coverage-a59347e0.json) avec 33 sur 33 pour VALV et 56 sur 56 pour VOIS. La présence ne décide pas de l’admission.
+- Sur les 14 jeux propres, l’[audit de l’export](archive-return-audit-a59347e0.json) retrouve 1 443 textes et faits identiques aux archives, 972 immédiats et 471 différés. Les 471 sont inaccessibles juste avant leur première publication et lisibles à celle-ci. Les [28 fichiers comparés](own-return-module-provenance-a59347e0.json) correspondent à leur dernier natif. Les douze jeux inchangés n’ont pas été rejoués.
+- Le [registre des revues](REVIEW-REGISTER.md) garde 85 niveaux et 1 677 actions sur des sources distinctes, puis sept dossiers communs. Sur les trois jeux prioritaires, il reste 2 raisons structurées manquantes sur les 116 initiales. Les réserves de preuve RSWP A110, LS20, TR87 et TRIA A14 sont conservées.
+- Les [runs et empreintes](validation-runs.json) incluent le premier arrêt de typage avant rejeu. [Historique du lot](https://github.com/yannick-fontan-1981/sra-playground/blob/10c2cfb8e8becdcfe6f412a13ac71a9f321fe312/docs/diagnostics/sic-clarity-lot-5/REPRISE.md), [seuils et couleurs](https://github.com/yannick-fontan-1981/sra-playground/blob/7e44591e4b38524e45b21ce31ba6e6aab3b08c65/docs/diagnostics/sic-clarity-lot-5/REPRISE.md), [places à libérer](https://github.com/yannick-fontan-1981/sra-playground/blob/694f435a177f43fb793e084dca0cad2bf6d5fa75/docs/diagnostics/sic-clarity-lot-5/REPRISE.md). Les journaux restent dans les artefacts. Le rendu et l’admission dans le viewer commun n’ont pas été testés sur cette branche.

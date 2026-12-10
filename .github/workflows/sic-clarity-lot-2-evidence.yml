@@ -1,0 +1,31 @@
+name: SIC lot 2 retained evidence export
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - .github/workflows/sic-clarity-lot-2-evidence.yml
+      - docs/diagnostics/sic-clarity-lot-2/evidence-export-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sic-clarity-lot-2-evidence-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  review_inputs:
+    name: Retained editorial baselines
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Read existing per-field verdicts
+        run: python3 scripts/sic-clarity-lot-2-export-prior-reviews.py /tmp/sic-lot2-prior
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sic-lot2-prior-reviews-${{ github.sha }}
+          path: /tmp/sic-lot2-prior/
+          if-no-files-found: error
+          retention-days: 30

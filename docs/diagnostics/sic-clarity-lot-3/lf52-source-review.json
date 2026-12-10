@@ -1,0 +1,1293 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "game": "LF52",
+  "lot": 3,
+  "branch": "codex/sic-clarity-lot-3",
+  "reviewer": "/root/review_lf52",
+  "reviewDate": "2026-12-10",
+  "status": "source_only_candidate_preparation_not_native_editorial_admission",
+  "scope": {
+    "chronology": "Eight L1 commands reconstructed in order from the retained F receipt and unchanged producer",
+    "directlyReadHistoricalTextSamples": [
+      "LF52:L1:action:1",
+      "LF52:L8:action:521",
+      "LF52:L10:action:713"
+    ],
+    "fullLevelNativeTextReview": false,
+    "imagesInspected": false,
+    "newNativeReceiptReviewed": false,
+    "whiteAdmissionsAdded": 0,
+    "ratingChanged": false
+  },
+  "sources": {
+    "baseMainSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+    "historicalNativeSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "stagedCandidateSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+    "stagedCandidateModuleBlob": "e74de0ed3e3d4323da907367a70082b943341ce2",
+    "proposedModalityCorrection": {
+      "path": "src/sic/choice-visible-reduction.ts",
+      "blobSha": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+      "parentBlobSha": "e74de0ed3e3d4323da907367a70082b943341ce2",
+      "committedSourceSha": null,
+      "appliedToStagedCandidate": false,
+      "changes": [
+        "modeled jump can move -> modeled jump may move",
+        "modeled jump removes -> modeled jump may remove"
+      ],
+      "reason": "The initial solver infers a jump/removal model from the visible arrangement. Selecting a piece does not establish the physical removal law."
+    },
+    "nativeRun": {
+      "id": 48466033980,
+      "sourceSha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+      "scope": "Root reports serial PRTL, KA59, LF52",
+      "result": "Not read by this source reviewer; revised modal blob is not in this run"
+    },
+    "sourceFiles": [
+      {
+        "path": "src/sic/visible-reduction.ts",
+        "sha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "blobSha": "12a0af5b29516fe8545b6f6e3b2449978dbdce80",
+        "historicalSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "historicalBlobSha": "12a0af5b29516fe8545b6f6e3b2449978dbdce80",
+        "comparison": "Fetched F and main producer bytes are identical"
+      },
+      {
+        "path": "src/sic/choice-visible-reduction.ts",
+        "sha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "blobSha": "e74de0ed3e3d4323da907367a70082b943341ce2"
+      },
+      {
+        "path": "tests/sic-visible-reduction-clarity.test.ts",
+        "sha": "51b3e647199084b91c6d11f389c343887aaac0ab",
+        "blobSha": "6cad60a3dfe61c4bee536e2bc01f639965244d10"
+      },
+      {
+        "path": "src/sic/observed-carrier-reduction.ts",
+        "sha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "functions": [
+          "describeCarrierChoice",
+          "describeJumpPreparation",
+          "describePlatformMotion",
+          "describeCarrierReturn",
+          "visibleBoardPosition",
+          "verifyCarrierReductionFinish"
+        ]
+      },
+      {
+        "path": "src/sic/choice-structure-rationales.ts",
+        "sha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "functions": [
+          "carrierChoiceRationale"
+        ]
+      },
+      {
+        "path": "src/sic/reduction-completion.ts",
+        "sha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "functions": [
+          "observeFinalReduction"
+        ]
+      },
+      {
+        "path": "src/sic/reasoning-english.ts",
+        "sha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "functions": [
+          "renderTerm",
+          "renderClause",
+          "renderSentence"
+        ]
+      }
+    ],
+    "evidenceFiles": [
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LF52.json",
+        "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "contentSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "jsonPointers": [
+          "/rationaleAudit",
+          "/levelStats",
+          "/effects"
+        ]
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-editorial-notes-lot1.json",
+        "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "jsonPointer": "/LF52"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.json",
+        "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "jsonPointer": "/games/LF52"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+        "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+        "section": "LF52"
+      }
+    ]
+  },
+  "baseline": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "actions": 713,
+    "levels": 10,
+    "actionsByLevel": [
+      8,
+      40,
+      46,
+      54,
+      99,
+      91,
+      148,
+      68,
+      112,
+      47
+    ],
+    "missingChoice": 8,
+    "missingWhy": 8,
+    "recoveries": 0,
+    "explanation": "All eight L1 effects are the visible-reduction family, whose unchanged producer omitted choice certificates. The other 705 F actions have a dynamic Why; this does not imply quality or white admission."
+  },
+  "previewMethod": {
+    "native": false,
+    "construction": "The unchanged producer's four two-click jumps are reconstructed from F effects[0..7]. Midpoints and predicted piece sets are source inferences to reconcile with the new native facts.",
+    "grammar": "Revised helper and existing renderer bodies evaluated as JavaScript after removing type annotations; typed constructors mirrored exactly. This is not Node test execution.",
+    "palette": "Omitted. Preview text names uncolored pieces; native rendering may add actual observed color names. A synthetic ink value used only for this palette-free grammar preview is not asserted as a game fact.",
+    "proofReferences": "No native observation reference is invented for these previews; actual pre-action evidence references must come from the new replay.",
+    "coordinates": {
+      "nativeCommand": "zero-based pixels",
+      "legacyBoardPosition": "zero-based (x,y)",
+      "composedPixel": "one-based (x+1,y+1)",
+      "example": {
+        "action": "LF52:L1:action:1",
+        "nativeAndLegacy": [
+          19,
+          20
+        ],
+        "composedPixel": [
+          20,
+          21
+        ],
+        "meaning": "Same position; no displacement"
+      }
+    },
+    "shortestRoute": "Shortest in the symbolic jump model searched by shortestReduction, not a proven physical solution before the rule is observed."
+  },
+  "actions": [
+    {
+      "id": "LF52:L1:action:1",
+      "level": 1,
+      "sequence": 1,
+      "stage": "selection",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 19,
+          "y": 20
+        }
+      },
+      "anchors": [
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LF52.json",
+          "jsonPointer": "/effects/0"
+        },
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "src/sic/visible-reduction.ts",
+          "functions": [
+            "shortestReduction",
+            "afterJump",
+            "createSicVisibleReduction.propose",
+            "createSicVisibleReduction.before",
+            "createSicVisibleReduction.after"
+          ]
+        }
+      ],
+      "reconstruction": {
+        "source": [
+          19,
+          20
+        ],
+        "crossed": [
+          25,
+          20
+        ],
+        "landing": [
+          31,
+          20
+        ],
+        "occupiedBefore": [
+          [
+            19,
+            20
+          ],
+          [
+            25,
+            20
+          ],
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "expectedOccupied": [
+          [
+            19,
+            20
+          ],
+          [
+            25,
+            20
+          ],
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "remainingModeledJumps": 4,
+        "coordinateBasis": "zero-based native command pixels",
+        "status": "Source reconstruction of the unchanged two-click protocol from the retained eight F commands; not a retained native choice certificate. Verify against new native action facts and images."
+      },
+      "why": {
+        "legacyText": "The piece at board position (19, 20) can jump over the piece at board position (25, 20) to the open square at board position (31, 20). Select it to prepare that jump.",
+        "legacyTextStatus": "Exact text read in candidate-f-sampled-quality-review.md; source reconstruction matches",
+        "historicalDynamicText": null,
+        "historicalAbsenceBasis": "F receipt reports exactly eight missing choices/Why; the eight L1 effects are the unchanged visible-reduction family whose producer contains no choice certificate",
+        "proposedTextPreview": "The modeled jump may move the piece at pixel (20, 21) to the open landing at pixel (32, 21) over the piece at pixel (26, 21). Select the piece at pixel (20, 21) to prepare the next jump. The shortest route uses 4 modeled jumps to leave 1 piece.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "occupied source and crossed midpoint",
+          "empty landing",
+          "source is not selected",
+          "complete modeled reduction route"
+        ],
+        "readerLink": "Selection prepares the named first jump; selection itself must leave all pieces in place.",
+        "questionResolvedInPreview": [
+          "why",
+          "how",
+          "where",
+          "when"
+        ],
+        "admissionChanged": false
+      },
+      "check": {
+        "legacyText": "Check for the selection outline around this piece while the pieces stay in place.",
+        "legacyTextStatus": "Exact text read in candidate-f-sampled-quality-review.md; source reconstruction matches",
+        "historicalDynamicText": null,
+        "proposedTextPreview": "Check whether the selection outline appears around the piece at pixel (20, 21) while all 5 pieces stay in place.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_independent_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "expectedSelected is the source",
+          "expectedOccupied equals occupiedBefore"
+        ],
+        "admissionChanged": false
+      },
+      "observed": {
+        "reviewStatus": "Existing sampled F finding retained",
+        "legacyText": "The selection appeared at board position (19, 20) and the pieces stayed in place.",
+        "dynamicText": "29 pixels changed. The return supported the prediction after Click.",
+        "sourceExpectedReturn": "Selection must be present at the source and the piece set must remain unchanged.",
+        "nextReview": "Confirm the selected outline and unchanged pieces in the actual returned frame.",
+        "verdict": "retain_inherited_orange_pending_shared_result_composition",
+        "admissionChanged": false
+      },
+      "nextAction": "Open LF52:L1:action:2 in the same retained session and check the selection/landing link."
+    },
+    {
+      "id": "LF52:L1:action:2",
+      "level": 1,
+      "sequence": 2,
+      "stage": "jump",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 31,
+          "y": 20
+        }
+      },
+      "anchors": [
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LF52.json",
+          "jsonPointer": "/effects/1"
+        },
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "src/sic/visible-reduction.ts",
+          "functions": [
+            "shortestReduction",
+            "afterJump",
+            "createSicVisibleReduction.propose",
+            "createSicVisibleReduction.before",
+            "createSicVisibleReduction.after"
+          ]
+        }
+      ],
+      "reconstruction": {
+        "source": [
+          19,
+          20
+        ],
+        "crossed": [
+          25,
+          20
+        ],
+        "landing": [
+          31,
+          20
+        ],
+        "occupiedBefore": [
+          [
+            19,
+            20
+          ],
+          [
+            25,
+            20
+          ],
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ]
+        ],
+        "expectedOccupied": [
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ],
+          [
+            31,
+            20
+          ]
+        ],
+        "remainingModeledJumps": 4,
+        "coordinateBasis": "zero-based native command pixels",
+        "status": "Source reconstruction of the unchanged two-click protocol from the retained eight F commands; not a retained native choice certificate. Verify against new native action facts and images."
+      },
+      "why": {
+        "legacyText": "The landing at board position (31, 20) is open and this jump is on a shortest measured route to one remaining piece.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer and retained command sequence, not reread from complete native wording",
+        "historicalDynamicText": null,
+        "historicalAbsenceBasis": "F receipt reports exactly eight missing choices/Why; the eight L1 effects are the unchanged visible-reduction family whose producer contains no choice certificate",
+        "proposedTextPreview": "The modeled jump may move the selected piece at pixel (20, 21) to the open landing at pixel (32, 21) over the piece at pixel (26, 21). The modeled jump may remove the piece at pixel (26, 21) to reduce 5 pieces to 4 pieces. The shortest route uses 4 modeled jumps to leave 1 piece.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "selected source",
+          "occupied crossed midpoint and empty landing",
+          "modeled afterJump removal",
+          "remaining modeled reduction route"
+        ],
+        "readerLink": "The preceding selection must be confirmed before this landing click; the crossed piece removal is a hypothesis to check, not an established physical law.",
+        "questionResolvedInPreview": [
+          "why",
+          "how",
+          "where",
+          "when"
+        ],
+        "admissionChanged": false
+      },
+      "check": {
+        "legacyText": "The jumping piece should reach board position (31, 20) and the piece at board position (25, 20) should disappear.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer; native wording reconciliation pending",
+        "historicalDynamicText": "not inspected for this action",
+        "proposedTextPreview": "Check whether the selected piece at pixel (20, 21) moves to pixel (32, 21). Check whether the piece at pixel (26, 21) disappears.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_independent_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "expectedSelected is null",
+          "expectedOccupied replaces source and crossed with landing"
+        ],
+        "admissionChanged": false
+      },
+      "observed": {
+        "reviewStatus": "Not independently reread in this source-only pass",
+        "sourceExpectedReturn": "Guard compares the actual arrangement against afterJump. A final score alone does not prove the physical removal.",
+        "nextReview": "Confirm the landing and removal at the named midpoint; for A8 inspect the retained winning animation.",
+        "verdict": "retain_inherited_orange_pending_shared_result_composition",
+        "admissionChanged": false
+      },
+      "nextAction": "Open LF52:L1:action:3 in the same retained session and check the selection/landing link."
+    },
+    {
+      "id": "LF52:L1:action:3",
+      "level": 1,
+      "sequence": 3,
+      "stage": "selection",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 31,
+          "y": 20
+        }
+      },
+      "anchors": [
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LF52.json",
+          "jsonPointer": "/effects/2"
+        },
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "src/sic/visible-reduction.ts",
+          "functions": [
+            "shortestReduction",
+            "afterJump",
+            "createSicVisibleReduction.propose",
+            "createSicVisibleReduction.before",
+            "createSicVisibleReduction.after"
+          ]
+        }
+      ],
+      "reconstruction": {
+        "source": [
+          31,
+          20
+        ],
+        "crossed": [
+          37,
+          20
+        ],
+        "landing": [
+          43,
+          20
+        ],
+        "occupiedBefore": [
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ],
+          [
+            31,
+            20
+          ]
+        ],
+        "expectedOccupied": [
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ],
+          [
+            31,
+            20
+          ]
+        ],
+        "remainingModeledJumps": 3,
+        "coordinateBasis": "zero-based native command pixels",
+        "status": "Source reconstruction of the unchanged two-click protocol from the retained eight F commands; not a retained native choice certificate. Verify against new native action facts and images."
+      },
+      "why": {
+        "legacyText": "The piece at board position (31, 20) can jump over the piece at board position (37, 20) to the open square at board position (43, 20). Select it to prepare that jump.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer and retained command sequence, not reread from complete native wording",
+        "historicalDynamicText": null,
+        "historicalAbsenceBasis": "F receipt reports exactly eight missing choices/Why; the eight L1 effects are the unchanged visible-reduction family whose producer contains no choice certificate",
+        "proposedTextPreview": "The modeled jump may move the piece at pixel (32, 21) to the open landing at pixel (44, 21) over the piece at pixel (38, 21). Select the piece at pixel (32, 21) to prepare the next jump. The shortest route uses 3 modeled jumps to leave 1 piece.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "occupied source and crossed midpoint",
+          "empty landing",
+          "source is not selected",
+          "complete modeled reduction route"
+        ],
+        "readerLink": "Selection prepares the named first jump; selection itself must leave all pieces in place.",
+        "questionResolvedInPreview": [
+          "why",
+          "how",
+          "where",
+          "when"
+        ],
+        "admissionChanged": false
+      },
+      "check": {
+        "legacyText": "Check for the selection outline around this piece while the pieces stay in place.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer; native wording reconciliation pending",
+        "historicalDynamicText": "not inspected for this action",
+        "proposedTextPreview": "Check whether the selection outline appears around the piece at pixel (32, 21) while all 4 pieces stay in place.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_independent_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "expectedSelected is the source",
+          "expectedOccupied equals occupiedBefore"
+        ],
+        "admissionChanged": false
+      },
+      "observed": {
+        "reviewStatus": "Not independently reread in this source-only pass",
+        "sourceExpectedReturn": "Selection must be present at the source and the piece set must remain unchanged.",
+        "nextReview": "Confirm the selected outline and unchanged pieces in the actual returned frame.",
+        "verdict": "retain_inherited_orange_pending_shared_result_composition",
+        "admissionChanged": false
+      },
+      "nextAction": "Open LF52:L1:action:4 in the same retained session and check the selection/landing link."
+    },
+    {
+      "id": "LF52:L1:action:4",
+      "level": 1,
+      "sequence": 4,
+      "stage": "jump",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 20
+        }
+      },
+      "anchors": [
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LF52.json",
+          "jsonPointer": "/effects/3"
+        },
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "src/sic/visible-reduction.ts",
+          "functions": [
+            "shortestReduction",
+            "afterJump",
+            "createSicVisibleReduction.propose",
+            "createSicVisibleReduction.before",
+            "createSicVisibleReduction.after"
+          ]
+        }
+      ],
+      "reconstruction": {
+        "source": [
+          31,
+          20
+        ],
+        "crossed": [
+          37,
+          20
+        ],
+        "landing": [
+          43,
+          20
+        ],
+        "occupiedBefore": [
+          [
+            37,
+            20
+          ],
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ],
+          [
+            31,
+            20
+          ]
+        ],
+        "expectedOccupied": [
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ],
+          [
+            43,
+            20
+          ]
+        ],
+        "remainingModeledJumps": 3,
+        "coordinateBasis": "zero-based native command pixels",
+        "status": "Source reconstruction of the unchanged two-click protocol from the retained eight F commands; not a retained native choice certificate. Verify against new native action facts and images."
+      },
+      "why": {
+        "legacyText": "The landing at board position (43, 20) is open and this jump is on a shortest measured route to one remaining piece.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer and retained command sequence, not reread from complete native wording",
+        "historicalDynamicText": null,
+        "historicalAbsenceBasis": "F receipt reports exactly eight missing choices/Why; the eight L1 effects are the unchanged visible-reduction family whose producer contains no choice certificate",
+        "proposedTextPreview": "The modeled jump may move the selected piece at pixel (32, 21) to the open landing at pixel (44, 21) over the piece at pixel (38, 21). The modeled jump may remove the piece at pixel (38, 21) to reduce 4 pieces to 3 pieces. The shortest route uses 3 modeled jumps to leave 1 piece.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "selected source",
+          "occupied crossed midpoint and empty landing",
+          "modeled afterJump removal",
+          "remaining modeled reduction route"
+        ],
+        "readerLink": "The preceding selection must be confirmed before this landing click; the crossed piece removal is a hypothesis to check, not an established physical law.",
+        "questionResolvedInPreview": [
+          "why",
+          "how",
+          "where",
+          "when"
+        ],
+        "admissionChanged": false
+      },
+      "check": {
+        "legacyText": "The jumping piece should reach board position (43, 20) and the piece at board position (37, 20) should disappear.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer; native wording reconciliation pending",
+        "historicalDynamicText": "not inspected for this action",
+        "proposedTextPreview": "Check whether the selected piece at pixel (32, 21) moves to pixel (44, 21). Check whether the piece at pixel (38, 21) disappears.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_independent_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "expectedSelected is null",
+          "expectedOccupied replaces source and crossed with landing"
+        ],
+        "admissionChanged": false
+      },
+      "observed": {
+        "reviewStatus": "Not independently reread in this source-only pass",
+        "sourceExpectedReturn": "Guard compares the actual arrangement against afterJump. A final score alone does not prove the physical removal.",
+        "nextReview": "Confirm the landing and removal at the named midpoint; for A8 inspect the retained winning animation.",
+        "verdict": "retain_inherited_orange_pending_shared_result_composition",
+        "admissionChanged": false
+      },
+      "nextAction": "Open LF52:L1:action:5 in the same retained session and check the selection/landing link."
+    },
+    {
+      "id": "LF52:L1:action:5",
+      "level": 1,
+      "sequence": 5,
+      "stage": "selection",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 20
+        }
+      },
+      "anchors": [
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LF52.json",
+          "jsonPointer": "/effects/4"
+        },
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "src/sic/visible-reduction.ts",
+          "functions": [
+            "shortestReduction",
+            "afterJump",
+            "createSicVisibleReduction.propose",
+            "createSicVisibleReduction.before",
+            "createSicVisibleReduction.after"
+          ]
+        }
+      ],
+      "reconstruction": {
+        "source": [
+          43,
+          20
+        ],
+        "crossed": [
+          43,
+          26
+        ],
+        "landing": [
+          43,
+          32
+        ],
+        "occupiedBefore": [
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ],
+          [
+            43,
+            20
+          ]
+        ],
+        "expectedOccupied": [
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ],
+          [
+            43,
+            20
+          ]
+        ],
+        "remainingModeledJumps": 2,
+        "coordinateBasis": "zero-based native command pixels",
+        "status": "Source reconstruction of the unchanged two-click protocol from the retained eight F commands; not a retained native choice certificate. Verify against new native action facts and images."
+      },
+      "why": {
+        "legacyText": "The piece at board position (43, 20) can jump over the piece at board position (43, 26) to the open square at board position (43, 32). Select it to prepare that jump.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer and retained command sequence, not reread from complete native wording",
+        "historicalDynamicText": null,
+        "historicalAbsenceBasis": "F receipt reports exactly eight missing choices/Why; the eight L1 effects are the unchanged visible-reduction family whose producer contains no choice certificate",
+        "proposedTextPreview": "The modeled jump may move the piece at pixel (44, 21) to the open landing at pixel (44, 33) over the piece at pixel (44, 27). Select the piece at pixel (44, 21) to prepare the next jump. The shortest route uses 2 modeled jumps to leave 1 piece.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "occupied source and crossed midpoint",
+          "empty landing",
+          "source is not selected",
+          "complete modeled reduction route"
+        ],
+        "readerLink": "Selection prepares the named first jump; selection itself must leave all pieces in place.",
+        "questionResolvedInPreview": [
+          "why",
+          "how",
+          "where",
+          "when"
+        ],
+        "admissionChanged": false
+      },
+      "check": {
+        "legacyText": "Check for the selection outline around this piece while the pieces stay in place.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer; native wording reconciliation pending",
+        "historicalDynamicText": "not inspected for this action",
+        "proposedTextPreview": "Check whether the selection outline appears around the piece at pixel (44, 21) while all 3 pieces stay in place.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_independent_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "expectedSelected is the source",
+          "expectedOccupied equals occupiedBefore"
+        ],
+        "admissionChanged": false
+      },
+      "observed": {
+        "reviewStatus": "Not independently reread in this source-only pass",
+        "sourceExpectedReturn": "Selection must be present at the source and the piece set must remain unchanged.",
+        "nextReview": "Confirm the selected outline and unchanged pieces in the actual returned frame.",
+        "verdict": "retain_inherited_orange_pending_shared_result_composition",
+        "admissionChanged": false
+      },
+      "nextAction": "Open LF52:L1:action:6 in the same retained session and check the selection/landing link."
+    },
+    {
+      "id": "LF52:L1:action:6",
+      "level": 1,
+      "sequence": 6,
+      "stage": "jump",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 32
+        }
+      },
+      "anchors": [
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LF52.json",
+          "jsonPointer": "/effects/5"
+        },
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "src/sic/visible-reduction.ts",
+          "functions": [
+            "shortestReduction",
+            "afterJump",
+            "createSicVisibleReduction.propose",
+            "createSicVisibleReduction.before",
+            "createSicVisibleReduction.after"
+          ]
+        }
+      ],
+      "reconstruction": {
+        "source": [
+          43,
+          20
+        ],
+        "crossed": [
+          43,
+          26
+        ],
+        "landing": [
+          43,
+          32
+        ],
+        "occupiedBefore": [
+          [
+            43,
+            26
+          ],
+          [
+            43,
+            38
+          ],
+          [
+            43,
+            20
+          ]
+        ],
+        "expectedOccupied": [
+          [
+            43,
+            38
+          ],
+          [
+            43,
+            32
+          ]
+        ],
+        "remainingModeledJumps": 2,
+        "coordinateBasis": "zero-based native command pixels",
+        "status": "Source reconstruction of the unchanged two-click protocol from the retained eight F commands; not a retained native choice certificate. Verify against new native action facts and images."
+      },
+      "why": {
+        "legacyText": "The landing at board position (43, 32) is open and this jump is on a shortest measured route to one remaining piece.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer and retained command sequence, not reread from complete native wording",
+        "historicalDynamicText": null,
+        "historicalAbsenceBasis": "F receipt reports exactly eight missing choices/Why; the eight L1 effects are the unchanged visible-reduction family whose producer contains no choice certificate",
+        "proposedTextPreview": "The modeled jump may move the selected piece at pixel (44, 21) to the open landing at pixel (44, 33) over the piece at pixel (44, 27). The modeled jump may remove the piece at pixel (44, 27) to reduce 3 pieces to 2 pieces. The shortest route uses 2 modeled jumps to leave 1 piece.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "selected source",
+          "occupied crossed midpoint and empty landing",
+          "modeled afterJump removal",
+          "remaining modeled reduction route"
+        ],
+        "readerLink": "The preceding selection must be confirmed before this landing click; the crossed piece removal is a hypothesis to check, not an established physical law.",
+        "questionResolvedInPreview": [
+          "why",
+          "how",
+          "where",
+          "when"
+        ],
+        "admissionChanged": false
+      },
+      "check": {
+        "legacyText": "The jumping piece should reach board position (43, 32) and the piece at board position (43, 26) should disappear.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer; native wording reconciliation pending",
+        "historicalDynamicText": "not inspected for this action",
+        "proposedTextPreview": "Check whether the selected piece at pixel (44, 21) moves to pixel (44, 33). Check whether the piece at pixel (44, 27) disappears.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_independent_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "expectedSelected is null",
+          "expectedOccupied replaces source and crossed with landing"
+        ],
+        "admissionChanged": false
+      },
+      "observed": {
+        "reviewStatus": "Not independently reread in this source-only pass",
+        "sourceExpectedReturn": "Guard compares the actual arrangement against afterJump. A final score alone does not prove the physical removal.",
+        "nextReview": "Confirm the landing and removal at the named midpoint; for A8 inspect the retained winning animation.",
+        "verdict": "retain_inherited_orange_pending_shared_result_composition",
+        "admissionChanged": false
+      },
+      "nextAction": "Open LF52:L1:action:7 in the same retained session and check the selection/landing link."
+    },
+    {
+      "id": "LF52:L1:action:7",
+      "level": 1,
+      "sequence": 7,
+      "stage": "selection",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 32
+        }
+      },
+      "anchors": [
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LF52.json",
+          "jsonPointer": "/effects/6"
+        },
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "src/sic/visible-reduction.ts",
+          "functions": [
+            "shortestReduction",
+            "afterJump",
+            "createSicVisibleReduction.propose",
+            "createSicVisibleReduction.before",
+            "createSicVisibleReduction.after"
+          ]
+        }
+      ],
+      "reconstruction": {
+        "source": [
+          43,
+          32
+        ],
+        "crossed": [
+          43,
+          38
+        ],
+        "landing": [
+          43,
+          44
+        ],
+        "occupiedBefore": [
+          [
+            43,
+            38
+          ],
+          [
+            43,
+            32
+          ]
+        ],
+        "expectedOccupied": [
+          [
+            43,
+            38
+          ],
+          [
+            43,
+            32
+          ]
+        ],
+        "remainingModeledJumps": 1,
+        "coordinateBasis": "zero-based native command pixels",
+        "status": "Source reconstruction of the unchanged two-click protocol from the retained eight F commands; not a retained native choice certificate. Verify against new native action facts and images."
+      },
+      "why": {
+        "legacyText": "The piece at board position (43, 32) can jump over the piece at board position (43, 38) to the open square at board position (43, 44). Select it to prepare that jump.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer and retained command sequence, not reread from complete native wording",
+        "historicalDynamicText": null,
+        "historicalAbsenceBasis": "F receipt reports exactly eight missing choices/Why; the eight L1 effects are the unchanged visible-reduction family whose producer contains no choice certificate",
+        "proposedTextPreview": "The modeled jump may move the piece at pixel (44, 33) to the open landing at pixel (44, 45) over the piece at pixel (44, 39). Select the piece at pixel (44, 33) to prepare the next jump. The shortest route uses 1 modeled jump to leave 1 piece.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "occupied source and crossed midpoint",
+          "empty landing",
+          "source is not selected",
+          "complete modeled reduction route"
+        ],
+        "readerLink": "Selection prepares the named first jump; selection itself must leave all pieces in place.",
+        "questionResolvedInPreview": [
+          "why",
+          "how",
+          "where",
+          "when"
+        ],
+        "admissionChanged": false
+      },
+      "check": {
+        "legacyText": "Check for the selection outline around this piece while the pieces stay in place.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer; native wording reconciliation pending",
+        "historicalDynamicText": "not inspected for this action",
+        "proposedTextPreview": "Check whether the selection outline appears around the piece at pixel (44, 33) while both pieces stay in place.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_independent_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "expectedSelected is the source",
+          "expectedOccupied equals occupiedBefore"
+        ],
+        "admissionChanged": false
+      },
+      "observed": {
+        "reviewStatus": "Not independently reread in this source-only pass",
+        "sourceExpectedReturn": "Selection must be present at the source and the piece set must remain unchanged.",
+        "nextReview": "Confirm the selected outline and unchanged pieces in the actual returned frame.",
+        "verdict": "retain_inherited_orange_pending_shared_result_composition",
+        "admissionChanged": false
+      },
+      "nextAction": "Open LF52:L1:action:8 in the same retained session and check the selection/landing link."
+    },
+    {
+      "id": "LF52:L1:action:8",
+      "level": 1,
+      "sequence": 8,
+      "stage": "jump",
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 44
+        }
+      },
+      "anchors": [
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LF52.json",
+          "jsonPointer": "/effects/7"
+        },
+        {
+          "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "path": "src/sic/visible-reduction.ts",
+          "functions": [
+            "shortestReduction",
+            "afterJump",
+            "createSicVisibleReduction.propose",
+            "createSicVisibleReduction.before",
+            "createSicVisibleReduction.after"
+          ]
+        }
+      ],
+      "reconstruction": {
+        "source": [
+          43,
+          32
+        ],
+        "crossed": [
+          43,
+          38
+        ],
+        "landing": [
+          43,
+          44
+        ],
+        "occupiedBefore": [
+          [
+            43,
+            38
+          ],
+          [
+            43,
+            32
+          ]
+        ],
+        "expectedOccupied": [
+          [
+            43,
+            44
+          ]
+        ],
+        "remainingModeledJumps": 1,
+        "coordinateBasis": "zero-based native command pixels",
+        "status": "Source reconstruction of the unchanged two-click protocol from the retained eight F commands; not a retained native choice certificate. Verify against new native action facts and images."
+      },
+      "why": {
+        "legacyText": "The landing at board position (43, 44) is open and this jump is on a shortest measured route to one remaining piece.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer and retained command sequence, not reread from complete native wording",
+        "historicalDynamicText": null,
+        "historicalAbsenceBasis": "F receipt reports exactly eight missing choices/Why; the eight L1 effects are the unchanged visible-reduction family whose producer contains no choice certificate",
+        "proposedTextPreview": "The modeled jump may move the selected piece at pixel (44, 33) to the open landing at pixel (44, 45) over the piece at pixel (44, 39). The modeled jump may remove the piece at pixel (44, 39) to reduce 2 pieces to 1 piece. The shortest route uses 1 modeled jump to leave 1 piece.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "selected source",
+          "occupied crossed midpoint and empty landing",
+          "modeled afterJump removal",
+          "remaining modeled reduction route"
+        ],
+        "readerLink": "The preceding selection must be confirmed before this landing click; the crossed piece removal is a hypothesis to check, not an established physical law.",
+        "questionResolvedInPreview": [
+          "why",
+          "how",
+          "where",
+          "when"
+        ],
+        "admissionChanged": false
+      },
+      "check": {
+        "legacyText": "The jumping piece should reach board position (43, 44) and the piece at board position (43, 38) should disappear.",
+        "legacyTextStatus": "Reconstructed from unchanged F producer; native wording reconciliation pending",
+        "historicalDynamicText": "not inspected for this action",
+        "proposedTextPreview": "Check whether the selected piece at pixel (44, 33) moves to pixel (44, 45). Check whether the piece at pixel (44, 39) disappears.",
+        "previewModuleBlob": "9eb05ee33c2c09a33a0cfe5a3c7857dcbbcbfb53",
+        "previewSourceSha": null,
+        "verdict": "pending_independent_native_editorial_and_visual_review",
+        "retainedDecisiveFacts": [
+          "expectedSelected is null",
+          "expectedOccupied replaces source and crossed with landing"
+        ],
+        "admissionChanged": false
+      },
+      "observed": {
+        "reviewStatus": "Not independently reread in this source-only pass",
+        "sourceExpectedReturn": "Guard compares the actual arrangement against afterJump. A final score alone does not prove the physical removal.",
+        "nextReview": "Confirm the landing and removal at the named midpoint; for A8 inspect the retained winning animation.",
+        "verdict": "retain_inherited_orange_pending_shared_result_composition",
+        "admissionChanged": false
+      },
+      "nextAction": "Open the last L1 animation and then L2 entry; do not infer the physical removal from official completion alone."
+    }
+  ],
+  "commonIntegrationCases": [
+    {
+      "id": "LF52-L1-selection-result",
+      "action": "LF52:L1:action:1",
+      "channel": "Observed",
+      "legacy": "The selection appeared at board position (19, 20) and the pieces stayed in place.",
+      "composedF": "29 pixels changed. The return supported the prediction after Click.",
+      "readerMustGuess": "Whether the click selected the intended piece and whether any piece moved.",
+      "existingPhysicalEvidence": "visible-reduction.after compares the complete observed occupied/selected arrangement to step.after.",
+      "proposedTest": "Given a selection return with the intended outline and unchanged occupied set, result composition must identify that position and invariant. A changed piece set or absent outline must not get a confirmation merely from changed pixels.",
+      "changeOwnership": "Common result composition/integration; no result or renderer edit in this patch",
+      "verdict": "Keep inherited orange"
+    },
+    {
+      "id": "LF52-L8-rail-coordinate-and-group-gap",
+      "action": "LF52:L8:action:521",
+      "channels": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "legacy": {
+        "why": "An earlier return confirmed that this command moves the outline right along the rail. The measured route leads to a jump from row 51, column 57 to row 51, column 45. 7 rail moves remain before the jump. The lowest-cost route the model found uses 34 modeled commands to leave one piece in the tracked group. SIC considered 6 ways to start the route.",
+        "check": "4 rail outlines should move together. Compare the pieces or supports expected to move with them.",
+        "observed": "2 previously occupied rail positions are visibly empty. 2 new visible positions show rail outlines, including row 39, column 15."
+      },
+      "composedF": {
+        "why": "The earlier return changed the group of the visible supports and the earlier return confirmed the rightward displacement of Right and 7 moves can prepare the jump at row 13, column 10 to the landing at row 13, column 8 and the selected route minimizes the cost of 34 commands among the compared routes.",
+        "check": null,
+        "observed": "A pattern moved from pixel (25, 54) to pixel (31, 54). The return supported the prediction after Right."
+      },
+      "readerMustGuess": [
+        "How internal logical-grid rows 13/columns 10 and 8 map to the visible board's row 51/columns 57 and 45.",
+        "Which four outlines move together, which support/cargo follows, and why that prepares the next jump.",
+        "Why the observed two vacancies/two arrivals are replaced by one anonymous translation."
+      ],
+      "sourceCause": "carrierChoiceRationale formats ReductionPoint through cell(), while inherited boardPlace uses model geometry and view.offset. The current facts omit that display geometry.",
+      "proposedFacts": [
+        "Retain model grid and view offset alongside internal source/landing.",
+        "Retain before/after rail sets and carried occupants from the pre-action projection.",
+        "Keep unknown or offscreen positions explicitly unresolved."
+      ],
+      "proposedTests": [
+        "Vary camera offset while preserving the logical jump and assert changed public pixel locations identify the same visible endpoints.",
+        "A four-rail projection must describe all four supports and retained cargo; one translated pattern is insufficient.",
+        "Compare actual disappeared/appeared rail positions against the whole projected group and retain ambiguity when camera registration fails."
+      ],
+      "changeOwnership": "Shared carrier rationale and common result composition; cases only, no edits in this patch",
+      "verdict": "Why, Check, Observed independently remain pending"
+    },
+    {
+      "id": "LF52-L10-last-removal-gap",
+      "action": "LF52:L10:action:713",
+      "channels": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "legacy": {
+        "why": "The jump from row 61, column 45 to row 49, column 45 crosses the piece at row 55, column 45. The model predicts its removal, leaving 1 pieces in the tracked group.",
+        "check": "Look for the jumping piece at row 49, column 45 and check whether the crossed piece at row 55, column 45 disappears.",
+        "observed": "The winning animation shows the jumping piece on the predicted square. The piece it crossed is gone, leaving one piece in the group. The game recorded another completed level."
+      },
+      "composedF": {
+        "why": "The observed arrangement supports the next step and the jump crosses the intermediate piece so the modeled jump can reduce 2 pieces to 1 piece.",
+        "check": null,
+        "observed": "SIC completed level 10."
+      },
+      "readerMustGuess": [
+        "Which source, crossed piece and landing the final gesture concerns.",
+        "Whether the observed physical removal was verified or inferred solely from official completion."
+      ],
+      "sourceEvidence": "observed-carrier-reduction.verifyCarrierReductionFinish and observeFinalReduction retain the last physical animation when it supports the projection. describeUnseenFinalJump separately preserves uncertainty when the landing is unverified.",
+      "proposedTests": [
+        "Why/Check retain public source (row61,col45), midpoint(row55,col45), landing(row49,col45) under camera mapping.",
+        "A verified final animation can report arrival/removal/one survivor and official completion separately.",
+        "When only completion is available, state that landing/removal remain unverified; do not synthesize the physical effect."
+      ],
+      "changeOwnership": "Carrier-specific facts plus common result composition; no shared edit in this patch",
+      "verdict": "Keep inherited orange until independently compared"
+    }
+  ],
+  "validations": {
+    "sourceReadAndExactReplacement": true,
+    "grammarPreview": true,
+    "nodeTestsExecutedByThisReviewer": false,
+    "typescriptCheckExecutedByThisReviewer": false,
+    "nativeReplayExecutedByThisReviewer": false,
+    "proposedCommands": [
+      "node --test tests/sic-visible-reduction-clarity.test.ts tests/sic-carrier-reduction-transfer.test.ts",
+      "npm run typecheck"
+    ],
+    "proposedNativeCheck": "Run LF52 serially from L1 through L10, compare all 713 command/return effects to F, then read A1-A8 and the independent Why/Check/Observed proofs and images in order.",
+    "tests": [
+      "Distinct selection vs jump expectations",
+      "Absent evidence/invalid occupied endpoints/wrong predicted removal fail closed",
+      "Impossible later route refuses even with legal first jump",
+      "Translated/rotated/recolored public relation changes bound locations while preserving criterion",
+      "Future/foreign evidence rejected at capture, decision-time facts immutable"
+    ],
+    "revisedModalBlobTestStatus": "Pending next candidate; original staged candidate CI cannot validate this revised blob"
+  },
+  "rating": {
+    "value": 1.7,
+    "outOf": 5,
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "provisional": true,
+    "reviewedActions": [
+      "LF52:L1:action:1",
+      "LF52:L8:action:521",
+      "LF52:L10:action:713"
+    ],
+    "axes": {
+      "clarity": 2,
+      "fidelity": 2.5,
+      "continuity": 1.5,
+      "evidence": 2.5,
+      "decisiveCoverage": 0.1
+    },
+    "changed": false,
+    "scope": "Existing sampled F rating only. This source reconstruction and grammar preview add no native editorial coverage and change no score."
+  },
+  "nextAction": "After root merges the modal correction into a new frozen candidate, obtain its LF52 native certificate/output from L1. Confirm the eight choices and expectations match the source previews with actual palette/evidence, read A1-A8 in order with images, and decide Why/Check/Observed separately. Continue A521/A713 via common integration cases."
+}

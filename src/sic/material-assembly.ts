@@ -1,4 +1,5 @@
 import { materialAssemblyChoice } from './choice-access-rationales.ts';
+import { materialAssemblyRationale, type AssemblySelectionWitness } from './choice-material-assembly.ts';
 import { measureTypedCarriers, typedReplacementCandidate, typedMaterialDescendants, typedMaterialRequests,
   typedChildPresent, typedLocalChildMark, typedMaterialDigest, typedSmallParts, novelTypedControls, rotatedTypedMarks,
   currentTypedMarks, typedControlMatches } from '../logos-engine/v6-typed-material-observation.ts';
@@ -43,7 +44,7 @@ const graph = compileStrategyGraph({
 }, ['probe', 'pair', 'open', 'select', 'turn', 'deliver', 'source']);
 
 type Piece = { id: string; bbox: NativeBox; center: NativePoint; point: NativePoint; signature: string;
-  body_palette: number; fringe: number[][]; support_source?: string };
+  body_palette: number; marks: number[][]; fringe: number[][]; support_source?: string };
 type Child = Piece & { core_signature: string; marks: number[][]; source_ref: string };
 type AssemblyStrategy = Exclude<keyof typeof materialAssemblyStrategies, 'P02' | 'P05'>;
 type Request = { bbox: NativeBox; point: NativePoint;
@@ -61,7 +62,8 @@ type Source = { bbox: NativeBox; point: NativePoint; projection: string };
 type State = { epoch: number; frameHash: string; steps: number; marked: Piece | null; replacement: Replacement | null; children: Child[];
   selected: Child | null; filled: NativeBox[]; associations: Record<string, Request['descriptor']>;
   calibrations: Calibration[]; evidence: string[]; stopped: boolean; initialParts?: SmallPart[];
-  deliveries?: Delivery[]; confirmed?: AssemblyStrategy[]; control?: Control; rotation?: { turns: number; evidence: string[] }; sources?: Source[] };
+  deliveries?: Delivery[]; confirmed?: AssemblyStrategy[]; control?: Control; rotation?: { turns: number; evidence: string[] }; sources?: Source[];
+  selectionWitness?: AssemblySelectionWitness };
 type Choice = { piece: { bbox: NativeBox; point: NativePoint }; child?: Child; request?: Request; recalled?: Delivery | null;
   reorient?: boolean; source?: Source; assignment?: { totalTurns: number; pieceTurns: number } };
 type Proposal = NativeProposal & { local: State; scene: Scene | null; choice: Choice; strategy: AssemblyStrategy; needId: string };
@@ -363,6 +365,8 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
       let local: State = prior ?? { epoch: observation.level_epoch, frameHash: observation.frame_hash, steps: acquired ? 1 : 0,
         marked: acquired?.scene ?? null, replacement: null, children: [], selected: null, filled: [], associations: {},
         calibrations: acquired ? calibrateMark([], acquired.scene, evidenceRefs) : [], evidence: evidenceRefs, stopped: false,
+        ...(acquired ? { selectionWitness: { kind: 'material' as const, pieceId: acquired.scene.id, box: acquired.scene.bbox,
+          beforeRef: acquired.beforeRef, afterRef: acquired.afterRef } } : {}),
         initialParts: parts, ...(control ? { control } : {}) };
       const scene = measureTypedCarriers(rows, observation, { ...config, observed_body_shapes: local.calibrations }) as Scene | null;
       if (!prior && !scene && memory?.calibrations?.length && memory.deliveries.length) {
@@ -459,18 +463,29 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
         satisfactionContract: 'official_progress_after_a_compatible_placement' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = 'material-assembly:' + need.id;
+      const openFrames = (typedMaterialRequests(rows, observation, local.filled.map(shape)) as Request[])
+        .filter(request => !local.filled.some(box => same(box, request.bbox)));
+      const rationaleFacts = { strategy, marked: !!local.marked, replacement: !!local.replacement,
+        fringe: local.marked ? fringeCounts(local.marked) : null, carriers: carriers.length,
+        recalled: !!choice.recalled || !!(choice.child && local.associations[choice.child.core_signature]),
+        reorient: !!choice.reorient, measuredTurn: local.rotation?.turns ?? null,
+        totalTurns: choice.assignment?.totalTurns ?? null, pieceTurns: choice.assignment?.pieceTurns ?? null,
+        source: !!source, targetColor: choice.child?.body_palette ?? null, openRequests: openFrames.length,
+        marks: choice.child?.marks ?? null };
+      const recalledForNarrative = choice.recalled ?? (choice.child && choice.request ? local.deliveries?.filter(delivery =>
+        delivery.core === visibleCore(choice.child!) && pythonEqual(delivery.destination, choice.request!.descriptor)).at(-1) : undefined);
+      const rationaleEvidence = [...new Set([...evidence,
+        ...(local.selectionWitness ? [local.selectionWitness.beforeRef, local.selectionWitness.afterRef] : []),
+        ...(recalledForNarrative?.evidence ?? [])])];
+      const narrative = materialAssemblyRationale(rationaleFacts, rationaleEvidence, {
+        ref, rows, scene, choice, marked: local.marked, replacement: local.replacement, selected: local.selected,
+        ...(local.selectionWitness ? { selectionWitness: local.selectionWitness } : {}),
+        requests: openFrames, filled: local.filled, deliveries: local.deliveries ?? [],
+      }) ?? materialAssemblyChoice(rationaleFacts, evidence);
       return { status: 'proposed', kind: family, local, scene, choice, strategy, actions, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, point_binding: pointBinding,
           resolutionExplanation: { ...explainAssemblyStep(strategy, choice, local),
-            choice: materialAssemblyChoice({ strategy, marked: !!local.marked, replacement: !!local.replacement,
-              fringe: local.marked ? fringeCounts(local.marked) : null, carriers: carriers.length,
-              recalled: !!choice.recalled || !!(choice.child && local.associations[choice.child.core_signature]),
-              reorient: !!choice.reorient, measuredTurn: local.rotation?.turns ?? null,
-              totalTurns: choice.assignment?.totalTurns ?? null, pieceTurns: choice.assignment?.pieceTurns ?? null,
-              source: !!source, targetColor: choice.child?.body_palette ?? null,
-              openRequests: (typedMaterialRequests(rows, observation, local.filled.map(shape)) as Request[])
-                .filter(request => !local.filled.some(box => same(box, request.bbox))).length,
-              marks: choice.child?.marks ?? null }, evidence) },
+            choice: narrative },
           expected_after: turn?.child && local.rotation ? rotateMarks(turn.child.marks, local.rotation.turns) : null }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -544,6 +559,8 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
         if (confirmsMark(piece, scene, first, second, after, local.calibrations)) {
           next.calibrations = calibrateMark(local.calibrations, piece, [before.observation_ref, after.observation_ref]);
           next.marked = piece;
+          next.selectionWitness = { kind: 'material', pieceId: piece.id, box: piece.bbox,
+            beforeRef: before.observation_ref, afterRef: after.observation_ref };
           next.stopped = false;
           reviewEvidence = 'A mark appeared around the clicked piece. Its internal marks and the other pieces stayed in place.';
           focus = selectionFocus(piece.bbox, first, second);
@@ -551,6 +568,7 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
       } else if (strategy === 'combine_compatible_material' && scene) {
         next.replacement = typedReplacementCandidate(scene, second, after, measurement) as Replacement | null;
         next.marked = null;
+        delete next.selectionWitness;
         next.stopped = !next.replacement;
         if (next.replacement) {
           const { removed, selected } = next.replacement;
@@ -570,6 +588,8 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
         }
       } else if (strategy === 'select_produced_piece' && choice.child && typedLocalChildMark(choice.child, first, second)) {
         next.selected = choice.child;
+        next.selectionWitness = { kind: 'child', pieceId: choice.child.id, box: choice.child.bbox,
+          beforeRef: before.observation_ref, afterRef: after.observation_ref };
         next.stopped = false;
         reviewEvidence = 'The change was confined to the area around the selected piece. Its internal marks stayed in place.';
         focus = selectionFocus(choice.child.bbox, first, second);
@@ -591,6 +611,7 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
         const { child, request } = choice;
         next.children = local.children.filter(piece => piece.id !== child.id);
         next.selected = null;
+        delete next.selectionWitness;
         next.filled = [...local.filled, request.bbox];
         next.associations = { ...local.associations, [child.core_signature]: request.descriptor };
         const receipt = deliveryReceipt(choice, before, after);

@@ -1,0 +1,314 @@
+{
+  "schema": "sic.clarity-lot-admission-candidates.v1",
+  "lot": 3,
+  "game": "KA59",
+  "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+  "nativeSource": {
+    "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41",
+    "runId": "48469925609",
+    "artifactId": 16365199723,
+    "artifactSha256": "17040f495a603713019bfc61813a2a8bd284e8deb1a4ef4f83a800ad322f208a",
+    "sourceTreeFingerprint": "0081db46f90bfb6820b63ff975f3c5bba6d24cf774872da7ed883710dea0cb3b",
+    "sourceDirty": false,
+    "checkoutDirty": false,
+    "archiveMember": "KA59/native.jsonl.audit.jsonl",
+    "receipt": "evidence-150118/KA59/native.jsonl.gz",
+    "chronologicalReading": "evidence-150118/KA59/chronological-reading.jsonl.gz"
+  },
+  "status": "review_candidates_only_no_registry_activation",
+  "reviewDocument": "docs/diagnostics/sic-clarity-lot-3/ka59-native-review-150118.json",
+  "candidates": [
+    {
+      "id": "ka59-150118-288-reason",
+      "criterion": "contacts.detour_to_carrier_opening",
+      "channel": "reason",
+      "disposition": "editorially_acceptable_candidate",
+      "scope": "this exact native action only; no general variant admission from a sample",
+      "sequence": 288,
+      "level": 7,
+      "localAction": 84,
+      "phrase": "The return of action 287 supported the prediction. The obstacle at pixel (19, 25) blocks the direct approach to the matching opening at pixel (25, 25). The projected approach moves the controlled piece from pixel (10, 25) to pixel (10, 28). The retained route uses the passage at pixel (16, 31) to reach the matching opening at pixel (25, 25) after 9 commands. The yellow piece at pixel (10, 37) stays in the matching opening.",
+      "composedTextSha256": "29352d58e6a8365dd5d828007e010b194d03ba83c3c135f85367166768a23a64",
+      "clauseShapeSha256": "c71a6614228a84b4611292e4fac814ae81bcf5e1067ca05bddcdf8cd43a0d93c",
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 107056944,
+        "bytes": 484649,
+        "summarySha256": "d202e11f1509550b02b6cae549fa212e53ec187527cd568d541cb811bee700d7",
+        "beforeSha256": "2e63f91c782408ed17d3200ed2e539c5ec5058d90a4c9f326c8053d634f342f5",
+        "afterSha256": "c82fa903dca99948d7c26cc234753e341a9f0a8cab1571f57071cfa9a07872a9",
+        "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:288:frame:8119c1f059642bdf",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:286:frame:1e331bd34bd05006",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:281:frame:6d5ea3eca64728a6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:282:frame:a9a5ea45ab4a5fdd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:283:frame:7e7b6deeb226bb0a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:284:frame:225325d8474bc66b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:285:frame:8886e5fc254d001d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:f48181deb02cfb2a"
+      ],
+      "dependency": {
+        "kind": "fit_detour",
+        "subject": 1,
+        "from": [
+          9,
+          24
+        ],
+        "to": [
+          9,
+          27
+        ],
+        "target": [
+          24,
+          24
+        ],
+        "distanceBefore": 15,
+        "distanceAfter": 18,
+        "consumerStep": 10,
+        "remainingCommands": 9,
+        "blocked": [
+          {
+            "at": [
+              18,
+              24
+            ],
+            "terrain": "obstacle"
+          }
+        ],
+        "passage": [
+          15,
+          30
+        ],
+        "preservedPayloads": [
+          {
+            "index": 0,
+            "ink": 11,
+            "at": [
+              9,
+              36
+            ],
+            "goal": [
+              9,
+              36
+            ]
+          }
+        ],
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                27,
+                9
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                36
+              ],
+              "placed": true
+            }
+          ]
+        }
+      },
+      "tests": [
+        {
+          "path": "tests/sic-periodic-relay-dependency.test.ts",
+          "name": "both fitting detours cite a terrain cut, an actual free passage and preserved placed cargo"
+        },
+        {
+          "path": "tests/sic-periodic-relay-dependency.test.ts",
+          "name": "a free direct approach, missing opening consumer or disturbed cargo leaves a gap"
+        }
+      ]
+    },
+    {
+      "id": "ka59-150118-289-reason",
+      "criterion": "contacts.detour_to_carrier_opening",
+      "channel": "reason",
+      "disposition": "editorially_acceptable_candidate",
+      "scope": "this exact native action only; no general variant admission from a sample",
+      "sequence": 289,
+      "level": 7,
+      "localAction": 85,
+      "phrase": "The return of action 288 supported the prediction. The obstacle at pixel (19, 25) blocks the direct approach to the matching opening at pixel (25, 25). The obstacle at pixel (19, 28) blocks the direct approach to the matching opening at pixel (25, 25). The projected approach moves the controlled piece from pixel (10, 28) to pixel (10, 31). The retained route uses the passage at pixel (16, 31) to reach the matching opening at pixel (25, 25) after 8 commands. The yellow piece at pixel (10, 37) stays in the matching opening.",
+      "composedTextSha256": "339b9b4bec9e1aa2459da886d20b78a0093d3145aad87b9ba1589e636e74d447",
+      "clauseShapeSha256": "d7affe8bbe372ae0f6d53df78eb63f1d32f39c62ffa9be61b541f108bf17aa15",
+      "proof": {
+        "file": "KA59/native.jsonl.audit.jsonl",
+        "byteOffset": 107541593,
+        "bytes": 451490,
+        "summarySha256": "39b2119cb9978895ebc8adb298e2d685209a3bc39b63229395e01d438a1e9c4c",
+        "beforeSha256": "c82fa903dca99948d7c26cc234753e341a9f0a8cab1571f57071cfa9a07872a9",
+        "afterSha256": "190565da6007abe0b84fc641beaa7e3f6db0e6618d4522a68fa95a994f263f0a",
+        "sourceSha": "150118b7dbe828c7945341929228fd9991abbf41"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:289:frame:125395e9108b9076",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:286:frame:1e331bd34bd05006",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:15b51ee316fc55ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:281:frame:6d5ea3eca64728a6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:282:frame:a9a5ea45ab4a5fdd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:283:frame:7e7b6deeb226bb0a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:284:frame:225325d8474bc66b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:285:frame:8886e5fc254d001d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:f48181deb02cfb2a"
+      ],
+      "dependency": {
+        "kind": "fit_detour",
+        "subject": 1,
+        "from": [
+          9,
+          27
+        ],
+        "to": [
+          9,
+          30
+        ],
+        "target": [
+          24,
+          24
+        ],
+        "distanceBefore": 18,
+        "distanceAfter": 21,
+        "consumerStep": 10,
+        "remainingCommands": 8,
+        "blocked": [
+          {
+            "at": [
+              18,
+              24
+            ],
+            "terrain": "obstacle"
+          },
+          {
+            "at": [
+              18,
+              27
+            ],
+            "terrain": "obstacle"
+          }
+        ],
+        "passage": [
+          15,
+          30
+        ],
+        "preservedPayloads": [
+          {
+            "index": 0,
+            "ink": 11,
+            "at": [
+              9,
+              36
+            ],
+            "goal": [
+              9,
+              36
+            ]
+          }
+        ],
+        "current": {
+          "stationaryCarriers": [
+            {
+              "index": 0,
+              "at": [
+                27,
+                9
+              ]
+            }
+          ],
+          "stationaryPayloads": [
+            {
+              "index": 0,
+              "ink": 11,
+              "at": [
+                9,
+                36
+              ],
+              "placed": true
+            }
+          ]
+        }
+      },
+      "tests": [
+        {
+          "path": "tests/sic-periodic-relay-dependency.test.ts",
+          "name": "both fitting detours cite a terrain cut, an actual free passage and preserved placed cargo"
+        },
+        {
+          "path": "tests/sic-periodic-relay-dependency.test.ts",
+          "name": "a free direct approach, missing opening consumer or disturbed cargo leaves a gap"
+        }
+      ]
+    }
+  ],
+  "excludedChannels": {
+    "Why": [
+      220,
+      221,
+      222,
+      223,
+      225,
+      226,
+      227,
+      228,
+      229
+    ],
+    "Check": [
+      220,
+      221,
+      222,
+      223,
+      225,
+      226,
+      227,
+      228,
+      229,
+      288,
+      289
+    ],
+    "Observed": [
+      220,
+      221,
+      222,
+      223,
+      225,
+      226,
+      227,
+      228,
+      229,
+      288,
+      289
+    ]
+  },
+  "sourceFingerprints": [
+    {
+      "path": "src/sic/periodic-relay-dependency.ts",
+      "sha256": "9fa36e65311ea6c78e8eabe2ef2db95e529f3f9404fb21dc4c5a4fe3c3cb087a"
+    },
+    {
+      "path": "src/sic/translate-coupled-pieces.ts",
+      "sha256": "27b628d49aa18039a874e3f10f3a3e81b3b78550aca27cd61bb4fe63f1298494"
+    },
+    {
+      "path": "src/sic/reasoning-english.ts",
+      "sha256": "d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7"
+    },
+    {
+      "path": "src/sic/choice-rationale.ts",
+      "sha256": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db"
+    },
+    {
+      "path": "src/sic/resolution-language-en.ts",
+      "sha256": "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715"
+    }
+  ]
+}

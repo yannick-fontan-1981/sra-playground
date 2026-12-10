@@ -1,0 +1,38 @@
+{
+  "game": "ONDE",
+  "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+  "scope": "All 44 native actions in chronological order; all 132 inherited/composed fields, plus 21 typed return candidates. Active composed fields only are scored.",
+  "score": 3.4,
+  "axes": {
+    "clarity": {
+      "score": 3,
+      "reason": "Own route choices name patterns, coordinates, gauge gaps and remaining commands. The first two levels still lose the actual movement/peer question in twelve shared decisions."
+    },
+    "fidelity": {
+      "score": 2.5,
+      "reason": "32 Why and 31 Check fields retain useful detail. Only eight active Observed fields pass; 21 own measured returns await common routing. Four proposed winning returns omit the witness frame."
+    },
+    "continuity": {
+      "score": 2.5,
+      "reason": "The level 6 temporary worsening and unconfirmed reverse are explicit, but generic active returns interrupt the chain from test to next step."
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "44 native line hashes and exact decision/return refs verified. Thirteen distinct public before/after pairs inspected, including all six winning animation witnesses; all21 producer records tested. A43 expected values need an explicit conditional, and four return frames need naming."
+    },
+    "decisiveCoverage": {
+      "score": 5,
+      "numerator": 29,
+      "denominator": 29,
+      "variants": 24,
+      "method": "Existing selectDecisiveMoments; presence is not semantic admission."
+    }
+  },
+  "historical": {
+    "F": {
+      "score": 2.3,
+      "scope": "Three historical samples A3/A41/A44, unchanged."
+    }
+  },
+  "admission": "The ledger qualifies proposals for common integration; it does not change the shared registry or claim white rendering."
+}

@@ -1,0 +1,4364 @@
+{
+  "status": "Local draft projection on immutable 5816893f facts; not a native receipt of the new producer",
+  "sourceSha": "5816893f05203f89f96ed6cbf6d56ae3f9e5a780",
+  "changes": [
+    {
+      "action": 1,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:03590df58a79831a",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a93d1b081ef1456c",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:03590df58a79831a"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 104532885,
+        "bytes": 109392,
+        "sha256": "5e0081694e17ddee3b3b1f471bffcc04975a75a12e9cca546f467acbc2ca5e4a"
+      },
+      "choiceFacts": {
+        "point": [
+          22,
+          27
+        ],
+        "sources": [
+          {
+            "point": [
+              22,
+              23
+            ],
+            "color": 11
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              38,
+              39
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 6,
+        "total": 6,
+        "merging": false,
+        "result": 11,
+        "tested": false,
+        "otherChannels": 2,
+        "selection": {
+          "cost": 24,
+          "support": 0,
+          "compared": [
+            {
+              "cost": 24,
+              "support": 0
+            }
+          ],
+          "seedLimit": 0
+        },
+        "selectedBox": [
+          22,
+          27,
+          25,
+          30
+        ],
+        "sourceBoxes": [
+          [
+            22,
+            23,
+            25,
+            26
+          ]
+        ],
+        "outletBoxes": [
+          [
+            38,
+            39,
+            41,
+            42
+          ]
+        ],
+        "otherOutlets": 2
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (40, 41) requires 6 openings. The click tests the opening of the selected cell at pixel (24, 29). The planned route should preserve the separation of 2 other channels. The initial layout required 24 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (24, 29) opens. The remaining route should require 5 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "18 pixels changed.",
+        "proposedObserved": null
+      },
+      "draft": {
+        "why": "The planned route should connect the yellow source at pixel (24, 25) to the marked outlet at pixel (40, 41). The planned route of the marked outlet at pixel (40, 41) requires 6 openings. The click tests the opening of the selected cell at pixel (24, 29). The planned route should preserve the separation of 2 other channels. The initial layout required 24 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (24, 29) opens. The remaining route should require 5 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": null
+      }
+    },
+    {
+      "action": 7,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:0c011317156d4682",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:266b31baeb09bc35",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:0c011317156d4682",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:a48e3440db3c0c0f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:8690843241281b52",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:519072542f3c3bf5"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 105417159,
+        "bytes": 191379,
+        "sha256": "5d7359371dea0d2af8f6d75f123f6dc933d8b10c051f9b473c6898a1522b87f4"
+      },
+      "choiceFacts": {
+        "point": [
+          46,
+          19
+        ],
+        "sources": [
+          {
+            "point": [
+              46,
+              15
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              14,
+              39
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 12,
+        "total": 12,
+        "merging": false,
+        "result": 9,
+        "tested": true,
+        "otherChannels": 2,
+        "selection": {
+          "compared": [
+            {
+              "cost": 24,
+              "support": 0
+            }
+          ],
+          "cost": 24,
+          "seedLimit": 0,
+          "support": 0
+        },
+        "selectedBox": [
+          46,
+          19,
+          49,
+          22
+        ],
+        "sourceBoxes": [
+          [
+            46,
+            15,
+            49,
+            18
+          ]
+        ],
+        "outletBoxes": [
+          [
+            14,
+            39,
+            17,
+            42
+          ]
+        ],
+        "otherOutlets": 2
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (16, 41) requires 12 openings. The earlier selection opened the cell. The planned route should preserve the separation of 2 other channels. The initial layout required 24 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (48, 21) opens. The remaining route should require 11 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "34 pixels changed.",
+        "proposedObserved": null
+      },
+      "draft": {
+        "why": "The planned route should connect the cyan source at pixel (48, 17) to the marked outlet at pixel (16, 41). The planned route of the marked outlet at pixel (16, 41) requires 12 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 2 other channels. The initial layout required 24 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (48, 21) opens. The remaining route should require 11 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": null
+      }
+    },
+    {
+      "action": 19,
+      "level": 1,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:780132f13f7131e5",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:46ea20d7707d4272",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:780132f13f7131e5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:9dc5b15525709dfb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b4016e2d10ac0957",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:66deb227f7a42dbe"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 108112864,
+        "bytes": 282002,
+        "sha256": "c40ab2432336941c46e0b15c49b1b4fb40437cab4d5fa48eb47b747fac95ec3d"
+      },
+      "choiceFacts": {
+        "point": [
+          14,
+          27
+        ],
+        "sources": [
+          {
+            "point": [
+              14,
+              31
+            ],
+            "color": 8
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              30,
+              23
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 6,
+        "total": 6,
+        "merging": false,
+        "result": 8,
+        "tested": true,
+        "otherChannels": 2,
+        "selection": {
+          "compared": [
+            {
+              "cost": 24,
+              "support": 0
+            }
+          ],
+          "cost": 24,
+          "seedLimit": 0,
+          "support": 0
+        },
+        "selectedBox": [
+          14,
+          27,
+          17,
+          30
+        ],
+        "sourceBoxes": [
+          [
+            14,
+            31,
+            17,
+            34
+          ]
+        ],
+        "outletBoxes": [
+          [
+            30,
+            23,
+            33,
+            26
+          ]
+        ],
+        "otherOutlets": 2
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (32, 25) requires 6 openings. The earlier selection opened the cell. The planned route should preserve the separation of 2 other channels. The initial layout required 24 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (16, 29) opens. The remaining route should require 5 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "34 pixels changed.",
+        "proposedObserved": null
+      },
+      "draft": {
+        "why": "The planned route should connect the red source at pixel (16, 33) to the marked outlet at pixel (32, 25). The planned route of the marked outlet at pixel (32, 25) requires 6 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 2 other channels. The initial layout required 24 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (16, 29) opens. The remaining route should require 5 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": null
+      }
+    },
+    {
+      "action": 25,
+      "level": 2,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:bcf8fe9549fc9867",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:26:frame:e17fbcc7511c291e",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:bcf8fe9549fc9867",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:21:frame:6994db6264eebdee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:e65a644e0617c5f3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:de87dc8a67899111",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:e794de633f08fb9b"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 109919535,
+        "bytes": 367759,
+        "sha256": "888ad1b066dd9e565c697ebd9501dd10b6d6fca6b5091e58c8b48a08d8905cfb"
+      },
+      "choiceFacts": {
+        "point": [
+          50,
+          19
+        ],
+        "sources": [
+          {
+            "point": [
+              50,
+              15
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              26,
+              47
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 8,
+        "total": 8,
+        "merging": false,
+        "result": 9,
+        "tested": false,
+        "otherChannels": 2,
+        "selection": {
+          "cost": 30,
+          "support": 0,
+          "compared": [
+            {
+              "cost": 30,
+              "support": 0
+            }
+          ],
+          "seedLimit": 120
+        },
+        "selectedBox": [
+          50,
+          19,
+          53,
+          22
+        ],
+        "sourceBoxes": [
+          [
+            50,
+            15,
+            53,
+            18
+          ]
+        ],
+        "outletBoxes": [
+          [
+            26,
+            47,
+            29,
+            50
+          ]
+        ],
+        "otherOutlets": 2
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (28, 49) requires 8 openings. The click tests the opening of the selected cell at pixel (52, 21). The planned route should preserve the separation of 2 other channels. The initial layout required 30 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (52, 21) opens. The remaining route should require 7 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "34 pixels changed.",
+        "proposedObserved": null
+      },
+      "draft": {
+        "why": "The planned route should connect the cyan source at pixel (52, 17) to the marked outlet at pixel (28, 49). The planned route of the marked outlet at pixel (28, 49) requires 8 openings. The click tests the opening of the selected cell at pixel (52, 21). The planned route should preserve the separation of 2 other channels. The initial layout required 30 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (52, 21) opens. The remaining route should require 7 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": null
+      }
+    },
+    {
+      "action": 33,
+      "level": 2,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:258b4e378e5ebb17",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:34:frame:63c69bfb37caed5c",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:258b4e378e5ebb17",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:30:frame:e56bc04de7c5c674",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:31:frame:cf6f2c1d6c35bb5a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:32:frame:5ad48e8b599ef444"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 112392735,
+        "bytes": 297491,
+        "sha256": "e6ab53c57a288c857af39cd299bd1da5a4defbabef36217638956aaa05ed35d7"
+      },
+      "choiceFacts": {
+        "point": [
+          18,
+          27
+        ],
+        "sources": [
+          {
+            "point": [
+              18,
+              23
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              26,
+              31
+            ],
+            "color": 11
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              42,
+              15
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 11,
+        "total": 11,
+        "merging": false,
+        "result": 12,
+        "tested": true,
+        "otherChannels": 2,
+        "selection": {
+          "compared": [
+            {
+              "cost": 30,
+              "support": 0
+            }
+          ],
+          "cost": 30,
+          "seedLimit": 120,
+          "support": 0
+        },
+        "selectedBox": [
+          18,
+          27,
+          21,
+          30
+        ],
+        "sourceBoxes": [
+          [
+            18,
+            23,
+            21,
+            26
+          ],
+          [
+            26,
+            31,
+            29,
+            34
+          ]
+        ],
+        "outletBoxes": [
+          [
+            42,
+            15,
+            45,
+            18
+          ]
+        ],
+        "otherOutlets": 2
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (44, 17) requires 11 openings. The earlier selection opened the cell. The planned route should preserve the separation of 2 other channels. The initial layout required 30 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (20, 29) opens. The remaining route should require 10 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "18 pixels changed.",
+        "proposedObserved": null
+      },
+      "draft": {
+        "why": "The planned route should connect the red source at pixel (20, 25) and the yellow source at pixel (28, 33) to the marked outlet at pixel (44, 17). The planned route of the marked outlet at pixel (44, 17) requires 11 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 2 other channels. The initial layout required 30 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (20, 29) opens. The remaining route should require 10 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": null
+      }
+    },
+    {
+      "action": 44,
+      "level": 2,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:d450ce1b04bdc019",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:45:frame:c49ff37921877093",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:d450ce1b04bdc019",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:41:frame:4604d116792b4e58",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:42:frame:0b667e7782d88989",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:43:frame:52f5f8382f45b586"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 115785818,
+        "bytes": 300936,
+        "sha256": "2afc5465d2266c46d99aa18205fc347deeed5b98c2168866e3c351cc867f9a03"
+      },
+      "choiceFacts": {
+        "point": [
+          14,
+          47
+        ],
+        "sources": [
+          {
+            "point": [
+              18,
+              47
+            ],
+            "color": 14
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              26,
+              23
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 11,
+        "total": 11,
+        "merging": false,
+        "result": 14,
+        "tested": true,
+        "otherChannels": 2,
+        "selection": {
+          "compared": [
+            {
+              "cost": 30,
+              "support": 0
+            }
+          ],
+          "cost": 30,
+          "seedLimit": 120,
+          "support": 0
+        },
+        "selectedBox": [
+          14,
+          47,
+          17,
+          50
+        ],
+        "sourceBoxes": [
+          [
+            18,
+            47,
+            21,
+            50
+          ]
+        ],
+        "outletBoxes": [
+          [
+            26,
+            23,
+            29,
+            26
+          ]
+        ],
+        "otherOutlets": 2
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (28, 25) requires 11 openings. The earlier selection opened the cell. The planned route should preserve the separation of 2 other channels. The initial layout required 30 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (16, 49) opens. The remaining route should require 10 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "18 pixels changed.",
+        "proposedObserved": null
+      },
+      "draft": {
+        "why": "The planned route should connect the light gray source at pixel (20, 49) to the marked outlet at pixel (28, 25). The planned route of the marked outlet at pixel (28, 25) requires 11 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 2 other channels. The initial layout required 30 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (16, 49) opens. The remaining route should require 10 openings. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": null
+      }
+    },
+    {
+      "action": 55,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:55:frame:1835cc67effa5b1d",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:07d887c36a1e0f3d",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:55:frame:1835cc67effa5b1d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 119163146,
+        "bytes": 362505,
+        "sha256": "87d57e9296e5b0379495d79346340073f264ed26597b68ecc6d661a68891c9a5"
+      },
+      "choiceFacts": {
+        "point": [
+          22,
+          43
+        ],
+        "sources": [
+          {
+            "point": [
+              26,
+              43
+            ],
+            "color": 0
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              10,
+              11
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 10,
+        "total": 10,
+        "merging": false,
+        "result": 0,
+        "tested": false,
+        "otherChannels": 3,
+        "selection": {
+          "cost": 37,
+          "support": 0,
+          "compared": [
+            {
+              "cost": 39,
+              "support": 0
+            },
+            {
+              "cost": 37,
+              "support": 0
+            }
+          ],
+          "seedLimit": 120
+        },
+        "selectedBox": [
+          22,
+          43,
+          25,
+          46
+        ],
+        "sourceBoxes": [
+          [
+            26,
+            43,
+            29,
+            46
+          ]
+        ],
+        "outletBoxes": [
+          [
+            10,
+            11,
+            13,
+            14
+          ]
+        ],
+        "otherOutlets": 3
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (12, 13) requires 10 openings. The click tests the opening of the selected cell at pixel (24, 45). The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (24, 45) opens. The remaining route should require 9 openings. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "18 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (24, 45) opened. All 3 other outlets kept the same color with the largest count of the pixels. The remaining route requires 9 openings. SIC can test the opening of the next cell at pixel (20, 45)."
+      },
+      "draft": {
+        "why": "The planned route should connect the white source at pixel (28, 45) to the marked outlet at pixel (12, 13). The planned route of the marked outlet at pixel (12, 13) requires 10 openings. The click tests the opening of the selected cell at pixel (24, 45). The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (24, 45) opens. The remaining route should require 9 openings. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (24, 45) opened. All 3 other outlets kept the same color with the largest count of the pixels. The remaining route requires 9 openings. SIC can test the opening of the next cell at pixel (20, 45)."
+      }
+    },
+    {
+      "action": 64,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:36c96503caef5946",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:65:frame:d7384db867bbc40c",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:36c96503caef5946",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:4ea47273e15afe80",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:61:frame:231191a5294b25b6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:86f87240c6cf4758",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:63:frame:dc848301ac06cba6"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 121986012,
+        "bytes": 327191,
+        "sha256": "5f9bef7581ec48b8f8edcd1388fb99cd07cd0b0e4fc5f8817b7bdb966fbb39cd"
+      },
+      "choiceFacts": {
+        "point": [
+          10,
+          15
+        ],
+        "sources": [
+          {
+            "point": [
+              26,
+              43
+            ],
+            "color": 0
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              10,
+              11
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 10,
+        "merging": false,
+        "result": 0,
+        "tested": true,
+        "otherChannels": 3,
+        "selection": {
+          "compared": [
+            {
+              "cost": 39,
+              "support": 0
+            },
+            {
+              "cost": 37,
+              "support": 0
+            }
+          ],
+          "cost": 37,
+          "seedLimit": 120,
+          "support": 0
+        },
+        "selectedBox": [
+          10,
+          15,
+          13,
+          18
+        ],
+        "sourceBoxes": [
+          [
+            26,
+            43,
+            29,
+            46
+          ]
+        ],
+        "outletBoxes": [
+          [
+            10,
+            11,
+            13,
+            14
+          ]
+        ],
+        "otherOutlets": 3
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (12, 13) requires 1 opening. The earlier selections opened 9 cells. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (12, 17) opens. Check whether the marked outlet at pixel (12, 13) shows white. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "30 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (12, 17) opened. All 3 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (12, 13) showed white."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (12, 13) requires 1 opening. The earlier selections opened 9 cells. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (12, 17) opens. Check whether the marked outlet at pixel (12, 13) shows white. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (12, 17) opened. All 3 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (12, 13) showed white. 1 of 4 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 65,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:65:frame:d7384db867bbc40c",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:66:frame:46b8ee4d2dc7140b",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:65:frame:d7384db867bbc40c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:61:frame:231191a5294b25b6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:62:frame:86f87240c6cf4758",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:63:frame:dc848301ac06cba6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:36c96503caef5946"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 122313203,
+        "bytes": 340393,
+        "sha256": "4f207ac78aee63d31dcaa18769da2c8d440645532d9ac88b9492445b59682027"
+      },
+      "choiceFacts": {
+        "point": [
+          34,
+          23
+        ],
+        "sources": [
+          {
+            "point": [
+              34,
+              19
+            ],
+            "color": 11
+          },
+          {
+            "point": [
+              42,
+              51
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              18,
+              11
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 12,
+        "total": 12,
+        "merging": false,
+        "result": 14,
+        "tested": true,
+        "otherChannels": 3,
+        "selection": {
+          "compared": [
+            {
+              "cost": 39,
+              "support": 0
+            },
+            {
+              "cost": 37,
+              "support": 0
+            }
+          ],
+          "cost": 37,
+          "seedLimit": 120,
+          "support": 0
+        },
+        "selectedBox": [
+          34,
+          23,
+          37,
+          26
+        ],
+        "sourceBoxes": [
+          [
+            34,
+            19,
+            37,
+            22
+          ],
+          [
+            42,
+            51,
+            45,
+            54
+          ]
+        ],
+        "outletBoxes": [
+          [
+            18,
+            11,
+            21,
+            14
+          ]
+        ],
+        "otherOutlets": 3
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (20, 13) requires 12 openings. The earlier selection opened the cell. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (36, 25) opens. The remaining route should require 11 openings. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "34 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (36, 25) opened. All 3 other outlets kept the same color with the largest count of the pixels. The remaining route requires 11 openings. SIC can test the opening of the next cell at pixel (40, 29)."
+      },
+      "draft": {
+        "why": "The planned route should connect the yellow source at pixel (36, 21) and the cyan source at pixel (44, 53) to the marked outlet at pixel (20, 13). The planned route of the marked outlet at pixel (20, 13) requires 12 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (36, 25) opens. The remaining route should require 11 openings. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (36, 25) opened. All 3 other outlets kept the same color with the largest count of the pixels. The remaining route requires 11 openings. SIC can test the opening of the next cell at pixel (40, 29)."
+      }
+    },
+    {
+      "action": 76,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:76:frame:ad8e3227e61aac1c",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:76:frame:ad8e3227e61aac1c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:72:frame:29054fe40583f6f9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:73:frame:a26dc2186f337e23",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:74:frame:7e51a8087d7ebda4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:75:frame:79a51caca608f6ad"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 126268887,
+        "bytes": 374064,
+        "sha256": "ea86c77d7e72fff9273f034cf31853b58c95319cd63c5327eca2925cb629a7f2"
+      },
+      "choiceFacts": {
+        "point": [
+          22,
+          11
+        ],
+        "sources": [
+          {
+            "point": [
+              34,
+              19
+            ],
+            "color": 11
+          },
+          {
+            "point": [
+              42,
+              51
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              18,
+              11
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 12,
+        "merging": false,
+        "result": 14,
+        "tested": true,
+        "otherChannels": 3,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:72:frame:29054fe40583f6f9",
+          "control": {
+            "box": [
+              42,
+              47,
+              45,
+              50
+            ],
+            "point": [
+              44,
+              49
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:73:frame:a26dc2186f337e23",
+          "from": 11,
+          "other": 9,
+          "result": 14
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 39,
+              "support": 0
+            },
+            {
+              "cost": 37,
+              "support": 0
+            }
+          ],
+          "cost": 37,
+          "seedLimit": 120,
+          "support": 0
+        },
+        "selectedBox": [
+          22,
+          11,
+          25,
+          14
+        ],
+        "sourceBoxes": [
+          [
+            34,
+            19,
+            37,
+            22
+          ],
+          [
+            42,
+            51,
+            45,
+            54
+          ]
+        ],
+        "outletBoxes": [
+          [
+            18,
+            11,
+            21,
+            14
+          ]
+        ],
+        "otherOutlets": 3
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (20, 13) requires 1 opening. The earlier selections opened 11 cells. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (24, 13) opens. Check whether the marked outlet at pixel (20, 13) shows light gray. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "30 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (24, 13) opened. All 3 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (20, 13) showed light gray."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (20, 13) requires 1 opening. The earlier selections opened 11 cells. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (24, 13) opens. Check whether the marked outlet at pixel (20, 13) shows light gray. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (24, 13) opened. All 3 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (20, 13) showed light gray. 2 of 4 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 78,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:79:frame:5914b37c0b13aea3",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:74:frame:7e51a8087d7ebda4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:75:frame:79a51caca608f6ad",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:76:frame:ad8e3227e61aac1c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 127030493,
+        "bytes": 376298,
+        "sha256": "0802ecfc75e78049eb2ba03322dbee32aff8fed4c51be5f52f9221e70b4c65f3"
+      },
+      "choiceFacts": {
+        "point": [
+          50,
+          23
+        ],
+        "sources": [
+          {
+            "point": [
+              42,
+              19
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              50,
+              19
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              50,
+              27
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 2,
+        "merging": false,
+        "result": 15,
+        "tested": true,
+        "otherChannels": 3,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+          "control": {
+            "box": [
+              46,
+              19,
+              49,
+              22
+            ],
+            "point": [
+              48,
+              21
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "from": 8,
+          "other": 9,
+          "result": 15
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 39,
+              "support": 0
+            },
+            {
+              "cost": 37,
+              "support": 0
+            }
+          ],
+          "cost": 37,
+          "seedLimit": 120,
+          "support": 0
+        },
+        "selectedBox": [
+          50,
+          23,
+          53,
+          26
+        ],
+        "sourceBoxes": [
+          [
+            42,
+            19,
+            45,
+            22
+          ],
+          [
+            50,
+            19,
+            53,
+            22
+          ]
+        ],
+        "outletBoxes": [
+          [
+            50,
+            27,
+            53,
+            30
+          ]
+        ],
+        "otherOutlets": 3
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (52, 29) requires 1 opening. The earlier selections opened 1 cell. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (52, 25) opens. Check whether the marked outlet at pixel (52, 29) shows purple. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "30 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (52, 25) opened. All 3 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (52, 29) showed purple."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (52, 29) requires 1 opening. The earlier selections opened 1 cell. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (52, 25) opens. Check whether the marked outlet at pixel (52, 29) shows purple. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (52, 25) opened. All 3 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (52, 29) showed purple. 3 of 4 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 79,
+      "level": 3,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:79:frame:5914b37c0b13aea3",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:80:frame:ff3fe673327ed136",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:79:frame:5914b37c0b13aea3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:75:frame:79a51caca608f6ad",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:76:frame:ad8e3227e61aac1c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 127406791,
+        "bytes": 366163,
+        "sha256": "7654c10800701ab3d7794ea8fb303944ee4ea96e599c29625845604b28f94495"
+      },
+      "choiceFacts": {
+        "point": [
+          22,
+          19
+        ],
+        "sources": [
+          {
+            "point": [
+              18,
+              19
+            ],
+            "color": 8
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              26,
+              51
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 13,
+        "total": 13,
+        "merging": false,
+        "result": 8,
+        "tested": true,
+        "otherChannels": 3,
+        "selection": {
+          "compared": [
+            {
+              "cost": 39,
+              "support": 0
+            },
+            {
+              "cost": 37,
+              "support": 0
+            }
+          ],
+          "cost": 37,
+          "seedLimit": 120,
+          "support": 0
+        },
+        "selectedBox": [
+          22,
+          19,
+          25,
+          22
+        ],
+        "sourceBoxes": [
+          [
+            18,
+            19,
+            21,
+            22
+          ]
+        ],
+        "outletBoxes": [
+          [
+            26,
+            51,
+            29,
+            54
+          ]
+        ],
+        "otherOutlets": 3
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (28, 53) requires 13 openings. The earlier selection opened the cell. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (24, 21) opens. The remaining route should require 12 openings. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "18 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (24, 21) opened. All 3 other outlets kept the same color with the largest count of the pixels. The remaining route requires 12 openings. SIC can test the opening of the next cell at pixel (28, 21)."
+      },
+      "draft": {
+        "why": "The planned route should connect the red source at pixel (20, 21) to the marked outlet at pixel (28, 53). The planned route of the marked outlet at pixel (28, 53) requires 13 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (24, 21) opens. The remaining route should require 12 openings. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (24, 21) opened. All 3 other outlets kept the same color with the largest count of the pixels. The remaining route requires 12 openings. SIC can test the opening of the next cell at pixel (28, 21)."
+      }
+    },
+    {
+      "action": 92,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:92:frame:8681dba0c678eb3b",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:93:frame:f37c16e08204f5a5",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:92:frame:8681dba0c678eb3b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:72:frame:29054fe40583f6f9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:73:frame:a26dc2186f337e23",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 132134991,
+        "bytes": 439308,
+        "sha256": "883a512fc29c3f5f7e10066c43776657c43d263deeafaff4351dc582ace09cdf"
+      },
+      "choiceFacts": {
+        "point": [
+          26,
+          19
+        ],
+        "sources": [
+          {
+            "point": [
+              30,
+              19
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              14,
+              43
+            ],
+            "color": 0
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              46,
+              19
+            ],
+            "color": 5
+          },
+          {
+            "point": [
+              38,
+              27
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 12,
+        "total": 12,
+        "merging": false,
+        "result": 7,
+        "tested": false,
+        "otherChannels": 3,
+        "selection": {
+          "cost": 46,
+          "support": 6,
+          "compared": [
+            {
+              "cost": 46,
+              "support": 6
+            }
+          ],
+          "seedLimit": 120
+        },
+        "selectedBox": [
+          26,
+          19,
+          29,
+          22
+        ],
+        "sourceBoxes": [
+          [
+            30,
+            19,
+            33,
+            22
+          ],
+          [
+            14,
+            43,
+            17,
+            46
+          ]
+        ],
+        "outletBoxes": [
+          [
+            46,
+            19,
+            49,
+            22
+          ],
+          [
+            38,
+            27,
+            41,
+            30
+          ]
+        ],
+        "otherOutlets": 4
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (48, 21) and the marked outlet at pixel (40, 29) requires 12 openings. The click tests the opening of the selected cell at pixel (28, 21). The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (28, 21) opens. The remaining route should require 11 openings. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "34 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (28, 21) opened. All 4 other outlets kept the same color with the largest count of the pixels. The remaining route requires 11 openings. SIC can test the opening of the next cell at pixel (24, 25)."
+      },
+      "draft": {
+        "why": "The planned route should connect the red source at pixel (32, 21) and the white source at pixel (16, 45) to the marked outlet at pixel (48, 21) and the marked outlet at pixel (40, 29). The planned route of the marked outlet at pixel (48, 21) and the marked outlet at pixel (40, 29) requires 12 openings. The click tests the opening of the selected cell at pixel (28, 21). The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (28, 21) opens. The remaining route should require 11 openings. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (28, 21) opened. All 4 other outlets kept the same color with the largest count of the pixels. The remaining route requires 11 openings. SIC can test the opening of the next cell at pixel (24, 25)."
+      }
+    },
+    {
+      "action": 103,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:103:frame:3ccbc14b91d0343c",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:104:frame:78a40eb2e917d2c0",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:103:frame:3ccbc14b91d0343c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:99:frame:14e9628e8e856adb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:100:frame:a772e919bf2002a9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:101:frame:04e2f2b72e929888",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:102:frame:399b3c7ba6ec5a4e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:34dd6e03b3d6da5a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:0347d74e76aebd25"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 136447230,
+        "bytes": 381816,
+        "sha256": "69ed5561199d5946b2ce7970b99cdf297bbbbc80bb8a30beba940826705d832a"
+      },
+      "choiceFacts": {
+        "point": [
+          42,
+          27
+        ],
+        "sources": [
+          {
+            "point": [
+              30,
+              19
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              14,
+              43
+            ],
+            "color": 0
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              46,
+              19
+            ],
+            "color": 5
+          },
+          {
+            "point": [
+              38,
+              27
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 12,
+        "merging": false,
+        "result": 7,
+        "tested": true,
+        "otherChannels": 3,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:0347d74e76aebd25",
+          "control": {
+            "box": [
+              18,
+              43,
+              21,
+              46
+            ],
+            "point": [
+              20,
+              45
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:34dd6e03b3d6da5a",
+          "from": 8,
+          "other": 0,
+          "result": 7
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 46,
+              "support": 6
+            }
+          ],
+          "cost": 46,
+          "seedLimit": 120,
+          "support": 6
+        },
+        "selectedBox": [
+          42,
+          27,
+          45,
+          30
+        ],
+        "sourceBoxes": [
+          [
+            30,
+            19,
+            33,
+            22
+          ],
+          [
+            14,
+            43,
+            17,
+            46
+          ]
+        ],
+        "outletBoxes": [
+          [
+            46,
+            19,
+            49,
+            22
+          ],
+          [
+            38,
+            27,
+            41,
+            30
+          ]
+        ],
+        "otherOutlets": 4
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (48, 21) and the marked outlet at pixel (40, 29) requires 1 opening. The earlier selections opened 11 cells. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (44, 29) opens. Check whether the marked outlet at pixel (48, 21) and the marked outlet at pixel (40, 29) show pink. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "30 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (44, 29) opened. All 4 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (48, 21) showed pink. The marked outlet at pixel (40, 29) showed pink."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (48, 21) and the marked outlet at pixel (40, 29) requires 1 opening. The earlier selections opened 11 cells. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (44, 29) opens. Check whether the marked outlet at pixel (48, 21) and the marked outlet at pixel (40, 29) show pink. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (44, 29) opened. All 4 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (48, 21) showed pink. The marked outlet at pixel (40, 29) showed pink. 2 of 6 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 104,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:104:frame:78a40eb2e917d2c0",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:105:frame:7c5744f77c646b46",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:104:frame:78a40eb2e917d2c0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:100:frame:a772e919bf2002a9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:101:frame:04e2f2b72e929888",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:102:frame:399b3c7ba6ec5a4e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:103:frame:3ccbc14b91d0343c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 136829046,
+        "bytes": 381086,
+        "sha256": "f0ea90b1416e557f4858688bb5366911e4c027a912029e4a97b0339f3537a1cd"
+      },
+      "choiceFacts": {
+        "point": [
+          54,
+          31
+        ],
+        "sources": [
+          {
+            "point": [
+              54,
+              27
+            ],
+            "color": 11
+          },
+          {
+            "point": [
+              46,
+              43
+            ],
+            "color": 8
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              30,
+              11
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 11,
+        "total": 11,
+        "merging": false,
+        "result": 12,
+        "tested": true,
+        "otherChannels": 3,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f",
+          "control": {
+            "box": [
+              26,
+              35,
+              29,
+              38
+            ],
+            "point": [
+              27,
+              36
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "from": 8,
+          "other": 11,
+          "result": 12
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 46,
+              "support": 6
+            }
+          ],
+          "cost": 46,
+          "seedLimit": 120,
+          "support": 6
+        },
+        "selectedBox": [
+          54,
+          31,
+          57,
+          34
+        ],
+        "sourceBoxes": [
+          [
+            54,
+            27,
+            57,
+            30
+          ],
+          [
+            46,
+            43,
+            49,
+            46
+          ]
+        ],
+        "outletBoxes": [
+          [
+            30,
+            11,
+            33,
+            14
+          ]
+        ],
+        "otherOutlets": 5
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (32, 13) requires 11 openings. The earlier selection opened the cell. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (56, 33) opens. The remaining route should require 10 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "18 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (56, 33) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 10 openings. SIC can test the opening of the next cell at pixel (56, 37)."
+      },
+      "draft": {
+        "why": "The planned route should connect the yellow source at pixel (56, 29) and the red source at pixel (48, 45) to the marked outlet at pixel (32, 13). The planned route of the marked outlet at pixel (32, 13) requires 11 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (56, 33) opens. The remaining route should require 10 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (56, 33) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 10 openings. SIC can test the opening of the next cell at pixel (56, 37)."
+      }
+    },
+    {
+      "action": 114,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:114:frame:aeba07b82681f799",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:115:frame:475dba7e20b729b6",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:114:frame:aeba07b82681f799",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:110:frame:76380812fcf8fc61",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:111:frame:c4eda15bb9361696",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:112:frame:476f0b8c20bba03a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:113:frame:9c20f79cc230ffb3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 140777802,
+        "bytes": 400050,
+        "sha256": "cb6ced53aacca22b86fee40760def4412f6a10424e7f5d6974764c789af81f1d"
+      },
+      "choiceFacts": {
+        "point": [
+          34,
+          11
+        ],
+        "sources": [
+          {
+            "point": [
+              54,
+              27
+            ],
+            "color": 11
+          },
+          {
+            "point": [
+              46,
+              43
+            ],
+            "color": 8
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              30,
+              11
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 11,
+        "merging": false,
+        "result": 12,
+        "tested": true,
+        "otherChannels": 3,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f",
+          "control": {
+            "box": [
+              26,
+              35,
+              29,
+              38
+            ],
+            "point": [
+              27,
+              36
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "from": 8,
+          "other": 11,
+          "result": 12
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 46,
+              "support": 6
+            }
+          ],
+          "cost": 46,
+          "seedLimit": 120,
+          "support": 6
+        },
+        "selectedBox": [
+          34,
+          11,
+          37,
+          14
+        ],
+        "sourceBoxes": [
+          [
+            54,
+            27,
+            57,
+            30
+          ],
+          [
+            46,
+            43,
+            49,
+            46
+          ]
+        ],
+        "outletBoxes": [
+          [
+            30,
+            11,
+            33,
+            14
+          ]
+        ],
+        "otherOutlets": 5
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (32, 13) requires 1 opening. The earlier selections opened 10 cells. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (36, 13) opens. Check whether the marked outlet at pixel (32, 13) shows orange. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "30 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (36, 13) opened. All 5 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (32, 13) showed orange."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (32, 13) requires 1 opening. The earlier selections opened 10 cells. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (36, 13) opens. Check whether the marked outlet at pixel (32, 13) shows orange. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (36, 13) opened. All 5 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (32, 13) showed orange. 3 of 6 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 115,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:115:frame:475dba7e20b729b6",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:116:frame:212aa714f90449f8",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:115:frame:475dba7e20b729b6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:111:frame:c4eda15bb9361696",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:112:frame:476f0b8c20bba03a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:113:frame:9c20f79cc230ffb3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:114:frame:aeba07b82681f799"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 141177852,
+        "bytes": 398462,
+        "sha256": "0ce5187feaed5a918564e57e43d432bd4c0f237c44f342a938e9a15b2f4d4e33"
+      },
+      "choiceFacts": {
+        "point": [
+          18,
+          11
+        ],
+        "sources": [
+          {
+            "point": [
+              22,
+              11
+            ],
+            "color": 15
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              6,
+              27
+            ],
+            "color": 5
+          },
+          {
+            "point": [
+              14,
+              51
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 11,
+        "total": 11,
+        "merging": false,
+        "result": 15,
+        "tested": true,
+        "otherChannels": 3,
+        "selection": {
+          "compared": [
+            {
+              "cost": 46,
+              "support": 6
+            }
+          ],
+          "cost": 46,
+          "seedLimit": 120,
+          "support": 6
+        },
+        "selectedBox": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "sourceBoxes": [
+          [
+            22,
+            11,
+            25,
+            14
+          ]
+        ],
+        "outletBoxes": [
+          [
+            6,
+            27,
+            9,
+            30
+          ],
+          [
+            14,
+            51,
+            17,
+            54
+          ]
+        ],
+        "otherOutlets": 4
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (8, 29) and the marked outlet at pixel (16, 53) requires 11 openings. The earlier selection opened the cell. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (20, 13) opens. The remaining route should require 10 openings. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "34 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (20, 13) opened. All 4 other outlets kept the same color with the largest count of the pixels. The remaining route requires 10 openings. SIC can test the opening of the next cell at pixel (12, 13)."
+      },
+      "draft": {
+        "why": "The planned route should connect the purple source at pixel (24, 13) to the marked outlet at pixel (8, 29) and the marked outlet at pixel (16, 53). The planned route of the marked outlet at pixel (8, 29) and the marked outlet at pixel (16, 53) requires 11 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (20, 13) opens. The remaining route should require 10 openings. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (20, 13) opened. All 4 other outlets kept the same color with the largest count of the pixels. The remaining route requires 10 openings. SIC can test the opening of the next cell at pixel (12, 13)."
+      }
+    },
+    {
+      "action": 125,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:125:frame:fc4eb7c71c51bcb2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:126:frame:a7464ba9af26dee2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:125:frame:fc4eb7c71c51bcb2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:121:frame:e46d22df349ac8d7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:122:frame:261ececf130fe0ef",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:123:frame:9da60969e6e57f48",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:124:frame:c513e76f64703863"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 145054272,
+        "bytes": 388253,
+        "sha256": "d065a241e572ad178551df46cac99b9ad4db812f8e6fd2d258892e8c04f40ed0"
+      },
+      "choiceFacts": {
+        "point": [
+          10,
+          51
+        ],
+        "sources": [
+          {
+            "point": [
+              22,
+              11
+            ],
+            "color": 15
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              6,
+              27
+            ],
+            "color": 5
+          },
+          {
+            "point": [
+              14,
+              51
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 11,
+        "merging": false,
+        "result": 15,
+        "tested": true,
+        "otherChannels": 3,
+        "selection": {
+          "compared": [
+            {
+              "cost": 46,
+              "support": 6
+            }
+          ],
+          "cost": 46,
+          "seedLimit": 120,
+          "support": 6
+        },
+        "selectedBox": [
+          10,
+          51,
+          13,
+          54
+        ],
+        "sourceBoxes": [
+          [
+            22,
+            11,
+            25,
+            14
+          ]
+        ],
+        "outletBoxes": [
+          [
+            6,
+            27,
+            9,
+            30
+          ],
+          [
+            14,
+            51,
+            17,
+            54
+          ]
+        ],
+        "otherOutlets": 4
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (8, 29) and the marked outlet at pixel (16, 53) requires 1 opening. The earlier selections opened 10 cells. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (12, 53) opens. Check whether the marked outlet at pixel (8, 29) and the marked outlet at pixel (16, 53) show purple. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "30 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (12, 53) opened. All 4 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (8, 29) showed purple. The marked outlet at pixel (16, 53) showed purple."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (8, 29) and the marked outlet at pixel (16, 53) requires 1 opening. The earlier selections opened 10 cells. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (12, 53) opens. Check whether the marked outlet at pixel (8, 29) and the marked outlet at pixel (16, 53) show purple. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (12, 53) opened. All 4 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (8, 29) showed purple. The marked outlet at pixel (16, 53) showed purple. 5 of 6 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 126,
+      "level": 4,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:126:frame:a7464ba9af26dee2",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:127:frame:30f9efe0b0b787d2",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:126:frame:a7464ba9af26dee2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:122:frame:261ececf130fe0ef",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:123:frame:9da60969e6e57f48",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:124:frame:c513e76f64703863",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:125:frame:fc4eb7c71c51bcb2"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 145442525,
+        "bytes": 385246,
+        "sha256": "334a93240cea9d9845bfb5798a3d1c30d47a0a842ca36d0a4661ea0277e80e5a"
+      },
+      "choiceFacts": {
+        "point": [
+          30,
+          31
+        ],
+        "sources": [
+          {
+            "point": [
+              30,
+              27
+            ],
+            "color": 9
+          },
+          {
+            "point": [
+              22,
+              51
+            ],
+            "color": 14
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              54,
+              43
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 12,
+        "total": 12,
+        "merging": false,
+        "result": 10,
+        "tested": true,
+        "otherChannels": 3,
+        "selection": {
+          "compared": [
+            {
+              "cost": 46,
+              "support": 6
+            }
+          ],
+          "cost": 46,
+          "seedLimit": 120,
+          "support": 6
+        },
+        "selectedBox": [
+          30,
+          31,
+          33,
+          34
+        ],
+        "sourceBoxes": [
+          [
+            30,
+            27,
+            33,
+            30
+          ],
+          [
+            22,
+            51,
+            25,
+            54
+          ]
+        ],
+        "outletBoxes": [
+          [
+            54,
+            43,
+            57,
+            46
+          ]
+        ],
+        "otherOutlets": 5
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (56, 45) requires 12 openings. The earlier selection opened the cell. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (32, 33) opens. The remaining route should require 11 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "18 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (32, 33) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 11 openings. SIC can test the opening of the next cell at pixel (32, 37)."
+      },
+      "draft": {
+        "why": "The planned route should connect the cyan source at pixel (32, 29) and the light gray source at pixel (24, 53) to the marked outlet at pixel (56, 45). The planned route of the marked outlet at pixel (56, 45) requires 12 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (32, 33) opens. The remaining route should require 11 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (32, 33) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 11 openings. SIC can test the opening of the next cell at pixel (32, 37)."
+      }
+    },
+    {
+      "action": 138,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:138:frame:7f3e68ed40651335",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:139:frame:b7a1ef858fd7c79a",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:138:frame:7f3e68ed40651335",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:72:frame:29054fe40583f6f9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:73:frame:a26dc2186f337e23",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:0347d74e76aebd25",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:34dd6e03b3d6da5a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 150269991,
+        "bytes": 460513,
+        "sha256": "ce522d8db068f69eb499295e29a5eb30af05a52922568bd5d8fce0bad97c1408"
+      },
+      "choiceFacts": {
+        "point": [
+          39,
+          26
+        ],
+        "sources": [
+          {
+            "point": [
+              42,
+              26
+            ],
+            "color": 14
+          },
+          {
+            "point": [
+              30,
+              38
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              30,
+              20
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 7,
+        "total": 7,
+        "merging": false,
+        "result": 10,
+        "tested": false,
+        "otherChannels": 4,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388",
+          "control": {
+            "box": [
+              26,
+              51,
+              29,
+              54
+            ],
+            "point": [
+              28,
+              53
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "from": 9,
+          "other": 14,
+          "result": 10
+        },
+        "selection": {
+          "cost": 54,
+          "support": 18,
+          "compared": [
+            {
+              "cost": 54,
+              "support": 18
+            }
+          ],
+          "seedLimit": 1
+        },
+        "selectedBox": [
+          39,
+          26,
+          41,
+          28
+        ],
+        "sourceBoxes": [
+          [
+            42,
+            26,
+            44,
+            28
+          ],
+          [
+            30,
+            38,
+            32,
+            40
+          ]
+        ],
+        "outletBoxes": [
+          [
+            30,
+            20,
+            32,
+            22
+          ]
+        ],
+        "otherOutlets": 5
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (32, 22) requires 7 openings. The click tests the opening of the selected cell at pixel (41, 28). The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (41, 28) opens. The remaining route should require 6 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "11 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (41, 28) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 6 openings. SIC can test the opening of the next cell at pixel (38, 28)."
+      },
+      "draft": {
+        "why": "The planned route should connect the light gray source at pixel (44, 28) and the cyan source at pixel (32, 40) to the marked outlet at pixel (32, 22). The planned route of the marked outlet at pixel (32, 22) requires 7 openings. The click tests the opening of the selected cell at pixel (41, 28). The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (41, 28) opens. The remaining route should require 6 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (41, 28) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 6 openings. SIC can test the opening of the next cell at pixel (38, 28)."
+      }
+    },
+    {
+      "action": 144,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:144:frame:651152d6e13680e4",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:145:frame:d14f23a820c24614",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:144:frame:651152d6e13680e4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:140:frame:ccf3855fe8549a4d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:141:frame:f7c5b26ecc7d9a67",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:142:frame:12fbee029fd2cacc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:143:frame:7f93301c32ac0773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 152722878,
+        "bytes": 452324,
+        "sha256": "955b2885ff90f3cdfbaeaf5399c1afd954fde0379b31849fb398051bf330f2d3"
+      },
+      "choiceFacts": {
+        "point": [
+          30,
+          23
+        ],
+        "sources": [
+          {
+            "point": [
+              42,
+              26
+            ],
+            "color": 14
+          },
+          {
+            "point": [
+              30,
+              38
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              30,
+              20
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 7,
+        "merging": false,
+        "result": 10,
+        "tested": true,
+        "otherChannels": 4,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388",
+          "control": {
+            "box": [
+              26,
+              51,
+              29,
+              54
+            ],
+            "point": [
+              28,
+              53
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "from": 9,
+          "other": 14,
+          "result": 10
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 54,
+              "support": 18
+            }
+          ],
+          "cost": 54,
+          "seedLimit": 1,
+          "support": 18
+        },
+        "selectedBox": [
+          30,
+          23,
+          32,
+          25
+        ],
+        "sourceBoxes": [
+          [
+            42,
+            26,
+            44,
+            28
+          ],
+          [
+            30,
+            38,
+            32,
+            40
+          ]
+        ],
+        "outletBoxes": [
+          [
+            30,
+            20,
+            32,
+            22
+          ]
+        ],
+        "otherOutlets": 5
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (32, 22) requires 1 opening. The earlier selections opened 6 cells. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (32, 25) opens. Check whether the marked outlet at pixel (32, 22) shows cyan. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "16 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (32, 25) opened. All 5 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (32, 22) showed cyan."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (32, 22) requires 1 opening. The earlier selections opened 6 cells. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (32, 25) opens. Check whether the marked outlet at pixel (32, 22) shows cyan. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (32, 25) opened. All 5 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (32, 22) showed cyan. 1 of 6 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 145,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:145:frame:d14f23a820c24614",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:146:frame:43ace781316b7874",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:145:frame:d14f23a820c24614",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:141:frame:f7c5b26ecc7d9a67",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:142:frame:12fbee029fd2cacc",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:143:frame:7f93301c32ac0773",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:144:frame:651152d6e13680e4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 153175202,
+        "bytes": 393966,
+        "sha256": "82ebd855a9ee053218f1b0df203c65207ac38e8a0b56fa467daf47e40ed70c13"
+      },
+      "choiceFacts": {
+        "point": [
+          15,
+          20
+        ],
+        "sources": [
+          {
+            "point": [
+              18,
+              20
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              12,
+              32
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              18,
+              32
+            ],
+            "color": 5
+          },
+          {
+            "point": [
+              24,
+              38
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 7,
+        "total": 7,
+        "merging": false,
+        "result": 15,
+        "tested": true,
+        "otherChannels": 4,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+          "control": {
+            "box": [
+              46,
+              19,
+              49,
+              22
+            ],
+            "point": [
+              48,
+              21
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "from": 8,
+          "other": 9,
+          "result": 15
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 54,
+              "support": 18
+            }
+          ],
+          "cost": 54,
+          "seedLimit": 1,
+          "support": 18
+        },
+        "selectedBox": [
+          15,
+          20,
+          17,
+          22
+        ],
+        "sourceBoxes": [
+          [
+            18,
+            20,
+            20,
+            22
+          ],
+          [
+            12,
+            32,
+            14,
+            34
+          ]
+        ],
+        "outletBoxes": [
+          [
+            18,
+            32,
+            20,
+            34
+          ],
+          [
+            24,
+            38,
+            26,
+            40
+          ]
+        ],
+        "otherOutlets": 4
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (20, 34) and the marked outlet at pixel (26, 40) requires 7 openings. The earlier selection opened the cell. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (17, 22) opens. The remaining route should require 6 openings. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "11 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (17, 22) opened. All 4 other outlets kept the same color with the largest count of the pixels. The remaining route requires 6 openings. SIC can test the opening of the next cell at pixel (14, 22)."
+      },
+      "draft": {
+        "why": "The planned route should connect the red source at pixel (20, 22) and the cyan source at pixel (14, 34) to the marked outlet at pixel (20, 34) and the marked outlet at pixel (26, 40). The planned route of the marked outlet at pixel (20, 34) and the marked outlet at pixel (26, 40) requires 7 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (17, 22) opens. The remaining route should require 6 openings. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (17, 22) opened. All 4 other outlets kept the same color with the largest count of the pixels. The remaining route requires 6 openings. SIC can test the opening of the next cell at pixel (14, 22)."
+      }
+    },
+    {
+      "action": 151,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:151:frame:ceee5023d069ad8b",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:152:frame:633f4254a29ab299",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:151:frame:ceee5023d069ad8b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:147:frame:761decfc0b569d05",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:148:frame:0975e2d5ae85c955",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:149:frame:7a61bc873f7e5caf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:150:frame:d0110a74b60040c9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 155635602,
+        "bytes": 403385,
+        "sha256": "4bce5694ff753da975bbdd9e29b8684150eb092c9978c94ee2ab24f17d13e1a8"
+      },
+      "choiceFacts": {
+        "point": [
+          24,
+          35
+        ],
+        "sources": [
+          {
+            "point": [
+              18,
+              20
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              12,
+              32
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              18,
+              32
+            ],
+            "color": 5
+          },
+          {
+            "point": [
+              24,
+              38
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 7,
+        "merging": false,
+        "result": 15,
+        "tested": true,
+        "otherChannels": 4,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+          "control": {
+            "box": [
+              46,
+              19,
+              49,
+              22
+            ],
+            "point": [
+              48,
+              21
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "from": 8,
+          "other": 9,
+          "result": 15
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 54,
+              "support": 18
+            }
+          ],
+          "cost": 54,
+          "seedLimit": 1,
+          "support": 18
+        },
+        "selectedBox": [
+          24,
+          35,
+          26,
+          37
+        ],
+        "sourceBoxes": [
+          [
+            18,
+            20,
+            20,
+            22
+          ],
+          [
+            12,
+            32,
+            14,
+            34
+          ]
+        ],
+        "outletBoxes": [
+          [
+            18,
+            32,
+            20,
+            34
+          ],
+          [
+            24,
+            38,
+            26,
+            40
+          ]
+        ],
+        "otherOutlets": 4
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (20, 34) and the marked outlet at pixel (26, 40) requires 1 opening. The earlier selections opened 6 cells. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (26, 37) opens. Check whether the marked outlet at pixel (20, 34) and the marked outlet at pixel (26, 40) show purple. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "16 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (26, 37) opened. All 4 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (20, 34) showed purple. The marked outlet at pixel (26, 40) showed purple."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (20, 34) and the marked outlet at pixel (26, 40) requires 1 opening. The earlier selections opened 6 cells. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (26, 37) opens. Check whether the marked outlet at pixel (20, 34) and the marked outlet at pixel (26, 40) show purple. Check whether 4 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (26, 37) opened. All 4 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (20, 34) showed purple. The marked outlet at pixel (26, 40) showed purple. 3 of 6 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 152,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:152:frame:633f4254a29ab299",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:153:frame:6e2394b3ef8bbdc0",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:152:frame:633f4254a29ab299",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:148:frame:0975e2d5ae85c955",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:149:frame:7a61bc873f7e5caf",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:150:frame:d0110a74b60040c9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:151:frame:ceee5023d069ad8b"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 156038987,
+        "bytes": 398180,
+        "sha256": "f409952050ee39072a12287dd77a3997181a717c269363fcb624101ff1e090c3"
+      },
+      "choiceFacts": {
+        "point": [
+          18,
+          41
+        ],
+        "sources": [
+          {
+            "point": [
+              18,
+              38
+            ],
+            "color": 7
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              42,
+              32
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 11,
+        "total": 11,
+        "merging": false,
+        "result": 7,
+        "tested": true,
+        "otherChannels": 4,
+        "selection": {
+          "compared": [
+            {
+              "cost": 54,
+              "support": 18
+            }
+          ],
+          "cost": 54,
+          "seedLimit": 1,
+          "support": 18
+        },
+        "selectedBox": [
+          18,
+          41,
+          20,
+          43
+        ],
+        "sourceBoxes": [
+          [
+            18,
+            38,
+            20,
+            40
+          ]
+        ],
+        "outletBoxes": [
+          [
+            42,
+            32,
+            44,
+            34
+          ]
+        ],
+        "otherOutlets": 5
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (44, 34) requires 11 openings. The earlier selection opened the cell. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (20, 43) opens. The remaining route should require 10 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "20 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (20, 43) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 10 openings. SIC can test the opening of the next cell at pixel (23, 46)."
+      },
+      "draft": {
+        "why": "The planned route should connect the pink source at pixel (20, 40) to the marked outlet at pixel (44, 34). The planned route of the marked outlet at pixel (44, 34) requires 11 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (20, 43) opens. The remaining route should require 10 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (20, 43) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 10 openings. SIC can test the opening of the next cell at pixel (23, 46)."
+      }
+    },
+    {
+      "action": 162,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:162:frame:dd4886edda6ed83e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:163:frame:d8bac77e2ab5278c",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:162:frame:dd4886edda6ed83e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:158:frame:7fce7b5d8585baad",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:159:frame:7a564cbc162dc145",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:160:frame:36e47c4824f5a484",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:161:frame:c0cf1f45426d9b9e"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 159872419,
+        "bytes": 383921,
+        "sha256": "5466018f4033f26986c7b55acca14b75e982186dca7c36e81ad39c46c502aa08"
+      },
+      "choiceFacts": {
+        "point": [
+          39,
+          32
+        ],
+        "sources": [
+          {
+            "point": [
+              18,
+              38
+            ],
+            "color": 7
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              42,
+              32
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 11,
+        "merging": false,
+        "result": 7,
+        "tested": true,
+        "otherChannels": 4,
+        "selection": {
+          "compared": [
+            {
+              "cost": 54,
+              "support": 18
+            }
+          ],
+          "cost": 54,
+          "seedLimit": 1,
+          "support": 18
+        },
+        "selectedBox": [
+          39,
+          32,
+          41,
+          34
+        ],
+        "sourceBoxes": [
+          [
+            18,
+            38,
+            20,
+            40
+          ]
+        ],
+        "outletBoxes": [
+          [
+            42,
+            32,
+            44,
+            34
+          ]
+        ],
+        "otherOutlets": 5
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (44, 34) requires 1 opening. The earlier selections opened 10 cells. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (41, 34) opens. Check whether the marked outlet at pixel (44, 34) shows pink. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "16 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (41, 34) opened. All 5 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (44, 34) showed pink."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (44, 34) requires 1 opening. The earlier selections opened 10 cells. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (41, 34) opens. Check whether the marked outlet at pixel (44, 34) shows pink. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (41, 34) opened. All 5 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (44, 34) showed pink. 4 of 6 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 163,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:163:frame:d8bac77e2ab5278c",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:164:frame:d8f35d84980ca38a",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:163:frame:d8bac77e2ab5278c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:159:frame:7a564cbc162dc145",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:160:frame:36e47c4824f5a484",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:161:frame:c0cf1f45426d9b9e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:162:frame:dd4886edda6ed83e"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 160256340,
+        "bytes": 384696,
+        "sha256": "79fcba44a6b3fc41e385b5ab467fa01c6008b06fb63279573020f4bf6d63a4f3"
+      },
+      "choiceFacts": {
+        "point": [
+          48,
+          47
+        ],
+        "sources": [
+          {
+            "point": [
+              48,
+              44
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              24,
+              50
+            ],
+            "color": 14
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              12,
+              38
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 13,
+        "total": 13,
+        "merging": false,
+        "result": 13,
+        "tested": true,
+        "otherChannels": 4,
+        "selection": {
+          "compared": [
+            {
+              "cost": 54,
+              "support": 18
+            }
+          ],
+          "cost": 54,
+          "seedLimit": 1,
+          "support": 18
+        },
+        "selectedBox": [
+          48,
+          47,
+          50,
+          49
+        ],
+        "sourceBoxes": [
+          [
+            48,
+            44,
+            50,
+            46
+          ],
+          [
+            24,
+            50,
+            26,
+            52
+          ]
+        ],
+        "outletBoxes": [
+          [
+            12,
+            38,
+            14,
+            40
+          ]
+        ],
+        "otherOutlets": 5
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (14, 40) requires 13 openings. The earlier selection opened the cell. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (50, 49) opens. The remaining route should require 12 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "11 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (50, 49) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 12 openings. SIC can test the opening of the next cell at pixel (50, 52)."
+      },
+      "draft": {
+        "why": "The planned route should connect the red source at pixel (50, 46) and the light gray source at pixel (26, 52) to the marked outlet at pixel (14, 40). The planned route of the marked outlet at pixel (14, 40) requires 13 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (50, 49) opens. The remaining route should require 12 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (50, 49) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 12 openings. SIC can test the opening of the next cell at pixel (50, 52)."
+      }
+    },
+    {
+      "action": 175,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:175:frame:aeac5d276a1efe1a",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:176:frame:c855cbbcd01d9a4e",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:175:frame:aeac5d276a1efe1a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:171:frame:b166375e324a19c5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:172:frame:8e9d6812057d0c8c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:173:frame:b5ea82bb8faa2de2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:174:frame:2a47bc211c8f1a9b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:170:frame:2f55a75b6c9b3186",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:169:frame:6dae67d0f81f83a3"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 165018488,
+        "bytes": 390943,
+        "sha256": "b0b45c962d4332f31d61d55188f5632243a5aafbd175f493cc451f3a9d1ccb4f"
+      },
+      "choiceFacts": {
+        "point": [
+          12,
+          41
+        ],
+        "sources": [
+          {
+            "point": [
+              48,
+              44
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              24,
+              50
+            ],
+            "color": 14
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              12,
+              38
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 13,
+        "merging": false,
+        "result": 13,
+        "tested": true,
+        "otherChannels": 4,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:169:frame:6dae67d0f81f83a3",
+          "control": {
+            "box": [
+              27,
+              50,
+              29,
+              52
+            ],
+            "point": [
+              28,
+              51
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:170:frame:2f55a75b6c9b3186",
+          "from": 8,
+          "other": 14,
+          "result": 13
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 54,
+              "support": 18
+            }
+          ],
+          "cost": 54,
+          "seedLimit": 1,
+          "support": 18
+        },
+        "selectedBox": [
+          12,
+          41,
+          14,
+          43
+        ],
+        "sourceBoxes": [
+          [
+            48,
+            44,
+            50,
+            46
+          ],
+          [
+            24,
+            50,
+            26,
+            52
+          ]
+        ],
+        "outletBoxes": [
+          [
+            12,
+            38,
+            14,
+            40
+          ]
+        ],
+        "otherOutlets": 5
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (14, 40) requires 1 opening. The earlier selections opened 12 cells. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (14, 43) opens. Check whether the marked outlet at pixel (14, 40) shows brown. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "16 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (14, 43) opened. All 5 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (14, 40) showed brown."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (14, 40) requires 1 opening. The earlier selections opened 12 cells. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (14, 43) opens. Check whether the marked outlet at pixel (14, 40) shows brown. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (14, 43) opened. All 5 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (14, 40) showed brown. 5 of 6 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 176,
+      "level": 5,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:176:frame:c855cbbcd01d9a4e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:177:frame:949a559c85b5797d",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:176:frame:c855cbbcd01d9a4e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:172:frame:8e9d6812057d0c8c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:173:frame:b5ea82bb8faa2de2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:174:frame:2a47bc211c8f1a9b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:175:frame:aeac5d276a1efe1a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 165409431,
+        "bytes": 391516,
+        "sha256": "7e2307fa605ac2a3ca85f61448428669a7dd6c2239a96af8aa0fd6f299f2fe95"
+      },
+      "choiceFacts": {
+        "point": [
+          24,
+          17
+        ],
+        "sources": [
+          {
+            "point": [
+              24,
+              20
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              48,
+              20
+            ],
+            "color": 11
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              42,
+              44
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 16,
+        "total": 16,
+        "merging": false,
+        "result": 12,
+        "tested": true,
+        "otherChannels": 4,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f",
+          "control": {
+            "box": [
+              26,
+              35,
+              29,
+              38
+            ],
+            "point": [
+              27,
+              36
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "from": 8,
+          "other": 11,
+          "result": 12
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 54,
+              "support": 18
+            }
+          ],
+          "cost": 54,
+          "seedLimit": 1,
+          "support": 18
+        },
+        "selectedBox": [
+          24,
+          17,
+          26,
+          19
+        ],
+        "sourceBoxes": [
+          [
+            24,
+            20,
+            26,
+            22
+          ],
+          [
+            48,
+            20,
+            50,
+            22
+          ]
+        ],
+        "outletBoxes": [
+          [
+            42,
+            44,
+            44,
+            46
+          ]
+        ],
+        "otherOutlets": 5
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (44, 46) requires 16 openings. The earlier selection opened the cell. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (26, 19) opens. The remaining route should require 15 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "11 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (26, 19) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 15 openings. SIC can test the opening of the next cell at pixel (26, 16)."
+      },
+      "draft": {
+        "why": "The planned route should connect the red source at pixel (26, 22) and the yellow source at pixel (50, 22) to the marked outlet at pixel (44, 46). The planned route of the marked outlet at pixel (44, 46) requires 16 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (26, 19) opens. The remaining route should require 15 openings. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (26, 19) opened. All 5 other outlets kept the same color with the largest count of the pixels. The remaining route requires 15 openings. SIC can test the opening of the next cell at pixel (26, 16)."
+      }
+    },
+    {
+      "action": 192,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:192:frame:844bd3676c887661",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:193:frame:49a8bacfbe7e64a9",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:192:frame:844bd3676c887661",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:0347d74e76aebd25",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:34dd6e03b3d6da5a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:169:frame:6dae67d0f81f83a3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:170:frame:2f55a75b6c9b3186",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 171962374,
+        "bytes": 474686,
+        "sha256": "29a5ca79f3a85e7c267ba4fbe6764877d2cc40baba1ec0265d1cb7ee5076de77"
+      },
+      "choiceFacts": {
+        "point": [
+          30,
+          11
+        ],
+        "sources": [
+          {
+            "point": [
+              33,
+              11
+            ],
+            "color": 11
+          },
+          {
+            "point": [
+              15,
+              17
+            ],
+            "color": 8
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              9,
+              17
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 5,
+        "total": 5,
+        "merging": false,
+        "result": 12,
+        "tested": false,
+        "otherChannels": 5,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f",
+          "control": {
+            "box": [
+              26,
+              35,
+              29,
+              38
+            ],
+            "point": [
+              27,
+              36
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "from": 8,
+          "other": 11,
+          "result": 12
+        },
+        "selection": {
+          "cost": 49,
+          "support": 28,
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "seedLimit": 1
+        },
+        "selectedBox": [
+          30,
+          11,
+          32,
+          13
+        ],
+        "sourceBoxes": [
+          [
+            33,
+            11,
+            35,
+            13
+          ],
+          [
+            15,
+            17,
+            17,
+            19
+          ]
+        ],
+        "outletBoxes": [
+          [
+            9,
+            17,
+            11,
+            19
+          ]
+        ],
+        "otherOutlets": 6
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (11, 19) requires 5 openings. The click tests the opening of the selected cell at pixel (32, 13). The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (32, 13) opens. The remaining route should require 4 openings. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "20 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (32, 13) opened. All 6 other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (26, 13)."
+      },
+      "draft": {
+        "why": "The planned route should connect the yellow source at pixel (35, 13) and the red source at pixel (17, 19) to the marked outlet at pixel (11, 19). The planned route of the marked outlet at pixel (11, 19) requires 5 openings. The click tests the opening of the selected cell at pixel (32, 13). The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (32, 13) opens. The remaining route should require 4 openings. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (32, 13) opened. All 6 other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (26, 13)."
+      }
+    },
+    {
+      "action": 196,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:e53f26bedfe45a08",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:197:frame:b98ae672bc3ab273",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:e53f26bedfe45a08",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:170:frame:2f55a75b6c9b3186",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:193:frame:49a8bacfbe7e64a9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:194:frame:139b2ff00be2587f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:c1035c088cca86ce",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 173719337,
+        "bytes": 458179,
+        "sha256": "97496aec8800776875643c2cb5e9eca502fef2f4d26f38d0df3b8c68a4c2099e"
+      },
+      "choiceFacts": {
+        "point": [
+          12,
+          17
+        ],
+        "sources": [
+          {
+            "point": [
+              33,
+              11
+            ],
+            "color": 11
+          },
+          {
+            "point": [
+              15,
+              17
+            ],
+            "color": 8
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              9,
+              17
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 5,
+        "merging": false,
+        "result": 12,
+        "tested": true,
+        "otherChannels": 5,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:15779aabef1e464f",
+          "control": {
+            "box": [
+              26,
+              35,
+              29,
+              38
+            ],
+            "point": [
+              27,
+              36
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:cb51ded85fc07f29",
+          "from": 8,
+          "other": 11,
+          "result": 12
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "cost": 49,
+          "seedLimit": 1,
+          "support": 28
+        },
+        "selectedBox": [
+          12,
+          17,
+          14,
+          19
+        ],
+        "sourceBoxes": [
+          [
+            33,
+            11,
+            35,
+            13
+          ],
+          [
+            15,
+            17,
+            17,
+            19
+          ]
+        ],
+        "outletBoxes": [
+          [
+            9,
+            17,
+            11,
+            19
+          ]
+        ],
+        "otherOutlets": 6
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (11, 19) requires 1 opening. The earlier selections opened 4 cells. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (14, 19) opens. Check whether the marked outlet at pixel (11, 19) shows orange. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "16 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (14, 19) opened. All 6 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (11, 19) showed orange."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (11, 19) requires 1 opening. The earlier selections opened 4 cells. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (14, 19) opens. Check whether the marked outlet at pixel (11, 19) shows orange. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (14, 19) opened. All 6 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (11, 19) showed orange. 1 of 7 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 197,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:197:frame:b98ae672bc3ab273",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:198:frame:22475e24ae5a036a",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:197:frame:b98ae672bc3ab273",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:193:frame:49a8bacfbe7e64a9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:194:frame:139b2ff00be2587f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:c1035c088cca86ce",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:e53f26bedfe45a08"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 174177516,
+        "bytes": 404183,
+        "sha256": "e86f9a5f365cd46b7f6e5c33b21b98b4d3aadf6332a69189d3edff1b7b34068b"
+      },
+      "choiceFacts": {
+        "point": [
+          39,
+          44
+        ],
+        "sources": [
+          {
+            "point": [
+              39,
+              47
+            ],
+            "color": 6
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              15,
+              23
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 9,
+        "total": 9,
+        "merging": false,
+        "result": 6,
+        "tested": true,
+        "otherChannels": 5,
+        "selection": {
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "cost": 49,
+          "seedLimit": 1,
+          "support": 28
+        },
+        "selectedBox": [
+          39,
+          44,
+          41,
+          46
+        ],
+        "sourceBoxes": [
+          [
+            39,
+            47,
+            41,
+            49
+          ]
+        ],
+        "outletBoxes": [
+          [
+            15,
+            23,
+            17,
+            25
+          ]
+        ],
+        "otherOutlets": 6
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (17, 25) requires 9 openings. The earlier selection opened the cell. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (41, 46) opens. The remaining route should require 8 openings. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "20 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (41, 46) opened. All 6 other outlets kept the same color with the largest count of the pixels. The remaining route requires 8 openings. SIC can test the opening of the next cell at pixel (38, 43)."
+      },
+      "draft": {
+        "why": "The planned route should connect the magenta source at pixel (41, 49) to the marked outlet at pixel (17, 25). The planned route of the marked outlet at pixel (17, 25) requires 9 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (41, 46) opens. The remaining route should require 8 openings. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (41, 46) opened. All 6 other outlets kept the same color with the largest count of the pixels. The remaining route requires 8 openings. SIC can test the opening of the next cell at pixel (38, 43)."
+      }
+    },
+    {
+      "action": 205,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:205:frame:5eaa23111399b178",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:206:frame:6cacbda387bce5b9",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:205:frame:5eaa23111399b178",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:201:frame:a3f1e1bdff9afa6a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:202:frame:1acc8af2981feab7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:203:frame:3975d223c823f8ab",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:204:frame:27672b85cbd1e4ba"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 177366645,
+        "bytes": 401249,
+        "sha256": "2aa62605e4bc383539d2d65761c05043418c0d1c235c92db82921e49a0bbaa71"
+      },
+      "choiceFacts": {
+        "point": [
+          15,
+          26
+        ],
+        "sources": [
+          {
+            "point": [
+              39,
+              47
+            ],
+            "color": 6
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              15,
+              23
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 9,
+        "merging": false,
+        "result": 6,
+        "tested": true,
+        "otherChannels": 5,
+        "selection": {
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "cost": 49,
+          "seedLimit": 1,
+          "support": 28
+        },
+        "selectedBox": [
+          15,
+          26,
+          17,
+          28
+        ],
+        "sourceBoxes": [
+          [
+            39,
+            47,
+            41,
+            49
+          ]
+        ],
+        "outletBoxes": [
+          [
+            15,
+            23,
+            17,
+            25
+          ]
+        ],
+        "otherOutlets": 6
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (17, 25) requires 1 opening. The earlier selections opened 8 cells. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (17, 28) opens. Check whether the marked outlet at pixel (17, 25) shows magenta. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "16 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (17, 28) opened. All 6 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (17, 25) showed magenta."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (17, 25) requires 1 opening. The earlier selections opened 8 cells. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (17, 28) opens. Check whether the marked outlet at pixel (17, 25) shows magenta. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (17, 28) opened. All 6 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (17, 25) showed magenta. 2 of 7 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 206,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:206:frame:6cacbda387bce5b9",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:207:frame:b3283bb7cfa1f032",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:206:frame:6cacbda387bce5b9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:202:frame:1acc8af2981feab7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:203:frame:3975d223c823f8ab",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:204:frame:27672b85cbd1e4ba",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:205:frame:5eaa23111399b178",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 177767894,
+        "bytes": 396060,
+        "sha256": "80db0655565cb42a39c13644af505a592c2d16e7329c4f6888c0b48b21a931c0"
+      },
+      "choiceFacts": {
+        "point": [
+          42,
+          11
+        ],
+        "sources": [
+          {
+            "point": [
+              39,
+              11
+            ],
+            "color": 14
+          },
+          {
+            "point": [
+              51,
+              29
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              33,
+              23
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 10,
+        "total": 10,
+        "merging": false,
+        "result": 10,
+        "tested": true,
+        "otherChannels": 5,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388",
+          "control": {
+            "box": [
+              26,
+              51,
+              29,
+              54
+            ],
+            "point": [
+              28,
+              53
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "from": 9,
+          "other": 14,
+          "result": 10
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "cost": 49,
+          "seedLimit": 1,
+          "support": 28
+        },
+        "selectedBox": [
+          42,
+          11,
+          44,
+          13
+        ],
+        "sourceBoxes": [
+          [
+            39,
+            11,
+            41,
+            13
+          ],
+          [
+            51,
+            29,
+            53,
+            31
+          ]
+        ],
+        "outletBoxes": [
+          [
+            33,
+            23,
+            35,
+            25
+          ]
+        ],
+        "otherOutlets": 6
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (35, 25) requires 10 openings. The earlier selection opened the cell. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (44, 13) opens. The remaining route should require 9 openings. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "11 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (44, 13) opened. All 6 other outlets kept the same color with the largest count of the pixels. The remaining route requires 9 openings. SIC can test the opening of the next cell at pixel (47, 13)."
+      },
+      "draft": {
+        "why": "The planned route should connect the light gray source at pixel (41, 13) and the cyan source at pixel (53, 31) to the marked outlet at pixel (35, 25). The planned route of the marked outlet at pixel (35, 25) requires 10 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (44, 13) opens. The remaining route should require 9 openings. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (44, 13) opened. All 6 other outlets kept the same color with the largest count of the pixels. The remaining route requires 9 openings. SIC can test the opening of the next cell at pixel (47, 13)."
+      }
+    },
+    {
+      "action": 215,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:215:frame:917f5cc8b9d80707",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:216:frame:5709d1ef21e735a6",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:215:frame:917f5cc8b9d80707",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:211:frame:c8af5b75720e4847",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:212:frame:923fb7126114e4c0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:213:frame:a1384c78f634a3cd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:214:frame:04960b8beac3033e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 181513070,
+        "bytes": 407435,
+        "sha256": "f109dfbbe5aba3ad12f585c4239034ee35bd4dda73587d4e088b7acb2e3dec80"
+      },
+      "choiceFacts": {
+        "point": [
+          33,
+          20
+        ],
+        "sources": [
+          {
+            "point": [
+              39,
+              11
+            ],
+            "color": 14
+          },
+          {
+            "point": [
+              51,
+              29
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              33,
+              23
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 10,
+        "merging": false,
+        "result": 10,
+        "tested": true,
+        "otherChannels": 5,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:131:frame:debc32bc76f46388",
+          "control": {
+            "box": [
+              26,
+              51,
+              29,
+              54
+            ],
+            "point": [
+              28,
+              53
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:132:frame:1b7c000ac8785e88",
+          "from": 9,
+          "other": 14,
+          "result": 10
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "cost": 49,
+          "seedLimit": 1,
+          "support": 28
+        },
+        "selectedBox": [
+          33,
+          20,
+          35,
+          22
+        ],
+        "sourceBoxes": [
+          [
+            39,
+            11,
+            41,
+            13
+          ],
+          [
+            51,
+            29,
+            53,
+            31
+          ]
+        ],
+        "outletBoxes": [
+          [
+            33,
+            23,
+            35,
+            25
+          ]
+        ],
+        "otherOutlets": 6
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (35, 25) requires 1 opening. The earlier selections opened 9 cells. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (35, 22) opens. Check whether the marked outlet at pixel (35, 25) shows cyan. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "16 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (35, 22) opened. All 6 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (35, 25) showed cyan."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (35, 25) requires 1 opening. The earlier selections opened 9 cells. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (35, 22) opens. Check whether the marked outlet at pixel (35, 25) shows cyan. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (35, 22) opened. All 6 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (35, 25) showed cyan. 3 of 7 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 225,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:225:frame:1b870258074adf70",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:226:frame:4c4410bd90bac718",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:225:frame:1b870258074adf70",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:221:frame:45beed76a10539d1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:222:frame:5f93d382d4258981",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:223:frame:6c5add7107880c75",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:224:frame:2df8a2a90e86784b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 185554565,
+        "bytes": 407573,
+        "sha256": "e6cd243187e2555e046b3c51beb023d86870b8fdf5581b4127e59b708b0a2be6"
+      },
+      "choiceFacts": {
+        "point": [
+          48,
+          35
+        ],
+        "sources": [
+          {
+            "point": [
+              33,
+              29
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              33,
+              35
+            ],
+            "color": 9
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              21,
+              29
+            ],
+            "color": 5
+          },
+          {
+            "point": [
+              51,
+              35
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 10,
+        "merging": false,
+        "result": 15,
+        "tested": true,
+        "otherChannels": 5,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:15a7b1d0cdbf529b",
+          "control": {
+            "box": [
+              46,
+              19,
+              49,
+              22
+            ],
+            "point": [
+              48,
+              21
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:5a715d819495c2a6",
+          "from": 8,
+          "other": 9,
+          "result": 15
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "cost": 49,
+          "seedLimit": 1,
+          "support": 28
+        },
+        "selectedBox": [
+          48,
+          35,
+          50,
+          37
+        ],
+        "sourceBoxes": [
+          [
+            33,
+            29,
+            35,
+            31
+          ],
+          [
+            33,
+            35,
+            35,
+            37
+          ]
+        ],
+        "outletBoxes": [
+          [
+            21,
+            29,
+            23,
+            31
+          ],
+          [
+            51,
+            35,
+            53,
+            37
+          ]
+        ],
+        "otherOutlets": 5
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (23, 31) and the marked outlet at pixel (53, 37) requires 1 opening. The earlier selections opened 9 cells. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (50, 37) opens. Check whether the marked outlet at pixel (23, 31) and the marked outlet at pixel (53, 37) show purple. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "16 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (50, 37) opened. All 5 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (23, 31) showed purple. The marked outlet at pixel (53, 37) showed purple."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (23, 31) and the marked outlet at pixel (53, 37) requires 1 opening. The earlier selections opened 9 cells. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (50, 37) opens. Check whether the marked outlet at pixel (23, 31) and the marked outlet at pixel (53, 37) show purple. Check whether 5 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (50, 37) opened. All 5 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (23, 31) showed purple. The marked outlet at pixel (53, 37) showed purple. 5 of 7 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 226,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:226:frame:4c4410bd90bac718",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:227:frame:8fbfa82c87667e5e",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:226:frame:4c4410bd90bac718",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:222:frame:5f93d382d4258981",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:223:frame:6c5add7107880c75",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:224:frame:2df8a2a90e86784b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:225:frame:1b870258074adf70",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:34dd6e03b3d6da5a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:0347d74e76aebd25"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 185962138,
+        "bytes": 413956,
+        "sha256": "7de9e927966cc3764b1baacca532d2b1f8ce81000649c206aba026ae5fc79a0e"
+      },
+      "choiceFacts": {
+        "point": [
+          9,
+          50
+        ],
+        "sources": [
+          {
+            "point": [
+              9,
+              53
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              9,
+              23
+            ],
+            "color": 0
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              27,
+              47
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 10,
+        "total": 10,
+        "merging": false,
+        "result": 7,
+        "tested": true,
+        "otherChannels": 5,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:0347d74e76aebd25",
+          "control": {
+            "box": [
+              18,
+              43,
+              21,
+              46
+            ],
+            "point": [
+              20,
+              45
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:34dd6e03b3d6da5a",
+          "from": 8,
+          "other": 0,
+          "result": 7
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "cost": 49,
+          "seedLimit": 1,
+          "support": 28
+        },
+        "selectedBox": [
+          9,
+          50,
+          11,
+          52
+        ],
+        "sourceBoxes": [
+          [
+            9,
+            53,
+            11,
+            55
+          ],
+          [
+            9,
+            23,
+            11,
+            25
+          ]
+        ],
+        "outletBoxes": [
+          [
+            27,
+            47,
+            29,
+            49
+          ]
+        ],
+        "otherOutlets": 6
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (29, 49) requires 10 openings. The earlier selection opened the cell. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (11, 52) opens. The remaining route should require 9 openings. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "20 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (11, 52) opened. All 6 other outlets kept the same color with the largest count of the pixels. The remaining route requires 9 openings. SIC can test the opening of the next cell at pixel (11, 46)."
+      },
+      "draft": {
+        "why": "The planned route should connect the red source at pixel (11, 55) and the white source at pixel (11, 25) to the marked outlet at pixel (29, 49). The planned route of the marked outlet at pixel (29, 49) requires 10 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (11, 52) opens. The remaining route should require 9 openings. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (11, 52) opened. All 6 other outlets kept the same color with the largest count of the pixels. The remaining route requires 9 openings. SIC can test the opening of the next cell at pixel (11, 46)."
+      }
+    },
+    {
+      "action": 235,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:235:frame:ec4ee5bad43f30ec",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:236:frame:8fa52a9bdb8edc82",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:235:frame:ec4ee5bad43f30ec",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:231:frame:6241e0a03568a784",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:232:frame:1a74e880bd2f3af5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:233:frame:41a709bf14eee34e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:234:frame:43930860905fd14f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:34dd6e03b3d6da5a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:0347d74e76aebd25"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 189770463,
+        "bytes": 412537,
+        "sha256": "21546bfd47b7dba246bd198ba57723c2fc034934f89852679aae597d8096b830"
+      },
+      "choiceFacts": {
+        "point": [
+          24,
+          47
+        ],
+        "sources": [
+          {
+            "point": [
+              9,
+              53
+            ],
+            "color": 8
+          },
+          {
+            "point": [
+              9,
+              23
+            ],
+            "color": 0
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              27,
+              47
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 1,
+        "total": 10,
+        "merging": false,
+        "result": 7,
+        "tested": true,
+        "otherChannels": 5,
+        "recipe": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:97:frame:0347d74e76aebd25",
+          "control": {
+            "box": [
+              18,
+              43,
+              21,
+              46
+            ],
+            "point": [
+              20,
+              45
+            ]
+          },
+          "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:98:frame:34dd6e03b3d6da5a",
+          "from": 8,
+          "other": 0,
+          "result": 7
+        },
+        "selection": {
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "cost": 49,
+          "seedLimit": 1,
+          "support": 28
+        },
+        "selectedBox": [
+          24,
+          47,
+          26,
+          49
+        ],
+        "sourceBoxes": [
+          [
+            9,
+            53,
+            11,
+            55
+          ],
+          [
+            9,
+            23,
+            11,
+            25
+          ]
+        ],
+        "outletBoxes": [
+          [
+            27,
+            47,
+            29,
+            49
+          ]
+        ],
+        "otherOutlets": 6
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (29, 49) requires 1 opening. The earlier selections opened 9 cells. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (26, 49) opens. Check whether the marked outlet at pixel (29, 49) shows pink. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "16 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (26, 49) opened. All 6 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (29, 49) showed pink."
+      },
+      "draft": {
+        "why": "The planned route of the marked outlet at pixel (29, 49) requires 1 opening. The earlier selections opened 9 cells. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (26, 49) opens. Check whether the marked outlet at pixel (29, 49) shows pink. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (26, 49) opened. All 6 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (29, 49) showed pink. 6 of 7 marked outlets showed the planned colors. SIC can test the next connection."
+      }
+    },
+    {
+      "action": 236,
+      "level": 6,
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:236:frame:8fa52a9bdb8edc82",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:237:frame:aa2779462bcb4142",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:236:frame:8fa52a9bdb8edc82",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:232:frame:1a74e880bd2f3af5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:233:frame:41a709bf14eee34e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:234:frame:43930860905fd14f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:235:frame:ec4ee5bad43f30ec"
+        ],
+        "file": "lot5-artifacts/series-6.jsonl.audit.jsonl",
+        "offset": 190183000,
+        "bytes": 400117,
+        "sha256": "7ff04d13bf2d31fe41b520abe13162c4ecaa03d316a073a8d3e3e2db83bdd4c3"
+      },
+      "choiceFacts": {
+        "point": [
+          33,
+          50
+        ],
+        "sources": [
+          {
+            "point": [
+              33,
+              47
+            ],
+            "color": 11
+          }
+        ],
+        "outlets": [
+          {
+            "point": [
+              45,
+              47
+            ],
+            "color": 5
+          }
+        ],
+        "remaining": 5,
+        "total": 5,
+        "merging": false,
+        "result": 11,
+        "tested": true,
+        "otherChannels": 5,
+        "selection": {
+          "compared": [
+            {
+              "cost": 49,
+              "support": 28
+            }
+          ],
+          "cost": 49,
+          "seedLimit": 1,
+          "support": 28
+        },
+        "selectedBox": [
+          33,
+          50,
+          35,
+          52
+        ],
+        "sourceBoxes": [
+          [
+            33,
+            47,
+            35,
+            49
+          ]
+        ],
+        "outletBoxes": [
+          [
+            45,
+            47,
+            47,
+            49
+          ]
+        ],
+        "otherOutlets": 6
+      },
+      "old": {
+        "why": "The planned route of the marked outlet at pixel (47, 49) requires 5 openings. The earlier selection opened the cell. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (35, 52) opens. The remaining route should require 4 openings. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "observed": "11 pixels changed.",
+        "proposedObserved": "The selected cell at pixel (35, 52) opened. All 6 other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (35, 55)."
+      },
+      "draft": {
+        "why": "The planned route should connect the yellow source at pixel (35, 49) to the marked outlet at pixel (47, 49). The planned route of the marked outlet at pixel (47, 49) requires 5 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+        "check": "Check whether the selected cell at pixel (35, 52) opens. The remaining route should require 4 openings. Check whether 6 other outlets keep the same color with the largest count of the pixels.",
+        "proposedObserved": "The selected cell at pixel (35, 52) opened. All 6 other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (35, 55)."
+      }
+    }
+  ]
+}
