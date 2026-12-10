@@ -1,6 +1,29 @@
 # SIC — clarté du lot 1
 
-[Campagne 3](campaign-3/REPRISE.md)
+## 10 décembre 2026 · Troisième campagne
+
+[Bilan des notes](campaign-3/BILAN-21.md) · [Exemples anglais](campaign-3/EXEMPLES.md) · [Contrôles](campaign-3/CONTROLES.md) · [Reprise](campaign-3/REPRISE.md) · [Intégration](../sic-clarity-integration/lot-1-campaign-3.md)
+
+**9 295 blancs sur 11 661, soit 79,7 %.** Le nombre de triplets entièrement blancs passe de 476 à 2 150 et la moyenne provisoire de 3,47 à 4,01/5. Quinze jeux atteignent 4/5. La prochaine action est de revoir la perte de suivi à REGN A91–93 et les correspondances ambiguës entre plusieurs silhouettes.
+
+Le code de composition, les 21 comparaisons et les admissions sont scellés sur `ef61a589`. Le [premier contrôle](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48656647822) valide les sept séries dans Chromium et la continuité, mais révèle une empreinte de grammaire périmée. `e138d37c` rapproche les quatre catalogues à l’identique après inversion de l’empreinte. Le [second contrôle](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48658462259) porte sur le code corrigé. Les catalogues communs préservent 1 143 correspondances et 217 revalidations. Les 3 939 admissions de la deuxième campagne sont toutes conservées.
+
+La branche du lot intégrait déjà `main` `1e48ce6c` via `80644ee0`. La synchronisation finale depuis main confirme cette ascendance. Aucun commit dans main et aucune publication. Les résultats ci-dessous portent sur la lecture consolidée avec les correctifs transversaux, y compris ceux apportés après le premier examen de chaque série.
+
+| Série | Jeux | Étape | + Why | + Check | + Observed | Gains | Refus | Orange |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | DC22, REGN | cdca5560 | 606 | 578 | 376 | 1560 | 70 | 644 |
+| 2 | SS03, SS04, G50T | 61d6cd9d | 619 | 749 | 695 | 2063 | 143 | 821 |
+| 3 | ISOS, FUIT, KEYD | 41bb2fe5 | 353 | 141 | 0 | 494 | 4 | 120 |
+| 4 | GIGO, EVAS, SB26 | 6348bbed | 256 | 137 | 0 | 393 | 0 | 157 |
+| 5 | TU93, FITE, SWCH | 7ef45f16 | 333 | 128 | 0 | 461 | 14 | 404 |
+| 6 | GORI, CD82, THER | 86515c39 | 88 | 35 | 73 | 196 | 0 | 91 |
+| 7 | HOLE, ETAG, KLOT, SP80 | ef61a589 | 108 | 52 | 29 | 189 | 1 | 129 |
+| **Total** | 21 jeux | `ef61a589` | **2 363** | **1 820** | **1 173** | **5 356** | **232** | **2 366** |
+
+<details>
+<summary>Étapes de développement et réserves intermédiaires</summary>
+
 
 ### Série 1 · première passe
 
@@ -29,6 +52,8 @@ Source précédente `7ef45f16`. GORI relie le point mesuré au second essai. Pou
 ### Série 7 · scellement des 21 lectures
 
 Mesures `86515c39`. HOLE distingue la sélection et le recoloriage. ETAG compare les ouvertures disponibles. KLOT A55 et A68 utilisent la forme quand deux couleurs ont le même nom anglais. SP80 sépare la prévision de l’essai du flux. Recomposition hors moteur sur les reçus L1, 5 356 gains et 232 réserves parmi les formulations nouvelles. Résultat local : 9 295 blancs et 2 150 triplets, 48 tests ciblés. Vérifier les huit contrôles GitHub de cette source puis comparer la branche à main.
+
+</details>
 
 ## 10 décembre · Fin de la deuxième campagne · Lot 1 synchronisé
 
