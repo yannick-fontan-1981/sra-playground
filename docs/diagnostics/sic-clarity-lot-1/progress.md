@@ -6,6 +6,10 @@
 
 Contrôles et marqueurs `bc5abc3b`. Résumé et reset `68bb3633` (A129–132 relues dans Chromium sur les données de campagne 2). Les essais de panneau et l’appui à distance ont 503 Why et 535 Check proposés pour DC22 après comparaison. Les 5 tests de déplacement à distance et les 3 tests de comparaison passent. Vérifier les retours, les exclusions et les sceaux sur les 21 sessions avant de compter ces gains.
 
+### Série 2 · appuis et effets simultanés
+
+DC22 `cdca5560`. Comparer les empreintes avant et après pour éviter de transformer une perte de suivi en transfert (REGN A92). Distinguer contact, poids maintenu, retrait, ouverture et fermeture. SS03 A48 conserve le Why antérieur si le lien vers le futur contrôle manque. SS04 A129–132 exige le résumé ordinaire en plus des deux lectures. G50T distingue déplacement attendu, autres pièces enregistrées et fenêtre de passage. Les cinq tests de retour et les cinq tests de pression, de prévision et de rattachement passent. Prochaine étape : figer les plages revues et les exclusions par canal.
+
 ## 10 décembre · Fin de la deuxième campagne · Lot 1 synchronisé
 
 [Résultats des 21 jeux](campaign-2/BILAN-21.md) · [Exemples anglais](campaign-2/EXEMPLES.md) · [Mesures et limites](campaign-2/CONTROLES.md) · [Passage à l’intégration commune](../sic-clarity-integration/lot-1-campaign-2.md)

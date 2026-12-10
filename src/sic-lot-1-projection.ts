@@ -1,0 +1,24 @@
+type Field = 'reason'|'expectation'|'result';
+type Column = { id:string; candidate:string|null; verdict:string; reviewNotes:string };
+type Entry = { sequence:number; fields:Record<Field,Column> };
+type Session = { code:string; sourceSha:string; actions:readonly Entry[]; artifacts:Readonly<Record<string,string>> };
+export type ReadingPatch = {
+  schema:'sic.field-comparison.v3'; code:string; sourceSha:string;
+  viewerSha256:string; proofSha256:string; notes:string[];
+  fields:[number,Field,string,string,number][];
+};
+export function applyReading<T extends Session>(session:T, patch:ReadingPatch, viewerDigest:string):T {
+  if(patch.schema!=='sic.field-comparison.v3' || patch.sourceSha!==session.sourceSha || patch.code!==session.code
+    || !/^[a-f0-9]{64}$/.test(viewerDigest) || patch.viewerSha256!==viewerDigest)
+    throw Error('The comparison is not for this exact session.');
+  const seen=new Set<string>();
+  const actions=session.actions.map(x=>({...x,fields:{...x.fields}}));
+  for(const [number,field,id,text,note] of patch.fields) {
+    const action=actions[number-1], previous=action?.fields[field], reviewNotes=patch.notes[note];
+    if(!action || action.sequence!==number || !previous || previous.id!==id || previous.verdict==='approved'
+      || !text.trim() || !reviewNotes || seen.has(id)) throw Error('An exact field cannot be matched.');
+    seen.add(id);
+    action.fields[field]={...previous,candidate:text,verdict:'approved',reviewNotes};
+  }
+  return {...session,actions,artifacts:{...session.artifacts,'Reviewed changes':'third/'+session.code+'.json.gz'}};
+}
