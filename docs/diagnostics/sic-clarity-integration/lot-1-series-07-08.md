@@ -23,9 +23,9 @@ Le [bilan des 21 jeux](../sic-clarity-lot-1/BILAN-21.md) et les [empreintes par 
 | Référence | Contrôle à conserver à l’intégration |
 | --- | --- |
 | [SP80](../sic-clarity-lot-1/reviews-9cd99f85/SP80-review-9cd99f85.md) | Séparer la translation du masque et la propagation du flux. Relire [les propositions de retour](lot-1-observed/README.md) sur la source d’intégration. |
-| [SS03](../sic-clarity-lot-1/reviews-9cd99f85/SS03-review-9cd99f85.md) | Décrire l’occupation, la libération et les changements de passage à partir de la dernière image de chaque retour. À A483 garder deux déplacements distincts. |
-| [SS04](../sic-clarity-lot-1/reviews-9cd99f85/SS04-review-9cd99f85.md) | Distinguer une perte officielle d’une réussite. Ne lier le contrôle au nouvel appui qu’après le retour d’A364. |
-| [SWCH](../sic-clarity-lot-1/reviews-7deb0a6a/SWCH-review-7deb0a6a.md) | Une différence de trois pixels est compatible avec un déplacement ou une immobilité. Comparer les masques sur la case quittée et la case visée. Ne pas attribuer à A160 la découverte d’A168. |
+| [SS03](../sic-clarity-lot-1/reviews-9cd99f85/SS03-review-9cd99f85.md) | Décrire l’occupation, la libération et les changements de passage à partir de la dernière image de chaque retour. À A483 garder [deux déplacements distincts](lot-1-observed/SS03.md). |
+| [SS04](../sic-clarity-lot-1/reviews-9cd99f85/SS04-review-9cd99f85.md) | Distinguer [une perte officielle et une arrivée](lot-1-observed/SS04.md). Ne lier le contrôle au nouvel appui qu’après le retour d’A364. |
+| [SWCH](../sic-clarity-lot-1/reviews-7deb0a6a/SWCH-review-7deb0a6a.md) | Une différence de trois pixels est compatible avec un déplacement ou une immobilité. Comparer [les masques sur la case quittée et la case visée](lot-1-observed/SWCH.md). Ne pas attribuer à A160 la découverte d’A168. |
 | [THER](../sic-clarity-lot-1/reviews-7deb0a6a/THER-review-7deb0a6a.md) | Relire indépendamment longueurs et marques. [Lecteur de retour proposé](lot-1-observed/THER.md), avec contre-exemples. |
 | [TU93](../sic-clarity-lot-1/reviews-7deb0a6a/TU93-review-7deb0a6a.md) | Garder la simultanéité et l’incertitude des positions masquées. L’ordre des points est ligne puis colonne en interne et colonne puis ligne dans le texte. [Lecture des 28 retours](lot-1-observed/TU93.md). |
 

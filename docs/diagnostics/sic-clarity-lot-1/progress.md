@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Six mesures de retour expérimentales
+
+Dernière tête vérifiée `5340f416ea7621ed3cf1a1a2021cdd84c8d1fd08`. Le [run 48607643323](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607643323) sur `97cfebc77d867c824c8aaff3389f964d943ea73a` confirme l’archive du viewer, les 21 lignes du bilan, le typage strict et les 27 tests des cinq premiers lecteurs. Le [sixième lecteur](../sic-clarity-integration/lot-1-observed/SS04.md) distingue sur les images de SS04 les trois phases d’A130, l’approche d’A363, le contact à A364 et les contrôles à A438 et A442. TypeScript 5.9.3 et 33 tests passent localement sur l’ensemble. Ces formulations hors moteur ne changent aucun verdict.
+
+Vérifier la [continuité 48601308206](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206) et ses tickets. Confronter les propositions aux textes archivés sur les mêmes actions avant de préparer une reprise sur une source commune. Ne reporter aucune admission automatiquement.
+
 ## 10 décembre · Vérification de l’archive navigateur
 
 Dernière tête vérifiée `97cfebc77d867c824c8aaff3389f964d943ea73a`. Le [rapport Chromium](viewer-f0ab69c0/viewer-check.json) et l’[index des empreintes](viewer-f0ab69c0/artifact-index.json) ont été extraits du [run 48604129231](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48604129231), source `f0ab69c02c49aa1090e1de64f50a50843a40bb27`. L’archive et les 61 captures correspondent à leurs empreintes. Les deux modes concordent sur 4 485 champs et 2 990 images chacun. Les 24 liens renvoient les fichiers attendus. Le panneau secondaire revient à la comparaison pour les cinq essais sur la page du reset. Les deux modes de revue restent complets.

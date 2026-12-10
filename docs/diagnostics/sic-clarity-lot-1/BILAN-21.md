@@ -53,11 +53,13 @@ Le panneau supplémentaire **Resolution Summary** s’ouvre pour 56 des 61 comma
 
 ## Corrections proposées pour Observed
 
-Cinq lecteurs de faits et leurs compositions anglaises ont été éprouvés séparément sur les images des reçus. Pour [SP80](../sic-clarity-integration/lot-1-observed/README.md), 91 propositions distinguent la sélection, le déplacement et le lancement. Les 19 superpositions ambiguës entraînent une abstention. Pour [THER](../sic-clarity-integration/lot-1-observed/THER.md), les 22 éditions permettent de recompter les cellules et les marques. Pour [TU93](../sic-clarity-integration/lot-1-observed/TU93.md), les 28 retours du dernier niveau distinguent arrivée individuelle et positions simultanées. Quatre d’entre eux laissent une position du poursuivant incertaine.
+Six lecteurs de faits et leurs compositions anglaises ont été éprouvés séparément sur les images des reçus. Pour [SP80](../sic-clarity-integration/lot-1-observed/README.md), 91 propositions distinguent la sélection, le déplacement et le lancement. Les 19 superpositions ambiguës entraînent une abstention. Pour [THER](../sic-clarity-integration/lot-1-observed/THER.md), les 22 éditions permettent de recompter les cellules et les marques. Pour [TU93](../sic-clarity-integration/lot-1-observed/TU93.md), les 28 retours du dernier niveau distinguent arrivée individuelle et positions simultanées. Quatre d’entre eux laissent une position du poursuivant incertaine.
 
 Pour [SS03](../sic-clarity-integration/lot-1-observed/SS03.md), le lecteur sépare les pièces déjà en place à l’image 3 d’A343 des passages qui changent à l’image 4. Pour [SWCH](../sic-clarity-integration/lot-1-observed/SWCH.md), il distingue l’avancée en terrain sombre à A160, le refus à A162 et la découverte de la salle à A168.
 
-Les 27 tests sur archives et cas synthétiques vérifient ces lecteurs hors moteur. Leur raccordement à une nouvelle source demandera une capture native et une revue indépendante. Aucun de ces textes ultérieurs ne compte dans les blancs du tableau.
+Pour [SS04](../sic-clarity-integration/lot-1-observed/SS04.md), le retour distingue la perte après Right d’une réussite. Les positions, le changement de motif à distance et les deux contrôles tenus sont mesurés séparément, sans réécrire le reset.
+
+Les 33 tests sur archives et cas synthétiques vérifient ces lecteurs hors moteur. Leur raccordement à une nouvelle source demandera une capture native et une revue indépendante. Aucun de ces textes ultérieurs ne compte dans les blancs du tableau.
 
 ## Reproduire les contrôles hors moteur
 
