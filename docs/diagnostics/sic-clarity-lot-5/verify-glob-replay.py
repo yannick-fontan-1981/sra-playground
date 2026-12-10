@@ -112,6 +112,18 @@ def effect(command, before, after):
     return [command['id'], command.get('data'), len(delta), box, len(after['frames']), after['levelsCompleted']]
 
 
+def bind_last_trial(value, before_ref, prior_sequence):
+    # captureChoiceRationale binds only the just-acquired return, by sequence.
+    # An unrelated reference, raw fact or command must still compare exactly.
+    if value == dict(kind='noun', head='trial', article='the', evidenceActionRef=before_ref):
+        return dict(kind='reference', unit='action', index=prior_sequence)
+    if isinstance(value, list):
+        return [bind_last_trial(x, before_ref, prior_sequence) for x in value]
+    if isinstance(value, dict):
+        return {k: bind_last_trial(v, before_ref, prior_sequence) for k, v in value.items()}
+    return value
+
+
 def read_run(artifact, sha, ref):
     require(artifact.sha == sha and re.fullmatch('[a-f0-9]{40}', sha), 'unexpected native SHA')
     run = unique((x for x, _, _ in artifact.rows('')), 'GLOB run')
@@ -132,7 +144,7 @@ def read_run(artifact, sha, ref):
     no_crop, ambiguous, missing_choice, immediate = [], [], [], []
     trajectory, public = hashlib.sha256(), hashlib.sha256()
     signatures = []
-    journal = []
+    journal, bindings = [], []
     for row, offset, line in artifact.rows('.audit.jsonl'):
         if row['kind'] != 'action':
             require(row['kind'] in ('stop', 'audit-summary'), 'unexpected audit entry')
@@ -171,7 +183,16 @@ def read_run(artifact, sha, ref):
               and pair['observationFacts'] == native.get('observationFacts'), 'raw facts')
         if raw:
             choice = summary['choice']
-            check({k:v for k,v in choice.items() if k != 'capturedAt'} == raw
+            bound = {**raw, 'clause': bind_last_trial(raw['clause'], before_ref, i-1)}
+            if bound != raw:
+                trial = raw['facts']['previousTrial']
+                prior = pairs[i-2]['observationFacts']
+                check(i > 1 and before_ref in ev['cited'] and prior['beforeRef'] in ev['cited']
+                      and trial['afterRef'] == before_ref == prior['afterRef']
+                      and trial['beforeRef'] == prior['beforeRef'] and trial['moves'] == prior['moves'],
+                      'trial binding to the preceding measured move sequence')
+                bindings.append([i-1, i])
+            check({k:v for k,v in choice.items() if k != 'capturedAt'} == bound
                   and choice['capturedAt']['observationRef'] == before_ref
                   and choice['capturedAt']['sequence'] == i-1, 'choice before execution')
         else:
@@ -235,7 +256,7 @@ def read_run(artifact, sha, ref):
     return dict(sourceSha=sha, artifactSha256=artifact.zip_sha, sourceTreeFingerprint=run['sourceTreeFingerprint'],
                 publicSha256=public.hexdigest(), trajectorySha256=trajectory.hexdigest(), afterFrames=frames,
                 matchedProofCrops=N-len(no_crop), missingProofCrops=no_crop, multipleMatchingPositions=ambiguous,
-                citationsAvailableAtDecision=citations, missingChoice=missing_choice, immediateObserved=immediate), signatures
+                trialBindings=bindings, citationsAvailableAtDecision=citations, missingChoice=missing_choice, immediateObserved=immediate), signatures
 
 
 def main():

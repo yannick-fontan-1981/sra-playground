@@ -115,7 +115,22 @@ function originFor(rows: NativeRows, layout: Layout, fills: (number | null)[], t
     }
     return positions.size === 1 && positions.has(target) ? [{ node: i, path }] : [];
   });
-  return { compatible: origins.map(row => row.node), ...(origins.length === 1 ? { path: origins[0]!.path } : {}) };
+  const unique = origins.length === 1 ? origins[0] : undefined;
+  // Keep a branch-specific witness. Equality of two sets of positions alone
+  // cannot distinguish a full cycle from a swap of the two endpoints.
+  const turns = layout.word.slice(1, -1);
+  const loops = unique?.path[0]?.map(landing => {
+    let current = landing;
+    const visits = [landing];
+    for (const symbol of turns) {
+      const next = tables.get(symbol)![current]!;
+      if (next.length !== 1 || next[0] == null) return [];
+      current = next[0];
+      visits.push(current);
+    }
+    return visits;
+  });
+  return { compatible: origins.map(row => row.node), ...(unique && loops ? { path: unique.path, loops } : {}) };
 }
 
 function strokeModels(rows: NativeRows, layout: Layout) {

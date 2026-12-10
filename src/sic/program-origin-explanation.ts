@@ -8,6 +8,7 @@ import { action, check, count, input, noun, pair, reference, relate, sentences, 
 export interface StartComparison {
   readonly compatible: readonly number[];
   readonly path?: readonly (readonly number[])[];
+  readonly loops?: readonly (readonly number[])[];
   readonly stationaryPrefix?: number;
 }
 export interface ProgramTrial {
@@ -73,9 +74,9 @@ function probeReason(f: ProgramOriginFacts): Clause[] {
   }
   why.push(action('contain', { subject: noun('band', { modifier: 'widest', of: noun('node', { article: undefined, modifier: 'intermediate', plural: true }) }),
     object: count('node', probe.width) }));
-  if (tied.length === 2 && same(f.nodes[tied[0]!.node], f.origin) && f.nodes[tied[1]!.node]![0] > f.origin[0]!) {
-    why.push(action('share', { subject: pair(pixel(f.origin), pixel(f.nodes[tied[1]!.node]!)),
-      object: noun('distance', { modifier: 'same' }), origin: noun('center') }));
+  if (tied.length === 2 && probe.centralDistance === .5 && same(f.nodes[tied[0]!.node], f.origin) && f.nodes[tied[1]!.node]![0] > f.origin[0]!) {
+    why.push(action('tie', { subject: pair(pixel(f.origin), pixel(f.nodes[tied[1]!.node]!)),
+      destination: { preposition: 'for', term: noun('position', { modifier: 'central' }) } }));
     why.push(action('select', { subject: such('SIC'), object: noun('node', { modifier: 'leftmost', of: noun('pair') }) }));
   } else {
     if (other !== undefined) why.push(action('exclude', { subject: noun('mark', { article: 'a' }), object: node(f.nodes[other]!) }));
@@ -95,20 +96,22 @@ function compatibleReason(f: ProgramOriginFacts, trial?: ProgramTrial): Clause[]
     const move = trial.moves[0]!, last = trial.moves.at(-1)!;
     const previous = noun('trial', { evidenceActionRef: trial.afterRef });
     if (!same(move.from, move.to) && same(move.to, f.target) && !same(last.to, f.target)) {
-      why.push(relate('but', action('reach', { subject: piece(), object: target(f.target), tense: 'past',
+      why.push(relate('but', action('reach', { subject: piece(), object: noun('target'), tense: 'past',
         destination: { preposition: 'on', term: step(move.instruction) } }),
-        action('show', { subject: step(last.instruction), object: piece(), location: pixel(last.to), tense: 'past' }), 'comma'));
+        action('move', { manner: 'away', tense: 'past' })));
     }
     why.push(action('use', { subject: such('SIC'), object: count('measurement', trial.moves.length, f.instructions), origin: previous,
       purpose: action('identify', { object: noun('origin', { modifier: 'unique', location: pixel(f.origin) }) }) }));
   } else why.push(action('identify', { subject: noun('rule', { modifier: 'retained', plural: true }),
     object: noun('origin', { modifier: 'unique', location: pixel(f.origin) }) }));
-  const middle = f.word.slice(1, -1), cyclic = middle.length && middle.every(s =>
+  const middle = f.word.slice(1, -1), cyclic = middle.length > 1 && middle.every(s => s === middle[0] &&
     f.rules?.[s]?.length === 1 && f.rules[s]![0]![0] === 'cyclic_order');
-  const penultimate = path?.at(-2);
+  const loops = f.comparison?.loops;
   if (path && first?.length === 2 && path.length === f.instructions && cyclic
     && path.every(row => row.every(index => !!f.nodes[index]))
-    && penultimate?.length === first.length && first.every(i => penultimate.includes(i))
+    && loops?.length === first.length && loops.every((visits, i) => visits.length === middle.length + 1
+      && visits[0] === first[i] && visits.at(-1) === first[i] && new Set(visits).size === middle.length
+      && visits.every((node, k) => path[k]?.includes(node)))
     && path.at(-1)?.length === 1 && same(f.nodes[path.at(-1)![0]!], f.target)) {
     why.push(action('have', { subject: step(1), object: count('landing', first.length, undefined, 'possible'),
       destination: { preposition: 'at', term: termList(...first.map(i => pixel(f.nodes[i]!))) } }));
@@ -181,22 +184,28 @@ export function programOriginExplanation(facts: ProgramOriginFacts, evidence: re
     clauses.push(...probeReason(facts));
   } else {
     criterion = 'origin.confirmed_measurement_start';
+    const remaining = facts.comparison?.compatible.length ?? 0;
+    if (unknown < 0 && remaining > 1) clauses.push(action('allow', { subject: noun('rule', { modifier: 'retained', plural: true }),
+      object: count('origin', remaining, undefined, 'possible'), destination: { preposition: 'for', term: destination } }));
     if (unknown >= 0) clauses.push(action('be', { subject: noun('effect', { of: reference('step', unknown + 1) }), state: 'unknown' }));
     if (isolated) clauses.push(action('use', { subject: such('SIC'), object: input(facts.launch),
       purpose: action('test', { object: noun('move', { modifier: 'predicted' }),
         destination: { preposition: 'to', term: destination } }) }));
+    else if (unknown < 0 && remaining > 1) clauses.push(action('use', { subject: such('SIC'), object: input(facts.launch),
+      purpose: action('test', { object: noun('rule', { article: 'these', plural: true }),
+        destination: { preposition: 'on', term: noun('board', { article: 'this' }) } }) }));
     else clauses.push(action('use', { subject: such('SIC'), object: input(facts.launch),
       purpose: action('measure', { object: noun('position', { of: piece() }),
         destination: { preposition: 'after', term: noun('instruction', { article: 'each', modifier: 'highlighted' }) } }) }));
   }
-  if (facts.placed) clauses.push(action('stay', { subject: instructionShapes(facts.instructions), state: 'unchanged' }));
+  if (facts.placed && facts.neighbor) clauses.push(action('stay', { subject: instructionShapes(facts.instructions), state: 'unchanged' }));
   const follow = action('follow', { object: piece(), origin: pixel(facts.origin) });
   const arrival = check(action('reach', { subject: piece(), object: destination,
     destination: { preposition: 'on', term: reference('step', facts.instructions) } }));
   const landings = facts.comparison?.path?.[0];
   const firstCheck = landings?.length === 2 && landings.every(i => facts.nodes[i])
-    ? check(relate('or', action('reach', { subject: piece(), object: pixel(facts.nodes[landings[0]!]!), destination: { preposition: 'on', term: reference('step', 1) } }),
-      action('reach', { subject: such('it'), object: pixel(facts.nodes[landings[1]!]!), destination: { preposition: 'on', term: reference('step', 1) } })))
+    ? action('compare', { object: noun('landing', { modifier: 'first' }),
+        destination: { preposition: 'with', term: termList(...landings.map(i => pixel(facts.nodes[i]!))) } })
     : follow;
   const expected = facts.placed
     ? facts.neighbor ? sentences(action('compare', { object: pair(noun('instruction', { modifier: 'highlighted' }), noun('position', { of: piece() })) }),

@@ -1,4 +1,11 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
+## GLOB — premier rejeu et contrôle de la preuve
+
+Source `29f96be971dcd480aff0e9183222455b0c8afd5b`, [run 48573595489](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573595489), artefact `16417917469`. Typage et 38 tests réussis. Les neuf contrôles natifs retrouvent F depuis L1, six niveaux et 79 gestes (4, 2, 4, 2, 19, 48). **Le job s’est terminé en échec** au contrôle supplémentaire. Le vérificateur confondait une différence de sérialisation et une différence de décision. Après vérification de la liaison de la référence au numéro de la dernière action, les [79 couples et les 759 images](glob-29f96be9-comparison.json) concordent hors ligne. Le contrôle impose les mêmes bornes et les mêmes mesures. Il retrouve A2→A3 et A8→A9.
+
+Avant, A3 disait « 1 untested node satisfies all rules. » Le rejeu donne « SIC uses all 12 measurements from action 2 to identify the unique origin at pixel (32, 13). » Il faut encore vérifier chaque boucle séparément et rappeler en A8 pourquoi une nouvelle mesure est utile.
+
+**Prochaine action** — vérifier le rejeu de la correction des boucles depuis L1 et la lecture des trente champs A1–10, puis rapprocher les 14 lecteurs sur les archives. Aucune admission au blanc.
 ## GLOB A1–10 — vérification avant correction
 
 Base distante `c1c976eda146b3fc4b3c3f4b1f26e56594c28038`. Les dix couples du [rejeu 7f8293b2](glob-7f8293b2-review.md) ont été rouverts. Les deux nœuds centraux d’A1 sont à égalité. Le tri stable garde le premier, à gauche. A2 mesure douze positions. A3 n’a qu’un départ admissible, mais deux premiers pas possibles. A7 a deux départs compatibles selon les anciennes règles, donc il faut encore mesurer. A8 ne livre que quatre positions sur cinq.

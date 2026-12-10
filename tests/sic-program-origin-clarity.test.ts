@@ -122,12 +122,12 @@ test('a shared central rank uses band order, a marked peer cannot be reported as
     const f = facts(shift);
     f.probe = { width: 4, centralDistance: .5, candidates: [{ node: 0, rank: .5 }, { node: 1, rank: .5 }] };
     const tie = renderSentence(programOriginExplanation(f, [beforeRef]).clause);
-    assert.match(tie, /same distance.*leftmost node of the pair/);
+    assert.match(tie, /tie for the central position.*leftmost node of the pair/);
     assert.ok(tie.includes('pixel (' + (11 + shift) + ', 6)'));
     f.probe = { ...f.probe, band: [2, 0, 1, 3], marked: [1], candidates: [{ node: 0, rank: .5 }] };
     const one = renderSentence(programOriginExplanation({ ...f, comparison: { compatible: [0, 2] } }, [beforeRef]).clause);
     assert.match(one, /2 possible origins.*mark excludes.*nearest candidate/);
-    assert.doesNotMatch(one, /leftmost|same distance|unknown/);
+    assert.doesNotMatch(one, /leftmost|tie for|unknown/);
   }
 });
 
@@ -138,7 +138,7 @@ test('the measured trial and the two possible next landings are different eviden
     origin: start, attempted: [0], word: ['d', 'r', 'r', 'd'], instructions: 4, probe: undefined,
     rules: { d: [['connected_neighboring_band', 1, 1]], r: [['cyclic_order', 1, 1]] },
     ruleCounts: [{ symbol: 'r', count: 1 }, { symbol: 'd', count: 1 }],
-    comparison: { compatible: [3], path: [[0, 1], [1, 0], [0, 1], [2]] },
+    comparison: { compatible: [3], path: [[0, 1], [1, 0], [0, 1], [2]], loops: [[0,1,0], [1,0,1]] },
     previousTrial: { beforeRef, afterRef, origin: 0, samples: { d: [[0, 2], [2, 1]], r: [[2, 1], [1, 2]] },
       moves: [[0, 2], [2, 1], [1, 2], [2, 1]].map(([a,b], i) => ({ from: f.nodes[a!]!, to: f.nodes[b!]!, instruction: i + 1, frame: i + 1 })) } };
   const draft = programOriginExplanation(choice, [afterRef, beforeRef]);
@@ -155,7 +155,10 @@ test('the measured trial and the two possible next landings are different eviden
   assert.doesNotMatch(renderSentence(programOriginExplanation(revised, [afterRef, beforeRef]).clause), /measurements/);
   const pending = { ...choice, placed: true, previousTrial: undefined, strategy: 'run_from_compatible_origin' };
   const check = renderSentence(programOriginExplanation(pending, [afterRef]).expected!);
-  assert.match(check, /step 1.*or.*step 1.*step 4/);
+  assert.match(check, /first landing.*\(5, 6\).*\(11, 6\).*step 4/);
+  const swappedPaths = { ...choice, comparison: { ...choice.comparison!, loops: [[0,1,1], [1,0,0]] } };
+  const noLoop = renderSentence(programOriginExplanation(swappedPaths, [afterRef, beforeRef]).clause);
+  assert.doesNotMatch(noLoop, /repeated moves|return the piece|Both routes/);
   assert.ok(check.includes('pixel (' + (goal[0] + 1) + ', 6)'));
 });
 
@@ -179,4 +182,12 @@ test('a repeat trial needs a real intermediate frame during the same highlight b
     assert.equal(readProgramOriginReturn({ ...f, viaMark: { ...f.viaMark, ...bad } }, beforeRef, afterRef), undefined);
   }
   assert.equal(readProgramOriginReturn({ ...f, destinationWitness: null }, beforeRef, afterRef), undefined);
+});
+
+test('the next run carries an unresolved comparison, without claiming a new symbol or a known obstacle', () => {
+  const f: ProgramOriginFacts = { ...facts(), strategy: 'measure_fixed_program_trace', probe: undefined, placed: true,
+    ruleCounts: [{symbol:'a',count:1}], comparison: { compatible: [1,2] } };
+  const why = renderSentence(programOriginExplanation(f, [beforeRef]).clause);
+  assert.match(why, /2 possible origins.*uses Space to test these rules on this board/);
+  assert.doesNotMatch(why, /unknown|stop|block|orange|repeat/);
 });
