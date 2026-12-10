@@ -1,10 +1,8 @@
-# SIC · Lot 2 · Campagne 3 en cours
+# SIC · Lot 2 · Campagne 3 · Vérification du registre
 
-[Sources, corrections et contrôles](campaign-3/README.md) · [Référence certifiée](campaign-3/baseline.json)
+Les [avis](campaign-3/admissions.json) et les [sources](campaign-3/sources.json) des 22 jeux sont prêts pour la vérification intégrale du registre et du navigateur. Le point de départ des 6 059 champs est b185feea. Vérifier le dernier run « Campaign 3 registry and Playground » avant de conclure.
 
-La dernière base signée avant la revue des candidats est `b185feea`. Les résultats des essais natifs et les signatures de la troisième campagne doivent rester distincts des deux bilans historiques.
-
-## Historique
+## Point de reprise précédent
 
 # SIC · Lot 2 · Deuxième campagne
 

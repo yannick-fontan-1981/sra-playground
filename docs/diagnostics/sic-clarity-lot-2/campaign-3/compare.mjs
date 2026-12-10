@@ -75,7 +75,7 @@ async function walk(dir,game,source,keep) {
     const prior=new Set(known);
     if(returned)known.add(returned);
     palette=r.publicBefore.palette;
-    const publicPair=hash(JSON.stringify([prev,next,r.publicBefore.palette,r.publicAfter.palette,r.publicBefore.frames,r.publicAfter.frames,receipt.frameCount]));
+    const publicPair=hash(JSON.stringify([prev,next,r.publicBefore.palette,r.publicAfter.palette,r.publicBefore.frames,r.publicAfter.frames,receipt.frameCount,receipt.animation]));
     const row={n,level:r.level,before,after,prev,next,publicPair,command:r.command,criterion:c.criterion,fields:{}};
     for(const field of fields){
       const legacy=field==='reason'?s.rationale:field==='expectation'?s.expected:s.result;
@@ -99,19 +99,36 @@ async function walk(dir,game,source,keep) {
     rows.push(row);
   }
   assert.equal(rows.length,ref.actions);
-  return {rows,prefixes,levels,palette,wallMs:native.wallMs,stats:native.levelStats.map(l=>[l.scoredMs,l.budget.activeTimeMs])};
+  return {rows,prefixes,levels,palette,continuous:hash(JSON.stringify([native.series,native.pathKinds,native.recoveries])),wallMs:native.wallMs,stats:native.levelStats.map(l=>[l.scoredMs,l.budget.activeTimeMs])};
 }
 
 for(const [game,spec] of Object.entries(retained.sources)){
   const oldDir=join(root,spec.source===baseline.replaySource?'v382':'latest');
   const fresh=plan.archives.find(a=>a.games.includes(game));
   if(!decisions && !fresh)continue;
+  if(decisions)assert.ok(fresh,game+' lacks a native replay for this campaign');
   const old=await walk(oldDir,game,spec.source,false);
   const source=fresh?.source??spec.source;
+  const review=decisions?read(new URL('reviews/'+game+'.json',import.meta.url)):null;
+  const signed=new Map();
+  if(review){
+    assert.equal(review.game,game);
+    assert.equal(review.source,source);
+    assert.equal(review.artifact,fresh.artifact);
+    assert.equal(review.run,fresh.run);
+    assert.equal(review.trace,baseline.rows.find(x=>x.game===game).trace);
+    for(const a of review.approvals){
+      const key=[game,a.action,a.field].join('/');
+      assert.equal(selected.get(key),a.signature,key);
+      assert.ok(!signed.has(key),key);
+      signed.set(key,a);
+    }
+  }
   const candidate=await walk(fresh?join(root,'fresh'):oldDir,game,source,true);
   assert.deepEqual(candidate.prefixes,old.prefixes);
+  assert.equal(candidate.continuous,old.continuous,game+' continuous series, gesture types and recoveries');
   const {palette,levels}=candidate,targets=new Set([...spec.targets,...(plan.examine?.[game]??[])]);
-  const total={game,source,fields:{},rebound:0,wallMs:candidate.wallMs,times:candidate.stats,
+  const total={game,source,continuous:candidate.continuous,fields:{},rebound:0,wallMs:candidate.wallMs,times:candidate.stats,
     prefixAndBudgetDigest:hash(JSON.stringify(candidate.prefixes)),
     commandsAndPublicBoards:hash(JSON.stringify(candidate.rows.map(r=>[r.command,r.publicPair])))};
   for(const row of candidate.rows){
@@ -139,6 +156,18 @@ for(const [game,spec] of Object.entries(retained.sources)){
         assert.ok(token&&!preserved,key);
         pick=options.find(x=>x.token===token);
         assert.ok(pick,key+' no longer matches the reviewed certificate and texts');
+        const opinion=signed.get(key);
+        assert.ok(opinion,key);
+        assert.equal(opinion.level,level,key);
+        assert.equal(canonical(opinion.prior),before,key);
+        assert.equal(opinion.criterion,row.criterion,key);
+        assert.deepEqual(opinion.command,row.command,key);
+        assert.equal(opinion.wasWhite,!!was,key);
+        assert.equal(opinion.inherited,legacy??null,key);
+        assert.equal(opinion.previous,was?.text??compared.old[0]??null,key);
+        assert.equal(opinion.current,pick.text,key);
+        if(field==='result')assert.equal(opinion.after,row.next,key);
+        signed.delete(key);
         projected.push({...compared,composed:pick.text,exactFieldDigest:pick.token});
         selected.delete(key);targets.add(n);
       }
@@ -156,7 +185,16 @@ for(const [game,spec] of Object.entries(retained.sources)){
       const stat=total.fields[field]??={before:0,after:0};
       stat.before+=Number(!!was);stat.after+=Number(!!pick);
     }
-    if(decisions && targets.has(n))cases.push({game,level,sequence:n,palette,expected,step});
+    if(decisions){targets.add(n);cases.push({game,level,sequence:n,expected});}
+  }
+  if(review){
+    assert.equal(signed.size,0);
+    assert.equal(total.rebound,review.unchangedText.length);
+    for(const [n,field,oldToken,newToken] of review.unchangedText){
+      assert.equal(original[game][field][n-1],oldToken);
+      assert.equal(registry[game][field][n-1],newToken);
+      assert.notEqual(newToken,oldToken);
+    }
   }
   sources[game]={...spec,source,targets:[...targets].sort((a,b)=>a-b),...(fresh?{artifact:fresh.artifact,run:fresh.run}:{})};
   reports.push(total);
