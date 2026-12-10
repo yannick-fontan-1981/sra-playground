@@ -37,7 +37,19 @@ Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/arti
 
 [81 blancs et 939 orange sur 1 020 champs](reviews-17ead5ea/audit.json). EVAS A86 distingue les 160 images du cycle et les 16 de la traversée. FITE A64 situe les deux rivaux. FUIT reste orange, avec 190 Check absents et 43 Why où le texte confond la prise d’un obstacle et une capture.
 
-**Prochaine action exacte** — Contrôler le run navigateur de la demande `series-04-exact-fields`, comparer les captures aux verdicts et conserver son rapport au SHA de rendu. Aucun rejeu natif.
+Le viewer 04 est demandé sur `49dd3340dac1a24565da13f7fb03a1ed76d7a9c4` ([run 48551957075](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551957075)).
+
+### Série 05 relue sur chaque action
+
+| Note et revue | Why blancs | Check blancs | Observed blancs | Orange |
+| --- | ---: | ---: | ---: | ---: |
+| [G50T · 3,0/5](reviews-1cbf184b/G50T-review-1cbf184b.md) | 7 | 77 | 6 | 813 |
+| [GIGO · 3,0/5](reviews-1cbf184b/GIGO-review-1cbf184b.md) | 7 | 18 | 0 | 185 |
+| [HOLE · 3,6/5](reviews-1cbf184b/HOLE-review-1cbf184b.md) | 64 | 77 | 0 | 93 |
+
+[259 blancs et 1 088 orange sur 1 347 champs](reviews-1cbf184b/audit.json). G50T A301 confond les deux pièces enregistrées qui doivent tenir deux contacts distincts. GIGO A27 perd le lien avec les deux refus de Down. HOLE A43 permet de vérifier la bonne région, mais le Why situe mal le bord coupé.
+
+**Prochaine action exacte** — Contrôler le run navigateur de la demande `series-05-exact-fields`, comparer les captures aux verdicts et conserver son rapport au SHA de rendu. Aucun rejeu natif.
 
 <details>
 <summary>Historique des séries 01 à 05 avant la reprise</summary>
