@@ -11,3 +11,5 @@ Le contrôle natif local a détecté une référence hors portée et un champ ab
 SS02, SKBN et SC25, puis GABA et TICT. Comparer les approches, les retours et les marques avec les mêmes critères. Requalifier A347 seulement si la différence est visible.
 
 WA30, GARE puis GRIL et SERI. Test local des quatre variantes. À confirmer sur les retours natifs, y compris les fragments visibles de GRIL.
+
+LS19, CN04, HPDL et PIPE. Revoir la sortie à A324 et le témoin LS20 au gel. Le prochain groupe porte sur la concision des parcours.

@@ -161,7 +161,8 @@ export function portPairingChoiceRationale(facts: PortPairingChoiceFacts, eviden
       check(action('change', { subject: noun('cell', { article: 'this' }),
         object: noun('shape', { of: piece }) })),
       action('allow', { subject: noun('shape', { modifier: 'different', article: 'a' }),
-        object: noun('pairing', { article: 'a', modifier: 'new', of: noun('connection', { plural: true }) }), tense: 'may' }));
+        object: noun('pairing', { article: 'a', modifier: 'new', of: noun('connection', { plural: true }) }), tense: 'may',
+        destination: { preposition: 'between', term: noun('piece', { plural: true }) } }));
     expected = sentences(action('compare', { object: pair(noun('shape', { of: piece }),
       noun('connection', { plural: true, article: 'its' })) }), check(otherPositions()));
   } else if (facts.strategy === 'reveal_piece_connectors') {

@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, pair, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import { action, relate, check, count, input, noun, pair, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 
 export interface WindowCoverageFacts {
@@ -37,14 +37,20 @@ export function windowCoverageChoice(facts: WindowCoverageFacts, evidence: reado
           purpose: action('produce', { object: value(edit.desired) }) })
         : action('require', { subject: noun('arrangement', { modifier: 'modeled' }), object: noun('filter', {
           ...(edit.desired === null ? { with: noun('color', { modifier: 'all', plural: true }) } : { ink: edit.desired, contrast:'swatch' as const }), of: receiver }) }));
-    clauses.push(action('change', { subject: command, object: setting, origin: value(edit.current),
-      destination: { preposition: 'to', term: value(edit.expected) }, tense: 'should' }));
-    if (edit.remainingAfter !== undefined) clauses.push(edit.remainingAfter === 0
+    const immediate = action('change', { subject: command, object: setting, origin: value(edit.current),
+      destination: { preposition: 'to', term: value(edit.expected) }, tense: 'should' });
+    if (edit.remainingAfter === undefined) clauses.push(immediate);
+    else {
+      const next = edit.remainingAfter === 0
       ? action('reach', { subject: noun('change', { modifier: 'next' }), object: noun('setting', { modifier: 'planned' }), tense: 'should' })
       : action('require', { subject: noun('setting', { modifier: 'planned' }), object: count('change', edit.remainingAfter, undefined, 'remaining'),
         destination: { preposition: 'after', term: command },
         ...(edit.field === 'second_field' && edit.expected !== edit.desired && edit.desired !== null
-          ? { purpose: action('reach', { object: value(edit.desired) }) } : {}) }));
+          ? { purpose: action('reach', { object: value(edit.desired) }) } : {}) });
+      if (edit.field === 'second_field' && edit.desired !== null && edit.expected !== edit.desired && edit.remainingAfter > 0)
+        clauses.push(relate('but', immediate, next, 'comma'));
+      else clauses.push(immediate, next);
+    }
     if (edit.reused) clauses.push(action('support', { subject: noun('return', { modifier: 'earlier' }),
       object: noun('effect', { of: noun('control', { modifier: 'selected' }) }), tense: 'past' }));
     checks.push(check(action('change', { subject: setting, origin: value(edit.current), destination: { preposition: 'to', term: value(edit.expected) } })));

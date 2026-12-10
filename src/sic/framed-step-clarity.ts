@@ -1,11 +1,12 @@
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { measureCoupledPairs } from '../logos-engine/v6-coupled-pair-observation.ts';
+import { readFogDisplay, type FogGlyphRoute } from './fog-glyph-route.ts';
 import type { FramedChoiceFacts } from './choice-route-rationales.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { CycleGauge } from './inset-cycle-route.ts';
 import type { FramedReserve, ManagedRouteBudget } from './managed-framed-access.ts';
-import { action, check, count, input, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
 
 type Step = {
   step?: NativePoint; to?: NativePoint; landing?: NativePoint; walk?: {step: NativePoint}[];
@@ -32,6 +33,7 @@ const reserve = noun('reserve');
 const piece = noun('piece');
 const motif = noun('motif', { modifier: 'displayed' });
 const route = noun('route', { modifier: 'planned' });
+const path = noun('route');
 const to = (term: Term) => ({ preposition: 'to' as const, term });
 const inMoves = (n: number) => ({ preposition: 'in' as const, term: moves(n) });
 const positional = (at: NativePoint) => check(action('reach', { subject: piece, object: xy(at) }));
@@ -81,7 +83,7 @@ export function framedStepChoice(f: FramedChoiceFacts) {
   if (next < 1 || next > distance) return;
   const goal = purpose === 'exit' ? noun('exit', { location: xy(target) })
     : purpose === 'recharge' ? noun('refill', { location: xy(target) })
-    : noun('contact', { modifier: 'projected', location: xy(target) });
+    : noun('station', { location: xy(target) });
   // A station may repeat a witnessed effect. This never identifies the
   // current landing as a contact during the walk toward that station.
   const { model } = l;
@@ -106,35 +108,36 @@ export function framedStepChoice(f: FramedChoiceFacts) {
     }
     if (f.rotationContacts) why.push(relate('if',
       action('align', { subject: count('contact', f.rotationContacts), object: motif, tense: 'would' }),
-      action('repeat', { subject: noun('station'), object: noun('turn', { modifier: manner ?? 'projected' }) })));
+      action('repeat', { subject: noun('station'), object: noun('turn', { modifier: manner ? 'same' : 'projected' }) })));
     else if (purpose === 'rotation' && manner) why.push(action('repeat', { subject: noun('station'),
       object: noun('turn', { modifier: 'same' }), tense: 'may', purpose: action('align', { object: motif }) }));
   } else if (purpose === 'exit') why.push(relate('so', action('match', { subject: motif, object: noun('exit') }),
-    action('preserve', { object: motif, destination: { preposition: 'until', term: noun('arrival') } })));
+    action('preserve', { object: such('it'), destination: { preposition: 'during', term: path } })));
   if (purpose === 'recharge' || property || purpose === 'exit') {
-    why.push(action('reach', { subject: route, object: goal, destination: inMoves(next) }));
-    if (next !== distance) why.push(action('reach', { subject: route, object: budget?.endAt
+    why.push(action('reach', { subject: path, object: goal, destination: inMoves(next) }));
+    if (next !== distance) why.push(action('reach', { subject: path, object: budget?.endAt
       ? noun(budget.end === 'exit' ? 'exit' : 'station', { location: xy(budget.endAt) }) : noun('destination', { modifier: 'final' }),
       destination: inMoves(distance) }));
     const gauge = action('cover', { subject: reserve, object: moves(available) });
     if (distance > available) why.push(relate('so', gauge,
-      action('need', { subject: route, object: count('move', distance - available, undefined, 'additional') })));
+      action('need', { subject: path, object: count('move', distance - available, undefined, 'additional') })));
     else if (purpose === 'recharge' && budget?.end === 'exit') why.push(relate('so', gauge,
-      action('cover', { subject: noun('reserve', { modifier: 'current' }), object: route, tense: 'can',
+      action('cover', { subject: such('it'), object: path, tense: 'can',
         destination: { preposition: 'without', term: noun('refill', { article: 'a' }) } })));
     else why.push(gauge);
     for (const refill of budget?.refills ?? []) {
       if (refill.steps <= f.index || !refill.at) continue;
       const stop = noun('refill', { location: xy(refill.at) });
+      const rise = {origin: moves(refill.before), destination: to(moves(refill.after))};
       if (refill.steps !== budget?.nextSteps || !same(refill.at, target))
-        why.push(action('reach', { subject: route, object: stop, destination: inMoves(refill.steps - f.index) }));
-      why.push(action('increase', { subject: reserve, origin: moves(refill.before), destination: to(moves(refill.after)),
-        location: noun('contact'), tense: 'should' }));
+        why.push(action('reach', { subject: piece, object: stop, destination: inMoves(refill.steps - f.index),
+          tense: 'should', purpose: action('increase', { object: reserve, ...rise }) }));
+      else why.push(action('increase', { subject: reserve, ...rise, location: noun('contact'), tense: 'should' }));
     }
     for (const point of step.refills ?? []) if (!same(point, at))
-      why.push(action('include', { subject: route, object: noun('refill', { location: xy(point) }) }));
+      why.push(action('include', { subject: path, object: noun('refill', { location: xy(point) }) }));
     if (f.kind === 'fog' && step.units !== undefined) why.push(action('predict', { subject: noun('plan'),
-      object: count('move',step.units,undefined,'remaining'), destination: { preposition: 'on', term: noun('arrival', { location: xy(target) }) } }));
+      object: count('move',step.units,undefined,'remaining'), destination: { preposition: 'at', term: xy(target) } }));
   }
   if (effect === 'charge') {
     tests.push(check(action('increase', { subject: reserve })), check(action('stay', { subject: motif, state: 'unchanged' })));
@@ -144,6 +147,11 @@ export function framedStepChoice(f: FramedChoiceFacts) {
       : action('change', { subject: noun(effect, { of: motif }) })));
     const retained = effect === 'rotation' ? pair(noun('shape'), noun('color')) : noun(effect === 'color' ? 'shape' : 'color');
     tests.push(check(action('remain', { subject: retained, state: 'unchanged' })));
+    if (effect === 'rotation' && manner && f.rotationContacts === 1) {
+      const exit = (f.model as FogGlyphRoute).target;
+      if (f.kind === 'fog' && exit?.evidence && exit.at)
+        tests.push(check(action('match', { subject: motif, object: noun('exit', { modifier: 'remembered', location: xy(exit.at) }) })));
+    }
   } else if (effect === 'exit') tests.push(check(action('complete', { subject: noun('contact'), object: noun('level') })));
   else if (!effect) {
     tests.push(check(action('remain', { subject: motif, state: 'unchanged' })), action('compare', { object: reserve,
@@ -256,6 +264,19 @@ export function framedStepFinding(receipt: DirectionalReturn, choice: CapturedCh
     const manner = delta === 1 ? 'clockwise' : delta === 3 || delta === -1 ? 'counterclockwise' : undefined;
     findings.push(action('rotate', {subject:motif, manner, tense:'past'}),
       action('stay',{subject:pair(noun('shape'),noun('color')), state:'unchanged',tense:'past'}));
+    // Compare the *returned* display with the exit already observed before
+    // this input. Neither the predicted contact count nor a change of pixels
+    // establishes an exact match of ink, shape and orientation.
+    if (f.kind === 'fog' && check.reason === 'fog_rotation_contact_measured') {
+      const local = f.model as FogGlyphRoute;
+      const target = local.target;
+      if (target?.glyph && target.evidence && choice.evidence.includes(target.evidence) &&
+          target.at && local.carry?.display?.box && local.carry.display.scale > 0 && Number.isInteger(local.hiddenInk)) {
+        const seen = readFogDisplay(after, local.carry, local.hiddenInk);
+        if (seen && seen.mask === target.glyph.mask && seen.ink === target.glyph.ink && seen.turn === target.glyph.turn)
+          findings.push(action('match', {subject: motif, object: noun('exit', {modifier: 'remembered', location: xy(target.at)})}));
+      }
+    }
   } else if (check.reason === 'shape_preserved_color_and_orientation' || check.reason === 'color_preserved_shape_and_orientation') {
     const color = check.reason === 'color_preserved_shape_and_orientation';
     findings.push(action('change',{subject:noun(color ? 'color' : 'shape',{of:motif}),tense:'past'}),

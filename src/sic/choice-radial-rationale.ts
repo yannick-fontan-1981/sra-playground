@@ -77,7 +77,12 @@ export function radialTurnChoiceRationale(facts: RadialTurnChoiceFacts, evidence
       : observed,
   ];
   if (facts.turn === null) {
-    clauses.push(action('be', { subject: noun('direction', { of: noun('rotation') }), state: 'unknown' }));
+    const clockwise = rotateRadialPorts(facts.before, 1), counterclockwise = rotateRadialPorts(facts.before, 3);
+    const unknown = action('be', { subject: noun('direction', { of: noun('rotation') }), state: 'unknown' });
+    clauses.push(equalPorts(clockwise, counterclockwise) ? unknown : relate('so', unknown,
+      action('compare', { object: noun('opening', { modifier: 'returned', plural: true }),
+        destination: { preposition: 'with', term: noun('prediction', { modifier: 'both', plural: true }) },
+        purpose: action('identify', { object: noun('direction') }) }), 'comma'));
     clauses.push(action('need', { subject: noun('layout', { modifier: 'connected' }), object: radialOpenings(facts.target),
       destination: { preposition: 'on', term: thisTile() } }));
   } else {
