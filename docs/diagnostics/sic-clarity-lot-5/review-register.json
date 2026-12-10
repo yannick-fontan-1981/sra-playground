@@ -40,7 +40,7 @@
     ],
     "ownSemanticReviewBasis": "Complete chronological baseline reviews followed by source-bound identity comparisons and review of changed fields; distinct final native runs, not a new 14-game or 109-game campaign.",
     "fieldCandidates": {
-      "why": 1570,
+      "why": 1576,
       "check": 1589,
       "activeObserved": 86,
       "proposedObserved": 1441,
@@ -57,9 +57,9 @@
       "meaning": "Missing structured reasons, not white-UI or editorial acceptance count."
     },
     "archiveAudit": {
-      "file": "archive-return-audit-a59347e0.json",
-      "readerSourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
-      "checkerSourceSha": "68a64ab573207edd0e4016ad9f6c90d37caa9c70",
+      "file": "archive-return-audit-cadbd207.json",
+      "readerSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "checkerSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "actions": 1443,
       "exactPairs": 1443,
       "prematureReads": 0,
@@ -182,7 +182,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "97f4d2e95c938ddd6b69a0e087ee53ccb2275134",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
         "nativeModuleBlobSha": "97f4d2e95c938ddd6b69a0e087ee53ccb2275134",
         "moduleMatchesNative": true,
@@ -467,7 +467,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "a27a74aecdddcf9b59cd1db455910b880c9bf283",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
         "nativeModuleBlobSha": "a27a74aecdddcf9b59cd1db455910b880c9bf283",
         "moduleMatchesNative": true,
@@ -498,8 +498,8 @@
     },
     {
       "game": "GLOB",
-      "sourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
-      "nativeRunId": 48476838310,
+      "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "nativeRunId": 48575696496,
       "nativeLevels": 6,
       "nativeActions": 79,
       "levelActions": [
@@ -510,26 +510,29 @@
         19,
         48
       ],
-      "scope": "Complete chronological review, plus source-bound identity checks and review of changed fields",
+      "scope": "All 79 actions compared. A1–10 reread, including 30 active fields and 10 proposed observations. Identical A11–79 retain their independent verdicts.",
       "latestFollowupPending": false,
-      "activeComposedScore": 3.2,
-      "scoreSourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+      "activeComposedScore": 3.4,
+      "scoreSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "reviewedActions": 79,
       "reviewedActiveFields": 237,
       "historicalSampleIds": null,
       "fieldCandidates": {
-        "why": 57,
+        "why": 63,
         "check": 68,
         "activeObserved": 53,
         "proposedObserved": 12,
         "proposedReviewed": 12
       },
       "newWhiteAdmissionsActivated": 0,
-      "review": "glob-7f8293b2-field-review.json",
-      "proofSupplements": [],
+      "review": "glob-cadbd207-field-review.json",
+      "proofSupplements": [
+        "glob-cadbd207-comparison.json",
+        "glob-cadbd207-starts.json"
+      ],
       "nativeReceipt": {
         "code": "GLOB",
-        "sourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+        "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
         "checks": {
           "source": true,
@@ -557,10 +560,10 @@
         "futureEvidence": 0,
         "foreignEvidence": 0,
         "untraceableEvidence": 0,
-        "sourceTreeFingerprint": "3e59111bf6aa5105f83479c05301eb15ee4ec3cbbe30b728405d70f4b933fafd",
+        "sourceTreeFingerprint": "1f2002586d0aaff246eaa3a5d3730651da0af7675cc7ea432e026174e0a16fce",
         "trace": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
         "verified": true,
-        "runId": 48476838310
+        "runId": 48575696496
       },
       "playgroundActions": [
         {
@@ -582,6 +585,36 @@
           "level": 1,
           "gesture": 4,
           "action": 4
+        },
+        {
+          "level": 2,
+          "gesture": 1,
+          "action": 5
+        },
+        {
+          "level": 2,
+          "gesture": 2,
+          "action": 6
+        },
+        {
+          "level": 3,
+          "gesture": 1,
+          "action": 7
+        },
+        {
+          "level": 3,
+          "gesture": 2,
+          "action": 8
+        },
+        {
+          "level": 3,
+          "gesture": 3,
+          "action": 9
+        },
+        {
+          "level": 3,
+          "gesture": 4,
+          "action": 10
         },
         {
           "level": 4,
@@ -611,23 +644,23 @@
       ],
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
-        "moduleBlobSha": "1856f71af27427863884b3f687a6fa33f3a57d8c",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
-        "nativeSourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
-        "nativeModuleBlobSha": "1856f71af27427863884b3f687a6fa33f3a57d8c",
+        "moduleBlobSha": "349ce4acbbda2cde2baa4a7fc581d4cf88d6048c",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+        "nativeSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+        "nativeModuleBlobSha": "349ce4acbbda2cde2baa4a7fc581d4cf88d6048c",
         "moduleMatchesNative": true,
         "producerModule": "src/sic/program-origin.ts",
-        "producerBlobSha": "0c689d9ca92faf5145942a5801eabf4d7cc26370",
-        "nativeProducerBlobSha": "0c689d9ca92faf5145942a5801eabf4d7cc26370",
+        "producerBlobSha": "23b10af3787db33e35da9845a802f32fdef2aff5",
+        "nativeProducerBlobSha": "23b10af3787db33e35da9845a802f32fdef2aff5",
         "producerMatchesNative": true,
-        "nativeRunId": 48476838310,
-        "nativeArtifactId": 16368867565,
+        "nativeRunId": 48575696496,
+        "nativeArtifactId": 16420481147,
         "provenanceCheck": "git_blob_identity_against_last_native"
       },
       "ownReturnPublication": {
         "immediate": 12,
         "deferred": 0,
-        "sourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+        "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "policy": "Deferred candidates are withheld until first publication and remain linked to the original pair."
       }
     },
@@ -784,7 +817,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "d1c81ab04c3d886cccaf7d99a2b4fbd506b28757",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
         "nativeModuleBlobSha": "d1c81ab04c3d886cccaf7d99a2b4fbd506b28757",
         "moduleMatchesNative": true,
@@ -1020,7 +1053,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "a323aea5ad1858c357fc8dbb7c03430762bc84e2",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "db10012306fd4073935c873605ff823b8c02942f",
         "nativeModuleBlobSha": "a323aea5ad1858c357fc8dbb7c03430762bc84e2",
         "moduleMatchesNative": true,
@@ -1175,7 +1208,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "e097a0629b4b610e7df21d3cd241fd6a08a3187c",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
         "nativeModuleBlobSha": "e097a0629b4b610e7df21d3cd241fd6a08a3187c",
         "moduleMatchesNative": true,
@@ -1332,7 +1365,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "a5726edde98bff1f5df992dc9b6245555cc64c1f",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
         "nativeModuleBlobSha": "a5726edde98bff1f5df992dc9b6245555cc64c1f",
         "moduleMatchesNative": true,
@@ -1525,7 +1558,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "e72aeda061880cd7a8e0e1d79d3a2e2404f22b5c",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
         "nativeModuleBlobSha": "e72aeda061880cd7a8e0e1d79d3a2e2404f22b5c",
         "moduleMatchesNative": true,
@@ -2063,7 +2096,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "f50856f6f027a3cb979b5534ce8ed90cd8e0726a",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
         "nativeModuleBlobSha": "f50856f6f027a3cb979b5534ce8ed90cd8e0726a",
         "moduleMatchesNative": true,
@@ -2198,7 +2231,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "aa85673d44f05e5a982a1b8dd4d2347b09a85fec",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
         "nativeModuleBlobSha": "aa85673d44f05e5a982a1b8dd4d2347b09a85fec",
         "moduleMatchesNative": true,
@@ -2323,7 +2356,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "858a254df1860bf1f72f4b0c9b247ce6f1399429",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
         "nativeModuleBlobSha": "858a254df1860bf1f72f4b0c9b247ce6f1399429",
         "moduleMatchesNative": true,
@@ -2488,7 +2521,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "b4b227072ce49b905a3e1ba4180679d3e56b0c53",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
         "nativeModuleBlobSha": "b4b227072ce49b905a3e1ba4180679d3e56b0c53",
         "moduleMatchesNative": true,
@@ -2649,7 +2682,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "12fecc0896a67429ee288ea479360d94b6c5cf2c",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
         "nativeModuleBlobSha": "12fecc0896a67429ee288ea479360d94b6c5cf2c",
         "moduleMatchesNative": true,
@@ -2881,7 +2914,7 @@
       "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
       "ownModuleProvenance": {
         "moduleBlobSha": "b9e082eff4cd4e4fb44ffef8a0eb2c8374bf0187",
-        "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+        "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "nativeSourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
         "nativeModuleBlobSha": "b9e082eff4cd4e4fb44ffef8a0eb2c8374bf0187",
         "moduleMatchesNative": true,
@@ -2912,8 +2945,8 @@
     }
   ],
   "moduleProvenance": {
-    "path": "own-return-module-provenance-a59347e0.json",
-    "comparedHeadSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+    "path": "own-return-module-provenance-cadbd207.json",
+    "comparedHeadSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
     "games": 14,
     "comparisons": 28,
     "matchesLastNative": 28,

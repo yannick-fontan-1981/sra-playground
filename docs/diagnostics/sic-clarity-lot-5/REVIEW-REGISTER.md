@@ -12,7 +12,7 @@ Les notes ci-dessous portent sur les textes actuellement composés, à la source
 |---|---|---:|---:|---|
 | [MOTO](moto-b60b274e-field-review.json) | `b60b274e` | 6 / 57 | **3,9** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
 | [VALV](valv-a59347e0-field-review.json) | `a59347e0` | 6 / 57 | **4,1** | Parcours relu dans l’ordre et comparé aux deux points intermédiaires. |
-| [GLOB](glob-7f8293b2-field-review.json) | `7f8293b2` | 6 / 79 | **3,2** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
+| [GLOB](glob-cadbd207-field-review.json) | `cadbd207` | 6 / 79 | **3,4** | A1–10 relues sur le nouveau reçu. Identité vérifiée pour A11–79. |
 | [CASC](casc-2d56-review.json) | `2d56bdb4` | 6 / 95 | **3,7** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
 | [DICO](dico-review.md) | `4f9d2632` | 6 / 71 | **3,5** | 3 échantillons F (3 actions) ; note conservée. |
 | [GMAP](gmap-db100123-field-review.json) | `db100123` | 6 / 69 | **2,9** | Parcours intégral relu ; deltas finaux et preuves rattachés à cette source. |
@@ -40,7 +40,7 @@ Les chiffres de candidature éditoriale ne modifient pas le registre partagé d'
 |---|---:|---:|---:|---:|
 | MOTO | 57 / 57 | 57 / 57 | 0 / 57 | 57 / 57 |
 | VALV | 57 / 57 | 57 / 57 | 0 / 57 | 57 / 57 |
-| GLOB | 57 / 79 | 68 / 79 | 53 / 79 | 12 / 12 |
+| GLOB | 63 / 79 | 68 / 79 | 53 / 79 | 12 / 12 |
 | CASC | 93 / 95 | 93 / 95 | 0 / 95 | 93 / 93 |
 | GMAP | 60 / 69 | 60 / 69 | 0 / 69 | 60 / 60 |
 | GRAV | 58 / 80 | 58 / 80 | 21 / 80 | 32 / 32 |
@@ -63,10 +63,10 @@ Le dénominateur des retours proposés est le nombre d'actions de la famille pro
 
 ## Sources et vérification
 
-Le [rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) de VALV et VOIS sur `a59347e0cfd97cff345e0896a72583728bb5d618` couvre 12 niveaux et 253 gestes. Les deux jeux ont passé les neuf contrôles face à F. Le typage et les 48 tests ciblés ont réussi. Les autres sources natives restent inchangées. Voir le [registre des runs](validation-runs.json) et les [preuves contrôlées](proof-recovery-concise-a59347e0.json).
+Le [rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) de VALV et VOIS sur `a59347e0cfd97cff345e0896a72583728bb5d618` couvre 12 niveaux et 253 gestes. Les deux jeux ont passé les neuf contrôles face à F. Le typage et les 48 tests ciblés ont réussi. Le [rejeu de GLOB](glob-cadbd207-review.md) actualise ensuite ce seul jeu. Voir le [registre des runs](validation-runs.json) et les [preuves contrôlées](proof-recovery-concise-a59347e0.json).
 
-[own-return-module-provenance-a59347e0.json](own-return-module-provenance-a59347e0.json) vérifie l'identité des 28 fichiers propres livrés avec leur dernier natif respectif. Les SHA du registre JSON sont complets.
+[own-return-module-provenance-cadbd207.json](own-return-module-provenance-cadbd207.json) vérifie l'identité des 28 fichiers propres livrés avec leur dernier natif respectif. Les SHA du registre JSON sont complets.
 
-Le [guide Playground](PLAYGROUND-OPEN.md) fournit 231 repères exacts. La prochaine étape commune est décrite dans [REPRISE.md](REPRISE.md) et [common-integration-final.md](common-integration-final.md).
+Le [guide Playground](PLAYGROUND-OPEN.md) fournit 237 repères exacts. La prochaine étape commune est décrite dans [REPRISE.md](REPRISE.md) et [common-integration-final.md](common-integration-final.md).
 
-L’[audit des archives](archive-return-audit-a59347e0.json) relie les 1 443 retours au texte et aux faits exacts. Les 471 différés restent indisponibles avant publication. Deux propositions TRCP restent réservées. Voir [la reprise](REPRISE.md) pour le périmètre des 14 jeux.
+L’[audit des archives](archive-return-audit-cadbd207.json) relie les 1 443 retours au texte et aux faits exacts. Les 471 différés restent indisponibles avant publication. Deux propositions TRCP restent réservées. Voir [la reprise](REPRISE.md) pour le périmètre des 14 jeux.

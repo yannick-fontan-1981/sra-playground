@@ -1786,6 +1786,108 @@
         "manifest": "proof-recovery-concise-a59347e0.json"
       },
       "placementLinks": "placement-links-a59347e0.json"
+    },
+    {
+      "sourceSha": "6205e3fdc2777d63a7606c65b07d57c0fd33988e",
+      "runId": 48574455340,
+      "jobId": 149251086573,
+      "artifactId": 16419477573,
+      "archiveSha256": "2a188cece7935dfa4b313b5aa29113b6ff6de37ecfc414e45eb9699feaf8b4d4",
+      "tests": {
+        "tests": 39,
+        "pass": 39,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "GLOB",
+          "sourceSha": "6205e3fdc2777d63a7606c65b07d57c0fd33988e",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 79,
+          "levelActions": [
+            4,
+            2,
+            4,
+            2,
+            19,
+            48
+          ],
+          "missingWhy": 2,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "99dc143de6d7b65aeb576dc4086fe43782fb54febb092e24477d856e638b354b",
+          "trace": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
+          "verified": true
+        }
+      ],
+      "verification": "glob-6205e3fd-comparison.json",
+      "startEvidence": "glob-6205e3fd-starts.json"
+    },
+    {
+      "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "runId": 48575696496,
+      "jobId": 149255476363,
+      "artifactId": 16420481147,
+      "archiveSha256": "27479d0e7958854fa0ef42a80a499c829791a84217e3c2d2711ffc66a259c7fc",
+      "tests": {
+        "tests": 39,
+        "pass": 39,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "GLOB",
+          "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 79,
+          "levelActions": [
+            4,
+            2,
+            4,
+            2,
+            19,
+            48
+          ],
+          "missingWhy": 2,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "1f2002586d0aaff246eaa3a5d3730651da0af7675cc7ea432e026174e0a16fce",
+          "trace": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
+          "verified": true
+        }
+      ],
+      "verification": "glob-cadbd207-comparison.json",
+      "startEvidence": "glob-cadbd207-starts.json"
     }
   ],
   "typeFailuresBeforeReplay": [
@@ -1894,6 +1996,19 @@
       "nativeActions": 0,
       "localArchiveAudit": "archive-return-audit-d323f0ff.json",
       "archiveSourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5"
+    }
+  ],
+  "postReplayVerificationFailures": [
+    {
+      "sourceSha": "29f96be971dcd480aff0e9183222455b0c8afd5b",
+      "runId": 48573595489,
+      "jobId": 149247972405,
+      "artifactId": 16417917469,
+      "archiveSha256": "0227e94bb4fa725663f576ec262615dab83438491a706de3847e2c7fd47dc264",
+      "nativeChecks": 9,
+      "status": "failed",
+      "reason": "The verifier compared the unbound trial noun with the captured reference to the preceding action. The corrected verifier reproduces the two bindings and all 79 public transitions offline.",
+      "offlineComparison": "glob-29f96be9-comparison.json"
     }
   ]
 }

@@ -8,11 +8,27 @@ Ce dossier rassemble **14 adaptateurs de retour**, **7 remises nécessitant l’
 
 L’inspection des modules et des cas part de `72ce3f1fafd481640a036b3a843b289280abccb0`, sur la branche `codex/sic-clarity-lot-5`, issue du main PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Les exemples natifs gardent leur SHA propre : F `4f9d2632`, GRAV `599f4c67`, TEQU/TR87/TRCP `8c289c99`, KATA/CASC `2d56bdb4`, TRIA `72ce3f1f`. Le dernier contrôle propre VALV/VC33 a été exécuté sur `8c8add9f485006b1a4569ab78b6042096802424a` ; les métadonnées historiques gardent leur source d'inspection.
 
-Le [rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) de VALV et VOIS sur `a59347e0cfd97cff345e0896a72583728bb5d618` couvre 12 niveaux et 253 gestes. Les deux jeux ont passé les neuf contrôles face à F. Le typage et les 48 tests ciblés ont réussi. Les autres sources natives restent inchangées. Les changements concernent les producteurs propres, les tests et l’export du lot 5. La grammaire, les producteurs communs et le registre partagé sont inchangés.
+Le [rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) de VALV et VOIS sur `a59347e0cfd97cff345e0896a72583728bb5d618` couvre 12 niveaux et 253 gestes. Les deux jeux ont passé les neuf contrôles face à F. Le typage et les 48 tests ciblés ont réussi. À ce palier, les autres sources natives étaient inchangées. Le rejeu de GLOB est documenté ci-dessous. Les changements concernent les producteurs propres, les tests et l’export du lot 5. La grammaire, les producteurs communs et le registre partagé sont inchangés.
 
 Le fichier [common-integration-final.json](./common-integration-final.json) contient les contrats, les faits avant/retour, les comparaisons anglaises, les localisateurs bruts, les empreintes et les références aux dossiers d’origine. Les identifiants C01–C21 et T01–T10 ci-dessous renvoient à ses objets.
 
 ## 1. P0 — transport, identité et temps de la preuve
+
+### GLOB et CASC — distinguer la mesure, la première publication et la réutilisation
+
+Le [rejeu GLOB](glob-cadbd207-review.md) sur `cadbd207` remplace la source native des douze retours de `sic_program_origin` dans le dossier de raccord. Le contrôle de GLOB A72–76 reste lié à son archive `7f8293b2`. Le nouveau parcours conserve ces commandes et retours. Les deux Why de C13 restent à produire dans le code commun.
+
+| Cas à essayer dans les cinq lots | Première lecture autorisée | Ce que le rendu doit préserver |
+|---|---|---|
+| GLOB A2 → A3 | Le retour d’A2 est dans son propre reçu, après Space. | Les deux bornes et les douze mesures justifient la projection d’A3. Le numéro d’action provient de la séquence capturée. Une révision d’image n’est pas un numéro d’action. |
+| GLOB A3 → A4 | Les deux trajectoires prévues existent avant le clic d’A3. Seul le retour d’A3 confirme le départ. | En A4, `comparison.measuredBy` renvoie encore à A2. Si l’une des bornes manque, dire « displayed » et non « measured ». Ne jamais remplacer les deux premiers pas d’A3 par le seul pas vu après Space en A4. |
+| GLOB A8 → A9 | A8 produit quatre positions et une interruption, disponibles pour A9. | Ne pas créer de cinquième mesure. Le classement des nœuds orange appartient au choix suivant. |
+| GLOB A10 | Après Space seulement, sur deux images de l’ancien plateau. | Le témoin facultatif `viaMark` est strictement antérieur au témoin d’arrivée. Les deux concernent la même instruction. Une arrivée officielle isolée ne prouve aucun passage intermédiaire. |
+| CASC A2 → A3 | Le résultat détaillé d’A2 n’est publié qu’en A3, dans `/acquiredState/trace/14/facts`. | Refuser le détail à A2. Garder ses deux références, son Why et son Check. Au retour d’A3, attribuer le détail à A2 en indiquant sa première publication. |
+| VOIS A181 et A185 | A182, trace 125, et A196, trace 114. | Les deux sélections ne deviennent lisibles qu’à la fermeture de leurs préfixes. Garder le texte antérieur jusque-là. |
+| TRIA A14 | Au retour d’A14, entrées 96 et 97 de la trace acquise. | Comparer les deux Right de trois colonnes, sans attribuer cette observation à l’état d’avant A14. |
+
+Pour T01–T08, distinguer une mesure immédiatement disponible d’un résultat publié plus tard, même si la distance entre les deux gestes est identique. Les [contrôles des dix décisions](glob-cadbd207-starts.json) et le [contrôle de transport sur les quatorze lecteurs](archive-return-audit-cadbd207.json) sont hors ligne. Aucun branchement au viewer commun et aucune admission au blanc. Les [28 fichiers contrôlés](own-return-module-provenance-cadbd207.json) correspondent à leurs sources natives respectives.
 
 ### Du vrai producteur au retour visible — C01
 
@@ -73,7 +89,7 @@ Tous les fichiers ci-dessous sont sous `src/sic/`. Les schémas et les SHA exact
 | VC33 | 192 | `band-alignment-clarity.ts` | `readBandAlignmentReturn` / `composeBandAlignmentReturn` |
 | VOIS | 196 | `population-placement-clarity.ts` | `readPopulationPlacementReturn` / `composePopulationPlacementReturn` |
 
-Le [contrôle sur les archives authentifiées](archive-return-audit-a59347e0.json) retrouve 972 publications immédiates et 471 différées. Le lecteur ne reçoit aucun des 471 résultats avant la première publication. Le texte, les faits, le schéma et les références concordent pour les 1 443 résultats. VALV en compte 57 immédiats, VOIS 66 immédiats et 130 différés. Le contrôle du viewer commun reste à réaliser.
+Le [contrôle sur les archives authentifiées](archive-return-audit-cadbd207.json) retrouve 972 publications immédiates et 471 différées. Le lecteur ne reçoit aucun des 471 résultats avant la première publication. Le texte, les faits, le schéma et les références concordent pour les 1 443 résultats. VALV en compte 57 immédiats, VOIS 66 immédiats et 130 différés. Le contrôle du viewer commun reste à réaliser.
 
 Le rapport contrôle les effectifs attendus par famille. Conserver cette exigence et vérifier séparément référence, identité de partie et moment de disponibilité au raccord commun.
 
@@ -231,6 +247,8 @@ Le premier énonce un vrai déplacement de sous-motif ; il ne répond pas à la 
 
 - [CASC A1–4](casc-timeline-2d56bdb4.json) — lancer `node scripts/sic-clarity-lot-5-casc-timeline.mjs artifact-16371312545.zip`. Le passage en (17,14) concorde avec l’avancée prévue à A2. Le geste suivant du préfixe peut partir. Le détail du retour n’est publié qu’à A3 dans `/acquiredState/trace/14/facts`. À A4, « 71 pixels changed » ne situe ni les quatre cases de la branche ni la cible (49,18) encore à vérifier.
 - [GLOB A72–76](GLOB-RECHECKS.md) — A74 et A76 modifient 312 pixels dans des sens opposés. En A75 le clic en (3,45) laisse l’image et les trois commandes intactes. Il faut encore capturer l’ordre du comparateur au choix. Un clignotement antérieur ne prouve pas pourquoi le clic a été choisi.
+
+**Point de capture de C13.** Dans [recheck-directional-controls.ts](../../../src/sic/recheck-directional-controls.ts), `propose` obtient déjà `choice` dans le rappel de `observedCommandFrontier`, avant `explainInputChoice`. Conserver sur la décision le périmètre du graphe, la profondeur, `probe`, `alternative`, `witnessedReturns`, `alternativeReturns`, `criterion`, `otherInputs` et les références des retours considérés. Le [comparateur](../../../src/sic/observed-command-frontier.ts) compte les arêtes enregistrées pour chaque entrée dans le graphe utilisé. À profondeur égale, il tient compte du report éventuel, puis du nombre d’arêtes, puis de l’ordre de rencontre. Une entrée déjà testée dans l’état courant est écartée avant ce départage. Le premier élément du catalogue brut peut donc différer du choix. Tester une permutation de deux candidats à égalité et un cas où le premier est déjà connu. Conserver les réserves d’A74 et A75 tant que le certificat natif manque.
 - [TRIA A12–15](tria-a14.json) — [voir les trois positions](images/tria-a14.png). Exécuter `python3 verify-tria-a14.py artifact-16372366772.zip` dans ce dossier. Le premier témoin commun des essais 13 et 14 est le retour acquis d’A14, ligne 162 des événements, entrées 96 et 97 de la trace. A15 peut le lire. A14 n’en dispose pas au choix. Pour le résultat « 36 pixels changed. », tester « On row 24, Right moved the blue mark from column 26 to 29 after Left, and from 29 to 32 on its own. Both moves covered three columns. » Deux points d’arrivée différents ne démontrent ni une règle de déplacement différente ni la cause du gain. Refuser la comparaison si une référence ou une mesure manque. Garder l’orange tant que le raccord des deux essais manque.
 
 ## 7. Palette et grammaire — C19
@@ -300,4 +318,4 @@ Le [reçu final 8c8add9f](final-followup-native-8c8add9f.json) conserve le résu
 
 **T05 / T06 / T07**. VALV A4 ne possède pas de contrôle aligné avant la réponse. Tester la disparition du témoin de retour. VOIS A182 peut citer le violet obtenu à A180, mais le Check porte sur une autre configuration. Supprimer l’étape suivante du plan doit enlever la mention de la pièce bénéficiaire. Prévoir un lien vers la vue complète quand le témoin du geste suivant est hors du détail recadré. Garder les champs indépendants. Les phrases mesurées restent à raccorder.
 
-Les [28 fichiers des producteurs et lecteurs](own-return-module-provenance-a59347e0.json) correspondent aux sources natives déclarées. Les tests T01–T10 restent des contrats pour l’intégration commune. Le [guide](PLAYGROUND-OPEN.md) et la [reprise](REPRISE.md) précisent les actions à vérifier.
+Les [28 fichiers des producteurs et lecteurs](own-return-module-provenance-cadbd207.json) correspondent aux sources natives déclarées. Les tests T01–T10 restent des contrats pour l’intégration commune. Le [guide](PLAYGROUND-OPEN.md) et la [reprise](REPRISE.md) précisent les actions à vérifier.

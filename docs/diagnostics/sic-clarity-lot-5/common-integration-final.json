@@ -4,7 +4,7 @@
   "repository": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-5",
   "baseMainSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
-  "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+  "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
   "latestRootHandoffSha": "694f435a177f43fb793e084dca0cad2bf6d5fa75",
   "status": "Shared integration contracts and tests remain proposed. No shared producer, renderer or admission registry is changed. Completed own-family validation is linked separately in finalOwnFollowup and the final field ledgers.",
   "scope": {
@@ -50,6 +50,18 @@
     {
       "path": "docs/diagnostics/sic-clarity-lot-5/glob-7f8293b2-field-review.json",
       "blobSha": "43fe2c3291e1fcde1ecfbd0a19a7d277abb45df3"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/glob-cadbd207-field-review.json",
+      "blobSha": "25fa26cb1a86bd74d9db225f383ac3bf3488438f"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/glob-cadbd207-starts.json",
+      "blobSha": "0280e79cac36c7b7649ea00584f5a010b71d82d0"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/glob-cadbd207-comparison.json",
+      "blobSha": "9c57e94328dbbd68e6230833c78e1f74f4c4f16d"
     }
   ],
   "ownership": {
@@ -1095,7 +1107,7 @@
       "reader": "readTurnPostReturn",
       "composer": "composeTurnPostReturn",
       "moduleBlobSha": "97f4d2e95c938ddd6b69a0e087ee53ccb2275134",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 57,
         "deferred": 0,
@@ -1143,7 +1155,7 @@
       "reader": "readFieldIsolationReturn",
       "composer": "composeFieldIsolationReturn",
       "moduleBlobSha": "a27a74aecdddcf9b59cd1db455910b880c9bf283",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 57,
         "deferred": 0,
@@ -1190,20 +1202,22 @@
       "module": "src/sic/program-origin-explanation.ts",
       "reader": "readProgramOriginReturn",
       "composer": "composeProgramOriginReturn",
-      "moduleBlobSha": "1856f71af27427863884b3f687a6fa33f3a57d8c",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "moduleBlobSha": "349ce4acbbda2cde2baa4a7fc581d4cf88d6048c",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 12,
         "deferred": 0,
-        "source": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+        "source": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
         "historical": false,
-        "runId": 48476838310,
-        "review": "glob-7f8293b2-field-review.json"
+        "runId": 48575696496,
+        "review": "glob-cadbd207-field-review.json"
       },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
         "Preserve instruction shapes without claiming unchanged highlight/colors.",
-        "Only12 own program-origin results; common actions remain separate."
+        "Only12 own program-origin results; common actions remain separate.",
+        "Before the choice, bind only an already published trial. Keep both projected paths until the next public run.",
+        "Verify the optional viaMark on the old board during the last instruction, strictly before the target frame."
       ],
       "requiredCommonTests": [
         "T01",
@@ -1215,15 +1229,15 @@
         "T07",
         "T08"
       ],
-      "nativeSourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
-      "nativeModuleBlobSha": "1856f71af27427863884b3f687a6fa33f3a57d8c",
+      "nativeSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "nativeModuleBlobSha": "349ce4acbbda2cde2baa4a7fc581d4cf88d6048c",
       "moduleMatchesNative": true,
       "producerModule": "src/sic/program-origin.ts",
-      "producerBlobSha": "0c689d9ca92faf5145942a5801eabf4d7cc26370",
-      "nativeProducerBlobSha": "0c689d9ca92faf5145942a5801eabf4d7cc26370",
+      "producerBlobSha": "23b10af3787db33e35da9845a802f32fdef2aff5",
+      "nativeProducerBlobSha": "23b10af3787db33e35da9845a802f32fdef2aff5",
       "producerMatchesNative": true,
-      "nativeRunId": 48476838310,
-      "nativeArtifactId": 16368867565,
+      "nativeRunId": 48575696496,
+      "nativeArtifactId": 16420481147,
       "provenanceCheck": "git_blob_identity_against_last_native",
       "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
@@ -1238,7 +1252,7 @@
       "reader": "readCascadeReturn",
       "composer": "composeCascadeReturn",
       "moduleBlobSha": "d1c81ab04c3d886cccaf7d99a2b4fbd506b28757",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 92,
         "deferred": 1,
@@ -1285,7 +1299,7 @@
       "reader": "readChartRouteReturn",
       "composer": "composeChartRouteReturn",
       "moduleBlobSha": "a323aea5ad1858c357fc8dbb7c03430762bc84e2",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 60,
         "deferred": 0,
@@ -1332,7 +1346,7 @@
       "reader": "readMatchingEdgesReturn",
       "composer": "composeMatchingEdgesReturn",
       "moduleBlobSha": "e097a0629b4b610e7df21d3cd241fd6a08a3187c",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 17,
         "deferred": 15,
@@ -1379,7 +1393,7 @@
       "reader": "readPreviewPlacementReturn",
       "composer": "composePreviewPlacementReturn",
       "moduleBlobSha": "a5726edde98bff1f5df992dc9b6245555cc64c1f",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 52,
         "deferred": 92,
@@ -1426,7 +1440,7 @@
       "reader": "readPeriodicProfileReturn",
       "composer": "composePeriodicProfileReturn",
       "moduleBlobSha": "e72aeda061880cd7a8e0e1d79d3a2e2404f22b5c",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 21,
         "deferred": 0,
@@ -1473,7 +1487,7 @@
       "reader": "readStagedMarksReturn",
       "composer": "composeStagedMarksReturn",
       "moduleBlobSha": "f50856f6f027a3cb979b5534ce8ed90cd8e0726a",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 102,
         "deferred": 0,
@@ -1520,7 +1534,7 @@
       "reader": "readGlyphReturn",
       "composer": "composeGlyphReturn",
       "moduleBlobSha": "aa85673d44f05e5a982a1b8dd4d2347b09a85fec",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 92,
         "deferred": 95,
@@ -1567,7 +1581,7 @@
       "reader": "readPairedChannelsReturn",
       "composer": "composePairedChannelsReturn",
       "moduleBlobSha": "858a254df1860bf1f72f4b0c9b247ce6f1399429",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 186,
         "deferred": 0,
@@ -1614,7 +1628,7 @@
       "reader": "readObservedActuatorReturn",
       "composer": "composeObservedActuatorReturn",
       "moduleBlobSha": "b4b227072ce49b905a3e1ba4180679d3e56b0c53",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 104,
         "deferred": 0,
@@ -1661,7 +1675,7 @@
       "reader": "readBandAlignmentReturn",
       "composer": "composeBandAlignmentReturn",
       "moduleBlobSha": "12fecc0896a67429ee288ea479360d94b6c5cf2c",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 54,
         "deferred": 138,
@@ -1709,7 +1723,7 @@
       "reader": "readPopulationPlacementReturn",
       "composer": "composePopulationPlacementReturn",
       "moduleBlobSha": "b9e082eff4cd4e4fb44ffef8a0eb2c8374bf0187",
-      "sourceInspectionSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
       "knownPublicationSplit": {
         "immediate": 66,
         "deferred": 130,
@@ -11401,15 +11415,168 @@
     "sharedTestsRun": false,
     "newWhiteAdmissions": 0,
     "nativeGames": [
-      "VALV",
-      "VOIS"
+      "GLOB"
     ],
     "workflowScope": "Dedicated lot-5 workflow only",
-    "nativeSourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
-    "localArchiveAudit": "archive-return-audit-a59347e0.json"
+    "nativeSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+    "localArchiveAudit": "archive-return-audit-cadbd207.json"
   },
   "nextExactAction": "Après accord des cinq lots, figer la source commune et vérifier le raccord du premier cas différé CASC A2 à A3. Tester les 14 lecteurs sur cette source. Reprendre GLOB A74 et A75 avec le producteur partagé. Ne qualifier que le texte et les témoins exacts de chaque champ.",
   "finalOwnFollowup": {
+    "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+    "runId": 48575696496,
+    "jobId": 149255476363,
+    "artifactId": 16420481147,
+    "archiveSha256": "27479d0e7958854fa0ef42a80a499c829791a84217e3c2d2711ffc66a259c7fc",
+    "tests": {
+      "tests": 39,
+      "pass": 39,
+      "fail": 0
+    },
+    "typecheck": true,
+    "comparisons": [
+      {
+        "code": "GLOB",
+        "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "checks": {
+          "source": true,
+          "cleanSource": true,
+          "fromL1": true,
+          "completed": true,
+          "actions": true,
+          "publicEffects": true,
+          "levelPrefixes": true,
+          "budgets": true,
+          "auditComplete": true
+        },
+        "levels": 6,
+        "actions": 79,
+        "levelActions": [
+          4,
+          2,
+          4,
+          2,
+          19,
+          48
+        ],
+        "missingWhy": 2,
+        "invalidChoice": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "untraceableEvidence": 0,
+        "sourceTreeFingerprint": "1f2002586d0aaff246eaa3a5d3730651da0af7675cc7ea432e026174e0a16fce",
+        "trace": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
+        "verified": true
+      }
+    ],
+    "verification": "glob-cadbd207-comparison.json",
+    "startEvidence": "glob-cadbd207-starts.json",
+    "games": [
+      "GLOB"
+    ],
+    "levels": 6,
+    "actions": 79,
+    "reviews": [
+      "glob-cadbd207-field-review.json"
+    ],
+    "scope": "Single native run from L1. The other games keep their own native receipts. No common viewer activation."
+  },
+  "moduleProvenance": {
+    "path": "own-return-module-provenance-cadbd207.json",
+    "comparedHeadSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+    "games": 14,
+    "comparisons": 28,
+    "matchesLastNative": 28,
+    "differencesSinceLastNative": 0
+  },
+  "historicalDossier": {
+    "sourceInspectionSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+    "latestRootHandoffSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+    "validation": {
+      "newTestsRun": false,
+      "newNativeReplays": false,
+      "newWhiteAdmissions": 0,
+      "ratingChanges": 0,
+      "commonFilesModified": 0,
+      "workflowWritten": false,
+      "REPRISEWritten": false
+    },
+    "finalOwnFollowup": {
+      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "runId": 48494141710,
+      "jobId": 148972083739,
+      "games": [
+        "VALV",
+        "VC33"
+      ],
+      "levels": 13,
+      "actions": 249,
+      "typecheck": true,
+      "tests": {
+        "passed": 31,
+        "total": 31
+      },
+      "artifactId": 16377020557,
+      "archiveSha256": "4fedd78cd9066913f5fcf175ce9c64c0f69ddc43fa4cf38782f1e6799f5ee4a7",
+      "scope": "Own-family validation only. The shared T01–T10 suite below has not been executed as a common integration suite.",
+      "reviews": [
+        "valv-8c8add9f-field-review.json",
+        "vc33-8c8add9f-field-review.json"
+      ],
+      "counterReview": "vc33-8c8add9f-counter-review.json",
+      "proofSupplement": "valv-relay-proof-supplement-8c8add9f.json"
+    }
+  },
+  "archiveAudit": {
+    "file": "archive-return-audit-cadbd207.json",
+    "readerSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+    "checkerSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+    "actions": 1443,
+    "exactPairs": 1443,
+    "prematureReads": 0,
+    "immediate": 972,
+    "deferred": 471,
+    "sameActionPublication": 0,
+    "missing": 0,
+    "malformed": 0,
+    "conflicting": 0,
+    "foreign": 0,
+    "checkedLocators": 471,
+    "withheldBeforePublication": 471,
+    "firstAvailableAtPublication": 471
+  },
+  "resolvedNativeRequests": [
+    {
+      "case": "C20",
+      "request": "TRIA A14 exact combined-comparison publication pointer.",
+      "proof": "tria-a14.json"
+    }
+  ],
+  "globStartEvidence": {
+    "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+    "runId": 48575696496,
+    "review": "glob-cadbd207-field-review.json",
+    "trialLinks": [
+      [
+        2,
+        3
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "sourceEvidence": "glob-cadbd207-starts.json",
+    "viaMark": {
+      "action": 10,
+      "frame": 20,
+      "destinationFrame": 24,
+      "step": 5
+    },
+    "sharedAdmissions": 0
+  },
+  "previousPlacementFollowup": {
     "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
     "runId": 48553580133,
     "jobId": 149176709035,
@@ -11509,76 +11676,5 @@
       "vois-a59347e0-field-review.json"
     ],
     "scope": "VALV and VOIS native replays. The other twelve retain their previous runs. No execution of the common integration suite."
-  },
-  "moduleProvenance": {
-    "path": "own-return-module-provenance-a59347e0.json",
-    "comparedHeadSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
-    "games": 14,
-    "comparisons": 28,
-    "matchesLastNative": 28,
-    "differencesSinceLastNative": 0
-  },
-  "historicalDossier": {
-    "sourceInspectionSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
-    "latestRootHandoffSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
-    "validation": {
-      "newTestsRun": false,
-      "newNativeReplays": false,
-      "newWhiteAdmissions": 0,
-      "ratingChanges": 0,
-      "commonFilesModified": 0,
-      "workflowWritten": false,
-      "REPRISEWritten": false
-    },
-    "finalOwnFollowup": {
-      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
-      "runId": 48494141710,
-      "jobId": 148972083739,
-      "games": [
-        "VALV",
-        "VC33"
-      ],
-      "levels": 13,
-      "actions": 249,
-      "typecheck": true,
-      "tests": {
-        "passed": 31,
-        "total": 31
-      },
-      "artifactId": 16377020557,
-      "archiveSha256": "4fedd78cd9066913f5fcf175ce9c64c0f69ddc43fa4cf38782f1e6799f5ee4a7",
-      "scope": "Own-family validation only. The shared T01–T10 suite below has not been executed as a common integration suite.",
-      "reviews": [
-        "valv-8c8add9f-field-review.json",
-        "vc33-8c8add9f-field-review.json"
-      ],
-      "counterReview": "vc33-8c8add9f-counter-review.json",
-      "proofSupplement": "valv-relay-proof-supplement-8c8add9f.json"
-    }
-  },
-  "archiveAudit": {
-    "file": "archive-return-audit-a59347e0.json",
-    "readerSourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
-    "checkerSourceSha": "68a64ab573207edd0e4016ad9f6c90d37caa9c70",
-    "actions": 1443,
-    "exactPairs": 1443,
-    "prematureReads": 0,
-    "immediate": 972,
-    "deferred": 471,
-    "sameActionPublication": 0,
-    "missing": 0,
-    "malformed": 0,
-    "conflicting": 0,
-    "foreign": 0,
-    "checkedLocators": 471,
-    "withheldBeforePublication": 471,
-    "firstAvailableAtPublication": 471
-  },
-  "resolvedNativeRequests": [
-    {
-      "case": "C20",
-      "request": "TRIA A14 exact combined-comparison publication pointer.",
-      "proof": "tria-a14.json"
-    }
-  ]
+  }
 }

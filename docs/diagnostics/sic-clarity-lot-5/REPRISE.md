@@ -1,19 +1,36 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
-## GLOB — deux trajectoires contrôlées séparément
+
+## GLOB — dernière source vérifiée
+
+Branche `codex/sic-clarity-lot-5`. Source native **`cadbd207dbd18a2dd05d752fcbc917ee69c8112e`**, [run 48575696496 réussi](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48575696496), artefact `16420481147`. Typage et 39 tests réussis. Le rejeu depuis L1 avec un seul worker retrouve les 79 actions et six préfixes de F (4, 2, 4, 2, 19, 48). [759 images, 199 références et 77 cadrages vérifiés](glob-cadbd207-comparison.json). Aucun cadrage à A14 et A32. Aucun témoin futur, étranger ou introuvable.
+
+**Ce qui change** — l’essai d’A2 voit la cible avant la fin. Le nouveau départ d’A3 est unique, ses deux premiers pas restent possibles. « 1 untested node satisfies all rules. » devient notamment « SIC uses all 12 measurements from action 2 to identify the unique origin at pixel (32, 13). » En A4, « SIC uses Space to test the predicted route to the marked destination at pixel (32, 23). » devient « SIC uses Space to test the predicted route. The piece should reach the marked destination at pixel (32, 23) after all 12 measured instructions. » Les deux bornes d’A2 sont encore citées. A8 relie les deux départs possibles à la mesure de chaque position. Voir [les trois niveaux](glob-cadbd207-review.md) et [les preuves recalculées](glob-cadbd207-starts.json).
+
+**Revue** — sur A1–10, 10 Why et 10 Check admissibles. Les 10 Observed actifs restent à conserver en orange. Les dix propositions mesurées attendent le raccord commun. [Sur les 79 actions](glob-cadbd207-field-review.json), 63 Why, 68 Check, 53 Observed actifs et 12 retours propres proposés sont admissibles séparément. Note provisoire **3,4/5** pour les composés actifs. Aucune nouvelle admission au blanc. Aucun changement de main ni publication.
+
+La [relecture des 14 lecteurs de retours](archive-return-audit-cadbd207.json) retrouve les 1 443 propositions, dont 471 différées, sans lecture anticipée. Les contrôles CASC, TRIA et GLOB ainsi que le run VALV/VOIS `48553580133` ont été réutilisés. Les [conditions communes de publication](common-integration-final.md#glob-et-casc--distinguer-la-mesure-la-première-publication-et-la-réutilisation) restent dans le dossier partagé. Les journaux sont dans les artefacts.
+
+**Prochaine action exacte** — pour le lot 5, ouvrir GLOB L6 g43 et g44 / A74 et A75 avec [le témoin A72–76](GLOB-RECHECKS.md). Au point de choix de `sic_recheck_directional_controls`, tester la capture des deux compteurs et de l’ordre de rencontre avant exécution sur les deux décisions. Suivre le point de capture documenté dans C13. Vérifier le cas où une entrée déjà connue dans cet état sort de la comparaison. À l’intégration, commencer par le test CASC A2→A3 de C01 et C20, puis GLOB A2→A3 et A4. Les Why et Check ne doivent jamais être réécrits après réception.
+
+## Historique des paliers
+
+### GLOB — deux trajectoires contrôlées séparément
 
 Source `6205e3fdc2777d63a7606c65b07d57c0fd33988e`, [run 48574455340 réussi](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48574455340), artefact `16419477573`. Typage et 39 tests réussis. [Six niveaux et 79 actions conformes à F](glob-6205e3fd-comparison.json), 759 images et 199 références contrôlées. Les [dix décisions](glob-6205e3fd-starts.json) ont été recomposées et reliées aux retours. Chaque boucle revient à son propre premier nœud au bout de dix mouvements. A7 laisse deux origines théoriques, A8 ne fournit que quatre mesures. Aucun changement de couleur.
 
 A3 passe de « 1 untested node satisfies all rules. » à « SIC uses all 12 measurements from action 2 to identify the unique origin at pixel (32, 13). » Les deux arrivées possibles et la convergence suivent. À A4, la nouvelle phrase perd la précision « 12 measured instructions » de l’héritage. À A8 elle laisse la méthode de mesure au seul Check. Conserver les deux Why en orange sur cette source.
 
-**Prochaine action** — vérifier la conservation des bornes d’A2 en A4 et le rapprochement surlignage/position en A8 sur le rejeu de la correction. Reprendre ensuite le registre et le dossier commun.
-## GLOB — premier rejeu et contrôle de la preuve
+**Suite prévue à ce palier historique** — vérifier la conservation des bornes d’A2 en A4 et le rapprochement surlignage/position en A8 sur le rejeu de la correction. Reprendre ensuite le registre et le dossier commun.
+
+### GLOB — premier rejeu et contrôle de la preuve
 
 Source `29f96be971dcd480aff0e9183222455b0c8afd5b`, [run 48573595489](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573595489), artefact `16417917469`. Typage et 38 tests réussis. Les neuf contrôles natifs retrouvent F depuis L1, six niveaux et 79 gestes (4, 2, 4, 2, 19, 48). **Le job s’est terminé en échec** au contrôle supplémentaire. Le vérificateur confondait une différence de sérialisation et une différence de décision. Après vérification de la liaison de la référence au numéro de la dernière action, les [79 couples et les 759 images](glob-29f96be9-comparison.json) concordent hors ligne. Le contrôle impose les mêmes bornes et les mêmes mesures. Il retrouve A2→A3 et A8→A9.
 
 Avant, A3 disait « 1 untested node satisfies all rules. » Le rejeu donne « SIC uses all 12 measurements from action 2 to identify the unique origin at pixel (32, 13). » Il faut encore vérifier chaque boucle séparément et rappeler en A8 pourquoi une nouvelle mesure est utile.
 
-**Prochaine action** — vérifier le rejeu de la correction des boucles depuis L1 et la lecture des trente champs A1–10, puis rapprocher les 14 lecteurs sur les archives. Aucune admission au blanc.
-## GLOB A1–10 — vérification avant correction
+**Suite prévue à ce palier historique** — vérifier le rejeu de la correction des boucles depuis L1 et la lecture des trente champs A1–10, puis rapprocher les 14 lecteurs sur les archives. Aucune admission au blanc.
+
+### GLOB A1–10 — vérification avant correction
 
 Base distante `c1c976eda146b3fc4b3c3f4b1f26e56594c28038`. Les dix couples du [rejeu 7f8293b2](glob-7f8293b2-review.md) ont été rouverts. Les deux nœuds centraux d’A1 sont à égalité. Le tri stable garde le premier, à gauche. A2 mesure douze positions. A3 n’a qu’un départ admissible, mais deux premiers pas possibles. A7 a deux départs compatibles selon les anciennes règles, donc il faut encore mesurer. A8 ne livre que quatre positions sur cinq.
 
@@ -21,21 +38,21 @@ Base distante `c1c976eda146b3fc4b3c3f4b1f26e56594c28038`. Les dix couples du [re
 
 Les contrôles archivés CASC, TRIA, GLOB et les douze relais de [VALV et VOIS](placement-links-a59347e0.json) ont été reproduits. Le run `48553580133` conserve 253 gestes et 130 retours différés. Aucun rejeu ni changement de couleur à ce stade.
 
-**Prochaine action** — instrumenter la projection de `originFor` et le relevé de `learnPorts` pour expliquer le choix avant exécution. Corriger les trois départs, tester puis rejouer GLOB seul depuis L1.
+**Suite prévue à ce palier historique** — instrumenter la projection de `originFor` et le relevé de `learnPorts` pour expliquer le choix avant exécution. Corriger les trois départs, tester puis rejouer GLOB seul depuis L1.
 
-## Série de vérification des preuves communes
+### Série de vérification des preuves communes
 
 Depuis `efb0a8cc8a22522ebf59327ff88bbba0e93785c7`, relecture des archives CASC `2d56bdb4`, GLOB `7f8293b2` et TRIA `72ce3f1f`. [Trois contrôles reproductibles](common-integration-final.md#trois-contrôles-hors-ligne-avant-le-raccord-commun) ont réussi. Aucune nouvelle admission ni renotation. TRIA L1 A14 passe de « 36 pixels changed » à une comparaison vérifiable des deux Right, chacun de trois colonnes. Le témoin est publié à A14 dans la trace acquise, entrées 96–97. La phrase attend le raccord commun. Dans GLOB L6 A74–76, le même total masque deux changements inverses. Dans CASC L1 A2–3 le résultat détaillé reste différé jusqu’à A3.
 
-**Prochaine action du lot** — reprendre le producteur des départs de GLOB L1 A1–4, L2 A5–6 et L3 A7–10. Relier les mesures d’A2 au choix d’A3, vérifier la sélection du point d’essai puis rejouer depuis L1 et comparer les 79 actions.
+**Suite prévue à ce palier historique** — reprendre le producteur des départs de GLOB L1 A1–4, L2 A5–6 et L3 A7–10. Relier les mesures d’A2 au choix d’A3, vérifier la sélection du point d’essai puis rejouer depuis L1 et comparer les 79 actions.
 
-## Palier antérieur VALV et VOIS
+### Palier antérieur VALV et VOIS
 
 Branche `codex/sic-clarity-lot-5`, base `966661d1a2537918c5bb9be20f980efafdabd2ef` avec la PR #318. Dernière source native **`a59347e0cfd97cff345e0896a72583728bb5d618`**. [Rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) depuis le niveau 1. Les deux jeux ont terminé les 12 niveaux et les 253 actions attendus. Les commandes, les retours publics et les préfixes par niveau concordent avec F `4f9d2632`. Typage et 48 tests ciblés réussis. Aucun témoin futur, étranger ou introuvable.
 
 **Prochaine action commune** — après rapprochement et gel d’un SHA commun, commencer par CASC L1 A2 puis A3. Refuser la lecture du résultat à A2. À A3, vérifier que `/acquiredState/trace/14/facts` conserve les deux références d’A2 et n’altère ni son Why ni son Check. Exécuter ensuite T01–T08 pour les 14 lecteurs, vérifier les preuves dans le viewer et reprendre les deux raisons communes de GLOB L6 g43–44 / A74–75. Les [cas et tests communs](common-integration-final.md) et la [lecture croisée des cinq lots](rapprochement-5-lots.md) identifient les dépendances.
 
-## Résultat de la relecture
+### Résultat de la relecture
 
 | Jeu et source | Portée | Note précédente | Note actuelle | Why et Check admissibles | Observed actif admissible | Retours mesurés proposés |
 |---|---|---|---|---|---|---|
@@ -44,9 +61,9 @@ Branche `codex/sic-clarity-lot-5`, base `966661d1a2537918c5bb9be20f980efafdabd2e
 
 Les deux notes portent sur les champs actuellement composés. La mention du geste suivant et la chronologie des preuves améliorent la continuité. Le résultat générique reste souvent insuffisant. Les autres notes sont inchangées. Les 253 Observed hérités restent à conserver en orange. Les propositions mesurées demandent encore le raccord commun. Aucune nouvelle admission au blanc, modification de main, campagne des 109 jeux ou publication du site.
 
-## Actions à ouvrir dans Playground
+### Actions à ouvrir dans Playground
 
-Lancer SIC depuis L1 à la source indiquée et ouvrir **Resolution Summary**. Les gestes g sont locaux au niveau. A désigne la séquence du reçu. Le [guide complet](PLAYGROUND-OPEN.md) donne les 231 repères des 21 jeux. Les extraits anglais ci-dessous sont reliés aux textes intégraux et à leurs preuves dans les deux revues.
+Lancer SIC depuis L1 à la source indiquée et ouvrir **Resolution Summary**. Les gestes g sont locaux au niveau. A désigne la séquence du reçu. Le [guide complet](PLAYGROUND-OPEN.md) donne les 237 repères des 21 jeux. Les extraits anglais ci-dessous sont reliés aux textes intégraux et à leurs preuves dans les deux revues.
 
 ### VALV
 
@@ -60,7 +77,7 @@ Lancer SIC depuis L1 à la source indiquée et ouvrir **Resolution Summary**. Le
 - **L6 g54–60 / A179–185**. L’ancien résumé prolongeait l’incertitude après la mesure. Le retour d’A180 montre la pièce de (5,10) passer du brun au violet avec trois voisins. À A181, « Action 180 showed purple for this arrangement. » À A182, l’héritage mentionne seulement la case à remplir. Le Why ajoute « The move should free the cell at row 5, column 11 for the piece at row 5, column 10. » Le Check demande la couleur de (5,10) sans imposer le violet. Le résultat actif « 63 pixels changed. » manque le changement décisif. Le candidat précise « The piece at row 5, column 10 stayed in the same cell while its color changed from purple to orange. »
 - **L6 g70–71 / A195–196**. A184 a libéré (5,10) pour la pièce en (11,5). La preuve de sélection d’A185 est publiée à A196. L’arrivée en (5,10) rétablit les trois voisins et le violet. Vérifier les [images du témoin](images/vois-concise-witness.png) puis celles de [sa réutilisation](images/vois-concise-reuse.png). Les Why de L6 passent de 125 à 59 mots en médiane.
 
-## Contrôles et historique
+### Contrôles et historique
 
 - Les [253 choix et 12 passages de relais](placement-links-a59347e0.json) ont été contrôlés sur les faits bruts et le plan antérieur. Le [script de vérification](verify-placement-links.py) accepte le ZIP du run et son SHA-256. Les [506 lignes et 253 cadrages](proof-recovery-concise-a59347e0.json) concordent avec le point précédent. [Moments décisifs](decisive-coverage-a59347e0.json) avec 33 sur 33 pour VALV et 56 sur 56 pour VOIS. La présence ne décide pas de l’admission.
 - Sur les 14 jeux propres, l’[audit de l’export](archive-return-audit-a59347e0.json) retrouve 1 443 textes et faits identiques aux archives, 972 immédiats et 471 différés. Les 471 sont inaccessibles juste avant leur première publication et lisibles à celle-ci. Les [28 fichiers comparés](own-return-module-provenance-a59347e0.json) correspondent à leur dernier natif. Les douze jeux inchangés n’ont pas été rejoués.
