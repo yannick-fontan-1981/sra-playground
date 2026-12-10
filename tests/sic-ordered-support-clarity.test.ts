@@ -5,7 +5,7 @@ import { supportChoiceRationale, type SupportChoiceFacts } from '../src/sic/choi
 import { createSicSupportTransfer } from '../src/sic/support-transfer.ts';
 import { materializeOrderedSupportTransferWitnesses, ORDERED_SUPPORT_POLICY } from '../src/logos-engine/v6-ordered-support.ts';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
-import { renderSentence } from '../src/sic/reasoning-english.ts';
+import { input, renderSentence, renderTerm } from '../src/sic/reasoning-english.ts';
 
 const corpus = JSON.parse(readFileSync(new URL('./fixtures/sic-series-03-choice-facts.json', import.meta.url), 'utf8'));
 const row = (sequence: number) => corpus.evidence.find((entry: any) => entry.game === 'HANO' && entry.sequence === sequence);
@@ -20,7 +20,7 @@ const compose = (entry: any, changes = {}) => {
 
 test('the actual exposure chain locates the source, receiver and marked destination and measures widths', () => {
   const selection = compose(row(39)), placement = compose(row(40));
-  assert.match(selection.why, /reference marks the rightmost support at pixel \(49, 49\)/);
+  assert.match(selection.why, /reference marks the rightmost support at pixel \(50, 50\)/);
   assert.match(selection.why, /width of 7 pixels can fit on the wider piece with a width of 19 pixels/);
   assert.match(selection.why, /selects.*rightmost support.*transfer it to the leftmost support/);
   assert.match(selection.why, /exposes.*width of 11 pixels.*rightmost support/);
@@ -39,10 +39,20 @@ test('the actual exposure chain locates the source, receiver and marked destinat
 
 test('support identity follows measured geometry instead of assuming the numbered order', () => {
   const original = compose(row(39)), mirrored = compose(row(39), { supportPoints: [[49, 49], [31, 49], [13, 49]] });
-  assert.match(mirrored.why, /reference marks the leftmost support at pixel \(13, 49\)/);
-  assert.match(mirrored.why, /transfer it to the rightmost support at pixel \(49, 49\)/);
+  assert.match(mirrored.why, /reference marks the leftmost support at pixel \(14, 50\)/);
+  assert.match(mirrored.why, /transfer it to the rightmost support at pixel \(50, 50\)/);
   assert.notEqual(mirrored.check, original.check);
   assert.deepEqual(mirrored.raw.facts.expected, original.raw.facts.expected);
+});
+
+test('support labels agree with public clicks even on the border and leave raw points unchanged', () => {
+  const supportPoints = [[0, 0], [7, 0], [15, 0]];
+  const reading = compose(row(39), { supportPoints });
+  assert.deepEqual(reading.raw.facts.supportPoints, [[0, 0], [7, 0], [15, 0]]);
+  const command = renderTerm(input(6, [15, 0]));
+  assert.ok(command.endsWith('pixel (16, 1)'));
+  assert.ok(reading.check.includes(command.slice(command.indexOf('pixel'))));
+  assert.match(reading.why, /leftmost support at pixel \(1, 1\)/);
 });
 
 test('three public levels retain all commands and guards while each Check follows selection or placement', async () => {
@@ -64,19 +74,22 @@ test('three public levels retain all commands and guards while each Check follow
       const palette = observation.palette ?? row(1).palette;
       const text = renderSentence(raw.expected!, palette);
       const why = renderSentence(raw.clause, palette);
+      const publicPoint = `pixel (${x + 1}, ${y + 1})`;
+      assert.ok(text.includes(publicPoint));
+      assert.ok(why.includes(publicPoint));
       assert.doesNotMatch(why, /declared order|remains empty|selected support|shortest/);
       assert.match(text, index === 0 ? /click selects.*piece at the top/ : /selected piece reaches.*support/);
       if (index === 0) assert.doesNotMatch(text, /reaches|other pieces/);
       const action = sequence + 1;
       if (action === 8 || action === 10) {
         assert.match(why, /support of the central pair is empty/);
-        assert.match(text, action === 8 ? /leftmost support of the central pair at pixel \(25, 50\)/
-          : /rightmost support of the central pair at pixel \(39, 50\)/);
+        assert.match(text, action === 8 ? /leftmost support of the central pair at pixel \(26, 51\)/
+          : /rightmost support of the central pair at pixel \(40, 51\)/);
       }
       if (action === 13 || action === 15) {
         assert.doesNotMatch(renderSentence(raw.expected!, []), /yellow|green/);
-        assert.match(text, action === 13 ? /yellow piece.*rightmost support of the central pair at pixel \(39, 50\)/
-          : /green piece.*leftmost support of the central pair at pixel \(25, 50\)/);
+        assert.match(text, action === 13 ? /yellow piece.*rightmost support of the central pair at pixel \(40, 51\)/
+          : /green piece.*leftmost support of the central pair at pixel \(26, 51\)/);
         assert.equal(raw.facts.memberInk, proposal.transfer.member.value);
       }
       if (action === 17 || action === 18) assert.match(why, /temporary step/);
@@ -104,8 +117,8 @@ test('the two central supports are ordered spatially and the selected color is m
       route: [{ extent: 11, source_support_index: 2, destination_support_index: 3 },
         { extent: 7, source_support_index: 1, destination_support_index: 3 }] });
   const actual = reading(points, 11), swapped = reading([points[0]!, points[2]!, points[1]!, points[3]!], 11);
-  assert.match(actual.check, /yellow piece.*rightmost support of the central pair at pixel \(39, 50\)/);
-  assert.match(swapped.check, /yellow piece.*leftmost support of the central pair at pixel \(25, 50\)/);
+  assert.match(actual.check, /yellow piece.*rightmost support of the central pair at pixel \(40, 51\)/);
+  assert.match(swapped.check, /yellow piece.*leftmost support of the central pair at pixel \(26, 51\)/);
   assert.match(reading(points, 14).check, /green piece/);
   assert.doesNotMatch(reading([points[0]!, points[2]!, points[2]!, points[3]!], 11).check, /central pair|selected support/);
   assert.doesNotMatch(reading([[11, 51], ...points.slice(1)], 11).check, /central pair|selected support/);

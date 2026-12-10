@@ -24,8 +24,9 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
   const tile = noun('tile', { ...(facts.value !== null ? { ink: facts.value } : {}), ...(facts.palettePoint ? { location: pixel(facts.palettePoint) } : {}) });
   const next = facts.slotPoints?.[facts.prefix.length];
   const slot = noun('slot', { modifier: 'next', ...(next ? { location: pixel(next) } : {}) });
-  const prefix = noun('prefix', { of: facts.slotPoints?.length ? termList(...facts.prefix.map((ink, index) => noun('tile', {
-    ink, location: pixel(facts.slotPoints![index]!) }))) : count('tile', facts.prefix.length) });
+  const prefix = facts.slotPoints && facts.slotPoints.length >= facts.prefix.length
+    ? termList(...facts.prefix.map((ink, index) => noun('tile', { ink, location: pixel(facts.slotPoints![index]!) })))
+    : count('tile', facts.prefix.length, undefined, 'earlier');
   const clauses: Clause[] = [], checks: Clause[] = [];
   let criterion: string;
   if (facts.value === null) {
@@ -93,7 +94,7 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
       ? action('remain', { subject: count('answer', facts.candidates!, undefined, 'possible') })
       : action('fit', { subject: count('answer', facts.candidates!), object: noun('feedback', { modifier: 'observed' }) }));
     clauses.push(action('fill', { subject: tile, object: slot, tense: 'should', purpose: action(unique ? 'match' : 'continue', { object: trial }) }));
-    if (facts.prefix.length) clauses.push(action('match', { subject: prefix, object: trial }));
+    if (facts.prefix.length) clauses.push(action('begin', { subject: trial, destination: { preposition: 'with', term: prefix } }));
     if (!unique && facts.worstResidual !== undefined) {
       clauses.push(relate('if', action('predict', { subject: noun('model'), object: { ...count('answer', facts.worstResidual, undefined, 'remaining'), quantity: 'at most' } }),
         action('contradict', { subject: noun('feedback', { modifier: 'positional' }), object: noun('trial', { modifier: 'complete' }),
@@ -103,7 +104,7 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
           ? noun('trial', { modifier: 'compared', plural: true }) : count('trial', facts.evaluatedTrials, undefined, 'compared') } }));
     }
     checks.push(check(action('appear', { subject: noun('tile', { ink: facts.value }), destination: { preposition: 'in', term: slot } })));
-    if (facts.prefix.length) checks.push(check(action('stay', { subject: prefix, state: 'unchanged' })));
+    if (facts.prefix.length) checks.push(check(action('stay', { subject: prefix, manner: 'in place' })));
   }
   return choiceRationale(criterion, sentences(...clauses), { ...facts }, evidence, { expected: sentences(...checks), goal: facts.value === null
     ? action('test', { object: noun('submission'), instrument: command })

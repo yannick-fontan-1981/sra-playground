@@ -6,7 +6,7 @@ import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { FeedbackChoiceFacts } from './choice-feedback-trial-rationale.ts';
-import { support, type SupportChoiceFacts } from './choice-ordered-support-rationale.ts';
+import { support, supportPixel, type SupportChoiceFacts } from './choice-ordered-support-rationale.ts';
 import { quantities, type SymbolContributionChoiceFacts } from './choice-symbol-contribution.ts';
 import { action, color, count, noun, reference, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 
@@ -44,7 +44,7 @@ function stackResult(r: DirectionalReturn, choice: CapturedChoiceRationale, f: F
       || stacks.flat().length !== ordered.length || ordered.some((value, j) => j > 0 && value >= ordered[j - 1]!)) return;
     return sentences(action('show', { subject: reference('frame', i + 1), object: noun('stack', { article: 'a',
       of: count('piece', ordered.length, ordered.length) }), destination: { preposition: 'on', term: noun('support', {
-        modifier: 'marked', location: site(...s.supportPoints[s.target]!, 'pixel') }) }, tense: 'past' }),
+        modifier: 'marked', location: supportPixel(s.supportPoints[s.target]!) }) }, tense: 'past' }),
     action('narrow', { subject: noun('stack'), origin: count('pixel', ordered[0]!),
       destination: { preposition: 'to', term: count('pixel', ordered.at(-1)!) }, tense: 'past' }), finish(r));
   }

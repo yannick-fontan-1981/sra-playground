@@ -88,8 +88,8 @@ export function lineFinding(r:DirectionalReturn,q:CapturedChoiceRationale,won:bo
       && c.reason==='field_completed_and_another_field_visible') {
       const grid=noun('grid',{modifier:'separate',location:pixel(f.next)});
       return sentences(own,action('have',{subject:grid,object:pair(count('row',f.shape[1]),count('column',f.shape[0]))}),
-        action('have',{subject:such('it'),object:noun('square',{modifier:'free',plural:true})}),
-        check(action('use',{subject:noun('grid',{modifier:'new'}),object:noun('mark',{modifier:'same',plural:true})})));
+        action('have',{subject:such('it'),object:noun('square',{article:undefined,modifier:'free',plural:true})}),
+        check(action('keep',{subject:noun('mark',{plural:true}),object:noun('role',{modifier:'same',plural:true}),destination:{preposition:'in',term:noun('grid',{modifier:'new'})}})));
     }
     if(f.next || !point(f.reply)||same(f.placed,f.reply)||f.frameIndex!=null)return;
     return sentences(own,action('appear',{subject:noun('reply',distinct('other')),location:cell(f.reply),tense:'past'}));

@@ -39,7 +39,7 @@ test('the actual third entry locates its color and preserves its two predecessor
   assert.match(why, /7776 possible answers remain/);
   assert.doesNotMatch(why, /155 answers remain|tested trials/);
   assert.match(check, /blue tile appears in the next slot at pixel \(16, 46\)/);
-  assert.match(check, /red tile.*green tile.*stays unchanged/);
+  assert.match(check, /red tile.*green tile.*stay in place/);
   assert.equal((await family.after(proposal, 0, before, after, entry.before.frame, entry.after.frame)).matched, true);
   const changed = structuredClone(entry.after.frame);
   for (let y = 44; y <= 48; y++) for (let x = 2; x <= 6; x++) changed[y][x] = 9;
@@ -163,9 +163,19 @@ test('a unique answer explains the next tile without comparing alternatives or p
   const raw = feedbackChoiceRationale({ ...facts, candidates: 1, worstResidual: 0 }, evidence)!;
   assert.equal(raw.criterion, 'feedback.unique_answer');
   const why = renderSentence(raw.clause, entry.before.palette);
-  assert.match(why, /blue tile.*next slot.*to match the remaining answer.*prefix.*matches the remaining answer/);
+  assert.match(why, /blue tile.*next slot.*to match the remaining answer.*remaining answer begins with the red tile.*green tile/);
   assert.doesNotMatch(why, /minimizes|at most 0|compared trials/);
-  assert.match(renderSentence(raw.expected!, entry.before.palette), /blue tile.*prefix.*stays unchanged/);
+  assert.match(renderSentence(raw.expected!, entry.before.palette), /blue tile.*red tile.*green tile.*stay in place/);
   const known = row(75), reuse = feedbackChoiceRationale(known.rawChoice.facts, known.rawChoice.evidence)!;
   assert.match(renderSentence(reuse.expected!), /a row of 5 positional marks for the next comparison/);
+});
+
+test('one previously entered tile belongs to the beginning of a trial and takes a singular verb', () => {
+  const entry = row(72);
+  const raw = feedbackChoiceRationale({ ...entry.rawChoice.facts, prefix: [8], value: 14,
+    trial: [8, 14, 9], slots: 3, palettePoint: [10, 54], slotPoints: [[4, 46], [10, 46], [16, 46]] }, entry.rawChoice.evidence)!;
+  const why = renderSentence(raw.clause, entry.before.palette);
+  assert.match(why, /selected trial begins with the red tile at pixel \(4, 46\)/);
+  assert.match(renderSentence(raw.expected!, entry.before.palette), /red tile at pixel \(4, 46\) stays in place/);
+  assert.doesNotMatch(why, /prefix of the/);
 });

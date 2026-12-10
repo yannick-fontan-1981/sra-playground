@@ -9,10 +9,14 @@ export interface SupportChoiceFacts {
   supportPoints?: readonly Point[]; memberInk?: number;
 }
 
+// Evidence stores raw board indices. The public command renderer uses
+// one-based coordinates, including points on the top and left edges.
+export const supportPixel = ([x, y]: Point) => site(x + 1, y + 1, 'pixel');
+
 // The visual order comes from distinct aligned points, not the planner's indices.
 export function support(facts: SupportChoiceFacts, index: number, coordinates = true): Term {
   const points = facts.supportPoints, point = points?.[index];
-  const at = point && coordinates ? { location: site(point[0], point[1], 'pixel') } : {};
+  const at = point && coordinates ? { location: supportPixel(point) } : {};
   if (points && point && points.length > 1 && points.every(p => p[1] === point[1])
     && new Set(points.map(p => p[0])).size === points.length) {
     const rank = points.filter(p => p[0] < point[0]).length;
@@ -23,7 +27,7 @@ export function support(facts: SupportChoiceFacts, index: number, coordinates = 
       of: noun('pair', { modifier: 'central' }), ...at });
   }
   return noun('support', { modifier: index === facts.target ? 'marked' : index === facts.destination ? 'receiving' : 'initial',
-    ...(point ? { location: site(point[0], point[1], 'pixel') } : {}) });
+    ...(point ? { location: supportPixel(point) } : {}) });
 }
 
 type Step = { extent: number; source_support_index: number; destination_support_index: number };

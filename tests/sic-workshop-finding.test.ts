@@ -50,7 +50,7 @@ test('winning stack needs an actual frame and the measured order on the target',
       supportPoints: [[0, 0], [4, 0]] }, { schema: 'sic.support-return.v1', kind: 'placed', frameIndex: 0,
       member: { value: 8, bbox: [0, 0, 0, 0] }, target: 1, configuration }, [[8]], [[5]], frames);
   const frame = [[[5, 5, 5, 5, 8, 5], [5, 5, 5, 9, 9, 9]]];
-  assert.match(placed([[], [3, 1]], frame)!, /Frame 1 showed.*marked support.*3 pixels to 1 pixel/);
+  assert.match(placed([[], [3, 1]], frame)!, /Frame 1 showed.*marked support at pixel \(5, 1\).*3 pixels to 1 pixel/);
   assert.equal(placed([[], [3, 1]]), undefined);
   assert.equal(placed([[], [1, 3]], frame), undefined);
 });
@@ -91,4 +91,20 @@ test('a guided operation needs a unique recipe and a genuinely new product', () 
   square(second, 18, 10, 3, 6);
   assert.match(result(second)!, /changed together.*included 1 .*symbol/);
   assert.equal(result(second, 2), undefined);
+});
+
+test('selection and placement stay bound to the chosen support and every other stack', () => {
+  const member = { value: 8, bbox: [0, 0, 0, 0] };
+  const choice = { selection: true, extent: 1, memberInk: 8, target: 2, source: 0, destination: 1,
+    configuration: [[1], [], [3]], expected: [[], [1], [3]], supportPoints: [[0, 0], [2, 0], [4, 0]] };
+  const select = (after: number[][]) => read('sic_ordered_support_transfer', 'supports.select_exposed_transfer',
+    'check_transfer_selection', [0, 0], choice, { schema: 'sic.support-return.v1', kind: 'selected', member },
+    [[3, 5, 3, 5, 9]], after);
+  assert.match(select([[8, 5, 3, 5, 9]])!, /leftmost support/);
+  assert.equal(select([[3, 5, 8, 5, 9]]), undefined);
+  const place = (configuration: number[][]) => read('sic_ordered_support_transfer', 'supports.place_on_wider_or_empty_receiver',
+    'check_ordered_transfer', [2, 0], { ...choice, selection: false }, { schema: 'sic.support-return.v1',
+      kind: 'placed', member, target: 2, configuration }, [[8, 5, 3, 5, 9]], [[3, 5, 8, 5, 9]]);
+  assert.match(place([[], [1], [3]])!, /leftmost support to the central support/);
+  assert.equal(place([[], [1], []]), undefined);
 });

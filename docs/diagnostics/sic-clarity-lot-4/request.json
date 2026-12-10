@@ -1,39 +1,66 @@
 {
-  "series": "series-25b-cards-and-pivots",
+  "series": "series-26b-references",
   "games": [
-    "GRIL",
-    "GABA"
+    "TICT",
+    "HANO",
+    "MIND"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-choice-catalogue-rationale.test.ts",
-    "tests/sic-joint-catalogue-views.test.ts",
-    "tests/sic-catalogue-view-transfer.test.ts",
-    "tests/sic-revealed-example-card.test.ts",
-    "tests/sic-selector-evidence.test.ts",
-    "tests/sic-pivot-cargo-return.test.ts"
+    "tests/sic-observed-line-placement.test.ts",
+    "tests/sic-passage-and-grid-return.test.ts",
+    "tests/sic-ordered-support-clarity.test.ts",
+    "tests/sic-workshop-finding.test.ts",
+    "tests/sic-feedback-trial-clarity.test.ts"
   ],
   "focus": {
-    "GRIL": [
-      29,
-      32,
-      35,
+    "TICT": [
+      19,
+      34,
+      40,
+      48,
+      49,
+      58
+    ],
+    "HANO": [
+      1,
+      2,
+      6,
+      8,
+      13,
+      14,
+      15,
+      16,
+      17,
+      37,
+      38,
+      39,
       40,
       41,
       42,
-      43,
-      57,
-      60,
-      61,
-      63,
-      64,
-      65,
-      72
+      60
     ],
-    "GABA": [
-      356,
-      357,
-      358
+    "MIND": [
+      1,
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      72,
+      75,
+      81,
+      87,
+      93
     ]
   }
 }
