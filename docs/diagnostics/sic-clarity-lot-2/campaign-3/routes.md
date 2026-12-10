@@ -1,31 +1,26 @@
-# SELE et RECR · L’ordre visible après une action
+# SELE et RECR · Relecture des retours
 
-La [revue de campagne 2](../campaign-2/restant.md) signalait que les nombres de pixels ne permettaient de reconnaître ni le relais sélectionné ni la file qui venait de changer. Les [tests](common-integration/route-observation.test.mjs) confrontent les décisions archivées à des retours synthétiques et à des contre-exemples. Le registre de campagne décide des admissions après relecture des retours natifs.
+[Rejeu 530ad61c depuis le premier niveau](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48637482168/job/149479305616) · [Reçus et comparaisons](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48637482168/artifacts/16453166094) · [Contre-exemples](common-integration/route-observation.test.mjs)
+
+Les deux parcours respectent les budgets des six niveaux. La comparaison porte sur les 138 champs signalés par le rejeu, dont sept à réapprouver après modification. Les nombres ci-dessous concernent ce lot de relecture. Le registre de campagne donne le bilan final.
+
+| Jeu | Admissibles sur cette version | Texte identique ou absent à conserver en orange | Fins de niveau à compléter |
+|---|---|---|---|
+| [SELE](../sele-field-review-eac52f90.json) | 79 Observed | A1 Why et Check | A47, 70, 82, 96, 117 |
+| [RECR](../recr-actions-review.json) | 36 Observed et 4 Check | A12 les trois champs, A73, 83, 86, 88 Why | A3, 32, 63, 89, 134 |
 
 ## SELE
 
-[Décisions et chronologie](../sele-field-review-eac52f90.json) · [Référence native](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16420245596)
+A20, A23 et A31 situent les trois pixels voisins qui changent sans conclure au déplacement d’une forme. De A37 à A117, j’ai comparé la position de chaque relais avec sa commande et sa direction avec le destinataire prévu. A43 donne une direction projetée. A44 transfère la sélection de (19, 29) à (45, 29). A45 modifie l’aspect. A46 retrouve une direction mesurée vers le récepteur en (45, 9). À A49 le relais sélectionné est celui en (26, 38). A50 passe à celui en (53, 11), dont la direction reste inconnue. À A68 le relais en (26, 14) ne vise pas encore le récepteur en (47, 35). À A69 il le vise.
 
-Sur 117 actions, le lecteur traite les décisions de configuration A37–117. Il distingue 20 sélections, 14 recherches de direction, 42 réglages et 5 lancements. Le point du relais vient de la liaison confirmée avec la commande. Prendre systématiquement le prochain relais de la route conduirait à décrire une autre pièce, notamment à A49–50.
-
-| Actions | Critère de lecture du retour |
-|---|---|
-| A43 | La rotation mesurée sert à prévoir un alignement. L’aspect obtenu ne suffit pas pour écrire que la direction a été reconnue. |
-| A44–46 | A44 déplace la sélection de (19, 29) à (45, 29). La direction reste ouverte. A45 change l’aspect sans lever ce doute. A46 retrouve une apparence mesurée qui correspond à la direction du récepteur en (45, 9). |
-| A49–50 | La sélection du relais en (26, 38) fournit une orientation connue. Celle du relais en (53, 11) laisse la direction inconnue. |
-| A68–69, A108 | À A68, le relais en (26, 14) doit encore tourner pour viser (47, 35). A69 retrouve la direction attendue. A108 retrouve celle du relais suivant en (46, 9). |
-| A47, A70, A82, A96, A117 | Le récepteur doit changer après le signal et garder son nouvel aspect pendant deux images du même plateau. Les trajets visibles couvrent respectivement 2/2, 3/3, **2/4**, 5/5 et 5/5 tronçons. A82 laisse deux tronçons sans preuve, même avec le niveau validé. |
-
-A1–36 restent hors de ce lecteur. A14 demande toujours une localisation du bref changement de l’animation si une autre mesure ne la fournit pas. Une commande différente, une autre révision du plateau, un réglage sans changement d’aspect ou une sélection qui contredit les liaisons antérieures rendent le certificat irrecevable.
+Les cinq lancements situent le changement du récepteur aux images 17, 22, 18, 27 et 37. Les nombres de tronçons visibles sont respectivement 2/2, 3/3, **2/4**, 5/5 et 5/5. La réussite à A82 ne permet pas de déclarer les deux tronçons manquants visibles.
 
 ## RECR
 
-[Décisions et chronologie](../recr-actions-review.json) · [Référence native](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16419626606)
+Les 38 retours de rencontre gardent les couleurs, les répétitions et l’ordre des deux files. À A1 il reste deux pièces cyan et un renfort disponible. A2 ajoute le violet derrière les deux cyan, face à deux pièces orange. À A34 il reste une place. A35 ouvre la salle suivante. A80 affiche six pièces de chaque côté. Les images 12, 6, 6, 6 et 12 des cinq rencontres finales donnent l’ordre attendu. A89 conserve notamment le cyan suivi de trois violets.
 
-Les 38 décisions de rencontre se divisent en 16 résultats intermédiaires, 17 ajouts de renfort et 5 fins de niveau. La file se lit de l’avant vers l’arrière. La légende du plateau donne une couleur propre à chaque camp. Une permutation, un changement de couleur ou une différence de quota invalide le rapprochement avec la prévision.
+Les attentes A73, A83, A86 et A88 distinguent deux sites. Trois retours confirment le changement intermédiaire. A86 conserve sa réfutation antérieure vérifiée par empreinte. Le site en (33, 55) reste blanc et celui en (26, 47) devient gris foncé. Les quatre Why généralisent encore le trajet le plus court au-delà de la recherche menée. A12 omet les six formes comparables.
 
-- **A1–3.** A1 conserve deux pièces cyan et autorise un renfort. À A2 la pièce violette apparaît derrière elles, face à deux pièces orange. L’image gagnante à A3 montre une file opposée vide et une seule pièce violette du côté contrôlé.
-- **A4, A25–26, A34–35.** A4 laisse violet puis bleu avec deux places disponibles. A25 présente quatre pièces face à cinq. A26 laisse une pièce violette et une place. À A34 il reste une place après le premier clic. A35 remplit la dernière et ouvre la salle suivante. Une place disponible et une file opposée visible appellent des retours différents.
-- **A3, A32, A63, A89, A134.** Vérifier dans l’animation les survivants respectifs violet, violet puis bleu, bleu puis cyan, cyan puis trois violets, violet puis cyan. Le certificat identifie l’image et la salle. La seule validation officielle ne renseigne pas leur ordre.
+## Limite commune
 
-Les 96 autres décisions dépendent d’autres lecteurs. A5 suppose un motif de retour à l’exploration capturé avant l’essai. A10 exige une comparaison des six autres formes. Les vérifications intermédiaires A73, A83 et A88 relèvent de la [préparation de configurations](motifs.md). A86 réfute la prévision, ce qui exclut le retour de confirmation.
+Sur 530ad61c, les dix retours gagnants situent le témoin dans l’animation et omettent la confirmation officielle du niveau présente auparavant. Conserver le texte antérieur jusqu’à vérification d’un rendu réunissant ces deux informations. La comparaison des champs textuels ne vérifie pas à elle seule le rendu du navigateur.
