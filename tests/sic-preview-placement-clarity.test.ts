@@ -225,7 +225,11 @@ test('selection tests and reports its color while keeping outline movement separ
 test('the returned fit enables the next piece; property order does not change physical pose equality',()=>{
   const f=facts();
   const observed={mask:f.assignedPose.mask,anchor:f.assignedPose.anchor};
-  const r=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:observed,learnedEffect:f.measuredControl},true,1,null);
+  // The earlier control informed the choice. Only the actual pair of frames can certify the returned translation.
+  const prior=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:observed,learnedEffect:f.measuredControl},true,1,null);
+  assert.equal(readPreviewPlacementReturn(prior,beforeRef,afterRef),undefined);
+  const learnedEffect={...f.measuredControl!,evidence:[beforeRef,afterRef]};
+  const r=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:observed,learnedEffect},true,1,null);
   assert.equal(r.fitted,true);assert.equal(readPreviewPlacementReturn(r,beforeRef,afterRef),r);
   const text=renderSentence(composePreviewPlacementReturn(r));
   assert.match(text,/from pixel \(3, 28\) to pixel \(3, 23\)/);

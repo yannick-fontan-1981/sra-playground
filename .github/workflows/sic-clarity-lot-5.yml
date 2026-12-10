@@ -67,7 +67,7 @@ jobs:
             replay=false
             while IFS= read -r path; do
               case "$path" in
-                docs/diagnostics/sic-clarity-lot-5/*|scripts/sic-clarity-lot-5-archive-*.mjs|scripts/sic-clarity-lot-5-returns.mjs|tests/sic-lot5-return-export.test.mjs|.github/workflows/sic-clarity-lot-5.yml) ;;
+                docs/diagnostics/sic-clarity-lot-5/*|tests/sic-preview-placement-clarity.test.ts|tests/sic-relay-public-proof.test.ts|scripts/sic-clarity-lot-5-archive-*.mjs|scripts/sic-clarity-lot-5-returns.mjs|tests/sic-lot5-return-export.test.mjs|.github/workflows/sic-clarity-lot-5.yml) ;;
                 *) replay=true ;;
               esac
             done < "$RUNNER_TEMP/lot5-paths"
@@ -83,7 +83,8 @@ jobs:
           mkdir -p lot5-artifacts
           git rev-parse HEAD > lot5-artifacts/source.sha
           npm run typecheck 2>&1 | tee lot5-artifacts/typecheck.log
-          test_files=(tests/sic-program-origin-clarity.test.ts tests/sic-choice-program-rationales.test.ts tests/sic-lot5-return-export.test.mjs
+          test_files=(tests/sic-preview-placement-clarity.test.ts tests/sic-relay-public-proof.test.ts tests/sic-live-placement-clarity.test.ts
+            tests/sic-channel-projection-clarity.test.ts tests/sic-program-origin-clarity.test.ts tests/sic-choice-program-rationales.test.ts tests/sic-lot5-return-export.test.mjs
             tests/sic-choice-input-rationale.test.ts tests/sic-input-return.test.ts tests/sic-recheck-clarity.test.ts
             tests/sic-choice-prepared-rationale.test.ts tests/sic-composition-trials.test.ts
             tests/sic-choice-composition-rationales.test.ts tests/sic-suffix-clarity.test.ts
