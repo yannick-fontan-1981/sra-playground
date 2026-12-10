@@ -128,3 +128,33 @@ test('T08: count only registered families, combine both VOIS families, reject pa
     assert.equal(denied.rejected[0].action, 1);
   }
 });
+
+test('CASC A2 facts reach the reader for the first time at A3', () => {
+  const index = indexed();
+  let reads = 0;
+  const at = publishedThrough => resolveOwnReturn(index, rule('CASC'), { ...request, publishedThrough }, raw => {
+    reads++;
+    return raw;
+  });
+  assert.equal(at(2).status, 'missing');
+  assert.equal(reads, 0);
+  assert.equal(at(3).status, 'deferred');
+  assert.equal(reads, 1);
+});
+
+test('the same CASC A2 locator cannot certify a changed sentence, payload or digest', async () => {
+  const { verifyArchivedPair } = await import('../scripts/sic-clarity-lot-5-archive-pair.mjs');
+  const result = resolve(indexed()), { facts, factsSha256, evidence } = result.retained;
+  const file = evidence.file.split('/').pop();
+  const evidenceCopy = { ...evidence, file: 'lot5-artifacts/' + file };
+  const pair = { ...request, evidence: { beforeRef: fact.beforeRef, afterRef: fact.afterRef },
+    observationFacts: null, proposedObserved: null, proposedSchema: null,
+    deferredObserved: { text: 'original', schema: fact.schema, facts, factsSha256, evidence: evidenceCopy } };
+  const read = { ...result, retained: { ...result.retained, evidence: { ...evidence, file } } };
+  verifyArchivedPair(pair, request, read, 'original');
+  for (const updated of [{ text: 'altered' }, { factsSha256: 'altered' }, { schema: 'foreign' },
+    { facts: { ...facts, matched: !facts.matched } }, { evidence: { ...evidenceCopy, publishedAtAction: 2 } }]) {
+    const changed = { ...pair, deferredObserved: { ...pair.deferredObserved, ...updated } };
+    assert.throws(() => verifyArchivedPair(changed, request, read, 'original'), assert.AssertionError);
+  }
+});

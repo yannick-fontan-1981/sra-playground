@@ -21,6 +21,7 @@ on:
       - 'tests/sic-*-clarity.test.ts'
       - 'scripts/sic-clarity-lot-5-report.mjs'
       - 'scripts/sic-clarity-lot-5-returns.mjs'
+      - 'scripts/sic-clarity-lot-5-archive-*.mjs'
       - 'tests/sic-lot5-return-export.test.mjs'
 permissions:
   contents: read
@@ -42,6 +43,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 2
+      - name: Distinguish archive-only changes from native source changes
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # Default to native checks for a new branch, multiple commits or
+          # any changed path outside the offline export and its documentation.
+          replay=true
+          if [[ "$(git rev-parse --verify HEAD^ 2>/dev/null || true)" == "$BEFORE" ]]; then
+            git diff --name-only "$BEFORE" HEAD -- > "$RUNNER_TEMP/lot5-paths"
+            replay=false
+            while IFS= read -r path; do
+              case "$path" in
+                docs/diagnostics/sic-clarity-lot-5/*|scripts/sic-clarity-lot-5-archive-*.mjs|scripts/sic-clarity-lot-5-returns.mjs|tests/sic-lot5-return-export.test.mjs|.github/workflows/sic-clarity-lot-5.yml) ;;
+                *) replay=true ;;
+              esac
+            done < "$RUNNER_TEMP/lot5-paths"
+          fi
+          echo "replay=$replay" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -55,16 +76,23 @@ jobs:
           test_files=(tests/sic-population-placement-clarity.test.ts tests/sic-field-isolation-clarity.test.ts tests/sic-lot5-return-export.test.mjs)
           for test_file in "${test_files[@]}"; do test -f "$test_file"; done
           node --test "${test_files[@]}" 2>&1 | tee lot5-artifacts/tests.log
+      - name: Check archive reader syntax
+        run: |
+          node --check scripts/sic-clarity-lot-5-archive-audit.mjs
+          node --check scripts/sic-clarity-lot-5-archive-pair.mjs
       - run: node scripts/prepare-python.mjs
+        if: steps.scope.outputs.replay == 'true'
       - name: Replay VALV and VOIS from L1
+        if: steps.scope.outputs.replay == 'true'
         run: node scripts/check-sic-choice-rationale.mjs VALV,VOIS auto lot5-artifacts/series-concise.jsonl 1 sic > lot5-artifacts/replay.log 2>&1
       - name: Compare F public trajectories and export actual and proposed sentences
-        if: always()
+        if: always() && steps.scope.outputs.replay == 'true'
         run: |
           if test -f lot5-artifacts/series-concise.jsonl; then
             node scripts/sic-clarity-lot-5-report.mjs lot5-artifacts/series-concise.jsonl
           fi
       - name: Reopen measured VOIS baseline db100123
+        if: steps.scope.outputs.replay == 'true'
         uses: actions/download-artifact@v4
         with:
           name: sic-clarity-lot-5-db10012306fd4073935c873605ff823b8c02942f-attempt-1
@@ -72,6 +100,7 @@ jobs:
           github-token: ${{ github.token }}
           path: lot5-proof-inputs/db100
       - name: Reopen measured VALV baseline 8c8add9f
+        if: steps.scope.outputs.replay == 'true'
         uses: actions/download-artifact@v4
         with:
           name: sic-clarity-lot-5-8c8add9f485006b1a4569ab78b6042096802424a-attempt-1
@@ -79,8 +108,10 @@ jobs:
           github-token: ${{ github.token }}
           path: lot5-proof-inputs/8c8a
       - name: Recompute source-bound decisive coverage
+        if: steps.scope.outputs.replay == 'true'
         run: node scripts/sic-clarity-lot-5-quality.mjs lot5-artifacts series-concise
       - name: Verify source-bound proof bytes and decisive frames
+        if: steps.scope.outputs.replay == 'true'
         run: |
           python3 -m venv /tmp/lot5-proof-venv
           /tmp/lot5-proof-venv/bin/pip --disable-pip-version-check install --quiet Pillow==10.4.0

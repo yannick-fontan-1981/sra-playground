@@ -1,6 +1,7 @@
 // Audit previously downloaded native evidence without running games or reassigning
 // native success to the current source. Usage: node scripts/sic-clarity-lot-5-archive-audit.mjs DIR
 // DIR contains artifact-<id>.zip for each nativeArtifactId in the handoff registry.
+import { verifyArchivedPair } from './sic-clarity-lot-5-archive-pair.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
@@ -34,6 +35,7 @@ for (const id of new Set(registry.map(rule => rule.nativeArtifactId))) {
   assert.equal(paired.sourceSha, source.sourceSha);
   const pairKey = (game, action) => JSON.stringify([game, action]);
   const pairs = new Map(paired.pairs.filter(row => rules.has(row.game)).map(row => [pairKey(row.game, row.action), row]));
+  assert.equal(pairs.size, paired.pairs.filter(row => rules.has(row.game)).length, 'Duplicate pair');
   const modules = new Map();
   for (const rule of selected) {
     assert.equal(rule.nativeSourceSha, source.sourceSha);
@@ -73,7 +75,7 @@ for (const id of new Set(registry.map(rule => rule.nativeArtifactId))) {
   }
   assert.equal(await exit, 0);
   const publication = new Map(selected.map(rule => [rule.game, { checkedLocators: 0, withheldBeforePublication: 0,
-    firstAvailableAtPublication: 0, readerFileSha256: modules.get(rule.game).readerFileSha256 }]));
+    firstAvailableAtPublication: 0, exactPairs: 0, prematureReads: 0, readerFileSha256: modules.get(rule.game).readerFileSha256 }]));
   for (const req of requests) {
     const rule = rules.get(req.game), adapter = modules.get(req.game), stats = publication.get(req.game);
     const result = resolveOwnReturn(index, rule, req, adapter.read);
@@ -82,13 +84,15 @@ for (const id of new Set(registry.map(rule => rule.nativeArtifactId))) {
     if (result.data) {
       const clause = adapter.compose(result.data);
       assert.ok(isReasoningClause(clause) && renderSentence(clause, req.palette).trim());
-      assert.equal(result.status, pair.deferredObserved ? 'deferred' : 'immediate');
+      verifyArchivedPair(pair, req, result, renderSentence(clause, req.palette));
+      stats.exactPairs++;
       if (result.status === 'deferred') {
-        const proof = pair.deferredObserved.evidence;
-        for (const key of ['offset', 'bytes', 'sha256', 'jsonPointer', 'publishedAtAction'])
-          assert.equal(result.retained.evidence[key], proof[key]);
         stats.checkedLocators++;
-        const hidden = resolveOwnReturn(index, rule, { ...req, publishedThrough: at - 1 }, adapter.read);
+        const hidden = resolveOwnReturn(index, rule, { ...req, publishedThrough: at - 1 }, (...args) => {
+          stats.prematureReads++;
+          return adapter.read(...args);
+        });
+        assert.equal(stats.prematureReads, 0);
         assert.equal(hidden.status, 'missing');
         stats.withheldBeforePublication++;
         assert.equal(resolveOwnReturn(index, rule, { ...req, publishedThrough: at }, adapter.read).status, 'deferred');
@@ -105,7 +109,7 @@ for (const id of new Set(registry.map(rule => rule.nativeArtifactId))) {
 const total = key => audits.reduce((sum, game) => sum + game[key], 0);
 const result = { schema: 'sic.lot5-archive-return-audit.v1', scope: 'Existing native receipts and current offline readers. No game replay, editorial rating or UI admission.',
   adapters: audits.length, nativeFamilies: new Set(registry.flatMap(rule => rule.nativeFamilies)).size,
-  totals: Object.fromEntries(['actions','immediate','deferred','sameActionPublication','missing','malformed','conflicting',
+  totals: Object.fromEntries(['actions','exactPairs','prematureReads','immediate','deferred','sameActionPublication','missing','malformed','conflicting',
     'foreign','checkedLocators','withheldBeforePublication','firstAvailableAtPublication'].map(key => [key, total(key)])),
   verified: audits.length === registry.length && audits.every(game => game.verified), audits };
 console.log(JSON.stringify(result, null, 2));

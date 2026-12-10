@@ -6,9 +6,11 @@ La [lecture croisée des cinq lots](rapprochement-5-lots.md) conserve les cinq S
 
 Point précédent `7b51f5fb7c503f041c1b6d765a708e2d685d89f2`. L’audit hors ligne des reçus déjà identifiés confirme 1 443 retours propres, dont 972 immédiats et 471 différés. Les 471 publications différées restent indisponibles juste avant leur première apparition. Le contrôle est limité à l’export du lot.
 
-**Source en validation.** Le [run 48550680012](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550680012) sur `81536ff92d68e61736c8c5218d03ea2e95525dce` s’est arrêté au typage avant tout geste. La projection de VOIS accepte désormais les coordonnées en lecture seule. Les 42 tests ciblés passent localement. VALV A25 regroupe les trois capacités égales sans confondre le seuil avec une libération. VOIS A181 cite la mesure violette d’A180 au lieu de répéter une incertitude levée. A182 change le voisinage et demande une nouvelle lecture. Les notes ci-dessous conservent leur périmètre précédent.
+**Source en validation.** Le premier typage sur `81536ff9` s’est arrêté avant tout geste. La projection des coordonnées en lecture seule a été corrigée sur `d323f0ff0994394f952bd898262b1dfb336c31d5`. Le [run ciblé 48551127381](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551127381) a franchi le typage et les tests. Les 42 tests ciblés passent localement. VALV A25 regroupe les trois capacités égales sans confondre le seuil avec une libération. VOIS A181 cite la mesure violette d’A180 au lieu de répéter une incertitude levée. A182 change le voisinage et demande une nouvelle lecture. Les notes ci-dessous conservent leur périmètre précédent.
 
-**Prochaine action** — lire le run ciblé du présent commit, comparer depuis L1 les 57 actions de VALV à `8c8add9f` et les 196 de VOIS à `db100123`, puis vérifier les preuves et statuer champ par champ. Ne pas relancer les douze autres jeux.
+**Prochaine action** — lire le run ciblé de `d323f0ff`, comparer depuis L1 les 57 actions de VALV à `8c8add9f` et les 196 de VOIS à `db100123`, puis vérifier les preuves et statuer champ par champ. Ne pas relancer les douze autres jeux.
+
+**Contrôle de l’archive.** Sur les sources précédentes et leurs lecteurs correspondants, les 1 443 textes, schémas et faits concordent. Les 471 publications différées ne sollicitent jamais le lecteur avant leur première apparition. Deux tests supplémentaires couvrent une altération du texte ou de son empreinte et un lecteur appelé trop tôt. Les 44 tests passent localement. L’export ne modifie ni la stratégie ni le rendu. Utiliser le présent commit pour refaire l’audit après remplacement des deux archives dans le registre.
 
 ## État du chantier au 10 décembre 2026
 

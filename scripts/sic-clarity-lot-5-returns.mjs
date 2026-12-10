@@ -55,6 +55,10 @@ export function resolveOwnReturn(index, rule, request, read) {
   if (retained && (retained.malformed || retained.evidence.publishedAtAction < action))
     return { status: 'malformed' };
   if (!immediate && !retained) return { status: 'missing' };
+  // The typed reader may itself extract explanatory facts. Keep a future
+  // trace outside that boundary even when the caller has the complete archive.
+  if (!immediate && retained.evidence.publishedAtAction > (request.publishedThrough ?? Infinity))
+    return { status: 'missing' };
   const raw = immediate ? returned : retained.facts;
   if (!raw || typeof raw !== 'object' || Array.isArray(raw) || !named(raw.schema)) return { status: 'malformed' };
   if (raw.schema !== rule.schema || raw.beforeRef !== beforeRef || raw.afterRef !== afterRef
@@ -66,7 +70,6 @@ export function resolveOwnReturn(index, rule, request, read) {
   if (!data || data.schema !== rule.schema || data.beforeRef !== beforeRef || data.afterRef !== afterRef)
     return { status: 'malformed' };
   if (immediate) return { status: 'immediate', data };
-  if (retained.evidence.publishedAtAction > (request.publishedThrough ?? Infinity)) return { status: 'missing' };
   return { status: 'deferred', data, retained };
 }
 
