@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "4e97bc543e526eea447716fbadc873dc494ae831",
+  "head": "4c118a87ea70c860b4c4f9b0ca94f0d79eef5e3b",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -4452,7 +4452,7 @@
     }
   ],
   "series11": {
-    "status": "failed_pending_json_correction",
+    "status": "requested",
     "games": [
       "SNAR"
     ],
@@ -4461,14 +4461,22 @@
       "actions": 163
     },
     "previousNativeSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
-    "correctionLocalTests": {
-      "clarity": 15,
-      "choiceBodiesUnchanged": 9,
-      "ciPending": true
-    },
-    "source": "4e97bc543e526eea447716fbadc873dc494ae831",
-    "run": 48496073860,
-    "job": 148978574266
+    "previousAttempt": {
+      "source": "4e97bc543e526eea447716fbadc873dc494ae831",
+      "run": 48496073860,
+      "job": 148978574266,
+      "status": "native_json_failure_before_acquired_action",
+      "artifact": {
+        "id": 16377023277,
+        "digest": "sha256:8d3369a39d6cf468d3923f5e785ffa42fdad0ceebc940928e7376e83289256d9"
+      },
+      "nativeMessage": "Native retained state requires explicit JSON values Start a new reasoning session to continue.",
+      "typecheck": "success",
+      "tests": "success",
+      "levels": 0,
+      "actions": 1,
+      "credit": "No completed level, no F-equivalent trace; a738 review preserved."
+    }
   },
   "series11Failed": {
     "source": "4e97bc543e526eea447716fbadc873dc494ae831",
@@ -4488,12 +4496,150 @@
   },
   "evidenceExport7": {
     "status": "requested",
-    "purpose": "Recover d693 verdicts only, no replay"
+    "purpose": "Recover d693 verdicts only, no replay",
+    "source": "4c118a87ea70c860b4c4f9b0ca94f0d79eef5e3b",
+    "run": 48497472527
   },
   "re86RootDeltaEntry": {
     "path": "docs/diagnostics/sic-clarity-lot-2/re86-root-delta-3c2eb27f-A1-186.json",
     "mode": "100644",
     "type": "blob",
     "sha": "1a42782562e44683b8bce5f07076b663ba895ca6"
-  }
+  },
+  "snarJsonFixEntries": [
+    {
+      "path": "src/sic/navigate-revealed-grid.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d05d6c5fe4f5cdd291e160a4ff8a592b59ff2ac3"
+    },
+    {
+      "path": "tests/sic-navigate-revealed-grid.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e956c76e61e701c90561f2f418c042b58b1ba815"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/snar-runtime-json-fix.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d61962b37ce1728f14785f19df3bf7f2416daf56"
+    }
+  ],
+  "seleFinalEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-field-review-eac52f90.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aba1a6b903acaa554065a7f63160f10385dac89"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9b9bed2e520380c59c52c9cc38277fadd4650b1"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A10-37.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "326241dbc6f913977a6b8d8e0a2ab507b4d02a81"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A38-47.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da4736a0f0fbcf8fed7e2b7291716d5cdbd84a86"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A48-82.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a235ed66d13ec86a073de8ec9a9127f55e82701f"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A96-117.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa1a7ec6322e5e6e6e4711129dd3e679354ca5f1"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A14-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03ee806cc5cfe05307063a8ab8dfe4447024628d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A14-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fd1e405ac5e4da250a38ccdf629467aa5ea2391"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a136c3d541160b83fd7c675d545ff7299a43ad7"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bd144d7af5426cacf784b30b8189f5ce42e372c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "397c3d6f909aa66d15ebc8b6f00f49ab1275da56"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A47-animation-24.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b23e4f9fabae1cfeb665acbb28d445b77fff781"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9dd89fab33026f6f25102f2969c2129ce288e4dd"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d81a932574ba5b1657e1f0e4913c96b79f32ec3c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02a49a1653756ed966a7f8c99cc9982c5ddd215a"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-24.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebeb3adc46d014c3ff2624ae605e3e89dd54edee"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-32.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d03c5d04a46b0954585241be78b30f9695d3e25c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-eac52f-visuals/SELE-A117-animation-40.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0b03ca4f87bc4d6bcb7c1fae8070e970ecacd7f"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-delta-eac52f90-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f72e329e9f88cd182c19cc5484293493d16ffd2a"
+    }
+  ]
 }

@@ -1,173 +1,133 @@
-# Lot 2 — SELE : revue native des 117 actions
+# Lot 2 — SELE : revue native corrigée
 
-## Résultat vérifié et périmètre exact
+## Résultat et périmètre exact
 
-**Source relue : `98fad8daecf669d72878416491c0d373c90f23a1`. SELE termine les six niveaux en 117 actions depuis L1 ; commandes, préfixes et trace restent conformes à F.** Run [48480804182](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48480804182), job `148927631974`, artefact `16370493982`, SHA-256 `09d97d9a889c6f90d428a34ef34b38fdea4cf91524c3439344d80b491a51e5b3`. Les audits n’ont trouvé aucune raison absente, aucun choix invalide, aucune preuve future ou introuvable. Ces audits ne valent pas admission sémantique.
+**Source relue : `eac52f907d0e1985727129e0da75be1443ff4f21`. SELE termine six niveaux en 117 actions depuis L1, avec trace et préfixes F conservés.** La sélection réciproque, la portée de l’orientation inconnue, les acquis du clic précédent et les directions spatiales sont corrigés ; le parcours reste inchangé.
 
-Les **117 actions ont été lues dans leur ordre, avec les 351 champs Why, Check et Observed comparés séparément à l’hérité de la même action**. Le [dossier par action](sele-field-review-98fad8da.json) conserve les phrases intégrales, faits capturés, choix, références, empreintes, offsets natifs, verdicts et motifs. Le viewer choisit une seule alternative de résultat ; les variantes du journal ne sont pas une répétition affichée.
+Rejeu : [run 48487463707](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487463707), job `148951761401`, artefact `16373466549`, SHA-256 `ab481c64c16be5644ba07a6d1323d2aaf34de3372d4272389a482e523a207241`. Commandes par niveau : **36, 11, 23, 12, 14, 21** ; fins globales A36, A47, A70, A82, A96, A117. Trace F et trace courante : `6aff4e85b7cebed8180d46dd14bdb1ce481d4afc3887f83b37e8435787f69022`. Zéro raison manquante, choix invalide, preuve future, étrangère ou introuvable. Typecheck et tests ciblés sont passés dans la CI ; aucune exécution locale n’est revendiquée.
 
-La branche reste `codex/sic-clarity-lot-2`, base `966661d1a2537918c5bb9be20f980efafdabd2ef` incluant PR #318. Le registre commun, la grammaire et le rendu ne sont pas modifiés. Les verdicts favorables sont des propositions pour l’admission commune ; les champs qui perdent un détail utile restent orange.
+La revue intégrale précédente, source `98fad8daecf669d72878416491c0d373c90f23a1`, reste dans [sele-field-review-98fad8da.json](sele-field-review-98fad8da.json), blob `099165f4b273f3c2708bfb082be99f346e7eac85`. Elle couvre **117 actions et 351 champs**. Le présent delta relit **91 champs modifiés**, dans l’ordre des actions, face à l’ancien composé et à l’hérité de la même action. Les **260 champs inchangés** reprennent leur verdict après comparaison exacte des textes, faits, commandes, preuves et hérités ; ce n’est pas une nouvelle lecture personnelle de toutes leurs phrases.
 
-| Champ | Candidat favorable à la relecture | Hérité orange conservé | Dont candidat absent |
-| --- | ---: | ---: | ---: |
-| Why | 42 | 75 | 0 |
-| Check | 87 | 30 | 14 |
-| Observed | 27 | 90 | 0 |
+Le [dossier actuel complet](sele-field-review-eac52f90.json), blob `7aba1a6b903acaa554065a7f63160f10385dac89`, contient les 117 lignes, les 91 comparaisons avant/après et leurs raisons, les faits consommés, les références disponibles avant le geste et les offsets du reçu. Les alternatives Observed sont évaluées séparément : elles ne forment pas une phrase concaténée dans Playground.
 
-Sur 36 explorations publiques communes, 7 Why, 12 Check et 27 Observed sont favorables. Sur 81 gestes propres, 35 Why et 75 Check sont favorables ; les 81 Observed génériques perdent un constat physique de l’hérité. L’hérité n’est pas réputé exact lorsqu’il contient lui-même le défaut « exactly one relay » : orange indique que le candidat ne peut pas encore remplacer ce texte.
+## Verdicts indépendants
 
-## Ce que la lecture dans l’ordre a révélé
+| Champ | Favorable | Hérité orange | Dont candidat absent | Nouveaux favorables |
+| --- | ---: | ---: | ---: | ---: |
+| Why | **88 / 117** | 29 | 0 | **46** |
+| Check | **93 / 117** | 24 | 14 | **6** |
+| Observed | **27 / 117** | 90 | 0 | **0** |
 
-| Niveau | Actions globales | Lecture décisive |
-| --- | --- | --- |
-| L1 | 1–36 | Les tests sans réponse doivent rester bornés à cette disposition. A6/A14/A17/A24 produisent des animations temporaires malgré un plateau final identique. A10 révèle la sélection du contrôle et du relais. A20/A23/A31 changent la phase ; le compteur de pixels n’explique pas leur réutilisation. A36 est la première réussite. |
-| L2 | 37–47 | Le premier contrôle est identifié, puis une direction reconnue à A39 permet de comparer les sens. A40–43 préparent le premier relais. A44 échange la sélection entre deux relais. A45/A46 conservent une orientation courante inconnue malgré des correspondances de phase présentes mais non admissibles. A47 teste les deux maillons. |
-| L3 | 48–70 | Les contrôles sont permutés : le premier essai sélectionne le dernier maillon et le second le maillon intermédiaire. A49/A50 doivent rappeler ces acquis avant le nouvel essai. A58 reconnaît la direction initiale. Les rotations préparent ensuite le premier, le deuxième puis le dernier maillon ; A68 distingue bien son premier tour du dernier tour A69. |
-| L4 | 71–82 | Quatre relais sont préparés. A74/A77/A79 échangent encore les deux décorations de sélection. Au lancement A82, l’hérité ne mesure que **deux des quatre maillons prévus**, puis le récepteur changé et la fin officielle : le plan complet n’est pas une observation de quatre maillons. |
-| L5 | 83–96 | Les lignes visibles donnent déjà les correspondances. Le quatrième maillon est prêt avant les autres ; A91→A92 saute donc ce maillon. La reconnaissance de phase à A86 autorise le tour calculé suivant. A96 lance les cinq maillons. |
-| L6 | 97–117 | L’ordre réel des contrôles est `[1,2,4,3,0]`. Les tours sont calculés par leur distance dans le cycle. A108 passe de la direction 0 à 15 ; A116 termine le dernier relais. A117 teste la chaîne entière et le récepteur devient vert avant la fin officielle. |
+Le delta réel est **76 Why + 15 Check**. Outre les 42 Why d’alignement, des essais de sélection et de reconnaissance retrouvent les repères spatiaux. Les six Checks auparavant fautifs sont A44, A49, A50, A74, A77, A79 ; neuf autres Checks déjà favorables nomment aussi l’ancien relais sélectionné.
 
-Les faits propres proviennent de `chooseRelay` et de son état local réellement consommé : `bindings`, `bindingRefs`, `directions`, `currentDirection`, `chosenTurns`, `otherTurns`, `routeControlSlots`, `alignedLegs`, `nextLegIndex` et `routePoints`. Les coordonnées affichées sont les pixels natifs plus un ; elles ne sont pas des distances en cases.
+Les **81 Why et 81 Check propres** sont désormais favorables. Les **81 Observed propres restent orange** : un compteur de pixels ou un appui générique de la prédiction perd le relais identifié, la direction ouverte, reconnue ou projetée, ou le trajet animé. Les 36 explorations communes conservent 7 Why, 12 Check et 27 Observed favorables. Quatre triplets entièrement favorables sont proposés à A12/A13/A16/A19. Aucun registre d’admission commune n’est modifié.
 
-## Même action : amélioration et limites séparées
+## Exemples avant/après, faits et preuves
 
-### L6 action 1 / globale 97 — sélectionner le premier relais
+### A44 — retrouver la sélection qui change
 
-Le composé F disait seulement : « The visible line connects the selected control to the required piece so the selection can verify the connection of the next piece. » Son Check était absent. Le reçu 98 nomme les trois objets distincts et conserve la question expérimentale :
+L2/8 : le premier relais est prêt ; SIC doit identifier le contrôle du suivant.
 
-> The shortest route with the measured orientations requires 5 relays to reach the receiver at pixel (9, 39). The relay at pixel (29, 12) must redirect the signal to the relay at pixel (34, 25). The visible line connects the control at pixel (21, 53) to the relay at pixel (29, 12). Click at pixel (21, 53) can identify the selected relay to prepare the rotation of the relay at pixel (29, 12).
-
-> Check whether the relay at pixel (29, 12) changes its appearance. Identify the selected relay with the changed appearance. Check whether the returned selection matches the relay at pixel (29, 12).
-
-Le contrôle au pixel (21,53) sélectionne le relais (29,12), dont le destinataire est le relais (34,25). Le pointage n’est pas acquis au clic. La preuve native inspectée montre la ligne et les changements de sélection. Why et Check sont favorables ; Observed reste orange car le nombre de pixels n’explique pas la direction reconnue.
-
-A97 : décision `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:97:frame:a5ad272881f47352` ; faits SHA-256 `c9631b97ba8e94ca8c2d9a29f674d5a0ea5e2c5010dd780db6fcbf48bef65103` ; choix `21550fefc69dacfd44339adc0f263540ca88448e6df6f994b5ddb96750e8ed02`. Ligne `SELE/native.jsonl.audit.jsonl`, offset 28980881, 640655 octets, SHA-256 `84ce17346f14f2c2731bee8e147f16bc956192dfeaaed1ce48de98681a001440`.
-
-### L2 action 8 / globale 44 — ce qui change lors d’une sélection
-
-Check 98 :
+Ancien composé Check :
 
 > Check whether 1 relay changes its appearance. Identify the selected relay with the changed appearance.
 
-Le plateau et le témoin natifs montrent **deux** relais qui échangent la décoration de sélection : l’ancien la perd, le nouveau la prend. `linkedSelectionRecipient` accepte justement ce cas à partir du relais précédemment choisi et des couleurs réciproques. Le candidat hérite ici d’une imprécision ancienne ; il ne passe pas.
+Nouveau :
 
-Le correctif propre décrit le déplacement de la sélection depuis le relais précédent vers le nouveau relais, sans exiger qu’un seul corps change. Il conserve le cas de première sélection, où aucun relais précédent n’est connu. Ce correctif n’est pas crédité à la note 98.
+> Check whether the selection moves from the relay at pixel (19, 29) to a different relay. Identify the selected relay with the changed appearance.
 
-A44 : décision `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:60fc584af9e2231c` ; faits SHA-256 `9f0293e15993cf3010f3967877ac9632b4bcc2c532930ba2995af48d79d3f020` ; choix `961b16e843ceabbd9c3a18eb301c22e2b6424427e0ce913d47669726b6df2f3b`. Ligne `SELE/native.jsonl.audit.jsonl`, offset 9658991, 266559 octets, SHA-256 `1b532cf7bef461cb25718e5d5cb03f787867670c4d0e61fe4e95a1b2e5bbf223`.
+L’hérité disait lui aussi « exactly one relay ». Or l’ancien relais perd la décoration de sélection et le nouveau la prend : **deux changements réciproques** sont visibles sur la preuve A44. Le nouveau texte nomme l’origine connue, garde la destination inconnue et parle de sélection, sans attribuer de déplacement physique aux relais.
 
-### L3 actions 2–3 / globales 49–50 — pourquoi essayer encore un contrôle ?
+Avant clic, `selected=0`, `slot=1`, le contrôle 0 est relié au relais (19,29) et le contrôle 1 reste inconnu. La référence citée est `epoch:2:revision:38:frame:a5234bf6e8852378`. A44 passe du plateau `60fc584af9e2231c…` à `dc735558e8a230b4…` ; empreintes complètes dans le JSON. Les quinze Checks modifiés conservent cette séparation entre destination connue et inconnue.
 
-Why 98 A49 :
+### A45–46 — borner l’inconnu au relais courant
 
-> The shortest route with the measured orientations requires 3 relays to reach the receiver at pixel (47, 35). The relay at pixel (53, 11) must redirect the signal to the relay at pixel (26, 38). The connection of the control at pixel (33, 53) remains unknown. The control at pixel (33, 53) ranks first among the unmapped controls. Click at pixel (33, 53) can identify the selected relay to prepare the rotation of the relay at pixel (53, 11).
+Ancien Why A45 :
 
-Le premier clic a déjà identifié le contrôle du **dernier** maillon, alors que SIC doit encore préparer le **premier**. Ce lien est dans `bindings[selected]`, `bindingRefs` et la position de ce corps dans `route.legs`. Sans sa phrase, le lecteur peut croire que le premier essai a été ignoré. Le correctif propre rappelle l’acquis précédent uniquement quand sa référence figure parmi les preuves et que le corps identifié appartient à un maillon plus tardif. A50 présente le même problème avec le maillon intermédiaire.
+> The current appearance of the control at pixel (44, 53) does not match the recorded orientation.
 
-A49 : décision `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:49:frame:e865a29459e9edc1` ; faits SHA-256 `bb0fc15c015010ad56bd9475f6c0b874b76746f1f2e2f64a044f48fe8c16a84c` ; choix `015768ad3737ee4d6136d34f908e71dca35b89c51cb7e7a40ba4228fa467ee41`. Ligne `SELE/native.jsonl.audit.jsonl`, offset 11428670, 282554 octets, SHA-256 `b26c41315a20faba7df269648ab4deeb4d58d49254181931ef1ad2f853bfe3ec`.
+Nouveau :
 
-### L3 action 21 / globale 68 — un tour maintenant, encore un ensuite
+> The current orientation of the relay at pixel (45, 29) remains unknown.
 
-Hérité Why :
+Les faits retiennent déjà `phaseDirections[phase]=2` à A45 et `=1` à A46, mais `currentDirection=null` et `direction=null` pour la branche courante. Une phase en mémoire ne suffit pas à attribuer cette orientation au relais courant. Left reste un essai pouvant retrouver une orientation utilisable. Le Check distingue changement d’apparence et reconnaissance. À A46, Observed demeure orange : l’hérité dit que la reconnaissance a réussi et autorise la suite, détail perdu par le compteur de pixels.
 
-> This direction aligns with the receiver below and to the right (row 35, column 47) in 2 turns. The other direction takes 14.
+### A49–50 — pourquoi poursuivre après une identification réussie
 
-Composé 98 Why :
+A48 a identifié un contrôle, mais celui-ci commande le dernier relais de la chaîne. A49 identifie ensuite le relais intermédiaire ; le premier relais requis reste non identifié.
 
-> The shortest route with the measured orientations requires 3 relays to reach the receiver at pixel (47, 35). The orientations of the earlier relays match the planned route. The relay at pixel (26, 14) must redirect the signal to the receiver at pixel (47, 35). Left requires 2 turns to align the relay at pixel (26, 14) with the receiver at pixel (47, 35). Right requires 14 turns to align the relay at pixel (26, 14) with the receiver at pixel (47, 35). 2 turns are less than 14 turns. This press should advance the orientation of the relay at pixel (26, 14) over 1 turn.
+L’ancien composé A49 passait directement à :
 
-Composé Check :
+> The connection of the control at pixel (33, 53) remains unknown.
 
-> Check whether the returned orientation of the relay at pixel (26, 14) matches the projected orientation. 1 additional turn should remain to align the relay at pixel (26, 14) with the receiver at pixel (47, 35).
+Le nouveau ajoute :
 
-Le nouveau Check est meilleur : il exige le prochain état et conserve le tour supplémentaire avant l’alignement. Le Why explique le choix de Left, mais perd « below and to the right », un repère utile que deux coordonnées ne remplacent pas. Les **42 Why d’alignement** restent donc orange sur 98. Le correctif propre restaure cette relation qualitative à partir des points réellement capturés, avec le même seuil de proximité que l’hérité et sans distance numérique inventée.
+> Action 48 identified the control at pixel (13, 53) and the relay at pixel (26, 14). The relay at pixel (26, 14) belongs to the later stage of the planned route.
 
-A68 : décision `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:68:frame:785b2e109aab0fa8` ; faits SHA-256 `86dd7718bc3e27c0d6e445d5ad9f731a5c526f008c71f20c81c4089d87fe58d7` ; choix `395e39fc6367dbaed0e9a7744304b5744ed7accdcbfefbaf2e25a4d2448a14e5`. Ligne `SELE/native.jsonl.audit.jsonl`, offset 17529985, 343241 octets, SHA-256 `ef3395df64ddc6e7b4cc2fa3d503a464486bdcbafb862756f1ce65ddd71a8ef2`.
+Il conserve ensuite le premier contrôle encore non mappé, l’incertitude sur sa destination et le but de préparer le relais (53,11). A50 cite **Action 49**, le contrôle (33,53) et le relais (26,38), avant d’essayer (53,53).
 
-### L6 action 21 / globale 117 — plan prêt, parcours puis résultat
+Les références sont déjà acquises avant ces nouveaux clics : `bindingRefs[0]` à A49 pointe vers `epoch:3:revision:49:frame:e865a29459e9edc1`, retour acquis d’A48 ; `bindingRefs[1]` à A50 vers `revision:50:frame:54a231b5a95c9a2e`, retour acquis d’A49. Ces références sont citées. Les indices des maillons acquis sont 2 puis 1, alors que le premier maillon inachevé reste 0. Le novice comprend pourquoi une identification réussie ne suffit pas encore.
 
-Composé 98 Why :
+### A68 — où regarder et pourquoi un seul appui maintenant
 
-> All 5 recorded orientations match the shortest route with the measured orientations. The planned route follows the sequence of the relay at pixel (29, 12), the relay at pixel (34, 25), the relay at pixel (56, 34), the relay at pixel (46, 9), the relay at pixel (16, 21), and the receiver at pixel (9, 39) from the source at pixel (4, 12). Space can test the planned route.
+L’hérité précisait « below and to the right », perdu par l’ancien composé qui donnait seulement les deux pixels. Le nouveau rétablit :
 
-Composé Check :
+> The relay at pixel (26, 14) must redirect the signal to the receiver at pixel (47, 35) below and to the right of this relay.
 
-> Follow the signal from the source at pixel (4, 12) along the planned route. Check whether the signal reaches the receiver at pixel (9, 39). Check whether the receiver at pixel (9, 39) changes its appearance. Check whether the game completes this level.
+Il conserve **Left : 2 tours ; Right : 14 tours**, puis indique que cet appui n’avance que d’un tour. Le Check conserve le tour supplémentaire nécessaire. Les positions retenues [25,13] et [46,34] donnent l’écart [21,21] ; le texte en tire une direction qualitative, pas un nombre de cases.
 
-Le Why distingue orientations enregistrées et trajet encore à tester ; le Check sépare suivi du signal, arrivée au récepteur, changement du récepteur et fin officielle. Les deux sont favorables.
+Les **76 repères spatiaux**, **42 comparaisons de tours**, **15 identités de sélection**, **14 portées d’orientation inconnue** et **2 références au clic précédent** concordent avec les faits. A108 garde correctement **0 → 15**, un tour Left contre quinze Right, vers le relais en haut à gauche.
 
-Observed hérité :
+## Observed : limites toujours ouvertes
 
-> The animation shows the receiver change appearance on the same board after launch. The signal can be followed along all 5 relay legs. The game recorded another completed level.
+A82, L4/12, prépare quatre maillons. L’hérité distingue **deux maillons observés sur quatre prévus**, changement du récepteur et niveau officiellement enregistré. Le composé dit seulement « SIC completed level 4. » La réussite officielle ne prouve pas que les quatre maillons ont été visuellement suivis. La comparaison A82 est inspectée ; son animation complète ne l’est pas. Le constat borné à deux maillons reste conservé en orange.
 
-Chaque alternative composée dit seulement :
+A117, L6/21, prépare cinq maillons puis lance Space. Why nomme l’ordre réel des relais ; Check distingue propagation, arrivée, changement du récepteur et fin officielle. Les **44 frames** ont été vues : le récepteur est jaune à F35, devient vert à **F36**, puis la bordure officielle verte apparaît à **F37**. Le composé « SIC completed level 6. » perd cette succession physique et reste orange.
 
-> SIC completed level 6.
+Aux sélections et rotations, les alternatives de pixels ou d’appui générique de prédiction restent également orange : elles ne disent pas quel relais a été identifié ni quelle direction est utilisable. Leur répétition dans l’audit n’est pas un doublon de phrase affichée et ne pénalise pas la note.
 
-Le trajet physique et le récepteur qui devient vert sont perdus. L’animation inspectée montre leur ordre, notamment le récepteur encore jaune aux trames 32–36, devenu vert à la trame 37, puis la bordure officielle verte. Observed reste orange. À A82, le futur producteur commun doit de plus conserver la limite de deux maillons observés sur quatre prévus.
+## Inspection visuelle réellement effectuée
 
-A117 : décision `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:117:frame:30410dfcaedc29a9` ; faits SHA-256 `32805911c3579345fb2dca6c792bbcce8962d7f1b45896be8aaf0ab68a5235c4` ; choix `d387cab863ac16d529cad3474197e59c5044ff9ef0c4c51d4f5a4ae8c8a46df2`. Ligne `SELE/native.jsonl.audit.jsonl`, offset 36484443, 737441 octets, SHA-256 `bd2a4a6aa73a8c9481629dc2b760cc80728ca1f86f0d9cc2e528496f4a4769d7`.
+Export sans rejeu depuis les reçus acquis : [run 48489912881](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48489912881), job `148957994418`, source native `eac52f90`.
 
-## Inspection réelle des preuves
+**Quinze comparaisons** plateau avant/après et preuve avant/après : A10, A14, A36, A37, A38, A40, A44, A47, A48, A68, A70, A82, A96, A97, A117. Les quatre feuilles conservent les empreintes de la revue précédente ; leurs métadonnées sont liées au nouveau reçu.
 
-Les exports du run [48486786372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48486786372), job `148947548516`, extraient les images du reçu 98 sans nouveau replay. Inspection effective des plateaux avant/après et des crops pour **A10,14,36,37,38,40,44,47,48,68,70,82,96,97,117**. Les 102 autres actions ont une relecture textuelle/factuelle et leurs métadonnées contrôlées ; leur inspection visuelle n’est pas revendiquée.
+**Toutes les 85 frames** de trois animations : A14 F0–15 ; A47 F0–24 ; A117 F0–43, dans douze pages. A14 montre la propagation temporaire, le récepteur manqué, le flash rouge F14 et le retour stabilisé F15 ; plateau final identique ne signifie donc pas aucune animation. À A47, le récepteur devient vert F16, la fin officielle apparaît F17, puis le niveau suivant F24.
 
-| Planche native inspectée | Actions | SHA-256 PNG |
+Les 16 PNG et empreintes sont conservés par [sele-delta-eac52f90-manifest.json](sele-delta-eac52f90-manifest.json). Le recadrage A10 omet le relais changé ; celui d’A36 ne montre que le dernier segment. Les plateaux complets et les animations apportent le contexte manquant. Aucune inspection de toutes les images du parcours n’est revendiquée.
+
+## Note actuelle : 3,8 / 5
+
+| Axe | Note | Motif |
+| --- | ---: | --- |
+| Clarté, vocabulaire compris | **4,0** | Objets, directions, sens de rotation et portée d’un appui explicites. L’exploration commune garde comparaisons opaques et attentes absentes. |
+| Fidélité | **4,0** | Sélection réciproque, destination inconnue, orientation courante et acquis antérieurs concordent avec les faits. Les constats physiques restent insuffisamment exprimés. |
+| Enchaînement | **3,0** | A49–50 explique le choix suivant ; les 81 Observed propres perdent encore les acquis qui relient sélection, reconnaissance, rotation et lancement. |
+| Utilité des preuves | **3,5** | Références/offsets exacts, 15 comparaisons et 85 frames vues. Certains recadrages et résultats composés ne désignent pas le fait décisif. |
+| Couverture décisive | **4,6** | **49/53** moments avec triplet candidat, faits retenus et preuves antérieures liées. |
+
+Calcul : **(4 + 4 + 3 + 3,5 + 4,6) / 5 = 3,82**, arrondi à **3,8**. La note de la source 98 demeure **3,5** ; la note historique F ne change pas. Aucun texte hérité ni candidat commun isolé ne gagne de points.
+
+Le sélecteur actuel donne **35 moments / 33 triplets**, **30 variantes**. A49, auparavant ajouté par la lecture humaine, est désormais aussi mécanique ; seuls **18** ajouts humains distincts sont donc conservés. L’union reste **53 moments / 49 triplets** ; Checks absents à A1/A2/A6/A10. Présence de candidats et admission sémantique demeurent distinctes.
+
+Barème : [explainability-rubric.md](../sic-choice-rationale-109/explainability-rubric.md), blob `66cab3708f9a0d1b17eeb8a39517089c6029d61b`. Le JSON conserve les moments actuels et raisons des ajouts.
+
+## Reprise et actions exactes à ouvrir
+
+Producteur actif corrigé : blob `100061046522f93d9287a768d78a4797bf624c09`. Onze tests ciblés (sept existants, quatre ajoutés) : `dc3b5df25bb251c4007f939cdcf5191b3d241583`. Aucun correctif de code ni nouveau rejeu n’est demandé par ce delta documentaire.
+
+**Prochaine action :** sauvegarder cette revue sur `codex/sic-clarity-lot-2`, puis rapprocher les propositions des autres lots. Les cinq dossiers communs antérieurs restent ouverts : Checks exploratoires absents ; comparaisons nommant leurs deux commandes et l’ordre des ex æquo ; animation temporaire et plateau final ; Observed distinguant direction ouverte/reconnue/projetée ; trajet/récepteur séparés de la fin officielle. Le garde A82 doit rester **2 maillons observés / 4 prévus**, même avec réussite officielle inchangée.
+
+Dans Playground, reprendre SELE depuis L1 de la source relue :
+
+| Action globale | Niveau / geste local | Vérification |
 | --- | --- | --- |
-| `SELE-A10-37.png` | 10, 14, 36, 37 | `c144a401288c6c821e8330ec9c087746142bbb964f74e1dcc66608d31ac62b6e` |
-| `SELE-A38-47.png` | 38, 40, 44, 47 | `f474a1a0b3fc634b487520799f89b6aa52f52f5610881aab929da17a7d699473` |
-| `SELE-A48-82.png` | 48, 68, 70, 82 | `289ee13339b769dc26a605bb595f3b4ef520484808daa44a634cbf509d9ce1de` |
-| `SELE-A96-117.png` | 96, 97, 117 | `693a4049ff40771bfac19a8f36f1e6634ffdf1fd4b2bf1784f6e2242327e5c76` |
+| **A44** | **L2 / 8** | Deux décorations réciproques lors du changement de sélection. |
+| **A45–46** | **L2 / 9–10** | Inconnu borné au relais courant ; reconnaissance d’A46 toujours conservée en orange. |
+| **A48–50** | **L3 / 1–3** | Acquis sur des maillons ultérieurs, puis raison d’essayer le prochain contrôle. |
+| **A68–69** | **L3 / 21–22** | Récepteur en bas à droite ; deux tours Left puis un. |
+| **A82** | **L4 / 12** | Deux maillons observés sur quatre préparés ; fin officielle distincte. |
+| **A108** | **L6 / 12** | Passage 0 → 15, un tour Left vers le relais en haut à gauche. |
+| **A117** | **L6 / 21** | Cinq maillons, récepteur vert F36, résultat officiel F37 ; Observed orange. |
 
-Les pages d’animation effectivement inspectées couvrent A14 trames 0–15, A47 trames 16–24 et A117 trames 32–43. Le JSON conserve leurs empreintes et indices exacts. A14 montre un trajet temporaire, un récepteur manqué, un flash rouge puis le plateau initial ; un plateau final identique ne permet donc pas de conclure à une absence d’animation.
-
-Le crop A10 de 7×7 ne montre que le contrôle alors que le retour modifie aussi le relais. Le crop A36 couvre le dernier segment vertical et le récepteur, sans montrer tout le trajet horizontal antérieur. Les crops propres L2–L6 couvrent le circuit, les contrôles et le récepteur ; la dernière image de victoire précède le changement de plateau. Une image finale ne suffit pas à compter toutes les étapes de l’animation.
-
-## Note sur le seul reçu 98
-
-**3,5/5** selon les cinq axes à poids égal du [barème](../sic-choice-rationale-109/explainability-rubric.md).
-
-| Axe | Note | Motif sur le texte natif relu |
-| --- | ---: | --- |
-| Clarté | 3,5 | Les contrôles, relais, destinataires et nombres de tours deviennent identifiables. Les repères directionnels utiles manquent encore sur 42 Why et certaines comparaisons communes restent opaques. |
-| Fidélité | 3,5 | Les directions courantes et distances choisies sont capturées. A45/A46 nient trop largement une correspondance de phase, et six Check de sélection comptent un seul relais modifié malgré le garde réciproque. |
-| Enchaînement | 2,5 | Le prochain maillon et les tours restants sont expliqués. Le lien A48→49→50 manque, et Observed perd les acquisitions qui justifient les étapes suivantes. |
-| Preuves | 3,5 | Faits/références/offsets intègres et crops propres larges ; 15 actions inspectées visuellement. Quelques crops communs sont trop locaux, et la phrase de résultat ne nomme pas les faits physiques visibles. |
-| Couverture décisive | 4,6 | **49/53** moments disposent des trois candidats, des faits retenus et des preuves liées. Cela ne vaut pas qualification sémantique. |
-
-Le sélecteur exact `selectDecisiveMoments` de `scripts/sic-explainability-rating.mjs` (blob `3208b27e799d251f6eb20da5e69240bce658df8f`) a produit **34 moments / 32 triplets complets**, sur 29 variantes. La lecture chronologique ajoute **19** transitions distinctes : A6,10,14,23,24,39,43,46,49,50,58,64,69,79,86,91,95,108,116. Le total est 53, avec Check absent à A1/A2/A6/A10 ; 49/53 donne 4,6/5. Le JSON conserve chaque raison d’ajout et chaque test de présence. Il n’y a aucune admission commune.
-
-La note F **2,5/5 sur A12 et A117 seulement** reste historique : axes 2,5 / 3 / 2,5 / 2,5 / 2 (10/25), empreinte d’échantillons `a6fed7e4bb7f5958dd6df3ca445d784a7d4845f5263022e55b146d784afd6eec`. L’empreinte F `941cbea74f1ad8c0abaddba4eb08eaf8bb84fbae41c54ecad9e5eb910868ed1f` désigne son **eventTrace** ; elle ne remplace pas le digest de comparaison des commandes.
-
-## Correctifs propres prêts et intégration commune
-
-Les blobs du producteur `100061046522f93d9287a768d78a4797bf624c09` et des tests `dc3b5df25bb251c4007f939cdcf5191b3d241583` corrigent les quatre défauts propres : échange de sélection, rappel du contrôle déjà relié à un maillon ultérieur, portée de l’orientation inconnue, repères directionnels qualitatifs. Ils contiennent onze tests ciblés (sept existants et quatre nouveaux). Ils sont intégrés dans le complément `eac52f90` ; leur typecheck/tests CI ont réussi selon le coordinateur, et leur natif est en cours au moment de cette note. Aucun bénéfice de ces changements n’est inclus dans la note 98.
-
-Les nouveaux contre-exemples couvrent deux relais réciproquement modifiés, le refus d’une référence absente/future pour le rappel précédent, une phase connue mais non admissible dans la branche et les points natifs (55,33)→(45,8) exprimés qualitativement sans inventer 10 ou 25 cases.
-
-À rapprocher lors de l’intégration commune :
-
-- **Exploration publique** : rendre les quatorze Check absents et expliciter les termes des comparaisons/ties ; permuter les identités avec des comptes égaux doit conserver le vrai critère.
-- **Observed intermédiaire** : distinguer sélection identifiée, direction encore ouverte, direction reconnue et orientation seulement projetée ; un même compteur de pixels ne peut pas donner le même constat dans ces quatre situations.
-- **Observed animé** : distinguer l’apparition temporaire du signal, la dernière image stabilisée, les maillons effectivement suivis, le récepteur et le résultat officiel. Le test A82 doit accepter seulement deux maillons observés sur quatre prévus.
-- **Preuve commune** : un crop de contrôle seul ne prouve pas l’identité du relais qu’il sélectionne. Conserver la région réciproque lorsque le retour l’utilise.
-
-Aucun routage par code de jeu n’a été ajouté au commun.
-
-## Prochaine action exacte / Playground
-
-Terminer le complément SELE depuis **L1**, run `48487463707`, puis relire uniquement les champs/proofs modifiés face à ce reçu 98 en réutilisant les verdicts des autres champs après comparaison exacte.
-
-Ouvrir les actions suivantes dans la session native SELE, avec la numérotation globale du reçu :
-
-| Niveau / action du niveau | Action globale | Question à vérifier |
-| --- | ---: | --- |
-| L1 / 10 puis 14 | 10, 14 | La sélection et l’animation temporaire sont-elles nommées avec leurs bons témoins ? |
-| L2 / 8–10 | 44–46 | Échange de sélection, orientation courante encore inconnue, puis reconnaissance. |
-| L3 / 1–3 | 48–50 | Pourquoi les contrôles précédemment identifiés ne préparent-ils pas encore le premier maillon ? |
-| L3 / 21–22 | 68–69 | Un tour maintenant, un dernier tour ensuite ; destinataire en bas à droite. |
-| L4 / 12 | 82 | Deux maillons réellement suivis malgré quatre maillons prévus et un niveau réussi. |
-| L6 / 1 | 97 | Contrôle (21,53), relais (29,12), destinataire (34,25) bien distincts. |
-| L6 / 12 | 108 | Retour cyclique 0→15 et destinataire en haut à gauche. |
-| L6 / 20–21 | 116–117 | Dernier alignement, lancement, trajet, récepteur puis fin officielle. |
-
-La calibration du premier niveau fait partie de la preuve : ne pas repartir directement d’un niveau tardif. L’intégration sur main, la campagne complète et la publication attendent le rapprochement des cinq lots.
+Aucune intégration sur main, publication, campagne complète ou admission commune n’est incluse.

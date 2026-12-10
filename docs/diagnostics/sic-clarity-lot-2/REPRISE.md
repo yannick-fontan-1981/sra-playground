@@ -2,21 +2,21 @@
 
 ## Point de reprise actif
 
-- Branche `codex/sic-clarity-lot-2`, base main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Parent publié `4e97bc543e526eea447716fbadc873dc494ae831`.
-- Les **22 jeux / 143 niveaux / 3 888 actions** possèdent un parcours natif vérifié sur les sources identifiées ; aucune campagne unique de HEAD.
-- **SNAR 4e97bc54 : échec natif**, run 48496073860, job 148978574266, artefact 16377023277, digest `sha256:8d3369a39d6cf468d3923f5e785ffa42fdad0ceebc940928e7376e83289256d9`. Typage et tests réussis, puis arrêt après une commande, avant retour acquis : « Native retained state requires explicit JSON values ». Aucun niveau ni résultat F crédité à cette source. Le correctif JSON est en préparation ; la note 3,3/5 reste celle de a738.
-- **RE86 source 3c2eb27** : 561 actions natives vérifiées. Root a terminé A1–186 : 170 Why et 30 Check modifiés relus, 358 champs identiques repris ; propositions 169 Why / 186 Check / 0 Observed. Les Why A33 et A155–163/A180–186 restent orange. Dix-huit paires et trois frames inspectées. A187–561 est relu par r11l, dossier complet en assemblage.
-- **SS07 a738 : 2,5/5**, revue publiée de 549 actions, 1 647 champs, 24 paires, 27 frames. Propositions Why 2 / Check 340 / Observed 0. **COLM eac : 3,6/5**, revue publiée de 103 actions, 107 champs delta et 202 identiques ; propositions 67 / 94 / 0.
-- **SELE eac** : delta relu (76 Why, 15 Check), 15 paires et 85 frames ; note 3,8/5 et dossier en sauvegarde. SK48 : A1–71 relu par catr, suite reprise par upst ; lacune de chaîne et focus ancien conservée orange.
-- Une interruption du runtime a perdu les copies en mémoire, sans perdre les commits ni les artefacts. Le présent export relit uniquement les verdicts RE86 d693 déjà sauvegardés. Aucun jeu n'est rejoué pour cette récupération.
-- Registre partagé inchangé ; admissions, intégration main, campagne complète et site réservés au rapprochement des cinq lots.
+- Branche `codex/sic-clarity-lot-2`, base main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Parent publié `4c118a87ea70c860b4c4f9b0ca94f0d79eef5e3b`.
+- **SNAR : correction JSON publiée dans ce commit**, puis nouveau rejeu ciblé L1–L6 demandé. Les deux champs absents `entryRejection` et `previousObstacleRef` sont explicitement null ; les tests passent l'état retenu au validateur `canonical`. Aucun résultat du nouveau SHA n'est encore crédité.
+- Tentative SNAR précédente **4e97bc54**, run 48496073860 : typage et tests réussis, mais zéro niveau terminé, une commande, erreur de valeur JSON indéfinie avant retour acquis. Artefact 16377023277, digest `8d3369a39d6cf468d3923f5e785ffa42fdad0ceebc940928e7376e83289256d9`. Le rapport d'échec reste conservé.
+- **SELE eac52f90 terminé et publié : 3,8/5**. 117 actions, 91 champs modifiés relus, 15 paires et 85 frames inspectées ; 88 Why, 93 Check et 27 Observed favorables. A44 remplace « 1 relay changes » par le changement de sélection du relais situé en (19,29), en conservant les deux décorations réciproques.
+- **COLM eac : 3,6/5**, dossier publié ; **SS07 a738 : 2,5/5**, dossier publié. Les candidats communs restent isolés.
+- **RE86 3c2eb27** : 561 actions natives vérifiées, delta intégral relu. Root A1–186 est publié (169 Why / 186 Check / 0 Observed favorables). L'assemblage A187–561 attend seulement la récupération des anciens verdicts d693 : export sans rejeu, source 4c118a87, run 48497472527.
+- **SK48 a738** : catr transmet A1–71 à upst, qui poursuit A72–348. R11l traite ensuite le raccord de chaîne et le focus de la pièce contrôlée.
+- **22 jeux / 143 niveaux / 3 888 actions** vérifiés sur les sources identifiées. Les données natives et les notes restent liées à chaque SHA, jamais au dernier HEAD par simple héritage. Registre partagé inchangé.
 
 ## Prochaine action exacte
 
-1. Lire le job « Retained editorial baselines » déclenché par ce commit. Réutiliser les 561 verdicts d693 pour assembler le delta RE86 3c avec le fichier root publié.
-2. Publier la correction JSON propre SNAR puis rejouer SNAR seul de L1 à L6 ; exiger les six préfixes F 16/24/23/36/35/29. Les tests ciblés doivent faire passer l'état retenu au validateur JSON de production.
-3. Publier SELE eac, achever SK48 a738 et traiter son focus propre avant un éventuel rejeu ciblé. Après succès SNAR, exporter ses preuves et relire les seuls deltas.
-4. Consolider les 22 notes, 11 664 champs et le guide d'actions Playground. Les preuves PNG relues ne constituent pas un contrôle navigateur.
+1. Lire la CI SNAR déclenchée par le présent replay-request. Exiger le typage, tous les tests, 6 niveaux / 163 actions et les préfixes F 16/24/23/36/35/29. En cas d'échec, conserver son artefact et corriger la cause avant tout crédit.
+2. Lire le job prior du run 48497472527 pour récupérer les 561 verdicts d693 et publier le delta RE86 3c complet avec sa note.
+3. Exporter les preuves du reçu SNAR réussi, sans rejouer, puis lire le delta natif. Finir SK48 et son correctif propre éventuel.
+4. Publier l'index des 22 notes et 11 664 champs, les cas communs et les actions exactes Playground. L'intégration main, la campagne complète et le site restent au rapprochement des cinq lots.
 
 ## Preuves réutilisées avant tout rejeu
 Les trois reçus de `docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/{R11L,UPST,CATR}.json` et les revues F existantes ont été relus.

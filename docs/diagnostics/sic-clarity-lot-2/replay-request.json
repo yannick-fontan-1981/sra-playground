@@ -8,11 +8,16 @@
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
-  "revision": 1,
+  "revision": 2,
   "previousRun": {
     "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
     "runId": 48487009279,
     "conclusion": "native_verified_163_actions_complete_text_and_selected_image_review"
   },
-  "notes": "Own revealed-grid family only. Capture the actually used previous motion and last rejected probe; distinguish observed occupancy from prediction; explain waiting versus crossing and the immediate next segment. Fifteen clarity tests passed locally with exact dependencies. Full typecheck and four family acquisition tests plus lot tests in CI, then SNAR L1-L6 with unchanged original budgets and all F level prefixes. No shared grammar, renderer, registry, main integration or site publication."
+  "notes": "Own revealed-grid family only. Capture the actually used previous motion and last rejected probe; distinguish observed occupancy from prediction; explain waiting versus crossing and the immediate next segment. Fifteen clarity tests passed locally with exact dependencies. Full typecheck and four family acquisition tests plus lot tests in CI, then SNAR L1-L6 with unchanged original budgets and all F level prefixes. No shared grammar, renderer, registry, main integration or site publication. Correct missing optional retained-state fields to explicit null; preserve stale rejection clearing. Add canonical(state) production serialization assertions after acquisition returns. Do not credit the failed prior attempt.",
+  "previousAttempt": {
+    "sourceSha": "4e97bc543e526eea447716fbadc873dc494ae831",
+    "runId": 48496073860,
+    "status": "native_json_failure_before_acquired_action"
+  }
 }

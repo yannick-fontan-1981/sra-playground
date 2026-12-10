@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { canonical } from '../src/logos-engine/canonical.ts';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
 import { createSicNavigateRevealedGrid } from '../src/sic/navigate-revealed-grid.ts';
 
@@ -41,6 +42,8 @@ test('a pulse confirms a door opening even when it reveals no new cells', async 
   const before = rowsAt(0, true), after = rowsAt(0, false, true);
   const receipt = await family.after(proposal, 0, await observe(before, 1), await observe(after, 2), before, after);
   assert.equal(receipt.matched, true);
+  await family.record(await observe(before, 1), await observe(after, 2), proposal.actions[0]!, before, after, proposal, 0, [before, after]);
+  assert.doesNotThrow(() => canonical(family.state()), 'first acquisition must remain explicit native JSON');
 });
 
 test('a forced landing requires evidence at the marked cell during the return', async () => {
@@ -78,9 +81,11 @@ test('a rejected entry retains only its actual before/after evidence and is clea
   assert.deepEqual(returned.entryRejection, { from: 0, target: 1, command: 'ACTION4',
     beforeRef: before.observation_ref, afterRef: refused.observation_ref });
   assert.equal(returned.readingRef, refused.observation_ref);
+  assert.doesNotThrow(() => canonical(family.state()), 'the rejection and absent obstacle reference are explicit JSON');
   const nextProposal: Proposal = { ...proposal, local: returned };
   await family.record(refused, after, proposal.actions[0]!, first, landed, nextProposal, 0, [first, landed]);
   const next = (family.state() as { state: Proposal['local'] }).state;
-  assert.equal(next.entryRejection, undefined);
+  assert.equal(next.entryRejection, null);
+  assert.doesNotThrow(() => canonical(family.state()), 'clearing the rejection must not introduce undefined');
   assert.equal(next.last.position, 1);
 });
