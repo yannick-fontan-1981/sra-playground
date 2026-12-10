@@ -1,5 +1,11 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Série 19 · En cours · SS01 et SS05
+
+Point de départ `a3adb7ff`, main `1e48ce6c` déjà ancêtre. L’[archive de référence](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48658732686/artifacts/16462736649) de `8bbf37e6` correspond au SHA-256 publié `c530cd07c8d03e7793d73c05107d477206f06e7dd4e95e15738339c9be387dd1`. Préserver les 400 + 491 admissions, les commandes et les images des 16 niveaux.
+
+SS01 A374–377. L’échange précède une marche interrompue. A375 laisse un seul pixel de la couleur de la pièce dans la case attendue. La silhouette complète réapparaît à A376. À A377 la case de destination change de motif. Son rôle pour le transfert reste à vérifier. Pour SS05, comparer les deux types de repères et les appuis avant de qualifier les ouvertures et les 73 contrôles absents de L7–L8. Rejouer depuis L1, revoir chaque champ, puis actualiser la branche depuis main et vérifier le registre et la continuité.
+
 ## Série 18 · Terminée · SS01 et SS05
 
 Branche `codex/sic-clarity-lot-3`. Campagne `4e150e33`, [revue](series-18.md) `12383a06`, synchronisation de `main` `1e48ce6c` vers le lot `2868b7ed`, dernier [contrôle réussi](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48658732686) sur `8bbf37e6`. Aucun changement du moteur entre ces deux derniers SHA. Aucun envoi du lot vers main ni publication.
