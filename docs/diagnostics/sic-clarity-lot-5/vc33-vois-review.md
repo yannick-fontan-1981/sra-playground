@@ -132,3 +132,21 @@ Après le replay, ouvrir dans Playground, dans l’ordre :
 
 Sauvegarder ensuite SHA, parcours vérifié, verdict indépendant des trois champs,
 exemples anglais réellement émis, références des preuves et prochaine action exacte.
+
+
+## Reprise après lecture complète de 9b66471f
+
+**Source relue : `9b66471fdae9020a0db9c597f8833c41bc6ca8e6`**, run `48479033426`, job `148922555953`, artefact `16369442671`, SHA256 `37731270549f177cdfea98b1f4f96978a0de98f342e8af5e50de3289e88593e6`. Les **388 actions / 1 164 champs affichés** et **388 candidats typés** ont été lus dans l’ordre. Les rasters, localisateurs d’audit, publications différées et crops ont été vérifiés avant déconnexion. Les mêmes couples exacts ont ensuite été récupérés depuis `LOT5_ROW` pour persister les ledgers.
+
+| Jeu | Rejeu source9b | Why / Check / Observed affiché admissibles | Texte candidat / candidat avec preuve adéquate | Note9b affichée / hypothèse typée |
+| --- | --- | --- | --- | --- |
+| VC33 | 7 niveaux / 192 actions, exact F | 70 / 50 / 0 sur 192 | 35 / 7 sur 192 | 2,7 / 3,1 |
+| VOIS | 6 niveaux / 196 actions, exact F | 97 / 168 / 0 sur 196 | 164 / 124 sur 196 | 3,3 / 3,8 |
+
+Aucune admission UI n’a été activée. Les notes portent uniquement sur 9b et le périmètre complet relu ; elles ne créditent pas les modifications ultérieures. Voir `vc33-9b66471f-field-review.json`, `vc33-9b66471f-review.md`, `vois-9b66471f-field-review.json`, `vois-9b66471f-review.md`.
+
+Défauts confirmés : VC33 confond seuils de passage et références finales, perd l’usage futur du réapprovisionnement, prétend parfois préserver un alignement momentanément sacrifié, omet les marques qui suivent le remplissage et leurs pixels dans 185 preuves non finales. VOIS omet 28 changements de couleur du mobile, appelle auxiliaires et cibles du même nom, laisse un voisinage inconnu non localisé, et coupe des voisins ou origines dans huit preuves ; les 39 crops de sélection ne prouvent pas l’immobilité de tous les autres pions.
+
+**Source suivante gelée : `db10012306fd4073935c873605ff823b8c02942f`**. Les corrections portent uniquement sur les deux producteurs familiaux, leurs lecteurs/compositeurs et tests. Les 18 premiers tests ont passé localement avant déconnexion ; le typage global a passé sur `72ce3f1f`. Les deux derniers garde-fous sont : expliquer un sacrifice même si une autre cible progresse ; ne pas vérifier une couleur dans la cellule que le mobile quitte. La CI db100 doit vérifier **20 tests familiaux**, le typage et les rejeux depuis L1 avant de qualifier ces corrections.
+
+**Prochaine action exacte** : attendre le reçu db100 VC33/VOIS, vérifier les 388 mêmes commandes/effets F, les nouveaux cadrages et les faits précédents, puis relire uniquement les champs modifiés et noter cette nouvelle source séparément. Ne pas recopier une qualification de 9b sur un texte modifié. Inspecter les PNG : VC33 A26/38/40/46/98/105/114/178/192 ; VOIS A27/59/70/116/125/152/170/182/184/196. Fin VC33A192 et VOISA125/A196 : frame native 1 (index0), ancien plateau. Aucun rejeu local, merge main ou publication.

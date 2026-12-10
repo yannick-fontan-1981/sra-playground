@@ -106,3 +106,14 @@ Source `72ce3f1fafd481640a036b3a843b289280abccb0`, run48485082391, job1489418525
 CASC2d est relu intégralement par identité des95 reçus et revue des32Why modifiés : note3,7/5 ;93Why/93Check candidats, aucun Observed actif admis. KATA2d144actions relues : note3,8/5,144Why/144Check et144retours proposés ; comparaison des144 paires d'images efef→2d à terminer. GMAP2d reste2,9/5 : A66 comptait à tort dix connexions comme révélées, dont neuf seulement possibles. Le correctif de ce gel dit «1 additional connection.9 possible connections remain unconfirmed.» Les faits, la mémoire et le prochain geste restent identiques.
 
 **Prochaine action exacte :** suivre le CI de ce gel VC33/VOIS/GMAP depuisL1 (19niveaux/457actions attendus ;41tests familiaux/export attendus). Il vérifie aussi les deux derniers garde-fous VC33/VOIS et le correctif GMAPA66. Après les parcours, récupérer et comparer les preuves archivées KATA/CASC/GMAP/ONDE/TRIA/VC33/VOIS, puis relire les seuls changements et sauvegarder le registre final et les repères Playground. Les images et les résultats TEQU/TR87 déjà relus seront reconstitués depuis les mêmes octets archivés, sans nouveau rejeu.
+
+
+## Checkpoint des preuves récupérées et du natif db100123
+
+Source `db10012306fd4073935c873605ff823b8c02942f`, run 48486866050, job 148947813644 : **41/41 tests et typage réussis**. VC33 finit 7 niveaux/192 actions, VOIS 6/196, GMAP 6/69 ; les neuf comparaisons F passent pour chacun.
+
+La récupération des archives a vérifié 1 750 ancres brutes. KATA144, CASC95, GMAP69, ONDE44 et TRIA119 conservent exactement leurs images publiques et leurs crops avant/après aux sources comparées. VC33/VOIS conservent les images publiques ; 185 et47 crops modifiés sont retrouvés dans ces images, sans crop introuvable sur les388 actions. Quinze planches décisives sont sauvegardées avec les hashes et la source native dans `proof-recovery-manifest.json`. Le contrôle visuel du renderer commun reste à faire lors du rapprochement.
+
+Les revues finales TEQU/TR87 sont maintenant sauvegardées (305 actions, 915 champs, notes 4,0/5 sur8c), ainsi que ONDE72ce (44 actions, 132 champs, note3,4/5). ONDE admet éditorialement32 Why,32 Check,8 Observed actifs et21 Observed proposés séparés. Les rapports et figures conservent les avant/après et preuves.
+
+**Prochaine action exacte :** finir le delta GMAP/VOISdb100 et le supplément visuel TRIA72ce. VC33 garde trois défauts propres détectés dans sa dernière relecture : A46 doit conserver le retrait15→18 ; A178 doit relier le réapprovisionnement à la cible finale18 ; A99/A101 doivent exclure le transfert refusé dans cet arrangement, sans exclure l'arrangement entier. Corriger ces seuls producteurs/faits, puis rejouer VC33 seul depuisL1 (7niveaux/192actions attendus). Ne pas rejouer les autres jeux inchangés. Terminer ensuite le registre des21jeux et les repères Playground.
