@@ -1,119 +1,86 @@
-# SIC — lot 5 — point de reprise
+# SIC — lot 5 — reprise
 
-## État courant au 10 décembre 2026
+## État du chantier au 10 décembre 2026
 
-Branche `codex/sic-clarity-lot-5`, issue de main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Référence F : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run 48395000648. Intégration main, campagne complète et publication du site différées au rapprochement des cinq lots.
+Branche **`codex/sic-clarity-lot-5`**, issue de main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Les résultats restent liés à leur source native. Les documents TRIA, GMAP, VOIS et les suppléments de preuves sont publiés dans `8527c7ccba6a44bf88e1f95e43d1bd5ade94c4e0`.
 
-| Série | Source et résultat vérifié | Relecture / prochaine action |
-|---|---|---|
-| MOTO, VALV, GLOB | MOTO/VALV **b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36**, run48471166084 ; GLOB confirmé **7f8293b2ffd15077414e98a827f1f7c50bc97ba4**, run48476838310.18 niveaux/193 actions exactsF au total. |579 champs prioritaires relus ; MOTO3,9/5, VALV3,0/5, GLOB3,2/5. La portée des6 Check GLOB est corrigée ; revoir ce delta7f.|
-| CASC, DICO, GMAP | **7f8293b2ffd15077414e98a827f1f7c50bc97ba4**, run48476838310 ; CASC6/95 et GMAP6/69 exactsF. Avec GLOB :35 tests+typage réussis. |CASC/GMAP : revues intégrales899 conservées, delta7f en relecture. Notes8992,9/5 chacune. DICO dossier commun.|
-| GRAV, KATA, LS20 | **efef857a2c3e5262a097c8e59e67a1f1099460f9**, run48474888179 ;12 niveaux/224 actions exactsF,16 tests+typage. |Tous les retours propres sont présents : GRAV17 immédiats+15 différés, KATA52+92. Relecture complète, corrections finales de contact/préparation/rotation/proof dans le présent gel ; nouveau rejeu GRAV,KATA,ONDE. LS20 dossier commun.|
-| ONDE, REWI, RSWP | **02450a0b3317f906996c48ea1f7df912b9d814ac**, run48474123801 ; ONDE6/44 exactF,15 tests+typage. |44 actions relues. **599f4c6785c1e1cefb8dbe58b7fac452e008109e**, run48478941113 :ONDE6/44 exactF,21 retours propres disponibles. Le layout et les jauges vides sont corrigés ;21 records natifs testés,7 tests. REWI/RSWP dossiers communs.|
-| SS06, SS08, SS09 |12 pairesF et4 contrats de tests conservés. |Intégration commune avecSS07 ; aucune modification active ni hausse de note.|
-| TEQU, TR87, TRCP | **5816893f05203f89f96ed6cbf6d56ae3f9e5a780**, run48475743095 ;18 niveaux/545 actions exactsF ; typage/tests réussis. |TEQU106,TR87199,TRCP240 en relecture ;102/187/186 retours propres disponibles, dont95 différésTR87. Corrections de suivi propres TEQU en préparation ; notes non relevées avant relecture.|
-| TRIA, VC33, VOIS |**9b66471fdae9020a0db9c597f8833c41bc6ca8e6**, run48479033426 :19 niveaux/507 actions exactsF ;23 tests+typage. |Relecture intégrale native en cours ; notesF non augmentées avant verdict.|
+**Les 14 jeux aux producteurs propres ont terminé leurs 85 niveaux et 1 677 actions avec les mêmes parcours que F.** Douze revues finales sont closes. VALV et VC33 ont encore des compléments propres en préparation ; leurs versions antérieures restent distinctes. Les sept jeux aux producteurs communs ont un dossier de cas et de tests, avec leurs notes historiques sur échantillons.
 
-**Prochaine action exacte :** vérifier le run48480323188, source33769703f14a066685ea052e31763f8829fb5f9b (KATA/CASC/GMAP :18 niveaux/308 actions attendus), puis le nouveau gel TEQU/TR87/TRCP depuisL1 (18 niveaux/545 actions attendus). TEQU conserve l'alignement horizontal et laisse ouverte la couleur déposée ; TR87 explique les tests d'un symbole déjà correct et la dérivation réelle de sa cible ; TRCP lie le clic au circuit suivant et cadre les sorties remplies. Les corrections sont testées sur les reçus581 avant rejeu, sans crédit anticipé.
+L'intégration sur main, la campagne complète et la publication du site restent réservées au rapprochement des cinq lots. Aucun Observed proposé n'est présenté comme déjà raccordé au renderer, et aucun champ ne devient blanc automatiquement.
 
-Les journaux complets restent dans les artefacts. Pour libérer l'espace local, seules les copies extraites audit-events ont été retirées ; ZIP originaux, audits d'action et reçus sont conservés.
+## Prochaine action exacte
 
-## Prioritaires — derniers résultats et limites
+1. Publier les trois fichiers VC33 déjà prêts : cibles finales copiées du plan déjà choisi, A46 retrait15→18, A178 progrès vers les cibles finales, A99/A101 refus limité au transfert et à sa disposition.
+2. Terminer VALV : suivi de l'isolement après les premiers essais ; destinataires individuels ; amorçage et charge ; seuil qui autorise le prochain test. Tout nouvel état d'entrée ou de pair doit être mesuré, pas déduit d'un simple compteur.
+3. Figer ces deux seuls jeux dans le prochain SHA et lancer le workflow préparé **VC33 puis VALV depuis L1**, un worker : **13 niveaux /249 actions** attendus. Comparer F, puis les preuves VC33db100 et VALVb60. Les autres jeux ne changent pas.
+4. Relire les deltas dans l'ordre, finaliser leurs notes, puis publier le registre des21jeux, le guide Playground et la remise commune.
 
-Le rejeu b60 conserve MOTO57 actions `[6,7,9,11,11,13]`, VALV57 `[10,8,8,3,13,15]`, GLOB79 `[4,2,4,2,19,48]`. Les commandes, les retours publics, tous les préfixes de niveau et les budgets correspondent à F. Aucun choix invalide, preuve future, étrangère ou non traçable dans ces reçus. Les Why structurés manquants passent de116 sur F à2 : GLOB A74/A75, producteur commun. Ce compteur ne vaut pas admission.
+L'exécuteur local est hors ligne. GitHub et CI restent opérationnels ; aucun contrôle local interrompu n'est déclaré réussi.
 
-| Jeu / source b60 | Why / Check acceptables | Observed courant / proposé | Note du composé courant |
-|---|---|---|---|
-| MOTO |57/57 ;57/57|0/57 ;57/57 proposés pour le raccord commun|3,9/5|
-| VALV |43/57 ;41/57|0/57 ;36/57 proposés,21 réserves subsistent|3,0/5|
-| GLOB |Verdicts237 champs dans glob-b60b274e-field-review.json|Retours propres séparés ;lacunes communes conservées|3,2/5|
+## Sources, portée des notes et résultats
 
-Les notes concernent les textes effectivement composés, avec la portée et les axes dans les revues. Aucun Observed propre au lot n’est encore raccordé au renderer commun ; aucun blanc n’est accordé automatiquement. Les textes hérités gardent leur rôle tant qu’une perte utile ou une question importante subsiste.
+| Jeu | Source native retenue | Niveaux / actions | Note /5 | Portée et état |
+|---|---|---:|---:|---|
+| MOTO | `b60b274e` | 6 / 57 | 3,9 | Revue complète et delta final qualifiés. |
+| VALV | `b60b274e` | 6 / 57 | 3,0 | Revue b60 complète ; compléments propres en préparation. |
+| GLOB | `7f8293b2` | 6 / 79 | 3,2 | Revue complète et delta final qualifiés. |
+| CASC | `2d56bdb4` | 6 / 95 | 3,7 | Revue complète et delta final qualifiés. |
+| DICO | F `4f9d2632` | 6 / 71 (reçu historique) | 3,5 | Dossier commun ; 3 échantillons historiques, note conservée. |
+| GMAP | `db100123` | 6 / 69 | 2,9 | Revue complète et delta final qualifiés. |
+| GRAV | `599f4c67` | 6 / 80 | 3,7 | Revue complète et delta final qualifiés. |
+| KATA | `2d56bdb4` | 6 / 144 | 3,8 | Revue complète et delta final qualifiés. |
+| LS20 | F `4f9d2632` | 7 / 393 (reçu historique) | 2,2 | Dossier commun ; 3 échantillons historiques, note conservée. |
+| ONDE | `72ce3f1f` | 6 / 44 | 3,4 | Revue complète et delta final qualifiés. |
+| REWI | F `4f9d2632` | 6 / 31 (reçu historique) | 2,0 | Dossier commun ; 2 échantillons historiques, note conservée. |
+| RSWP | F `4f9d2632` | 6 / 110 (reçu historique) | 1,5 | Dossier commun ; 2 échantillons historiques, note conservée. |
+| SS06 | F `4f9d2632` | 8 / 405 (reçu historique) | 2,2 | Dossier commun ; 3 échantillons historiques, note conservée. |
+| SS08 | F `4f9d2632` | 8 / 463 (reçu historique) | 2,7 | Dossier commun ; 4 échantillons historiques, note conservée. |
+| SS09 | F `4f9d2632` | 8 / 739 (reçu historique) | 2,4 | Dossier commun ; 5 échantillons historiques, note conservée. |
+| TEQU | `8c289c99` | 6 / 106 | 4,0 | Revue complète et delta final qualifiés. |
+| TR87 | `8c289c99` | 6 / 199 | 4,0 | Revue complète et delta final qualifiés. |
+| TRCP | `8c289c99` | 6 / 240 | 3,8 | Revue complète et delta final qualifiés. |
+| TRIA | `72ce3f1f` | 6 / 119 | 3,0 | Revue complète et delta final qualifiés. |
+| VC33 | `db100123` | 7 / 192 | 2,7 sur9b | Revue9b complète ; natifdb100 vérifié ; ultime correction propre en préparation. |
+| VOIS | `db100123` | 6 / 196 | 3,9 | Revue complète et delta final qualifiés. |
 
-### Exemples corrigés, liés aux preuves
+Pour SS08 et SS09, les463 et739 actions s'accompagnent respectivement d'un et deux resets ; les dossiers historiques comptent464 et741 opérations. Les notes de ces sept jeux n'attestent aucune relecture complète nouvelle.
 
-- **MOTO** : «Move it» devient la pièce sélectionnée et sa couleur. Pour de grandes dispositions, «the other pieces of the planned layout» évite une liste répétée tout en conservant chaque position dans les faits. Le test exige la préservation mesurée des autres plots ; le véhicule n’appartient pas à ce groupe.
-- **VALV A2–4** : les variations sont reliées à la première direction mesurée puis aux apparences de référence retrouvées. Le lecteur voit pourquoi SIC tente l’inversion, puis le contrôle aligné.
-- **VALV A26/A42/A57** : une comparaison début/fin voyait le stockage vide deux fois et parlait à tort de la source. Les frames6→7,6→7 et7→8 montrent le stockage0→9 pixels vides et les récepteurs81→63. Phrase et image utilisent cette même paire. Sans stockage plein suivi d’un gain récepteur, aucun transfert stockage→récepteurs n’est affirmé.
-- **GLOB placements** : «instructions unchanged» devient «instruction shapes unchanged», car le surlignage change. Les deux phrases séparant les formes des instructions et les autres nœuds sont vérifiées sur7f ; six Check et six candidats Observed passent séparément.
+## Derniers reçus
 
-Les fichiers `moto-b60b274e-*`, `valv-b60-review.*` et `glob-b60b274e-*` conservent les textes exacts, verdicts séparés, offsets, empreintes et nouvelles ancres. Les revues aaba/b458 restent distinctes ; aucun résultat ultérieur ne leur est attribué.
+- **8c289c99** — run[48481924547](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48481924547) : TEQU/TR87/TRCP,18 niveaux/545 actions,30/30tests et typage. Revues finales complètes ; notes4,0/4,0/3,8.
+- **2d56bdb4** — run[48482008654](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48482008654) : KATA/CASC/GMAP,18 niveaux/308 actions,51/51tests et typage. KATA etCASC restent à cette source.
+- **72ce3f1f** — run[48485082391](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48485082391) : ONDE/TRIA,12 niveaux/163 actions,29/29tests et typage. Revues finales closes.
+- **db100123** — run[48486866050](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48486866050) : VC33/VOIS/GMAP,19 niveaux/457 actions,41/41tests et typage. VOIS etGMAP restent à cette source ; VC33 reçoit un dernier complément propre.
 
-## Artefacts et méthode
+Les neuf contrôles par jeu portent sur la source, sa propreté, le démarrage depuisL1, la fin, les commandes, les retours publics, les préfixes de niveau, les budgets et la complétude de l'audit. Les échecs antérieurs restent conservés dans [validation-runs.json](validation-runs.json), notamment KATA599 arrêté après deux actions.
 
-- b60 : artefact16364979992,11267788 octets, SHA256`978239c9d87ad20e0a730df00e902a9d9007302f9e37a5bd41a4c3747f5355f6` ; empreinte source`595b222c76c95c33298825532375f0f2ecb2f739975dc2264464cee26487c4d5`.
-- Série2/899 : artefact16365923723,12001916 octets, SHA256`11169b8f37da7c1638ebdee25ae3b8e82dd6731245839dff238e3f76c9a49446` ; empreinte source`c0d5f1c8a436474ab663fdc89f7a88ebd143894901bc8867c00375ee9ec58fef`.
-- Reçus condensés : `priority-b60b274e-receipts.json`, `series-2-899b8ac5-receipts.json`. Journaux complets dans les artefacts, pas dans le chat.
-- Couverture structurelle prioritaire : MOTO45/45, VALV23/23, GLOB24/27. Calcul reproductible par `scripts/sic-clarity-lot-5-quality.mjs <dossier> [stem]`, données decisive-coverage sauvegardées. La présence structurelle ne qualifie pas la clarté.
-- Des preuves visuelles ont été inspectées directement ; aucune vérification complète d’un viewer livré n’est revendiquée. Site non publié, par instruction explicite.
+## Exemples liés à leurs preuves
 
-## Propriété des producteurs et remises communes
+- **MOTO** : les placements nomment la pièce sélectionnée et sa couleur ; les autres plots du plan restent un groupe vérifié distinct du véhicule. Revue complète b60.
+- **VALV A26/A42/A57** : les paires d'animation6→7,6→7 et7→8 évitent de comparer deux plateaux où le stockage est vide. La baisse du stockage doit coïncider avec un gain mesuré des récepteurs avant d'affirmer un transfert.
+- **GLOB** : «instructions unchanged» devient «instruction shapes unchanged», car le surlignage change ; six Check et six retours proposés relus sur7f.
+- **GMAP A66** : «6 additional rooms and10 additional connections» devient «6 additional rooms and1 additional connection.9 possible connections remain unconfirmed.» Le geste suivant utilise cette carte qualifiée. Source et ancres dans [gmap-db100123-field-review.md](gmap-db100123-field-review.md).
+- **ONDE A43** : les trois valeurs attendues sont conditionnelles à l'inversion du bouton ; A26/A32/A38/A44 nomment leur Frame1. [Revue](onde-72ce3f1f-review.md).
+- **TEQU A4** : l'alignement de la référence autorise le test de combinaison ; A8 conserve l'effet final visuel comme non confirmé. **TR87 A10** : un symbole déjà correct est modifié pour apprendre la transition utilisable sur les autres. [Revue finale](tequ-tr87-8c289c99-review.md).
+- **TRIA A110→111** : la nouvelle disposition issue du retour modifie le premier départage réel ; aucune intention antérieure n'est inventée. [Revue](tria-72ce3f1f-field-review.md).
 
-L’inventaire initial des18 autres jeux et55 actions F a été lu avant tout nouveau rejeu (`remaining-inventory.*`). `f-family-ownership.json` recense les consommateurs des109 reçus F : DICO/subset-experiment sert aussi LP85 ; framed-contact LS20 sert LS19/WA30/TR87 ; stable-reference REWI sert UPST/CATR ; observed-actor-composition SS06/08/09 sert SS07. Ces producteurs restent inchangés. Les corrections de grammaire et du renderer sont remises en cas/tests ou patches pour le rapprochement commun.
+Les raisons structurées manquantes sur les trois prioritaires passent de116 sur F à2, GLOB A74/A75, de producteurs communs. Ce compteur n'accorde aucune admission.
 
-## Contrôles historiques à ne pas réinterpréter
+## Preuves récupérées après la coupure
 
-Premier gel de1ed37a : typage échoué avant le natif. Gel aaba4cd8 :18 niveaux/193 actions natifs exacts, mais19/20 tests ; tee masquait un échec d’assertion grammaticale. Le workflow a été corrigé avec bash/pipefail, puis b458 a passé27/27 et b60 a passé32/32. L’ancien report concaténait des candidats Observed alternatifs ; ce doublon n’était pas un défaut UI démontré. Le report actuel les garde séparés.
+[proof-recovery-manifest.json](proof-recovery-manifest.json) conserve les sources, les1750ancres brutes vérifiées, les comparaisons et les15planches. KATA144, CASC95, GMAP69, ONDE44 etTRIA119 ont exactement les mêmes preuves et images publiques entre les sources comparées. VC33/VOIS ont185/47crops modifiés, tous retrouvés dans les images publiques inchangées. Les clauses, les faits et les images ont des contrôles distincts.
 
-## Actions exactes à ouvrir dans Playground
+Les réserves d'identité KATA/CASC ouvertes lors de la coupure sont closes par ces vérifications CI. Les suppléments ne changent pas leurs notes. Les images TRIA/GMAP/VOIS ont été inspectées à la source finale. Le contrôle du viewer commun reste une étape d'intégration.
 
-Démarrer en mode SIC depuis L1. A désigne le compteur global de la session ; g désigne le geste du niveau.
+## Producteurs communs et repères de lecture
 
-- **MOTO** : L1 g3/A3 ; L2 g1/A7 et g3/A9 ; L3 g1/A14 ; L4 g2/A24 ; L6 g12/A56 et g13/A57.
-- **VALV** : L1 g1–4/A1–4 puis g10/A10 ; L3 g8/A26 ; L5 g13/A42 ; L6 g15/A57.
-- **GLOB** : L1 g1–4/A1–4 ; L4 g1–2/A11–12 ; L6 g43–44/A74–75 puis g48/A79.
-- **CASC/GMAP** : fournir les repères définitifs après la revue899 ; parcours natifs déjà vérifiés, notes inchangées à ce stade.
+DICO partage subset-experiment avec LP85 ; le contrôle framed-contact de LS20 sert aussi LS19/WA30/TR87 ; REWI partage stable-reference avec UPST/CATR ; SS06/08/09 partagent la composition d'acteurs avec SS07. Les sources communes n'ont pas été modifiées. Les dossiers et les patches inactifs conservent les faits et les contrats de test.
 
-Après chaque série, sauvegarder le SHA réellement rejoué, le résultat, les exemples avant/après avec preuves et la prochaine action exacte. Seule une relecture explicite peut faire progresser la note.
+Ouvertures prioritaires actuelles, en démarrant SIC depuisL1 :
+- **MOTO** : L1g3/A3 ; L2g1/A7 etg3/A9 ; L3g1/A14 ; L4g2/A24 ; L6g12–13/A56–57.
+- **VALV** : L1g1–4/A1–4, puisg7–10/A7–10 ; L2g3–4/A13–14 etg8/A18 ; L3g8/A26 ; L5g13/A42 ; L6g15/A57.
+- **GLOB** : L1g1–4/A1–4 ; L4g1–2/A11–12 ; L6g43–44/A74–75 puisg48/A79.
 
-## Complément natif vérifié
+## Historique
 
-GRAV599f4c67 :6 niveaux/80 actions exactsF, nouveaux faits et cadrages à relire contre efef. ONDE599f4c67 :6/44 exactF. KATA du même gel ne vaut aucun résultat complet ; le fichier `kata-599f4c67-regression.md` conserve cause et test. Reçus condensés : `series-34-599f4c67-receipts.json` et `series-7-9b66471f-receipts.json`.
-
-
-## Contrôles 33769703 et 2d898871 — arrêt avant tout rejeu
-
-- `33769703f14a066685ea052e31763f8829fb5f9b`, run `48480323188`, job `148926020036` : typage passé ; le contrôle d’existence arrête le job sur `tests/sic-chart-route-clarity.test.ts`, nom erroné du test `tests/sic-chart-route-explanation.test.ts`. Aucun rejeu KATA/CASC/GMAP effectué.
-- `2d8988713d4fcee5ed7ddcdd08f516218a7a9848`, run `48480673712`, job `148927194794` : typage arrêté dans TRCP. `reviewEvidence && observeChannelMixtureProof(...)` pouvait être typé comme chaîne vide ; une branche conditionnelle explicite conserve exactement la même preuve sans cette valeur. Aucun rejeu TEQU/TR87/TRCP effectué.
-- Prochaine action : vérifier le correctif TRCP et les 30 tests de la série 6, puis rejouer TEQU/TR87/TRCP depuis L1. Relancer ensuite KATA/CASC/GMAP avec le vrai nom de test. Aucun verdict de parcours n’est attribué à ces deux SHA.
-
-
-## Reprises ciblées après les deux arrêts de contrôle
-
-La source `8c289c99fb7b31258f3e5cf169e4ba15d622db12` corrige le typage TRCP ; les 30 tests locaux TEQU/TR87/TRCP/export passent, avec le typage ciblé TRCP. Le run `48481924547` doit établir les parcours natifs depuis L1. Le présent changement corrige ensuite le nom du test GMAP et programme KATA/CASC/GMAP. Prochaine action : récupérer les deux résultats, relire seulement les textes et preuves modifiés face aux revues intégrales déjà acquises, puis rattacher chaque note au SHA effectivement rejoué.
-
-
-## Revues figées GRAV et ONDE sur 599f4c67
-
-GRAV : 80 actions / 240 champs, note 3,7/5 sur le composé actif ; 32 candidats Observed mesurés séparément. ONDE : 44 actions / 132 champs, note 3,4/5 sur le composé actif ; 17 des 21 candidats Observed passent, les quatre fins attendent la mention de leur image d’animation. Les JSON et planches conservent les verdicts, exemples et ancres exactes. TRIA9b : revue 119 actions / 357 champs figée à 2,8/5 ; les 32 sélections non mesurées et les 19 marqueurs omis sont en correction propre, avec les 17 liens de départage ou de révision restants.
-
-Prochaine action exacte : terminer les runs 48481924547 (8c289c99, TEQU/TR87/TRCP) et 48482008654 (2d56bdb4, KATA/CASC/GMAP), puis figer et rejouer les corrections ONDE/TRIA. Les corrections VC33/VOIS suivent leur revue complète, sans toucher les producteurs communs.
-
-
-## Gel des derniers correctifs propres après interruption de l'exécuteur
-
-Les séries finales sont vérifiées : 8c289c99 / run48481924547, TEQU/TR87/TRCP18 niveaux545actions, typage+30tests ; 2d56bdb4 / run48482008654, KATA/CASC/GMAP18 niveaux308actions, typage+51tests. Chaque comparaison F passe ses neuf contrôles. Les revues finales TEQU et TR87 ont été achevées sur305actions/915champs ; notes4,0/5 chacune, Observed proposés séparément. Leur sauvegarde a été interrompue par la mise hors ligne du shell et sera reprise depuis les journaux GitHub, sans prétendre relancer des contrôles locaux.
-
-Ce gel conserve les corrections testées avant l'interruption : ONDE huit tests (condition A43, quatre images terminales) ; TRIA dix-huit tests avec104cycles natifs/split-hydrate (sélections, marqueurs, dix-sept départages) ; VC33/VOIS dix-huit tests (seuil de passage, réapprovisionnement, couleurs et cadrages). Les tentatives locales de typage ont été tuées avec137sansdiagnostic ; le typage global CI reste obligatoire. Les six fichiers VC33/VOIS ont été reconstruits depuis les blobs9b et les patches exacts ; CI doit les vérifier avant tout nouveau résultat.
-
-Prochaine action exacte : suivre le rejeu ONDE/TRIA depuisL1 sur le SHA de ce gel, puis lancer VC33/VOIS avec les mêmes producteurs. Terminer les deltas CASC/GMAP/KATA et les revues des quatre derniers jeux, en conservant explicitement les contrôles d'image interrompus. Ne pas fusionner main, lancer la campagne109 ou publier le site.
-
-
-## Checkpoint final des séries 4/7, puis 7b
-
-Source `72ce3f1fafd481640a036b3a843b289280abccb0`, run48485082391, job148941852540 : typage +29/29tests réussis ; ONDE6/44 et TRIA6/119 exactsF, neuf contrôles vrais chacun. ONDE A43 exprime la condition d'inversion commune aux trois jauges ; A26/32/38/44 nomment Frame1. Les autres faits et les textes actifs sont inchangés. TRIA est en revue de delta.
-
-CASC2d est relu intégralement par identité des95 reçus et revue des32Why modifiés : note3,7/5 ;93Why/93Check candidats, aucun Observed actif admis. KATA2d144actions relues : note3,8/5,144Why/144Check et144retours proposés ; comparaison des144 paires d'images efef→2d à terminer. GMAP2d reste2,9/5 : A66 comptait à tort dix connexions comme révélées, dont neuf seulement possibles. Le correctif de ce gel dit «1 additional connection.9 possible connections remain unconfirmed.» Les faits, la mémoire et le prochain geste restent identiques.
-
-**Prochaine action exacte :** suivre le CI de ce gel VC33/VOIS/GMAP depuisL1 (19niveaux/457actions attendus ;41tests familiaux/export attendus). Il vérifie aussi les deux derniers garde-fous VC33/VOIS et le correctif GMAPA66. Après les parcours, récupérer et comparer les preuves archivées KATA/CASC/GMAP/ONDE/TRIA/VC33/VOIS, puis relire les seuls changements et sauvegarder le registre final et les repères Playground. Les images et les résultats TEQU/TR87 déjà relus seront reconstitués depuis les mêmes octets archivés, sans nouveau rejeu.
-
-
-## Checkpoint des preuves récupérées et du natif db100123
-
-Source `db10012306fd4073935c873605ff823b8c02942f`, run 48486866050, job 148947813644 : **41/41 tests et typage réussis**. VC33 finit 7 niveaux/192 actions, VOIS 6/196, GMAP 6/69 ; les neuf comparaisons F passent pour chacun.
-
-La récupération des archives a vérifié 1 750 ancres brutes. KATA144, CASC95, GMAP69, ONDE44 et TRIA119 conservent exactement leurs images publiques et leurs crops avant/après aux sources comparées. VC33/VOIS conservent les images publiques ; 185 et47 crops modifiés sont retrouvés dans ces images, sans crop introuvable sur les388 actions. Quinze planches décisives sont sauvegardées avec les hashes et la source native dans `proof-recovery-manifest.json`. Le contrôle visuel du renderer commun reste à faire lors du rapprochement.
-
-Les revues finales TEQU/TR87 sont maintenant sauvegardées (305 actions, 915 champs, notes 4,0/5 sur8c), ainsi que ONDE72ce (44 actions, 132 champs, note3,4/5). ONDE admet éditorialement32 Why,32 Check,8 Observed actifs et21 Observed proposés séparés. Les rapports et figures conservent les avant/après et preuves.
-
-**Prochaine action exacte :** finir le delta GMAP/VOISdb100 et le supplément visuel TRIA72ce. VC33 garde trois défauts propres détectés dans sa dernière relecture : A46 doit conserver le retrait15→18 ; A178 doit relier le réapprovisionnement à la cible finale18 ; A99/A101 doivent exclure le transfert refusé dans cet arrangement, sans exclure l'arrangement entier. Corriger ces seuls producteurs/faits, puis rejouer VC33 seul depuisL1 (7niveaux/192actions attendus). Ne pas rejouer les autres jeux inchangés. Terminer ensuite le registre des21jeux et les repères Playground.
+[checkpoint-history-through-ec486ea.md](checkpoint-history-through-ec486ea.md) conserve les anciens points de reprise, leurs sources et leurs prochaines actions telles qu'elles étaient alors. Le présent fichier est le point de reprise courant ; les anciens états ne lui sont pas substitués.
