@@ -2740,6 +2740,251 @@
         "groups": 26
       },
       "next": "Corriger les noms de pigments des mélanges et les lectures de jauge au-delà de la cible. Rejouer les parcours concernés."
+    },
+    {
+      "phase": "verified-panel-before-main-sync",
+      "date": "2026-12-10",
+      "branch": "codex/sic-clarity-lot-5",
+      "base": "f5880a645f9f89f3f6444536ef51a74baf43775c",
+      "synchronizedWith": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+      "mainAncestor": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+      "direction": "main → codex/sic-clarity-lot-5",
+      "checkedAt": "9de51c1d471b8c0039d1faf4896a30b86dd625c3",
+      "behind": 4,
+      "mergeNeeded": true,
+      "published": false,
+      "renderer": "9de51c1d471b8c0039d1faf4896a30b86dd625c3",
+      "run": 48643419924,
+      "result": "success",
+      "artifacts": [
+        {
+          "id": 16456160739,
+          "name": "verified-probes-1",
+          "digest": "sha256:22d6ba319e67d8126e5059556388a81495c4c88bd69c25f920c720cf6587114a",
+          "expires_at": "2027-02-08T20:49:20Z"
+        },
+        {
+          "id": 16455690202,
+          "name": "verified-relay-1",
+          "digest": "sha256:e848b18b178770a2cc1334e84dfaaed6a8454a7629083afb46c5209a1570186c",
+          "expires_at": "2027-02-08T20:48:15Z"
+        },
+        {
+          "id": 16455081421,
+          "name": "verified-turns-1",
+          "digest": "sha256:7fb2d2e71f672f3d050ffb85cd3a5bd8eebfc673ae6a32c1569c8eb4b57c2c1c",
+          "expires_at": "2027-02-08T20:50:10Z"
+        },
+        {
+          "id": 16454119829,
+          "name": "verified-route-1",
+          "digest": "sha256:4e3447865a08a6b59e1a88e0692c37cde92e34b8866a5bb492cfd71ca7042cfd",
+          "expires_at": "2027-02-08T20:48:52Z"
+        }
+      ],
+      "nativeSources": [
+        {
+          "sha": "2f0d331ce49965932b479a535c44eed9e647a24a",
+          "run": 48635255005,
+          "games": [
+            "RSWP",
+            "REWI",
+            "LS20",
+            "SS06",
+            "SS09",
+            "SS08",
+            "VC33",
+            "TEQU",
+            "TR87",
+            "VALV",
+            "VOIS"
+          ],
+          "wa30Retry": 48638018950,
+          "details": "See second-native-series for artifacts and failures."
+        },
+        {
+          "sha": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+          "run": 48641814209,
+          "games": [
+            "GLOB",
+            "GMAP",
+            "TRIA",
+            "ONDE",
+            "DICO",
+            "CASC",
+            "GRAV",
+            "KATA",
+            "TRCP",
+            "MOTO"
+          ],
+          "artifacts": [
+            {
+              "id": 16454451004,
+              "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
+              "digest": "sha256:1a29d1e7950b5996314830f99027e7e60af331a599d68f46fb789fbf8b80462e",
+              "expires_at": "2027-02-08T20:43:10Z"
+            },
+            {
+              "id": 16452694618,
+              "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
+              "digest": "sha256:34f6502864a60cdb692ec93280bbc43f9630a318688ca386d1a5dfbd04fdaf7d",
+              "expires_at": "2027-02-08T20:41:31Z"
+            }
+          ],
+          "timing": {
+            "parallel": 2,
+            "seconds": 461,
+            "elapsed": 431,
+            "groups": [
+              {
+                "id": 149493109262,
+                "group": "reader (CASC,GRAV,KATA,TRCP,MOTO)",
+                "from": "2026-12-10T20:37:26.045Z",
+                "to": "2026-12-10T20:42:03.661Z",
+                "s": 277.616,
+                "boot": 1796934967007,
+                "close": 1796935397572,
+                "a": 296,
+                "b": 297
+              },
+              {
+                "id": 149493109962,
+                "group": "reader (GLOB,GMAP,TRIA,ONDE,DICO)",
+                "from": "2026-12-10T20:37:24.739Z",
+                "to": "2026-12-10T20:40:28.053Z",
+                "s": 183.314,
+                "boot": 1796934966158,
+                "close": 1796935295903,
+                "a": 300,
+                "b": 301
+              }
+            ]
+          }
+        }
+      ],
+      "targeted": {
+        "sha": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "run": 48641814235,
+        "result": "success",
+        "artifacts": [
+          {
+            "id": 16456045308,
+            "name": "sic-clarity-lot-5-a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28-attempt-1",
+            "digest": "sha256:fdfa343710315266124e14b3b2362700c32885016da84ad94e63e560dd76734f",
+            "expires_at": "2027-03-10T20:36:02Z"
+          },
+          {
+            "id": 16452989900,
+            "name": "shared-consumers-a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28-attempt-1",
+            "digest": "sha256:b781a208ab277b4d93d593ef466710a57bf64967b198b42b76b80463dc874cef",
+            "expires_at": "2027-03-10T20:36:02Z"
+          }
+        ]
+      },
+      "timing": {
+        "scope": "Twelve retained native groups across two SHAs, including the controls. Logs delimit each replay between Python ready and the next step. Browser run includes startup, downloads and artifact uploads.",
+        "nativeSeconds": 2509,
+        "peak": 5,
+        "finalCheckWallSeconds": 347,
+        "elapsedFromFirstRetainedGroupThroughFinalCheckSeconds": 2523
+      },
+      "checks": {
+        "typecheck": true,
+        "tests": 718,
+        "continuity": {
+          "command": "npm run test:sic-continuity",
+          "kind": "archive",
+          "run": 48585764293,
+          "source": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+          "groups": 26,
+          "entries": 175
+        },
+        "certificateCount": 326,
+        "unexplainedLosses": 0,
+        "controls": [
+          "UPST",
+          "CATR",
+          "REGN",
+          "DC22",
+          "LS19",
+          "LP85",
+          "SS07",
+          "WA30"
+        ]
+      },
+      "startingWhite": 4163,
+      "startingOrange": 7504,
+      "totals": {
+        "sampleActions": 226,
+        "sampleLevels": 61,
+        "levels": 134,
+        "actions": 3889,
+        "generated": [
+          3889,
+          2665,
+          3889
+        ],
+        "admitted": [
+          88,
+          73,
+          142
+        ],
+        "renewed": [
+          25,
+          7,
+          13
+        ],
+        "delta": [
+          63,
+          66,
+          129
+        ],
+        "reviewWhite": [
+          190,
+          197,
+          193
+        ],
+        "white": [
+          1629,
+          1636,
+          1156
+        ],
+        "orange": [
+          2260,
+          2253,
+          2733
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "discrepancies": 0,
+        "canvases": 11790,
+        "links": 36015,
+        "pixelMatches": 672,
+        "linksFollowed": 226
+      },
+      "white": 4421,
+      "orange": 7246,
+      "absent": 0,
+      "net": 258,
+      "rateWhite": 37.89320305134139,
+      "previouslyOrangeReplaced": 3.4381663113006398,
+      "review": {
+        "admit": 258,
+        "hold": 94,
+        "retained": 277,
+        "no_composition": 4,
+        "renewed": 45
+      },
+      "scope": "Human review samples. Full native trajectories and full panel text, status and computed color for all 21 games. Image bytes and links tested on the sample only.",
+      "table": "lecture-21.json",
+      "samples": "reader-field-review.json",
+      "decisions": "reader-admissions.json",
+      "next": "Check merge 7baa1590 from level 1 and compare the regenerated catalogue and rendered fields.",
+      "nextMain": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+      "nextStep": "Check merge 7baa1590 from level 1 and compare the regenerated catalogue and rendered fields."
     }
   ]
 }

@@ -1,5 +1,21 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
+## Avant la PR 320 · 4421 blancs, 7246 orange
+
+Les 21 parcours du lot donnent **258 remplacements nets**, soit 37,89 % de blanc contre 35,68 % au départ. Les 303 validations de champs comprennent huit Why de TR87 et 37 champs de jauge déjà blancs au départ. Les 23 Check maintenus sur SS07 sont comptés à part. Aucun des 11 667 champs ne manque. Les notes courantes concernent 226 gestes répartis sur 61 niveaux. Les 134 niveaux et 3 889 gestes sont contrôlés automatiquement. La revue éditoriale se poursuit.
+
+Le [contrôle sur 9de51c1d](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48643419924) vérifie les 326 signatures sans confondre les nouvelles admissions et les reconductions. Chromium a rendu le panneau de production, ses styles et chaque page à partir des reçus natifs. Les textes, statuts et couleurs concordent sur tout le parcours. Sur les actions relues, 672 images ont été vérifiées pixel par pixel et 226 liens suivis. Le nombre total de canevas et de liens ne correspond pas au nombre de destinations ouvertes.
+
+Le [rejeu initial](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) est la source retenue pour onze jeux du lot. Le [dernier rejeu natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) porte sur les dix autres jeux après correction des pigments et des jauges. Les deux sources passent par le même registre final. GLOB et les témoins REGN, CATR et DC22 ont aussi un [contrôle ciblé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814235) avec 147 tests. Le typage, les 718 tests et la continuité sur 175 entrées archivées de main passent. La campagne de 109 jeux associée à la PR 319 reste une référence historique.
+
+**Nouvel état de main** — La [PR 320](https://github.com/yannick-fontan-1981/sra-playground/pull/320) est arrivée pendant le dernier contrôle. Les quatre commits jusqu’à `1e48ce6c` ont été fusionnés dans le lot 5 par `7baa1590`. Le bilan chiffré de cette section concerne le panneau vérifié avant cette fusion. [Rejeu sur la fusion](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645027465) et [comparaison du catalogue commun](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645577655) en cours.
+
+**Prochaine action** — SS08 niveau 6 A336. Comparer les sept images au contrôle de la pièce violette et des deux supports. Identifier la prédiction démentie puis le premier geste de révision avant de reprendre LS20 A295 et A347 et les réglages RSWP A62, A64, A66 et A109.
+
+Le [détail des preuves](lecture-21.md#lire-les-enchaînements), les [textes avant et après](reader-field-review.json) et les [admissions](reader-admissions.json) priment sur les états antérieurs reproduits ci-dessous.
+
+[Tableau des 21 jeux](lecture-21.md) · [Registre chiffré](lecture-21.json)
+
 ## Première activation · 4 345 blancs
 
 Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639459037) sur `92c56118` vérifie les 190 décisions du lot 5 et les 23 Check conservés pour SS07. Les 716 tests, le typage et la continuité sur archives passent. Les 11 667 champs du lot concordent avec le panneau. Les 142 actions relues donnent 420 images comparées pixel par pixel et 142 liens suivis. Le gain net est de 182 blancs, de 4 163 à 4 345, après renouvellement de huit Why de TR87. 

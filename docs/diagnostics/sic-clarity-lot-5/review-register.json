@@ -1,6 +1,6 @@
 {
   "schema": "sic.lot5-final-review-register.v1",
-  "status": "Own source-bound reviews completed with field-specific holds; seven common integration handoffs",
+  "status": "Panel results verified at 9de51c1d. PR 320 merged via 7baa1590. New native and catalogue checks in progress.",
   "branch": "codex/sic-clarity-lot-5",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -3567,6 +3567,1755 @@
         "groups": 26
       },
       "next": "Corriger les noms de pigments des mélanges et les lectures de jauge au-delà de la cible. Rejouer les parcours concernés."
+    },
+    {
+      "phase": "verified-panel-before-main-sync",
+      "date": "2026-12-10",
+      "branch": "codex/sic-clarity-lot-5",
+      "base": "f5880a645f9f89f3f6444536ef51a74baf43775c",
+      "synchronizedWith": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+      "mainAncestor": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+      "direction": "main → codex/sic-clarity-lot-5",
+      "checkedAt": "9de51c1d471b8c0039d1faf4896a30b86dd625c3",
+      "behind": 4,
+      "mergeNeeded": true,
+      "published": false,
+      "renderer": "9de51c1d471b8c0039d1faf4896a30b86dd625c3",
+      "run": 48643419924,
+      "result": "success",
+      "artifacts": [
+        {
+          "id": 16456160739,
+          "name": "verified-probes-1",
+          "digest": "sha256:22d6ba319e67d8126e5059556388a81495c4c88bd69c25f920c720cf6587114a",
+          "expires_at": "2027-02-08T20:49:20Z"
+        },
+        {
+          "id": 16455690202,
+          "name": "verified-relay-1",
+          "digest": "sha256:e848b18b178770a2cc1334e84dfaaed6a8454a7629083afb46c5209a1570186c",
+          "expires_at": "2027-02-08T20:48:15Z"
+        },
+        {
+          "id": 16455081421,
+          "name": "verified-turns-1",
+          "digest": "sha256:7fb2d2e71f672f3d050ffb85cd3a5bd8eebfc673ae6a32c1569c8eb4b57c2c1c",
+          "expires_at": "2027-02-08T20:50:10Z"
+        },
+        {
+          "id": 16454119829,
+          "name": "verified-route-1",
+          "digest": "sha256:4e3447865a08a6b59e1a88e0692c37cde92e34b8866a5bb492cfd71ca7042cfd",
+          "expires_at": "2027-02-08T20:48:52Z"
+        }
+      ],
+      "nativeSources": [
+        {
+          "sha": "2f0d331ce49965932b479a535c44eed9e647a24a",
+          "run": 48635255005,
+          "games": [
+            "RSWP",
+            "REWI",
+            "LS20",
+            "SS06",
+            "SS09",
+            "SS08",
+            "VC33",
+            "TEQU",
+            "TR87",
+            "VALV",
+            "VOIS"
+          ],
+          "wa30Retry": 48638018950,
+          "details": "See second-native-series for artifacts and failures."
+        },
+        {
+          "sha": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+          "run": 48641814209,
+          "games": [
+            "GLOB",
+            "GMAP",
+            "TRIA",
+            "ONDE",
+            "DICO",
+            "CASC",
+            "GRAV",
+            "KATA",
+            "TRCP",
+            "MOTO"
+          ],
+          "artifacts": [
+            {
+              "id": 16454451004,
+              "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
+              "digest": "sha256:1a29d1e7950b5996314830f99027e7e60af331a599d68f46fb789fbf8b80462e",
+              "expires_at": "2027-02-08T20:43:10Z"
+            },
+            {
+              "id": 16452694618,
+              "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
+              "digest": "sha256:34f6502864a60cdb692ec93280bbc43f9630a318688ca386d1a5dfbd04fdaf7d",
+              "expires_at": "2027-02-08T20:41:31Z"
+            }
+          ],
+          "timing": {
+            "parallel": 2,
+            "seconds": 461,
+            "elapsed": 431,
+            "groups": [
+              {
+                "id": 149493109262,
+                "group": "reader (CASC,GRAV,KATA,TRCP,MOTO)",
+                "from": "2026-12-10T20:37:26.045Z",
+                "to": "2026-12-10T20:42:03.661Z",
+                "s": 277.616,
+                "boot": 1796934967007,
+                "close": 1796935397572,
+                "a": 296,
+                "b": 297
+              },
+              {
+                "id": 149493109962,
+                "group": "reader (GLOB,GMAP,TRIA,ONDE,DICO)",
+                "from": "2026-12-10T20:37:24.739Z",
+                "to": "2026-12-10T20:40:28.053Z",
+                "s": 183.314,
+                "boot": 1796934966158,
+                "close": 1796935295903,
+                "a": 300,
+                "b": 301
+              }
+            ]
+          }
+        }
+      ],
+      "targeted": {
+        "sha": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "run": 48641814235,
+        "result": "success",
+        "artifacts": [
+          {
+            "id": 16456045308,
+            "name": "sic-clarity-lot-5-a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28-attempt-1",
+            "digest": "sha256:fdfa343710315266124e14b3b2362700c32885016da84ad94e63e560dd76734f",
+            "expires_at": "2027-03-10T20:36:02Z"
+          },
+          {
+            "id": 16452989900,
+            "name": "shared-consumers-a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28-attempt-1",
+            "digest": "sha256:b781a208ab277b4d93d593ef466710a57bf64967b198b42b76b80463dc874cef",
+            "expires_at": "2027-03-10T20:36:02Z"
+          }
+        ]
+      },
+      "timing": {
+        "scope": "Twelve retained native groups across two SHAs, including the controls. Logs delimit each replay between Python ready and the next step. Browser run includes startup, downloads and artifact uploads.",
+        "nativeSeconds": 2509,
+        "peak": 5,
+        "finalCheckWallSeconds": 347,
+        "elapsedFromFirstRetainedGroupThroughFinalCheckSeconds": 2523
+      },
+      "checks": {
+        "typecheck": true,
+        "tests": 718,
+        "continuity": {
+          "command": "npm run test:sic-continuity",
+          "kind": "archive",
+          "run": 48585764293,
+          "source": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+          "groups": 26,
+          "entries": 175
+        },
+        "certificateCount": 326,
+        "unexplainedLosses": 0,
+        "controls": [
+          "UPST",
+          "CATR",
+          "REGN",
+          "DC22",
+          "LS19",
+          "LP85",
+          "SS07",
+          "WA30"
+        ]
+      },
+      "startingWhite": 4163,
+      "startingOrange": 7504,
+      "totals": {
+        "sampleActions": 226,
+        "sampleLevels": 61,
+        "levels": 134,
+        "actions": 3889,
+        "generated": [
+          3889,
+          2665,
+          3889
+        ],
+        "admitted": [
+          88,
+          73,
+          142
+        ],
+        "renewed": [
+          25,
+          7,
+          13
+        ],
+        "delta": [
+          63,
+          66,
+          129
+        ],
+        "reviewWhite": [
+          190,
+          197,
+          193
+        ],
+        "white": [
+          1629,
+          1636,
+          1156
+        ],
+        "orange": [
+          2260,
+          2253,
+          2733
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "discrepancies": 0,
+        "canvases": 11790,
+        "links": 36015,
+        "pixelMatches": 672,
+        "linksFollowed": 226
+      },
+      "white": 4421,
+      "orange": 7246,
+      "absent": 0,
+      "net": 258,
+      "rateWhite": 37.89320305134139,
+      "previouslyOrangeReplaced": 3.4381663113006398,
+      "review": {
+        "admit": 258,
+        "hold": 94,
+        "retained": 277,
+        "no_composition": 4,
+        "renewed": 45
+      },
+      "scope": "Human review samples. Full native trajectories and full panel text, status and computed color for all 21 games. Image bytes and links tested on the sample only.",
+      "table": "lecture-21.json",
+      "samples": "reader-field-review.json",
+      "decisions": "reader-admissions.json",
+      "next": "Check merge 7baa1590 from level 1 and compare the regenerated catalogue and rendered fields.",
+      "nextMain": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+      "nextStep": "Check merge 7baa1590 from level 1 and compare the regenerated catalogue and rendered fields."
     }
-  ]
+  ],
+  "beforeReaderCampaign": {
+    "status": "Own source-bound reviews completed with field-specific holds; seven common integration handoffs"
+  },
+  "nextExactAction": "Check merge 7baa1590 from level 1 and compare the regenerated catalogue and rendered fields.",
+  "readerProgress": {
+    "phase": "verified-panel-before-main-sync",
+    "date": "2026-12-10",
+    "branch": "codex/sic-clarity-lot-5",
+    "base": "f5880a645f9f89f3f6444536ef51a74baf43775c",
+    "synchronizedWith": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+    "mainAncestor": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+    "direction": "main → codex/sic-clarity-lot-5",
+    "checkedAt": "9de51c1d471b8c0039d1faf4896a30b86dd625c3",
+    "behind": 4,
+    "mergeNeeded": true,
+    "published": false,
+    "renderer": "9de51c1d471b8c0039d1faf4896a30b86dd625c3",
+    "run": 48643419924,
+    "result": "success",
+    "artifacts": [
+      {
+        "id": 16456160739,
+        "name": "verified-probes-1",
+        "digest": "sha256:22d6ba319e67d8126e5059556388a81495c4c88bd69c25f920c720cf6587114a",
+        "expires_at": "2027-02-08T20:49:20Z"
+      },
+      {
+        "id": 16455690202,
+        "name": "verified-relay-1",
+        "digest": "sha256:e848b18b178770a2cc1334e84dfaaed6a8454a7629083afb46c5209a1570186c",
+        "expires_at": "2027-02-08T20:48:15Z"
+      },
+      {
+        "id": 16455081421,
+        "name": "verified-turns-1",
+        "digest": "sha256:7fb2d2e71f672f3d050ffb85cd3a5bd8eebfc673ae6a32c1569c8eb4b57c2c1c",
+        "expires_at": "2027-02-08T20:50:10Z"
+      },
+      {
+        "id": 16454119829,
+        "name": "verified-route-1",
+        "digest": "sha256:4e3447865a08a6b59e1a88e0692c37cde92e34b8866a5bb492cfd71ca7042cfd",
+        "expires_at": "2027-02-08T20:48:52Z"
+      }
+    ],
+    "nativeSources": [
+      {
+        "sha": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "run": 48635255005,
+        "games": [
+          "RSWP",
+          "REWI",
+          "LS20",
+          "SS06",
+          "SS09",
+          "SS08",
+          "VC33",
+          "TEQU",
+          "TR87",
+          "VALV",
+          "VOIS"
+        ],
+        "wa30Retry": 48638018950,
+        "details": "See second-native-series for artifacts and failures."
+      },
+      {
+        "sha": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "run": 48641814209,
+        "games": [
+          "GLOB",
+          "GMAP",
+          "TRIA",
+          "ONDE",
+          "DICO",
+          "CASC",
+          "GRAV",
+          "KATA",
+          "TRCP",
+          "MOTO"
+        ],
+        "artifacts": [
+          {
+            "id": 16454451004,
+            "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
+            "digest": "sha256:1a29d1e7950b5996314830f99027e7e60af331a599d68f46fb789fbf8b80462e",
+            "expires_at": "2027-02-08T20:43:10Z"
+          },
+          {
+            "id": 16452694618,
+            "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
+            "digest": "sha256:34f6502864a60cdb692ec93280bbc43f9630a318688ca386d1a5dfbd04fdaf7d",
+            "expires_at": "2027-02-08T20:41:31Z"
+          }
+        ],
+        "timing": {
+          "parallel": 2,
+          "seconds": 461,
+          "elapsed": 431,
+          "groups": [
+            {
+              "id": 149493109262,
+              "group": "reader (CASC,GRAV,KATA,TRCP,MOTO)",
+              "from": "2026-12-10T20:37:26.045Z",
+              "to": "2026-12-10T20:42:03.661Z",
+              "s": 277.616,
+              "boot": 1796934967007,
+              "close": 1796935397572,
+              "a": 296,
+              "b": 297
+            },
+            {
+              "id": 149493109962,
+              "group": "reader (GLOB,GMAP,TRIA,ONDE,DICO)",
+              "from": "2026-12-10T20:37:24.739Z",
+              "to": "2026-12-10T20:40:28.053Z",
+              "s": 183.314,
+              "boot": 1796934966158,
+              "close": 1796935295903,
+              "a": 300,
+              "b": 301
+            }
+          ]
+        }
+      }
+    ],
+    "targeted": {
+      "sha": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "run": 48641814235,
+      "result": "success",
+      "artifacts": [
+        {
+          "id": 16456045308,
+          "name": "sic-clarity-lot-5-a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28-attempt-1",
+          "digest": "sha256:fdfa343710315266124e14b3b2362700c32885016da84ad94e63e560dd76734f",
+          "expires_at": "2027-03-10T20:36:02Z"
+        },
+        {
+          "id": 16452989900,
+          "name": "shared-consumers-a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28-attempt-1",
+          "digest": "sha256:b781a208ab277b4d93d593ef466710a57bf64967b198b42b76b80463dc874cef",
+          "expires_at": "2027-03-10T20:36:02Z"
+        }
+      ]
+    },
+    "timing": {
+      "scope": "Twelve retained native groups across two SHAs, including the controls. Logs delimit each replay between Python ready and the next step. Browser run includes startup, downloads and artifact uploads.",
+      "nativeSeconds": 2509,
+      "peak": 5,
+      "finalCheckWallSeconds": 347,
+      "elapsedFromFirstRetainedGroupThroughFinalCheckSeconds": 2523
+    },
+    "checks": {
+      "typecheck": true,
+      "tests": 718,
+      "continuity": {
+        "command": "npm run test:sic-continuity",
+        "kind": "archive",
+        "run": 48585764293,
+        "source": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+        "groups": 26,
+        "entries": 175
+      },
+      "certificateCount": 326,
+      "unexplainedLosses": 0,
+      "controls": [
+        "UPST",
+        "CATR",
+        "REGN",
+        "DC22",
+        "LS19",
+        "LP85",
+        "SS07",
+        "WA30"
+      ]
+    },
+    "startingWhite": 4163,
+    "startingOrange": 7504,
+    "totals": {
+      "sampleActions": 226,
+      "sampleLevels": 61,
+      "levels": 134,
+      "actions": 3889,
+      "generated": [
+        3889,
+        2665,
+        3889
+      ],
+      "admitted": [
+        88,
+        73,
+        142
+      ],
+      "renewed": [
+        25,
+        7,
+        13
+      ],
+      "delta": [
+        63,
+        66,
+        129
+      ],
+      "reviewWhite": [
+        190,
+        197,
+        193
+      ],
+      "white": [
+        1629,
+        1636,
+        1156
+      ],
+      "orange": [
+        2260,
+        2253,
+        2733
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "discrepancies": 0,
+      "canvases": 11790,
+      "links": 36015,
+      "pixelMatches": 672,
+      "linksFollowed": 226
+    },
+    "white": 4421,
+    "orange": 7246,
+    "absent": 0,
+    "net": 258,
+    "rateWhite": 37.89320305134139,
+    "previouslyOrangeReplaced": 3.4381663113006398,
+    "review": {
+      "admit": 258,
+      "hold": 94,
+      "retained": 277,
+      "no_composition": 4,
+      "renewed": 45
+    },
+    "scope": "Human review samples. Full native trajectories and full panel text, status and computed color for all 21 games. Image bytes and links tested on the sample only.",
+    "table": "lecture-21.json",
+    "samples": "reader-field-review.json",
+    "decisions": "reader-admissions.json",
+    "next": "Check merge 7baa1590 from level 1 and compare the regenerated catalogue and rendered fields.",
+    "nextMain": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "nextStep": "Check merge 7baa1590 from level 1 and compare the regenerated catalogue and rendered fields.",
+    "games": [
+      {
+        "game": "RSWP",
+        "initial": 1.5,
+        "sampleScore": 3.7,
+        "levels": [
+          6
+        ],
+        "actions": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          109,
+          110
+        ],
+        "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "produced": [
+          110,
+          80,
+          110
+        ],
+        "admissibleInSample": [
+          10,
+          9,
+          6
+        ],
+        "activated": [
+          10,
+          9,
+          6
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          10,
+          9,
+          6
+        ],
+        "orange": [
+          100,
+          101,
+          104
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A62, A64, A66, A109, rappeler l’opération préparée sans la déclarer exécutée."
+      },
+      {
+        "game": "REWI",
+        "initial": 2,
+        "sampleScore": 3.6,
+        "levels": [
+          1,
+          6
+        ],
+        "actions": [
+          1,
+          2,
+          3,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "produced": [
+          31,
+          31,
+          31
+        ],
+        "admissibleInSample": [
+          2,
+          2,
+          8
+        ],
+        "activated": [
+          2,
+          2,
+          8
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          2,
+          2,
+          8
+        ],
+        "orange": [
+          29,
+          29,
+          23
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A27–30, expliquer le départage des directions en conservant les quatre vues antérieures."
+      },
+      {
+        "game": "LS20",
+        "initial": 2.2,
+        "sampleScore": 3.9,
+        "levels": [
+          1,
+          7
+        ],
+        "actions": [
+          8,
+          295,
+          345,
+          346,
+          347,
+          392,
+          393
+        ],
+        "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "produced": [
+          393,
+          57,
+          393
+        ],
+        "admissibleInSample": [
+          6,
+          7,
+          6
+        ],
+        "activated": [
+          6,
+          7,
+          6
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          6,
+          7,
+          6
+        ],
+        "orange": [
+          387,
+          386,
+          387
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A295 Observed et A347 Why, distinguer l’entrée, l’origine et l’étape d’itinéraire."
+      },
+      {
+        "game": "SS06",
+        "initial": 2.2,
+        "sampleScore": 4,
+        "levels": [
+          3,
+          8
+        ],
+        "actions": [
+          103,
+          104,
+          105,
+          405
+        ],
+        "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "produced": [
+          405,
+          208,
+          405
+        ],
+        "admissibleInSample": [
+          4,
+          4,
+          4
+        ],
+        "activated": [
+          4,
+          4,
+          4
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          4,
+          4,
+          4
+        ],
+        "orange": [
+          401,
+          401,
+          401
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A103, vérifier aussi le réflecteur et sa date de preuve."
+      },
+      {
+        "game": "SS09",
+        "initial": 2.4,
+        "sampleScore": 3.9,
+        "levels": [
+          6
+        ],
+        "actions": [
+          448,
+          449,
+          450
+        ],
+        "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "produced": [
+          739,
+          305,
+          739
+        ],
+        "admissibleInSample": [
+          3,
+          3,
+          3
+        ],
+        "activated": [
+          3,
+          3,
+          3
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          3,
+          3,
+          3
+        ],
+        "orange": [
+          736,
+          736,
+          736
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A450, établir la première preuve du changement de support."
+      },
+      {
+        "game": "SS08",
+        "initial": 2.7,
+        "sampleScore": 3.5,
+        "levels": [
+          6
+        ],
+        "actions": [
+          334,
+          335,
+          336
+        ],
+        "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "produced": [
+          463,
+          248,
+          463
+        ],
+        "admissibleInSample": [
+          3,
+          3,
+          2
+        ],
+        "activated": [
+          3,
+          3,
+          2
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          3,
+          3,
+          2
+        ],
+        "orange": [
+          460,
+          460,
+          461
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A336, nommer le fait contredit et le premier geste de révision."
+      },
+      {
+        "game": "GMAP",
+        "initial": 2.9,
+        "sampleScore": 3.2,
+        "levels": [
+          3
+        ],
+        "actions": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "produced": [
+          69,
+          69,
+          69
+        ],
+        "admissibleInSample": [
+          0,
+          0,
+          3
+        ],
+        "activated": [
+          0,
+          0,
+          3
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          60,
+          60,
+          63
+        ],
+        "orange": [
+          9,
+          9,
+          6
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A16, montrer les correspondances encore possibles."
+      },
+      {
+        "game": "TRIA",
+        "initial": 3,
+        "sampleScore": 3.2,
+        "levels": [
+          1
+        ],
+        "actions": [
+          1,
+          13,
+          14,
+          15
+        ],
+        "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "produced": [
+          119,
+          118,
+          119
+        ],
+        "admissibleInSample": [
+          0,
+          1,
+          1
+        ],
+        "activated": [
+          0,
+          1,
+          1
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          104,
+          105,
+          105
+        ],
+        "orange": [
+          15,
+          14,
+          14
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A13–15, contrôler l’intérieur, l’extérieur et la disponibilité du résultat."
+      },
+      {
+        "game": "ONDE",
+        "initial": 3.4,
+        "sampleScore": 3.9,
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "actions": [
+          1,
+          2,
+          8,
+          9,
+          18,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          33,
+          34,
+          35,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "produced": [
+          44,
+          44,
+          44
+        ],
+        "admissibleInSample": [
+          18,
+          18,
+          22
+        ],
+        "activated": [
+          17,
+          7,
+          18
+        ],
+        "retainedApprovals": [
+          17,
+          7,
+          13
+        ],
+        "white": [
+          32,
+          32,
+          34
+        ],
+        "orange": [
+          12,
+          12,
+          10
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A8–9, relier les deux déplacements aux cibles sans déduire le choix d’une mesure ultérieure."
+      },
+      {
+        "game": "DICO",
+        "initial": 3.5,
+        "sampleScore": 3.8,
+        "levels": [
+          1,
+          5,
+          6
+        ],
+        "actions": [
+          1,
+          2,
+          3,
+          4,
+          28,
+          29,
+          30,
+          71
+        ],
+        "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "produced": [
+          71,
+          71,
+          71
+        ],
+        "admissibleInSample": [
+          3,
+          3,
+          7
+        ],
+        "activated": [
+          3,
+          3,
+          7
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          3,
+          3,
+          7
+        ],
+        "orange": [
+          68,
+          68,
+          64
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A71, relier le départage à la propagation et au verdict."
+      },
+      {
+        "game": "CASC",
+        "initial": 3.7,
+        "sampleScore": 3.7,
+        "levels": [
+          1,
+          5
+        ],
+        "actions": [
+          2,
+          3,
+          67,
+          68
+        ],
+        "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "produced": [
+          95,
+          93,
+          95
+        ],
+        "admissibleInSample": [
+          2,
+          2,
+          1
+        ],
+        "activated": [
+          0,
+          0,
+          0
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          93,
+          93,
+          92
+        ],
+        "orange": [
+          2,
+          2,
+          3
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A67–68, retrouver la première publication de l’effet."
+      },
+      {
+        "game": "GRAV",
+        "initial": 3.7,
+        "sampleScore": 3.7,
+        "levels": [
+          1,
+          2,
+          5
+        ],
+        "actions": [
+          1,
+          3,
+          21,
+          66
+        ],
+        "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "produced": [
+          80,
+          71,
+          80
+        ],
+        "admissibleInSample": [
+          1,
+          1,
+          0
+        ],
+        "activated": [
+          0,
+          0,
+          0
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          58,
+          58,
+          38
+        ],
+        "orange": [
+          22,
+          22,
+          42
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A1–3 et A21, conserver les essais infructueux et l’incertitude sur le mouvement."
+      },
+      {
+        "game": "KATA",
+        "initial": 3.8,
+        "sampleScore": 3.8,
+        "levels": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        "actions": [
+          1,
+          6,
+          22,
+          50,
+          102,
+          143
+        ],
+        "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "produced": [
+          144,
+          144,
+          144
+        ],
+        "admissibleInSample": [
+          6,
+          6,
+          2
+        ],
+        "activated": [
+          0,
+          0,
+          0
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          144,
+          144,
+          52
+        ],
+        "orange": [
+          0,
+          0,
+          92
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A6, dater la première observation appariée puis vérifier A22, A50 et A143."
+      },
+      {
+        "game": "TRCP",
+        "initial": 3.8,
+        "sampleScore": 4.1,
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "actions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          65,
+          72,
+          76,
+          77,
+          101,
+          102,
+          120,
+          121,
+          123,
+          126,
+          131,
+          138,
+          143,
+          145,
+          148,
+          150,
+          163,
+          169,
+          206,
+          211,
+          216,
+          220,
+          224
+        ],
+        "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "produced": [
+          240,
+          240,
+          240
+        ],
+        "admissibleInSample": [
+          74,
+          77,
+          77
+        ],
+        "activated": [
+          14,
+          5,
+          56
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          237,
+          240,
+          240
+        ],
+        "orange": [
+          3,
+          0,
+          0
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A145, A148 et A216, alléger le trajet à deux sorties en conservant la recette lorsqu’elle est connue."
+      },
+      {
+        "game": "MOTO",
+        "initial": 3.9,
+        "sampleScore": 3.9,
+        "levels": [
+          1,
+          2,
+          3
+        ],
+        "actions": [
+          3,
+          7,
+          9,
+          14
+        ],
+        "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "produced": [
+          57,
+          57,
+          57
+        ],
+        "admissibleInSample": [
+          4,
+          4,
+          4
+        ],
+        "activated": [
+          0,
+          0,
+          0
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          57,
+          57,
+          57
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "Recontrôler la distinction pose et sélection à toute modification du lecteur commun."
+      },
+      {
+        "game": "GLOB",
+        "initial": 3.9,
+        "sampleScore": 4.2,
+        "levels": [
+          5,
+          6
+        ],
+        "actions": [
+          13,
+          14,
+          19,
+          31,
+          32,
+          37,
+          38,
+          39,
+          59,
+          60,
+          61,
+          69,
+          70,
+          72,
+          73,
+          74,
+          75,
+          79
+        ],
+        "native": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+        "produced": [
+          79,
+          79,
+          79
+        ],
+        "admissibleInSample": [
+          18,
+          17,
+          15
+        ],
+        "activated": [
+          14,
+          13,
+          13
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          67,
+          66,
+          64
+        ],
+        "orange": [
+          12,
+          13,
+          15
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A13 puis A72–73, conserver le test suivant et alléger les retours immobiles."
+      },
+      {
+        "game": "VC33",
+        "initial": 3.9,
+        "sampleScore": 4,
+        "levels": [
+          1,
+          3,
+          4,
+          5,
+          7
+        ],
+        "actions": [
+          1,
+          26,
+          27,
+          55,
+          92,
+          155,
+          190
+        ],
+        "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "produced": [
+          192,
+          192,
+          192
+        ],
+        "admissibleInSample": [
+          7,
+          7,
+          7
+        ],
+        "activated": [
+          0,
+          0,
+          5
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          192,
+          192,
+          48
+        ],
+        "orange": [
+          0,
+          0,
+          144
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A155, relire le transfert autour de l’image 37 sans anticiper la finalisation."
+      },
+      {
+        "game": "TEQU",
+        "initial": 4,
+        "sampleScore": 4.2,
+        "levels": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "actions": [
+          1,
+          23,
+          27,
+          28,
+          40,
+          50,
+          51,
+          66,
+          106
+        ],
+        "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "produced": [
+          106,
+          106,
+          106
+        ],
+        "admissibleInSample": [
+          9,
+          9,
+          9
+        ],
+        "activated": [
+          4,
+          4,
+          4
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          106,
+          106,
+          106
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A28 et A51, maintenir le témoin de prédiction démentie et la pièce fixe."
+      },
+      {
+        "game": "TR87",
+        "initial": 4,
+        "sampleScore": 4.1,
+        "levels": [
+          1,
+          2,
+          6
+        ],
+        "actions": [
+          1,
+          2,
+          3,
+          4,
+          27,
+          28,
+          29,
+          30,
+          161,
+          163,
+          165,
+          166
+        ],
+        "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "produced": [
+          199,
+          199,
+          199
+        ],
+        "admissibleInSample": [
+          8,
+          12,
+          4
+        ],
+        "activated": [
+          8,
+          12,
+          4
+        ],
+        "retainedApprovals": [
+          8,
+          0,
+          0
+        ],
+        "white": [
+          195,
+          199,
+          96
+        ],
+        "orange": [
+          4,
+          0,
+          103
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A27–30, relier la nouvelle direction à l’échec de la précédente."
+      },
+      {
+        "game": "VALV",
+        "initial": 4.1,
+        "sampleScore": 4.1,
+        "levels": [
+          1,
+          3,
+          6
+        ],
+        "actions": [
+          4,
+          25,
+          26,
+          48
+        ],
+        "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "produced": [
+          57,
+          57,
+          57
+        ],
+        "admissibleInSample": [
+          4,
+          4,
+          4
+        ],
+        "activated": [
+          0,
+          0,
+          0
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          57,
+          57,
+          57
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "Conserver A25–26 comme contrôle de chronologie."
+      },
+      {
+        "game": "VOIS",
+        "initial": 4.1,
+        "sampleScore": 4.1,
+        "levels": [
+          1,
+          2,
+          5,
+          6
+        ],
+        "actions": [
+          1,
+          27,
+          91,
+          180,
+          181,
+          182,
+          185,
+          196
+        ],
+        "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+        "produced": [
+          196,
+          196,
+          196
+        ],
+        "admissibleInSample": [
+          8,
+          8,
+          8
+        ],
+        "activated": [
+          0,
+          0,
+          2
+        ],
+        "retainedApprovals": [
+          0,
+          0,
+          0
+        ],
+        "white": [
+          196,
+          196,
+          68
+        ],
+        "orange": [
+          0,
+          0,
+          128
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "next": "A180–182, vérifier le premier déplacement après la sélection."
+      }
+    ]
+  }
 }

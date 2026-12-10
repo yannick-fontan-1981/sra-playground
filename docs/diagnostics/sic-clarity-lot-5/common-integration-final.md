@@ -1,5 +1,34 @@
 # Lot 5 — dossier final pour l’intégration commune SIC
 
+## Avant la PR 320 · 4421 blancs, 7246 orange
+
+Les 21 parcours du lot donnent **258 remplacements nets**, soit 37,89 % de blanc contre 35,68 % au départ. Les 303 validations de champs comprennent huit Why de TR87 et 37 champs de jauge déjà blancs au départ. Les 23 Check maintenus sur SS07 sont comptés à part. Aucun des 11 667 champs ne manque. Les notes courantes concernent 226 gestes répartis sur 61 niveaux. Les 134 niveaux et 3 889 gestes sont contrôlés automatiquement. La revue éditoriale se poursuit.
+
+Le [contrôle sur 9de51c1d](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48643419924) vérifie les 326 signatures sans confondre les nouvelles admissions et les reconductions. Chromium a rendu le panneau de production, ses styles et chaque page à partir des reçus natifs. Les textes, statuts et couleurs concordent sur tout le parcours. Sur les actions relues, 672 images ont été vérifiées pixel par pixel et 226 liens suivis. Le nombre total de canevas et de liens ne correspond pas au nombre de destinations ouvertes.
+
+Le [rejeu initial](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) est la source retenue pour onze jeux du lot. Le [dernier rejeu natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814209) porte sur les dix autres jeux après correction des pigments et des jauges. Les deux sources passent par le même registre final. GLOB et les témoins REGN, CATR et DC22 ont aussi un [contrôle ciblé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641814235) avec 147 tests. Le typage, les 718 tests et la continuité sur 175 entrées archivées de main passent. La campagne de 109 jeux associée à la PR 319 reste une référence historique.
+
+**Nouvel état de main** — La [PR 320](https://github.com/yannick-fontan-1981/sra-playground/pull/320) est arrivée pendant le dernier contrôle. Les quatre commits jusqu’à `1e48ce6c` ont été fusionnés dans le lot 5 par `7baa1590`. Le bilan chiffré de cette section concerne le panneau vérifié avant cette fusion. [Rejeu sur la fusion](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645027465) et [comparaison du catalogue commun](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645577655) en cours.
+
+**Prochaine action** — SS08 niveau 6 A336. Comparer les sept images au contrôle de la pièce violette et des deux supports. Identifier la prédiction démentie puis le premier geste de révision avant de reprendre LS20 A295 et A347 et les réglages RSWP A62, A64, A66 et A109.
+
+Le [détail des preuves](lecture-21.md#lire-les-enchaînements), les [textes avant et après](reader-field-review.json) et les [admissions](reader-admissions.json) priment sur les états antérieurs reproduits ci-dessous.
+
+### Changements partagés à rapprocher des autres lots
+
+| Mécanisme | Fichiers | Fait et limite | Témoins |
+|---|---|---|---|
+| Essais de commande et retour à une configuration | public-input-exploration.ts, choice-input-rationale.ts, input-return.ts, observed-probe.ts | Le choix cite la visite antérieure, le retour qui a restauré le plateau et le comparateur d’essais. La taille des correspondances et leurs couleurs restent deux propriétés séparées. Les images gagnantes conservent les mouvements sans inférence de causalité. | GLOB A13–79, ONDE A1–9, GMAP A13–16, REGN et DC22 |
+| Préparation du tour et observation | observed-service-or-view.ts, panel-matching.ts, framed-search.ts, framed-search-explanation.ts | Le stock, l’attribution des panneaux et la pulsation ont leurs propres moments de mesure. L’égalité de la fenêtre avec le témoin précède la soumission. Le point cliqué appartient à la fenêtre et diffère de son origine. | RSWP A61–68, A109–110, REWI A1–3, A27–31, UPST et CATR |
+| Itinéraire et réserve | fog-glyph-route.ts, fog-glyph-explanation.ts, framed-contact.ts, choice-route-rationales.ts | La décision cite les effets appris et la cible. Le rendu sépare le coût du trajet, le pas exécuté et le remplissage projeté. La dernière position doit être effectivement visible. | LS20 A8, A295, A345–347, A392–393, LS19, WA30 et TR87 |
+| Sélection, relais et appuis | observed-actor-composition.ts, choice-actor-rationales.ts, choice-actor-expectation.ts, actor-relay-return.ts | Le signe de sélection et le déplacement ont chacun leur commande. Le retour exige le couple d’observations, le bon acteur et une mesure compatible. Une prévision démentie conserve l’héritage. | SS06 A103–105, A405, SS09 A448–450, SS08 A334–336, SS07 |
+| Effets partagés et révision | field-repair.ts, field-isolation-clarity.ts, coupled-motion.ts, subset-experiment.ts, preview-placement-clarity.ts, gated-cascade-clarity.ts | Conserver le rôle mesuré, les candidats encore ouverts, la paire de preuves et les limites de réutilisation. Les résultats disponibles seulement à la clôture restent réservés. | DICO, TRIA, GMAP, KATA, GRAV, CASC, TEQU, TR87 et LP85 |
+| Placement, voisinage et transfert | population-placement.ts, band-alignment.ts, settle-matching-edges-clarity.ts, arrange-turn-posts-rationale.ts | Ne pas assimiler sélection et mouvement, pose et nouvelle sélection, réception et débit. Une mesure immédiate peut précéder l’inscription du préfixe. | MOTO, VC33, VOIS et VALV |
+| Ouverture, pigment et jauge | paired-channels.ts, channel-projection-return.ts, channel-pigment-name.ts, periodic-profile-alignment.ts, resolution-language-en.ts, reasoning-english.ts | Le nom dépend de la teinte publique du pigment, y compris dans le repli. Le lecteur des autres familles conserve sa palette. Si la hauteur dépasse la cible, la mesure et la cible sont séparées. La position suivante reste une prévision. | TRCP A1–54, A72, A76, A131, A143, A211 et ONDE A1–44 |
+| Registre et affichage | resolution-summary.ts, resolution-reasoning.ts, exact-field-reviews.json, scripts/sic-lot5-inspect.mjs | Le registre conserve une empreinte distincte pour chaque champ. La vérification modifie le repli, retire les preuves et substitue un mauvais retour. Les Why et Check restent indépendants du retour. Le contrôle du panneau utilise les styles et le code de rendu de Playground. | 21 jeux et 8 témoins |
+
+[Tableau des 21 jeux](lecture-21.md) · [Registre chiffré](lecture-21.json)
+
 ## Première activation · 4 345 blancs
 
 Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639459037) sur `92c56118` vérifie les 190 décisions du lot 5 et les 23 Check conservés pour SS07. Les 716 tests, le typage et la continuité sur archives passent. Les 11 667 champs du lot concordent avec le panneau. Les 142 actions relues donnent 420 images comparées pixel par pixel et 142 liens suivis. Le gain net est de 182 blancs, de 4 163 à 4 345, après renouvellement de huit Why de TR87. 
