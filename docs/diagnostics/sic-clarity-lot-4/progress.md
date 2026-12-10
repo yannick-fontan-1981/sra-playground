@@ -364,3 +364,12 @@ LS19 L8 : A315 réserve 4→3, A316 3→2, A317 recharge 2→22 ; 19 reste une p
 `common-integration.md` et `playground-actions.md/json` sont désormais présents sur la branche. Ils gardent les sources effectivement relues, les rangs globaux/locaux et les limites de qualification. Le dossier commun corrige l’erratum LS19 : 3 est la réserve restante après A315, pas un coût. Les derniers verdicts WA30 seront rattachés à leur nouveau SHA après le correctif privé A596/front ; aucune note n’est transférée au code en attente.
 
 **Prochaine action exacte :** appliquer les deux fichiers privés WA30 bornés à ce détail, vérifier un dernier L1, puis publier l’index consolidé et le point de reprise court. Les 3 384 jugements des sources déjà qualifiées sont sauvegardés dans les matrices.
+
+
+## WA30 1d433334 : 210 verdicts archivés
+
+La revue finale de cette source est maintenant commise : 70 actions / 210 champs, **3,8/5**, 62 Why, 47 Check et 2 Observed éligibles. Les 28 Why modifiés sont relus ; les 182 autres champs sont identiques à la source précédente. Les identités ont été recalculées depuis les journaux exacts et la matrice d2bb sauvegardée. La capture native contient 52 contacts supplémentaires, dont 19 dans les choix retenus et 33 dans les alternatives. Aucun porteur actuel n’est inventé à la cellule de reprise prévue.
+
+A596 reste orange sur ce SHA car la relation « directly in front » disponible n’est pas encore dite. Son correctif privé et la variante de formulation « in front of » sont la seule modification encore préparée. La nouvelle note ne sera pas transmise à une source ultérieure sans revue du delta.
+
+**Prochaine action exacte :** appliquer ce delta module/test, passer les mêmes tests et le rejeu WA30 depuis L1, puis fermer la remise. Pour la relecture suivante du lot après ce palier : GABA L1 A15–47, à partir du reçu `745d9eb4` (les 14 premières actions seules ont été relues) ; ne pas relancer d’abord le jeu. Le rapprochement commun garde GRIL L6 A40–43 comme premier cas.
