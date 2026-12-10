@@ -1,0 +1,122 @@
+{
+  "REGN": {
+    "axes": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "gain": "La forme perdue se raccorde à une zone voisine dès la première image. L’échec de la traversée laisse la prochaine expérience ouverte. Les retours en terrain connu sont séparés du test en attente.",
+    "limits": "Le lien entre la pièce de la frontière et la nouvelle silhouette est inconnu. Les bandes à la fin du niveau et plusieurs manipulations ne sont pas encore recomposées."
+  },
+  "SS03": {
+    "axes": [
+      4.5,
+      4,
+      4,
+      4.5
+    ],
+    "gain": "La marche prépare une traction précise. La prévision de fermeture est conditionnée à l’occupation d’un contrôle ultérieur. Le nombre de contrôles est séparé du nombre de pièces.",
+    "limits": "Les liaisons masquées et les projections qui ne sont pas entièrement dans la série émise limitent la lecture des changements de barrière."
+  },
+  "FUIT": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "Les ordres à égalité rendent visible le choix entre deux réactions. Les réponses qui contredisent le trajet précisent quelle hypothèse gagne en crédit et d’où repart le calcul.",
+    "limits": "Les ordres de priorité des directions restent abstraits pour un novice. Les derniers contacts et des transitions animées restent à documenter."
+  },
+  "GIGO": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "A4 et A69 distinguent le mur cliqué du coin de la salle. A27–28 suivent les quatre salles intérieures et la source. L’ouverture atteint les colonnes 51 puis 50, la colonne 49 reste la cible.",
+    "limits": "Les phrases de déplacement restent longues. Les sélections A16 et A21 et le dégagement A52 manquent de preuves pour cette nouvelle lecture. Les fins animées restent à qualifier."
+  },
+  "EVAS": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "A17 distingue la répétition après 192 images de la prévision testée à A18. A48 étend la série de 81 à 101 mesures sans conclure. A49 justifie un nouvel essai ailleurs. A70 et A85 séparent mesure et traversée.",
+    "limits": "Le rappel des attentes reste répétitif et la trajectoire entre les deux positions est peu décrite. A4–5 et l’animation A36 ne sont pas requalifiées."
+  },
+  "SWCH": {
+    "axes": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "gain": "A1 situe le cadre et le déplacement. A28 distingue la pièce immobile et la lumière distante. A52 relie commande et passage à capacité constante. A165 mesure un gain net de six mouvements, de 34 à 40.",
+    "limits": "Le motif de la réserve à A165 reste hérité. Les pas en zone sombre, les refus et la preuve animée d’entrée à A198 demandent une autre lecture. Le cadre reste répétitif au premier niveau."
+  },
+  "DC22": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "Le lecteur peut suivre les cellules gagnées et perdues, la prise encore incertaine et le test d’entraînement. À A518, le changement de l’image 2 ne persiste pas, contrairement au déplacement commun d’A515.",
+    "limits": "Le choix du sélecteur et plusieurs clics préparatoires restent difficiles à relier au dernier appui. Une approche bloquée ne suffit pas à identifier l’obstacle."
+  },
+  "G50T": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "A6 relie le geste au contact visé. A143 distingue deux trajets prévus d’une seule empreinte. A153 isole le signal des images 14 à 27, puis A154 reprend la route depuis la sortie observée.",
+    "limits": "Les contacts simultanés ne révèlent pas toujours qui tient chaque appui. Certaines comparaisons de routes restent longues et la restauration du sol doit encore être reliée à A280."
+  },
+  "SS04": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "La position quittée et le nouvel occupant sont séparés. A239 situe les quatre ouvertures. A240 puis A241 expliquent comment garder le contrôle couvert en repartant. A130, le reset et A131 restent distincts.",
+    "limits": "L’origine du nouvel appui d’A364 et les essais de marqueurs comme A129 demandent encore une lecture de l’héritage. Une ouverture simultanée ne désigne pas sa cause à elle seule."
+  },
+  "TU93": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "A85 sépare l’arrivée à l’image 6 et la nouvelle formation à l’image 13. A175 situe le retour du poursuivant dans le passage. A190 et A196 situent sa position prévue sous un marqueur, puis A191 et A197 le montrent séparément.",
+    "limits": "Les groupes de marqueurs restent longs à lire. L’identité d’un poursuivant masqué et son trajet pendant le recouvrement demeurent ouverts. Le décompte brut des autres zones modifiées ne nomme pas leur rôle."
+  },
+  "ETAG": {
+    "axes": [
+      4,
+      4,
+      4.5,
+      4.5
+    ],
+    "gain": "A8 distingue l’entrée et l’arrivée. A9 poursuit sur la même surface. A14 confirme un lien à coordonnées identiques grâce au changement de surface. A41 localise le marqueur de destination sans le répéter.",
+    "limits": "L’accès initial et les animations finales restent à qualifier. La préférence pour un passage est encore longue à lire aux A196–197. La visibilité du marqueur ne garantit pas un accès libre."
+  },
+  "CD82": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "A1 distingue les 192 modèles compatibles des 288 éliminés malgré un retour visuellement identique. A40 et A85 séparent surface changée et écarts restants. La comparaison reste reproductible après le tampon et les changements de couleur.",
+    "limits": "Le sens concret des modèles reste à expliquer à un débutant. Les positions de l’outil sont des secteurs et les rotations aux A16, A95 et A110 restent répétitives. Tous les champs du reçu ont été admis, sans extension automatique à d’autres parcours."
+  }
+}

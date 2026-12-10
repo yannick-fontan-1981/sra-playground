@@ -5,6 +5,9 @@
 [Reprise et contrôles](campaign-4/REPRISE.md)
 
 - Série 1 · REGN +111, SS03 +84, FUIT +47. Le déplacement mesuré, la traction différée et les réponses concurrentes sont distingués. REGN A92 révise aussi un blanc. Les anciennes formulations sont conservées sur les projections de barrière incomplètes.
+- Série 2 · GIGO +59, EVAS +78, SWCH +147. L’ouverture, le coût du détour, la recharge et l’éclairage sont mesurés séparément. Les contacts ambigus et les fins sans mesure restent ouverts.
+- Série 3 · DC22 +218, G50T +185, SS04 +153. Les appuis, retours simultanés et signaux transitoires sont comparés aux images. Le reset de SS04 est une opération distincte. Ne pas remplacer une attente qui perd une pièce à surveiller.
+- Série 4 · TU93 +134, ETAG +40, CD82 +43. Les passages superposés, changements de surface et comptages concurrents sont comparés dans l’ordre. Le masque seul ne prouve pas une disparition.
 <!-- suite C4 -->
 
 ## 10 décembre 2026 · Troisième campagne

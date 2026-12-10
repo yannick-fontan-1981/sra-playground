@@ -1,0 +1,340 @@
+{
+  "REGN": {
+    "reason": [
+      [
+        "31,70",
+        "La comparaison exige de reproduire la commande seule avant de lui attribuer un effet préparé."
+      ],
+      [
+        "32,33,36,39,58,60,61,63,64,71,74",
+        "La préparation et la commande encore à mesurer sont nommées séparément. Les régions modifiées ne démontrent pas le mécanisme."
+      ],
+      [
+        "91",
+        "La dernière position mesurée, la forme analogue et la rive prédite distinguent une piste de sa réfutation locale."
+      ]
+    ],
+    "expectation": [
+      [
+        "1,4,10,18,20,79,82,105",
+        "La commande et le critère de comparaison des silhouettes sont explicites. Le lecteur peut distinguer le premier essai de sa vérification."
+      ],
+      [
+        "16,25,28,86,96,97,99,100,101,111,112,115,116,117,120,121,122,123,126,127,128,129,130",
+        "La commande répétée retrouve le plateau et les commandes accessibles. Le texte distingue le pas connu de l’essai restant."
+      ],
+      [
+        "31,70",
+        "La comparaison exige de reproduire la commande seule avant de lui attribuer un effet préparé."
+      ],
+      [
+        "32,33,36,39,58,60,61,63,64,71,74",
+        "La préparation et la commande encore à mesurer sont nommées séparément. Les régions modifiées ne démontrent pas le mécanisme."
+      ],
+      [
+        "91",
+        "La dernière position mesurée, la forme analogue et la rive prédite distinguent une piste de sa réfutation locale."
+      ]
+    ],
+    "result": [
+      [
+        "1",
+        "La commande et le critère de comparaison des silhouettes sont explicites. Le lecteur peut distinguer le premier essai de sa vérification."
+      ],
+      [
+        "5,6,7,8,13,17,81,85,94,95,98,102,103,106,108,109,110,113,119,125",
+        "La comparaison situe les changements, respecte les translations simultanées et laisse ouverte la commande directe."
+      ],
+      [
+        "16,86,96,97,99,100,101,117,122,123,128,129",
+        "La commande répétée retrouve le plateau et les commandes accessibles. Le texte distingue le pas connu de l’essai restant."
+      ],
+      [
+        "26,29,34,37,48,54,72",
+        "Le premier changement de masque et les pixels du repère sont recomptés. La position finale reste indéterminée."
+      ],
+      [
+        "33,36,39,58,60,61,63,64,71,74",
+        "La préparation et la commande encore à mesurer sont nommées séparément. Les régions modifiées ne démontrent pas le mécanisme."
+      ],
+      [
+        "70",
+        "La comparaison exige de reproduire la commande seule avant de lui attribuer un effet préparé."
+      ],
+      [
+        "91",
+        "La dernière position mesurée, la forme analogue et la rive prédite distinguent une piste de sa réfutation locale."
+      ],
+      [
+        "92",
+        "Le raccord avec la couleur voisine explique la perte du masque dès la première image sans conclure à une disparition."
+      ]
+    ]
+  },
+  "SS03": {
+    "reason": [
+      [
+        "9,10,11,12,13,14,15,16,17,22,23,24,25,26,28,29,33,34,36,37",
+        "La marche conserve les pièces posées et prépare une traction nommée depuis une case précise."
+      ],
+      [
+        "48,58,158,159,225,226,252,253,254,255,256,354,370,390,391,392,393,394,395,401,402,403,443,461",
+        "Le trajet émis avant action justifie la traction et les changements conditionnels de barrière. Aucun effet ultérieur utile ne manque."
+      ]
+    ],
+    "expectation": [
+      [
+        "7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,36,37,39,40,41,42,43,44",
+        "La commande et la case à vérifier sont explicites. Le décompte porte uniquement sur les contrôles occupés."
+      ]
+    ],
+    "result": [
+      [
+        "1,2,3,4,5",
+        "Le changement local est situé et les commandes disponibles sont vérifiées, sans attribution prématurée."
+      ]
+    ]
+  },
+  "FUIT": {
+    "expectation": [
+      [
+        "1,2,14,28",
+        "Les ordres à égalité sont comptés avant le geste. Les deux positions et la réponse qui les départage sont localisées."
+      ]
+    ],
+    "result": [
+      [
+        "1,2,14,28",
+        "Le retour départage les réponses en concurrence. Une révision repart des deux positions mesurées en cas de désaccord."
+      ],
+      [
+        "3,4,5,6,7,8,9,10,11,12,13,15,16,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34,35,36,38,39,41,42,43,44,45,46,47",
+        "Les deux positions mesurées confirment cette étape seulement, y compris quand la cible reste en place."
+      ]
+    ]
+  },
+  "GIGO": {
+    "result": [
+      [
+        "1-3,5,7-9,11-13,17-20,22-23,27-29,31-33,35-36,38-40,42-44,46,48-50,54-55,57,59-61,63-65,67-68",
+        "Les positions des murs et les pièces entraînées concordent sur les deux images. Le texte situe le changement de l’ouverture ou du mur, distingue le trajet futur et conserve le déplacement de la source quand il est observé."
+      ],
+      [
+        "4,10,14,30,34,41,45,47,51,53,58,62,66,69",
+        "Le changement de surbrillance est localisé sur le mur cliqué. Les deux dispositions de murs concordent sans translation."
+      ]
+    ]
+  },
+  "EVAS": {
+    "result": [
+      [
+        "1-2,6,24,43,50,68,73",
+        "Les bandes aux deux emplacements confirment le déplacement vers la case prévue, sans extrapoler la sécurité des gestes suivants."
+      ],
+      [
+        "8-17,21-23,25-33,37-42,44-48,51-59,64-67,69-71,74-82",
+        "Le calcul de la séquence réutilise les masques antérieurs et les images intermédiaires en écartant les doublons de bord. Le retour précise la portée du comptage, du cycle ou de l’interruption pour la traversée."
+      ],
+      [
+        "18-19,34-35,60-62,83-85",
+        "La position mesurée et le masque lumineux confirment séparément la destination et la phase calculée du cycle cité."
+      ],
+      [
+        "49,72",
+        "Le retour interrompt l’attente à une position et un nombre de mesures connus. Aucune cause de l’interruption n’est présumée."
+      ]
+    ]
+  },
+  "SWCH": {
+    "result": [
+      [
+        "1-6,8,10-11,14-18,20,22-23",
+        "Le pas prévu est vérifié par la signature déplacée et situé par rapport au cadre déjà repéré."
+      ],
+      [
+        "27,30-33,35-43,47,49,51,53-56,58,61-69,71-74,79,81,83,85-88,90-97,99-102,106-111,114-122,124-126,128-132,134-140,142-150,154-155,159,171,184,186-189,196-197",
+        "La signature de la pièce atteint la case prévue sur le sol cartographié. Le décompte est celui du trajet prévu, distinct de la jauge. Le contact final reste explicite."
+      ],
+      [
+        "28",
+        "La pièce reste sur sa case tandis que le contrôle change. Le reçu confirme la salle révélée et la place utilisée."
+      ],
+      [
+        "46,60,76,78,105,153,169",
+        "Le contrôle de capacité a rendu un emplacement disponible, indépendamment des cartes conservées. La pièce et le bouton sont situés."
+      ],
+      [
+        "50,57,82,89,112,127,156,165",
+        "Le reçu de collecte et la variation mesurée de la jauge établissent les deux valeurs et le gain net."
+      ],
+      [
+        "52,70,84,98,123,133,158,181",
+        "Une seule barrière striée est devenue uniforme. Le texte relie sa position au contrôle distinct avec la capacité conservée."
+      ],
+      [
+        "59,141",
+        "Le contact vérifié et la carte nouvellement acquise sont reliés à la capacité restant disponible."
+      ]
+    ]
+  },
+  "DC22": {
+    "reason": [
+      [
+        "8,14,18,31,37,77,82,86,102,128-133,135,137,139,155-159,170,172,174,176",
+        "Le premier clic, la pose qui reste possible et l’appui visé sont distingués du plan futur sur la disposition mesurée."
+      ],
+      [
+        "112-125",
+        "Le nombre de dispositions connues et l’appui du curseur expliquent pourquoi chercher le retour à la disposition initiale."
+      ],
+      [
+        "190-191,193-195",
+        "La direction mesurée ou l’alignement de l’outil motive précisément ce clic sans déclarer la prise acquise."
+      ]
+    ],
+    "expectation": [
+      [
+        "8,14,18,31,37,77,82,86,102,128-133,135,137,139,155-159,170,172,174,176",
+        "Les appuis à comparer sont localisés séparément du curseur ou des deux pièces immobiles."
+      ]
+    ],
+    "result": [
+      [
+        "2-3,8,14,18,23-24,31,37,43,67-68,77,82,86,102,112-125,128-133,135,137,139,155-159,170,172,174,176,281-316,330,339-345,356-359,364",
+        "La lecture des empreintes distingue le changement de terrain, le retour éventuel d’une disposition et la position conservée."
+      ],
+      [
+        "189-195,197,199-201,206,208,210,213,267-268,271",
+        "Les mesures séparent outil, support et curseur. Une modification de contour ne suffit pas à établir une prise."
+      ],
+      [
+        "417-418,437-440,443,445,571,573,594,598,614,617,621-629",
+        "La position visible et le panneau distinguent contact atteint, approche interrompue et modification des commandes."
+      ],
+      [
+        "518,521,527,530,533,540,543",
+        "Le changement transitoire est localisé et décompté. Le retour au plateau initial ne confirme aucun déplacement durable de la prise."
+      ]
+    ]
+  },
+  "G50T": {
+    "reason": [
+      [
+        "6-7,20,43,58-59,74-83,93,96-105,123-124,136,141,160-163,168-182,217,221-257,259-260,267-268,271-279,281-283",
+        "Les départ et arrivée attendus explicitent la commande. La distance, les contacts ou la projection des trajets expliquent son utilité à cet instant."
+      ],
+      [
+        "31,44,72,94,137,142,167,183,212,218,269,284",
+        "Le geste d’enregistrement réutilise le contact ou le bref signal à son instant utile sur le parcours."
+      ],
+      [
+        "153-156,198-207,298-301",
+        "L’entrée, la sortie et le pas du signal distinguent le test à venir de la traversée déjà constatée."
+      ]
+    ],
+    "expectation": [
+      [
+        "20,136,153,158-164,182,198,259-261,283,298",
+        "Le contrôle porte sur la position et le signe visibles au pas courant, sans annoncer le résultat du contact suivant."
+      ],
+      [
+        "31,44,72,94,137,142,167,183,212,218,269,284",
+        "La position de retour et la variation attendue du nombre de trajets sont vérifiables séparément."
+      ]
+    ],
+    "result": [
+      [
+        "31,44,137,142,212,218",
+        "Le changement de case de l’indicateur et la silhouette de départ vérifient l’enregistrement et sa longueur."
+      ],
+      [
+        "95-100,143-145,219-221,285-286",
+        "Les prédictions superposées sont dénombrées séparément de l’unique empreinte distinguable à cette position."
+      ],
+      [
+        "153,198",
+        "La séquence situe le début et la fin du signal et vérifie séparément la position finale."
+      ]
+    ]
+  },
+  "SS04": {
+    "reason": [
+      [
+        "12-28,30-36",
+        "La commande est reliée au placement sur la barrière et au contrôle à essayer. L’effet reste hypothétique."
+      ],
+      [
+        "37-45,47,100-102,104,112,117-118,244,278-279,288,295,309,324,332,353",
+        "Le geste précise les positions de départ et d’arrivée, le trajet et la contrainte de passage ou de maintien qui s’applique."
+      ],
+      [
+        "241-242,253-254,256-259,261,284-287,290-291,293-294,296,370-376,378-380,432-437,439-441",
+        "L’entrée, la sortie et le pas du signal distinguent le test à venir de la traversée déjà constatée."
+      ]
+    ],
+    "expectation": [
+      [
+        "12-28,30-45,47,49",
+        "La commande, la case quittée et la position prévue distinguent une marche, un échange et un essai sur la barrière."
+      ]
+    ],
+    "result": [
+      [
+        "96,114,142,153,160-162,239-240,269,283,285,315,318,341,389,402,406,411,417-418,429,431",
+        "Les rôles sur les cases avant et après le geste et les signatures de passage vérifient les changements simultanés sans les confondre."
+      ],
+      [
+        "2-5,120-123",
+        "La zone qui change et les commandes encore disponibles sont distinguées de la cause du changement."
+      ]
+    ]
+  },
+  "TU93": {
+    "result": [
+      [
+        "13-29,37-41,43-44,46-54,58-60,63",
+        "La direction et le pas appris concordent avec l’empreinte retrouvée. Départ et arrivée sont exprimés dans le repère du lecteur. Les cases voisines contrôlées ne changent pas."
+      ],
+      [
+        "69-83",
+        "Le déplacement de la patrouille est confronté aux possibilités envisagées et relié à l’arrivée effective de la pièce."
+      ],
+      [
+        "85-112,114-140",
+        "Le filtrage des formations par les positions mesurées est rejoué avec les mêmes observations. Les marqueurs et les images de décalage restent distincts des identités supposées."
+      ],
+      [
+        "144-154",
+        "La case d’arrivée est libre du garde. Les deux positions du garde sont départagées par les empreintes du retour."
+      ],
+      [
+        "162-175",
+        "La mesure des deux positions, origine et destination, situe le poursuivant et la pièce dans le même repère. Le passage est cité uniquement quand la position mesurée y correspond."
+      ],
+      [
+        "190,196",
+        "La projection commune est compatible avec les marqueurs relevés. Au point de recouvrement, seule la patrouille est visible. La position du poursuivant est explicitement laissée en suspens."
+      ]
+    ]
+  },
+  "ETAG": {
+    "result": [
+      [
+        "8,13-14,25,31,41,43,49,55,69,75,81,90,95,98,108,115,120,127,135,141,147,153,169,175,181,187,193,195,201,208,213,219,226,242,248,255,260,266,273",
+        "L’empreinte publique de la surface change. Les deux positions de la pièce concordent avec la grille mesurée et les coordonnées du marqueur sont conservées. Un lien retrouvé est distingué d’un lien testé."
+      ]
+    ]
+  },
+  "CD82": {
+    "result": [
+      [
+        "1-5,8,10-13,17-18,23-26,28-29,40,44-47,49-50,57,72-75,81-82,85,91-94,96-97,104",
+        "Les modèles éliminés sont recalculés depuis les hypothèses de départ et les observations antérieures. Les effets distincts et leurs multiplicités sont vérifiés séparément. Le nombre de pixels modifiés reste distinct du nombre encore à corriger."
+      ],
+      [
+        "22,71,90",
+        "Le changement de pigment mesuré est situé sur l’outil. La copie inchangée et les écarts à la référence sont vérifiés indépendamment."
+      ]
+    ]
+  }
+}
