@@ -66,12 +66,16 @@ test('the click inserts a move but only a run moves the stack', () => {
   assert.doesNotMatch(read(program({ ...edit, searchCost: { edits: 4, runs: 2, deadlineReached: true } }))[0]!, /fewest/);
 });
 
-test('an interaction edit keeps the original rationale and persists its display check as explicit JSON', () => {
+test('an interaction edit names the control but defers contact until a run', () => {
   const interaction: ProgramChoice = { ...edit, word: [8, 14, 9, 9], sceneMembers: Array(3).fill([1, 1, 8, 5]),
     region: [42, 54, 50, 58], action: click(46, 56) };
   const choice = program(interaction);
   assert.equal(choice.facts.interaction, true);
+  assert.match(read(choice)[0]!, /Insert the instruction at pixel \(47, 57\).*next run.*can reduce a neighboring stack when the stacks touch/);
   assert.match(read(choice)[1]!, /4 layers after the edit/);
+  assert.equal(program({ ...interaction, action: click(45, 56) }).expected, undefined);
+  const tied = { ...interaction, searchAlternatives: [{ region: null, checked: 1, cost: { edits: 3, runs: 3 } }] };
+  assert.doesNotMatch(read(program(tied))[0]!, /when the stacks touch|fewest/);
   assert.doesNotThrow(() => splitNativeState(choice, 'choice'));
   assert.doesNotThrow(() => splitNativeState(program(edit, [[4, -2], [-4, 2]]), 'choice'));
 });
@@ -86,4 +90,34 @@ test('the round compares the other stacks only and checks the return to the edit
   assert.match(check!, /controlled stack returns to pixel \(35, 27\).*no layers remain on the other stack/);
   assert.equal(program({ ...run, roundBase: [35, 26] }).expected, undefined);
   assert.equal(program({ ...run, respondents: [{ base: [34, 26], targets: [{ base: [21, 25], word: [9] }] }] }).expected, undefined);
+});
+
+test('a count before the first edit is not an observation of the stacks at launch', () => {
+  const launch: ProgramChoice = { ...edit, kind: 'run_verified_program', region: null, action: { action_ref: 'ACTION5', data: {} },
+    next: null, searchCost: undefined, searchAlternatives: undefined, word: [9], affected: [[1, 1, 2, 3], [5, 1, 7, 3]],
+    roundBase: [6, 9], respondents: [{ base: [6, 9], targets: [{ base: [8, 10], word: [9, 8, 9] }] }],
+    closedRound: { initialLayers: 7, minimumReduction: 4, editCount: 2 } };
+  const [why, check] = read(program(launch));
+  assert.match(why!, /other stacks had 7 layers before the first edit/);
+  assert.doesNotMatch(why!, /have 7/);
+  assert.match(check!, /returns to pixel \(7, 10\).*at most 3 layers/);
+  assert.equal(program({ ...launch, closedRound: { ...launch.closedRound!, editCount: -1 } }).expected, undefined);
+});
+
+test('a measured run locates both the projected stop and the targeted stack before acting', () => {
+  const run: ProgramChoice = { ...edit, kind: 'run_verified_program', region: null, action: { action_ref: 'ACTION5', data: {} },
+    next: [20, 24], searchCost: { edits: 0, runs: 2, deadlineReached: false }, word: [8], searchAlternatives: [],
+    forecast: [{ base: [21, 27], remaining: 2 }] };
+  const [why, check] = read(program(run));
+  assert.match(why!, /Use Space.*neighboring stack at pixel \(22, 28\).*2 runs/);
+  assert.match(check!, /stops at pixel \(21, 25\).*2 layers remain at pixel \(22, 28\)/);
+  const last = { ...run, forecast: [{ base: [21, 27], remaining: 0 }], searchCost: { ...run.searchCost!, runs: 1 } };
+  assert.match(read(program(last))[1]!, /no layers remain at pixel \(22, 28\)/);
+  assert.doesNotThrow(() => splitNativeState(program(last), 'choice'));
+  for (const invalid of [{ next: null }, { forecast: null }, { forecast: last.forecast },
+    { affected: [[23, 25, 26, 28]] as ProgramChoice['affected'] },
+    { searchCost: { ...run.searchCost!, deadlineReached: true } }]) {
+    assert.equal(program({ ...run, ...invalid }).expected, undefined);
+  }
+  assert.equal(program(run, [], [ref]).expected, undefined);
 });

@@ -1,7 +1,7 @@
 import type { NativeBox, NativeCommand } from '../logos-engine/v6-native-types.ts';
 import { collectionEditRationale, type CollectionEditFacts } from './choice-program-rationales.ts';
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
-import { action, check, color, count, input, noun, pair, sentences, site, termList, type Clause } from './reasoning-english.ts';
+import { action, check, color, count, input, noun, pair, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 import type { ProgramChoice } from './observed-program-continuation.ts';
 
 const natural = (n: number) => Number.isSafeInteger(n) && n >= 0;
@@ -65,7 +65,7 @@ export function markedProgramChoice(p: ProgramChoice, base: ChoiceRationale) {
   const round = p.closedRound;
   if (!p.region && p.kind === 'run_verified_program' && round && p.roundBase?.length === 2 && p.roundBase.every(natural)
     && p.word.length && p.word.length === p.sceneMembers.length && p.respondents?.length && p.affected.length
-    && natural(round.initialLayers) && natural(round.minimumReduction) && round.minimumReduction > 0
+    && natural(round.editCount) && natural(round.initialLayers) && natural(round.minimumReduction) && round.minimumReduction > 0
     && round.minimumReduction <= round.initialLayers && !p.contactTrial && !p.respondentProbe) {
     const siteOfEdit = pixel(p.roundBase);
     const others = noun('stack', { modifier: 'other', plural: p.affected.length > 1 ? true : undefined });
@@ -74,7 +74,12 @@ export function markedProgramChoice(p: ProgramChoice, base: ChoiceRationale) {
     const forecasts = p.respondents.map(turn => turn.targets.reduce((sum, t) => sum + t.word.length, 0));
     if (Math.max(...forecasts) !== left || p.respondents.some(turn => turn.base.join() !== p.roundBase!.join())) return base;
     const why = sentences(action('match', { subject: visible, object: noun('program', { modifier: 'planned', of: count('instruction', p.word.length) }) }),
-      action('have', { subject: others, object: count('layer', round.initialLayers) }),
+      // The forecast was fixed before editing. Adjacent stacks can overlap
+      // on the current frame, so this is not a fresh count at run time.
+      round.editCount > 0
+        ? action('have', { subject: others, object: count('layer', round.initialLayers), tense: 'past',
+          destination: { preposition: 'before', term: noun('edit', { modifier: 'first' }) } })
+        : action('have', { subject: others, object: count('layer', round.initialLayers) }),
       action('minimize', { subject: noun('sequence', { article: 'this' }), object: noun('count', { modifier: 'worst-case',
         of: noun('layer', { plural: true, modifier: 'remaining' }) }), destination: { preposition: 'among',
         term: noun('sequence', { modifier: 'tested', plural: true }) } }),
@@ -84,6 +89,30 @@ export function markedProgramChoice(p: ProgramChoice, base: ChoiceRationale) {
     return choiceRationale(base.criterion, why, { ...facts, forecasts }, evidence, { expected: sentences(
       check(action('return', { subject: actor, destination: { preposition: 'to', term: siteOfEdit } })),
       check(action('remain', { subject: remaining, destination: { preposition: 'on', term: others } }))) });
+  }
+  const cost = p.searchCost;
+  const target = p.forecast?.length === 1 ? p.forecast[0] : undefined;
+  const box = p.affected.length === 1 ? p.affected[0] : undefined;
+  if (base.criterion === 'program.run_stack_reduction' && p.kind === 'run_verified_program' && !p.region
+    && !round && !p.respondents && p.actor && p.word.length && p.word.length === p.sceneMembers.length
+    && /^ACTION[1-5]$/.test(p.action.action_ref) && cost && cost.edits === 0 && !cost.deadlineReached
+    && natural(cost.runs) && cost.runs > 0 && p.next?.length === 2 && p.next.every(natural)
+    && box && box.every(natural) && target && target.base.length === 2 && target.base.every(natural)
+    && target.base.every((v, i) => v >= box[i]! && v <= box[i + 2]!) && natural(target.remaining)
+    && (target.remaining === 0) === (cost.runs === 1)) {
+    const site = pixel(target.base);
+    const layers = target.remaining ? count('layer', target.remaining) : noun('layer', { article: 'no', plural: true });
+    const why = sentences(
+      action('match', { subject: visible, object: noun('program', { modifier: 'planned', of: count('instruction', p.word.length) }) }),
+      action('use', { object: input(Number(p.action.action_ref.slice(6))), purpose: action('reduce', {
+        object: noun('stack', { modifier: 'neighboring', location: site }) }) }),
+      action('need', { subject: noun('route', { modifier: 'projected' }), object: pair(count('run', cost.runs),
+        noun('edit', { article: 'no', plural: true })) }),
+      action('use', { subject: noun('sequence', { article: 'this' }), object: noun('command', { modifier: 'fewest', plural: true }),
+        destination: { preposition: 'among', term: noun('sequence', { modifier: 'tested', plural: true }) } }));
+    return choiceRationale(base.criterion, why, { ...facts, next: p.next, target, bounds: box }, evidence, { expected: sentences(
+      check(action('stop', { subject: actor, location: pixel(p.next) })),
+      check(action('remain', { subject: layers, location: site }))) });
   }
   const region = p.region, insert = p.kind === 'compose_observed_program', remove = p.kind === 'remove_program_operator';
   if (!region || !selected(region, p.action) || !p.word.every(natural)
@@ -101,17 +130,24 @@ export function markedProgramChoice(p: ProgramChoice, base: ChoiceRationale) {
   }
   if ((!insert && !remove) || !p.next || p.next.length !== 2 || !p.next.every(natural) || !p.actor || p.contactTrial) return base;
   const expected = sentences(display, check(action('stay', { subject: actor, location: pixel(p.next) })));
-  const cost = p.searchCost, vector = facts.measuredMove;
+  const vector = facts.measuredMove;
+  const contact = facts.interaction === true && vector === undefined;
+  const diagonal = facts.interaction === false && Array.isArray(vector) && vector.length === 2
+    && vector.every(Number.isSafeInteger) && vector[0] && vector[1];
   if (!insert || !cost || cost.deadlineReached || !natural(cost.edits) || !natural(cost.runs) || !cost.edits || !cost.runs
     || !p.affected.length || !p.searchAlternatives?.length || p.searchAlternatives.some(o => !o.checked || o.cost && o.cost.edits + o.cost.runs <= cost.edits + cost.runs)
-    || !Array.isArray(vector) || vector.length !== 2 || !vector.every(Number.isSafeInteger) || !vector[0] || !vector[1]
-    || facts.interaction || p.prepareReturnProbe || p.roundBase || p.markedTerrain) {
+    || (!contact && !diagonal) || p.prepareReturnProbe || p.roundBase || p.markedTerrain
+    || base.criterion !== 'program.prepare_stack_reduction') {
     return choiceRationale(base.criterion, base.clause, withSite, evidence, { goal: base.goal, expected });
   }
   const why: Clause[] = [action('insert', { object: instruction, purpose: action('prepare', { object: noun('run', { modifier: 'next' }) }) }),
-    action('combine', { subject: noun('move', { modifier: 'measured' }),
-      object: noun('motion', { article: undefined, modifier: vector[1] < 0 ? 'upward' : 'downward' }),
-      instrument: noun('motion', { article: undefined, modifier: vector[0] < 0 ? 'leftward' : 'rightward' }),
+    contact ? relate('when',
+      action('reduce', { subject: noun('instruction', { article: 'this' }), tense: 'can',
+        object: noun('stack', { article: 'a', modifier: 'neighboring' }) }),
+      action('touch', { subject: noun('stack', { plural: true }) }))
+    : action('combine', { subject: noun('move', { modifier: 'measured' }),
+      object: noun('motion', { article: undefined, modifier: vector![1] < 0 ? 'upward' : 'downward' }),
+      instrument: noun('motion', { article: undefined, modifier: vector![0] < 0 ? 'leftward' : 'rightward' }),
       purpose: action('move', { object: actor, destination: { preposition: 'toward', term: noun('stack', { article: 'a', modifier: 'neighboring' }) } }) }),
     action('need', { subject: noun('sequence', { modifier: 'selected' }), object: pair(count('edit', cost.edits), count('run', cost.runs)) }),
     action('use', { subject: noun('sequence', { article: 'this' }), object: noun('command', { modifier: 'fewest', plural: true }),

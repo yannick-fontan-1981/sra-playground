@@ -1,5 +1,11 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Rejeu demandé pour STCK seul, série 06c
+
+Les paquets de 06b et 05d sont conservés au commit [dd04553a](https://github.com/yannick-fontan-1981/sra-playground/commit/dd04553a806d4fb9fe44235e9bf56bf550b122ae). Sur 06b, A7–8 ne situaient pas l’insertion de l’instruction de contact. A9–10 ne localisaient ni l’arrêt prévu de la pile contrôlée ni le pied de la pile voisine. A50 présentait les 20 couches du début comme une observation au lancement. Le producteur de la collection exploite désormais le nombre d’éditions du plan, le point, les autres options examinées et la projection de l’exécution disponibles avant le geste. Commandes, sélection du plan et registre inchangés.
+
+**Prochaine action exacte.** Récupérer le run associé au SHA du présent gel. Comparer les 52 commandes, les retours, le texte hérité et les trois candidats à 06b. Relire A7–10 et A50, contrôler que le Check de A50 et les trois champs de A51–52 sont intacts. Aucune admission sur les seuls tests.
+
 ## Raccord des séries 05d, 06 et 06b du 10 décembre 2026
 
 Départ vérifié sur `5d33cad5bbc3c59b551bcf3b72e61e65067426eb`. Les [59 gestes SMLP](evidence-7bd42b/manifest.json) du [run 48575646260](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48575646260) ont pour source `7bd42b05d0ecf10f015994e87dafbdf96370c14e`. Les [52 gestes STCK](evidence-57d961/manifest.json) du [run 48575234377](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48575234377) ont pour source `57d9615ee57ec68932b72cb379e956c792c42adf`. Les deux archives ZIP correspondent aux empreintes GitHub. Chaque jeu retrouve les six niveaux, les commandes, les événements et les budgets de F. Les 111 résumés et paires d’observations ont été vérifiés aux offsets du journal natif. Les journaux restent dans les artefacts.
