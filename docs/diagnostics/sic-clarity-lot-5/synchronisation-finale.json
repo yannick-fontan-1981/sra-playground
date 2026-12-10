@@ -1,390 +1,167 @@
 {
-  "phase": "main-to-lot-5-final",
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "previous": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+  "previousNativeRun": 48645959230,
+  "previousRenderRun": 48648455906,
+  "previousProjectionRun": 48648829205,
+  "first": "8767f6abe4eb30f2cb8729a356906c2053a8599a",
+  "firstRun": 48653806737,
+  "source": "acbce26b7dcfad396433fdc2c0a75d3d3e466837",
+  "run": 48655639809,
+  "renderer": "b4c06e03457ad2f24ccd7484181753aba12ed765",
+  "renderRun": 48658245285,
+  "reprojection": {
+    "source": "fb8df2269b0e86e157e622f110891691822b08e8",
+    "run": 48658344610,
+    "artifacts": [
+      {
+        "id": 16462258434,
+        "name": "sic-lot5-main-comparison-1",
+        "digest": "sha256:110bd57f890906ff0114226d39858fa5b4cc1914a3575802b17cd630f15c2fd9",
+        "expires_at": "2027-02-08T22:11:14Z"
+      }
+    ],
+    "confirmed": 501,
+    "missed": 0,
+    "shared": 31,
+    "visibleChanges": 177,
+    "signaturesChanged": 187,
+    "result": "success"
+  },
+  "reprojectionRun": 48658344610,
+  "phase": "campaign-2-complete",
   "date": "2026-12-10",
   "branch": "codex/sic-clarity-lot-5",
-  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
   "behind": 0,
   "merge": "7baa15902b37fdeee8e9c5ef8189b3582b82e1dd",
-  "production": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
-  "source": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
-  "run": 48645959230,
+  "newMergeRequired": false,
+  "production": "acbce26b7dcfad396433fdc2c0a75d3d3e466837",
   "artifacts": [
     {
-      "id": 16457920248,
+      "id": 16462245966,
       "name": "reader-LS20,LS19,TR87-1",
-      "digest": "sha256:1f471b1b09779c6e5d54ed5a5f869fa467c538418cacac1d6d314d837e738178",
-      "expires_at": "2027-02-08T21:13:03Z"
+      "digest": "sha256:be49543760f2064a2749e25fb7dcb5d89b53fceebcb96b237406bd269a7f6707",
+      "expires_at": "2027-02-08T22:00:39Z"
     },
     {
-      "id": 16457042308,
-      "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
-      "digest": "sha256:7c5ee146449a2a7a028d4c73430d340f6532fcfe94b1876cf03946a1d5e6632d",
-      "expires_at": "2027-02-08T21:15:45Z"
-    },
-    {
-      "id": 16456819065,
-      "name": "reader-SS01-1",
-      "digest": "sha256:ec0fcf7e97a2687adf01d3316e19f4052b98b33cb348b4086598e1192a344c08",
-      "expires_at": "2027-02-08T21:08:31Z"
-    },
-    {
-      "id": 16456664596,
-      "name": "reader-RSWP,REWI,UPST,CATR-1",
-      "digest": "sha256:7200c1a79dcaa9439d4115af69c7d20cb2a9982f727873370a848e9e6951d6c4",
-      "expires_at": "2027-02-08T21:10:12Z"
-    },
-    {
-      "id": 16456369786,
-      "name": "reader-SS06-1",
-      "digest": "sha256:cea67a04e1212d80a2aa4b316b06049fd3d944a2242737cec3e0def43f07c4b9",
-      "expires_at": "2027-02-08T21:06:19Z"
-    },
-    {
-      "id": 16455853340,
-      "name": "reader-VC33,TEQU,VALV,VOIS-1",
-      "digest": "sha256:77107ccf7fd34adb660d8909ce1798b34661b3a6c016de40539154559cc55d66",
-      "expires_at": "2027-02-08T21:08:46Z"
-    },
-    {
-      "id": 16455473418,
-      "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
-      "digest": "sha256:80310f8623d3f4b34cf9c72d6a40fe5069c303021cba1af8328948eb662c3e04",
-      "expires_at": "2027-02-08T21:07:53Z"
-    },
-    {
-      "id": 16455363296,
-      "name": "reader-SS08-1",
-      "digest": "sha256:53cffda0292e3810e99ca1ef08339c32e3b0d6d01a6e2167d350b981aed4f97e",
-      "expires_at": "2027-02-08T21:06:38Z"
-    },
-    {
-      "id": 16455353286,
-      "name": "reader-SC25-1",
-      "digest": "sha256:4f270060e102a6495dd6a1258047e05b2e8379f9848e4865442c6f8b4cb2083c",
-      "expires_at": "2027-02-08T21:06:15Z"
-    },
-    {
-      "id": 16455214606,
-      "name": "reader-SS09-1",
-      "digest": "sha256:94e5dc17075585581fa77243d4ab127aa2154cf02619da0d47ca2fa8c6b05afe",
-      "expires_at": "2027-02-08T21:12:57Z"
-    },
-    {
-      "id": 16455154268,
-      "name": "reader-WA30-1",
-      "digest": "sha256:6818d284e5140aa7109d0891e47d4c779592bd8b57f3b547d7262a41278c580f",
-      "expires_at": "2027-02-08T21:10:19Z"
-    },
-    {
-      "id": 16455078937,
-      "name": "reader-SS07-1",
-      "digest": "sha256:8df00fce3aecaaf09b1c37809ab29552ca1f03e9a5a06b155a8887cebee890a0",
-      "expires_at": "2027-02-08T21:10:40Z"
-    },
-    {
-      "id": 16454983785,
-      "name": "reader-REGN,DC22-1",
-      "digest": "sha256:40ca0f48434c6d1967b9b6de3e75b99cd25758b4fbac3b9a50c6b5821d7c4f9a",
-      "expires_at": "2027-02-08T21:09:34Z"
-    },
-    {
-      "id": 16454969090,
-      "name": "reader-SS05-1",
-      "digest": "sha256:2347a005ea0166b91f6fe6d685b3133092a8b7a9d549c4ba0f84c0cceae4acbe",
-      "expires_at": "2027-02-08T21:07:16Z"
-    },
-    {
-      "id": 16454739453,
+      "id": 16461730667,
       "name": "reader-LP85-1",
-      "digest": "sha256:fd1749988d5c61725fc02501b22e87a5ad4562ad31c8bff313b38eb7d82c2955",
-      "expires_at": "2027-02-08T21:04:31Z"
+      "digest": "sha256:edb65d7b2f81c10a0b06cba02d7f47afa86c0f6025c9ad4a9122b4559209696e",
+      "expires_at": "2027-02-08T21:55:52Z"
+    },
+    {
+      "id": 16461730453,
+      "name": "reader-SS05-1",
+      "digest": "sha256:a19a623fef094072506c1c16eb579e72f498e2ffb3f1a1dc198e8dd448349de7",
+      "expires_at": "2027-02-08T21:54:23Z"
+    },
+    {
+      "id": 16461686259,
+      "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
+      "digest": "sha256:4dc727272fbade270f34c6c15bf340194d0bc223eb2a739534223aba13e04275",
+      "expires_at": "2027-02-08T21:59:11Z"
+    },
+    {
+      "id": 16461441196,
+      "name": "reader-SS09-1",
+      "digest": "sha256:10a5d56c825aedd4a4f6171196e7c6a025e42c1afe11e8ce1246c41826198816",
+      "expires_at": "2027-02-08T21:59:49Z"
+    },
+    {
+      "id": 16461381013,
+      "name": "reader-WA30-1",
+      "digest": "sha256:1b199f4a453678278aa673feab5c78262b56d5f56c617fec4804e5dbbbd1e09c",
+      "expires_at": "2027-02-08T21:58:29Z"
+    },
+    {
+      "id": 16460956328,
+      "name": "reader-SC25-1",
+      "digest": "sha256:cb0b760e1dbea0b65d6c204e90a6eed5c2633223264badd50afedbd4a50fe78f",
+      "expires_at": "2027-02-08T21:57:03Z"
+    },
+    {
+      "id": 16460882055,
+      "name": "reader-REGN,DC22-1",
+      "digest": "sha256:3bc5ee0095c0fd40a69aa281d4a4b46c90801967b55ad12b39a2fda05fb836fa",
+      "expires_at": "2027-02-08T22:01:43Z"
+    },
+    {
+      "id": 16460847167,
+      "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
+      "digest": "sha256:81411a494a32ccb3a5552124aed2e5f2a6b5ecf95b60e41baaf725338e6ab603",
+      "expires_at": "2027-02-08T22:02:25Z"
+    },
+    {
+      "id": 16460672561,
+      "name": "reader-SS06-1",
+      "digest": "sha256:81dcad846550b1bc78c046c6052650f99865c30f3f0d3f8ad01dfe32d10a4ac4",
+      "expires_at": "2027-02-08T21:55:11Z"
+    },
+    {
+      "id": 16460568218,
+      "name": "reader-SS08-1",
+      "digest": "sha256:4859101eaf33d9a257fae12f819908de2971418880aa1608f759ff834dd8e27a",
+      "expires_at": "2027-02-08T21:57:32Z"
+    },
+    {
+      "id": 16460503531,
+      "name": "reader-SS01-1",
+      "digest": "sha256:2a4db12e43335556b698af49301d80fc6514f8da275d40729bf6333b01227c5c",
+      "expires_at": "2027-02-08T21:58:09Z"
+    },
+    {
+      "id": 16460449017,
+      "name": "reader-VC33,TEQU,VALV,VOIS-1",
+      "digest": "sha256:12ae57378fe2e7e9654ce0333d508229733a3c6f820b6fbad4a6936f592ed978",
+      "expires_at": "2027-02-08T21:59:40Z"
+    },
+    {
+      "id": 16460448293,
+      "name": "reader-RSWP,REWI,UPST,CATR-1",
+      "digest": "sha256:6354b2f6a3a8db67647337cf6f6577d506e6658f9e78eb151e4f68ad78e7a00e",
+      "expires_at": "2027-02-08T21:57:07Z"
+    },
+    {
+      "id": 16459947619,
+      "name": "reader-SS07-1",
+      "digest": "sha256:3cd88257f3f002559ae87439c182ca9b7fd8d73ac4b4985e4f5c9df712482ba6",
+      "expires_at": "2027-02-08T21:58:06Z"
     }
   ],
-  "renderer": "d368b72708a12d923b0ec532797b9141808d5ba5",
-  "renderRun": 48648455906,
   "renderArtifacts": [
     {
-      "id": 16457635655,
-      "name": "verified-relay-1",
-      "digest": "sha256:5caebfd19e991a5f6806aa8b22c55a179ad54f526440ae030f1fb318f3bf7d29",
-      "expires_at": "2027-02-08T21:17:12Z"
-    },
-    {
-      "id": 16457218120,
+      "id": 16462366894,
       "name": "verified-turns-1",
-      "digest": "sha256:850a4a7860df6e737ca0eb86892b11ee3efd6fcfa0221dd84609622f3c64709f",
-      "expires_at": "2027-02-08T21:19:11Z"
+      "digest": "sha256:e8cf61cc6da24e05f8e6db32299a35898b95380aa5ff2aa8dea745582f8d3109",
+      "expires_at": "2027-02-08T22:09:39Z"
     },
     {
-      "id": 16455564565,
-      "name": "verified-route-1",
-      "digest": "sha256:29f79fd7d371018b16c23e8f19ee93e25b3ba2abb586b606bfffad0a240951d3",
-      "expires_at": "2027-02-08T21:15:11Z"
-    },
-    {
-      "id": 16455484735,
+      "id": 16462183069,
       "name": "verified-probes-1",
-      "digest": "sha256:8d5098c6958bd93163991fcd00d56c695e3c3a55cb27bd86ee2162137ab4c936",
-      "expires_at": "2027-02-08T21:16:30Z"
+      "digest": "sha256:ef9acc8f59271827665ba55e06b14fa6d56b76b6d57f5102e29d2c690679a0c8",
+      "expires_at": "2027-02-08T22:09:00Z"
     },
     {
-      "id": 16455249195,
+      "id": 16461248056,
       "name": "verified-contacts-1",
-      "digest": "sha256:9e6ba8b9b8f2f55f168b2e30e6c69492fb25c5cf0bf1e9ddfa09a1b26c9ae0d4",
-      "expires_at": "2027-02-08T21:14:29Z"
+      "digest": "sha256:c2cda6411ca616b041fc200576da99e9ffb61f7da17860fc8c5b043dd56898f2",
+      "expires_at": "2027-02-08T22:07:10Z"
+    },
+    {
+      "id": 16460962603,
+      "name": "verified-route-1",
+      "digest": "sha256:2cf46c35b617b5cdf02a7c22f5305557d416f9567209e51ce99456736455a876",
+      "expires_at": "2027-02-08T22:09:24Z"
+    },
+    {
+      "id": 16460308241,
+      "name": "verified-relay-1",
+      "digest": "sha256:0b83d6e01d41613f7019de6e61fba6f2964b1f84e59beed485136be8c2aac60e",
+      "expires_at": "2027-02-08T22:08:30Z"
     }
   ],
-  "timing": {
-    "parallel": 10,
-    "seconds": 3115,
-    "elapsed": 843,
-    "groups": [
-      {
-        "id": 149508042450,
-        "group": "reader (SS08)",
-        "from": "2026-12-10T21:02:54.624Z",
-        "to": "2026-12-10T21:06:01.012Z",
-        "s": 186.388,
-        "boot": 1796936510957,
-        "close": 1796936804412,
-        "a": 297,
-        "b": 298
-      },
-      {
-        "id": 149508042739,
-        "group": "reader (REGN,DC22)",
-        "from": "2026-12-10T21:02:51.032Z",
-        "to": "2026-12-10T21:09:00.936Z",
-        "s": 369.904,
-        "boot": 1796936511505,
-        "close": 1796936980665,
-        "a": 292,
-        "b": 293
-      },
-      {
-        "id": 149508042820,
-        "group": "reader (VC33,TEQU,VALV,VOIS)",
-        "from": "2026-12-10T21:03:34.587Z",
-        "to": "2026-12-10T21:07:29.479Z",
-        "s": 234.892,
-        "boot": 1796936548065,
-        "close": 1796936935066,
-        "a": 297,
-        "b": 298
-      },
-      {
-        "id": 149508042897,
-        "group": "reader (LP85)",
-        "from": "2026-12-10T21:03:10.590Z",
-        "to": "2026-12-10T21:04:11.669Z",
-        "s": 61.079,
-        "boot": 1796936511440,
-        "close": 1796936673965,
-        "a": 306,
-        "b": 307
-      },
-      {
-        "id": 149508042936,
-        "group": "reader (SS06)",
-        "from": "2026-12-10T21:03:53.855Z",
-        "to": "2026-12-10T21:05:44.141Z",
-        "s": 110.286,
-        "boot": 1796936555702,
-        "close": 1796936784218,
-        "a": 296,
-        "b": 297
-      },
-      {
-        "id": 149508042943,
-        "group": "reader (WA30)",
-        "from": "2026-12-10T21:05:27.963Z",
-        "to": "2026-12-10T21:09:44.737Z",
-        "s": 256.774,
-        "boot": 1796936657001,
-        "close": 1796937025050,
-        "a": 297,
-        "b": 298
-      },
-      {
-        "id": 149508042952,
-        "group": "reader (RSWP,REWI,UPST,CATR)",
-        "from": "2026-12-10T21:05:36.453Z",
-        "to": "2026-12-10T21:09:20.434Z",
-        "s": 223.981,
-        "boot": 1796936667993,
-        "close": 1796937016636,
-        "a": 297,
-        "b": 298
-      },
-      {
-        "id": 149508042988,
-        "group": "reader (SC25)",
-        "from": "2026-12-10T21:05:12.037Z",
-        "to": "2026-12-10T21:05:57.373Z",
-        "s": 45.336,
-        "boot": 1796936620577,
-        "close": 1796936778559,
-        "a": 296,
-        "b": 297
-      },
-      {
-        "id": 149508042991,
-        "group": "reader (GLOB,GMAP,TRIA,ONDE,DICO)",
-        "from": "2026-12-10T21:03:34.365Z",
-        "to": "2026-12-10T21:06:40.422Z",
-        "s": 186.057,
-        "boot": 1796936536286,
-        "close": 1796936877952,
-        "a": 297,
-        "b": 298
-      },
-      {
-        "id": 149508043033,
-        "group": "reader (LS20,LS19,TR87)",
-        "from": "2026-12-10T21:05:30.960Z",
-        "to": "2026-12-10T21:11:30.582Z",
-        "s": 359.622,
-        "boot": 1796936658048,
-        "close": 1796937194375,
-        "a": 301,
-        "b": 302
-      },
-      {
-        "id": 149508043057,
-        "group": "reader (SS07)",
-        "from": "2026-12-10T21:06:26.968Z",
-        "to": "2026-12-10T21:09:29.853Z",
-        "s": 182.885,
-        "boot": 1796936683427,
-        "close": 1796937047803,
-        "a": 298,
-        "b": 299
-      },
-      {
-        "id": 149508043096,
-        "group": "reader (SS01)",
-        "from": "2026-12-10T21:06:03.912Z",
-        "to": "2026-12-10T21:08:00.324Z",
-        "s": 116.412,
-        "boot": 1796936679778,
-        "close": 1796936915612,
-        "a": 296,
-        "b": 297
-      },
-      {
-        "id": 149508043108,
-        "group": "reader (SS09)",
-        "from": "2026-12-10T21:06:02.429Z",
-        "to": "2026-12-10T21:12:11.695Z",
-        "s": 369.266,
-        "boot": 1796936695411,
-        "close": 1796937184985,
-        "a": 297,
-        "b": 298
-      },
-      {
-        "id": 149508043255,
-        "group": "reader (CASC,GRAV,KATA,TRCP,MOTO)",
-        "from": "2026-12-10T21:07:12.519Z",
-        "to": "2026-12-10T21:13:16.307Z",
-        "s": 363.788,
-        "boot": 1796936738014,
-        "close": 1796937353677,
-        "a": 308,
-        "b": 309
-      },
-      {
-        "id": 149508043433,
-        "group": "reader (SS05)",
-        "from": "2026-12-10T21:06:06.397Z",
-        "to": "2026-12-10T21:06:54.954Z",
-        "s": 48.557,
-        "boot": 1796936716821,
-        "close": 1796936840296,
-        "a": 292,
-        "b": 293
-      }
-    ]
-  },
-  "throughReprojectionSeconds": 905,
-  "controls": {
-    "games": 21,
-    "levels": 134,
-    "actions": 3889,
-    "controls": 11,
-    "controlLevels": 79,
-    "controlActions": 3628,
-    "confirmed": 326,
-    "shared": 33,
-    "white": 4421,
-    "otherGames": [
-      "UPST",
-      "CATR",
-      "REGN",
-      "DC22",
-      "SS01",
-      "SS05",
-      "WA30",
-      "LS19",
-      "LP85",
-      "SC25",
-      "SS07"
-    ],
-    "comparison": {
-      "texts": [],
-      "color": [],
-      "proof": [],
-      "signature": [],
-      "counts": [],
-      "same": 771
-    },
-    "reprojection": [
-      326,
-      0,
-      31
-    ],
-    "differences": [],
-    "rechecked": 29,
-    "reprojectionDescription": "Les textes des 29 parcours sont également identiques."
-  },
-  "sourceComparison": {
-    "branchSource": "9de51c1d471b8c0039d1faf4896a30b86dd625c3",
-    "mainSource": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
-    "sharedBase": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
-    "merge": "7baa15902b37fdeee8e9c5ef8189b3582b82e1dd",
-    "complete": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
-    "lotFiles": 119,
-    "mainFiles": 117,
-    "intersect": [
-      "src/sic/choice-prepared-rationale.ts",
-      "src/sic/exact-field-reviews.json",
-      "src/sic/reasoning-english.ts",
-      "src/sic/resolution-reasoning.ts",
-      "src/sic/test-prepared-effects.ts"
-    ],
-    "lostFromLot": [],
-    "lostFromMain": [],
-    "otherLotEdits": [
-      ".github/workflows/sic-lot5-reader.yml",
-      "docs/diagnostics/sic-clarity-lot-5/REPRISE.md",
-      "docs/diagnostics/sic-clarity-lot-5/REVIEW-REGISTER.md",
-      "docs/diagnostics/sic-clarity-lot-5/common-integration-final.json",
-      "docs/diagnostics/sic-clarity-lot-5/common-integration-final.md",
-      "docs/diagnostics/sic-clarity-lot-5/lecture-21.json",
-      "docs/diagnostics/sic-clarity-lot-5/lecture-21.md",
-      "docs/diagnostics/sic-clarity-lot-5/reader-admissions.json",
-      "docs/diagnostics/sic-clarity-lot-5/review-register.json",
-      "docs/diagnostics/sic-clarity-lot-5/validation-runs.json",
-      "scripts/sic-lot5-inspect.mjs"
-    ],
-    "otherMainEdits": [
-      "scripts/build-sic-exact-field-reviews.mjs",
-      "scripts/sic-exact-field-catalogue.mjs"
-    ],
-    "removed": []
-  },
   "typecheck": true,
-  "tests": 758,
+  "tests": 801,
   "continuity": {
     "kind": "archive",
     "cases": 175,
@@ -393,672 +170,173 @@
     "run": 48585764293
   },
   "targeted": {
-    "run": 48645959206,
+    "run": 48655640129,
+    "tests": 149,
     "artifacts": [
       {
-        "id": 16456880548,
-        "name": "sic-clarity-lot-5-794863722c106153cb72ec2b82d3593aeeb1bf1a-attempt-1",
-        "digest": "sha256:0bfeebac644c21fded6d621173195c5379d888f636f393f0c7a73474dcf034da",
-        "expires_at": "2027-03-10T20:58:08Z"
+        "id": 16461870674,
+        "name": "shared-consumers-acbce26b7dcfad396433fdc2c0a75d3d3e466837-attempt-1",
+        "digest": "sha256:30a8121ab408760ed04dd874965a27e98a971e3917dd549f2f78f0ac7be88e9e",
+        "expires_at": "2027-03-10T21:49:24Z"
       },
       {
-        "id": 16455084890,
-        "name": "shared-consumers-794863722c106153cb72ec2b82d3593aeeb1bf1a-attempt-1",
-        "digest": "sha256:7c440c6ff30fdd2f0cb8f8c30cb174e0607ec1e99041ecf9c681f7860c835fb8",
-        "expires_at": "2027-03-10T20:58:08Z"
+        "id": 16461786067,
+        "name": "sic-clarity-lot-5-acbce26b7dcfad396433fdc2c0a75d3d3e466837-attempt-1",
+        "digest": "sha256:28b6f34c98eba70d2c395eb35e008916b7a0e02cb58ea528a0d92702e3ddda94",
+        "expires_at": "2027-03-10T21:49:24Z"
       }
-    ]
+    ],
+    "result": "success"
   },
-  "reprojection": {
-    "source": "da9e580504e733b9e566c8fe701addaa3a850dfb",
-    "native": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
-    "run": 48648829205,
-    "result": "success",
-    "artifacts": [
+  "timing": {
+    "peak": 14,
+    "wallSec": 688,
+    "a": [
       {
-        "id": 16456034600,
-        "name": "sic-lot5-main-comparison-1",
-        "digest": "sha256:2eb240736bba8cc50bbc291dba2744802bca91acd5578a8528c096f65eaeddf3",
-        "expires_at": "2027-02-08T21:16:54Z"
+        "name": "reader (SS06)",
+        "job": 149542563669,
+        "begin": "2026-12-10T21:51:06.5109618Z",
+        "end": "2026-12-10T21:55:16.0098941Z"
+      },
+      {
+        "name": "reader (SS05)",
+        "job": 149542564115,
+        "begin": "2026-12-10T21:51:44.1338053Z",
+        "end": "2026-12-10T21:54:28.2973346Z"
+      },
+      {
+        "name": "reader (RSWP,REWI,UPST,CATR)",
+        "job": 149542564135,
+        "begin": "2026-12-10T21:51:28.3398093Z",
+        "end": "2026-12-10T21:57:11.9536351Z"
+      },
+      {
+        "name": "reader (WA30)",
+        "job": 149542564214,
+        "begin": "2026-12-10T21:52:55.3097611Z",
+        "end": "2026-12-10T21:58:35.1827437Z"
+      },
+      {
+        "name": "reader (SS08)",
+        "job": 149542564232,
+        "begin": "2026-12-10T21:53:05.9105570Z",
+        "end": "2026-12-10T21:57:37.8115039Z"
+      },
+      {
+        "name": "reader (CASC,GRAV,KATA,TRCP,MOTO)",
+        "job": 149542564246,
+        "begin": "2026-12-10T21:51:08.2820389Z",
+        "end": "2026-12-10T22:02:34.7128785Z"
+      },
+      {
+        "name": "reader (SS09)",
+        "job": 149542564262,
+        "begin": "2026-12-10T21:53:10.4488124Z",
+        "end": "2026-12-10T21:59:56.3361795Z"
+      },
+      {
+        "name": "reader (LS20,LS19,TR87)",
+        "job": 149542564334,
+        "begin": "2026-12-10T21:53:14.0395116Z",
+        "end": "2026-12-10T22:00:49.1227127Z"
+      },
+      {
+        "name": "reader (GLOB,GMAP,TRIA,ONDE,DICO)",
+        "job": 149542564338,
+        "begin": "2026-12-10T21:52:44.4861732Z",
+        "end": "2026-12-10T21:59:17.1378492Z"
+      },
+      {
+        "name": "reader (SS07)",
+        "job": 149542564458,
+        "begin": "2026-12-10T21:53:24.6056705Z",
+        "end": "2026-12-10T21:58:13.8584081Z"
+      },
+      {
+        "name": "reader (VC33,TEQU,VALV,VOIS)",
+        "job": 149542564464,
+        "begin": "2026-12-10T21:54:12.8831781Z",
+        "end": "2026-12-10T21:59:46.2003298Z"
+      },
+      {
+        "name": "reader (LP85)",
+        "job": 149542564465,
+        "begin": "2026-12-10T21:53:30.3272399Z",
+        "end": "2026-12-10T21:55:54.9110658Z"
+      },
+      {
+        "name": "reader (REGN,DC22)",
+        "job": 149542564496,
+        "begin": "2026-12-10T21:53:13.9990255Z",
+        "end": "2026-12-10T22:01:51.8682881Z"
+      },
+      {
+        "name": "reader (SC25)",
+        "job": 149542564653,
+        "begin": "2026-12-10T21:54:44.5946225Z",
+        "end": "2026-12-10T21:57:06.3059436Z"
+      },
+      {
+        "name": "reader (SS01)",
+        "job": 149542564878,
+        "begin": "2026-12-10T21:54:34.5659582Z",
+        "end": "2026-12-10T21:58:13.5568900Z"
       }
-    ]
+    ],
+    "nativeSeconds": 2560,
+    "scope": "First runner setup to last runner closing in the 15 native groups. Peak counts simultaneously open groups. Native seconds sum the 32 game timers."
   },
+  "details": "campagne-2-controles.json",
   "total": {
-    "sampleActions": 226,
-    "sampleLevels": 61,
+    "nGames": 21,
     "levels": 134,
     "actions": 3889,
-    "generated": [
-      3889,
-      2665,
-      3889
-    ],
-    "admitted": [
-      88,
-      73,
-      142
-    ],
-    "renewed": [
-      25,
-      7,
-      13
-    ],
-    "delta": [
-      63,
-      66,
-      129
-    ],
-    "reviewWhite": [
-      190,
-      197,
-      193
-    ],
-    "white": [
-      1629,
-      1636,
-      1156
-    ],
-    "orange": [
-      2260,
-      2253,
-      2733
-    ],
-    "absent": [
-      0,
-      0,
-      0
-    ],
-    "discrepancies": 0,
-    "canvases": 11790,
-    "links": 36015,
-    "pixelMatches": 672,
-    "linksFollowed": 226
+    "white": 4596,
+    "orange": 7071,
+    "absent": 0,
+    "reviewed": 354,
+    "levelsRead": 66,
+    "gains": 175,
+    "channels": {
+      "reason": 44,
+      "expectation": 78,
+      "result": 53
+    },
+    "renewed": 12,
+    "mean": 3.8762,
+    "images": 1055,
+    "linksFollowed": 354,
+    "controls": 11,
+    "controlLevels": 79,
+    "controlActions": 3628
   },
-  "controlNative": [
-    {
-      "game": "UPST",
-      "levels": 6,
-      "actions": 72,
-      "checks": true,
-      "failed": [],
-      "generated": [
-        72,
-        62,
-        72
-      ],
-      "white": [
-        50,
-        59,
-        15
-      ],
-      "orange": [
-        22,
-        13,
-        57
-      ],
-      "absent": [
-        0,
-        0,
-        0
-      ],
-      "public": "2169e91102e4d6754ed453d425bf9d9fb97e90856b9d18beaf9d0af79fffc749"
+  "totals": {
+    "nGames": 21,
+    "levels": 134,
+    "actions": 3889,
+    "white": 4596,
+    "orange": 7071,
+    "absent": 0,
+    "reviewed": 354,
+    "levelsRead": 66,
+    "gains": 175,
+    "channels": {
+      "reason": 44,
+      "expectation": 78,
+      "result": 53
     },
-    {
-      "game": "CATR",
-      "levels": 6,
-      "actions": 121,
-      "checks": true,
-      "failed": [],
-      "generated": [
-        121,
-        116,
-        121
-      ],
-      "white": [
-        38,
-        101,
-        36
-      ],
-      "orange": [
-        83,
-        20,
-        85
-      ],
-      "absent": [
-        0,
-        0,
-        0
-      ],
-      "public": "4f33bfa81277f9dbe2069fb6d70686ab7ea96bc443ae593f6973c962470fead1"
-    },
-    {
-      "game": "REGN",
-      "levels": 6,
-      "actions": 132,
-      "checks": true,
-      "failed": [],
-      "generated": [
-        132,
-        70,
-        132
-      ],
-      "white": [
-        1,
-        0,
-        0
-      ],
-      "orange": [
-        131,
-        132,
-        132
-      ],
-      "absent": [
-        0,
-        0,
-        0
-      ],
-      "public": "808ec7370c11f290157218964fcefdf4af733e0558f826e34c7e483652d84014"
-    },
-    {
-      "game": "DC22",
-      "levels": 6,
-      "actions": 630,
-      "checks": true,
-      "failed": [],
-      "generated": [
-        630,
-        17,
-        630
-      ],
-      "white": [
-        1,
-        0,
-        0
-      ],
-      "orange": [
-        629,
-        630,
-        630
-      ],
-      "absent": [
-        0,
-        0,
-        0
-      ],
-      "public": "0510bf787b9fc2f4bff5c9317a1b7238aad157011a346b4288f434f12fc435aa"
-    },
-    {
-      "game": "SS01",
-      "levels": 8,
-      "actions": 444,
-      "checks": true,
-      "failed": [],
-      "generated": [
-        444,
-        316,
-        444
-      ],
-      "white": [
-        6,
-        8,
-        8
-      ],
-      "orange": [
-        438,
-        436,
-        436
-      ],
-      "absent": [
-        0,
-        0,
-        0
-      ],
-      "public": "5c4deab69a609043eb97566bae15ee80b1c05186579341a8ec2a2df8e8023654"
-    },
-    {
-      "game": "SS05",
-      "levels": 8,
-      "actions": 393,
-      "checks": true,
-      "failed": [],
-      "generated": [
-        393,
-        287,
-        393
-      ],
-      "white": [
-        3,
-        3,
-        3
-      ],
-      "orange": [
-        390,
-        390,
-        390
-      ],
-      "absent": [
-        0,
-        0,
-        0
-      ],
-      "public": "40d65e3f528ea17f8380a64f1884d479127bfcd6f8cba274c172b8feb4de8df7"
-    },
-    {
-      "game": "WA30",
-      "levels": 9,
-      "actions": 613,
-      "checks": true,
-      "failed": [],
-      "generated": [
-        613,
-        610,
-        613
-      ],
-      "white": [
-        517,
-        592,
-        0
-      ],
-      "orange": [
-        96,
-        21,
-        613
-      ],
-      "absent": [
-        0,
-        0,
-        0
-      ],
-      "public": "77fbd17cb6386cc452c50233578576c42789ad235692d0f8f68b1242b067dee8"
-    },
-    {
-      "game": "LS19",
-      "levels": 8,
-      "actions": 332,
-      "checks": true,
-      "failed": [],
-      "generated": [
-        332,
-        23,
-        332
-      ],
-      "white": [
-        0,
-        0,
-        0
-      ],
-      "orange": [
-        332,
-        332,
-        332
-      ],
-      "absent": [
-        0,
-        0,
-        0
-      ],
-      "public": "0ddcb1e305999af68dcd4ba5181fe15b4fcdee9c053775653c061eea016743ba"
-    },
-    {
-      "game": "LP85",
-      "levels": 8,
-      "actions": 189,
-      "checks": true,
-      "failed": [],
-      "generated": [
-        189,
-        189,
-        189
-      ],
-      "white": [
-        20,
-        23,
-        0
-      ],
-      "orange": [
-        169,
-        166,
-        189
-      ],
-      "absent": [
-        0,
-        0,
-        0
-      ],
-      "public": "80c85c9e22765dda2b9a7c2d7e3a1863f59530ff5dcba49f521047cc3731e1ca"
-    },
-    {
-      "game": "SC25",
-      "levels": 6,
-      "actions": 153,
-      "checks": true,
-      "failed": [],
-      "generated": [
-        153,
-        151,
-        153
-      ],
-      "white": [
-        151,
-        151,
-        0
-      ],
-      "orange": [
-        2,
-        2,
-        153
-      ],
-      "absent": [
-        0,
-        0,
-        0
-      ],
-      "public": "3f77b206ea16b1256e9716902f55050a05588b68ea6505b8e241afeb6cd3121b"
-    },
-    {
-      "game": "SS07",
-      "levels": 8,
-      "actions": 549,
-      "checks": true,
-      "failed": [],
-      "generated": [
-        549,
-        400,
-        549
-      ],
-      "white": [
-        2,
-        340,
-        0
-      ],
-      "orange": [
-        547,
-        209,
-        549
-      ],
-      "absent": [
-        0,
-        0,
-        0
-      ],
-      "public": "6f06f313d473352782e980b0b92b905ba094a5b7c7ff8f6d0af6ddf592162e49"
-    }
-  ],
+    "renewed": 12,
+    "mean": 3.8762,
+    "images": 1055,
+    "linksFollowed": 354,
+    "controls": 11,
+    "controlLevels": 79,
+    "controlActions": 3628
+  },
   "published": false,
   "mergedToMain": false,
-  "next": "SS08 L6 A336. Comparer l’image 3 et le retour complet à la prévision des deux supports. Identifier le premier choix qui la révise. Puis LS20 A295 et A347, RSWP A62, A64, A66 et A109.",
-  "wallAll": 1239,
-  "preMerge": "9de51c1d471b8c0039d1faf4896a30b86dd625c3",
-  "postMerge": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+  "next": "TRIA L1 A13–15. Comparer Right seul à Right après Left et conserver les deux groupes de huit pixels. Puis GMAP A16–20 et SS08 A337–338.",
+  "previousRecord": "d4d1c9ac7f68d391e25958906ca5ac250a0de1c1",
   "panelResult": "success",
-  "nativeResult": "All 32 trajectories and F checks passed. Initial joint rendering flagged two invalidated signatures in SS01 at action 37. The subsequent panel audit verifies both replacements against the earlier decision and renders all 32 trajectories.",
-  "earlierChecks": [
-    {
-      "run": 48646033981,
-      "reason": "Replaced by source-bound projection after updating the two signatures."
-    },
-    {
-      "run": 48648455824,
-      "reason": "Invariant-source gate also included the exact registry, so two review-only data updates required a separate check against the original native tree."
-    }
-  ],
-  "sameInputs": [
-    [
-      "SS01",
-      37,
-      "Why",
-      true,
-      false,
-      "5b08e9970a349bf8176857fa34ec0f6c101a2049ad02599b1ca4fba6eb8779c5"
-    ],
-    [
-      "SS01",
-      37,
-      "Check",
-      true,
-      true,
-      "2a8fbde0e94dfa528e2f6b659dff6a214b8d989c790bd7f7c61916b7b72974d8"
-    ],
-    [
-      "SS01",
-      37,
-      "Observed",
-      true,
-      true,
-      "cefda86e4a3de3dfbd2720bc3186af9ef4326ef1a696da7163b038d0812d8ea3"
-    ]
-  ],
-  "witnesses": [
-    [
-      "SS01",
-      37,
-      "Why",
-      true,
-      "prewritten"
-    ],
-    [
-      "SS01",
-      37,
-      "Check",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      37,
-      "Observed",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      41,
-      "Why",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      41,
-      "Check",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      41,
-      "Observed",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      56,
-      "Why",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      56,
-      "Check",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      56,
-      "Observed",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      376,
-      "Why",
-      true,
-      "prewritten"
-    ],
-    [
-      "SS01",
-      376,
-      "Check",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      376,
-      "Observed",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      434,
-      "Why",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      434,
-      "Check",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      434,
-      "Observed",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      438,
-      "Why",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      438,
-      "Check",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      438,
-      "Observed",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      439,
-      "Why",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      439,
-      "Check",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      439,
-      "Observed",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      440,
-      "Why",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      440,
-      "Check",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS01",
-      440,
-      "Observed",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS05",
-      90,
-      "Why",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS05",
-      90,
-      "Check",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS05",
-      90,
-      "Observed",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS05",
-      139,
-      "Why",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS05",
-      139,
-      "Check",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS05",
-      139,
-      "Observed",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS05",
-      140,
-      "Why",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS05",
-      140,
-      "Check",
-      true,
-      "composed_qualified"
-    ],
-    [
-      "SS05",
-      140,
-      "Observed",
-      true,
-      "composed_qualified"
-    ]
-  ]
+  "nativeResult": "success"
 }

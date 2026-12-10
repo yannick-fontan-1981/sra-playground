@@ -1,20 +1,24 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
-## Campagne 2 · décisions en cours de validation
+## Campagne 2 · Vérification du 10 décembre 2026
 
-Les mesures de la campagne précédente restent la référence avant confrontation du nouveau rejeu au panneau. Les propositions sont séparées du registre actif.
+**4 596 blancs, 7 071 orange et aucun absent.** Sur 11 667 champs, 175 phrases préécrites sont remplacées. Le détail comprend 44 Why, 78 Check et 53 Observed. Les 12 renouvellements de signatures déjà blanches sont exclus du gain. Le blanc passe de 37,89 % à 39,39 %, soit un gain de 1,50 point.
 
-Série finale — Sur acbce26b les 32 jeux et 7 517 gestes sont validés, runs 48655639809 et 48655640129. 175 admissions proposées et 12 reconductions. Relecture étendue à A457–465 de SS09. Vérifier les textes, les signatures et le rendu après activation.
+La moyenne des 21 notes passe de 3,84 à **3,88/5**. L’évaluation reste partielle pour chaque jeu. Elle couvre 354 décisions sur 3 889 et 66 niveaux sur 134, contre 226 décisions et 61 niveaux. Les 128 décisions supplémentaires suivent des difficultés identifiées. Elles ne forment pas un échantillon aléatoire.
 
-SS09 — Sur 8767f6ab les 32 parcours sont conformes, mais la présence de relayStep empêche le nouveau texte en A465. Rattacher les positions au pas du relais, tester aussi la contradiction puis rejouer depuis L1. Le premier gel ne vaut pas admission.
+**Branche** `codex/sic-clarity-lot-5`. La référence `main` est `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Git et GitHub confirment zéro commit de retard. La fusion antérieure contient déjà cette révision. Aucune intégration vers main ni publication du site. Les identifiants ci-dessous désignent les arbres vérifiés avant ce compte rendu.
 
-Séries D à H — Relectures élargies aux 21 jeux sur le gel 8767f6ab, [rejeu 48653806737](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653806737). 801 tests, typage et continuité des reçus protégés réussis. Vérifier les 15 groupes avant activation puis recalculer le registre. Notes de revue dans campagne-2-*.md.
+**Rejeu** — Sur `8767f6ab`, le [run 48653806737](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653806737) réussit. La lecture de SS09 A465 révèle que le pas complet du relais écarte la nouvelle formulation. Sur `acbce26b7dcfad396433fdc2c0a75d3d3e466837`, le [run 48655639809](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48655639809) contrôle à nouveau les 21 jeux et 11 témoins à partir du niveau 1. Les 213 niveaux et 7 517 actions sont identiques aux références pour les commandes, les grilles et animations publiques, les effets et les préfixes. Les plafonds sont conservés. Les 15 groupes utilisent un seul worker par jeu. Le rejeu cumule 2560 s. Du démarrage du premier groupe à la fin du dernier contrôle de groupe, 688 s se sont écoulées, avec un pic de 14 groupes en cours.
 
-Série C — SS09, SS06. Distinguer l’état au départ du plan, le retour précédent et le geste en cours. Reprendre les 21 jeux et les 11 témoins depuis L1. Actions supplémentaires dans campagne-2-actions.json.
+**Vérifications** — [run 48655640129](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48655640129) pour les consommateurs partagés et 149 tests ciblés. Le [run 48658245285](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48658245285) sur `b4c06e03457ad2f24ccd7484181753aba12ed765` utilise les reçus du gel. Les fichiers de production sont identiques au gel, à l’exception du registre de signatures. Le typage, les 801 tests et le contrôle de continuité sur les 26 archives protégées sont vérifiés. La continuité réutilise les 175 entrées conservées, sans prétendre à un nouveau rejeu de tout le catalogue. Chromium a contrôlé texte et couleur des 11 667 champs du lot, comparé 1055 images pixel par pixel et suivi 354 liens de l’échantillon. Le panneau de production charge les chronologies natives. Il ne s’agit pas d’une session manuelle du site hébergé.
 
-Série B — GMAP, TRIA, REWI. Conserver le dernier test immobile et distinguer le dernier choix d’un classement. Nommer la commande des trois issues possibles et le premier pixel du témoin fixe. Tester les autres utilisateurs de la grammaire.
+**Registre** — Le [run 48658344610](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48658344610) sur `fb8df2269b0e86e157e622f110891691822b08e8` reconstruit les 501 signatures sans écart et compare les 32 parcours à l’affichage antérieur. Sur les 187 signatures ajustées, 177 changements sont visibles, dont deux réécritures de champs déjà blancs. Les dix autres gardent le même texte. Les 33 champs de SS01 et SS05 restent aux couleurs attendues, dont le Why orange et les deux autres champs blancs de SS01 A37. Les 23 Check de SS07 sont conservés. Les reçus de référence restent accessibles dans les runs 48645959230, 48648455906 et 48648829205.
 
-Série A — SS08, LS20, RSWP. Contrôler le retour complet après la pose, l’entrée du transfert et les stocks après sélection. Les tests de ces trois familles passent. Rejouer les producteurs sur le gel commun.
+[Notes et périmètre](lecture-21.md) · [Champs comparés](reader-field-review.json) · [Admissions](reader-admissions.json) · [Signatures modifiées](campagne-2-signatures.json) · [Contrôles](campagne-2-controles.json)
+
+**Prochaine action** — TRIA L1 A13–15. Comparer le retour de Right seul au test préparé par Left. Conserver le nombre d’ouvertures modifiées et les deux groupes de huit pixels avant d’admettre un Observed. Reprendre ensuite GMAP A16–20 et SS08 A337–338.
+
+## Archives de la campagne précédente
 
 ## Bilan final du lot 5 · main intégré, site inchangé
 
