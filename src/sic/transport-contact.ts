@@ -1,4 +1,5 @@
 import { transportContactChoice } from './choice-access-rationales.ts';
+import { explainTransportOccupation } from './transport-occupation-clarity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { exactJointPath, jointLayers, jointStatePair, measureJointTransport, type JointScene } from '../logos-engine/v6-joint-transport.ts';
 import type { NativeBox, NativeCompletionWitness, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -276,16 +277,17 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
             nextPush >= 0 ? pushes.get(index + nextPush) : undefined, !induced && index === 0 ? route.length : undefined);
           const onlyStart = index === 0 && alternatives.length && alternatives.every(option => option.result === 'no_plan');
           const pushPlan = nextPush >= 0 ? pushes.get(index + nextPush) : undefined;
+          const choice = transportContactChoice({ push: legs[index]!.push, occupied: sitesOccupied(geometry, legs[index]!.before[1]),
+            projected: sitesOccupied(geometry, legs[index]!.predicted[1]), targets: geometry.targets.length,
+            nextPush: !!pushPlan, movesToPush: nextPush, shortest: !induced ? route.length - index : null,
+            onlyStart: !!onlyStart, learned: !!local.pushRef || !!retainedDirection,
+            vacates: sitesOccupied(geometry, legs[index]!.predicted[1]) < sitesOccupied(geometry, legs[index]!.before[1]),
+            stance: pushPlan?.stance ?? null, from: pushPlan?.from ?? null, to: pushPlan?.to ?? null,
+            futureSite: pushPlan ? geometry.targets.find(point => equal(point, pushPlan.body.end)) ?? null : null }, evidence);
           return { action, expected_after: legs[index]!.predicted,
             resolutionExplanation: {
               ...explanation,
-              choice: transportContactChoice({ push: legs[index]!.push, occupied: sitesOccupied(geometry, legs[index]!.before[1]),
-                projected: sitesOccupied(geometry, legs[index]!.predicted[1]), targets: geometry.targets.length,
-                nextPush: !!pushPlan, movesToPush: nextPush, shortest: !induced ? route.length - index : null,
-                onlyStart: !!onlyStart, learned: !!local.pushRef || !!retainedDirection,
-                vacates: sitesOccupied(geometry, legs[index]!.predicted[1]) < sitesOccupied(geometry, legs[index]!.before[1]),
-                stance: pushPlan?.stance ?? null, from: pushPlan?.from ?? null, to: pushPlan?.to ?? null,
-                futureSite: pushPlan ? geometry.targets.find(point => equal(point, pushPlan.body.end)) ?? null : null }, evidence),
+              choice: learns ? choice : explainTransportOccupation(choice, legs[index]!, geometry.targets),
               ...(onlyStart ? { why: `${explanation.why} Every other available direction either hits an obstruction or leaves a piece where it cannot be pushed to a marked site.` } : {}),
               ...(index === 0 && alternatives.length ? { alternatives } : {}),
               ...(index === 0 && routePoints.length > 2
@@ -317,6 +319,11 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
         ? measureWithAppearance(second, proposal.geometry, retained.appearance) : measure(second, proposal.geometry.targets);
       const matched = scored ? null : !!scene && sameGeometry(layers(scene), proposal.geometry) && equal(jointStatePair(scene), proposal.route[index]!.predicted);
       return { matched, seal_prefix: !matched || index + 1 >= proposal.route.length, reason: scored ? 'official_boundary' : matched ? 'observed_joint_occupation' : 'joint_occupation_contradicted',
+        ...(!learns && matched && scene ? { resolutionObservation: {
+          schema: 'sic.transport-occupation.return.v1', family,
+          beforeRef: before.observation_ref, afterRef: after.observation_ref,
+          before: proposal.route[index]!.before, after: jointStatePair(scene), marks: layers(scene).targets,
+        } } : {}),
         ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },
     record(before, after, command, first, second, proposal, index, frames) {

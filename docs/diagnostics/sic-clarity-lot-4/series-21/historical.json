@@ -1,0 +1,394 @@
+{
+  "source": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "run": 48395000648,
+  "historical": {
+    "AS66": {
+      "actions": 161,
+      "fieldPairs": 483,
+      "sha256": "9a7757214c320049f231e6421cd7b110d0d620b499cb5ac0be72c22ac839f819"
+    },
+    "LS19": {
+      "actions": 332,
+      "fieldPairs": 996,
+      "sha256": "52352bf9a5aa67ba2da4d5709ef4d560528a715236177415ca1ad527d310a949"
+    },
+    "SS02": {
+      "actions": 546,
+      "fieldPairs": 1638,
+      "sha256": "6ac59ae458a6a82d2f57a060ba177c165e2e2b3f680fcf6a3447918328675fee"
+    },
+    "SKBN": {
+      "actions": 109,
+      "fieldPairs": 327,
+      "sha256": "78a1daec802704f0d0f11744554e3cea698964cd2035b5bb3645491f5dc3865c"
+    }
+  },
+  "checks": {
+    "slide": {
+      "inspected": 58,
+      "staleStarts": [
+        91,
+        95,
+        110,
+        127
+      ]
+    },
+    "framed": {
+      "pairMotion": {
+        "stationary": [
+          [
+            8,
+            36
+          ],
+          [
+            24,
+            40
+          ]
+        ],
+        "move": [
+          [
+            16,
+            36
+          ],
+          [
+            16,
+            32
+          ]
+        ]
+      },
+      "margins": [
+        -4,
+        -4,
+        5,
+        0,
+        0
+      ],
+      "gauge": {
+        "before": 2,
+        "after": 22
+      }
+    },
+    "support": {
+      "transport": 506,
+      "pressure": 13,
+      "openingsReported": 6,
+      "placements": 18,
+      "walkBeforePush": [
+        25,
+        10,
+        9,
+        0
+      ]
+    },
+    "transport": {
+      "direct": 107,
+      "measured": 102,
+      "official": 5
+    }
+  },
+  "samples": [
+    {
+      "game": "AS66",
+      "level": 7,
+      "global": 127,
+      "local": 11,
+      "field": "Observed",
+      "legacy": "The settled board confirms that the piece at row 4, column 9 stops at row 2, column 9. The crossing itself remains unverified in the returned frames.",
+      "candidateF": "The board did not change after Down. The return supported the prediction after Down.",
+      "diagnosticOnly": "The center of the cell at row 2, column 9 remained unchanged during the animation. The crossing of the border remained unconfirmed.",
+      "proof": [
+        "choice.facts.model.board",
+        "cellMeasurements.before",
+        "cellMeasurements.projected",
+        "publicMeasurements.frames"
+      ],
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:127:frame:b2f811bc45ecd818",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:128:frame:b2f811bc45ecd818",
+      "rowSha256": "98614bc376c73e3f72151fb761f42144685f956aee697467bb05ae94bc937d87"
+    },
+    {
+      "game": "LS19",
+      "level": 6,
+      "global": 174,
+      "local": 1,
+      "field": "Observed",
+      "legacy": "The piece at column 9, row 37 stayed in place. The piece at column 25, row 41 stayed in place.",
+      "candidateF": "A pattern moved from pixel (17, 37) to pixel (17, 33).",
+      "diagnosticOnly": "The piece at pixel (9, 37) and the piece at pixel (25, 41) stayed in place. A different pattern moved from pixel (17, 37) to pixel (17, 33).",
+      "proof": [
+        "choice.facts.previous",
+        "publicProof.nativePatches"
+      ],
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:174:frame:b7e2735921160dcc",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:175:frame:ad48ec96710ea4ae",
+      "rowSha256": "32883d9070b438a98c44288a519eba45bd99a0a51034edd0ab26562f52b3fc1b"
+    },
+    {
+      "game": "LS19",
+      "level": 8,
+      "global": 317,
+      "local": 39,
+      "field": "Observed",
+      "legacy": "The piece reached row 21, column 13. The gauge rose from 2 moves to 22 moves at the refill. The gauge showed 22 moves available after the command.",
+      "candidateF": "A pattern moved from pixel (13, 25) to pixel (13, 21). The return supported the prediction after Up.",
+      "diagnosticOnly": "The reserve changed from 2 moves to 22 moves.",
+      "proof": [
+        "publicProof.litGaugeDots"
+      ],
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:317:frame:8f0133fc175b2ec3",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:318:frame:d67e03000f8ef6c3",
+      "rowSha256": "66665d5eb39bf17543f0bde9eb2314fa5cd6e13b2cb813a57d73cad309769a3b"
+    }
+  ],
+  "common": {
+    "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+    "run": 48573613590,
+    "renderer": "de5de44c8b2c38b6753ed5469a3ea9751202bd7a",
+    "games": {
+      "AS66": {
+        "unchangedLegacy": 483,
+        "changedComparedWithF": {
+          "reason": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            90,
+            92,
+            94,
+            108,
+            109,
+            117,
+            118,
+            119,
+            120,
+            125,
+            126,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138
+          ],
+          "expectation": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            90,
+            92,
+            94,
+            108,
+            109,
+            117,
+            118,
+            119,
+            120,
+            125,
+            126,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138
+          ],
+          "result": []
+        }
+      },
+      "LS19": {
+        "unchangedLegacy": 996,
+        "changedComparedWithF": {
+          "reason": [
+            174
+          ],
+          "expectation": [
+            174
+          ],
+          "result": []
+        }
+      },
+      "SS02": {
+        "unchangedLegacy": 1638,
+        "changedComparedWithF": {
+          "reason": [],
+          "expectation": [],
+          "result": []
+        }
+      },
+      "SKBN": {
+        "unchangedLegacy": 327,
+        "changedComparedWithF": {
+          "reason": [],
+          "expectation": [],
+          "result": []
+        }
+      }
+    }
+  }
+}

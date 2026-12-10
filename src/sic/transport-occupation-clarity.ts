@@ -1,0 +1,124 @@
+import type { NativePoint } from '../logos-engine/v6-native-types.ts';
+import { choiceRationale, type CapturedChoiceRationale, type ChoiceRationale } from './choice-rationale.ts';
+import type { DirectionalReturn } from './directional-return.ts';
+import { action, check, count, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
+
+type Cells = readonly NativePoint[];
+type Occupancy = readonly [NativePoint, Cells];
+type Leg = { before: Occupancy; predicted: Occupancy; push: boolean };
+const criterion = 'transport-contact.push-stance-and-joint-occupation.v1';
+const family = 'sic_transport_contact';
+const schema = 'sic.transport-occupation.return.v1';
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const point = (p: unknown): p is NativePoint => Array.isArray(p) && p.length === 2
+  && p.every(n => Number.isSafeInteger(n) && n >= 0 && n < 64);
+const cells = (v: unknown): v is Cells => Array.isArray(v) && v.length > 0 && v.every(point)
+  && new Set(v.map(p => p.join(','))).size === v.length;
+const has = (xs: Cells, p: NativePoint) => xs.some(q => same(p, q));
+const state = (v: unknown): v is Occupancy => Array.isArray(v) && v.length === 2
+  && point(v[0]) && cells(v[1]) && !has(v[1], v[0]);
+const filled = (marks: Cells, boxes: Cells) => marks.filter(p => has(boxes, p)).length;
+const at = ([x,y]: NativePoint) => site(x + 1, y + 1);
+const actor = noun('piece', { modifier: 'controlled' });
+const block = (p: NativePoint) => noun('block', { location: at(p) });
+const mark = (p: NativePoint) => noun('mark', { location: at(p) });
+const movement = (a: NativePoint, b: NativePoint): NativePoint => [b[0] - a[0], b[1] - a[1]];
+const unit = ([x,y]: NativePoint) => Math.abs(x) + Math.abs(y) === 1;
+
+function displacement(before: Occupancy, after: Occupancy, push: boolean) {
+  const delta = movement(before[0], after[0]);
+  if (!unit(delta)) return;
+  const removed = before[1].filter(p => !has(after[1], p));
+  const added = after[1].filter(p => !has(before[1], p));
+  if (!push) return !removed.length && !added.length ? { delta, moved: null } : undefined;
+  if (removed.length !== 1 || added.length !== 1 || !same(removed[0], after[0])
+    || !same(movement(removed[0]!, added[0]!), delta)) return;
+  return { delta, moved: { from: removed[0]!, to: added[0]! } };
+}
+
+/** Only the direct, joint-occupancy planner. The learned-access planner
+ * also handles induced geometry and keeps its own certificate. */
+export function explainTransportOccupation(base: ChoiceRationale, leg: Leg, marks: Cells): ChoiceRationale {
+  const { before, predicted, push } = leg;
+  const { stance, from, to, futureSite, movesToPush, shortest } = base.facts;
+  if (base.criterion !== criterion || !state(before) || !state(predicted) || !cells(marks)
+    || base.facts.push !== push || !base.facts.nextPush || !point(stance) || !point(from) || !point(to)
+    || !point(futureSite) || !has(marks, futureSite) || !has(before[1], from)
+    || !unit(movement(stance, from)) || !same(movement(stance, from), movement(from, to))
+    || typeof movesToPush !== 'number' || !Number.isSafeInteger(movesToPush) || movesToPush < 0
+    || (movesToPush === 0) !== push || typeof shortest !== 'number' || !Number.isSafeInteger(shortest)
+    || shortest <= movesToPush || base.facts.targets !== marks.length
+    || filled(marks, before[1]) !== base.facts.occupied || filled(marks, predicted[1]) !== base.facts.projected
+    || base.facts.vacates || base.facts.onlyStart) return base;
+
+  const step = displacement(before, predicted, push);
+  if (!step || push && (!same(step.moved, { from, to }) || !same(before[0], stance))
+    || movesToPush === 1 && !same(predicted[0], stance)) return base;
+  const destination = has(marks, to) ? { preposition: 'onto' as const, term: mark(to) }
+    : { preposition: 'to' as const, term: at(to) };
+  const why: Clause[] = push
+    ? [action('push', { subject: noun('piece', { modifier: 'controlled', location: at(stance) }),
+      object: block(from), destination, tense: 'should' })]
+    : [action('reach', { subject: actor, object: at(stance), tense: 'must',
+      purpose: action('push', { object: block(from), destination }) }),
+      action('require', { subject: noun('approach', { article: 'this' }), object: count('move', movesToPush) })];
+  if (!same(futureSite, to)) why.push(action('be', {
+    subject: noun('destination', { modifier: 'planned', of: noun('block', { article: 'this' }) }),
+    object: mark(futureSite) }));
+  if (push && has(marks, to)) why.push(action('be', {
+    subject: marks.length === 1 ? noun('mark') : count('mark', filled(marks, predicted[1]), marks.length),
+    tense: 'should', state: 'occupied', destination: { preposition: 'after', term: noun('push', { article: 'this' }) } }));
+  if (shortest > 1) why.push(action('predict', { subject: noun('model'),
+    content: action('require', { subject: noun('route', { modifier: 'shortest' }), object: count('command', shortest),
+      purpose: action('fill', { object: marks.length === 1 ? noun('mark') : noun('mark', { modifier: 'all' }) }) }) }));
+
+  const arrival = action('reach', { subject: actor, object: at(predicted[0]) });
+  const fixed = before[1].length - Number(push);
+  const still = action('stay', { subject: noun('block', {
+    ...(push ? { modifier: 'other' as const } : {}), ...(fixed > 1 ? { plural: true as const } : {}) }), manner: 'in place' });
+  const expected = push ? sentences(check(relate('and', arrival,
+    action('move', { subject: block(from), destination })), 'that'), ...(fixed ? [check(still, 'that')] : []))
+    : check(relate('and', arrival, still), 'that');
+  return choiceRationale(criterion, sentences(...why), { ...base.facts, before, predicted, marks }, base.evidence, { expected });
+}
+
+/** A measured scene must match both the actor and every block. No next
+ * board, future push, completed level or free-standing match flag suffices. */
+export function transportOccupationFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale): Clause | undefined {
+  const c = receipt.nativeCheck, f = c?.observationFacts, q = choice.facts;
+  if (!c || !f || c.family !== family || c.reason !== 'observed_joint_occupation' || c.matched !== true
+    || f.schema !== schema || f.family !== family || choice.criterion !== criterion
+    || receipt.fromLevel !== receipt.toLevel || f.beforeRef !== choice.capturedAt.observationRef
+    || f.afterRef !== c.observationRef || !state(f.before) || !state(f.after) || !cells(f.marks)
+    || !same(f.before, q.before) || !same(f.after, q.predicted) || !same(f.marks, q.marks)
+    || typeof q.push !== 'boolean' || q.targets !== f.marks.length) return;
+  const { before, after, marks } = f;
+  const step = displacement(before, after, q.push);
+  if (!step || !same(step.delta, [[0,-1],[0,1],[-1,0],[1,0]][receipt.command - 1])
+    || step.moved && (!same(step.moved.from, q.from) || !same(step.moved.to, q.to))) return;
+  const n = filled(marks, before[1]), m = filled(marks, after[1]);
+  if (n !== q.occupied || m !== q.projected) return;
+  const arrived = action('reach', { subject: actor, object: at(after[0]), tense: 'past' });
+  if (!step.moved) {
+    const report = relate('and', arrived, action('stay', { subject: noun('block',
+      before[1].length > 1 ? { plural: true } : {}), manner: 'in place', tense: 'past' }));
+    if (q.movesToPush === 1 && same(q.stance, after[0]) && point(q.from) && has(after[1], q.from)
+      && unit(movement(after[0], q.from)) && point(q.to) && same(movement(after[0], q.from), movement(q.from, q.to))) {
+      return sentences(report, action('be', { subject: actor, destination: { preposition: 'behind', term: block(q.from) } }));
+    }
+    return report;
+  }
+  const moved = action('move', { subject: noun('block'), tense: 'past', origin: at(step.moved.from),
+    destination: has(marks, step.moved.to) ? { preposition: 'onto', term: mark(step.moved.to) }
+      : { preposition: 'to', term: at(step.moved.to) } });
+  const report = [moved, arrived];
+  if (n !== m) return sentences(...report, relate('and',
+    action('be', { subject: count('mark', n, marks.length), state: 'occupied', tense: 'past',
+      destination: { preposition: 'before', term: noun('push') } }),
+    action('be', { subject: count('mark', m, marks.length), state: 'occupied',
+      destination: { preposition: 'after', term: noun('push') } })));
+  if (m > 0) report.push(action('remain', { subject: count('mark', m, marks.length), state: 'occupied', tense: 'past' }));
+  else if (marks.length === 1) report.push(action('remain', { subject: mark(marks[0]!), state: 'empty', tense: 'past' }));
+  else report.push(action('remain', { subject: noun('mark', { modifier: 'all' }), state: 'empty', tense: 'past' }));
+  return sentences(...report);
+}

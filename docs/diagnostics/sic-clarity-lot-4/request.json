@@ -1,86 +1,38 @@
 {
-  "series": "series-18-20-selectors-transfers-and-openings",
+  "series": "series-21-direct-occupation-and-transfer",
   "games": [
-    "GRIL",
-    "GARE",
-    "PIPE"
+    "SKBN",
+    "SK48"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-choice-catalogue-rationale.test.ts",
-    "tests/sic-joint-catalogue-views.test.ts",
-    "tests/sic-catalogue-view-transfer.test.ts",
-    "tests/sic-revealed-example-card.test.ts",
-    "tests/sic-selector-evidence.test.ts",
-    "tests/sic-framed-and-rail-return.test.ts",
-    "tests/sic-choice-rail-transfer-rationale.test.ts",
-    "tests/sic-rail-transfer-clarity.test.ts",
-    "tests/sic-observed-rail-transfers.test.ts",
-    "tests/sic-choice-radial-rationale.test.ts",
-    "tests/sic-radial-explanation-return.test.ts",
-    "tests/sic-radial-rotation-proof.test.ts",
-    "tests/sic-radial-opening-finding.test.ts",
-    "tests/sic-radial-primary-link.test.ts"
+    "tests/sic-transport-occupation-clarity.test.ts"
   ],
   "focus": {
-    "GRIL": [
-      29,
+    "SKBN": [
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
       32,
       35,
-      40,
-      41,
-      42,
-      43,
-      57,
-      60,
-      61,
-      63,
-      64,
-      65,
-      72
-    ],
-    "GARE": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      39,
-      40,
-      41,
       43,
       44,
       45,
       46,
-      47,
-      52,
-      53,
-      54
-    ],
-    "PIPE": [
-      1,
-      9,
-      13,
-      14,
-      27,
-      41,
-      42,
-      49,
-      50,
       51,
-      61,
-      84
+      69,
+      89,
+      90,
+      91,
+      109
+    ],
+    "SK48": [
+      1,
+      52,
+      348
     ]
   }
 }

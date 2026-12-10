@@ -14,10 +14,11 @@ import { frozenSourceFingerprint, verifyMeasuredSource } from './sic-frozen-sour
 const requestPath=process.argv[2],output=resolve(process.argv[3]??'');
 assert.ok(requestPath&&process.argv[3],'request and output required');
 const request=JSON.parse(readFileSync(requestPath,'utf8'));
-const allowed=new Set('GRIL GARE PIPE AS66 CN04 CRAF FOGW GABA HANO HPDL LS19 MIND PORT S5I5 SC25 SERI SKBN SS02 TICT WA30 ZIPP'.split(' '));
+const allowed=new Set('GRIL GARE PIPE AS66 CN04 CRAF FOGW GABA HANO HPDL LS19 MIND PORT S5I5 SC25 SERI SKBN SK48 SS02 TICT WA30 ZIPP'.split(' '));
 assert.ok(Array.isArray(request.games)&&request.games.length>0&&request.games.length<=3);
 assert.ok(request.games.every(code=>allowed.has(code))&&new Set(request.games).size===request.games.length);
 assert.ok(Array.isArray(request.tests)&&request.tests.every(path=>/^tests\/[a-zA-Z0-9_.-]+\.test\.(ts|mjs)$/.test(path)));
+if (request.games.includes('SK48')) assert.ok(request.games.includes('SKBN'),'SK48 is the transfer control for SKBN');
 const sourceSha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const json=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n');

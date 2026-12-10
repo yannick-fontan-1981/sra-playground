@@ -8,7 +8,13 @@ Branche `codex/sic-clarity-lot-4`, issue de main après la PR #318 `966661d1a253
 
 Le 10 décembre, branche avancée de `38018880` à `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65` par avance rapide après vérification de l’ascendance. La PR #319 inclut les cinq sources et la version privée 382. Le registre et la projection publiés sont désormais la référence de comparaison. Les chiffres ci-dessous restent les décisions historiques du premier lot. Les travaux ci-dessous ne republient rien.
 
-Prochaine action exacte — reproduire les couleurs des 21 jeux depuis les archives de [la campagne commune](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590) sur `fb3ba515` avec le lecteur intégré, puis comparer les témoins de GRIL L5 A29, 32, 35 aux actions L6 A40–43. Sur les cinq branches, le transfert de la préparation est partagé avec le lot 5. Préserver ses autres rôles. Le raccord des mesures est partagé avec le lot 2.
+[Reproduction du registre](pass-2.md) validée sur `de5de44c8b2c38b6753ed5469a3ea9751202bd7a`, [run 48607263988](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607263988). Sur les trois priorités, GARE A1–16 sont les seules raisons manquantes au gel commun. Le petit test de GRIL sur `0432dfbf` passe les tests de rôle mais échoue au typage avant le rejeu. Les annotations sont corrigées à `6a111622`.
+
+Séries 18–20, [gel a6c98319](https://github.com/yannick-fontan-1981/sra-playground/commit/a6c98319b45392a6d1a211f9e7feab9b589e70af) et [contrôle commun aux trois jeux](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48609286466). L5 A29 → L6 A40 relie le contour aux deux coordonnées. La comparaison jaune de L6 A61 conserve l’élimination de la cinquième carte pour la soumission A72. GARE sépare les deux horizons. PIPE mesure chaque pas avant la clôture du préfixe. Revoir les trois matrices avant de modifier les propositions.
+
+Prochaine action exacte — relire SKBN L2 A24–28 puis L3 A43–46 avec SK48 comme contrôle du transfert. Rapprocher les 1 148 actions de la série 13 avec les reçus intégrés. Ne pas généraliser un déplacement à partir d’un centre déjà occupé.
+
+Contrôle initial — reproduire les couleurs des 21 jeux depuis les archives de [la campagne commune](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590) sur `fb3ba515` avec le lecteur intégré, puis comparer les témoins de GRIL L5 A29, 32, 35 aux actions L6 A40–43. Sur les cinq branches, le transfert de la préparation est partagé avec le lot 5. Préserver ses autres rôles. Le raccord des mesures est partagé avec le lot 2.
 
 ## Première passe · point historique
 
