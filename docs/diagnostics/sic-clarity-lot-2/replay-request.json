@@ -1,21 +1,18 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-4-cwse-dnoi-logi-m0r0",
+  "series": "conn-tactical-proof-correction",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "CWSE",
-    "DNOI",
-    "LOGI",
-    "M0R0"
+    "CONN"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "previousRun": {
     "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
     "runId": 48476486819,
-    "conclusion": "verified_24_levels_426_actions"
+    "conclusion": "verified_6_levels_66_actions"
   },
-  "notes": "CWSE and LOGI family-only explanation/proof changes; DNOI and M0R0 active shared producers unchanged, reviewed on this source. Isolated common-integration candidates must not be credited to these native texts.",
+  "notes": "Explain actual alternative winning cells and the search order; include the complete blocking line in the return proof. Shared DNOI/M0R0 candidates remain disconnected.",
   "revision": 1
 }

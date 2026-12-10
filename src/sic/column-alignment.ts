@@ -272,6 +272,7 @@ export function createSicColumnAlignment(): NativeFamily<Proposal> {
         const animation = observedTrackedRegions(frames, second, [
           { label: 'Controlled piece’s landing', box: box(memory.grid, turn.player.cell) },
           { label: 'Opponent’s observed reply', box: box(memory.grid, turn.opponent.cell) },
+          ...choice.line.map(cell => ({ label: 'Line used for this choice', box: box(memory.grid, cell) })),
         ]);
         return { events: [], reviewEvidence: observed, ...(animation ? { resolutionAnimation: animation } : {}) };
       }

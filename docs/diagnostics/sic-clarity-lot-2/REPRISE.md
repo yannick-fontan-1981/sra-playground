@@ -3,15 +3,16 @@
 ## Point de reprise
 - Branche : `codex/sic-clarity-lot-2`.
 - Base imposée et vérifiée sur GitHub : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-- Stade : 10 jeux vérifiés, 65 niveaux et 1 416 actions conformes à F. Priorités corrigées sur046ec049 ; AR25/BP35 sur127b6c07 ; CATL surdcbcd84b ; CGWL/COLM/COMB/CONN surc410d7e4. Les quatre derniers jeux sont en revue éditoriale intégrale. Notes : R11L3,5/5 sur046 ; UPST3,0/5 sur5c avec delta046 terminé ; CATR3,3/5 sur046 ; CATL3,9/5 surdcb ; AR25/BP35 restent3,0/5 et2,9/5 sur874 jusqu'à leurs deltas.
+- Stade : 14 jeux vérifiés, 89 niveaux et 1 910 actions conformes à F. Priorités corrigées sur 046ec049 ; AR25/BP35 sur 127b6c07 ; CATL sur dcbcd84b ; série 3 sur c410d7e4 ; série 4 sur b2094b93. Les notes restent liées aux seuls textes et preuves relus.
 - Sources évaluées : priorités initiales `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`, complément natif `046ec049d8e29055889336e6fa86f8b0a376edd1` ; AR25/BP35/CATL `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`. Les notes F restent liées à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
 - Intégration main, campagne complète et publication : différées jusqu'au rapprochement des cinq lots, conformément à la demande.
 
 ## Prochaine action à cette tête
-1. Exploiter les reçus vérifiés de c410d7e4 : relire CGWL/CONN dans la revue principale, COLM/COMB dans les revues dédiées. Comparer les 1 278 champs séparément et inspecter les images des moments décisifs. Régler tout défaut propre constaté avant une éventuelle admission.
-2. Lire le run demandé par ce commit pour CWSE/DNOI/LOGI/M0R0 depuis L1. CWSE et LOGI sont corrigés et typés ; DNOI/M0R0 gardent leurs producteurs partagés actifs. Les candidats isolés destinés à l'intégration commune ne sont pas crédités à ce rejeu.
-3. Achever les deltas AR25/BP35 sur127b6c07 en réutilisant leurs revues874. CATL dcb et UPST046 sont terminés.
-4. Préparer MEMO/RE86/RECR/SELE puis SEQN/SK48/SNAR/SS07. Toutes les notes restent liées aux textes et preuves effectivement relus.
+
+1. Finir les revues de CGWL/COLM/COMB sur c410d7e4, puis les quatre revues de b2094b93. CONN c410 est relu : 66 actions, 198 champs, note 3,2/5 ; la correction de ses actions 42/44 attend son rejeu.
+2. Exploiter le rejeu correctif CONN demandé par ce commit depuis L1 ; comparer A42 et A44 à c410, avec leurs images, avant de réviser la note.
+3. Achever les deltas AR25/BP35 sur 127b6c07 en réutilisant les revues 874aeb06.
+4. Livrer MEMO/RE86/RECR/SELE puis SEQN/SK48/SNAR/SS07. Les candidats DNOI et M0R0 sont isolés, testés, sans raccord actif ni crédit dans la note native.
 
 Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
 
@@ -117,7 +118,7 @@ La série AR25/BP35/CATL reste liée à `874aeb063c4f63bbbe7b9abf35fe207809b4ccc
 - Le complément `69ece9b7f3bf0309eddf44dac12a13871a714ebb`, run `48469148801`, a passé le typecheck mais échoué **avant tout rejeu** sur le test R11L A2 : reconnaissance initiale relancée à tort après déplacement. Le test corrigé reprend le layout acquis en A1, comme la mémoire native. Les neuf tests R11L passent localement sur les sources exactes et les fixtures natives.
 - Le présent changement de demande relance seulement R11L, UPST, CATR avec cette correction de test. Ne pas attribuer à69ece9b7 un succès natif qu'il n'a pas produit.
 
-Prochaine action exacte : lire la nouvelle exécution prioritaire, revoir A28 Check et A38/A39 Why UPST, le lien entre cadres CATR et les images R11L/CATR ; publier la revue R11L5c. Poursuivre la revue des 700 champs d'action de la série2 (2100 champs) ; ensuite intégrer la petite série CGWL/COLM/COMB/CONN. CGWL est préparé en blobs avec cinq contre-exemples, non encore rejoué.
+Prochaine action exacte : lire la nouvelle exécution prioritaire, revoir A28 Check et A38/A39 Why UPST, le lien entre cadres CATR et les images R11L/CATR ; publier la revue R11L 5c. Poursuivre la revue des 700 champs d'action de la série2 (2100 champs) ; ensuite intégrer la petite série CGWL/COLM/COMB/CONN. CGWL est préparé en blobs avec cinq contre-exemples, non encore rejoué.
 
 
 ## Complément prioritaire vérifié et notes source 5c publiées
@@ -159,7 +160,7 @@ La demande de ce commit rejoue **uniquement AR25, BP35 et CATL**, depuis L1, un 
 
 - Gel `ef17f7a67381dd6e271e963dfa2c1ed0a900016a`, run `48474417311`, job `148906342719` : **échec avant tout rejeu**, deux champs `plural` du producteur BP35 utilisaient un booléen alors que la grammaire attend `true` ou une absence. Artefact `16367023712`, digest `sha256:859601d4408f3b54c89d6b8458e683941b01a4aa282a2556385a88edba504792`.
 - Le module corrigé conserve le texte singulier/pluriel, sans changer les17tests ; typecheck ciblé et tests réussis sur sa dernière version. La demande de ce commit relance seulement AR25/BP35/CATL après ce contrôle préalable échoué.
-- Delta R11L046 publié :97textes identiques,97jeux de faits équivalents après normalisation de session,97plateaux identiques ;90crops corrigés et7inchangés. Neuf paires réellement inspectées. Note **3,5/5 sur046**, seul axe preuves amélioré ; note3,2 sur5c conservée. Aucun verdict texte ni admission changé.
+- Delta R11L 046 publié :97textes identiques,97jeux de faits équivalents après normalisation de session,97plateaux identiques ;90crops corrigés et7inchangés. Neuf paires réellement inspectées. Note **3,5/5 sur046**, seul axe preuves amélioré ; note3,2 sur5c conservée. Aucun verdict texte ni admission changé.
 - COMB et CONN préparés et sauvegardés. COMB distingue26cartes visitées sur27 et l'unique carte restante, montre contrôle/échantillons, décrit Check et conserve l'incertitude du cycle. CONN fournit un Check pour les32placements, situe les pièces de la ligne et distingue blocage local/réponse adverse. Leurs nouveaux rejeux restent à faire ; notesF inchangées. Trois testsCONN + typecheck ciblé réussis, sept testsCOMB nouveaux plus couverture existante à exécuter en CI.
 
 Prochaine action exacte : lire le run du présent commit avant relance. Après son succès, revoir seulement les deltas AR25/BP35/CATL. Recevoir COLM puis lancer CGWL/COLM/COMB/CONN ; producteurs CGWL/COMB/CONN sont déjà sauvegardés.
@@ -168,7 +169,7 @@ Prochaine action exacte : lire le run du présent commit avant relance. Après s
 ## Arrêts JSON reproduits — source dcbcd84b
 
 - Source : `dcbcd84b121e55a51857781de9980ca40c570c91`, [run48475070372](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475070372), artefact16368360781, empreinte `sha256:b63c8446f7408f587c6aa7fcb95867ac12d1d63ccd9170cbf660dc30d15f1bc2`.
-- Le typage complet et les tests ciblés passent. CATL termine6niveaux48actions, trace et préfixes identiques à F. AR254niveaux91actions et BP354niveaux116actions : arrêt d'état retenu, pas de réussite complète attribuée.
+- Le typage complet et les tests ciblés passent. CATL termine6niveaux48actions, trace et préfixes identiques à F. AR25 4niveaux91actions et BP35 4niveaux116actions : arrêt d'état retenu, pas de réussite complète attribuée.
 - Cause AR25 : `explanationReturn: undefined` créé lors d'un retour orthogonal sans événement. Cause BP35 : `spreadingRef ??= undefined` à la reprise d'un niveau avant l'acquisition d'une propagation. Les champs absents sont désormais omis. Aucun choix, prédiction géométrique, budget ni règle de résolution n'est modifié.
 - Contre-exemples : vrai retour public AR25 A91 et frontière `retainNativeJson` ; reprise BP35 sans témoins, avec inversion seule/propagation seule et conservation des témoins existants. Échec reproduit avant,22tests AR25+R11L et18BP35 passent après. Typecheck ciblé BP35 réussi ; celui d'AR25 interrompu137 localement, typecheck complet du nouveau run requis.
 - Revue BP35 sur874 :397actions/1191comparaisons,12paires d'images, note2,9/5 ; propositions Why91,Check243,Observed0. Les corrections ultérieures ne sont pas créditées à cette note. Voir bp35-review.md et bp35-actions-review.json.gz.
@@ -185,18 +186,18 @@ Parent publié : `127b6c07d7823b3e7a0ab589dd573d70110dbf76`. Le SHA exact à rej
 - CONN : cellules de la ligne et couleurs des deux joueurs, menace bloquée distinguée des autres menaces, réponse adverse sans inventer son emplacement.3tests passent, typecheck ciblé0erreur. Les34actions de familles communes restent sous leur revue propre.
 - Compléments préparés dans ce commit pour la série suivante : CWSE neuf contre-exemples (récepteur et délai du raccord, perte temporaire, comparaison de départs à suffixe fixé, cadrage physique) ; LOGI sept contre-exemples (configuration visée distincte du premier clic, score pondéré et coût, contrôle local séparé du terminal). Typage ciblé de ces fichiers0erreur. Pas de note nouvelle avant leur rejeu et leur lecture.
 
-UPST046 :72commandes,faits et cadres avant/après identiques ;213champs textuels inchangés. A28Check«reaches»→«can reach» ; A38/A39Why«smaller»→«other» puisque les tailles sont égales. Propositions cumulées Why50/72,Check59/72,Observed14/72. La note3,0/5 reste attachée à la revue complète5c. Voir upst-delta-046-review.md/json. Registre d'admission commun inchangé.
+UPST 046 :72commandes,faits et cadres avant/après identiques ;213champs textuels inchangés. A28Check«reaches»→«can reach» ; A38/A39Why«smaller»→«other» puisque les tailles sont égales. Propositions cumulées Why50/72,Check59/72,Observed14/72. La note3,0/5 reste attachée à la revue complète5c. Voir upst-delta-046-review.md/json. Registre d'admission commun inchangé.
 
 
 ## Série2 corrigée vérifiée — 127b6c07 et dcbcd84b
 
-AR25/BP35 : [run48475960666](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475960666), source`127b6c07d7823b3e7a0ab589dd573d70110dbf76`, artefact16368601549, empreinte`sha256:5fa1c67485fa2fc7f6dcb5d8505058b00613a37ad9794746148731f7db1f49c5`. Typecheck complet et tests passent. AR25 termine8niveaux255actions ; BP359niveaux397actions. Traces globales et préfixes par niveau identiques àF, zéro récupération, zéro raison manquante, zéro certificat invalide ni preuve future/étrangère/non traçable. Registre commun inchangé, aucune admission inférée de cette réussite.
+AR25/BP35 : [run48475960666](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475960666), source`127b6c07d7823b3e7a0ab589dd573d70110dbf76`, artefact16368601549, empreinte`sha256:5fa1c67485fa2fc7f6dcb5d8505058b00613a37ad9794746148731f7db1f49c5`. Typecheck complet et tests passent. AR25 termine8niveaux255actions ; BP35 9niveaux397actions. Traces globales et préfixes par niveau identiques àF, zéro récupération, zéro raison manquante, zéro certificat invalide ni preuve future/étrangère/non traçable. Registre commun inchangé, aucune admission inférée de cette réussite.
 
 CATL : delta du reçu`dcbcd84b` relu intégralement sur A33–40 avec les huit plateaux et preuves. Les40autresWhy,48Check et48Observed, faits et images sont identiques à874. Propositions cumulées : Why32/48,Check48/48,Observed0/48 ; note3,9/5 (4/4/3/3,5/5), moments29/29. Le cas A39 conserve le quantificateur existentiel : seule la couleur rouge est séparée. Voir catl-field-delta-dcbcd84b.json et catl-review.md.
 
 Frontière commune : le relevé des106reçusF disponibles rattache field-repair àDNOI/SYME/TRIA, coupled-route àM0R0 etplusieursjeux d'autreslots, observed-actor-composition àSS07/SS06/SS08/SS09. Ces producteurs restent intacts dans ce lot. Les corrections candidates seront livrées avec leurs faits/test, explicitement non raccordées ; aucune exception par code de jeu.
 
-Prochaine action exacte : exploiter le run48476486819 surc410d7e4, puis transmettre ses reçusCGWL/CONN àla revue principale,COLM etCOMB àleurs revues dédiées. Relire en parallèle les deltas AR25/BP35 de127. Journaux conservés exclusivement dans les artefacts.
+Prochaine action exacte : exploiter le run48476486819 sur c410d7e4, puis transmettre ses reçusCGWL/CONN àla revue principale,COLM etCOMB àleurs revues dédiées. Relire en parallèle les deltas AR25/BP35 de127. Journaux conservés exclusivement dans les artefacts.
 
 
 ## Série3 vérifiée — c410d7e4
@@ -212,8 +213,27 @@ Source `c410d7e48445083be6e8b3c3903ab8e19637667c`, [run48476486819](https://gith
 
 Les quatre traces et tous leurs préfixes correspondent à F. Typecheck et tests passent. Zéro raison manquante, certificat invalide, référence future/étrangère/non traçable ni récupération. Les champs restent sous revue ; aucune admission automatique.
 
-Exemple natif CONN A66, L6a9 : hérité « The drop in column6 fills the remaining cell in a line of4pieces of the same color. » ; composé « The yellow pieces occupy row4,column6,row5,column6,androw6,column6. The drop at row3,column6 can complete the line of4yellowpieces. » Le Check nomme la cellule, les quatre pièces de la ligne et le compteur officiel. Observed ne conserve que la victoire ; il perd la ligne constatée dans l'animation et doit rester orange.
+Exemple natif CONN A66, L6a9 : hérité « The drop in column 6 fills the remaining cell in a line of4pieces of the same color. » ; composé « The yellow pieces occupy row 4,column 6,row 5,column 6,androw6,column 6. The drop at row 3,column 6 can complete the line of4yellowpieces. » Le Check nomme la cellule, les quatre pièces de la ligne et le compteur officiel. Observed ne conserve que la victoire ; il perd la ligne constatée dans l'animation et doit rester orange.
 
 Exemple natif CGWL A125, L5a61 : le dernier dépôt explique que les trois objets occupent les récepteurs après la libération de l'objet gris clair. Le Check situe le récepteur au pixel(53,29), demande le porteur vide et les trois appariements avant la fin officielle. Le détail de sécurité et son cadrage restent à relire avant de proposer le champ.
 
 La série4 demandée couvre CWSE195,DNOI59,LOGI30,M0R0210, soit24niveaux494actions attendus. Aucun changement de budget, choix ou producteur commun. Lecture préalable DNOI des59triplets F terminée : tous les Check sont absents et les raisons perdent la cellule/source ; le paquet commun doit aussi expliciter la portée réelle des interventions réutilisables.
+
+## Série 4 vérifiée — b2094b93
+
+Source `b2094b937aa7d163b4b596fdf704271511840e4f`, run `48477801292`, job `148917567623`, artefact `16369423354`, SHA-256 `a292aae87e86704cdc8255d491e22c56a3752cb9b407c46fc4428a6c907d27bf`.
+
+| Jeu | Niveaux | Actions | Coups par niveau |
+| --- | ---: | ---: | --- |
+| CWSE | 6 | 195 | 4, 5, 40, 31, 36, 79 |
+| DNOI | 6 | 59 | 3, 6, 8, 12, 18, 12 |
+| LOGI | 6 | 30 | 2, 2, 3, 9, 5, 9 |
+| M0R0 | 6 | 210 | 19, 27, 57, 11, 49, 47 |
+
+Les quatre traces complètes et tous les préfixes de niveaux correspondent à F. Zéro raison absente, choix invalide, preuve future/étrangère/introuvable et récupération. Typage complet et tests CI réussis. [Rapport source](series4-b2094b93-report.json). Aucune nouvelle admission automatique.
+
+## Frontière commune — candidats isolés DNOI et M0R0
+
+DNOI : sept tests, typage ciblé. Le seuil du producteur partagé porte sur deux antécédents indépendants de même couleur initiale, dont au moins un donnant la cible actuelle. Le candidat ne prétend pas que tous les antécédents confirment le même couple de couleurs. Voir `dnoi-common-candidate.md`.
+
+M0R0 : neuf tests, typage ciblé. Le candidat distingue une collision avec un obstacle mobile d'un maintien par une plaque, notamment A210. Aucun raccord au producteur partagé ; le patch proposé reste un document. Voir `m0r0-candidate.md`.
