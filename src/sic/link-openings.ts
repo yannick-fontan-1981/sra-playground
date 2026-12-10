@@ -6,6 +6,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { checkLinkedSupport, chooseLinkedSupport, measureLinkedSupports, type LinkedSupports } from './linked-support-route.ts';
+import { linkedOpeningChoiceRationale } from './choice-linked-opening-rationale.ts';
 
 export const linkOpeningsId = 'sic_link_openings';
 export const learnLinkOpeningsId = 'sic_test_visible_opening_controls';
@@ -1000,11 +1001,22 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
       const id = linkOpeningsId + ':' + need.id;
       const action: NativeCommand = { action_ref: choice.input, data: choice.point ? { x: choice.point[0], y: choice.point[1] } : {} };
       const exitStep = sameBounds(choice.target, scene.goal);
+      const openingChoice = choice.kind === 'place' && !scene.supports && !scene.plateLink && !scene.load && !scene.relay && !scene.flight
+        ? linkedOpeningChoiceRationale({ kind: 'placement', actor: controlled, target: choice.target,
+          command: Number(choice.input.slice(6)), point: choice.point, selectedIndex: local.selected, chosenIndex: choice.index,
+          openings: scene.endpoints.map(endpoint => ({ box: endpoint.box, button: endpoint.button,
+            ink: endpoint.color, present: placed(rows, endpoint), controlActive: endpointKey(rows, endpoint),
+            symbolPixels: region(rows, endpoint.box).flat().filter(ink => ink === endpoint.color).length })) }, evidence)
+        : choice.kind === 'walk' && exitStep && scene.supports && support
+          ? linkedOpeningChoiceRationale({ kind: 'supported_exit', actor: controlled, target: choice.target,
+            command: Number(choice.input.slice(6)), plates: scene.supports.plates, occupied: support.occupied,
+            passage: scene.supports.gate, passageOpen: support.open }, evidence)
+          : undefined;
       return {
         status: 'proposed', kind: family, local, choice, actor: controlled, needId: need.id, attempt,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: choice.target, resolutionExplanation: { why: openingReason(local, choice, exitStep, support?.carried ?? !!local.held),
-          expected: openingExpectation(scene, choice, exitStep, support?.occupied) },
+          expected: openingExpectation(scene, choice, exitStep, support?.occupied), ...(openingChoice ? { choice: openingChoice } : {}) },
           ...(witness ? { point_binding: witness } : {}) }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),

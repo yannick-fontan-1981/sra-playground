@@ -30,6 +30,15 @@ Les 119 absences sont confirmées dans les reçus natifs F. Leur correction n'es
 
 LF52 L1 A1 (référence F) : Why composé absent ; le reçu identifie un clic sur la pièce à (19,20). Le premier saut retenu passe au-dessus de (25,20) pour arriver en (31,20). La nouvelle composition doit distinguer la sélection, le saut, la pièce qui disparaît et le but d'une pièce restante. Le texte exact sera enregistré après son rendu natif ; ce paragraphe n'est pas une phrase de production ni une preuve d'exécution.
 
+## Série priorité-01 — code candidat
+
+- Point de reprise initial poussé : `f171bf61adfea3538b3191cc276364e025409bc5`.
+- PRTL : certificat limité au placement initial et à la marche finale avec plaques chargées. Le contrôle actif et l'absence de pixels du symbole sont vérifiés dans l'observation courante.
+- LF52 : certificat de sélection/saut et route complète vers une pièce restante ; repères visuels départ/pièce traversée/arrivée.
+- KA59 : le détour attesté explique les positions de départ/arrivée et sépare le contre-factuel. Les onze absences L7 restent ouvertes jusqu'à lecture de la proposition native.
+- Les textes composés et les tests sont préparés ; aucune exécution ni admission blanche n'est encore attestée.
+- PRTL A7 : les producteurs de `main` possèdent déjà la stabilité des autres pièces ; vérifier les données `preview.peers` du nouveau reçu avant de proposer une correction commune.
+
 ## Sauvegarde et prochaine action exacte
 
 Ce point de reprise et `baseline.json` sont sauvegardés sur la branche dédiée. Appliquer les corrections limitées aux producteurs de PRTL/LF52, avec leurs contre-exemples ciblés. Préparer un contrôle GitHub Actions propre à cette branche : jeux en série, départ L1, un worker, références d'origine explicites. Pour KA59, conserver les propositions et observations des A219–230 et A287–290 pour comprendre les onze lacunes. Comparer les parcours aux reçus F avant toute revue de couleur ou note.
