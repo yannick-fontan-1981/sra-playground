@@ -68,6 +68,7 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
     const ruleCount = facts.feedbackRuleCount;
     // Before any marks, the solver compares trials under one feedback
     // convention. Once marks exist it keeps each compatible convention.
+    let combined = false;
     if (!facts.prefix.length && !facts.continuedPlan && Array.isArray(facts.feedbackRows)
       && ruleCount !== undefined && Number.isSafeInteger(ruleCount) && ruleCount > 0 && evidence.length) {
       if (!facts.feedbackRows.length && ruleCount === 1) {
@@ -77,9 +78,18 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
         row && typeof row.ref === 'string' && evidence.includes(row.ref) && Array.isArray(row.marks) && row.marks.length === facts.slots)) {
         clauses.push(action('fit', { subject: count('rule', ruleCount, undefined, 'possible'),
           object: noun('mark', { modifier: 'observed', plural: true }) }));
+        // The finite solver keeps each code once if at least one compatible
+        // rule explains its marks. Its count is the size of this union.
+        if (ruleCount > 1 && facts.candidates! > 1) {
+          clauses.push(relate('so', action('combine', { subject: noun('model'),
+            object: noun('answer', { modifier: 'possible', plural: true }),
+            destination: { preposition: 'from', term: noun('rule', { article: 'each' }) } }),
+            action('remain', { subject: count('answer', facts.candidates!, undefined, 'distinct') }), 'comma'));
+          combined = true;
+        }
       }
     }
-    clauses.push(Array.isArray(facts.feedbackRows) && facts.feedbackRows.length === 0
+    if (!combined) clauses.push(Array.isArray(facts.feedbackRows) && facts.feedbackRows.length === 0
       ? action('remain', { subject: count('answer', facts.candidates!, undefined, 'possible') })
       : action('fit', { subject: count('answer', facts.candidates!), object: noun('feedback', { modifier: 'observed' }) }));
     clauses.push(action('fill', { subject: tile, object: slot, tense: 'should', purpose: action(unique ? 'match' : 'continue', { object: trial }) }));

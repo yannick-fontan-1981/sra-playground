@@ -236,8 +236,11 @@ function explainCargoChoice(local: Memory, move: Move, index: number, evidence: 
   const nextIndex = local.steps.findIndex((step, i) => i > index && step.intent !== 'move');
   const next = local.steps[nextIndex];
   const subject = move.subject >= 0 ? move.subject : next?.subject ?? -1;
-  const placement = subject >= 0 ? local.steps.find((step, i) => i >= index && step.intent === 'drop' && step.subject === subject)?.next.cargo[subject] : undefined;
+  const releaseIndex = subject >= 0 ? local.steps.findIndex((step, i) => i >= index && step.intent === 'drop' && step.subject === subject) : -1;
+  const release = local.steps[releaseIndex], placement = release?.next.cargo[subject];
   const rotated = move.intent === 'turn' ? move.next.cargo[move.subject] : undefined;
+  const remainingTurns = rotated && rotated.length > 1 && next?.intent === 'turn' && release
+    ? local.steps.slice(index + 1, releaseIndex).filter(step => step.intent !== 'move') : [];
   const known = move.intent === 'move' ? local.moves : local.interactions.includes(move.intent);
   const approach = nextIndex > index ? nextIndex - index : null;
   const stance = next ? local.steps[nextIndex - 1]!.next.actor : undefined;
@@ -250,6 +253,8 @@ function explainCargoChoice(local: Memory, move: Move, index: number, evidence: 
     known, at, next: move.next,
     ...(index === 0 && local.recentSplit && local.recentSplit.afterRef === evidence[0]
       ? { recentSplit: local.recentSplit } : {}),
+    ...(release && remainingTurns.length && remainingTurns.every(step => step.intent === 'turn' && step.subject === subject)
+      ? { turnPath: { releaseActor: release.next.actor, pivots: remainingTurns.map(step => step.next.actor) } } : {}),
     ...(next ? { nextInteraction: { intent: next.intent, subject: next.subject, actor: next.next.actor, cargo: next.next.cargo } } : {}),
     approach, placement, ...(comparison ? { approachComparison: comparison } : {}),
     ...(firstDelivery && remainingGroups ? { deliveryOrder: { firstPlacement: firstDelivery.next.cargo[firstDelivery.subject]!, remainingGroups } } : {}),

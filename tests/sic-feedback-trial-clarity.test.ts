@@ -146,9 +146,12 @@ test('the opening estimate uses one rule and the first marks admit several rules
     if (sequence === 70) {
       assert.match(why, /model uses 1 rule for the positional marks.*7776 possible answers.*at most 155.*among 52 compared trials/);
     } else {
-      assert.match(why, /4 possible rules fit the observed marks.*104 answers fit the observed feedback/);
+      assert.match(why, /4 possible rules fit the observed marks.*model combines the possible answers from each rule, so 104 distinct answers remain/);
       const missing = feedbackChoiceRationale(raw.facts as any, raw.evidence.filter((ref: string) => ref !== before.observation_ref))!;
-      assert.doesNotMatch(renderSentence(missing.clause), /rules fit/);
+      assert.doesNotMatch(renderSentence(missing.clause), /rules fit|combines|distinct answers/);
+      assert.match(renderSentence(missing.clause), /104 answers fit the observed feedback/);
+      const oneRule = feedbackChoiceRationale({ ...raw.facts, feedbackRuleCount: 1 } as any, raw.evidence)!;
+      assert.doesNotMatch(renderSentence(oneRule.clause), /combines|distinct answers/);
     }
     const noCount = { ...raw.facts }; delete noCount.feedbackRuleCount;
     assert.doesNotMatch(renderSentence(feedbackChoiceRationale(noCount as any, raw.evidence)!.clause), /rule/);

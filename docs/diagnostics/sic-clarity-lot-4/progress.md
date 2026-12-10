@@ -8,7 +8,7 @@ Source vérifiée `10fd60d6b8b65ddd8c83035bea7b7991acaba6b0`. [Série 09](series
 
 [Revue MIND 08](series-08/MIND-full-16bdfeec.md) sur 93/93, 4,1/5 et 91/93/0 champs candidats. [Reçu 08](series-08/README.md) et matrices historiques HANO, HPDL sous série 09. L'index du palier précédent n'est pas encore consolidé.
 
-**Prochaine action** — expliquer les deux rotations supplémentaires en GABA A281 et A319, l'union des réponses sous plusieurs règles en MIND A13 et A37, et le contact de la pièce suivante sur les supports temporaires de HANO. Relire les trois rejeux L1 sur la source de série 10.
+**Série 10 soumise** — expliquer les deux rotations supplémentaires en GABA A281 et A319, l'union des réponses sous plusieurs règles en MIND A13 et A37, et le contact de la pièce suivante sur les supports temporaires de HANO. **Prochaine action** — relire les trois rejeux L1 sur la source de série 10.
  
 ## État historique du palier précédent
 

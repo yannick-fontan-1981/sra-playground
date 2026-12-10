@@ -129,3 +129,52 @@ test('A51 clears the top of a still occupied target for the immediate incoming p
   assert.doesNotMatch(explain({ expected: [[11, 7], [15], [13]] }), /to receive|frees/);
   assert.doesNotMatch(explain({ route: [] }), /to receive|frees/);
 });
+
+test('the retained route distinguishes the next receiver from a later one and a permanent base', () => {
+  // Pre-selection configurations from HANO 10fd60d6. Rebuild the witness using
+  // the actual bounds, without supplying a later command or public result.
+  const example = (configuration: number[][], depthBound: number, memberInk: number, y = 49) => {
+    const traversalOrders = [[0, 1, 2]];
+    const result = materializeOrderedSupportTransferWitnesses({ configuration: { support_extents: configuration },
+      endpoint_support_index: 2, traversal_orders: traversalOrders,
+      maximum_state_expansions: 65536, maximum_transfer_depth: depthBound });
+    const route = result.witnesses[0]!.steps;
+    const { source_support_index: source, destination_support_index: destination, extent } = route[0]!;
+    const expected = configuration.map(stack => [...stack]);
+    expected[destination]!.push(expected[source]!.pop()!);
+    const facts: SupportChoiceFacts = { selection: true, source, destination, target: 2, extent, memberInk,
+      receiving: configuration[destination]!.at(-1) ?? null, nextExposed: null, configuration, expected, route,
+      traversalOrders, traversalOrder: 0, stateBound: 65536, depthBound, known: true, supportPoints: [[13, y], [31, y], [49, y]] };
+    return { facts, route, read(changes: Partial<SupportChoiceFacts> = {}) {
+      const raw = supportChoiceRationale({ ...facts, ...changes }, ['pre-command']);
+      return { why: renderSentence(raw.clause, row(39).palette), check: renderSentence(raw.expected!, row(39).palette) };
+    } };
+  };
+  const a19 = example([[15, 11], [], [7]], 39, 11, 50);
+  const a33 = example([[19, 15, 11], [7], []], 39, 11);
+  const a37 = example([[19, 15], [], [11, 7]], 37, 12);
+  const a41 = example([[19, 7], [15], [11]], 35, 11);
+  const a49 = example([[], [15, 11], [19, 7]], 31, 11);
+  for (const entry of [a19, a33, a41, a49]) {
+    for (const selection of [true, false]) {
+      const text = entry.read({ selection });
+      assert.match(text.why, /temporary placement enables the next transfer.*7 pixels.*onto the yellow piece/);
+      // The extra reason comes from the plan. This command still has only its own Check.
+      const withoutDeparture = entry.read({ selection, route: entry.route.slice(0, 2) });
+      assert.doesNotMatch(withoutDeparture.why, /temporary/);
+      assert.equal(text.check, withoutDeparture.check);
+    }
+  }
+  assert.match(a19.read().why, /from the rightmost support onto/);
+  assert.match(a33.read().why, /from the central support onto/);
+  assert.match(a41.read().why, /from the leftmost support onto/);
+  assert.match(a49.read().why, /from the rightmost support onto/);
+  assert.match(a37.read().why, /enables a later transfer.*11 pixels from the rightmost support onto the orange piece/);
+  assert.doesNotMatch(a37.read().why, /enables the next transfer/);
+  // At A37 the yellow piece is still covered. Removing the intervening
+  // green transfer makes an apparent immediate arrival invalid.
+  assert.doesNotMatch(a37.read({ route: [a37.route[0], ...a37.route.slice(2)] }).why, /temporary/);
+  assert.doesNotMatch(a37.read({ route: [a37.route[0], null, ...a37.route.slice(2)] }).why, /temporary/);
+  assert.doesNotMatch(a49.read({ expected: [[13], [15], [19, 7]] }).why, /temporary/);
+  assert.doesNotMatch(example([[11], [7], []], 39, 11, 51).read().why, /temporary/);
+});

@@ -111,7 +111,7 @@ test('only a fresh, evidenced split of the held group explains the revised plan'
     assert.ok(bound);
     return renderSentence(bound.clause);
   };
-  assert.match(why(f), /Action 8 showed that 1 of 3 tiles changed color, so SIC revised the plan.*18 commands among the compared routes/);
+  assert.match(why(f), /Action 8 showed that 1 of 3 tiles changed color, so SIC revised the plan.*complete route of 18 commands uses the fewest commands among the compared routes/);
   assert.doesNotMatch(why(f, [after]), /revised/);
   assert.doesNotMatch(why(f, [before, after]), /revised/);
   assert.doesNotMatch(why({ ...f, index: 1 }), /revised|compared routes/);
@@ -119,5 +119,26 @@ test('only a fresh, evidenced split of the held group explains the revised plan'
   for (const patch of [{ subject: 1 }, { beforeRef: after }, { changed: [[8,2]] as [number,number][] },
     { resting: [[8,1],[8,3]] as [number,number][] }, { resting: [[1,3]] as [number,number][] }]) {
     assert.doesNotMatch(why({ ...f, recentSplit: { ...f.recentSplit, ...patch } }), /revised/);
+  }
+});
+
+test('a matching footprint can still be on the opposite side of the actor at release', () => {
+  const f: CargoChoiceFacts = { ...rotation(),
+    at: { actor: [6,4], held: 0, delivered: 0, cargo: [[[6,3],[6,2],[6,1]]] },
+    next: { actor: [6,4], held: 0, delivered: 0, cargo: [[[7,4],[8,4],[9,4]]] },
+    pivot: ['6,4','6,2'], fitsAfterTurn: true, placement: [[3,3],[2,3],[1,3]],
+    destinations: [['3,3','2,3','1,3']], nextInteraction: { intent: 'turn', subject: 0,
+      actor: [6,2], cargo: [[[6,3],[6,4],[6,5]]] }, turnPath: { releaseActor: [4,3], pivots: [[6,2],[6,2]] } };
+  assert.match(explain(f), /projected orientation matches.*directly to the right.*but the planned release requires.*directly to the left of the controlled piece at row 4, column 5.*2 additional rotations at row 3, column 7/);
+  for (const change of [
+    (g: CargoChoiceFacts) => { g.turnPath!.releaseActor = [0,3]; },
+    (g: CargoChoiceFacts) => { g.turnPath!.pivots.pop(); },
+    (g: CargoChoiceFacts) => { g.turnPath!.pivots[1] = [0,0]; },
+    (g: CargoChoiceFacts) => { g.nextInteraction!.cargo[0]![1] = [7,4]; },
+    (g: CargoChoiceFacts) => { g.destinations[0]!.pop(); },
+    (g: CargoChoiceFacts) => { delete g.turnPath; },
+  ]) {
+    const changed = structuredClone(f); change(changed);
+    assert.doesNotMatch(explain(changed), /additional rotations|directly to the left/);
   }
 });

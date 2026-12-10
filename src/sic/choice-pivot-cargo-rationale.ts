@@ -15,6 +15,7 @@ export interface CargoChoiceFacts {
   approachComparison?: { plannedMoves: number; stance: NativePoint; shortestAlternative: number | null; otherInputs: string[] };
   deliveryOrder?: { firstPlacement: NativePoint[]; remainingGroups: number };
   recentSplit?: { subject: number; changed: NativePoint[]; resting: NativePoint[]; beforeRef: string; afterRef: string };
+  turnPath?: { releaseActor: NativePoint; pivots: NativePoint[] };
 }
 const cells = (points: readonly NativePoint[]) => termList(...points.map(cell));
 const receivers = (points?: readonly NativePoint[]) => noun('cell', { modifier: 'receiving', ...(points?.length === 1 ? {} : { plural: true as const }),
@@ -66,6 +67,36 @@ const plannedDestination = (placement: NativePoint[]): Clause => action('be', {
   subject: noun('destination', { modifier: 'planned', ...(placement.length > 1 ? { plural: true as const } : {}) }),
   object: receivers(placement) });
 
+// A straight line can have the right footprint yet extend from the wrong
+// side of the actor. Compare the actual planned poses, not the bounding boxes.
+function oppositeSide(f: CargoChoiceFacts, subject: number): Clause[] | undefined {
+  const path = f.turnPath, next = f.nextInteraction, target = f.placement, pivot = f.at.actor;
+  const projected = f.next.cargo[subject];
+  if (!path || !target || !projected || projected.length < 2 || projected.length !== target.length
+    || !f.fitsAfterTurn || !f.turningCell || !samePoint(pivot, f.next.actor) || f.next.held !== subject
+    || next?.intent !== 'turn' || next.subject !== subject || path.pivots.length !== 2
+    || !path.pivots.every(p => samePoint(p, next.actor) && f.pivot.includes(p.join(',')))
+    || !target.every(p => f.destinations[subject]?.includes(p.join(',')))) return;
+  const [x, y] = path.releaseActor;
+  const adjacent = projected.find(([a, b]) => Math.abs(a - pivot[0]) + Math.abs(b - pivot[1]) === 1);
+  if (!adjacent) return;
+  const dx = adjacent[0] - pivot[0], dy = adjacent[1] - pivot[1];
+  for (let n = 1; n <= projected.length; n++) {
+    if (!projected.some(p => samePoint(p, [pivot[0] + n * dx, pivot[1] + n * dy]))
+      || !target.some(p => samePoint(p, [x - n * dx, y - n * dy]))
+      || !next.cargo[subject]?.some(p => samePoint(p, [next.actor[0] - n * dy, next.actor[1] + n * dx]))) return;
+  }
+  return [action('match', { subject: noun('orientation', { modifier: 'projected' }), object: receivers(target) }),
+    relate('but',
+    action('occupy', { subject: noun('group'), tense: 'would', object: noun('cell', { plural: true,
+      relativeTo: { dx, dy, unit: 'cell', anchor: noun('piece', { modifier: 'controlled' }) } }) }),
+    action('require', { subject: noun('release', { modifier: 'planned' }), object: noun('cell', { modifier: 'receiving',
+      plural: true, relativeTo: { dx: -dx, dy: -dy, unit: 'cell',
+        anchor: noun('piece', { modifier: 'controlled', location: cell(path.releaseActor) }) } }) }), 'comma'),
+    action('require', { subject: noun('plan'), object: count('rotation', path.pivots.length, undefined, 'additional'),
+      location: cell(next.actor) })];
+}
+
 export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly string[]) {
   const subject = facts.subject >= 0 ? facts.subject : facts.at.held;
   const group = subject >= 0 ? facts.at.cargo[subject]! : [];
@@ -107,7 +138,10 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
     } else {
       clauses.push(action('move', { subject: noun('rotation', { modifier: 'clockwise' }), object: tiles, tense: 'should',
         purpose: action('occupy', { object: noun('cell', { modifier: 'free', plural: true, location: cells(facts.next.cargo[subject]!) }) }) }));
-      if (facts.fitsAfterTurn) {
+      const reversal = oppositeSide(facts, subject);
+      if (reversal) {
+        clauses.push(...reversal);
+      } else if (facts.fitsAfterTurn) {
         clauses.push(relate('but',
           action('match', { subject: noun('orientation', { modifier: 'current' }),
             object: noun('layout', { modifier: 'required' }), negative: true }),
@@ -118,7 +152,7 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
           object: noun('route', { modifier: 'compatible' }) }));
         if (facts.placement?.length) clauses.push(plannedDestination(facts.placement));
       }
-      if (next?.intent === 'turn' && next.subject === subject) {
+      if (!reversal && next?.intent === 'turn' && next.subject === subject) {
         clauses.push(action('require', { subject: noun('plan'),
           object: noun('rotation', { article: 'a', modifier: 'later', location: cell(next.actor) }) }));
         if (!facts.fitsAfterTurn && facts.placement?.length) clauses.push(plannedDestination(facts.placement));
@@ -188,7 +222,8 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
         destination: { preposition: 'before', term: noun('sequence', { modifier: 'longer', plural: true }) } }),
       action('rank', { subject: noun('route', { modifier: 'complete', of: count('command', facts.plan.length) }), state: 'first',
         destination: { preposition: 'among', term: noun('sequence', { modifier: 'compared', plural: true }) } }));
-    else clauses.push(action('require', { subject: noun('route', { modifier: 'shortest' }), object: count('command', facts.plan.length),
+    else clauses.push(action('use', { subject: noun('route', { modifier: 'complete', of: count('command', facts.plan.length) }),
+      object: noun('command', { modifier: 'fewest', plural: true }),
       destination: { preposition: 'among', term: noun('route', { modifier: 'compared', plural: true }) } }));
     if (facts.deliveryOrder) clauses.push(action('preserve', {
       subject: facts.intent === 'attach' && facts.placement?.length === facts.deliveryOrder.firstPlacement.length

@@ -34,6 +34,32 @@ function isStep(value: unknown): value is Step {
 }
 const width = (extent: number) => noun('width', { article: 'a', of: count('pixel', extent) });
 
+// Inspect only the chosen route, starting at the projected end of this transfer.
+// A temporary base must both receive a smaller piece directly and leave again.
+// Checking each retained step prevents attributing an arrival through a stale
+// source or an intervening layer. No candidate search or executed return here.
+function temporaryUse(facts: SupportChoiceFacts) {
+  const first = facts.route[0];
+  if (!isStep(first) || first.source_support_index !== facts.source
+    || first.destination_support_index !== facts.destination || first.extent !== facts.extent
+    || facts.expected[facts.destination]?.at(-1) !== facts.extent) return null;
+  const stacks = facts.expected.map(stack => [...stack]);
+  let arrival: { step: Step; immediate: boolean } | null = null;
+  for (let i = 1; i < facts.route.length; i++) {
+    const step = facts.route[i];
+    if (!isStep(step)) return null;
+    const source = stacks[step.source_support_index], receiver = stacks[step.destination_support_index];
+    if (!source || !receiver || source === receiver || source.at(-1) !== step.extent
+      || (receiver.at(-1) ?? Infinity) <= step.extent) return null;
+    if (step.source_support_index === facts.destination && step.extent === facts.extent) return { arrival };
+    if (!arrival && step.destination_support_index === facts.destination && receiver.at(-1) === facts.extent)
+      arrival = { step, immediate: i === 1 };
+    source.pop();
+    receiver.push(step.extent);
+  }
+  return null;
+}
+
 export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: readonly string[]) {
   const source = support(facts, facts.source), destination = support(facts, facts.destination);
   const from = support(facts, facts.source, false), to = support(facts, facts.destination, false);
@@ -60,10 +86,16 @@ export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: read
     compatible, transfer,
   ];
 
-  // A move onto the target can be temporary. Attribute that only to a retained
-  // later move of the same unique width from that support, never to a replay.
-  if (facts.destination === facts.target && facts.route.slice(1).some(step =>
-    isStep(step) && step.extent === facts.extent && step.source_support_index === facts.destination)) {
+  const temporary = temporaryUse(facts);
+  if (temporary?.arrival) {
+    const { step, immediate } = temporary.arrival;
+    clauses.push(action('enable', { subject: noun('placement', { article: 'this', modifier: 'temporary' }),
+      object: noun('transfer', { article: immediate ? 'the' : 'a', modifier: immediate ? 'next' : 'later',
+        of: noun('piece', { with: width(step.extent) }) }),
+      origin: support(facts, step.source_support_index, false),
+      destination: { preposition: 'onto', term: facts.memberInk === undefined
+        ? noun('piece', { with: width(facts.extent) }) : noun('piece', { ink: facts.memberInk }) } }));
+  } else if (temporary && facts.destination === facts.target) {
     clauses.push(action('be', { subject: noun('placement', { article: 'this' }),
       object: noun('step', { article: 'a', modifier: 'temporary' }) }));
   }
