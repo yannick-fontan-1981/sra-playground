@@ -1,0 +1,401 @@
+{
+  "schema": "sic.priority-editorial-comparisons.v1",
+  "candidate": "G",
+  "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "scope": "Exact retained SPOR G fields at requested actions23,31,48. Display statuses are isolated projection expectations; viewer verification is separate.",
+  "examples": [
+    {
+      "id": "SPOR:2:23:reason",
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "channel": "reason",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "legacyText": "SIC tries the marked control in the chamber at row 49, column 39 to see whether it changes the chamber or makes material available farther along.",
+      "composedText": "The selected compartment at pixel (39, 49) has a white mark but the selected compartment contains no material pixels. SIC uses the control at pixel (40, 53) to check whether it changes the selected compartment or material appears in a neighboring compartment.",
+      "recommendedVerdict": "accept",
+      "expectedDisplayStatus": "prewritten",
+      "explanation": "Accord local, mais orange conservé : la même garde recouvre Why24 refusé.",
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 9352177,
+          "bytes": 589928,
+          "sha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 8917056,
+          "bytes": 481593,
+          "sha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 9398649,
+          "bytes": 89879,
+          "sha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:b5b4fc5500bdb452",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:a19e26ff84d813fe"
+      ]
+    },
+    {
+      "id": "SPOR:2:23:expectation",
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "channel": "expectation",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "legacyText": "Compare the material and marking of the chamber at row 49, column 39 before and after this command, and look for a response in the neighboring chambers.",
+      "composedText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the control at pixel (40, 53) changes. Check whether the empty region at pixel (35, 55) changes. Check whether the empty region at pixel (44, 45) changes.",
+      "recommendedVerdict": "hold",
+      "expectedDisplayStatus": "prewritten",
+      "explanation": "Orange conservé : les régions vides restent surtout désignées par leurs coordonnées.",
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 9352177,
+          "bytes": 589928,
+          "sha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 8917056,
+          "bytes": 481593,
+          "sha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 9398649,
+          "bytes": 89879,
+          "sha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:b5b4fc5500bdb452",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:a19e26ff84d813fe"
+      ]
+    },
+    {
+      "id": "SPOR:2:23:result",
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "channel": "result",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "legacyText": "The compartment still holds 0 visible material pixels. The measured amount of each color stayed the same. Transfer to another compartment remains unverified in this return.",
+      "composedText": "The selected compartment at pixel (39, 49) stayed empty. Its white mark stayed visible. The black patch of the selected compartment at pixel (40, 53) changed to white over 4 pixels. This return did not confirm a transfer to a different compartment. The level did not advance.",
+      "recommendedVerdict": "accept",
+      "expectedDisplayStatus": "composed_qualified",
+      "explanation": "Blanc attendu : le changement de la petite tache est localisé sans inventer de transfert.",
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 9352177,
+          "bytes": 589928,
+          "sha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 8917056,
+          "bytes": 481593,
+          "sha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 9398649,
+          "bytes": 89879,
+          "sha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:b5b4fc5500bdb452",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:a19e26ff84d813fe"
+      ]
+    },
+    {
+      "id": "SPOR:3:31:reason",
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "channel": "reason",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "legacyText": "In the earlier winning animation, the outlet at row 21, column 60 emptied after a click on the separate control at row 24, column 51. SIC tests whether the control for the chamber at row 22, column 55 can send its 2 gray pixels toward the outlet at row 21, column 60. SIC also considered the chamber at row 49, column 8. Both controls have the same priority. SIC uses the one farther along the axis toward the outlet at row 21, column 60 first.",
+      "composedText": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21).",
+      "recommendedVerdict": "accept",
+      "expectedDisplayStatus": "composed_qualified",
+      "explanation": "Blanc attendu : la matière grise et la position plus avancée que le concurrent donnent le motif du choix.",
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 14789309,
+          "bytes": 765074,
+          "sha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14229383,
+          "bytes": 646051,
+          "sha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14875434,
+          "bytes": 105664,
+          "sha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:3a932be20abc9581",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:475f306d2ff2fb4f"
+      ]
+    },
+    {
+      "id": "SPOR:3:31:expectation",
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "channel": "expectation",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "legacyText": "Compare the contents of the chamber at row 22, column 55 and the outlet at row 21, column 60 before the click and in the settled image.",
+      "composedText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn.",
+      "recommendedVerdict": "accept",
+      "expectedDisplayStatus": "composed_qualified",
+      "explanation": "Blanc attendu : vérifier séparément matière/marque du compartiment et matière de la sortie.",
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 14789309,
+          "bytes": 765074,
+          "sha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14229383,
+          "bytes": 646051,
+          "sha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14875434,
+          "bytes": 105664,
+          "sha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:3a932be20abc9581",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:475f306d2ff2fb4f"
+      ]
+    },
+    {
+      "id": "SPOR:3:31:result",
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "channel": "result",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "legacyText": "The compartment held 2 visible gray pixels before the command and 0 after it. The outlet at row 21, column 60 held 0 visible green pixels before the command and 30 after it.",
+      "composedText": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance.",
+      "recommendedVerdict": "accept",
+      "expectedDisplayStatus": "composed_qualified",
+      "explanation": "Blanc attendu : la différence de matière explique pourquoi le transfert reste non confirmé.",
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 14789309,
+          "bytes": 765074,
+          "sha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14229383,
+          "bytes": 646051,
+          "sha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14875434,
+          "bytes": 105664,
+          "sha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:3a932be20abc9581",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:475f306d2ff2fb4f"
+      ]
+    },
+    {
+      "id": "SPOR:4:48:reason",
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "channel": "reason",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "legacyText": "In the earlier winning animation, the outlet at row 21, column 60 emptied after a click on the separate control at row 24, column 51. SIC tests whether the control for the chamber at row 22, column 55 can send its 2 gray pixels toward the outlet at row 21, column 60. SIC also considered the chamber at row 49, column 8. Both controls have the same priority. SIC uses the one farther along the axis toward the outlet at row 21, column 60 first.",
+      "composedText": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21).",
+      "recommendedVerdict": "accept",
+      "expectedDisplayStatus": "composed_qualified",
+      "explanation": "Blanc attendu : même texte que31, mais faits et reçu propres au niveau4.",
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 26735469,
+          "bytes": 744140,
+          "sha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 25871827,
+          "bytes": 638755,
+          "sha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 26510582,
+          "bytes": 93141,
+          "sha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:c41f1d47935da97c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:02d92b1747e8c9d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54beb3d7559a8d9f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+      ]
+    },
+    {
+      "id": "SPOR:4:48:expectation",
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "channel": "expectation",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "legacyText": "Compare the contents of the chamber at row 22, column 55 and the outlet at row 21, column 60 before the click and in the settled image.",
+      "composedText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn.",
+      "recommendedVerdict": "accept",
+      "expectedDisplayStatus": "composed_qualified",
+      "explanation": "Blanc attendu : vérification propre à cette action, indépendante de celle du niveau3.",
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 26735469,
+          "bytes": 744140,
+          "sha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 25871827,
+          "bytes": 638755,
+          "sha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 26510582,
+          "bytes": 93141,
+          "sha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:c41f1d47935da97c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:02d92b1747e8c9d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54beb3d7559a8d9f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+      ]
+    },
+    {
+      "id": "SPOR:4:48:result",
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "channel": "result",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "legacyText": "The compartment held 2 visible gray pixels before the command and 0 after it. The outlet at row 21, column 60 held 0 visible green pixels before the command and 30 after it.",
+      "composedText": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance.",
+      "recommendedVerdict": "accept",
+      "expectedDisplayStatus": "composed_qualified",
+      "explanation": "Blanc attendu : les deux observations coïncident dans le tour sans prouver une identité de matière.",
+      "locations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 26735469,
+          "bytes": 744140,
+          "sha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 25871827,
+          "bytes": 638755,
+          "sha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 26510582,
+          "bytes": 93141,
+          "sha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:c41f1d47935da97c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:02d92b1747e8c9d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54beb3d7559a8d9f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+      ]
+    }
+  ]
+}

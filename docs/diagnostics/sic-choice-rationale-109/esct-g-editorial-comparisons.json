@@ -26026,15 +26026,18 @@
       "legacyText": "A small mark at row 30, column 24 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "d8bb1ff54e7757e1d7fc97817d1798918733e760a70a7b63eb7b8b9e598bbb0c",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:96087dcf0ae2d7c4",
@@ -26048,23 +26051,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -26079,6 +26082,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -26090,11 +26097,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 87,
@@ -26331,15 +26346,18 @@
       "legacyText": "A small mark at row 30, column 28 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "30125315e3a91ddafbf0722d0025572c93cd79dd92cb4e427acfd59665083ad3",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:88:frame:4936a22aa71f4158",
@@ -26353,23 +26371,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -26384,6 +26402,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -26395,11 +26417,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 88,
@@ -26636,15 +26666,18 @@
       "legacyText": "A small mark at row 34, column 28 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "59bc5a91ee6171403af3c6c3ba382b1723f2a544a195e67d6bf60cb0d3637f18",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:89:frame:5a56f0f3bddb5f65",
@@ -26658,23 +26691,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -26689,6 +26722,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -26700,11 +26737,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 89,
@@ -26941,15 +26986,18 @@
       "legacyText": "A small mark at row 38, column 28 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "c625c7faa969e20267e0d3b692b6693d3a0e55821b2dece1c38d611006a539fc",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:90:frame:cc78bc7c12bc198a",
@@ -26963,23 +27011,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -26994,6 +27042,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -27005,11 +27057,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 90,
@@ -27246,15 +27306,18 @@
       "legacyText": "A small mark at row 38, column 24 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "9626177e4d3bfc9f551e27a7b69a65f5914ca654b672773d8221ec2e7afc1c9a",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:91:frame:7407f5f32acb1888",
@@ -27268,23 +27331,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -27299,6 +27362,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -27310,11 +27377,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 91,
@@ -27551,15 +27626,18 @@
       "legacyText": "A small mark at row 38, column 20 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "2c33b5f54502e9a92a3f940196cbb42d44ebb1e34e5108b92b4bd2ba4ea40750",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:92:frame:a8bf69c6eb5285e6",
@@ -27573,23 +27651,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -27604,6 +27682,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -27615,11 +27697,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 92,
@@ -27856,15 +27946,18 @@
       "legacyText": "A small mark at row 38, column 16 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "c02b9ef4e121cd42edd74c0ff8c441875bd07772c1d8fa9657d6614d29620e86",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:93:frame:3f84f78bd91f83ff",
@@ -27878,23 +27971,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -27909,6 +28002,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -27920,11 +28017,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 93,
@@ -30293,15 +30398,18 @@
       "legacyText": "A small mark at row 14, column 20 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "c390b8fa03ca502fdcc80416ae03b134ecbc5b7406b93acde47e6c98e86e964f",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:101:frame:cf4ec30dfc399f88",
@@ -30315,23 +30423,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -30346,6 +30454,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -30357,11 +30469,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 101,
@@ -30598,15 +30718,18 @@
       "legacyText": "A small mark at row 14, column 24 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "c720ef931bc181b888c67f48273ef265b908388fa88d7541dc181ebf6c03f9fb",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:102:frame:61abbe763cc29f56",
@@ -30620,23 +30743,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -30651,6 +30774,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -30662,11 +30789,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 102,
@@ -30903,15 +31038,18 @@
       "legacyText": "A small mark at row 14, column 28 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "2ecb9d620acb3021187ff2878f26566414fbb23740b547500be74976b784aa65",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:103:frame:fa82bdd17fffb844",
@@ -30925,23 +31063,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -30956,6 +31094,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -30967,11 +31109,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 103,
@@ -31208,15 +31358,18 @@
       "legacyText": "A small mark at row 14, column 32 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "3f75e51cb288784dc077fb632d23f71b5ebe775c982ad0a8b16065ae6882106a",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:104:frame:21891fc1c8ddbe41",
@@ -31230,23 +31383,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -31261,6 +31414,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -31272,11 +31429,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 104,
@@ -31513,15 +31678,18 @@
       "legacyText": "A small mark at row 14, column 36 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "f9e25153c7f5e59bdc04a556b652acb6aea26fa67888e454a9a1d72e931bad16",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:105:frame:28d31319305619dc",
@@ -31535,23 +31703,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -31566,6 +31734,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -31577,11 +31749,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 105,
@@ -31818,15 +31998,18 @@
       "legacyText": "A small mark at row 14, column 40 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "fa85d116fdddb55504056b1a52c7ca4825a3029117884c0a017b95d9a1dfcaa9",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:106:frame:46c7ee65e951dd2a",
@@ -31840,23 +32023,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -31871,6 +32054,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -31882,11 +32069,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 106,
@@ -32123,15 +32318,18 @@
       "legacyText": "A small mark at row 14, column 36 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "8eecae4e828bb7fb3c497d433efe3a4d3a13ebc7f2e376c43030ef79fd446648",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:107:frame:37e18046de14b98f",
@@ -32145,23 +32343,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -32176,6 +32374,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -32187,11 +32389,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 107,
@@ -32428,15 +32638,18 @@
       "legacyText": "A small mark at row 14, column 32 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "31e3f9939d333816add42ad7497541d23ad464a98021229e0b77e64bf3227edf",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:108:frame:423d42837b36110a",
@@ -32450,23 +32663,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -32481,6 +32694,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -32492,11 +32709,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 108,
@@ -32733,15 +32958,18 @@
       "legacyText": "A small mark at row 18, column 32 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "de5c9fd4c643960a67c0d92dccce64776cef57b4efb261c8b42c05901565faf4",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:961a185a7ab46357",
@@ -32755,23 +32983,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -32786,6 +33014,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -32797,11 +33029,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 109,
@@ -33038,15 +33278,18 @@
       "legacyText": "A small mark at row 22, column 32 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "7bc86f331c7c9d379961d07ac67419311156fe0cbc9d2b9ba7067a051a3c72e7",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:a146c59f3925da45",
@@ -33060,23 +33303,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -33091,6 +33334,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -33102,11 +33349,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 110,
@@ -33343,15 +33598,18 @@
       "legacyText": "A small mark at row 26, column 32 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "f71623d259e5197019a3c441d5a19e6540df4ea3624b1844e54316c8caebcb1e",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:57a4eb3bcc63848b",
@@ -33365,23 +33623,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -33396,6 +33654,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -33407,11 +33669,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 111,
@@ -34762,7 +35032,7 @@
       "legacyText": "The rail reopened and the contained rival was no longer visible there. The piece headed for the outline moved to its announced square at row 8, column 8.",
       "composedTextSha256": "668fb72ab40bb1770bd80ae759809704b71717be235e336759157066f34543a6",
       "clauseShapeSha256": "e314d25f293e9470fdf3a534717b98eb72a590354240de0229f79f224a971e33",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Accepted independently of the refused Check: the returned scene shows the passage actually opening, the brown rival absent at that specific square, and the green piece reaching its previously marked cell. The next green marker supplies a visible basis for continuing. The wording does not turn local absence into a claim about an unseen rival elsewhere.",
+      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Accepted independently of the refused Why: the returned scene shows the passage actually opening, the brown rival absent at that specific square, and the green piece reaching its previously marked cell. The next green marker supplies a visible basis for continuing. The wording does not turn local absence into a claim about an unseen rival elsewhere.",
       "grammaticalEnglish": true,
       "understandableWithoutProofPanel": true,
       "improvesExplanation": true,
@@ -34862,15 +35132,18 @@
       "legacyText": "A small mark at row 38, column 40 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "013de650c47671d94e1fe73861c95269aa0d71522e7f2f7c18f23ac10b375a36",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:116:frame:0d8639d217247f93",
@@ -34884,23 +35157,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -34915,6 +35188,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -34926,11 +35203,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 116,
@@ -35167,15 +35452,18 @@
       "legacyText": "A small mark at row 38, column 44 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.",
       "composedTextSha256": "7b986635a975799ed70426cfd912fdb88bf5e6b5cf9abd5c07b03145c676b0be",
       "clauseShapeSha256": "c3a97b1deafaca00a818577b1c3b6220a5bf2e92b781a0ffbc53e0c72ffd3425",
-      "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
-      "grammaticalEnglish": false,
-      "understandableWithoutProofPanel": false,
-      "improvesExplanation": false,
+      "reviewNotes": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor.",
+      "grammaticalEnglish": true,
+      "understandableWithoutProofPanel": true,
+      "improvesExplanation": true,
       "faithfulToDecision": true,
       "decisiveFacts": [
-        "choice.facts.selected",
-        "choice.facts.source",
-        "choice.continuation"
+        "choice.facts.before.cue",
+        "choice.facts.before.carrier",
+        "choice.facts.before.exit",
+        "choice.facts.selected.kind",
+        "choice.facts.selected.actor",
+        "choice.facts.selected.carrier"
       ],
       "evidence": [
         "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:117:frame:e18b13e3eed1bd95",
@@ -35189,23 +35477,23 @@
       "questions": {
         "why": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "how": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "where": {
           "applicable": true,
-          "answered": false,
-          "explanation": "Location or useful physical detail is still incomplete, overly dense, or not independently qualified in this exact field. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         },
         "when": {
           "applicable": true,
-          "answered": false,
-          "explanation": "The withheld field is not promoted merely because its capture time is known. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation."
+          "answered": true,
+          "explanation": "Final G rereading of this exact action and its same-action legacy text. Accepted: the legacy sentence labels pixel coordinates as board row/column and sends the reader outside the visible 12-by-10 grid. G identifies the next-position mark at its actual grid square, distinguishes that mark from the green piece at its current square, names the green destination outline, and states the cursor approach as a check of the announced advance. The two grammatical sentences preserve the old purpose and make where to look usable. Repetition across escort actions remains a clarity-score limitation, but it does not outweigh the factual and visual improvement over this erroneous legacy anchor."
         }
       },
       "counterexamples": [
@@ -35220,6 +35508,10 @@
         {
           "path": "tests/sic-observed-route-transfer.test.ts",
           "name": "a contradictory route return suspends early ownership while retaining the older roles"
+        },
+        {
+          "path": "tests/sic-esct-g-escort-admission.test.mjs",
+          "name": "each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission"
         }
       ],
       "previousNativeReview": {
@@ -35231,11 +35523,19 @@
         "sameWording": true
       },
       "currentRead": {
-        "reviewer": "/root/f_editorial_reviews",
+        "reviewer": "/root/review_esct_g",
         "reviewDate": "2026-12-09",
-        "scope": "All354Gfields read chronologically; individual old/new comparison. No automatic transfer of an F verdict."
+        "scope": "Final exact old/new comparison after full chronological reading of all 354 fields; revision is semantic, not inferred from AST or victory."
       },
-      "verdict": "rejected",
+      "finalReviewPreviousJudgment": {
+        "recommendedVerdict": "hold",
+        "reviewNotes": "Independent G rereading against the legacy field and the current native proof. Hold: the composed sentence replaces the old mixed pixel/cell anchor with consistent cell coordinates and colors, which is useful. However, each action repeats the entire marker/goal plan and the green piece several times. It should foreground only the newly indicated square after the first explanation.",
+        "grammaticalEnglish": false,
+        "understandableWithoutProofPanel": false,
+        "improvesExplanation": false,
+        "faithfulToDecision": true
+      },
+      "verdict": "approved",
       "proof": {
         "document": "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
         "sequence": 117,

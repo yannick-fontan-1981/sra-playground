@@ -34,12 +34,41 @@ Les trois nouveaux rejeux ont utilisé un checkout propre de G, un worker, un d�
 
 Ces durées sont les observations de ces rejeux locaux, sans conclusion de performance comparative. `candidate-g-local-native-checkpoint.json` conserve les reçus, empreintes, budgets et archives intégrales des journaux. Deux erreurs de préparation FT09, antérieures à toute action native et dues à l'absence des fichiers Python du nouveau checkout, sont archivées séparément ; elles n'entrent dans aucun verdict de parcours.
 
-## Qualification et livraison à terminer
+## Lot du 9 décembre — revue intégrale et admission indépendante
 
-1. Terminer les jugements indépendants sur les 942 champs G, puis compiler et projeter leurs catalogues séparés. Publier les notes G et les refus, avec les anciens textes de la même action.
-2. Conserver le tableau des 109 notes F comme historique explicite ; les trois nouvelles notes G ne mettent pas à jour les 106 autres jeux par supposition.
-3. Terminer la continuité locale déjà lancée et garder son périmètre distinct des trois reçus G figés. Aucun rejeu global des 109 jeux sur G n'a été lancé.
-4. Vérifier les couleurs et les preuves dans le viewer, particulièrement FT09 L6 actions 63, 64, 75 ; SPOR 23, 31, 48 ; ESCT 40, 81–84, 115.
-5. Sauvegarder les revues sur la branche, intégrer sur `main`, publier le site existant en conservant ses accès et vérifier la version livrée.
+La tête distante de reprise **`0e9c8b7fdd929180708a587ab7eeee34edc7eb64`** et les derniers runs ont été vérifiés. Aucun run G complet n'a été trouvé ou lancé. Les documents et preuves récupérés du travail interrompu sont sauvegardés sur **`ba824fc7b46b3b95254c319e1f1b48afa0e7149a`**. Ce SHA archive les preuves ; leur source native reste **`81e97572`**.
+
+Les **942 champs des 314 actions** ont été relus avec leur ancien texte, séparément pour Why, Check et Observed, puis replacés dans l'ordre des six niveaux de chaque jeu. Les catalogues G sont activés dans ce lot. Les producteurs de phrases restent identiques à la source G.
+
+| Jeu | Revue G | Why blancs / orange | Check blancs / orange | Observed blancs / orange | Total blanc / orange | Note G /5 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| FT09 | 75 actions, 225 champs, L1–L6 | 75 / 0 | 75 / 0 | 75 / 0 | 225 / 0 | 4,5 |
+| SPOR | 121 actions, 363 champs, L1–L6 | 89 / 32 | 102 / 19 | 113 / 8 | 304 / 59 | 3,9 |
+| ESCT | 118 actions, 354 champs, L1–L6 | 40 / 78 | 101 / 17 | 89 / 29 | 230 / 124 | 3,4 |
+| **Total** | **314 actions, 942 champs** | **204 / 110** | **278 / 36** | **277 / 37** | **759 / 183** | — |
+
+Ces compteurs viennent de la projection des trois preuves natives conservées à travers le registre commun. Ils ne constituent ni une campagne G de 109 jeux ni un nouveau parcours. Aucun champ affiché n'est absent ; **17 Check ESCT n'ont pas de composition et conservent leur texte hérité**. Les 106 autres jeux gardent leur note F, leur SHA et leur périmètre par échantillons.
+
+Les comparaisons complètes, faits décisifs et limites sont dans [FT09](ft09-g-final-review.md), [SPOR](spor-g-final-review.md) et [ESCT](esct-g-final-review.md). Les notes évaluent le texte G relu, pas le nombre de champs blancs.
+
+### Décisions éditoriales qui comptent
+
+- FT09 63 explique le test avant le plan et la réparation temporaire ; 64 réemploie le retour acquis ; 75 distingue le repère hors champ et le changement physique avant la complétion. Les 225 champs sont admis, mais les Why 42/44/45 restent longs.
+- SPOR 23 localise la tache noire devenue blanche ; 31 et 48 distinguent les deux pixels gris des trente verts et refusent d'en conclure à un transfert. Les Why 23/70/83 ont un avis favorable mais restent orange à cause de collisions avec les retests refusés 24/71/84. Les 56 refus sont préservés.
+- ESCT 84 fait le lien entre l'ouverture observée à 83 et le retour du curseur. Les 20 Why d'escorte 87–93, 101–111 et 116–117 corrigent des repères pixel présentés comme des cases dans l'ancien texte : ils sont admis après une nouvelle comparaison, dont l'ancien jugement est conservé. Cette amélioration relative ne supprime pas la répétition et ne relève pas la note.
+
+### Questions encore sans réponse satisfaisante
+
+- FT09 : rendre plus directs les liens de restauration 63→69, 66→70, 71→73 et 72→75 ; alléger les Why 42/44/45 sans perdre les contraintes utiles.
+- SPOR : justifier les retests 24/71/84/104/117 par le changement qui les autorise ; expliquer l'enchaînement 17 et 96/97/107/109/110 ; identifier plus visiblement le symbole supérieur gauche aux actions 15/29/63/92.
+- ESCT : expliciter l'échéance réelle à 40 ; commencer 81–83 par le geste immédiat et distinguer maintien prévu et maintien confirmé ; remplacer l'ambiguïté « earlier square » de 115. Certaines anciennes formulations orange sont elles-mêmes imparfaites et ne sont pas certifiées justes par leur conservation.
+
+### Vérifications et prochaine action exacte
+
+Les compilateurs SPOR et ESCT reproduisent maintenant leurs catalogues G et refusent d'attribuer à F des preuves G. Les gardes d'absence des futurs contextes SPOR sont explicites. La recompilation commune conserve les 180 refus éditoriaux et les trois suspensions supplémentaires de SPOR.
+
+L'ancien contrôle de continuité retrouvé ne couvre que **10 jeux sur 27**, 76 niveaux, et ne contient pas de provenance de source suffisante. Il est conservé dans [son bilan](candidate-g-retained-continuity-check.md), sans le déclarer réussi sur G. Un nouveau contrôle local complet est lancé depuis un checkout propre de G avec empreintes avant/après ; il reste distinct des trois reçus éditoriaux déjà acquis.
+
+**Prochaine action exacte :** figer le SHA d'admission, régénérer les trois projections en lui attribuant ce SHA, puis ouvrir les 12 actions prioritaires dans le viewer des sessions conservées. Contrôler les 36 champs, les images et les liens de preuve. Après les portes de vérification, intégrer sur `main`, publier le site existant et relever sa version et son SHA source.
 
 Le prochain chantier de fond concerne les attentes composées absentes, les retours réduits au nombre de pixels ou au verdict final, et les raisons de récupération auxquelles manque un fait causal. La note d'un jeu, sa couverture native et ses champs blancs/orange/absents restent trois mesures distinctes.

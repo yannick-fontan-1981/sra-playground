@@ -1,0 +1,574 @@
+{
+  "schema": "sic.editorial-priority-comparisons.v1",
+  "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "game": "ESCT",
+  "reviewedAllFields": 354,
+  "priorities": [
+    40,
+    81,
+    82,
+    83,
+    84,
+    115
+  ],
+  "rows": [
+    {
+      "id": "ESCT:3:40:reason",
+      "level": 3,
+      "sequence": 40,
+      "localSequence": 7,
+      "channel": "reason",
+      "status": "prewritten",
+      "legacyText": "The model lets the interfering piece enter the corridor here 5 turns before the marked piece passes. The cursor can reach the entrance in 7 moves in time to close it.",
+      "composedText": "The model predicts that the brown rival leads the green marked piece at row 2, column 4 by 5 turns at the passage at row 5, column 9. The magenta cursor can reach the passage at row 5, column 9 within 7 moves. The magenta cursor approaches the square at row 5, column 9 to check whether Space may close the square at row 5, column 9 to block the entry of the brown rival.",
+      "note": "Independent G rereading against the legacy field and the current native proof. The five-turn lead at the shared passage is now accurate and clearer than F. However, seven cursor moves are not related to an absolute rival arrival deadline, so the reason still does not explain why closing is possible in time. The long repeated target coordinates also obscure the timing decision. Keep orange; the grammar correction alone does not complete the causal comparison.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 13319550,
+          "bytes": 501493,
+          "sha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 12749528,
+          "bytes": 307300,
+          "sha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 13056828,
+          "bytes": 178108,
+          "sha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6"
+        }
+      }
+    },
+    {
+      "id": "ESCT:3:40:expectation",
+      "level": 3,
+      "sequence": 40,
+      "localSequence": 7,
+      "channel": "expectation",
+      "status": "composed_qualified",
+      "legacyText": "The cursor should reach row 3, column 5. The piece headed for the outline should advance to row 2, column 5.",
+      "composedText": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5.",
+      "note": "Independent G rereading against the legacy field and the current native proof. Accepted after reading this exact expectation beside its old wording. The magenta cursor destination is separate from the green marked piece, so moving the cursor cannot be confused with moving that piece. The colored objects and cell anchors preserve the old expected return, while a missing carrier cue leads to identifying the next position rather than inventing a destination. This field describes what to check next and does not claim that it has happened.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 13319550,
+          "bytes": 501493,
+          "sha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 12749528,
+          "bytes": 307300,
+          "sha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 13056828,
+          "bytes": 178108,
+          "sha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6"
+        }
+      }
+    },
+    {
+      "id": "ESCT:3:40:result",
+      "level": 3,
+      "sequence": 40,
+      "localSequence": 7,
+      "channel": "result",
+      "status": "composed_qualified",
+      "legacyText": "The cursor reached row 3, column 5. The piece headed for the outline moved to its announced square at row 2, column 5.",
+      "composedText": "The magenta cursor reached row 3, column 5. The green marked piece reached the marked square at row 2, column 5. The small mark of the green marked piece points to row 3, column 5.",
+      "note": "Independent G rereading against the legacy field and the current native proof. Accepted after reading this exact return beside the old sentence and its retained before/after facts. It distinguishes the magenta cursor from the green marked piece, names the reached or unchanged cell, and states the wall or next-marker change when present. Those are the physical facts needed for the next step, rather than a pixel count or a generic success label.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 13319550,
+          "bytes": 501493,
+          "sha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 12749528,
+          "bytes": 307300,
+          "sha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 13056828,
+          "bytes": 178108,
+          "sha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:81:reason",
+      "level": 5,
+      "sequence": 81,
+      "localSequence": 5,
+      "channel": "reason",
+      "status": "prewritten",
+      "legacyText": "The rival’s next-position mark points to the marked piece. The cursor is already on that square and can try holding the marked piece while preparing another way out.",
+      "composedText": "The small mark of the red rival at row 3, column 5 points to the green marked piece at row 3, column 5. The magenta cursor and the green marked piece at row 3, column 5 share the square at row 3, column 5, so check whether Space may close the square at row 3, column 5 to keep the green marked piece at row 3, column 5 in place during the preparation of the new route.",
+      "note": "Independent G rereading against the legacy field and the current native proof. Hold: the rival marker points at the green piece and the cursor is on that square, but one very long sentence repeats the same cell and piece several times. It explains a real protective hold test but is less effortless than the old explanation of waiting there while preparing another exit.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:81:expectation",
+      "level": 5,
+      "sequence": 81,
+      "localSequence": 5,
+      "channel": "expectation",
+      "status": "composed_qualified",
+      "legacyText": "Check whether the marked piece stays and the rival is kept out.",
+      "composedText": "Check whether the green marked piece at row 3, column 5 stays in place. Check whether the rivals do not enter the square at row 3, column 5.",
+      "note": "Independent G rereading against the legacy field and the current native proof. Accepted after reading this exact expectation beside its old wording. The intervention target has a named cell, and the opening, closing or containment is explicitly posed as a test. The colored objects and cell anchors preserve the old expected return, while a missing carrier cue leads to identifying the next position rather than inventing a destination. This field describes what to check next and does not claim that it has happened.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:81:result",
+      "level": 5,
+      "sequence": 81,
+      "localSequence": 5,
+      "channel": "result",
+      "status": "composed_qualified",
+      "legacyText": "The piece headed for the outline stayed in place. The rival did not enter the held square in this return.",
+      "composedText": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The rivals did not enter the square at row 3, column 5. The green marked piece covers the square at row 3, column 5, so the hold of the green marked piece remains unconfirmed. The small mark of the green marked piece points to row 3, column 6.",
+      "note": "Independent G rereading against the legacy field and the current native proof. The return identifies the stationary magenta cursor and green piece, the rival not entering and the next mark. It now connects the unconfirmed hold to the green piece covering the intervention square. The absence of movement is reported without being promoted to proof of the hidden wall.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:82:reason",
+      "level": 5,
+      "sequence": 82,
+      "localSequence": 6,
+      "channel": "reason",
+      "status": "prewritten",
+      "legacyText": "The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "composedText": "The plan keeps the green marked piece at row 3, column 5 in place during the preparation of the new route. The hold of the green marked piece at row 3, column 5 remains unconfirmed. The selected route at the passage at row 4, column 5 avoids the visited squares and the visible rivals and the marks of the rivals. The selected route minimizes the length among 1 compared route.",
+      "note": "Independent G rereading against the legacy field and the current native proof. The plan is now distinguished from an observed hold, and the previous undecided return remains explicitly unconfirmed. That is a real fidelity improvement. The sentence still recites the plan, repeats the same marked-piece position and claims to minimize length among one compared route; explain the one available neighboring exit directly before admission.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:82:expectation",
+      "level": 5,
+      "sequence": 82,
+      "localSequence": 6,
+      "channel": "expectation",
+      "status": "composed_qualified",
+      "legacyText": "The cursor should reach row 4, column 5. The piece headed for the outline should stay in place.",
+      "composedText": "Check whether the magenta cursor reaches row 4, column 5. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "note": "Independent G rereading against the legacy field and the current native proof. The magenta cursor landing and stationary green piece remain observable tests. The covered gray wall is now explicitly an inferred requirement of the plan, not a claimed visible measurement. This separates what must be checked directly from the condition still assumed while preparing the neighboring opening.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:82:result",
+      "level": 5,
+      "sequence": 82,
+      "localSequence": 6,
+      "channel": "result",
+      "status": "composed_qualified",
+      "legacyText": "The cursor reached row 4, column 5. The piece headed for the outline stayed in place.",
+      "composedText": "The magenta cursor reached row 4, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 3, column 6.",
+      "note": "Independent G rereading against the legacy field and the current native proof. This exact result is unchanged from F but was read again independently in the G sequence. It reports only the acquired cursor landing, stationary green piece and next mark. The revised G Check explicitly labels the hidden wall as an inferred plan condition; this Observed does not claim to confirm it. The old physical observations and useful color anchors are preserved.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:83:reason",
+      "level": 5,
+      "sequence": 83,
+      "localSequence": 7,
+      "channel": "reason",
+      "status": "prewritten",
+      "legacyText": "The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "composedText": "The plan keeps the green marked piece at row 3, column 5 in place during the preparation of the new route. The selected route at the passage at row 4, column 5 avoids the visited squares and the visible rivals and the marks of the rivals. The selected route minimizes the length among 1 compared route.",
+      "note": "Independent G rereading against the legacy field and the current native proof. The sentence now states a plan requirement rather than asserting an independently confirmed hold. It still repeats preparation and a minimum among one route, and does not lead with the immediate opening test. The uncertainty repair does not by itself make this Why easy enough to follow.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:83:expectation",
+      "level": 5,
+      "sequence": 83,
+      "localSequence": 7,
+      "channel": "expectation",
+      "status": "composed_qualified",
+      "legacyText": "Check whether the selected wall opens. The piece headed for the outline should stay in place.",
+      "composedText": "Check whether the square at row 4, column 5 is open. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "note": "Independent G rereading against the legacy field and the current native proof. The opening at row4,column5 and the stationary green piece are observable expectations. The covered wall under the piece is explicitly labeled inferred and a plan requirement. The field therefore no longer asks the reader to verify an occluded wall as if it were plainly visible.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:83:result",
+      "level": 5,
+      "sequence": 83,
+      "localSequence": 7,
+      "channel": "result",
+      "status": "composed_qualified",
+      "legacyText": "The target changed from a wall to an open square. The piece headed for the outline stayed in place.",
+      "composedText": "The magenta cursor at row 4, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The passage at row 4, column 5 opened. The small mark of the green marked piece points to row 3, column 6.",
+      "note": "Independent G rereading against the legacy field and the current native proof. This unchanged result was read independently with G source facts. It reports the actual neighboring passage opening, stationary cursor/green piece and next mark. It does not assert that the covered holding wall became visible or proven. With that wall now labeled an inference in Check, the visible opening gives the actual prerequisite used by A84.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:84:reason",
+      "level": 5,
+      "sequence": 84,
+      "localSequence": 8,
+      "channel": "reason",
+      "status": "composed_qualified",
+      "legacyText": "The new passage is open. The cursor must reach the square holding the marked piece before it can release it.",
+      "composedText": "The new passage at row 4, column 5 is open beside the green marked piece at row 3, column 5. The magenta cursor must reach the square at row 3, column 5 to release the green marked piece at row 3, column 5.",
+      "note": "Independent G rereading against the legacy field and the current native proof. Read independently on the G source. The acquired A83 return establishes that the neighboring passage is open, and the source shelter opening and target identify why the cursor returns to the green piece now. The new sentence names that observed prerequisite and the release preparation, preserving the old useful detail without declaring the earlier covered hold confirmed.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:84:expectation",
+      "level": 5,
+      "sequence": 84,
+      "localSequence": 8,
+      "channel": "expectation",
+      "status": "composed_qualified",
+      "legacyText": "The cursor should reach row 3, column 5. The piece headed for the outline should stay in place.",
+      "composedText": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "note": "Independent G rereading against the legacy field and the current native proof. Accepted after reading this exact expectation beside its old wording. The magenta cursor destination is separate from the green marked piece, so moving the cursor cannot be confused with moving that piece. The colored objects and cell anchors preserve the old expected return, while a missing carrier cue leads to identifying the next position rather than inventing a destination. This field describes what to check next and does not claim that it has happened.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:84:result",
+      "level": 5,
+      "sequence": 84,
+      "localSequence": 8,
+      "channel": "result",
+      "status": "composed_qualified",
+      "legacyText": "The cursor reached row 3, column 5. The piece headed for the outline stayed in place.",
+      "composedText": "The magenta cursor reached row 3, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 4, column 5.",
+      "note": "Independent G rereading against the legacy field and the current native proof. Accepted after reading this exact return beside the old sentence and its retained before/after facts. It distinguishes the magenta cursor from the green marked piece, names the reached or unchanged cell, and states the wall or next-marker change when present. Those are the physical facts needed for the next step, rather than a pixel count or a generic success label.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:6:115:reason",
+      "level": 6,
+      "sequence": 115,
+      "localSequence": 22,
+      "channel": "reason",
+      "status": "prewritten",
+      "legacyText": "The cursor is at the square where the rival was contained. Reopening it now tests whether the rail can be restored with the rival gone.",
+      "composedText": "The magenta cursor occupies the earlier square of the brown rival at row 8, column 9. Check whether Space may open the gray wall at row 8, column 9 to check whether the brown rival disappears from the track of the green matching outline at row 8, column 11.",
+      "note": "Independent G rereading against the legacy field and the current native proof. Hold: “check whether ... to check whether” is repetitive, and the text calls the occupied square the rival’s earlier square even though the current source scene still contains the rival there. The reopening test is real, but the result must establish that the rival disappears.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 52087424,
+          "bytes": 554212,
+          "sha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50648059,
+          "bytes": 340657,
+          "sha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50988716,
+          "bytes": 203990,
+          "sha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a"
+        }
+      }
+    },
+    {
+      "id": "ESCT:6:115:expectation",
+      "level": 6,
+      "sequence": 115,
+      "localSequence": 22,
+      "channel": "expectation",
+      "status": "composed_qualified",
+      "legacyText": "Check whether the rail reopens and the rival is absent. The piece headed for the outline should advance to row 8, column 8.",
+      "composedText": "Check whether the passage at row 8, column 9 opens. Check whether the brown rival is not visible. Check whether the green marked piece at row 7, column 8 reaches row 8, column 8.",
+      "note": "Independent G rereading against the legacy field and the current native proof. The source before-state contains a wall at the selected square. Asking whether the passage opens correctly describes this intervention, while the rival-absence and announced-green-arrival checks preserve the old useful detail. A separate counterexample preserves remains-open only when the prior square is already open.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 52087424,
+          "bytes": 554212,
+          "sha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50648059,
+          "bytes": 340657,
+          "sha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50988716,
+          "bytes": 203990,
+          "sha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a"
+        }
+      }
+    },
+    {
+      "id": "ESCT:6:115:result",
+      "level": 6,
+      "sequence": 115,
+      "localSequence": 22,
+      "channel": "result",
+      "status": "composed_qualified",
+      "legacyText": "The rail reopened and the contained rival was no longer visible there. The piece headed for the outline moved to its announced square at row 8, column 8.",
+      "composedText": "The magenta cursor at row 8, column 9 stayed in place. The green marked piece reached the marked square at row 8, column 8. The passage at row 8, column 9 opened. The brown rival was not visible at the square at row 8, column 9. The small mark of the green marked piece points to row 8, column 9.",
+      "note": "Independent G rereading against the legacy field and the current native proof. Accepted independently of the refused Why: the returned scene shows the passage actually opening, the brown rival absent at that specific square, and the green piece reaching its previously marked cell. The next green marker supplies a visible basis for continuing. The wording does not turn local absence into a claim about an unseen rival elsewhere.",
+      "locations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 52087424,
+          "bytes": 554212,
+          "sha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50648059,
+          "bytes": 340657,
+          "sha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50988716,
+          "bytes": 203990,
+          "sha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a"
+        }
+      }
+    }
+  ]
+}

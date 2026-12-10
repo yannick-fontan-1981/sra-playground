@@ -18,13 +18,17 @@ Ces limites justifient une note **3,4/5, provisoire** : clarté 2,5 ; fidélité
 
 | Canal | Composés | Avis favorables | Gardés en attente |
 | --- | ---: | ---: | ---: |
-| Why | 118 | 20 | 98 |
+| Why | 118 | 40 | 78 |
 | Check | 101 | 101 | 17 |
 | Observed | 118 | 89 | 29 |
 
-Les 210 avis favorables ne sont pas des couleurs effectivement livrées. Le catalogue G reste séparé et inactif. Le compilateur vérifie la phrase exacte, les faits, les empreintes des producteurs et les objections de chaque champ ; aucune note globale ne le rend blanc.
+Les 230 avis favorables ne sont pas des couleurs effectivement livrées. La projection isolée finale produit 230 champs blancs et 124 orange, sans champ absent ; l’activation du registre global et le contrôle du viewer restent des étapes distinctes. Le compilateur vérifie la phrase exacte, les faits, les empreintes des producteurs et les objections de chaque champ ; aucune note globale ne le rend blanc.
 
 Les notes indépendantes G retrouvées ont été consolidées avec une nouvelle lecture chronologique. Une incohérence de métadonnées a été corrigée : l'extracteur enveloppait certaines clauses dans une liste pour leur empreinte, tandis que le catalogue utilisait la clause réellement rendue. Les 110 empreintes corrigées, les valeurs précédentes et les valeurs actuelles sont documentées dans `metadataNormalization`. Aucun texte ni jugement n'a été changé à cette occasion.
+
+## Révision finale des 20 raisons d’escorte
+
+La [lecture finale des 354 champs](esct-g-final-review.md) reconsidère les Why87–93, 101–111 et 116–117. Les positions de marque de l’ancien texte utilisaient des pixels en les appelant lignes et colonnes de la grille. G remplace ces faux repères par les cases réelles, nomme séparément la pièce verte et le contour destinataire et préserve le test du prochain déplacement. La répétition reste pénalisée dans la note de clarté ; elle ne justifie pas de conserver un ancien repère inutilisable lorsque le texte G est grammatical et plus clair. Les 20 jugements précédents sont conservés dans chaque entrée révisée. Les 98 autres textes favorables ou refusés de Why gardent leur verdict individuel. L’annotation Observed115 est corrigée : son indépendance porte sur le Why refusé, alors que son Check G est bien favorable.
 
 ## Preuves
 

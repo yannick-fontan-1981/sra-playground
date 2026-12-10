@@ -56,6 +56,14 @@ export function sporEditorialGuard(criterion, facts) {
       exists('outletContext.observation', facts.outletContext.observation);
       exists('outletContext.outletEvidence', facts.outletContext.outletEvidence);
     }
+    // The retained G readings contain none of these later continuation facts.
+    // Preserve that boundary explicitly: an earlier short wording must not
+    // qualify a new contextual branch before its own independent reading.
+    for (const name of ['batchContext', 'previousTurn', 'previousExclusion']) {
+      exists(name, facts[name]);
+      assert.ok(facts[name] === undefined || facts[name] === null,
+        name + ': continuation facts require a separate source-bound editorial review');
+    }
     count('localNeighbors', facts.localNeighbors);
     facts.localNeighbors?.forEach((item, index) => {
       eq(`localNeighbors.${index}.filled`, item.filled);

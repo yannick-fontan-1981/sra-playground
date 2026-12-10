@@ -1,5 +1,5 @@
 /** Bind separately written ESCT field judgments to their frozen native proof.
- * node scripts/build-sic-esct-editorial-catalogue.mjs FROZEN_ROOT PROOF NOTES OUT_ROOT
+ * node scripts/build-sic-esct-editorial-catalogue.mjs FROZEN_ROOT PROOF NOTES OUT_ROOT [--candidate g]
  * This compiler cannot infer an editorial judgment and does not activate a catalogue.
  */
 import assert from 'node:assert/strict';
@@ -13,6 +13,7 @@ import { suspendConflictingEditorialAdmissions } from './sic-editorial-admission
 
 const directory = 'docs/diagnostics/sic-choice-rationale-109';
 const channels = ['reason', 'expectation', 'result'];
+const historicalF = '4f9d2632957dfafcb9752a870435ca91d6ac4bc4';
 const hash = value => createHash('sha256').update(value).digest('hex');
 const json = value => JSON.stringify(value, null, 2) + '\n';
 
@@ -40,10 +41,17 @@ export function esctEditorialGuard(choice) {
   return match;
 }
 
-export async function compileEsctEditorialCatalogue(proofBytes, packet, sourceRoot) {
+export async function compileEsctEditorialCatalogue(proofBytes, packet, sourceRoot, options = {}) {
+  const candidate = options.candidate ?? 'f';
+  assert.match(candidate, /^[a-z][a-z0-9-]*$/, 'A candidate name identifies separate review documents');
+  const candidateLabel = candidate.toUpperCase();
   const proof = JSON.parse(proofBytes);
+  assert.match(proof.sourceSha, /^[0-9a-f]{40}$/, 'A native review requires its own frozen source SHA');
+  if (candidate === 'f') assert.equal(proof.sourceSha, historicalF, 'The F review belongs to its immutable source');
+  else assert.notEqual(proof.sourceSha, historicalF, 'A later candidate cannot relabel the frozen F proof');
   assert.equal(proof.sourceDirty, false); assert.equal(packet.sourceSha, proof.sourceSha);
-  assert.equal(packet.sourceProofSha256, hash(proofBytes)); assert.equal(packet.candidate, 'F');
+  assert.equal(packet.sourceProofSha256, hash(proofBytes));
+  assert.equal(packet.candidate, candidateLabel, 'A later candidate requires separate explicit native review notes');
   assert.equal(proof.examples.length, 118); assert.equal(packet.entries.length, 354);
   assert.equal(proof.reconstructedRouteChoices, 101); assert.equal(proof.physicalReturns, 101);
   assert.deepEqual(proof.replay.budgetDifferences, []);
@@ -51,8 +59,8 @@ export async function compileEsctEditorialCatalogue(proofBytes, packet, sourceRo
   const notes = new Map(packet.entries.map(note => [note.id, note])); assert.equal(notes.size, 354);
   const { resolutionSentence } = await import(pathToFileURL(join(sourceRoot, 'src/sic/resolution-language-en.ts')));
   const { choiceReasonClause } = await import(pathToFileURL(join(sourceRoot, 'src/sic/choice-rationale.ts')));
-  const proofDocument = `${directory}/esct-f-editorial-source-proof.json.gz`;
-  const comparisonDocument = `${directory}/esct-f-editorial-comparisons.json`;
+  const proofDocument = `${directory}/esct-${candidate}-editorial-source-proof.json.gz`;
+  const comparisonDocument = `${directory}/esct-${candidate}-editorial-comparisons.json`;
   const producers = proof.sourceFingerprints.filter(source => source.path !== 'scripts/sic-choice-rationale-review.mjs');
   for (const source of producers) assert.equal(hash(readFileSync(join(sourceRoot, source.path))), source.sha256, 'Changed producer: ' + source.path);
   const examples = [], entries = new Map();
@@ -92,8 +100,8 @@ export async function compileEsctEditorialCatalogue(proofBytes, packet, sourceRo
     const criterion = action.choice.criterion;
     if (!entries.has(criterion)) entries.set(criterion, { criterion, source: producers.map(source => source.path),
       decisivePremise: 'Retained route target, prior matched return, actual marker and before/after public intervention facts. Each field has an independent exact wording judgment.',
-      reviewDocument: `${directory}/esct-f-editorial-review.md`, variants: [] });
-    entries.get(criterion).variants.push({ id: `esct-f-action-${action.sequence}`, ...reviews.reason,
+      reviewDocument: `${directory}/esct-${candidate}-editorial-review.md`, variants: [] });
+    entries.get(criterion).variants.push({ id: `esct-${candidate}-action-${action.sequence}`, ...reviews.reason,
       match: esctEditorialGuard(action.choice),
       when: 'Only this semantic source branch and an independently approved exact clause shape. No game, action number, absolute coordinate or color is a predicate.',
       expectedReview: reviews.expectation, resultReview: reviews.result });
@@ -103,21 +111,27 @@ export async function compileEsctEditorialCatalogue(proofBytes, packet, sourceRo
     proofDocument, policy: 'All 354 exact fields read; per-field acceptance is separate from quality score, replay success and activation. Missing or unclear fields retain legacy wording.', examples };
   const comparisonSha = hash(json(comparisons));
   for (const entry of restricted.entries) for (const variant of entry.variants) for (const review of [variant,variant.expectedReview,variant.resultReview]) review.editorialReview.sha256 = comparisonSha;
-  return { comparisons, catalogue: { schema: 'sic.choice-criteria-review.v1', owner: 'separate-native-editorial-review', candidate: 'F', sourceSha: proof.sourceSha,
-    status: 'Inactive catalogue. Complete clean local ESCT F reading only; activation and current UI requalification remain separate. Remote campaign is separately indexed.',
+  return { comparisons, catalogue: { schema: 'sic.choice-criteria-review.v1', owner: 'separate-native-editorial-review', candidate: candidateLabel, sourceSha: proof.sourceSha,
+    status: `Inactive catalogue. Complete clean local ESCT ${candidateLabel} reading only; activation and current UI requalification remain separate. Remote campaign is separately indexed.`,
     sourceFingerprints: producers, admissionObstructions: restricted.conflicts, entries: restricted.entries } };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [sourceArg, proofPath, notesPath, outArg] = process.argv.slice(2);
+  const [sourceArg, proofPath, notesPath, outArg, ...arguments_] = process.argv.slice(2);
   assert.ok(sourceArg && proofPath && notesPath && outArg, 'Expected FROZEN_ROOT PROOF NOTES OUT_ROOT');
+  let candidate = 'f';
+  for (let index = 0; index < arguments_.length; index += 2) {
+    assert.equal(arguments_[index], '--candidate', 'Unknown option');
+    assert.ok(arguments_[index + 1], 'Missing candidate');
+    candidate = arguments_[index + 1];
+  }
   const sourceRoot = resolve(sourceArg), out = resolve(outArg); assert.notEqual(out, sourceRoot);
   const encoded = readFileSync(proofPath), proofBytes = proofPath.endsWith('.gz') ? gunzipSync(encoded) : encoded;
-  const result = await compileEsctEditorialCatalogue(proofBytes, JSON.parse(readFileSync(notesPath)), sourceRoot);
+  const result = await compileEsctEditorialCatalogue(proofBytes, JSON.parse(readFileSync(notesPath)), sourceRoot, { candidate });
   const destination = join(out, directory); mkdirSync(destination, { recursive: true });
-  writeFileSync(join(destination, 'esct-f-editorial-source-proof.json.gz'), gzipSync(proofBytes, { level: 9 }));
-  writeFileSync(join(destination, 'esct-f-editorial-comparisons.json'), json(result.comparisons));
-  writeFileSync(join(destination, 'review-esct-candidate-f.json'), json(result.catalogue));
+  writeFileSync(join(destination, `esct-${candidate}-editorial-source-proof.json.gz`), gzipSync(proofBytes, { level: 9 }));
+  writeFileSync(join(destination, `esct-${candidate}-editorial-comparisons.json`), json(result.comparisons));
+  writeFileSync(join(destination, `review-esct-candidate-${candidate}.json`), json(result.catalogue));
   console.log(json({ sourceSha: result.catalogue.sourceSha, fieldsRead: result.comparisons.examples.length, activated: false,
     accepted: Object.fromEntries(channels.map(channel => [channel, result.comparisons.examples.filter(e => e.channel === channel && e.verdict === 'approved').length])),
     admissionObstructions: result.catalogue.admissionObstructions }));

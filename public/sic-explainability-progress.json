@@ -18,7 +18,7 @@
     "meanScore": 3.9,
     "meanScoreScope": "Only games with an explicit native G wording review. Not comparable to the historical 109-game mean while coverage differs.",
     "corpusSha256": "6ed7e28cae4aa40bf29a4d661cb850957ab82d8cebd25dbc5adf3bfd847ecbcd",
-    "reviewSha256": "b93ade5cb598053e9b2afff63e85f34376e91cb93e31dd6e3ce5e27ee784a7fc",
+    "reviewSha256": "69cbe4c8ddc96b6a6e5d7d427fa30a030e20216e0924a14e940699f492f798d9",
     "nativeReceipts": [
       {
         "path": "/workspace/scratch/8d9314742c5e/sra-playground/docs/diagnostics/sic-choice-rationale-109/candidate-g-ft09-native-quality-receipt.json",
@@ -21961,7 +21961,7 @@
         "dimensions": {
           "clarity": {
             "score": 2.5,
-            "reason": "Les 354 champs ont un jugement individuel et les 118 décisions ont été relues dans leur ordre. Les points colorés, la case annoncée, le mur et la sortie sont localisables. Plusieurs Why répètent cependant des coordonnées et la totalité du plan à chaque déplacement; l’orange reste souvent plus facile à lire. Le niveau1 manque encore de Check composés."
+            "reason": "Les 354 champs et les 118 décisions ont été relus dans leur ordre. Les points colorés, la case annoncée, le mur et la sortie sont localisables. Les 20 raisons d’escorte réévaluées corrigent des repères erronés de l’ancien texte. Plusieurs Why répètent toutefois les coordonnées et le plan à chaque déplacement. Les raisons 40, 81–83 et 115 laissent des questions précises. Le niveau 1 manque encore de Check composés."
           },
           "fidelity": {
             "score": 3.5,
@@ -21992,13 +21992,13 @@
           "completedLevels": 6,
           "targetLevels": 6
         },
-        "limitations": "NoteG provisoire3,4/5=(2,5+3,5+3+4+3,9)/5 après arrondi. La couverture décisive36/46 signifie présence des trois canaux et de leurs preuves, pas compréhension humaine. ESCT reste sensiblement moins clair queFT09: répétitions, maintien masqué, échéance40 et derniers gestes demandent encore du travail. Ce bilan ne transfère ni les notesF ni les mesuresG àH. Aucun catalogueG n’est activé par ce document.",
+        "limitations": "Note G provisoire 3,4/5 = (2,5+3,5+3+4+3,9)/5 après arrondi. La couverture décisive 36/46 mesure la présence des trois canaux et de leurs preuves. ESCT reste moins facile à suivre que FT09 : répétitions, maintien masqué, échéance 40 et derniers gestes demandent du travail. Les 20 admissions supplémentaires d’escorte ne changent pas la note. Les textes orange ne sont pas certifiés exacts : certaines affirmations héritées de maintien restent trop fortes. Admission et contrôle du viewer sont documentés séparément.",
         "channelReview": {
           "reason": {
             "composed": 118,
-            "accepted": 20,
-            "held": 98,
-            "finding": "20 Why sont proposés séparément: rival sans marque visible, continuations vérifiées, compte à rebours du rendez-vous, ouverture qui permet le retour et libération. Les98 autres conservent l’orange: répétition, syntaxe moins naturelle, cause temporelle incomplète ou producteurs pas encore qualifiés."
+            "accepted": 40,
+            "held": 78,
+            "finding": "40 Why améliorent leur ancien texte après lecture indépendante. Les 20 escortes 87–93, 101–111 et 116–117 corrigent les repères pixel faussement présentés comme lignes et colonnes, tout en conservant la marque, la pièce, le contour destinataire et le test. La répétition reste pénalisée dans la clarté, sans annuler cette amélioration relative. Les 78 autres Why restent orange : cause temporelle incomplète, ambiguïté ou coût de lecture non résolu."
           },
           "expectation": {
             "composed": 101,
@@ -22147,7 +22147,8 @@
           "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-review-notes.json",
           "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
           "docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
-          "docs/diagnostics/sic-choice-rationale-109/candidate-g-esct-native-quality-receipt.json"
+          "docs/diagnostics/sic-choice-rationale-109/candidate-g-esct-native-quality-receipt.json",
+          "docs/diagnostics/sic-choice-rationale-109/esct-g-final-review.md"
         ],
         "detailUrl": "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/candidate-g-explainability.md#esct"
       }
@@ -23272,7 +23273,8 @@
           "docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-comparisons.json",
           "docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-source-proof.json.gz",
           "docs/diagnostics/sic-choice-rationale-109/ft09-g-review-validation.json",
-          "docs/diagnostics/sic-choice-rationale-109/candidate-g-ft09-native-quality-receipt.json"
+          "docs/diagnostics/sic-choice-rationale-109/candidate-g-ft09-native-quality-receipt.json",
+          "docs/diagnostics/sic-choice-rationale-109/ft09-g-final-review.md"
         ],
         "detailUrl": "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/candidate-g-explainability.md#ft09"
       }
@@ -31967,7 +31969,8 @@
           "docs/diagnostics/sic-choice-rationale-109/spor-g-editorial-comparisons.json",
           "docs/diagnostics/sic-choice-rationale-109/spor-g-editorial-source-proof.json.gz",
           "docs/diagnostics/sic-choice-rationale-109/spor-g-isolated-admission-projection.json",
-          "docs/diagnostics/sic-choice-rationale-109/candidate-g-spor-native-quality-receipt.json"
+          "docs/diagnostics/sic-choice-rationale-109/candidate-g-spor-native-quality-receipt.json",
+          "docs/diagnostics/sic-choice-rationale-109/spor-g-final-review.md"
         ],
         "detailUrl": "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/candidate-g-explainability.md#spor"
       }
