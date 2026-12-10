@@ -1,5 +1,12 @@
 # SIC — clarté du lot 1
 
+## 10 décembre 2026 · Quatrième campagne
+
+[Reprise et contrôles](campaign-4/REPRISE.md)
+
+- Série 1 · REGN +111, SS03 +84, FUIT +47. Le déplacement mesuré, la traction différée et les réponses concurrentes sont distingués. REGN A92 révise aussi un blanc. Les anciennes formulations sont conservées sur les projections de barrière incomplètes.
+<!-- suite C4 -->
+
 ## 10 décembre 2026 · Troisième campagne
 
 [Bilan des notes](campaign-3/BILAN-21.md) · [Exemples anglais](campaign-3/EXEMPLES.md) · [Contrôles](campaign-3/CONTROLES.md) · [Reprise](campaign-3/REPRISE.md) · [Intégration](../sic-clarity-integration/lot-1-campaign-3.md)
