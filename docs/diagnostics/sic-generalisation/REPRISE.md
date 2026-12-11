@@ -18,7 +18,12 @@
 
 Les [16 paires](G03/certificat.json) valident le contraste, les [quatre rivaux](G03/rivaux.json) séparent garantie et devinette et les [six tableaux](G03/tableaux.json) matérialisent une progression humaine. Tous restent publics et exclus de la réserve. Une seule structure de développement. Aucun essai moteur sur le contraste contrôlé, aucun correctif, aucune publication.
 
-### Essai du Playground hors protocole
+### Essais du Playground hors protocole
+
+**[Édition avec voyants passifs](G03/PRSM.md)** · Source `c40905de9c99e4f48f1adf3064c3f7adc55366a6`, run `48864740993`. La liste **Experimental** contient PRSM en dernière position. Le parcours manuel sous Chromium réussit les six tableaux en 26 gestes. SIC termine L1 en 34 gestes, puis reste au L2 jusqu’à la limite de temps actif. En natif, 563 retours et 19 ouvertures sans clic sur une réponse active. Dans Chromium, 596 actions et un seul niveau crédité. L3 à L6 ne sont pas évalués pour SIC. Les deux gestes à distinguer sont le choix du lecteur en A59 et l’utilisation de la réponse après A123. Aucune conclusion sur le transfert EBG à partir de cette observation.
+
+**Historique avec navigation**
+
 
 L’édition humaine ARC-3 avec indices et relectures libres a fait l’objet d’un essai distinct sur la branche `experiment/prismes-sra-playground-20261211` à `fd410e37cb1a95e567e024cf59c1920b224a16d7`. [Trace de 104 clics](https://github.com/yannick-fontan-1981/sra-playground/blob/fd410e37cb1a95e567e024cf59c1920b224a16d7/docs/diagnostics/prismes-playground/trace.json) et [contrôle des deux lecteurs](https://github.com/yannick-fontan-1981/sra-playground/blob/fd410e37cb1a95e567e024cf59c1920b224a16d7/docs/diagnostics/prismes-playground/replay.mjs). Sur le Playground, SIC termine le L1 en 34 clics. Il choisit de changer de lecteur en A59 alors que répéter ouvrirait les réponses au L2. A70 le ramène au L1 par le voyant du niveau. Après un second passage du L1, Solve All s’arrête avec un seul niveau crédité. Aucun constat sur L3 à L6. Le score du jeu humain ne change pas la qualification de R04.
 
@@ -42,9 +47,11 @@ README.md, registre.json, G03/README.md et G03/SOURCES.md.
 Réutilise les certificats et les reçus des rivaux. Ne rejoue ni P09
 ni la sonde A1. Aucun verdict SIC ne découle du témoin de Prismes.
 Ne confonds pas le contraste G03 avec le parcours PRSM de l’édition
-humaine dans le Playground. Réutilise le run 48861814609. Voir aussi
-docs/diagnostics/prismes-playground sur la branche expérimentale
-experiment/prismes-sra-playground-20261211.
+humaine dans le Playground. Lis G03/PRSM.md, réutilise le run 48864740993
+et la trace PRSM-clics.json. Le run 48861814609 porte sur une ancienne
+interface. Les voyants de progression sont désormais passifs. Sépare la
+reconnaissance du moment où une réponse devient possible, le choix qui
+l’a rendu possible et l’engagement de cette réponse.
 
 Reste en G03. Conçois sur une branche neuve un deuxième contraste public
 de développement pour la même question R04. Premier problème à réfuter,

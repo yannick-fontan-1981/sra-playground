@@ -256,6 +256,62 @@
       "reserve": false,
       "integrationMain": false,
       "publication": false
+    },
+    {
+      "date": "2026-12-11",
+      "jeu": "PRSM",
+      "edition": "Prismes ARC-3 humaine, six voyants passifs",
+      "branche": "experiment/prismes-sra-playground-20261211",
+      "source": "c40905de9c99e4f48f1adf3064c3f7adc55366a6",
+      "baseMoteur": "a892ea9f7bde40ee8f3b8d13615660591a5d0441",
+      "agent": "SRA Agent / SIC / Solve All",
+      "credit": 1,
+      "niveaux": 6,
+      "niveauCourant": 2,
+      "premiereValidation": 34,
+      "lectureOpposeeManquee": 59,
+      "voyantSansEffet": 70,
+      "actions": 563,
+      "retoursAcquis": 563,
+      "arret": "level_active_time_budget",
+      "ouverturesL2": 19,
+      "clicsAvecReponsesOuvertesL2": 42,
+      "reponsesEngageesL2": 0,
+      "clicsSurEmplacementsFermesL2": 39,
+      "fermeturesParZoneDeRepriseL2": 19,
+      "fermeturesImmediatesL2": 12,
+      "clicsZoneDeRepriseL2": 66,
+      "resetsProtocole": 0,
+      "chromium": {
+        "actions": 596,
+        "credit": 1,
+        "niveauCourant": 2,
+        "arret": "level_active_time_budget"
+      },
+      "manuel": {
+        "coups": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ],
+        "clicsDeControle": 36,
+        "resultat": "WIN"
+      },
+      "limite": "Le signal est visible. La reconnaissance par le moteur et la raison du geste restent inconnues. L3 à L6 non observés pour SIC. Les 19 ouvertures concernent la trace native exclusivement.",
+      "runs": [
+        48864740993
+      ],
+      "empreinteTrajectoire": "34e54e292d2a9c614df316669fc2ef88d31de5276bef124e5d7a531043e16f17",
+      "bilan": "G03/PRSM.md",
+      "trace": "G03/PRSM-clics.json",
+      "verification": "G03/PRSM-verifier.mjs",
+      "correctionSic": false,
+      "programmeEbgTeste": false,
+      "g04": false,
+      "reserve": false
     }
   ]
 }
