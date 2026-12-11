@@ -1,0 +1,41 @@
+name: SIC lot 5 retained readings
+on:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths: ['.github/workflows/sic-lot5-readings.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  facts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Inspect prior decision premises before extending the selection
+        run: |
+          for game in SS06 SS08 SS09; do
+            gh run download 48700193413 --name "reader-$game-1" -D "$game"
+            test "$(cat "$game/source.sha")" = 817d3b1ba8c21b86c501dad71ad486b0b0e6d5db
+          done
+          python - <<'PY'
+          import json,collections
+          for g in ['SS06','SS08','SS09']:
+              counts=collections.Counter()
+              for line in open(g+'/run.jsonl.audit.jsonl'):
+                  a=json.loads(line)
+                  if a['kind']!='action':continue
+                  q=a['summary'].get('choice') or {}
+                  c=q.get('criterion','').split('.')[-1]
+                  if c not in ['test_reachable_object_response','prepare_transfer_alignment','preserve_conditional_access','follow_required_route']:continue
+                  f=q['facts']
+                  n=a['sequence']
+                  if 'relayStep' in f:continue
+                  group=f['kind']
+                  counts[group]+=1
+                  fact={k:f[k] for k in ('kind','command','actor','index','planned','from','to','target','contact','alignment','next','relay','revision') if k in f}
+                  if counts[group]<=2 or c in ['test_reachable_object_response','prepare_transfer_alignment']:print('READING',g,n,c,json.dumps(fact,separators=(',',':')))
+              print('GROUPS',g,dict(counts))
+          PY
