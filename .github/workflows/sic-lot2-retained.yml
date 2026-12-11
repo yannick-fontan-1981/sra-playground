@@ -5,6 +5,8 @@ on:
     paths:
       - docs/diagnostics/sic-clarity-lot-2/campaign-4/common-integration/import.test.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-6/import*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-8/import*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-8/verdicts.json
       - docs/diagnostics/sic-clarity-lot-2/campaign-7/import*.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-7/verdicts.json
       - .github/workflows/sic-lot2-retained.yml
@@ -35,7 +37,7 @@ jobs:
       - name: Exercise the optional joint importer and its negative cases
         run: |
           root=docs/diagnostics/sic-clarity-lot-2
-          node --test --test-concurrency=1 "$root"/campaign-{3,4}/common-integration/import.test.mjs "$root"/campaign-5/*.test.mjs "$root"/campaign-{6,7}/import.test.mjs
+          node --test --test-concurrency=1 "$root"/campaign-{3,4}/common-integration/import.test.mjs "$root"/campaign-5/*.test.mjs "$root"/campaign-{6,7,8}/import.test.mjs
       - name: Build the ordinary Playground with the reviewed sources
         run: |
           mkdir -p /tmp/retained

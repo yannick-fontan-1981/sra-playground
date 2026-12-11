@@ -1,0 +1,32 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {readFieldReviews} from '../../../../scripts/sic-exact-field-catalogue.mjs';
+import {withEighthCampaign,seventhRegistry} from './import-reviews.mjs';
+
+const exact=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
+const changes=JSON.parse(readFileSync(new URL('verdicts.json',import.meta.url)));
+test('All historical certificates and the reviewed replacements are accounted for',()=>{
+  const prior=seventhRegistry(exact);
+  const initial=readFieldReviews(),joint=withEighthCampaign(initial);
+  for(const [id,token] of joint.lotTwoSignatures){
+    const [g,n,f]=id.split('/');
+    assert.equal(exact[g][f][n-1],token,id);
+  }
+  for(const [id,rows] of initial.records)if(!joint.lotTwoSignatures.has(id))assert.equal(joint.records.get(id),rows,id);
+  for(const r of changes){
+    const {game:g,sequence:n,channel:f}=r;
+    assert.equal(prior[g][f].length,r.priorLength);
+    assert.equal(prior[g][f][n-1]??null,r.previous);
+    assert.equal(exact[g][f][n-1],r.signature);
+  }
+});
+test('A missing, exchanged or silently edited review cannot be imported',()=>{
+  const copy=structuredClone(exact);
+  const r=changes.find(c=>c.previous);
+  copy[r.game][r.channel][r.sequence-1]=r.previous;
+  assert.throws(()=>seventhRegistry(copy));
+  const edit=structuredClone(changes);
+  edit[0].before=edit.at(-1).before;
+  assert.throws(()=>withEighthCampaign({},JSON.stringify(edit)),/evidence changed/);
+});
