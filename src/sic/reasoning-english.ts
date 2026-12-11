@@ -357,7 +357,7 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
           : !relative.dy ? (Math.abs(relative.dx) === 1 ? 'directly ' : '') + axis(relative.dx, horizontal)
             : axis(relative.dy, vertical) + ' and ' + axis(relative.dx, horizontal)) + ' ' + renderTerm(relative.anchor, palette);
       })();
-      return [quantifier || value.numberLabel ? undefined : article, body, value.numberLabel, value.rankFromLeft && 'from the left', value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette) + (position ? ',' : ''), position].filter(Boolean).join(' ');
+      return [quantifier || value.numberLabel ? undefined : article, body, value.numberLabel, value.rankFromLeft && 'from the left', value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette) + (position && relative?.unit === 'pixel' ? ',' : ''), position].filter(Boolean).join(' ');
     }
   }
 }
