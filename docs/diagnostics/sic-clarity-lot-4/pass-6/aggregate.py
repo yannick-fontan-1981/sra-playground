@@ -1,10 +1,9 @@
 """Build the review tables from recorded verdicts. No thresholds or color decisions live here."""
 from verify import (read,read_delta,rebuild,old_review,here,fields,analyze,previous)
-from pathlib import Path
 from datetime import datetime
 from statistics import mean
 from collections import defaultdict
-import json,re
+import json
 
 def save(file,x):
     (here/file).write_text(json.dumps(x,ensure_ascii=False,separators=(',',':'))+'\n')
