@@ -1,4 +1,4 @@
-name: SIC 321 livraison sur la source intégrée
+name: SIC 321 · Résumé ordinaire sur le build v384
 on:
   push:
     branches: [codex/sic-clarity-lot-1-delivery-321]
@@ -8,101 +8,81 @@ permissions:
   actions: read
 env:
   TARGET: a1be176212b7fc47d7d425cd2539c24f53f5b798
-  BASE: a892ea9f7bde40ee8f3b8d13615660591a5d0441
-  VALIDATED: df430b7a2d4efab07e846cc1728a352e199c8108
-  PRIOR: c383b867b24c9718ffa47d3c49a5418613d0c203
 jobs:
-  compare-wa30:
+  browser:
+    name: Résumé livré / ${{ matrix.game }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
-    steps:
-      - name: Compare the public prefixes and the cost of identical work
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          while read -r id hash; do
-            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$id.zip"
-            echo "$hash  $id.zip" | sha256sum -c -
-            unzip -p "$id.zip" strict.jsonl > "$id.json"
-          done <<'IDS'
-          16545623659 f9b6519cd79ac4dc21622f3d1098426cb5b5e3cc99ab269fc5f114ffb0276baf
-          16564852930 2ee585cb418177afac04401f34a2984931087e008e0ccab57e1f7501d1ac2eb5
-          IDS
-          python3 - <<'PY'
-          import json
-          before,after = [json.load(open(str(a)+'.json')) for a in (16545623659,16564852930)]
-          assert before['code']==after['code']=='WA30'
-          assert before['reason']=='level_wall_time_budget' and after['reason']=='target_levels_completed'
-          assert after['authority']==after['actions']==613
-          for a,b in zip(before['levelStats'],after['levelStats'],strict=True):
-              assert a['budget']==b['budget']
-              print('LEVEL',a['level'],a['actions'],b['actions'],a.get('scoredMs',a['ms']),b['scoredMs'],b['budget']['activeTimeMs'])
-              if a['level']<9:
-                  for k in ['prefixHash','deltas','nodes','actions']:
-                      assert a[k]==b[k],(k,a['level'])
-                  for k in ['advance','resume']:
-                      x,y=a['costs'][k],b['costs'][k]
-                      assert x['count']==y['count']
-                      print('COST',k,x['count'],x['ms'],y['ms'])
-          for c in before['recentCommands']:
-              x=after['effects'][c['index']-1]
-              assert (x[0],x[7])==(c['id'],c['family'])
-          print('EIGHT_PREFIXES_MATCH_AND_COMMANDS_601_608_MATCH')
-          PY
-  package:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - game: DC22
+            original: 16545877059
+            digest: a43e205934ac4ef6b68c779c644973be2ab8aaee0776e5392582deb56cbceb12
+          - game: SS04
+            original: 16545756487
+            digest: 65acf43975206c196062143300469cc324856142300b8b9a821b94cd4c55d135
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.TARGET }}
-          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - name: Bind merge parents and preserve the exact source delta
+      - name: Verify all 512 files of the exact integrated distribution without rebuilding
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECEIPT: ${{ matrix.original }}
+          DIGEST: ${{ matrix.digest }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$TARGET"
-          test "$(git rev-parse HEAD^1)" = "$BASE"
-          test "$(git rev-parse HEAD^2)" = "$VALIDATED"
-          test "$(git rev-parse HEAD^{tree})" = "$(git rev-parse "$VALIDATED^{tree}")"
-          git rev-parse HEAD HEAD^{tree} HEAD^1 HEAD^1^{tree} HEAD^2 HEAD^2^{tree}
-          test "$(git rev-parse HEAD^1^{tree})" = "$PRIOR"
-          export LC_ALL=C
-          mkdir -p "$RUNNER_TEMP/source"
-          git cat-file commit HEAD > "$RUNNER_TEMP/source/merge.commit"
-          git rev-parse HEAD HEAD^{tree} HEAD^1 HEAD^1^{tree} HEAD^2 HEAD^2^{tree} > "$RUNNER_TEMP/source/refs.txt"
-          for side in HEAD HEAD^1; do
-            { git rev-parse "$side^{tree}"; git ls-tree -rt --format='%(objectname)' "$side"; } | sort -u > "$RUNNER_TEMP/$side.list"
-          done
-          comm -23 "$RUNNER_TEMP/HEAD.list" "$RUNNER_TEMP/HEAD^1.list" | git pack-objects --stdout > "$RUNNER_TEMP/source/integrated.pack"
-          (cd "$RUNNER_TEMP/source" && sha256sum integrated.pack merge.commit refs.txt | tee SHA256SUMS && du -h integrated.pack)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lot1-source-${{ env.TARGET }}
-          path: ${{ runner.temp }}/source/
-          retention-days: 30
-          compression-level: 0
-      - name: Rebuild the integrated tree and compare ordinary browser entry points
+          dir="$RUNNER_TEMP/qa"
+          mkdir -p "$dir" "$RUNNER_TEMP/ref"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$RECEIPT/zip" > "$RUNNER_TEMP/ref.zip"
+          echo "$DIGEST  $RUNNER_TEMP/ref.zip" | sha256sum -c -
+          unzip -qo "$RUNNER_TEMP/ref.zip" -d "$RUNNER_TEMP/ref"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16566777467/zip" > "$RUNNER_TEMP/build.zip"
+          echo "d4ada693c8cd381304a598bb47ab8a993e991f061cde14c3dc42c87561a8f9b2  $RUNNER_TEMP/build.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/build.zip" -d "$RUNNER_TEMP/distribution"
+          (cd "$RUNNER_TEMP/distribution" && sha256sum -c SHA256SUMS)
+          git rev-parse HEAD HEAD^{tree} > "$dir/refs.txt"
+          cmp "$RUNNER_TEMP/distribution/refs.txt" "$dir/refs.txt"
+          tar -xzf "$RUNNER_TEMP/distribution/dist.tar.gz"
+          cp "$RUNNER_TEMP/distribution/"*.sha256 "$dir/"
+          cmp "$RUNNER_TEMP/ref/bundle.sha256" "$dir/bundle.sha256"
+          sha256sum --quiet -c "$dir/dist.sha256"
+          test "$(wc -l < "$dir/dist.sha256")" = 512
+      - name: Play from L1 in ordinary SIC and compare visible fields and proof links
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-runtime/node_modules/playwright/index.mjs
+          GAME: ${{ matrix.game }}
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/build"
-          npm ci > "$RUNNER_TEMP/ci.log" 2>&1 || { tail -20 "$RUNNER_TEMP/ci.log"; exit 1; }
-          npm run build > "$RUNNER_TEMP/build.log" 2>&1 || { tail -25 "$RUNNER_TEMP/build.log"; exit 1; }
-          sha256sum dist/index.html dist/assets/*js > "$RUNNER_TEMP/build/bundle.sha256"
-          sha256sum "$RUNNER_TEMP/build/bundle.sha256"
-          echo "18fdfade0b9ce56932378d9ca05fa6b7d32d46dc68b0dca9012d93d5ef2371ff  $RUNNER_TEMP/build/bundle.sha256" | sha256sum -c -
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/build/dist.sha256"
-          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/build/refs.txt"
-          tar -czf "$RUNNER_TEMP/build/dist.tar.gz" dist
-          (cd "$RUNNER_TEMP/build" && sha256sum dist.tar.gz refs.txt bundle.sha256 dist.sha256 | tee SHA256SUMS && du -h dist.tar.gz)
+          dir="$RUNNER_TEMP/qa"
+          npm ci > "$dir/install.log" 2>&1
+          npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > "$dir/playwright.log" 2>&1
+          "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install chromium >> "$dir/playwright.log" 2>&1
+          GITHUB_SHA="$TARGET" node scripts/verify-sic-lot1-ordinary.mjs browser "$dir" "$GAME"
+          sha256sum --quiet -c "$dir/dist.sha256"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const {GAME, RUNNER_TEMP, TARGET}=process.env;
+          const [a,b]=['ref','qa'].map(d=>JSON.parse(fs.readFileSync(RUNNER_TEMP+'/'+d+'/'+GAME+'-browser.json')));
+          assert.equal(b.sha,TARGET);
+          assert.equal(a.sha,'6155eb0f8cbd2594f2061506d619496a7efa76b4');
+          for (const k of ['game','url','verdict','coverage','rows','reset','effectsSha256']) assert.deepEqual(a[k],b[k],k);
+          const proof = r=>r.links.map(({title,...e})=>e);
+          assert.deepEqual(proof(a),proof(b));
+          console.log('IDENTICAL',GAME,b.verdict,b.rows.length,b.rows.flatMap(r=>r.fields).length,b.links.length,b.reset?.link);
+          JS
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: lot1-dist-${{ env.TARGET }}
-          path: ${{ runner.temp }}/build/
-          retention-days: 30
-          compression-level: 0
+          name: v384-${{ matrix.game }}-${{ env.TARGET }}
+          path: ${{ runner.temp }}/qa/
+          retention-days: 60
