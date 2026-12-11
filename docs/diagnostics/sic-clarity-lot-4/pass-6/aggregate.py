@@ -97,7 +97,16 @@ def main():
         review.extend(['','## '+g,'',r['comment'],'',f"Prochaine vérification · {r['next']}"])
     save('summary.json',summary)
     save('totals.json',totals)
-    for name,lines in [('examples.md',examples),('review.md',review),('length.md',lengths),('playground.md',colors)]:
+    # Keep the individual English comparisons browsable without loading all games.
+    (here/'examples').mkdir(exist_ok=True)
+    sections='\n'.join(examples).split('\n## ')
+    index=[sections[0].rstrip(),'',*table(['Jeu','Gestes revus'])]
+    for section in sections[1:]:
+        g=section.splitlines()[0]
+        assert g in summary
+        doc('examples/'+g+'.md',['# '+section.rstrip()])
+        index.append(row(f'[{g}](examples/{g}.md)',section.count('\n### ')))
+    for name,lines in [('examples.md',index),('review.md',review),('length.md',lengths),('playground.md',colors)]:
         doc(name,lines)
     print('Proposed',totals['proposals'],'changed',totals['changed'],'white',totals['visible'],'long',totals['long'])
 if __name__=='__main__':main()

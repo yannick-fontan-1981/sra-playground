@@ -139,7 +139,19 @@ def verify():
     assert totals['views']==sum(len(j['visits']) for j in jobs)
     for key in ('fields','links','images'):
         assert totals[key]==sum(j['links'][key] for j in jobs if j['links'])
-    assert totals['examples']==sum(line.startswith('### ') for line in (here/'examples.md').read_text().splitlines())
+    assert totals['examples']==sum(line.startswith('### ') for g in summary for line in (here/'examples'/(g+'.md')).read_text().splitlines())
+    assert len(jobs)==len(read(here/'request.json')['groups'])==10
+    assert [j['games'] for j in jobs]==read(here/'request.json')['groups']
+    assert len(read(here/'artifacts.json')['replays'])==len(jobs)
+    assert all(any(a['name'].startswith(f"lot4-{source['sha']}-{n}-") for a in read(here/'artifacts.json')['replays']) for n in range(10))
+    assert totals['activeMs']=={r['game']:sum(x['activeMs'] for x in r['perLevel']) for j in jobs for r in j['results']}
+    before,rows=rebuild('SS02',read_delta(here,'SS02'))
+    assert all(before[n-1][3][1]==rows[n-1][3][1] for n in range(6,41))
+    before,rows=rebuild('SERI',read_delta(here,'SERI'))
+    assert all(before[n-1][3][0]==rows[n-1][3][0] for n in old_rules['SERI']['add'][0])
+    current=read(here/'registry-status.json')
+    assert current['current']+current['different']+current['missing']==sum(totals['proposals'])
+    assert current['current']+totals['visibleOutsideSelection']==sum(totals['visible'])
     target=read(here/'qualify-request.json')
     proof=read(here/'artifacts.json')['qualification']
     assert proof['total']==proof['linked']==target['proposed']==sum(totals['proposals'])
