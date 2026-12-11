@@ -1,3 +1,6 @@
+import { symbolicDigest } from '../logos-engine/v6-hash.ts';
+import type { NativeRows } from '../logos-engine/v6-native-types.ts';
+import { measureComponentTranslations } from './observed-translation.ts';
 import { choiceRationale, type ChoiceRationale, type CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { PushAccessPlan, measurePushAccessReturn } from './observed-push-access.ts';
@@ -109,7 +112,7 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
     if (before.bodies.length) {
       if (index === 0 && field.marks.length && field.marks.every(mark => before.bodies.includes(mark))) {
         why.push(action('hold', { subject: noun('block', { modifier: 'placed', ...(before.bodies.length > 1 ? { plural: true } : {}) }),
-          object: count('plate', field.marks.length, field.marks.length), tense: 'can',
+          object: field.marks.length === 1 ? plate(field.marks[0]!) : count('plate', field.marks.length, field.marks.length), tense: 'can',
           destination: { preposition: 'during', term: noun('approach') } }));
       } else why.push(action('need', { subject: noun('block', { article: 'no' }), purpose: action('move') }));
     }
@@ -145,7 +148,8 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
 
 /** The common reader verifies command revisions and session scope first.
  * Check every measured position independently of the native match flag. */
-export function pushAccessFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale): Clause | undefined {
+export function pushAccessFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale,
+  boards?: { before: NativeRows; after: NativeRows }): Clause | undefined {
   const c = receipt.nativeCheck, f = c?.observationFacts as Measurement | undefined, q = choice.facts;
   const step = q.step as Step | undefined;
   if (!c || !f || !step || !choice.criterion.startsWith('push.') || q.index !== choice.capturedAt.stepIndex
@@ -195,6 +199,26 @@ export function pushAccessFinding(receipt: DirectionalReturn, choice: CapturedCh
         reports.push(action('remain', { subject: noun('passage', { location: at(gate.at) }), state: 'open', tense: 'past' }));
       else if (contact && f.marks.includes(contact.landing) && gate.before === role.closed && gate.after === role.closed)
         reports.push(action('remain', { subject: noun('passage', { location: at(gate.at) }), state: 'closed', tense: 'past' }));
+    }
+  }
+  // A grid position identifies the role used by the planner. Separately
+  // match unique masks in both returned images. Even when they agree on
+  // displacement, the command need not act directly on a visible shape.
+  if (boards && boards.before[0]?.length && boards.before.length === boards.after.length
+    && boards.before.every((row,i)=>row.length === boards.before[0]!.length && row.length === boards.after[i]?.length)
+    && f.beforeRef.endsWith(':frame:'+symbolicDigest(boards.before).slice(0,16))
+    && f.afterRef.endsWith(':frame:'+symbolicDigest(boards.after).slice(0,16))) {
+    const area = boards.before.length * boards.before[0].length;
+    const matches = measureComponentTranslations(boards.before, boards.after, p => p.area >= 4 && p.area * 4 < area);
+    if (matches.length && matches.length <= 2 && matches.every(m => same(m.displacement, change.delta))) {
+      const [dx,dy] = change.delta as [number,number];
+      for (const { from } of matches) reports.push(action('shift', {
+        subject: noun('shape', { article: 'a', modifier: 'matching', ink: from.color,
+          ...(matches.length > 1 ? { location: site(from.bbox[0]+1,from.bbox[1]+1,'pixel') } : {}) }),
+        object: count('pixel', Math.abs(dx || dy)), manner: dx ? dx > 0 ? 'right' : 'left' : dy > 0 ? 'down' : 'up',
+        tense: 'past' }));
+      reports.push(action('remain', { subject: noun('control', { article: undefined, modifier: 'direct',
+        of: noun('shape', matches.length === 1 ? { article: 'this' } : { article: 'these', plural: true }) }), state: 'unconfirmed' }));
     }
   }
   return sentences(...reports);

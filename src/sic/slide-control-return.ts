@@ -4,7 +4,7 @@ import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
-import { action, noun, sentences, site, termList } from './reasoning-english.ts';
+import { action, count, noun, pair, reference, sentences, site, termList } from './reasoning-english.ts';
 
 const family = 'sic_cavity_access';
 const schema = 'sic.distinguish-slide-control.v1';
@@ -18,7 +18,16 @@ export function controlSample(input: string, beforeRef: string, afterRef: string
   const width = before[0]?.length;
   if (!width || before.length !== after.length || ![...before,...after].every(row=>row.length===width)) return;
   const matches = measureComponentTranslations(before, after, part => part.area >= 4 && part.area * 4 < before.length * width);
-  if (!matches.length || matches.length > 4) return;
+  if (!matches.length) {
+    // A single filled rectangle can be located even without any surviving shape.
+    const pixels = before.flatMap((row,y)=>row.flatMap((v,x)=>v===after[y]![x]?[]:[[x,y] as const]));
+    if (!pixels.length || pixels.length > width * before.length / 4) return;
+    const xs=pixels.map(p=>p[0]), ys=pixels.map(p=>p[1]);
+    const box=[Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] as const;
+    if ((box[2]-box[0]+1)*(box[3]-box[1]+1)!==pixels.length) return;
+    return { family, schema, input, beforeRef, afterRef, box, size:pixels.length, pairs:[] };
+  }
+  if (matches.length > 4) return;
   const images = frames?.every(f=>f.length===before.length && f.every(row=>row.length===width))
     ? frames.map(f=>geometricComponents(f)) : [];
   const pairs = matches.map(({from,to,displacement:[dx,dy]})=>{
@@ -40,7 +49,7 @@ export function controlSample(input: string, beforeRef: string, afterRef: string
   return { family, schema, input, beforeRef, afterRef, pairs };
 }
 
-export function openingSample(input:string,beforeRef:string,afterRef:string,{before,after}:Boards,boxes:readonly NativeBox[]) {
+export function openingSample(input:string,beforeRef:string,afterRef:string,{before,after,frames}:Boards,boxes:readonly NativeBox[]) {
   const width=before[0]?.length;
   if (!width || before.length!==after.length || ![...before,...after].every(row=>row.length===width)
     || !boxes.length || boxes.length>3 || new Set(boxes.map(b=>JSON.stringify(b))).size!==boxes.length) return;
@@ -49,7 +58,37 @@ export function openingSample(input:string,beforeRef:string,afterRef:string,{bef
     for (let y=t;y<=b;y++) for (let x=l;x<=r;x++) if (before[y]![x]!==after[y]![x]) return;
   }
   const same = before.every((row,y)=>row.every((p,x)=>p===after[y]![x]));
-  return { family, schema:openingSchema, input, beforeRef, afterRef, boxes, same };
+  const changed = same && frames?.every(f=>f.length===before.length && f.every(row=>row.length===width))
+    ? frames.findIndex(f=>f.some((row,y)=>row.some((p,x)=>p!==before[y]![x]))) : -1;
+  const pairs=controlSample(input,beforeRef,afterRef,{before,after,frames})?.pairs ?? [];
+  const patch = changed<0 ? undefined : controlSample(input,beforeRef,afterRef,{before,after:frames![changed]!});
+  return { family, schema:openingSchema, input, beforeRef, afterRef, boxes, same, changed, pairs, temporary:patch?.box };
+}
+
+function correspondences(pairs: NonNullable<ReturnType<typeof controlSample>>['pairs']) {
+  return pairs.map(({ink,start,end})=>action('have',{
+    subject:noun('shape',{ink,location:center(start)}),object:noun('match',{article:'a',location:center(end),
+      relativeTo:{anchor:noun('position',{article:'its',modifier:'initial'}),unit:'pixel',dx:end[0]-start[0],dy:end[1]-start[1]}})}));
+}
+
+export function overlapFinding(receipt:DirectionalReturn, choice:CapturedChoiceRationale, boards:Boards) {
+  const check=receipt.nativeCheck, f=check?.observationFacts;
+  if (!f || check?.family!==family || check.reason!=='official_boundary' || f.schema!=='sic.slide-overlap.v1'
+    || f.beforeRef!==choice.capturedAt.observationRef || f.afterRef!==check.observationRef
+    || f.input!==choice.facts.command || f.input!=='ACTION'+receipt.command || !choice.evidence.includes(f.beforeRef as string)
+    || !Number.isSafeInteger(f.frameIndex) || !Array.isArray(choice.facts.openings)
+    || !choice.facts.openings.some(box=>JSON.stringify(box)===JSON.stringify(f.target))) return;
+  const target=f.target as NativeBox, frame=boards.frames?.[Number(f.frameIndex)];
+  if (!frame || !Array.isArray(target) || target.length!==4 || !target.every(Number.isSafeInteger)) return;
+  const [l,t,r,b]=target;
+  if (l<0 || t<0 || r<l || b<t || b>=boards.before.length || r>=boards.before[0]!.length
+    || frame.length!==boards.before.length || !frame.every((row,y)=>row.length===boards.before[y]!.length)) return;
+  let changed=false;
+  for(let y=t;y<=b;y++) for(let x=l;x<=r;x++) if(frame[y]![x]!==boards.before[y]![x]) changed=true;
+  if(!changed) return;
+  return sentences(action('show',{subject:reference('frame',Number(f.frameIndex)+1),content:action('overlap',{
+    subject:noun('piece',{article:'a',modifier:'moving'}),object:noun('opening',{location:center(target)}),tense:'past'})}),
+    action('complete',{subject:noun('SIC'),object:reference('level',receipt.fromLevel),tense:'past'}));
 }
 
 export function controlFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale, boards: Boards) {
@@ -64,21 +103,30 @@ export function controlFinding(receipt: DirectionalReturn, choice: CapturedChoic
     const boxes=choice.facts.openings as NativeBox[];
     if (!Array.isArray(boxes) || boxes.length!==choice.facts.slots) return;
     const sample=openingSample(input,before,check.observationRef,boards,boxes);
-    if (!sample || sample.same!==facts.same || JSON.stringify(boxes)!==JSON.stringify(facts.boxes)) return;
-    return sentences(action('remain',{subject:noun('opening',{modifier:'candidate',...(boxes.length>1?{plural:true}:{}),
+    if (!sample || JSON.stringify(sample.temporary)!==JSON.stringify(facts.temporary) || sample.changed!==facts.changed || JSON.stringify(sample.pairs)!==JSON.stringify(facts.pairs) || sample.same!==facts.same || JSON.stringify(boxes)!==JSON.stringify(facts.boxes)) return;
+    return sentences(...correspondences(sample.pairs),action('remain',{subject:noun('opening',{modifier:'candidate',...(boxes.length>1?{plural:true}:{}),
       location:termList(...boxes.map(center))}),state:'unchanged',destination:{preposition:'on',term:noun('board',{modifier:'settled'})},tense:'past'}),
       ...(sample.same?[action('match',{subject:noun('board',{modifier:'settled'}),object:noun('board',{modifier:'earlier'}),tense:'past'})]:[]),
+      ...(!sample.same && facts.revisited===true?[action('match',{subject:noun('board',{modifier:'settled'}),object:noun('arrangement',{modifier:'known',article:'a'}),tense:'past'})]:[]),
+      ...(sample.changed>=0?[action('show',{subject:reference('frame',sample.changed+1),object:noun('change',{article:'a',modifier:'temporary'}),tense:'past',
+        ...(sample.temporary?{destination:{preposition:'between' as const,term:pair(site(sample.temporary[0]+1,sample.temporary[1]+1),site(sample.temporary[2]+1,sample.temporary[3]+1))}}:{})})]:[]),
       action('remain',{subject:noun('entry',{of:noun('piece',{article:'a'})}),state:'unconfirmed'}));
   }
   if (facts.schema!==schema || choice.facts.strategy!=='learn_slide_control') return;
   const sample = controlSample(input,before,check.observationRef,boards);
   if (!sample || JSON.stringify(sample.pairs) !== JSON.stringify(facts.pairs)) return;
+  if (sample.box) {
+    if (JSON.stringify(facts.box)!==JSON.stringify(sample.box) || facts.size!==sample.size) return;
+    const [l,t,r,b]=sample.box;
+    return sentences(action('change',{subject:noun('patch',{article:'a',of:count('pixel',sample.size,undefined,'connected')}),tense:'past',
+      destination:{preposition:'between',term:pair(site(l+1,t+1),site(r+1,b+1))}}),
+      action('remain',{subject:pair(noun('piece',{modifier:'controlled'}),noun('direction',{article:'its'})),state:'unknown'}));
+  }
   return sentences(...sample.pairs.map(pair=>{
     const {ink,start,end}=pair;
     if ('path' in pair) return action('show',{subject:noun('animation'),content:action('move',{
       subject:noun('shape',{ink}),tense:'past',origin:center(start),destination:{preposition:'to',term:center(end)},
       manner:end[0]!==start[0] ? end[0]>start[0]?'right':'left' : end[1]>start[1]?'down':'up' })});
-    return action('have',{subject:noun('shape',{ink,location:center(start)}),
-      object:noun('match',{article:'a',location:center(end)})});
+    return correspondences([pair])[0]!;
   }),action('remain',{subject:noun('effect',{modifier:'direct',of:commandTerm(input)!}),state:'unconfirmed'}));
 }

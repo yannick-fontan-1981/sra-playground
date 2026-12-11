@@ -225,7 +225,7 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied'
   | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
-    numberLabel?: number; widthPixels?: number; rankFromLeft?: number; contrast?: true | 'swatch'; relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
+    numberLabel?: number; widthPixels?: number; rankFromLeft?: number; contrast?: true | 'swatch'; relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' | 'pixel' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number; contrast?: true | 'swatch' }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'turn' | 'receiver' | 'level' | 'frame' | 'action' | 'step'; index: number }
@@ -236,8 +236,8 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
   | { kind: 'pair'; left: Term; right: Term };
 
 type Action = {
-  kind: 'action'; afterMoves?: { moves: number; anchor: Term }; subject?: Term; verb: keyof typeof verbs; object?: Term;
-  manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'up' | 'down' | 'left' | 'right' | 'clockwise' | 'counterclockwise';
+  kind: 'action'; afterMoves?: { moves: number; anchor: Term }; inMoves?: number; subject?: Term; verb: keyof typeof verbs; object?: Term;
+  manner?: 'each' | 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'up' | 'down' | 'left' | 'right' | 'clockwise' | 'counterclockwise';
   state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed' | 'vertical' | 'horizontal';
   origin?: Term;
   instrument?: Term;
@@ -331,7 +331,7 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     case 'noun': {
       const ink = value.ink !== undefined && palette[value.ink] ? distinctInk(value.ink, palette, value.contrast) : undefined;
       const quantifier = value.modifier === 'both' || value.modifier === 'all';
-      const earlyModifier = quantifier || (value.contrast && ['visible','controlled','leftmost','rightmost'].includes(value.modifier??'')) || value.modifier === 'brightest' || value.modifier === 'selected'
+      const earlyModifier = (value.head === 'shape' && value.modifier === 'matching') || quantifier || (value.contrast && ['visible','controlled','leftmost','rightmost'].includes(value.modifier??'')) || value.modifier === 'brightest' || value.modifier === 'selected'
         || value.modifier === 'larger' || value.modifier === 'smaller' || value.modifier === 'largest' || value.modifier === 'smallest';
       const body = [value.widthPixels && value.widthPixels+'-pixel-wide', value.rankFromLeft && rankWord(value.rankFromLeft), earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
         value.plural || quantifier ? pluralNoun(value.head) : nouns[value.head]].filter(Boolean).join(' ');
@@ -346,7 +346,7 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
           : !relative.dy ? (Math.abs(relative.dx) === 1 ? 'directly ' : '') + axis(relative.dx, horizontal)
             : axis(relative.dy, vertical) + ' and ' + axis(relative.dx, horizontal)) + ' ' + renderTerm(relative.anchor, palette);
       })();
-      return [quantifier || value.numberLabel ? undefined : article, body, value.numberLabel, value.rankFromLeft && 'from the left', value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette), position].filter(Boolean).join(' ');
+      return [quantifier || value.numberLabel ? undefined : article, body, value.numberLabel, value.rankFromLeft && 'from the left', value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette) + (position ? ',' : ''), position].filter(Boolean).join(' ');
     }
   }
 }
@@ -363,6 +363,23 @@ export function renderClause(clause: Clause, palette: readonly string[] = []): s
   if (clause.kind === 'comparison') {
     const relation = plural(clause.left) ? { exceeds: 'exceed', 'is less than': 'are less than', equals: 'equal', 'is at most': 'are at most' }[clause.relation] : clause.relation;
     return `${renderTerm(clause.left, palette)} ${relation} ${renderTerm(clause.right, palette)}`;
+  }
+  // Factor the common subject and destination only when all three
+  // alternatives have exactly the same arguments and no other qualifiers.
+  if (clause.kind === 'test' && clause.prediction.kind === 'link' && clause.prediction.relation === 'or') {
+    const {lead,follow}=clause.prediction;
+    if (lead.kind==='link' && lead.relation==='or' && follow.kind==='action' && follow.subject && follow.destination) {
+      const alternatives=[lead.lead,lead.follow,follow];
+      if (alternatives.every((part,i)=>part.kind==='action' && part.verb===['cross','stop','stay'][i]
+        && Object.keys(part).every(k=>['kind','verb','subject','destination'].includes(k))
+        && !!part.destination && part.destination.preposition===['through','in','outside'][i]
+        && JSON.stringify(part.subject)===JSON.stringify(follow.subject)
+        && JSON.stringify(part.destination.term)===JSON.stringify(follow.destination?.term))
+        && !plural(follow.subject) && !plural(follow.destination.term)) {
+        const [cross,stop,stay]=alternatives.map(a=>a.kind==='action' ? verbs[a.verb][1] : '');
+        return `check ${clause.certainty} ${renderTerm(follow.subject,palette)} ${cross} through ${renderTerm(follow.destination.term,palette)}, ${stop} in it, or ${stay} outside`;
+      }
+    }
   }
   if (clause.kind === 'test') return `check ${clause.certainty} ${renderClause(clause.prediction, palette)}`;
   if (clause.kind === 'link') return `${renderClause(clause.lead, palette)}${clause.punctuation === 'comma' ? ',' : clause.punctuation === 'semicolon' ? ';' : ''} ${clause.relation} ${renderClause(clause.follow, palette)}`;
@@ -389,7 +406,8 @@ export function renderClause(clause: Clause, palette: readonly string[] = []): s
     && destination.term.kind === 'noun' && destination.term.head === 'position' && destination.term.modifier === 'same';
   const actor = singleStay ? noun(subject.head, { modifier: subject.modifier, ink: subject.ink }) : subject;
   const delay = clause.afterMoves;
-  const when = delay && renderTerm(count('move',delay.moves),palette)+' after '+renderTerm(delay.anchor,palette)+',';
+  const when = delay ? renderTerm(count('move',delay.moves),palette)+' after '+renderTerm(delay.anchor,palette)+','
+    : clause.inMoves === undefined ? undefined : 'in ' + renderTerm(count('move',clause.inMoves),palette)+',';
   return [when, actor && renderTerm(actor, palette), verb, complement, object && renderTerm(object, palette), state, manner,
     origin && `from ${renderTerm(origin, palette)}`,
     along && `along ${renderTerm(along, palette)}`,
@@ -449,7 +467,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
         && (t.relativeTo === undefined || (() => {
           const r = t.relativeTo as Record<string, unknown>;
           return !!r && typeof r === 'object' && term(r.anchor, n + 1) && finite(r.dx) && finite(r.dy)
-            && ['cell', 'square'].includes(String(r.unit));
+            && ['cell', 'square', 'pixel'].includes(String(r.unit));
         })());
       case 'input': return finite(t.command) && (t.point === undefined || Array.isArray(t.point) && t.point.length === 2 && t.point.every(finite));
       case 'reference': return ['turn', 'receiver', 'level', 'frame', 'action', 'step'].includes(String(t.unit)) && finite(t.index);
@@ -475,6 +493,8 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
     case 'action': {
       if (typeof clause.verb !== 'string' || !Object.hasOwn(verbs, clause.verb)) return false;
       if (!['subject', 'object', 'origin', 'instrument', 'location', 'extent', 'along'].every(key => clause[key] === undefined || term(clause[key]))) return false;
+      if (clause.inMoves !== undefined && (typeof clause.inMoves !== 'number' || !Number.isSafeInteger(clause.inMoves)
+          || clause.inMoves < 1 || clause.afterMoves !== undefined)) return false;
       if (clause.afterMoves !== undefined) {
         const delay = clause.afterMoves as Record<string, unknown>;
         if (!delay || typeof delay.moves!=='number' || !Number.isSafeInteger(delay.moves) || delay.moves < 1 || !term(delay.anchor)) return false;

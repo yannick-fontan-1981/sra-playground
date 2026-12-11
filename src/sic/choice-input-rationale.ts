@@ -63,6 +63,8 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
     const equal = choice.witnessedReturns === 0 && choice.alternativeReturns === 0 && alternate
       ? action('have', { subject: pair(probe, alternate), object: noun('test', { article: 'no', modifier: 'recorded' }),
         destination: { preposition: 'in', term: noun('comparison', { article: 'this' }) } })
+      : alternate && choice.witnessedReturns === choice.alternativeReturns
+        ? action('have', { subject: pair(probe, alternate), object: count('test', choice.witnessedReturns, undefined, 'recorded'), manner: 'each' })
       : compareTerms(count('test', choice.witnessedReturns), 'equals', count('test', choice.alternativeReturns));
     const nearer = target?.markerDistanceToCenter !== undefined && peer?.markerDistanceToCenter !== undefined
       && target.markerDistanceToCenter < peer.markerDistanceToCenter;
@@ -75,7 +77,7 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
           destination: { preposition: 'before', term: shape(peer!, alternate) } }),
         compareTerms(count('pixel', target.shape!.area), 'exceeds', count('pixel', peer!.shape!.area)))
       : action('rank', { subject: noun('testOrder'), object: probe, state: 'first',
-          ...(directProbe && alternate && choice.witnessedReturns === choice.alternativeReturns
+          ...(alternate && choice.witnessedReturns === choice.alternativeReturns
             ? { purpose: action('resolve', { object: noun('tie') }) } : {}) });
     criterion += nearer ? '.central_mark' : larger ? '.larger_shape' : '.input_order';
     rank = sentences(equal, tiebreak);

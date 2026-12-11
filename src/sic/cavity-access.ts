@@ -688,12 +688,16 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
             : 'The return differs from the predicted resting positions or obstacle phase. SIC ended this route to reassess the board.' } : {}),
           ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
-      const sample = !scored && proposal.measuresDirection && before.level_epoch === after.level_epoch
+      const overlap = scored && proposal.reviewOpenings && observeMeasuredOpening(first,frames ?? [],state,proposal.reviewOpenings);
+      const sample = overlap && !overlap.contactOnly ? { family:cavityAccessId, schema:'sic.slide-overlap.v1',
+        input:proposal.actions[_index]!.action_ref, beforeRef:before.observation_ref, afterRef:after.observation_ref,
+        frameIndex:overlap.proof.frameIndex, target:overlap.target }
+        : !scored && proposal.measuresDirection && before.level_epoch === after.level_epoch
         ? controlSample(proposal.actions[_index]!.action_ref, before.observation_ref, after.observation_ref, { before:first, after:second, frames })
         : !scored && proposal.comparesSlot && !proposal.expectedFrame && before.level_epoch === after.level_epoch
           && before.state === after.state && proposal.reviewOpenings && !observeMeasuredOpening(first, frames ?? [], state, proposal.reviewOpenings)
           ? openingSample(proposal.actions[_index]!.action_ref, before.observation_ref, after.observation_ref,
-            { before:first, after:second }, proposal.reviewOpenings) : undefined;
+            { before:first, after:second, frames }, proposal.reviewOpenings) : undefined;
       const boxes = proposal.expectedStop && state.body ? bodyOutsideMask(second, state.body, state.motion) : [];
       const matched = scored ? null : proposal.expectedFrame ? after.frame_hash === proposal.expectedFrame
         : proposal.expectedStop && boxes.length === 1
@@ -701,7 +705,8 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       return { matched, seal_prefix: true, reason: scored ? 'official_boundary'
         : matched === false ? proposal.expectedFrame ? 'observed_board_differs_from_replayed_transition'
           : 'observed_return_contradicts_timing_forecast' : 'observe_slide_and_stop',
-        ...(sample ? { resolutionObservation: sample } : {}),
+        ...(sample ? { resolutionObservation: sample.schema === 'sic.settled-openings.v1'
+          ? { ...sample, revisited:Object.hasOwn(state.transitions, after.frame_hash) } : sample } : {}),
         ...(!scored && matched === true ? { observed: proposal.expectedFrame ? 'The board returned to the observed arrangement selected for the next comparison.'
           : 'The moving piece stopped at the projected square.' } : {}),
         ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
