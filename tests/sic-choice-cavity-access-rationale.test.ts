@@ -99,3 +99,12 @@ test('area centres and tied probes leave entry hypothetical after a repeated arr
   facts.frontier!.comparison = { ...facts.frontier!.comparison, otherInputs: 3 };
   assert.doesNotMatch(render(facts).why, /2 possible openings/);
 });
+
+test('two pairs of matching sides may nominate the same visible opening', () => {
+  const facts = comparison();
+  facts.slots = 3;
+  facts.openings = [[8, 0, 10, 2], [8, 0, 10, 2], [1, 3, 5, 7]];
+  const { why } = render(facts);
+  assert.match(why, /2 possible openings.*pixel \(10, 2\) and pixel \(4, 6\)/);
+  assert.equal(facts.openings.length, 3);
+});

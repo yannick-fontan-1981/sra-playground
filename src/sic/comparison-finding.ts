@@ -44,19 +44,24 @@ export function comparisonFinding(receipt: DirectionalReturn, choice: CapturedCh
   if (!Array.isArray(openings) || !openings.length || openings.length !== facts.slots
     || before.length !== after.length || before.some((row, y) => row.length !== after[y]?.length)) return;
   const changed = [];
+  const sites = new Set<string>();
   for (const box of openings) {
     if (!Array.isArray(box) || box.length !== 4 || !box.every(Number.isSafeInteger)) return;
     const [l,t,r,b] = box;
     if (l < 0 || t < 0 || l > r || t > b || b >= before.length || r >= before[0]!.length) return;
+    // Two opposing pairs may nominate the same visible rectangle.
+    const id = box.join(',');
+    if (sites.has(id)) continue;
+    sites.add(id);
     if (before.slice(t, b + 1).some((row, y) => row.slice(l, r + 1).some((v, x) => v !== after[t+y]![l+x]))) changed.push(box);
   }
-  if (!changed.length || changed.length === openings.length) return;
+  if (!changed.length || changed.length === sites.size) return;
   const [l,t,r,b] = changed[0]!;
   return sentences(action('change', { subject: count('opening', changed.length, undefined, 'candidate'),
       object: noun('appearance', { article:changed.length === 1 ? 'its' : 'their' }), tense: 'past' }),
     action('include', { subject: noun('change', { plural:true }), tense:'past',
       object: noun('opening', { location: site((l+r)/2+1,(t+b)/2+1,'pixel') }) }),
-    action('stay', { subject: count('opening', openings.length - changed.length, undefined, 'candidate'), state:'unchanged', tense:'past' }),
+    action('stay', { subject: count('opening', sites.size - changed.length, undefined, 'candidate'), state:'unchanged', tense:'past' }),
     action('match', { subject: noun('board', { modifier:'settled' }), object: noun('arrangement', { modifier:'earlier', article:'a' }), tense:'past' }),
     action('remain', { subject: noun('entry', { of: noun('piece', { article:'a' }) }), state:'unconfirmed' }));
 }

@@ -33,6 +33,10 @@ test('changed openings are located on the settled board and entry remains unconf
       beforeRef, afterRef, command:'ACTION1', repeated:true, sameBoard:false } } } as unknown as DirectionalReturn;
   const read = (after:number[][]) => comparisonFinding(receipt,choice,false,{ before:[[1,2,3]],after });
   assert.match(renderSentence(read([[1,2,4]])!), /1 candidate opening changed.*pixel \(3, 1\).*1 candidate opening stayed unchanged.*unconfirmed/);
+  const twice = { ...choice, facts: { ...choice.facts, slots: 4,
+    openings: [[0,0,0,0],[2,0,2,0],[2,0,2,0],[0,0,0,0]] } };
+  const deduplicated = comparisonFinding(receipt, twice, false, { before:[[1,2,3]], after:[[1,2,4]] });
+  assert.deepEqual(deduplicated, read([[1,2,4]]));
   assert.equal(read([[1,2,3]]), undefined);
   assert.equal(read([[1,2]]), undefined);
 });

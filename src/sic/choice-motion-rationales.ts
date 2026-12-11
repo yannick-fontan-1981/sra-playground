@@ -58,8 +58,13 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
     const piece = facts.tracked
       ? noun('piece', { modifier: 'tracked', ink: facts.tracked.ink, location: center(facts.tracked.box) })
       : noun('piece', { article: 'a', modifier: 'matching' });
-    const opening = facts.openings?.length === 1
-      ? noun('opening', { modifier: facts.slots ? 'candidate' : 'matching', location: center(facts.openings[0]!) })
+    // Opposite sides can identify the same box on both axes. Keep both
+    // hypotheses in the facts, but count each visible opening only once.
+    const visible = facts.openings?.length === facts.slots
+      ? [...new Map(facts.openings.map(box => [box.join(','), box])).values()] : facts.openings;
+    const sites = visible?.length && facts.openings?.length === facts.slots ? visible.length : facts.slots;
+    const opening = visible?.length === 1
+      ? noun('opening', { modifier: facts.slots ? 'candidate' : 'matching', location: center(visible[0]!) })
       : noun('opening', { article: 'a', modifier: 'candidate' });
     const control = frontier?.facts as CavityAccessChoiceFacts['frontier'];
     const probe = control && commandTerm(control.comparison.probe);
@@ -97,9 +102,9 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
         destination: { preposition: 'between', term: pair(n('board', 'current'), n('return', 'next')) } });
     } else {
       if (facts.slots) {
-        why.push(action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'candidate') }));
-        if (facts.openings?.length) why.push(action('include', { subject: noun('opening', { modifier: 'candidate', plural: true }),
-          object: termList(...facts.openings.slice(0, 3).map(center)) }));
+        why.push(action('mark', { subject: n('border', 'paired'), object: c('opening', sites, 'candidate') }));
+        if (visible?.length) why.push(action('include', { subject: noun('opening', { modifier: 'candidate', plural: true }),
+          object: termList(...visible.slice(0, 3).map(center)) }));
         why.push(action('remain', { subject: noun('role', { of: noun('opening', { article: 'these', plural: true }) }), state: 'unknown' }));
       } else why.push(action('change', { subject: n('obstacle'), object: noun('stop', { of: piece }), tense: 'may' }));
       if (control?.depth && probe) why.push(action('repeat', { subject: direction, object: n('transition', 'observed'),
@@ -122,7 +127,7 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
     // Keep preparation, replay and tracked-piece explanations on their own paths.
     const cmp = control?.comparison, rival = cmp?.alternative && commandTerm(cmp.alternative);
     if (facts.strategy === 'compare_access_to_slot' && !facts.tracked && !facts.revised
-      && facts.slots > 1 && facts.openings?.length === facts.slots && control?.depth === 0
+      && sites > 1 && visible && facts.openings?.length === facts.slots && control?.depth === 0
       && cmp && cmp.probe === facts.command && rival && cmp.witnessedReturns > 0 && cmp.otherInputs === 3
       && new Set([cmp.probe, ...(cmp.nearestAlternatives ?? []).map(a => a.action)].filter(k => /^ACTION[1-4]$/.test(k))).size === 4
       && (cmp.criterion === 'encounter_order' && cmp.witnessedReturns === cmp.alternativeReturns
@@ -134,16 +139,16 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
         : relate('while', action('have', { subject: direction, object: c('test', cmp.witnessedReturns, 'recorded') }),
           action('have', { subject: rival, object: c('test', cmp.alternativeReturns) }), 'comma');
       why.splice(0, why.length,
-        action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'possible') }),
+        action('mark', { subject: n('border', 'paired'), object: c('opening', sites, 'possible') }),
         action('include', { subject: noun('opening', { article: 'these', plural: true }),
-          object: termList(...facts.openings.slice(0, 2).map(center)) }),
+          object: termList(...visible.slice(0, 2).map(center)) }),
         trials, check(action('move', { subject: direction, object: piece,
           destination: { preposition: 'into', term: opening } })));
     }
     // A two-dimensional opening gives us a centre to inspect, not a proven
     // destination. Name the closest rival only when the ordering is complete.
     else if (facts.strategy === 'compare_access_to_slot' && !facts.tracked && !facts.replayFrame
-      && facts.slots > 1 && facts.openings?.length === facts.slots
+      && sites > 1 && visible && facts.openings?.length === facts.slots
       && facts.openings.every(([l,t,r,b]) => l < r && t < b)
       && control?.depth === 0 && !control.previousChange && cmp && rival && cmp.probe === facts.command
       && cmp.nearestAlternatives?.length === cmp.otherInputs && cmp.nearestAlternatives[0]?.action === cmp.alternative
@@ -160,9 +165,9 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
           action('rank', { subject: n('testOrder'), object: direction, state: 'first' }))
         : relate('while', tried(direction, cmp.witnessedReturns), tried(rival, cmp.alternativeReturns), 'comma');
       why.splice(0, why.length,
-        action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'possible') }),
+        action('mark', { subject: n('border', 'paired'), object: c('opening', sites, 'possible') }),
         action('include', { subject: noun('opening', { article: 'these', plural: true }),
-          object: termList(...facts.openings.slice(0, 3).map(center)) }),
+          object: termList(...visible.slice(0, 3).map(center)) }),
         ...(facts.revised ? [action('repeat', { subject: n('return', 'earlier'), object: n('arrangement', 'known'), tense: 'past' })] : []),
         reason, check(action('move', { subject: direction, object: piece, destination: { preposition: 'into', term: opening } })));
     }
