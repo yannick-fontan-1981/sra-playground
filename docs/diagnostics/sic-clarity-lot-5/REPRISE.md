@@ -1,5 +1,9 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
+## Campagne 4 · Relecture en cours
+
+Départ `3de14dbb`, main déjà intégré `1e48ce6c`. Les ZIP reader de 48676247688 et les rendus verified de 48678649782 servent de référence. [Décisions ciblées](campagne-4-actions.json) à inspecter par ordre chronologique. Vérifier séparément les 92 retours de déplacement encore orange et les ruptures de plan. Les séries A à D partagent le même gel pour les tests des consommateurs communs. Aucune activation sur le seul critère de couleur. Les chiffres de campagne 3 restent la référence tant que la reconstruction indépendante et le rendu ne sont pas confirmés.
+
 ## Campagne 3 · 10 décembre 2026 à Recife
 
 **5 520 blancs sur 11 667, soit 47,31 %.** Gain net de 924 champs, dont 57 Why, 427 Check et 440 Observed. Il reste 6 147 champs orange et aucun absent. Les 280 renouvellements portent sur 141 textes améliorés et 139 textes identiques. Ils sont exclus du gain. La comparaison avec le rendu Chromium de campagne 2 confirme 1 065 changements visibles.
