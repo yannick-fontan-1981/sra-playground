@@ -1,10 +1,31 @@
 # SIC · Lot 5 · Reprise du 11 décembre 2026
 
-## Campagne 8 · Contrôles en cours
+## Campagne 8 · Clôture du 11 décembre 2026 à Recife
 
-Le [journal](campagne-8-journal.md) expose le refus du premier gel à SS06 A189. La correction limite la condition des positions inversées à la preuve d’un échange.
+**6 383 blancs (54,71 %) et 5 284 orange (45,29 %) sur 11 667 champs.** Aucun absent. Les 194 nouvelles admissions font gagner 1,66 point de couverture. La moyenne des 21 notes partielles passe de 4,08 à 4,09/5. La couleur ne décide pas de la note.
 
-Source corrigée `84e5335d62363673d99ff2bf841f147b1d3ad16e`, [rejeux des quinze groupes](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48799627269) et [contrôles ciblés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48799627218). Reprendre les reçus sur cette seule source. Les séries [A](campagne-8-a.md), [B](campagne-8-b.md), [C](campagne-8-c.md) et [D](campagne-8-d.md) sont des lectures préparatoires. La campagne 7 reste la référence qualifiée jusqu’à la reconstruction et à la vérification du rendu de chaque changement. Conserver le tableau des 21 jeux et le prompt autonome de campagne suivante à chaque génération.
+La relecture de 362 décisions sur 25 niveaux ajoute 150 décisions au cumul. Les 1 441 décisions évaluées sur 100 niveaux ont toutes un saut vérifié dans Chromium. Le lot comporte 21 jeux, 134 niveaux et 3 889 gestes. Les contrôles techniques incluent les onze jeux témoins.
+
+[Bilan et notes](campagne-8-relecture.md) · [Journal](campagne-8-journal.md) · [Champs](reader-field-review.json) · [Signatures](campagne-8-signatures.json) · [Reçus](campagne-8-recus.json) · [Évaluation](campagne-8-evaluation.json) · [Validation](final-validation.json)
+
+**Production** [`84e5335d62363673d99ff2bf841f147b1d3ad16e`](https://github.com/yannick-fontan-1981/sra-playground/commit/84e5335d62363673d99ff2bf841f147b1d3ad16e). Les quinze groupes de [48799627269](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48799627269) à la tentative 1 totalisent 32 jeux, 213 niveaux et 7 517 actions depuis L1. Un worker par jeu. Le typage, 899 tests principaux et la continuité sur 175 entrées de 26 fichiers ont réussi. Les 213 tests ciblés et les consommateurs communs passent dans [48799627218](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48799627218). Validation intégrale [48803835796](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48803835796), artefact `16534505353`. La comparaison conserve commandes, empreintes des images, animations, effets physiques, préfixes, budgets et résultats. Les temps d’exécution peuvent varier.
+
+**Rendu** [`b33f2c669287e643155cdbfa082fb233d9c54fec`](https://github.com/yannick-fontan-1981/sra-playground/commit/b33f2c669287e643155cdbfa082fb233d9c54fec), [48803174819](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48803174819). Les dix groupes et le contrôle ont réussi. Par rapport à [48789687992](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48789687992), les 22 551 champs comparés donnent 283 changements visibles autorisés, aucun hors liste. Chromium vérifie 5 747 images et 1 919 liens avec témoins. Les sauts sont comptés à part des décisions éditoriales.
+
+**Reconstruction indépendante et relectures** [`514f74f9ce9325d107b3045f463d1f20eab839ce`](https://github.com/yannick-fontan-1981/sra-playground/commit/514f74f9ce9325d107b3045f463d1f20eab839ce), [48803835794](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48803835794), artefact `16534781829`. Les 2 698 signatures sont retrouvées, dont les 2 504 positions historiques. Les 33 champs témoins de SS01 et SS05 conservent leur affichage. Les 31 blancs de cet échantillon sont reconstruits. À SS01 A37, Why reste orange et les deux autres champs restent blancs. Les 219 Check de SS07 sont identiques.
+
+**Durées**. Du premier lancement natif à la fin de la dernière vérification, 30,37 minutes. Rejeux natifs sur 11,97 minutes murales, 49,03 minutes de travail cumulé et 10 groupes simultanés au pic. Temps imputé aux niveaux de 2 531 789 ms. Les marges constatées sont de 16 459 ms à LS20 L6, 11 213 ms à WA30 L9 et 8 917 ms à CASC L6. Aucun plafond modifié.
+
+Main à [`1e48ce6c03513fe87ef14be3f751fe5031a7fd01`](https://github.com/yannick-fontan-1981/sra-playground/commit/1e48ce6c03513fe87ef14be3f751fe5031a7fd01) est déjà ancêtre de la branche `codex/sic-clarity-lot-5`. Zéro commit de retard. Les branches des autres lots restent séparées tant que leurs travaux ne sont pas intégrés à main. Aucun envoi vers main et aucune publication du site.
+
+**Campagne 9**
+
+1. SS09 A85–112. Exposer la troisième case dès le premier déplacement, puis distinguer le contrôle du geste et la suite devenue incertaine. Étudier le suivi de la pièce orange à A94 et A110, le choix de Left à A111, A528 et les tests différés A529–541. Préserver le retour du motif, le recul et Space.
+2. SS06 A189 et A309–316, SS08 A102, A106–111, A128–129. Décrire les retours de poussée sans perdre la preuve du passage. Distinguer position, permutation, réflexion et appui masqué.
+3. LS20 L4–5. Expliquer les essais de station, les dix transferts et le coût contredit à A102 et A145. Garder L2–3 et L6, les conditions de carte et les réserves avant et après le contact.
+4. GMAP et CASC. Porter les preuves de régions et de masques dans une composition générique si les liens entre images sont établis. DICO et RSWP. Raccourcir sans retirer le déclencheur supposé, les coordonnées, les motifs, les stocks ou la preuve de fin de tour.
+
+Relire les gestes dans l’ordre, séparer Why, Check et Observed, vérifier les refus et les renouvellements à texte identique. Réutiliser les contrôles et registres de campagne 8. Aucun droit d’admission ne découle des listes ou des notes. Rejouer chaque source de production significative depuis L1 dans Actions avec les témoins et budgets d’origine. Vérifier le typage, les tests, la continuité, le rendu, la navigation et les signatures. Synchroniser la branche avec main sans envoyer le lot dans main ni publier le site. Après le rapport des 21 jeux, fournir un prompt autonome pour la campagne suivante. Reconduire systématiquement cette obligation à chaque génération.
 
 ## Campagne 7 · Clôture du 11 décembre 2026 à Recife
 
