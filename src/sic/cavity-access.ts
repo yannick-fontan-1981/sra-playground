@@ -688,14 +688,16 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
             : 'The return differs from the predicted resting positions or obstacle phase. SIC ended this route to reassess the board.' } : {}),
           ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
-      const overlap = scored && proposal.reviewOpenings && observeMeasuredOpening(first,frames ?? [],state,proposal.reviewOpenings);
-      const sample = overlap && !overlap.contactOnly ? { family:cavityAccessId, schema:'sic.slide-overlap.v1',
+      const overlap = (scored || proposal.comparesSlot && !proposal.expectedFrame && before.level_epoch === after.level_epoch
+        && before.state === after.state) && proposal.reviewOpenings && observeMeasuredOpening(first,frames ?? [],state,proposal.reviewOpenings);
+      const sample = overlap && (scored || overlap.contactOnly) ? { family:cavityAccessId,
+        schema:overlap.contactOnly ? 'sic.slide-contact.v1' : 'sic.slide-overlap.v1',
         input:proposal.actions[_index]!.action_ref, beforeRef:before.observation_ref, afterRef:after.observation_ref,
         frameIndex:overlap.proof.frameIndex, target:overlap.target }
         : !scored && proposal.measuresDirection && before.level_epoch === after.level_epoch
         ? controlSample(proposal.actions[_index]!.action_ref, before.observation_ref, after.observation_ref, { before:first, after:second, frames })
         : !scored && proposal.comparesSlot && !proposal.expectedFrame && before.level_epoch === after.level_epoch
-          && before.state === after.state && proposal.reviewOpenings && !observeMeasuredOpening(first, frames ?? [], state, proposal.reviewOpenings)
+          && before.state === after.state && proposal.reviewOpenings && !overlap
           ? openingSample(proposal.actions[_index]!.action_ref, before.observation_ref, after.observation_ref,
             { before:first, after:second, frames }, proposal.reviewOpenings) : undefined;
       const boxes = proposal.expectedStop && state.body ? bodyOutsideMask(second, state.body, state.motion) : [];

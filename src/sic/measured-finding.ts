@@ -1,3 +1,4 @@
+import { slideContactFinding } from './slide-contact-return.ts';
 import { controlFinding, overlapFinding } from './slide-control-return.ts';
 import { slideFinding } from './slide-projection-clarity.ts';
 import { framedStepFinding } from './framed-step-clarity.ts';
@@ -107,7 +108,8 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
       : check.family === 'sic_follow_visible_rail_transfers' ? boards && railFinding(receipt,choice,won,boards)
       : check.family === 'sic_framed_reception' || check.family === 'sic_follow_observed_framed_transfer'
         ? boards && framedFinding(receipt,choice,won,boards)
-      : check.family === 'sic_cavity_access' ? boards && (won ? overlapFinding(receipt, choice, boards) : controlFinding(receipt, choice, boards) ?? slideFinding(receipt, choice, boards))
+      : check.family === 'sic_cavity_access' ? boards && (slideContactFinding(receipt, choice, won, boards)
+        ?? (won ? overlapFinding(receipt, choice, boards) : controlFinding(receipt, choice, boards) ?? slideFinding(receipt, choice, boards)))
       : check.family === 'sic_framed_contact' || check.family === 'sic_verify_coupled_route' ? !won && boards && framedStepFinding(receipt, choice, boards)
       : check.family === 'sic_public_input_exploration' && choice.criterion.startsWith('push.') ? !won && pushAccessFinding(receipt,choice,boards)
       : check.family === 'sic_transport_contact' || check.family === 'sic_learn_transport_access' ? transportOccupationFinding(receipt,choice,won,boards?.frames)

@@ -68,7 +68,18 @@ export function openingSample(input:string,beforeRef:string,afterRef:string,{bef
 // A shared displacement licenses grouping the matches, never attributing
 // the motion to one command. Preserve the correspondence order in both lists.
 type Pairs = Array<NonNullable<ReturnType<typeof controlSample>>['pairs'][number]>;
-function correspondences(pairs: Pairs, showPaths = false) {
+// Distinct mask matches need not be the only components in their colours.
+// Keep the full sites whenever an unlabelled position could be ambiguous.
+function compactOpeningMatches(pairs: Pairs, boards: Boards) {
+  const inks = new Set(pairs.map(p => p.ink));
+  if (pairs.length < 4 || inks.size !== pairs.length) return false;
+  const shifts = pairs.map(p => [p.end[0]-p.start[0],p.end[1]-p.start[1]].join(','));
+  return shifts.every(s => shifts.indexOf(s) !== shifts.lastIndexOf(s))
+    && [boards.before, boards.after].every(rows =>
+      geometricComponents(rows).filter(c => inks.has(c.color)).length === pairs.length);
+}
+
+function correspondences(pairs: Pairs, showPaths = false, compact = false) {
   const groups = new Map<string, Pairs>();
   for (const p of pairs) {
     const key = showPaths && 'path' in p ? 'path:' + groups.size
@@ -84,13 +95,15 @@ function correspondences(pairs: Pairs, showPaths = false) {
       subject:noun('shape',{ink}), tense:'past', origin:center(start), destination:{preposition:'to',term:center(end)},
       manner:end[0]!==start[0] ? end[0]>start[0]?'right':'left' : end[1]>start[1]?'down':'up' })});
     const dx = end[0] - start[0], dy = end[1] - start[1];
-    const sources = group.map(p => noun('shape', {ink:p.ink, location:center(p.start)}));
+    const sources = group.map((p, i) => noun('shape', {ink:p.ink,
+      ...(!compact || i === 0 ? {location:center(p.start)} : {})}));
     if (group.length === 1) return action('have', {subject:sources[0]!, object:noun('match', {
       article:'a', location:center(end),
       relativeTo:{anchor:noun('position',{article:'its',modifier:'initial'}),unit:'pixel',dx,dy}})});
     return action('have', {
-      subject:termList(...sources),
-      object:{kind:'noun',head:'match',plural:true,location:termList(...group.map(p=>center(p.end))),
+      subject:compact && groups.size === 1 ? count('shape', group.length) : termList(...sources),
+      object:{kind:'noun',head:'match',plural:true,
+        ...(!compact ? {location:termList(...group.map(p=>center(p.end)))} : {}),
         relativeTo:{anchor:noun('position',{article:'their',modifier:'initial',plural:true}),unit:'pixel',dx,dy}},
     });
   });
@@ -116,6 +129,34 @@ export function overlapFinding(receipt:DirectionalReturn, choice:CapturedChoiceR
     action('complete',{subject:such('SIC'),object:reference('level',receipt.fromLevel),tense:'past'}));
 }
 
+// The first visible step and the shift on the settled board can even
+// have opposite signs. Bind both to the same unique square, frame by frame.
+function trackedStep(pairs: Pairs, choice: CapturedChoiceRationale, boards: Boards) {
+  const tracked=choice.facts.tracked as {box:NativeBox;ink:number}|undefined;
+  if (!tracked || pairs.length<3 || !boards.frames?.length) return;
+  const target=pairs.find(p=>p.ink===tracked.ink && JSON.stringify(p.start)===JSON.stringify(tracked.box));
+  if(!target || 'path' in target) return;
+  const [x,y,r,b]=target.start, width=r-x+1;
+  if(width!==b-y+1) return;
+  const path:NativeBox[]=[];
+  for(const frame of [boards.before,...boards.frames,boards.after]){
+    if(frame.length!==boards.before.length || frame.some(row=>row.length!==boards.before[0]?.length)) return;
+    const copies=geometricComponents(frame).filter(c=>c.color===target.ink && c.area===width*width
+      && c.bbox[2]-c.bbox[0]+1===width && c.bbox[3]-c.bbox[1]+1===width);
+    if(copies.length!==1) return;
+    path.push(copies[0]!.bbox);
+  }
+  const index=path.findIndex(box=>box[0]!==x || box[1]!==y);
+  if(index<1 || index>boards.frames.length || JSON.stringify(path.at(-1))!==JSON.stringify(target.end)
+    || JSON.stringify(path.at(-2))!==JSON.stringify(target.end)) return;
+  const step=path[index]!, dx=step[0]-x,dy=step[1]-y;
+  if ((!dx)===(!dy) || Math.abs(dx||dy)>width) return;
+  return {target, step, report:action('show',{subject:reference('frame',index),content:action('move',{
+    subject:noun('square',{modifier:'tracked',ink:target.ink,contrast:true}),tense:'past',
+    manner:dx?dx>0?'right':'left':dy>0?'down':'up',origin:center(target.start),
+    destination:{preposition:'to',term:center(step)}})})};
+}
+
 export function controlFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale, boards: Boards) {
   const check = receipt.nativeCheck, facts = check?.observationFacts;
   const before = choice.capturedAt.observationRef, input = 'ACTION'+receipt.command;
@@ -129,9 +170,11 @@ export function controlFinding(receipt: DirectionalReturn, choice: CapturedChoic
     if (!Array.isArray(boxes) || boxes.length!==choice.facts.slots) return;
     const sample=openingSample(input,before,check.observationRef,boards,boxes);
     if (!sample || JSON.stringify(sample.temporary)!==JSON.stringify(facts.temporary) || sample.changed!==facts.changed || JSON.stringify(sample.pairs)!==JSON.stringify(facts.pairs) || sample.same!==facts.same || JSON.stringify(boxes)!==JSON.stringify(facts.boxes)) return;
-    return sentences(...correspondences(sample.pairs),
+    const compact = compactOpeningMatches(sample.pairs, boards);
+    return sentences(...correspondences(sample.pairs, false, compact),
       ...(sample.pairs.length ? [action('remain',{subject:noun('effect',{modifier:'direct',of:commandTerm(input)!}),state:'unconfirmed'})] : []),
-      action('remain',{subject:noun('opening',{modifier:'candidate',...(boxes.length>1?{plural:true}:{}),
+      action('remain',{subject:compact ? count('opening',boxes.length,undefined,'candidate') :
+        noun('opening',{modifier:'candidate',...(boxes.length>1?{plural:true}:{}),
       location:termList(...boxes.map(center))}),state:'unchanged',destination:{preposition:'on',term:noun('board',{modifier:'settled'})},tense:'past'}),
       ...(sample.same?[action('match',{subject:noun('board',{modifier:'settled'}),object:noun('board',{modifier:'earlier'}),tense:'past'})]:[]),
       ...(!sample.same && facts.revisited===true?[action('match',{subject:noun('board',{modifier:'settled'}),object:noun('arrangement',{modifier:'known',article:'a'}),tense:'past'})]:[]),
@@ -149,6 +192,11 @@ export function controlFinding(receipt: DirectionalReturn, choice: CapturedChoic
       destination:{preposition:'between',term:pair(site(l+1,t+1),site(r+1,b+1))}}),
       action('remain',{subject:pair(noun('piece',{modifier:'controlled'}),noun('direction',{article:'its'})),state:'unknown'}));
   }
-  return sentences(...correspondences(sample.pairs,true),
+  const tracked=trackedStep(sample.pairs,choice,boards);
+  const shifts=tracked ? correspondences(sample.pairs.filter(p=>p!==tracked.target),true) : correspondences(sample.pairs,true);
+  const settled=tracked && JSON.stringify(tracked.step)!==JSON.stringify(tracked.target.end)
+    ? [action('show',{subject:noun('board',{modifier:'settled'}),object:noun('square',{
+        modifier:'tracked',location:center(tracked.target.end)})})] : [];
+  return sentences(...(tracked?[tracked.report]:[]),...settled,...shifts,
     action('remain',{subject:noun('effect',{modifier:'direct',of:commandTerm(input)!}),state:'unconfirmed'}));
 }
