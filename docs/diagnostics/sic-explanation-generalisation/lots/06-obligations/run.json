@@ -1,0 +1,75 @@
+{
+  "source": "2ad16568d5badde9c89e3abbaf67960b74b8856e",
+  "run": 48787233717,
+  "protocol": "7dac5bd2a66410a2502da0ee7a27030ef533bc12",
+  "jobs": [
+    {
+      "name": "candidate sic-fallback",
+      "job": 149990643094,
+      "status": "success",
+      "artifact": 16524755431,
+      "sha256": "e8c3d260eedff7124fa5211916b995e2eff1c4724a836dbbf5c531200b1873fb",
+      "firstTimestamp": "2026-12-11T12:57:17.6364019Z",
+      "lastTimestamp": "2026-12-11T13:01:06.4380589Z",
+      "startStep": "2026-12-11T12:57:25.9372684Z",
+      "endReplayStep": "2026-12-11T13:00:57.0225323Z"
+    },
+    {
+      "name": "deprived sic",
+      "job": 149990643599,
+      "status": "success",
+      "artifact": 16522678888,
+      "sha256": "51f6eb81d79d29b2a83f10abf3144c62783dfdcd0a26f8d735cf3d96384c30eb",
+      "firstTimestamp": "2026-12-11T12:57:17.9424438Z",
+      "lastTimestamp": "2026-12-11T13:01:16.1782440Z",
+      "startStep": "2026-12-11T12:57:27.6380175Z",
+      "endReplayStep": "2026-12-11T13:01:06.5105090Z"
+    },
+    {
+      "name": "reference sic",
+      "job": 149990643617,
+      "status": "success",
+      "artifact": 16524131936,
+      "sha256": "db0f4a938ed41b008e672769b3e0dd4c02f95aceeab4da176abe5898f26913ce",
+      "firstTimestamp": "2026-12-11T12:57:17.2393774Z",
+      "lastTimestamp": "2026-12-11T13:00:23.6058413Z",
+      "startStep": "2026-12-11T12:57:29.5394708Z",
+      "endReplayStep": "2026-12-11T13:00:16.2435259Z"
+    },
+    {
+      "name": "candidate sic",
+      "job": 149990643629,
+      "status": "success",
+      "artifact": 16522653676,
+      "sha256": "7f1213d634966786365e3c2ddcdbb67393c2343a853cae95d8da412c1cfc9ce8",
+      "firstTimestamp": "2026-12-11T12:57:18.5796951Z",
+      "lastTimestamp": "2026-12-11T13:00:28.9764151Z",
+      "startStep": "2026-12-11T12:57:37.3370477Z",
+      "endReplayStep": "2026-12-11T13:00:20.9626507Z"
+    },
+    {
+      "name": "reference sic-fallback",
+      "job": 149990643668,
+      "status": "success",
+      "artifact": 16522763779,
+      "sha256": "fdaaf2a3b339e13bf3f40479bf5b10eda553e6d3f06d8aac478332f3ba769371",
+      "firstTimestamp": "2026-12-11T12:57:17.6582354Z",
+      "lastTimestamp": "2026-12-11T13:01:15.9350480Z",
+      "startStep": "2026-12-11T12:57:26.7097338Z",
+      "endReplayStep": "2026-12-11T13:01:06.0180506Z"
+    },
+    {
+      "name": "deprived sic-fallback",
+      "job": 149990643814,
+      "status": "success",
+      "artifact": 16524491443,
+      "sha256": "0b80d6d1629e86ced880025a981949c22d56077b09c3bc4849263ec126e8a93a",
+      "firstTimestamp": "2026-12-11T12:57:17.3272970Z",
+      "lastTimestamp": "2026-12-11T13:00:34.7003616Z",
+      "startStep": "2026-12-11T12:57:25.0531662Z",
+      "endReplayStep": "2026-12-11T13:00:26.7318877Z"
+    }
+  ],
+  "elapsedLogMs": 238939,
+  "peakJobs": 6
+}

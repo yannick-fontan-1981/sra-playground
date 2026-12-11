@@ -1,0 +1,1125 @@
+{
+  "source": "2ad16568d5badde9c89e3abbaf67960b74b8856e",
+  "historical05": [
+    16487189501,
+    16486921900
+  ],
+  "budgetActionsMs": [
+    [
+      33,
+      28000
+    ],
+    [
+      38,
+      36000
+    ],
+    [
+      77,
+      83000
+    ],
+    [
+      38,
+      41000
+    ],
+    [
+      60,
+      73000
+    ],
+    [
+      59,
+      47000
+    ],
+    [
+      52,
+      46000
+    ]
+  ],
+  "columns": [
+    "won",
+    "actions",
+    "activeMs",
+    "scoredMs",
+    "wallMs"
+  ],
+  "cells": {
+    "reference-sic": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 296,
+      "wallMs": 157025,
+      "trace": "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "usage": {
+        "sic_verify_remote_replay": 295,
+        "sic_test_prepared_effects": 1
+      },
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "zipSHA256": "db0f4a938ed41b008e672769b3e0dd4c02f95aceeab4da176abe5898f26913ce",
+      "sourceTree": "550fce4f3afaef6caf1a56c3bedffbdd2f5cca263ac21b65a526e3ff42004939",
+      "commandsSHA256": "855f6e8798f65e1f92182045a508215181aede10d47be08e474a3ee4c3b0159c",
+      "withdrawals": [],
+      "needs": [
+        29,
+        60,
+        124,
+        155,
+        205,
+        254
+      ],
+      "sameTrajectory05": true,
+      "prefixHashes": [
+        "39d192be6d253d0c6bf1dc86b618dcd286f068fed5f926d6f6e45a3b9ef2d05b",
+        "8afc6730d4fccdce365a3570d12368ff1a522386cafc3744a9ba0b6b752edc7f",
+        "cd81c8b0fd3f099493dfe07be4e0709e91fd8f19b617ea362b04a3f5315d3058",
+        "57134809c0d12de00d00e5361fcc59da41818d05b45b1456131eb4fd3c52531c",
+        "af588fdd9923a5ba322df19f2cf3204d8f91b172563d1e27d72b4ba6695fb47b",
+        "ef653a1993a1e52dabea963434c6a6f6a7e4fccee5ec9c30d43c28e0baa960d4",
+        "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9"
+      ],
+      "perLevel": [
+        [
+          true,
+          27,
+          9169,
+          9903,
+          10020
+        ],
+        [
+          true,
+          32,
+          13012,
+          13931,
+          14106
+        ],
+        [
+          true,
+          64,
+          30487,
+          32674,
+          32902
+        ],
+        [
+          true,
+          31,
+          14212,
+          15171,
+          15310
+        ],
+        [
+          true,
+          50,
+          26803,
+          28615,
+          28860
+        ],
+        [
+          true,
+          49,
+          27269,
+          28782,
+          29007
+        ],
+        [
+          true,
+          43,
+          24276,
+          25876,
+          26113
+        ]
+      ],
+      "issues": [],
+      "auditSHA256": "b28cee12766faea0a6195d1207c6a9a438ebf818ff55611dca326fcc47963abd",
+      "selectionFamily": "sic_verify_remote_replay",
+      "origins": [
+        "specialist",
+        "specialist",
+        "specialist",
+        "specialist",
+        "specialist"
+      ]
+    },
+    "candidate-sic": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 296,
+      "wallMs": 153855,
+      "trace": "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "usage": {
+        "sic_verify_remote_replay": 295,
+        "sic_test_prepared_effects": 1
+      },
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "zipSHA256": "7f1213d634966786365e3c2ddcdbb67393c2343a853cae95d8da412c1cfc9ce8",
+      "sourceTree": "550fce4f3afaef6caf1a56c3bedffbdd2f5cca263ac21b65a526e3ff42004939",
+      "commandsSHA256": "855f6e8798f65e1f92182045a508215181aede10d47be08e474a3ee4c3b0159c",
+      "withdrawals": [],
+      "needs": [
+        29,
+        60,
+        124,
+        155,
+        205,
+        254
+      ],
+      "sameTrajectory05": true,
+      "prefixHashes": [
+        "39d192be6d253d0c6bf1dc86b618dcd286f068fed5f926d6f6e45a3b9ef2d05b",
+        "8afc6730d4fccdce365a3570d12368ff1a522386cafc3744a9ba0b6b752edc7f",
+        "cd81c8b0fd3f099493dfe07be4e0709e91fd8f19b617ea362b04a3f5315d3058",
+        "57134809c0d12de00d00e5361fcc59da41818d05b45b1456131eb4fd3c52531c",
+        "af588fdd9923a5ba322df19f2cf3204d8f91b172563d1e27d72b4ba6695fb47b",
+        "ef653a1993a1e52dabea963434c6a6f6a7e4fccee5ec9c30d43c28e0baa960d4",
+        "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9"
+      ],
+      "perLevel": [
+        [
+          true,
+          27,
+          9231,
+          9929,
+          10046
+        ],
+        [
+          true,
+          32,
+          12442,
+          13403,
+          13556
+        ],
+        [
+          true,
+          64,
+          29018,
+          31164,
+          31379
+        ],
+        [
+          true,
+          31,
+          13919,
+          14871,
+          15006
+        ],
+        [
+          true,
+          50,
+          26035,
+          27802,
+          28065
+        ],
+        [
+          true,
+          49,
+          26850,
+          28338,
+          28572
+        ],
+        [
+          true,
+          43,
+          24684,
+          26278,
+          26521
+        ]
+      ],
+      "issues": [],
+      "firstCommandDifference": null,
+      "commonCommandPrefix": 296,
+      "sameCommandCount": true,
+      "auditSHA256": "00478a1d8b94a4f03027e11ebfc6e04b37a7c37af12aab8d2b2af8f4bf339007",
+      "selectionFamily": "sic_verify_remote_replay",
+      "origins": [
+        "compiled",
+        "compiled",
+        "compiled",
+        "compiled",
+        "compiled"
+      ]
+    },
+    "deprived-sic": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 296,
+      "wallMs": 205390,
+      "trace": "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "usage": {
+        "sic_verify_remote_replay": 295,
+        "sic_test_prepared_effects": 1
+      },
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "zipSHA256": "51f6eb81d79d29b2a83f10abf3144c62783dfdcd0a26f8d735cf3d96384c30eb",
+      "sourceTree": "550fce4f3afaef6caf1a56c3bedffbdd2f5cca263ac21b65a526e3ff42004939",
+      "commandsSHA256": "855f6e8798f65e1f92182045a508215181aede10d47be08e474a3ee4c3b0159c",
+      "withdrawals": [],
+      "needs": [
+        29,
+        60,
+        124,
+        155,
+        205,
+        254
+      ],
+      "sameTrajectory05": true,
+      "prefixHashes": [
+        "39d192be6d253d0c6bf1dc86b618dcd286f068fed5f926d6f6e45a3b9ef2d05b",
+        "8afc6730d4fccdce365a3570d12368ff1a522386cafc3744a9ba0b6b752edc7f",
+        "cd81c8b0fd3f099493dfe07be4e0709e91fd8f19b617ea362b04a3f5315d3058",
+        "57134809c0d12de00d00e5361fcc59da41818d05b45b1456131eb4fd3c52531c",
+        "af588fdd9923a5ba322df19f2cf3204d8f91b172563d1e27d72b4ba6695fb47b",
+        "ef653a1993a1e52dabea963434c6a6f6a7e4fccee5ec9c30d43c28e0baa960d4",
+        "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9"
+      ],
+      "perLevel": [
+        [
+          true,
+          27,
+          12256,
+          13316,
+          13461
+        ],
+        [
+          true,
+          32,
+          16733,
+          18201,
+          18379
+        ],
+        [
+          true,
+          64,
+          38865,
+          42093,
+          42362
+        ],
+        [
+          true,
+          31,
+          18160,
+          19599,
+          19778
+        ],
+        [
+          true,
+          50,
+          34050,
+          36793,
+          37116
+        ],
+        [
+          true,
+          49,
+          35308,
+          37551,
+          37857
+        ],
+        [
+          true,
+          43,
+          32754,
+          35218,
+          35529
+        ]
+      ],
+      "issues": [],
+      "firstCommandDifference": null,
+      "commonCommandPrefix": 296,
+      "sameCommandCount": true,
+      "auditSHA256": "377df7dc86991cc623865c157d9ff9cd822911990a7a5bca10fc251aca2c9653",
+      "selectionFamily": "sic_verify_remote_replay",
+      "origins": [
+        "compiled",
+        "compiled",
+        "compiled",
+        "compiled",
+        "compiled"
+      ]
+    },
+    "reference-sic-fallback": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 296,
+      "wallMs": 205759,
+      "trace": "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "usage": {
+        "sic_public_input_exploration": 2,
+        "sic_learn_remote_replay": 293,
+        "sic_test_prepared_effects": 1
+      },
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "zipSHA256": "fdaaf2a3b339e13bf3f40479bf5b10eda553e6d3f06d8aac478332f3ba769371",
+      "sourceTree": "550fce4f3afaef6caf1a56c3bedffbdd2f5cca263ac21b65a526e3ff42004939",
+      "commandsSHA256": "855f6e8798f65e1f92182045a508215181aede10d47be08e474a3ee4c3b0159c",
+      "withdrawals": [
+        [
+          1,
+          "sic_fallback_primary_withdrawn",
+          "sic_verify_remote_replay"
+        ]
+      ],
+      "needs": [
+        29,
+        60,
+        124,
+        155,
+        205,
+        254
+      ],
+      "sameTrajectory05": true,
+      "prefixHashes": [
+        "39d192be6d253d0c6bf1dc86b618dcd286f068fed5f926d6f6e45a3b9ef2d05b",
+        "8afc6730d4fccdce365a3570d12368ff1a522386cafc3744a9ba0b6b752edc7f",
+        "cd81c8b0fd3f099493dfe07be4e0709e91fd8f19b617ea362b04a3f5315d3058",
+        "57134809c0d12de00d00e5361fcc59da41818d05b45b1456131eb4fd3c52531c",
+        "af588fdd9923a5ba322df19f2cf3204d8f91b172563d1e27d72b4ba6695fb47b",
+        "ef653a1993a1e52dabea963434c6a6f6a7e4fccee5ec9c30d43c28e0baa960d4",
+        "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9"
+      ],
+      "perLevel": [
+        [
+          true,
+          27,
+          12611,
+          13752,
+          13891
+        ],
+        [
+          true,
+          32,
+          16903,
+          18388,
+          18579
+        ],
+        [
+          true,
+          64,
+          39263,
+          42470,
+          42748
+        ],
+        [
+          true,
+          31,
+          18544,
+          19998,
+          20171
+        ],
+        [
+          true,
+          50,
+          33987,
+          36758,
+          37059
+        ],
+        [
+          true,
+          49,
+          35125,
+          37339,
+          37627
+        ],
+        [
+          true,
+          43,
+          32141,
+          34594,
+          34878
+        ]
+      ],
+      "issues": [],
+      "auditSHA256": "91b91b31266929885d510b7ac56f9d05363c1d3d0068e172fcc99cada6b30943",
+      "selectionFamily": "sic_learn_remote_replay",
+      "origins": [
+        "specialist",
+        "specialist",
+        "specialist",
+        "specialist",
+        "specialist"
+      ]
+    },
+    "candidate-sic-fallback": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 296,
+      "wallMs": 198567,
+      "trace": "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "usage": {
+        "sic_public_input_exploration": 2,
+        "sic_learn_remote_replay": 293,
+        "sic_test_prepared_effects": 1
+      },
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "zipSHA256": "e8c3d260eedff7124fa5211916b995e2eff1c4724a836dbbf5c531200b1873fb",
+      "sourceTree": "550fce4f3afaef6caf1a56c3bedffbdd2f5cca263ac21b65a526e3ff42004939",
+      "commandsSHA256": "855f6e8798f65e1f92182045a508215181aede10d47be08e474a3ee4c3b0159c",
+      "withdrawals": [
+        [
+          1,
+          "sic_fallback_primary_withdrawn",
+          "sic_verify_remote_replay"
+        ]
+      ],
+      "needs": [
+        29,
+        60,
+        124,
+        155,
+        205,
+        254
+      ],
+      "sameTrajectory05": true,
+      "prefixHashes": [
+        "39d192be6d253d0c6bf1dc86b618dcd286f068fed5f926d6f6e45a3b9ef2d05b",
+        "8afc6730d4fccdce365a3570d12368ff1a522386cafc3744a9ba0b6b752edc7f",
+        "cd81c8b0fd3f099493dfe07be4e0709e91fd8f19b617ea362b04a3f5315d3058",
+        "57134809c0d12de00d00e5361fcc59da41818d05b45b1456131eb4fd3c52531c",
+        "af588fdd9923a5ba322df19f2cf3204d8f91b172563d1e27d72b4ba6695fb47b",
+        "ef653a1993a1e52dabea963434c6a6f6a7e4fccee5ec9c30d43c28e0baa960d4",
+        "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9"
+      ],
+      "perLevel": [
+        [
+          true,
+          27,
+          12245,
+          13166,
+          13307
+        ],
+        [
+          true,
+          32,
+          16650,
+          17897,
+          18070
+        ],
+        [
+          true,
+          64,
+          38201,
+          41085,
+          41365
+        ],
+        [
+          true,
+          31,
+          18013,
+          19272,
+          19438
+        ],
+        [
+          true,
+          50,
+          32823,
+          35157,
+          35457
+        ],
+        [
+          true,
+          49,
+          34517,
+          36459,
+          36753
+        ],
+        [
+          true,
+          43,
+          30964,
+          33104,
+          33387
+        ]
+      ],
+      "issues": [],
+      "firstCommandDifference": null,
+      "commonCommandPrefix": 296,
+      "sameCommandCount": true,
+      "auditSHA256": "61395a8c5ba6d663ef962a478dc75f6aee1741a3ff5765fdb621fda02198fb40",
+      "selectionFamily": "sic_learn_remote_replay",
+      "origins": [
+        "compiled",
+        "compiled",
+        "compiled",
+        "compiled",
+        "compiled"
+      ]
+    },
+    "deprived-sic-fallback": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 296,
+      "wallMs": 170572,
+      "trace": "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "usage": {
+        "sic_public_input_exploration": 2,
+        "sic_learn_remote_replay": 293,
+        "sic_test_prepared_effects": 1
+      },
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "zipSHA256": "0b80d6d1629e86ced880025a981949c22d56077b09c3bc4849263ec126e8a93a",
+      "sourceTree": "550fce4f3afaef6caf1a56c3bedffbdd2f5cca263ac21b65a526e3ff42004939",
+      "commandsSHA256": "855f6e8798f65e1f92182045a508215181aede10d47be08e474a3ee4c3b0159c",
+      "withdrawals": [
+        [
+          1,
+          "sic_fallback_primary_withdrawn",
+          "sic_verify_remote_replay"
+        ]
+      ],
+      "needs": [
+        29,
+        60,
+        124,
+        155,
+        205,
+        254
+      ],
+      "sameTrajectory05": true,
+      "prefixHashes": [
+        "39d192be6d253d0c6bf1dc86b618dcd286f068fed5f926d6f6e45a3b9ef2d05b",
+        "8afc6730d4fccdce365a3570d12368ff1a522386cafc3744a9ba0b6b752edc7f",
+        "cd81c8b0fd3f099493dfe07be4e0709e91fd8f19b617ea362b04a3f5315d3058",
+        "57134809c0d12de00d00e5361fcc59da41818d05b45b1456131eb4fd3c52531c",
+        "af588fdd9923a5ba322df19f2cf3204d8f91b172563d1e27d72b4ba6695fb47b",
+        "ef653a1993a1e52dabea963434c6a6f6a7e4fccee5ec9c30d43c28e0baa960d4",
+        "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9"
+      ],
+      "perLevel": [
+        [
+          true,
+          27,
+          10277,
+          11097,
+          11216
+        ],
+        [
+          true,
+          32,
+          13705,
+          14896,
+          15045
+        ],
+        [
+          true,
+          64,
+          32148,
+          34808,
+          35046
+        ],
+        [
+          true,
+          31,
+          15161,
+          16336,
+          16481
+        ],
+        [
+          true,
+          50,
+          28348,
+          30521,
+          30779
+        ],
+        [
+          true,
+          49,
+          29838,
+          31609,
+          31860
+        ],
+        [
+          true,
+          43,
+          27175,
+          29240,
+          29482
+        ]
+      ],
+      "issues": [],
+      "firstCommandDifference": null,
+      "commonCommandPrefix": 296,
+      "sameCommandCount": true,
+      "auditSHA256": "ec9e537bcdf7cf2b3e89076a6682167e6132849c5c48a28e8ea76f88daae303c",
+      "selectionFamily": "sic_learn_remote_replay",
+      "origins": [
+        "compiled",
+        "compiled",
+        "compiled",
+        "compiled",
+        "compiled"
+      ]
+    }
+  },
+  "singleSourceTree": true,
+  "sixReplayChecksPassed": true,
+  "run": 48787233717,
+  "sets": {
+    "referenceAndCandidate": [
+      {
+        "action": 60,
+        "beforeSequence": 59,
+        "measuredAt": [],
+        "retained": [],
+        "costs": [
+          [
+            [
+              32,
+              20
+            ],
+            8
+          ]
+        ],
+        "command": "ACTION1",
+        "offered": [
+          [
+            32,
+            20
+          ]
+        ]
+      },
+      {
+        "action": 68,
+        "beforeSequence": 67,
+        "measuredAt": [
+          67
+        ],
+        "retained": [
+          false
+        ],
+        "costs": [
+          [
+            [
+              38,
+              32
+            ],
+            3
+          ],
+          [
+            [
+              20,
+              50
+            ],
+            null
+          ]
+        ],
+        "command": "ACTION2",
+        "offered": [
+          [
+            20,
+            50
+          ],
+          [
+            38,
+            32
+          ]
+        ]
+      },
+      {
+        "action": 155,
+        "beforeSequence": 154,
+        "measuredAt": [],
+        "retained": [],
+        "costs": [
+          [
+            [
+              2,
+              8
+            ],
+            1
+          ],
+          [
+            [
+              20,
+              26
+            ],
+            5
+          ]
+        ],
+        "command": "ACTION1",
+        "offered": [
+          [
+            2,
+            8
+          ],
+          [
+            20,
+            26
+          ]
+        ]
+      },
+      {
+        "action": 156,
+        "beforeSequence": 155,
+        "measuredAt": [
+          155
+        ],
+        "retained": [
+          false
+        ],
+        "costs": [
+          [
+            [
+              20,
+              26
+            ],
+            6
+          ]
+        ],
+        "command": "ACTION2",
+        "offered": [
+          [
+            20,
+            26
+          ]
+        ]
+      },
+      {
+        "action": 162,
+        "beforeSequence": 161,
+        "measuredAt": [
+          155,
+          161
+        ],
+        "retained": [
+          true,
+          false
+        ],
+        "costs": [
+          [
+            [
+              20,
+              38
+            ],
+            2
+          ]
+        ],
+        "command": "ACTION2",
+        "offered": [
+          [
+            20,
+            38
+          ]
+        ]
+      }
+    ],
+    "deprived": [
+      {
+        "action": 60,
+        "beforeSequence": 59,
+        "measuredAt": [],
+        "retained": [],
+        "costs": [
+          [
+            [
+              32,
+              20
+            ],
+            8
+          ],
+          [
+            [
+              20,
+              50
+            ],
+            null
+          ],
+          [
+            [
+              38,
+              32
+            ],
+            null
+          ]
+        ],
+        "command": "ACTION1",
+        "offered": [
+          [
+            32,
+            20
+          ],
+          [
+            20,
+            50
+          ],
+          [
+            38,
+            32
+          ]
+        ]
+      },
+      {
+        "action": 68,
+        "beforeSequence": 67,
+        "measuredAt": [
+          67
+        ],
+        "retained": [
+          false
+        ],
+        "costs": [
+          [
+            [
+              38,
+              32
+            ],
+            3
+          ],
+          [
+            [
+              20,
+              50
+            ],
+            null
+          ]
+        ],
+        "command": "ACTION2",
+        "offered": [
+          [
+            20,
+            50
+          ],
+          [
+            38,
+            32
+          ]
+        ]
+      },
+      {
+        "action": 155,
+        "beforeSequence": 154,
+        "measuredAt": [],
+        "retained": [],
+        "costs": [
+          [
+            [
+              2,
+              8
+            ],
+            1
+          ],
+          [
+            [
+              20,
+              26
+            ],
+            5
+          ],
+          [
+            [
+              20,
+              38
+            ],
+            7
+          ]
+        ],
+        "command": "ACTION1",
+        "offered": [
+          [
+            2,
+            8
+          ],
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            38
+          ]
+        ]
+      },
+      {
+        "action": 156,
+        "beforeSequence": 155,
+        "measuredAt": [
+          155
+        ],
+        "retained": [
+          false
+        ],
+        "costs": [
+          [
+            [
+              20,
+              26
+            ],
+            6
+          ],
+          [
+            [
+              20,
+              38
+            ],
+            8
+          ]
+        ],
+        "command": "ACTION2",
+        "offered": [
+          [
+            20,
+            26
+          ],
+          [
+            20,
+            38
+          ]
+        ]
+      },
+      {
+        "action": 162,
+        "beforeSequence": 161,
+        "measuredAt": [
+          155,
+          161
+        ],
+        "retained": [
+          true,
+          false
+        ],
+        "costs": [
+          [
+            [
+              20,
+              38
+            ],
+            2
+          ]
+        ],
+        "command": "ACTION2",
+        "offered": [
+          [
+            20,
+            38
+          ]
+        ]
+      }
+    ]
+  },
+  "changedOnlyUnderDeprivation": [
+    60,
+    155,
+    156
+  ],
+  "physicalChecksInAllSix": {
+    "shiftPixels": 45,
+    "contactPixels": 23,
+    "slotDelta": 17,
+    "actorPixels": 24,
+    "levels": [
+      {
+        "level": 3,
+        "shifts": [
+          67
+        ],
+        "persisted": [
+          68
+        ],
+        "contact": 70,
+        "recorded": 71,
+        "reproductions": [
+          {
+            "reset": 71,
+            "shifts": [
+              79
+            ],
+            "entries": [
+              82
+            ],
+            "hold": 82
+          }
+        ],
+        "firstContactEntry": 89
+      },
+      {
+        "level": 5,
+        "shifts": [
+          155,
+          161
+        ],
+        "persisted": [
+          156,
+          162
+        ],
+        "contact": 163,
+        "recorded": 164,
+        "reproductions": [
+          {
+            "reset": 164,
+            "shifts": [
+              165,
+              171
+            ],
+            "entries": [
+              170,
+              176
+            ],
+            "hold": 173
+          },
+          {
+            "reset": 180,
+            "shifts": [
+              181,
+              187
+            ],
+            "entries": [
+              186,
+              192
+            ],
+            "hold": 189
+          }
+        ],
+        "firstContactEntry": 200
+      }
+    ]
+  }
+}
