@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
+import { orderedLot1Proof, operationKey } from './sic-lot1-proof-operations.mjs';
 import { applyExactReview } from './install-sic-clarity-lot-1-viewer.mjs';
 const [short, ...games] = process.argv.slice(2);
 assert.match(short, /^[0-9a-f]{8}$/);
@@ -29,28 +30,38 @@ for (const game of games) {
   assert.equal(review.sourceSha, archive.sourceSha);
   assert.equal(review.game, game);
   assert.equal(initial.examples.length, review.examples.length);
+  const captured = read(native+payload);
+  const operations = orderedLot1Proof(proof,captured);
+  const byId = new Map(operations.map(({example})=>[operationKey(example), example]));
   const previous = new Map(initial.examples.map(e => [e.id,e]));
   for (const row of review.examples) {
     const old = previous.get(row.id);
     assert.ok(old);
     for (const key of ['game','level','sequence','channel','sourceSha','sourceDirty','criterion','clauseShapeSha256',
-      'composedText','composedTextSha256','legacyText','proof']) assert.deepEqual(row[key],old[key],row.id+' '+key);
+      'composedText','composedTextSha256','legacyText','proof','kind','operation','operationIndex','occurrence']) assert.deepEqual(row[key],old[key],row.id+' '+key);
     for (const ref of old.evidence) assert.ok(row.evidence.includes(ref), row.id+' dropped evidence');
     assert.equal(old.verdict,'pending');
     assert.ok(['approved','rejected'].includes(row.verdict));
-    if (row.verdict==='rejected') assert.ok(row.legacyText?.trim(), row.id+' missing orange fallback');
-    const ex = proof.examples[row.sequence-1];
+    const ex = byId.get(operationKey(row));
+    assert.ok(ex, row.id);
+    if (row.verdict==='rejected' && !ex.operation) assert.ok(row.legacyText?.trim(), row.id+' missing orange fallback');
     assert.equal(ex.sequence, row.sequence);
     assert.deepEqual(row.proof.locations, ex.locations);
     assert.equal(row.proof.document,game+'-source-proof.json.gz');
-    assert.ok(ex.locations.detail && ex.locations.executed && ex.locations.acquired);
+    assert.ok(ex.locations.detail && (ex.operation ? ex.locations.recovery : ex.locations.executed && ex.locations.acquired));
+    if (ex.operation) {
+      assert.ok(ex.machineChecks.rawAndReducedEventEqual && ex.machineChecks.resultFactsRecomposed);
+      assert.equal(row.operationIndex, ex.operationIndex);
+    }
     if (row.verdict==='approved') {
-      assert.ok(ex.machineChecks.capturedBeforeCommand && ex.machineChecks.evidenceAvailableBeforeCommand);
+      const ok = ex.machineChecks;
+      assert.ok(ex.operation ? ok.capturedBeforeRecovery && ok.evidenceAvailableBeforeRecovery
+        : ok.capturedBeforeCommand && ok.evidenceAvailableBeforeCommand);
       assert.ok(ex.machineChecks.capturedClauseRendersExactText);
       assert.ok(row.composedText!==row.legacyText);
     }
   }
-  const checked = applyExactReview(read(native+payload), proof, review);
+  const checked = applyExactReview(captured, proof, review);
   assert.deepEqual(checked,read(installed+payload));
   for (const file of ['source-proof.json.gz','route-comparison.json','receipt.json'])
     assert.equal(sha256(native+game+'-'+file),sha256(installed+game+'-'+file));
@@ -59,8 +70,9 @@ for (const game of games) {
   assert.equal(sha256(path),receipt.reviewSha256);
   assert.equal(sha256(installed+game+'-editorial.json'),receipt.reviewSha256);
   assert.deepEqual(receipt.counts,checked.review.counts);
-  const triplets = checked.actions.filter(a => Object.values(a.fields).every(f=>f.verdict==='approved')).length;
+  const triplets = checked.actions.flatMap(a=>[a, ...a.recoveries??[]]).filter(a => Object.values(a.fields).every(f=>f.verdict==='approved')).length;
   results.push({game, actions:checked.actions.length, fields:review.examples.length, triplets, counts:receipt.counts,
+    ...(proof.recoveryExamples?.length ? {operations:operations.length, recoveries:proof.recoveryExamples.length} : {}),
     reviewSha256:receipt.reviewSha256, proofSha256:receipt.proofSha256, viewerSha256:sha256(installed+payload)});
 }
 console.log(JSON.stringify({sourceSha:archive.sourceSha,runId:archive.runId,results,

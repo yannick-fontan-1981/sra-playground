@@ -1,0 +1,685 @@
+{
+  "run": 48634467602,
+  "artifacts": [
+    {
+      "name": "surfaces",
+      "id": 16451820259,
+      "digest": "sha256:2d5ea4b51b0bc80910e7d7e0870823e86ad0914efce86ce72e2276b94d7d1365",
+      "games": [
+        "ETAG",
+        "GIGO",
+        "SB26"
+      ]
+    },
+    {
+      "name": "pursuit",
+      "id": 16451590033,
+      "digest": "sha256:063e5e49913565a1e442f309dab60cb5e2d2d6ca789391c33ae7fb167ebe48cc",
+      "games": [
+        "FUIT",
+        "KEYD",
+        "ISOS"
+      ]
+    },
+    {
+      "name": "routes",
+      "id": 16451275591,
+      "digest": "sha256:40c2ecc7c9bb79a2d1c71d1890e821431b5de76cfa4e35a3edbf7bca344908cc",
+      "games": [
+        "G50T",
+        "GORI"
+      ]
+    },
+    {
+      "name": "masks",
+      "id": 16450842634,
+      "digest": "sha256:e0f6585825f27bfda37852116bbb9f7ac0f96d60703f52c03ffce24df00351b8",
+      "games": [
+        "KLOT",
+        "CD82",
+        "HOLE"
+      ]
+    },
+    {
+      "name": "support",
+      "id": 16450178910,
+      "digest": "sha256:7dbd323bcf43583bc218f78d0c9ae2ca057129f08c551f9abe6f5c41ed686970",
+      "games": [
+        "DC22",
+        "REGN"
+      ]
+    },
+    {
+      "name": "exposure",
+      "id": 16448994680,
+      "digest": "sha256:c6854e1610c777c8bf544065a274e5fab559fac0ff03b7d94086a6daca8d4b41",
+      "games": [
+        "EVAS",
+        "FITE"
+      ]
+    }
+  ],
+  "games": {
+    "KLOT": {
+      "game": "KLOT",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 100,
+      "verified": true,
+      "fields": 300,
+      "previous": 174,
+      "unchangedWhite": 174,
+      "measured": 94,
+      "changed": 94,
+      "seal": "b422e714dd2bf3afd08f7c6c278ffb39125de47cad769b4fc492e83da365df1b",
+      "axes": [
+        4,
+        3.5,
+        4,
+        4
+      ],
+      "highlights": "A21 distingue commande prévue et déplacement réel. A62, A80 et A99 montrent les deux cellules engagées et celle qui reste sur le plateau.",
+      "limits": "La teinte est douteuse à A55 et A68. L’animation des six sorties reste à décrire.",
+      "next": "Confronter les couleurs à la palette et lire le masque avant la transition.",
+      "choices": {
+        "result": [
+          [
+            "1-13,15-29,31-46,48-62,64-80,82-99",
+            "Selection, motion and fit have different visual evidence. The measured piece and stationary neighbours identify the change. Partial entry counts only cells inside the opening."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        2,
+        6,
+        7,
+        21,
+        22,
+        23,
+        24,
+        25,
+        55,
+        62,
+        63,
+        68,
+        80,
+        81,
+        99,
+        100
+      ],
+      "expectedWhite": 268
+    },
+    "GORI": {
+      "game": "GORI",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 46,
+      "verified": true,
+      "fields": 138,
+      "previous": 77,
+      "unchangedWhite": 77,
+      "measured": 22,
+      "changed": 22,
+      "seal": "be77ad123c069562ba2b4d28857007d9694f876f081925c100c81522b8a49afb",
+      "axes": [
+        3.5,
+        3.5,
+        3,
+        3.5
+      ],
+      "highlights": "A29 distingue les pièces immobiles de la jauge dont la variation reste indéterminée. Les autres mesures localisent la jauge.",
+      "limits": "Le nouvel essai d’A30 n’explique pas assez pourquoi la jauge a cessé d’être comparable.",
+      "next": "Identifier le changement de signature qui impose un nouvel étalonnage.",
+      "choices": {
+        "result": [
+          [
+            "3-6,9-12,14,16-17,19-20,23-28,44-45",
+            "The location of the gauge and both measured lengths are stated. The two observed pieces remain unchanged."
+          ],
+          [
+            "29",
+            "The piece masks still match. The unconfirmed change is confined to the gauge and is not reported as zero."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        3,
+        12,
+        28,
+        29,
+        30,
+        44,
+        45,
+        46
+      ],
+      "expectedWhite": 99
+    },
+    "REGN": {
+      "game": "REGN",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 132,
+      "verified": true,
+      "fields": 396,
+      "previous": 21,
+      "unchangedWhite": 21,
+      "measured": 0,
+      "changed": 4,
+      "seal": "b6f01e739a6b354c88a8777c356011b8576abaec74b90137f0a5d0dd42ebbcae",
+      "axes": [
+        2,
+        2.5,
+        2,
+        2.5
+      ],
+      "highlights": "A92 distingue le déplacement immédiat vers (12, 61) de l’entrée en (15, 38) et du transfert possible en (39, 38). A56 et A57 séparent animation et immobilité.",
+      "limits": "Le retour d’A92 ne signale pas clairement la perte du suivi. La note reste provisoire.",
+      "next": "Conserver le point suivi jusqu’à la première disparition et distinguer perte et transfert.",
+      "choices": {
+        "reason": [
+          [
+            "92",
+            "The entry and the second site are separate. Transfer remains a hypothesis and the move only approaches its test."
+          ]
+        ],
+        "expectation": [
+          [
+            "92",
+            "The immediate movement from pixel (8, 61) to (12, 61) is distinct from the later transfer."
+          ]
+        ],
+        "result": [
+          [
+            "56-57",
+            "The end board matches the board before the command. The mark and tracked piece are located and the temporary change is distinguished from a new arrival."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        55,
+        56,
+        57,
+        58,
+        91,
+        92,
+        93,
+        132
+      ],
+      "guide": "Pixel positions start at (1, 1). Add one to both numbers of a zero-based board position when comparing the inherited wording.",
+      "expectedWhite": 25
+    },
+    "ETAG": {
+      "game": "ETAG",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 274,
+      "verified": true,
+      "fields": 822,
+      "previous": 231,
+      "unchangedWhite": 231,
+      "measured": 220,
+      "changed": 220,
+      "seal": "ba14ce61d9ed7a3711705690624a152bf509d5de5b3b61425df68d3704a3572d",
+      "axes": [
+        3,
+        3.5,
+        3,
+        3.5
+      ],
+      "highlights": "A130 à A134 situent les cases successives sur la même surface. L’essai du passage vient à A135.",
+      "limits": "Le précédent d’A8 se perd dans la justification. Les transitions de surface restent en orange.",
+      "next": "Montrer le précédent effectivement retenu et distinguer l’entrée de la sortie.",
+      "choices": {
+        "result": [
+          [
+            "9-12,15-24,26-30,32-40,44-48,50-54,56-68,70-74,76-80,84-89,91-94,96-97,99-107,109-114,116-119,121-126,130-134,136-140,142-146,148-152,154-168,170-174,176-180,182-186,188-192,196-200,202-207,209-212,214-218,220-225,227-241,243-247,249-254,256-259,261-265,267-272",
+            "The additional origin identifies the preparatory step. The native guard verifies the destination and the unchanged surface signature together."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        8,
+        9,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        274
+      ],
+      "expectedWhite": 451
+    },
+    "EVAS": {
+      "game": "EVAS",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 86,
+      "verified": true,
+      "fields": 258,
+      "previous": 35,
+      "unchangedWhite": 35,
+      "measured": 5,
+      "changed": 5,
+      "seal": "a4c6f1db0079e3f54c16bf896985ca5662f5d81197f88a9ad0e145d8ff6b311a",
+      "axes": [
+        3,
+        3.5,
+        2,
+        4
+      ],
+      "highlights": "Cinq arrivées montrent les rayures qui se superposent à la sortie. A86 situe le premier retour visible.",
+      "limits": "La liaison entre l’attente, la phase 116 et le trajet n’est pas explicitée.",
+      "next": "Associer la phase mémorisée au temps de transit puis vérifier les rayures.",
+      "choices": {
+        "result": [
+          [
+            "3,7,20,63,86",
+            "The horizontal pattern covers the vertical exit marks on a specific old-board frame. The exit has a location that can be checked before the scene change."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        3,
+        7,
+        20,
+        63,
+        85,
+        86
+      ],
+      "expectedWhite": 40
+    },
+    "FITE": {
+      "game": "FITE",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 64,
+      "verified": true,
+      "fields": 192,
+      "previous": 46,
+      "unchangedWhite": 46,
+      "measured": 25,
+      "changed": 25,
+      "seal": "978a44d73cfb85b8ab97ee0071494f8b805eaa8a3cd5e694c895ab5484749dd9",
+      "axes": [
+        3,
+        3.5,
+        2.5,
+        4
+      ],
+      "highlights": "A34 rend visibles le déplacement de la colonne 5 à la colonne 6 et les quatre manches restantes.",
+      "limits": "Le coût du risque à droite et l’impasse du bas sont difficiles à comparer.",
+      "next": "Nommer la suite qui rend le risque immédiat acceptable.",
+      "choices": {
+        "result": [
+          [
+            "33-37,39-43,48-56,58-63",
+            "The matched position and round counter are verified together. Both the starting square and the actual landing are named."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        5,
+        33,
+        34,
+        35,
+        37,
+        63,
+        64
+      ],
+      "expectedWhite": 71
+    },
+    "FUIT": {
+      "game": "FUIT",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 190,
+      "verified": true,
+      "fields": 570,
+      "previous": 0,
+      "unchangedWhite": 0,
+      "measured": 137,
+      "changed": 331,
+      "seal": "70ff3a4d446497e5bb2aadef375d4724dce6c2202a9e09732d951d8f4d87fd38",
+      "axes": [
+        3,
+        3,
+        3,
+        3.5
+      ],
+      "highlights": "A174 sépare l’approche de l’obstacle et son déplacement. A188 montre la prise, A189 le transport et A190 la dernière cible sans retraite.",
+      "limits": "Le début du parcours et le référent de la distance restent flous. A159 ne prédit pas explicitement l’apparence libre.",
+      "next": "Conserver les réponses alternatives de la cible et nommer les deux extrémités de chaque distance.",
+      "choices": {
+        "reason": [
+          [
+            "140-141,157,161,164,166-167,169-170,173,183-185,188-190",
+            "The destination and next pickup or contact are now distinct. The route identifies the future obstacle or the blocked retreat before the command."
+          ]
+        ],
+        "expectation": [
+          [
+            "49-158,160-190",
+            "The projected locations of the controlled piece, moving targets and relevant obstacle are stated before the move."
+          ]
+        ],
+        "result": [
+          [
+            "49-65,67-90,92-137,139-163,165-189",
+            "The return locates targets and distinguishes a pushed obstacle from a carried or released one by its actual position and appearance."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        48,
+        49,
+        139,
+        140,
+        157,
+        158,
+        159,
+        160,
+        173,
+        174,
+        175,
+        187,
+        188,
+        189,
+        190
+      ],
+      "guide": "Pixel coordinates start at (1, 1). Add one to each number of an inherited board position to compare the same point.",
+      "rejected": {
+        "reason": "A distance without its nearest target or an omitted route choice makes the approach ambiguous.",
+        "expectation": "The release test no longer specifies that the free appearance should return."
+      },
+      "expectedWhite": 294
+    },
+    "G50T": {
+      "game": "G50T",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 7,
+      "commands": 301,
+      "verified": true,
+      "fields": 903,
+      "previous": 90,
+      "unchangedWhite": 90,
+      "measured": 187,
+      "changed": 187,
+      "seal": "f75ac5b4c3872088d4812d6a9e1cde4e24bc5c2e88da9b64d9fb4372208b000e",
+      "axes": [
+        2.5,
+        3,
+        2,
+        3.5
+      ],
+      "highlights": "29 marches situent le départ et l’arrivée sans masquer d’autre effet conservé.",
+      "limits": "158 autres mouvements omettent un contact, une superposition ou un effet à distance. A301 reste incomplet.",
+      "next": "Vérifier simultanément les pièces enregistrées et les contacts maintenus.",
+      "choices": {
+        "result": [
+          [
+            "29,61-67,70,126-135,160-163,209-210,259-260,265,267",
+            "The command moves the controlled mask from an identified origin to its verified destination. The previous account gave only the destination."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        29,
+        30,
+        31,
+        32,
+        61,
+        73,
+        101,
+        159,
+        160,
+        238,
+        267,
+        300,
+        301
+      ],
+      "rejected": {
+        "result": "The origin and arrival omit a recorded motion, a possible overlap, a remote shift or continued contact needed to understand the replay."
+      },
+      "expectedWhite": 119
+    },
+    "GIGO": {
+      "game": "GIGO",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 70,
+      "verified": true,
+      "fields": 210,
+      "previous": 25,
+      "unchangedWhite": 25,
+      "measured": 0,
+      "changed": 2,
+      "seal": "26950f1216610d826eb2981eaa9c2a937ebebe50a6d8dc43ec80655576058e86",
+      "axes": [
+        3,
+        3,
+        2.5,
+        3.5
+      ],
+      "highlights": "A25 et A26 séparent l’effet temporaire du retour au même plateau. La position reste distincte du repère.",
+      "limits": "A27 ne relie pas explicitement le déplacement des salles à ces deux essais.",
+      "next": "Lier l’abandon du repère à la sélection de la salle.",
+      "choices": {
+        "result": [
+          [
+            "25-26",
+            "The whole settled board matches the board before the command. This separates a transient change from a lasting move and locates both the piece and the failed prediction."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        14,
+        24,
+        25,
+        26,
+        27,
+        28,
+        66,
+        70
+      ],
+      "expectedWhite": 27
+    },
+    "HOLE": {
+      "game": "HOLE",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 78,
+      "verified": true,
+      "fields": 234,
+      "previous": 141,
+      "unchangedWhite": 141,
+      "measured": 41,
+      "changed": 41,
+      "seal": "7b80725dc2183abb7b11bace63d12685a2f6af46de20aa244273986026b292fc",
+      "axes": [
+        3.5,
+        4,
+        3,
+        4
+      ],
+      "highlights": "A43 nomme la région magenta qui touche le bord inférieur. Les 41 remplissages localisent un pixel intérieur et vérifient le reste du champ.",
+      "limits": "La sélection de couleur et certains remplissages simultanés restent en orange.",
+      "next": "Suivre la bordure de sélection et les groupes recolorés ensemble.",
+      "choices": {
+        "result": [
+          [
+            "2-3,7,9,13,15,17,19,22,24,26,28,33,35,37,39,41,43,45-50,52,54-58,60,62,64,66,69-72,74-76",
+            "The anchor is inside the selected region. Every cell took the indicated colour and no other region of the field changed. The clipped edge is identified when visible."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        2,
+        42,
+        43,
+        44,
+        62,
+        77,
+        78
+      ],
+      "expectedWhite": 182
+    },
+    "ISOS": {
+      "game": "ISOS",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 33,
+      "verified": true,
+      "fields": 99,
+      "previous": 6,
+      "unchangedWhite": 6,
+      "measured": 5,
+      "changed": 5,
+      "seal": "a828d555d39d3c16b859269af1f2f8d5b45cd2011cc4701e5b3cac4b826b5aaf",
+      "axes": [
+        2.5,
+        3,
+        2,
+        3
+      ],
+      "highlights": "À A7 une case nouvellement bleue localise l’ajout sur la première image. Les 228 positions du motif sont vérifiées.",
+      "limits": "La description de la croissance des faces et du choix du côté reste incomplète.",
+      "next": "Relier les points colorés aux faces assemblées et mesurer leur hauteur.",
+      "choices": {
+        "result": [
+          [
+            "7,12,17,24,33",
+            "A newly coloured cell anchors the final addition. All projected locations and their colours match in the same frame of the original scene."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        6,
+        7,
+        12,
+        17,
+        24,
+        33
+      ],
+      "expectedWhite": 11
+    },
+    "KEYD": {
+      "game": "KEYD",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 153,
+      "verified": true,
+      "fields": 459,
+      "previous": 91,
+      "unchangedWhite": 91,
+      "measured": 129,
+      "changed": 129,
+      "seal": "8f91e866129c0cb281a74662651317f4e258e3898fefb34289d81b78275c705e",
+      "axes": [
+        3,
+        3,
+        2.5,
+        3
+      ],
+      "highlights": "A132 montre la case d’inventaire vidée au passage et la révision nécessaire. A141 compare 16 commandes obtenues aux 20 prévues.",
+      "limits": "Certains maintiens perdent l’identité de l’objet. A144 reste masqué.",
+      "next": "Identifier le contenu conservé et relier le déplacement à chaque écart de réserve.",
+      "choices": {
+        "result": [
+          [
+            "2,4,6-23,25-33,35-39,41-42,44-53,55-56,58-61,63-69,71-72,74-87,89-95,97-98,100-104,106-113,115-117,119-121,123,125,128,130,132-133,136,138,140-142,146,148,150,152",
+            "The measured move, slot or reserve is located. The result distinguishes a consumed item from a retained one or compares the measured reserve with the prediction."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        19,
+        38,
+        51,
+        81,
+        82,
+        105,
+        107,
+        108,
+        117,
+        118,
+        124,
+        126,
+        131,
+        132,
+        133,
+        135,
+        139,
+        141,
+        142,
+        144,
+        153
+      ],
+      "rejected": {
+        "result": "The motion omits the identity of the item still held, or fails to explain the measured contradiction."
+      },
+      "expectedWhite": 209
+    },
+    "SB26": {
+      "game": "SB26",
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 8,
+      "commands": 124,
+      "verified": true,
+      "fields": 372,
+      "previous": 107,
+      "unchangedWhite": 107,
+      "measured": 116,
+      "changed": 116,
+      "seal": "9f8db85a6177feb2541fc392c456c84589bb275f36a6e3fd4865542a8a4c2f7f",
+      "axes": [
+        3,
+        3,
+        3,
+        3.5
+      ],
+      "highlights": "A44 montre la sélection. A45 suit le carré creux jusqu’à la troisième case et contrôle le motif attendu.",
+      "limits": "La raison du choix entre exemplaires identiques reste peu lisible. Les validations finales manquent.",
+      "next": "Exposer le critère de choix de l’exemplaire et le contrôle de la série achevée.",
+      "choices": {
+        "result": [
+          [
+            "1-8,10-23,25-38,40-53,55-70,72-89,91-106,108-123",
+            "The border marks selection without a deposit. The next command exchanges the empty slot and the identified shape, and checks the destination against its reference."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        2,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        86,
+        87,
+        88,
+        89,
+        122,
+        123,
+        124
+      ],
+      "expectedWhite": 223
+    }
+  }
+}

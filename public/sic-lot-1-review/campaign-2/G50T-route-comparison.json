@@ -1,0 +1,167 @@
+{
+  "game": "G50T",
+  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "officialLevels": 7,
+  "actions": 301,
+  "trace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+  "expectedTrace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+  "sameTrace": true,
+  "sameLevelCounts": true,
+  "sameActionCounts": true,
+  "reason": "target_levels_completed",
+  "operationComparison": {
+    "actions": 301,
+    "operations": 301,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "eventTrace": "e9a606e9e75001c9bd25793436c602304575980e79b0d6f8f2a233fde0dd2945",
+    "expectedEventTrace": "e9a606e9e75001c9bd25793436c602304575980e79b0d6f8f2a233fde0dd2945",
+    "sameEventTrace": true,
+    "expectedRecoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "sameRecoveries": true,
+    "expectedOperations": 301,
+    "stops": [
+      {
+        "sequence": 301,
+        "level": 7,
+        "reason": "target_levels_completed",
+        "location": {
+          "member": "native.jsonl.audit-events.jsonl",
+          "offset": 149081688,
+          "bytes": 116397,
+          "sha256": "181f396fc6dccdf2cb5c18f1a0cf3e766ad5155670eb3446b9990cd3212d6eda"
+        }
+      }
+    ],
+    "sameOperations": true,
+    "verified": true
+  },
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 27,
+      "prefixHash": "39d192be6d253d0c6bf1dc86b618dcd286f068fed5f926d6f6e45a3b9ef2d05b",
+      "expectedActions": 27,
+      "expectedPrefixHash": "39d192be6d253d0c6bf1dc86b618dcd286f068fed5f926d6f6e45a3b9ef2d05b",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 11895,
+      "budget": {
+        "actions": 33,
+        "activeTimeMs": 28000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=1; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 32,
+      "prefixHash": "8afc6730d4fccdce365a3570d12368ff1a522386cafc3744a9ba0b6b752edc7f",
+      "expectedActions": 32,
+      "expectedPrefixHash": "8afc6730d4fccdce365a3570d12368ff1a522386cafc3744a9ba0b6b752edc7f",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 16229,
+      "budget": {
+        "actions": 38,
+        "activeTimeMs": 36000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=2; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 65,
+      "prefixHash": "ba9832a00b6176e340dca60fc4721c8915d750445abea8194030b5cf64e211b6",
+      "expectedActions": 65,
+      "expectedPrefixHash": "ba9832a00b6176e340dca60fc4721c8915d750445abea8194030b5cf64e211b6",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 38531,
+      "budget": {
+        "actions": 77,
+        "activeTimeMs": 83000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=3; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 32,
+      "prefixHash": "7110f6c63a6fbd56307976047fcb408a3c44aca76f25e42902524dde9fba6884",
+      "expectedActions": 32,
+      "expectedPrefixHash": "7110f6c63a6fbd56307976047fcb408a3c44aca76f25e42902524dde9fba6884",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 18159,
+      "budget": {
+        "actions": 38,
+        "activeTimeMs": 41000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=4; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 51,
+      "prefixHash": "be976a649bea94a406bca2742e4e3fac5967f8b0a2cd9612de8dcf6c851dc95e",
+      "expectedActions": 51,
+      "expectedPrefixHash": "be976a649bea94a406bca2742e4e3fac5967f8b0a2cd9612de8dcf6c851dc95e",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 33352,
+      "budget": {
+        "actions": 60,
+        "activeTimeMs": 73000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=5; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 50,
+      "prefixHash": "641c615c440e021854be0ea448c3f5d15362b590189c7870a280c8fb10d5b8b7",
+      "expectedActions": 50,
+      "expectedPrefixHash": "641c615c440e021854be0ea448c3f5d15362b590189c7870a280c8fb10d5b8b7",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 33029,
+      "budget": {
+        "actions": 59,
+        "activeTimeMs": 47000,
+        "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 6, synchroniser les enregistrements avec un porteur autonome",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 7,
+      "won": true,
+      "actions": 44,
+      "prefixHash": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "expectedActions": 44,
+      "expectedPrefixHash": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 31458,
+      "budget": {
+        "actions": 52,
+        "activeTimeMs": 46000,
+        "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 7, synchroniser deux transferts distincts",
+        "timeBasis": "measured"
+      }
+    }
+  ],
+  "verified": true
+}

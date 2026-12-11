@@ -1,0 +1,1858 @@
+{
+  "code": "EVAS",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "frozenSourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "instrumentationSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 36331,
+  "rationaleAudit": {
+    "actions": 86,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 86,
+    "qualified": 0,
+    "gaps": 86,
+    "operations": 86,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 86,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 3,
+        "timeline": 3,
+        "completedAt": 3
+      },
+      {
+        "level": 2,
+        "actions": 4,
+        "timeline": 4,
+        "completedAt": 7
+      },
+      {
+        "level": 3,
+        "actions": 13,
+        "timeline": 13,
+        "completedAt": 20
+      },
+      {
+        "level": 4,
+        "actions": 16,
+        "timeline": 16,
+        "completedAt": 36
+      },
+      {
+        "level": 5,
+        "actions": 27,
+        "timeline": 27,
+        "completedAt": 63
+      },
+      {
+        "level": 6,
+        "actions": 23,
+        "timeline": 23,
+        "completedAt": 86
+      }
+    ]
+  },
+  "eventTrace": "024bc3cadcce31f914b890ad334de8f8834777e29d2b539ac5ddab5721c9f8b0",
+  "auditMs": 918,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 84,
+  "gaps": {
+    "continued": {
+      "count": 1,
+      "median": 57
+    },
+    "boundary": {
+      "count": 84,
+      "median": 360
+    }
+  },
+  "series": [
+    2
+  ],
+  "pathKinds": [
+    {
+      "length": 2,
+      "type": "click"
+    }
+  ],
+  "effects": [
+    [
+      6,
+      {
+        "x": 35,
+        "y": 23
+      },
+      210,
+      [
+        10,
+        16,
+        51,
+        45
+      ],
+      45,
+      0,
+      "P05",
+      "sic_lit_route",
+      "Move to a stopping point with lower visible exposure and assess the new lighting",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 39,
+        "y": 15
+      },
+      144,
+      [
+        34,
+        14,
+        51,
+        43
+      ],
+      13,
+      0,
+      "P07",
+      "sic_lit_route",
+      "Move to a stopping point with lower visible exposure and assess the new lighting",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 15
+      },
+      876,
+      [
+        3,
+        6,
+        55,
+        62
+      ],
+      21,
+      1,
+      "P07",
+      "sic_lit_route",
+      "Move to a stopping point with lower visible exposure and assess the new lighting",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 11
+      },
+      0,
+      null,
+      67,
+      1,
+      "P05",
+      "sic_lit_route",
+      "Take the route to the exit with the current corridor unlit",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 15
+      },
+      0,
+      null,
+      67,
+      1,
+      "P05",
+      "sic_lit_route",
+      "Move to a stopping point with lower visible exposure and assess the new lighting",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 11
+      },
+      240,
+      [
+        10,
+        10,
+        57,
+        53
+      ],
+      73,
+      1,
+      "P05",
+      "sic_lit_route",
+      "Move to a stopping point with lower visible exposure and assess the new lighting",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 11
+      },
+      897,
+      [
+        6,
+        6,
+        57,
+        62
+      ],
+      13,
+      2,
+      "P07",
+      "sic_lit_route",
+      "Take the route to the exit with the current corridor unlit",
+      3
+    ],
+    [
+      5,
+      null,
+      484,
+      [
+        6,
+        9,
+        57,
+        53
+      ],
+      22,
+      2,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      1
+    ],
+    [
+      5,
+      null,
+      529,
+      [
+        6,
+        9,
+        57,
+        53
+      ],
+      22,
+      2,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      1
+    ],
+    [
+      5,
+      null,
+      624,
+      [
+        6,
+        8,
+        57,
+        53
+      ],
+      22,
+      2,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      2
+    ],
+    [
+      5,
+      null,
+      465,
+      [
+        6,
+        8,
+        57,
+        53
+      ],
+      22,
+      2,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      3
+    ],
+    [
+      5,
+      null,
+      447,
+      [
+        6,
+        12,
+        57,
+        53
+      ],
+      22,
+      2,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      4
+    ],
+    [
+      5,
+      null,
+      562,
+      [
+        6,
+        10,
+        56,
+        53
+      ],
+      22,
+      2,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      524,
+      [
+        6,
+        10,
+        57,
+        53
+      ],
+      22,
+      2,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      585,
+      [
+        6,
+        8,
+        57,
+        53
+      ],
+      22,
+      2,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      647,
+      [
+        6,
+        8,
+        49,
+        53
+      ],
+      22,
+      2,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      466,
+      [
+        15,
+        11,
+        57,
+        53
+      ],
+      22,
+      2,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 47
+      },
+      494,
+      [
+        6,
+        10,
+        57,
+        53
+      ],
+      17,
+      2,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 192-frame patrol cycle",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 7,
+        "y": 51
+      },
+      649,
+      [
+        6,
+        10,
+        53,
+        53
+      ],
+      25,
+      2,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 192-frame patrol cycle",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 11
+      },
+      1419,
+      [
+        6,
+        6,
+        57,
+        62
+      ],
+      93,
+      3,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 192-frame patrol cycle",
+      5
+    ],
+    [
+      5,
+      null,
+      543,
+      [
+        25,
+        6,
+        57,
+        53
+      ],
+      22,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      1
+    ],
+    [
+      5,
+      null,
+      367,
+      [
+        10,
+        15,
+        52,
+        53
+      ],
+      22,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      1
+    ],
+    [
+      5,
+      null,
+      614,
+      [
+        10,
+        6,
+        57,
+        53
+      ],
+      15,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 7,
+        "y": 39
+      },
+      254,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      9,
+      3,
+      "P07",
+      "sic_lit_route",
+      "Move to an unlit stopping point farther from the interrupted observation",
+      3
+    ],
+    [
+      5,
+      null,
+      535,
+      [
+        16,
+        6,
+        57,
+        53
+      ],
+      22,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      4
+    ],
+    [
+      5,
+      null,
+      464,
+      [
+        6,
+        19,
+        48,
+        53
+      ],
+      22,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      478,
+      [
+        6,
+        6,
+        39,
+        53
+      ],
+      22,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      720,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      140,
+      [
+        6,
+        6,
+        55,
+        27
+      ],
+      22,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      6
+    ],
+    [
+      5,
+      null,
+      247,
+      [
+        8,
+        6,
+        57,
+        17
+      ],
+      22,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      5,
+      null,
+      408,
+      [
+        11,
+        6,
+        57,
+        53
+      ],
+      22,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      5,
+      null,
+      479,
+      [
+        19,
+        6,
+        57,
+        53
+      ],
+      22,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      5,
+      null,
+      535,
+      [
+        16,
+        6,
+        57,
+        53
+      ],
+      22,
+      3,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      6,
+      {
+        "x": 55,
+        "y": 19
+      },
+      731,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      69,
+      3,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 160-frame patrol cycle",
+      7
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 23
+      },
+      371,
+      [
+        6,
+        6,
+        57,
+        25
+      ],
+      41,
+      3,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 160-frame patrol cycle",
+      7
+    ],
+    [
+      6,
+      {
+        "x": 55,
+        "y": 11
+      },
+      1115,
+      [
+        6,
+        6,
+        57,
+        62
+      ],
+      57,
+      4,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 160-frame patrol cycle",
+      7
+    ],
+    [
+      5,
+      null,
+      349,
+      [
+        6,
+        6,
+        57,
+        43
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      1
+    ],
+    [
+      5,
+      null,
+      430,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      1
+    ],
+    [
+      5,
+      null,
+      208,
+      [
+        31,
+        11,
+        57,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      2
+    ],
+    [
+      5,
+      null,
+      543,
+      [
+        22,
+        18,
+        57,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      3
+    ],
+    [
+      5,
+      null,
+      772,
+      [
+        6,
+        6,
+        55,
+        51
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      4
+    ],
+    [
+      5,
+      null,
+      718,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      25,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 15,
+        "y": 51
+      },
+      176,
+      [
+        6,
+        7,
+        57,
+        53
+      ],
+      9,
+      4,
+      "P07",
+      "sic_lit_route",
+      "Move to an unlit stopping point farther from the interrupted observation",
+      5
+    ],
+    [
+      5,
+      null,
+      281,
+      [
+        6,
+        6,
+        57,
+        47
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      499,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      337,
+      [
+        23,
+        12,
+        57,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      509,
+      [
+        16,
+        19,
+        55,
+        52
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      756,
+      [
+        6,
+        6,
+        55,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      6
+    ],
+    [
+      5,
+      null,
+      633,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      27,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      6,
+      {
+        "x": 23,
+        "y": 39
+      },
+      381,
+      [
+        6,
+        6,
+        57,
+        49
+      ],
+      21,
+      4,
+      "P07",
+      "sic_lit_route",
+      "Move to an unlit stopping point farther from the interrupted observation",
+      7
+    ],
+    [
+      5,
+      null,
+      430,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      5,
+      null,
+      208,
+      [
+        31,
+        11,
+        57,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      5,
+      null,
+      543,
+      [
+        22,
+        18,
+        57,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      5,
+      null,
+      772,
+      [
+        6,
+        6,
+        55,
+        51
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      5,
+      null,
+      677,
+      [
+        6,
+        6,
+        55,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      8
+    ],
+    [
+      5,
+      null,
+      428,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      9
+    ],
+    [
+      5,
+      null,
+      279,
+      [
+        6,
+        11,
+        19,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      9
+    ],
+    [
+      5,
+      null,
+      349,
+      [
+        6,
+        6,
+        57,
+        43
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      9
+    ],
+    [
+      5,
+      null,
+      430,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      4,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 19
+      },
+      352,
+      [
+        18,
+        11,
+        57,
+        53
+      ],
+      25,
+      4,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 160-frame patrol cycle",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 35,
+        "y": 31
+      },
+      589,
+      [
+        6,
+        11,
+        57,
+        52
+      ],
+      29,
+      4,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 160-frame patrol cycle",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 15,
+        "y": 27
+      },
+      706,
+      [
+        6,
+        9,
+        57,
+        53
+      ],
+      41,
+      4,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 160-frame patrol cycle",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 11
+      },
+      1341,
+      [
+        6,
+        6,
+        57,
+        62
+      ],
+      69,
+      5,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 160-frame patrol cycle",
+      9
+    ],
+    [
+      5,
+      null,
+      715,
+      [
+        6,
+        11,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      1
+    ],
+    [
+      5,
+      null,
+      455,
+      [
+        6,
+        13,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      1
+    ],
+    [
+      5,
+      null,
+      655,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      2
+    ],
+    [
+      5,
+      null,
+      746,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      13,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 23,
+        "y": 43
+      },
+      741,
+      [
+        6,
+        11,
+        57,
+        53
+      ],
+      25,
+      5,
+      "P07",
+      "sic_lit_route",
+      "Move to an unlit stopping point farther from the interrupted observation",
+      4
+    ],
+    [
+      5,
+      null,
+      423,
+      [
+        6,
+        14,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      591,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      320,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      5,
+      null,
+      725,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      15,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 43
+      },
+      685,
+      [
+        6,
+        11,
+        57,
+        53
+      ],
+      29,
+      5,
+      "P07",
+      "sic_lit_route",
+      "Move to an unlit stopping point farther from the interrupted observation",
+      6
+    ],
+    [
+      5,
+      null,
+      396,
+      [
+        6,
+        14,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      5,
+      null,
+      622,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      5,
+      null,
+      328,
+      [
+        6,
+        6,
+        31,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      5,
+      null,
+      354,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      7
+    ],
+    [
+      5,
+      null,
+      505,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      8
+    ],
+    [
+      5,
+      null,
+      498,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      9
+    ],
+    [
+      5,
+      null,
+      687,
+      [
+        6,
+        8,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      9
+    ],
+    [
+      5,
+      null,
+      685,
+      [
+        6,
+        13,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      9
+    ],
+    [
+      5,
+      null,
+      396,
+      [
+        6,
+        14,
+        57,
+        53
+      ],
+      22,
+      5,
+      "P05",
+      "sic_lit_route",
+      "Observe the patrols from the current stopping point",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 19
+      },
+      668,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      49,
+      5,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 160-frame patrol cycle",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 35,
+        "y": 27
+      },
+      587,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      25,
+      5,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 160-frame patrol cycle",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 39,
+        "y": 7
+      },
+      405,
+      [
+        6,
+        6,
+        57,
+        53
+      ],
+      25,
+      5,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 160-frame patrol cycle",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 55,
+        "y": 7
+      },
+      464,
+      [
+        6,
+        6,
+        57,
+        62
+      ],
+      25,
+      6,
+      "P07",
+      "sic_lit_route",
+      "Cross during a safe window in the observed 160-frame patrol cycle",
+      9
+    ]
+  ],
+  "decisions": {
+    "P05": 64,
+    "P07": 22
+  },
+  "usage": {
+    "sic_lit_route": 86
+  },
+  "actions": 86,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 86,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 1251,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 3,
+      "ms": 1466,
+      "gameMs": 112,
+      "costs": {
+        "init": {
+          "ms": 642,
+          "count": 1
+        },
+        "advance": {
+          "ms": 389,
+          "count": 3
+        },
+        "resume": {
+          "ms": 184,
+          "count": 1
+        }
+      },
+      "graph": "88b721725d3fe27a4ffd5d476f2d56c6e1bcb9e85738520aaaf79c57b8baf1ed",
+      "deltas": 858,
+      "acquiredRecords": 3,
+      "nodes": 434,
+      "traceEvents": 14,
+      "prefixHash": "af6c7c4e88a7628f637a7aa7e2159823b27d8659c74864042c2ad51c92cda947",
+      "scoredMs": 1272,
+      "settlementMs": 193
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 2101,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 4,
+      "ms": 2561,
+      "gameMs": 271,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1207,
+          "count": 4
+        },
+        "resume": {
+          "ms": 742,
+          "count": 4
+        }
+      },
+      "graph": "2f14d093a0bc55bb8a916f65b69950467802900a7a6131e15f313f774b8ab8d8",
+      "deltas": 1752,
+      "acquiredRecords": 7,
+      "nodes": 473,
+      "traceEvents": 38,
+      "prefixHash": "04de4bc721bf29414d0c742303b61a9c3315d0c5ccf58875a7b6ac25b640a3c0",
+      "scoredMs": 2437,
+      "settlementMs": 124
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 4008,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 13,
+      "ms": 4757,
+      "gameMs": 445,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 2652,
+          "count": 13
+        },
+        "resume": {
+          "ms": 1113,
+          "count": 13
+        }
+      },
+      "graph": "a145deb2a50653743c4e7d58297095cb1aab202c3e2157342ede74f5ae726bdd",
+      "deltas": 4690,
+      "acquiredRecords": 20,
+      "nodes": 640,
+      "traceEvents": 126,
+      "prefixHash": "e4cf3bcec20f0fcd35df61e6ca75a850139e63cfb8509a8a7b47eef9355600e5",
+      "scoredMs": 4302,
+      "settlementMs": 455
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 5131,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 16,
+      "ms": 6202,
+      "gameMs": 658,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 3213,
+          "count": 16
+        },
+        "resume": {
+          "ms": 1534,
+          "count": 16
+        }
+      },
+      "graph": "1610c0d64d3e919f7d80e12024d5793679f5e1fce9772ed7aa18ba92e31b205d",
+      "deltas": 8299,
+      "acquiredRecords": 36,
+      "nodes": 838,
+      "traceEvents": 128,
+      "prefixHash": "944600091e305fdf490f94ff67bb4dc4cc70447859cb7b08c1e2e23037e7f1d3",
+      "scoredMs": 5880,
+      "settlementMs": 323
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 9057,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 27,
+      "ms": 10708,
+      "gameMs": 1058,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 5915,
+          "count": 27
+        },
+        "resume": {
+          "ms": 2533,
+          "count": 27
+        }
+      },
+      "graph": "b7e1ce33c9eca6bce1e9272c4a7f1a3b1137ecbd11e064a05ba4a775136b3839",
+      "deltas": 14406,
+      "acquiredRecords": 63,
+      "nodes": 1189,
+      "traceEvents": 128,
+      "prefixHash": "b878a0c414a09a7bb60738655196dd842269fd03f465f87a84c644e8e7b01bf7",
+      "scoredMs": 10331,
+      "settlementMs": 378
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 8543,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 23,
+      "ms": 10010,
+      "gameMs": 1004,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 5548,
+          "count": 23
+        },
+        "resume": {
+          "ms": 2396,
+          "count": 23
+        }
+      },
+      "graph": "ed473b59fa4729e5f8a3dcbef9a398a37a55732a3a88a89e41c2f64c8d42a10c",
+      "deltas": 19618,
+      "acquiredRecords": 86,
+      "nodes": 1494,
+      "traceEvents": 128,
+      "prefixHash": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+      "scoredMs": 9773,
+      "settlementMs": 237
+    }
+  ],
+  "trace": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

@@ -22,7 +22,7 @@ const nouns = {
   model: 'model', opening: 'opening', operand: 'operand', opponent: 'opponent', orientation: 'orientation',
   outline: 'outline', piece: 'piece', placement: 'placement', point: 'point', recipe: 'recipe', reply: 'reply',
   request: 'request', rotation: 'rotation', rule: 'rule', scan: 'scan', score: 'score', search: 'search',
-  shape: 'shape', slot: 'slot', stock: 'stock', submission: 'submission', symbol: 'symbol', tile: 'tile',
+  barrier: 'barrier', segment: 'segment', grip: 'grip', stripe: 'stripe', shape: 'shape', slot: 'slot', stock: 'stock', submission: 'submission', symbol: 'symbol', tile: 'tile',
   turn: 'turn', width: 'width', height: 'height', center: 'center', count: 'count', spacing: 'spacing',
   completion: 'completion', comparison: 'comparison', order: 'order', prefix: 'prefix', fill: 'fill',
   guide: 'guide', operation: 'operation', selection: 'selection', click: 'click', match: 'match',
@@ -79,6 +79,7 @@ const nouns = {
 } as const;
 
 const verbs = {
+  press: ['press', 'presses', 'pressed'], watch: ['watch', 'watches', 'watched'], grip: ['grip', 'grips', 'gripped'],
   roundDown: ['round down', 'rounds down', 'rounded down'],
   be: ['be', 'is', 'was'],
   belong: ['belong to', 'belongs to', 'belonged to'],
@@ -203,7 +204,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
     relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number; distinguishTint?: true }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
-  | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step' | 'switch'; index: number }
+  | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step' | 'row' | 'column' | 'slot' | 'layout' | 'switch'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
   | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; distinguishTint?: true; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
@@ -238,7 +239,7 @@ export const noun = (head: Noun, fields: Omit<Extract<Term, { kind: 'noun' }>, '
 export const input = (command: number, point?: readonly [number, number]): Term => ({ kind: 'input', command, point });
 export const color = (ink: number): Term => ({ kind: 'color', ink });
 export const tint = (ink: number): Term => ({ kind: 'color', ink, distinguishTint: true });
-export const reference = (unit: 'level' | 'frame' | 'action' | 'step' | 'switch', index: number): Term => ({ kind: 'reference', unit, index });
+export const reference = (unit: 'level' | 'frame' | 'action' | 'step' | 'row' | 'column' | 'slot' | 'layout' | 'switch', index: number): Term => ({ kind: 'reference', unit, index });
 export const site = (column: number, row: number, unit: 'cell' | 'pixel' = 'cell'): Term => ({ kind: 'site', column, row, unit });
 export const count = (head: Noun, count: number, total?: number, modifier?: Modifier, state?: 'active'): Extract<Term, { kind: 'count' }> =>
   ({ kind: 'count', head, count, total, modifier, state });
@@ -406,7 +407,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
             && ['cell', 'square'].includes(String(r.unit));
         })());
       case 'input': return finite(t.command) && (t.point === undefined || Array.isArray(t.point) && t.point.length === 2 && t.point.every(finite));
-      case 'reference': return ['level', 'frame', 'action', 'step', 'switch'].includes(String(t.unit)) && finite(t.index);
+      case 'reference': return ['level', 'frame', 'action', 'step', 'row', 'column', 'slot', 'layout', 'switch'].includes(String(t.unit)) && finite(t.index);
       case 'site': return ['cell', 'pixel'].includes(String(t.unit)) && finite(t.column) && finite(t.row);
       case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
         && (t.ink === undefined || finite(t.ink))

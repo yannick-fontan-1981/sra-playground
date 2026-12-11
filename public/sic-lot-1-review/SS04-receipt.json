@@ -1,0 +1,8115 @@
+{
+  "code": "SS04",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "5abff8f1a1ae34d1790f965ccfe11f227d440aaae027eeac2c530857dbe3e52f",
+  "frozenSourceTreeFingerprint": "5abff8f1a1ae34d1790f965ccfe11f227d440aaae027eeac2c530857dbe3e52f",
+  "instrumentationSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+  "startLevel": 1,
+  "target": 8,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 75471,
+  "rationaleAudit": {
+    "actions": 443,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 443,
+    "qualified": 0,
+    "gaps": 443,
+    "operations": 444,
+    "recoveryEvents": 1,
+    "recoveryGaps": 0,
+    "timelineActions": 443,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 51,
+        "timeline": 51,
+        "completedAt": 51
+      },
+      {
+        "level": 2,
+        "actions": 54,
+        "timeline": 54,
+        "completedAt": 105
+      },
+      {
+        "level": 3,
+        "actions": 14,
+        "timeline": 14,
+        "completedAt": 119
+      },
+      {
+        "level": 4,
+        "actions": 47,
+        "timeline": 47,
+        "completedAt": 166
+      },
+      {
+        "level": 5,
+        "actions": 79,
+        "timeline": 79,
+        "completedAt": 245
+      },
+      {
+        "level": 6,
+        "actions": 35,
+        "timeline": 35,
+        "completedAt": 280
+      },
+      {
+        "level": 7,
+        "actions": 82,
+        "timeline": 82,
+        "completedAt": 362
+      },
+      {
+        "level": 8,
+        "actions": 81,
+        "timeline": 81,
+        "completedAt": 443
+      }
+    ]
+  },
+  "eventTrace": "55f51e7df55dce4896a75039f84812f689d427f77826e220fd3fc4ddd8ef81a9",
+  "auditMs": 2925,
+  "recoveries": {
+    "reset": 1,
+    "undo": 0
+  },
+  "resumes": 68,
+  "gaps": {
+    "continued": {
+      "count": 374,
+      "median": 18
+    },
+    "boundary": {
+      "count": 68,
+      "median": 381
+    }
+  },
+  "series": [
+    16,
+    6,
+    5,
+    2,
+    16,
+    16,
+    16,
+    6,
+    10,
+    16,
+    16,
+    4,
+    16,
+    16,
+    16,
+    16,
+    15,
+    16,
+    16,
+    3,
+    16,
+    16,
+    16,
+    16,
+    16,
+    2,
+    2,
+    16,
+    16,
+    16,
+    16,
+    15
+  ],
+  "pathKinds": [
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 10,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 4,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 15,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 15,
+      "type": "move"
+    }
+  ],
+  "effects": [
+    [
+      1,
+      null,
+      10,
+      [
+        14,
+        32,
+        16,
+        37
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        11,
+        32,
+        16,
+        34
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        11,
+        32,
+        13,
+        37
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        11,
+        35,
+        16,
+        37
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        14,
+        32,
+        16,
+        37
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        11,
+        32,
+        16,
+        34
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Move away and check whether the adjacent object fills the vacated position",
+      7
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        11,
+        29,
+        13,
+        34
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Reach a position from which moving away can test whether an object follows",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        11,
+        29,
+        16,
+        31
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Reach a position from which moving away can test whether an object follows",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        14,
+        29,
+        19,
+        31
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Reach a position from which moving away can test whether an object follows",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        26,
+        19,
+        31
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Move away and check whether the adjacent object fills the vacated position",
+      8
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        17,
+        26,
+        19,
+        34
+      ],
+      3,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Reach a position from which moving away can test whether an object follows",
+      8
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        17,
+        26,
+        19,
+        34
+      ],
+      3,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        14,
+        26,
+        19,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        14,
+        26,
+        16,
+        31
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        14,
+        29,
+        16,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        14,
+        32,
+        19,
+        34
+      ],
+      3,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        17,
+        32,
+        22,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        32,
+        25,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        32,
+        28,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        14,
+        32,
+        28,
+        34
+      ],
+      3,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        14,
+        32,
+        16,
+        37
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        14,
+        35,
+        19,
+        37
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        17,
+        35,
+        22,
+        37
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        35,
+        25,
+        37
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        23,
+        32,
+        25,
+        37
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        23,
+        29,
+        25,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        23,
+        26,
+        25,
+        31
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      6
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        23,
+        26,
+        27,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      10
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        26,
+        26,
+        28,
+        34
+      ],
+      3,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      10
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        32,
+        28,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      10
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        20,
+        32,
+        25,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      10
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        17,
+        32,
+        22,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      10
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        29,
+        19,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      10
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        26,
+        19,
+        31
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      10
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        23,
+        19,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      10
+    ],
+    [
+      3,
+      null,
+      31,
+      [
+        14,
+        23,
+        31,
+        28
+      ],
+      4,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Place a piece on the barrier and test what the control does to it",
+      11
+    ],
+    [
+      1,
+      null,
+      16,
+      [
+        14,
+        20,
+        27,
+        27
+      ],
+      2,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      11
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        14,
+        20,
+        19,
+        22
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      12
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        17,
+        20,
+        22,
+        22
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      12
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        20,
+        25,
+        22
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      12
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        23,
+        20,
+        25,
+        25
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      12
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        23,
+        23,
+        25,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      12
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        23,
+        26,
+        27,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      12
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        26,
+        26,
+        31,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      12
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        29,
+        20,
+        45,
+        28
+      ],
+      2,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      12
+    ],
+    [
+      1,
+      null,
+      14,
+      [
+        32,
+        17,
+        46,
+        28
+      ],
+      3,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      12
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        44,
+        17,
+        46,
+        22
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      12
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        44,
+        17,
+        46,
+        22
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_coupled_route",
+      "Test a direction and compare the movement of both pieces",
+      1
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        44,
+        17,
+        46,
+        22
+      ],
+      1,
+      0,
+      "plan_observed_exchange",
+      "sic_public_input_exploration",
+      "Reach the visible exit using the measured position exchange",
+      12
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        44,
+        20,
+        46,
+        25
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Use a measured direction to approach a visible landing and test its role",
+      11
+    ],
+    [
+      4,
+      null,
+      1283,
+      [
+        8,
+        14,
+        52,
+        46
+      ],
+      2,
+      1,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Use a measured direction to approach a visible landing and test its role",
+      11
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        14,
+        20,
+        16,
+        25
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        14,
+        20,
+        19,
+        22
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        17,
+        20,
+        19,
+        25
+      ],
+      3,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        17,
+        23,
+        22,
+        25
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        20,
+        20,
+        22,
+        25
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        20,
+        25,
+        22
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        20,
+        28,
+        22
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        20,
+        31,
+        22
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        17,
+        20,
+        31,
+        22
+      ],
+      3,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        17,
+        20,
+        19,
+        25
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        17,
+        23,
+        19,
+        28
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        17,
+        26,
+        22,
+        28
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        26,
+        25,
+        28
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        26,
+        28,
+        28
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        26,
+        31,
+        28
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        26,
+        31,
+        31
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        29,
+        31,
+        34
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        32,
+        31,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        29,
+        20,
+        31,
+        37
+      ],
+      3,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        20,
+        34,
+        22
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        32,
+        20,
+        34,
+        25
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        23,
+        37,
+        25
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        23,
+        40,
+        25
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        23,
+        40,
+        28
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        26,
+        43,
+        28
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        26,
+        43,
+        31
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        29,
+        43,
+        34
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        32,
+        43,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        35,
+        46,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        29,
+        35,
+        46,
+        37
+      ],
+      3,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        32,
+        31,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        29,
+        31,
+        34
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        26,
+        31,
+        31
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        23,
+        31,
+        28
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        23,
+        34,
+        25
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        23,
+        37,
+        25
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        23,
+        40,
+        25
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        23,
+        40,
+        28
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        26,
+        43,
+        28
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        26,
+        43,
+        31
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        29,
+        43,
+        34
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        32,
+        43,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        35,
+        43,
+        40
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        23,
+        35,
+        46,
+        40
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      1,
+      null,
+      14,
+      [
+        44,
+        35,
+        46,
+        40
+      ],
+      3,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        41,
+        35,
+        46,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        35,
+        43,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        35,
+        40,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      7
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        32,
+        35,
+        37,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        35,
+        34,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        35,
+        31,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        35,
+        28,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        20,
+        35,
+        25,
+        37
+      ],
+      1,
+      1,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      3,
+      null,
+      270,
+      [
+        14,
+        20,
+        46,
+        40
+      ],
+      2,
+      2,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      1,
+      null,
+      0,
+      null,
+      1,
+      2,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        29,
+        20,
+        31,
+        25
+      ],
+      3,
+      2,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        23,
+        23,
+        31,
+        25
+      ],
+      3,
+      2,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        23,
+        20,
+        25,
+        25
+      ],
+      1,
+      2,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        23,
+        20,
+        25,
+        31
+      ],
+      3,
+      2,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        17,
+        29,
+        25,
+        31
+      ],
+      3,
+      2,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        17,
+        29,
+        19,
+        34
+      ],
+      1,
+      2,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        17,
+        23,
+        37,
+        37
+      ],
+      1,
+      2,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      1,
+      null,
+      14,
+      [
+        17,
+        23,
+        19,
+        37
+      ],
+      3,
+      2,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        17,
+        23,
+        31,
+        25
+      ],
+      3,
+      2,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        29,
+        23,
+        46,
+        25
+      ],
+      3,
+      2,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        44,
+        20,
+        46,
+        25
+      ],
+      1,
+      2,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        41,
+        20,
+        46,
+        22
+      ],
+      1,
+      2,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      2,
+      null,
+      824,
+      [
+        14,
+        14,
+        49,
+        46
+      ],
+      2,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      7
+    ],
+    [
+      1,
+      null,
+      0,
+      null,
+      1,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        14,
+        14,
+        16,
+        19
+      ],
+      1,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      2,
+      [
+        14,
+        18,
+        15,
+        19
+      ],
+      1,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        14,
+        14,
+        16,
+        19
+      ],
+      1,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      3,
+      null,
+      2,
+      [
+        14,
+        14,
+        15,
+        15
+      ],
+      1,
+      3,
+      "seekTerminalContact",
+      "sic_test_prepared_effects",
+      "Test whether reaching the visible mark advances the level",
+      3
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        14,
+        14,
+        19,
+        16
+      ],
+      1,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      0,
+      null,
+      1,
+      3,
+      "seekTerminalContact",
+      "sic_test_prepared_effects",
+      "Test whether reaching the visible mark advances the level",
+      3
+    ],
+    [
+      1,
+      null,
+      2,
+      [
+        18,
+        14,
+        19,
+        15
+      ],
+      1,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        18,
+        14,
+        19,
+        15
+      ],
+      1,
+      3,
+      "seekTerminalContact",
+      "sic_test_prepared_effects",
+      "Test whether reaching the visible mark advances the level",
+      3
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        17,
+        14,
+        19,
+        19
+      ],
+      1,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        17,
+        17,
+        25,
+        19
+      ],
+      4,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        14,
+        14,
+        16,
+        19
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        14,
+        17,
+        16,
+        22
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        14,
+        20,
+        25,
+        22
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        23,
+        20,
+        28,
+        22
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        26,
+        17,
+        28,
+        22
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        26,
+        17,
+        31,
+        19
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        29,
+        17,
+        34,
+        19
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        32,
+        17,
+        34,
+        22
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        32,
+        20,
+        37,
+        22
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        20,
+        40,
+        22
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        17,
+        40,
+        22
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        38,
+        17,
+        49,
+        19
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        47,
+        17,
+        49,
+        22
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        47,
+        20,
+        49,
+        25
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        47,
+        23,
+        49,
+        28
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        47,
+        26,
+        49,
+        31
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        47,
+        29,
+        49,
+        34
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        35,
+        32,
+        49,
+        34
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        32,
+        32,
+        37,
+        34
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        26,
+        32,
+        34,
+        34
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        23,
+        32,
+        28,
+        34
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        23,
+        29,
+        25,
+        34
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        14,
+        29,
+        25,
+        31
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        14,
+        29,
+        16,
+        34
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        14,
+        32,
+        16,
+        37
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        14,
+        35,
+        16,
+        40
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        14,
+        38,
+        19,
+        40
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        17,
+        38,
+        19,
+        43
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        17,
+        41,
+        19,
+        46
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        17,
+        44,
+        25,
+        46
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        23,
+        44,
+        31,
+        46
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        29,
+        44,
+        40,
+        46
+      ],
+      3,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        41,
+        40,
+        46
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        41,
+        43,
+        43
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        41,
+        46,
+        43
+      ],
+      1,
+      3,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      4,
+      null,
+      2093,
+      [
+        5,
+        11,
+        58,
+        52
+      ],
+      2,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      9
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        26,
+        34,
+        31
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        23,
+        34,
+        28
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        23,
+        37,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        23,
+        40,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        23,
+        43,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        23,
+        46,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        44,
+        20,
+        46,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        44,
+        17,
+        46,
+        22
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        44,
+        14,
+        46,
+        19
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        44,
+        14,
+        55,
+        16
+      ],
+      3,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        53,
+        14,
+        55,
+        19
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        53,
+        17,
+        55,
+        22
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        53,
+        20,
+        55,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        50,
+        23,
+        55,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        47,
+        23,
+        52,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        44,
+        23,
+        49,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        41,
+        23,
+        46,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        23,
+        43,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        23,
+        40,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        35,
+        23,
+        37,
+        28
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        35,
+        26,
+        37,
+        31
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        35,
+        29,
+        37,
+        34
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        32,
+        40,
+        34
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        35,
+        40,
+        40
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        38,
+        43,
+        40
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        38,
+        46,
+        40
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        44,
+        14,
+        46,
+        40
+      ],
+      3,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        44,
+        14,
+        49,
+        16
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        47,
+        14,
+        49,
+        19
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        47,
+        17,
+        49,
+        22
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        47,
+        20,
+        49,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        44,
+        23,
+        49,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        41,
+        23,
+        46,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        23,
+        43,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        23,
+        40,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        35,
+        23,
+        37,
+        28
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        35,
+        26,
+        37,
+        31
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        35,
+        29,
+        37,
+        34
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        32,
+        40,
+        34
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        35,
+        40,
+        40
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        38,
+        40,
+        40
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        35,
+        38,
+        46,
+        40
+      ],
+      3,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        44,
+        38,
+        46,
+        43
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        41,
+        41,
+        46,
+        43
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        41,
+        43,
+        43
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        38,
+        40,
+        43
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        35,
+        40,
+        40
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        32,
+        40,
+        34
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        35,
+        32,
+        37,
+        40
+      ],
+      3,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        38,
+        40,
+        40
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        35,
+        40,
+        40
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        35,
+        32,
+        40,
+        34
+      ],
+      3,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        35,
+        29,
+        37,
+        34
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        35,
+        26,
+        37,
+        31
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        35,
+        23,
+        37,
+        28
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        23,
+        40,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        38,
+        23,
+        40,
+        34
+      ],
+      3,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        38,
+        23,
+        40,
+        37
+      ],
+      3,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        23,
+        40,
+        25
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        35,
+        23,
+        37,
+        28
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        35,
+        26,
+        37,
+        31
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        35,
+        29,
+        37,
+        34
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        32,
+        32,
+        37,
+        34
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        32,
+        34,
+        34
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        32,
+        31,
+        34
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        26,
+        32,
+        28,
+        37
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        35,
+        28,
+        37
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      3,
+      null,
+      34,
+      [
+        20,
+        35,
+        46,
+        46
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      14,
+      [
+        20,
+        35,
+        40,
+        37
+      ],
+      3,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        35,
+        40,
+        40
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        38,
+        40,
+        43
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        41,
+        40,
+        46
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        44,
+        40,
+        49
+      ],
+      1,
+      4,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      4,
+      null,
+      1478,
+      [
+        5,
+        11,
+        58,
+        52
+      ],
+      2,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        8,
+        17,
+        10,
+        22
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      2,
+      null,
+      14,
+      [
+        8,
+        20,
+        10,
+        25
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      2,
+      null,
+      14,
+      [
+        8,
+        23,
+        10,
+        28
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        8,
+        26,
+        13,
+        28
+      ],
+      3,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        11,
+        23,
+        13,
+        28
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      14,
+      [
+        8,
+        23,
+        13,
+        25
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      2,
+      null,
+      14,
+      [
+        8,
+        23,
+        10,
+        28
+      ],
+      3,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        8,
+        26,
+        13,
+        28
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        11,
+        26,
+        16,
+        28
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        14,
+        26,
+        31,
+        40
+      ],
+      3,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        38,
+        31,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        41,
+        31,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        41,
+        28,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        20,
+        41,
+        25,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        20,
+        41,
+        37,
+        43
+      ],
+      3,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        35,
+        38,
+        37,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        35,
+        35,
+        37,
+        40
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        32,
+        35,
+        37,
+        37
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        35,
+        34,
+        37
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        35,
+        31,
+        37
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        35,
+        28,
+        37
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        23,
+        32,
+        25,
+        37
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        20,
+        17,
+        58,
+        34
+      ],
+      2,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      2,
+      null,
+      14,
+      [
+        20,
+        32,
+        22,
+        43
+      ],
+      3,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        41,
+        25,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        41,
+        28,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        41,
+        31,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        41,
+        34,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        41,
+        37,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        41,
+        40,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        41,
+        43,
+        43
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        41,
+        23,
+        55,
+        43
+      ],
+      3,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      10
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        53,
+        20,
+        55,
+        25
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      10
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        53,
+        17,
+        55,
+        22
+      ],
+      1,
+      5,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      10
+    ],
+    [
+      4,
+      null,
+      1440,
+      [
+        5,
+        14,
+        58,
+        49
+      ],
+      2,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit using the verified exchange route",
+      10
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        41,
+        28,
+        43
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      2,
+      null,
+      14,
+      [
+        26,
+        41,
+        28,
+        46
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      3,
+      null,
+      14,
+      [
+        11,
+        44,
+        28,
+        46
+      ],
+      3,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        11,
+        41,
+        13,
+        46
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      16,
+      [
+        11,
+        36,
+        18,
+        43
+      ],
+      2,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      16,
+      [
+        11,
+        35,
+        18,
+        40
+      ],
+      2,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        11,
+        35,
+        16,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        14,
+        35,
+        18,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        17,
+        35,
+        19,
+        43
+      ],
+      3,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        14,
+        41,
+        19,
+        43
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        14,
+        38,
+        16,
+        43
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      3,
+      null,
+      31,
+      [
+        11,
+        32,
+        19,
+        40
+      ],
+      4,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      16,
+      [
+        11,
+        35,
+        18,
+        40
+      ],
+      2,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        11,
+        35,
+        16,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        14,
+        35,
+        18,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        17,
+        35,
+        22,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        35,
+        25,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        35,
+        28,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        35,
+        31,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        35,
+        34,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        32,
+        35,
+        34,
+        40
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        38,
+        37,
+        40
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        38,
+        40,
+        40
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        38,
+        43,
+        40
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        38,
+        43,
+        43
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        38,
+        41,
+        43,
+        43
+      ],
+      3,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        38,
+        40,
+        43
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        35,
+        40,
+        40
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        35,
+        43,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        41,
+        35,
+        43,
+        43
+      ],
+      3,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        41,
+        43,
+        46
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        44,
+        43,
+        49
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        47,
+        46,
+        49
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      4,
+      null,
+      31,
+      [
+        41,
+        32,
+        49,
+        49
+      ],
+      4,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      3,
+      null,
+      14,
+      [
+        23,
+        47,
+        49,
+        49
+      ],
+      3,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        20,
+        47,
+        25,
+        49
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        17,
+        47,
+        22,
+        49
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      4,
+      null,
+      14,
+      [
+        17,
+        47,
+        49,
+        49
+      ],
+      3,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      1,
+      null,
+      16,
+      [
+        42,
+        36,
+        49,
+        49
+      ],
+      2,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        47,
+        41,
+        49,
+        46
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        47,
+        38,
+        49,
+        43
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        47,
+        35,
+        49,
+        40
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        44,
+        35,
+        49,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        41,
+        35,
+        46,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        35,
+        43,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        35,
+        40,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        32,
+        35,
+        37,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        35,
+        34,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Use the observed press to turn a weight into a foothold",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        35,
+        31,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        35,
+        28,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        20,
+        35,
+        25,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        18,
+        35,
+        22,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        17,
+        32,
+        19,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        29,
+        19,
+        34
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        26,
+        19,
+        31
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        23,
+        19,
+        28
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        20,
+        19,
+        25
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        14,
+        20,
+        19,
+        22
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        14,
+        17,
+        16,
+        22
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      3,
+      null,
+      16,
+      [
+        11,
+        17,
+        48,
+        19
+      ],
+      2,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      4,
+      null,
+      14,
+      [
+        11,
+        17,
+        19,
+        49
+      ],
+      3,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        17,
+        47,
+        22,
+        49
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        20,
+        44,
+        22,
+        49
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        20,
+        41,
+        22,
+        46
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        20,
+        38,
+        22,
+        43
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        20,
+        35,
+        22,
+        40
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        35,
+        25,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        35,
+        28,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        35,
+        31,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        35,
+        34,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        35,
+        37,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        35,
+        40,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        35,
+        43,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        41,
+        32,
+        43,
+        37
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        41,
+        29,
+        43,
+        34
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        41,
+        26,
+        43,
+        31
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        41,
+        23,
+        43,
+        28
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        41,
+        20,
+        43,
+        25
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        20,
+        46,
+        22
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        44,
+        20,
+        49,
+        22
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        47,
+        17,
+        49,
+        22
+      ],
+      1,
+      6,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      1,
+      null,
+      1810,
+      [
+        5,
+        8,
+        55,
+        52
+      ],
+      2,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Reach the exit through exchanges whose arrivals avoid the observed threat",
+      13
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        8,
+        44,
+        10,
+        49
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Test the visible control to identify its hidden mechanism",
+      12
+    ],
+    [
+      1,
+      null,
+      48,
+      [
+        8,
+        14,
+        49,
+        46
+      ],
+      7,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Test the visible control to identify its hidden mechanism",
+      12
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        8,
+        15,
+        36,
+        43
+      ],
+      2,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        11,
+        41,
+        16,
+        43
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        14,
+        41,
+        19,
+        43
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      14,
+      [
+        17,
+        38,
+        19,
+        43
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      14,
+      [
+        17,
+        14,
+        40,
+        40
+      ],
+      3,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        14,
+        40,
+        19
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        17,
+        40,
+        22
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        20,
+        40,
+        25
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        23,
+        43,
+        25
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        23,
+        46,
+        25
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        44,
+        23,
+        49,
+        25
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        47,
+        23,
+        52,
+        25
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        32,
+        23,
+        52,
+        25
+      ],
+      3,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        20,
+        34,
+        25
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        17,
+        34,
+        22
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        17,
+        37,
+        19
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        17,
+        40,
+        19
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        17,
+        43,
+        19
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        17,
+        46,
+        19
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        44,
+        14,
+        46,
+        19
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        44,
+        14,
+        49,
+        16
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        47,
+        11,
+        49,
+        16
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        47,
+        8,
+        49,
+        13
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        47,
+        8,
+        52,
+        46
+      ],
+      2,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      14,
+      [
+        50,
+        8,
+        52,
+        25
+      ],
+      3,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        47,
+        23,
+        52,
+        25
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        47,
+        20,
+        49,
+        25
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        47,
+        17,
+        49,
+        22
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        44,
+        17,
+        49,
+        19
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        41,
+        17,
+        46,
+        19
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        17,
+        43,
+        19
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        14,
+        40,
+        19
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      14,
+      [
+        17,
+        14,
+        40,
+        40
+      ],
+      3,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      14,
+      [
+        14,
+        38,
+        19,
+        40
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        11,
+        38,
+        16,
+        40
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        8,
+        38,
+        13,
+        40
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        5,
+        38,
+        10,
+        40
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        5,
+        38,
+        7,
+        52
+      ],
+      3,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        5,
+        50,
+        10,
+        52
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        8,
+        47,
+        10,
+        52
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        8,
+        44,
+        10,
+        49
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      16,
+      [
+        8,
+        15,
+        36,
+        46
+      ],
+      2,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        8,
+        15,
+        36,
+        43
+      ],
+      2,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        11,
+        41,
+        16,
+        43
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        14,
+        41,
+        19,
+        43
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      14,
+      [
+        17,
+        38,
+        19,
+        43
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      14,
+      [
+        5,
+        38,
+        19,
+        40
+      ],
+      3,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        5,
+        35,
+        7,
+        40
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        5,
+        32,
+        7,
+        37
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        5,
+        32,
+        10,
+        34
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        8,
+        32,
+        13,
+        34
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        11,
+        32,
+        45,
+        39
+      ],
+      2,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        14,
+        32,
+        45,
+        39
+      ],
+      2,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      14,
+      [
+        17,
+        32,
+        19,
+        40
+      ],
+      3,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      14,
+      [
+        17,
+        14,
+        40,
+        40
+      ],
+      3,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        14,
+        40,
+        19
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        17,
+        40,
+        22
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        20,
+        40,
+        25
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        23,
+        40,
+        28
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        26,
+        43,
+        28
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        26,
+        46,
+        28
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        44,
+        26,
+        46,
+        31
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        44,
+        29,
+        49,
+        31
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        47,
+        29,
+        49,
+        34
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        17,
+        32,
+        49,
+        34
+      ],
+      3,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      16,
+      [
+        14,
+        32,
+        45,
+        39
+      ],
+      2,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      14,
+      [
+        14,
+        32,
+        49,
+        34
+      ],
+      3,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        47,
+        32,
+        52,
+        34
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        50,
+        32,
+        55,
+        34
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        53,
+        32,
+        55,
+        37
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        53,
+        35,
+        55,
+        40
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        50,
+        38,
+        55,
+        40
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        47,
+        38,
+        52,
+        40
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        44,
+        38,
+        49,
+        40
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        44,
+        38,
+        46,
+        43
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        44,
+        41,
+        46,
+        46
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        44,
+        44,
+        49,
+        46
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        47,
+        44,
+        52,
+        46
+      ],
+      1,
+      7,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        50,
+        44,
+        52,
+        49
+      ],
+      1,
+      8,
+      "compose_observed_exchange_access",
+      "sic_public_input_exploration",
+      "Place the movable weight on the matching control to hold the passage open",
+      14
+    ]
+  ],
+  "decisions": {
+    "compare_public_input": 18,
+    "plan_observed_exchange": 37,
+    "P05": 1,
+    "compose_observed_exchange_access": 377,
+    "witnessedPreview": 7,
+    "seekTerminalContact": 3
+  },
+  "usage": {
+    "sic_public_input_exploration": 432,
+    "sic_verify_coupled_route": 1,
+    "sic_test_prepared_effects": 10
+  },
+  "actions": 443,
+  "levels": 8,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 443,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 10044,
+      "budget": {
+        "actions": 62,
+        "activeTimeMs": 104000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS04; level=1; commands=51; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 51,
+      "ms": 10774,
+      "gameMs": 21,
+      "costs": {
+        "init": {
+          "ms": 659,
+          "count": 1
+        },
+        "advance": {
+          "ms": 6815,
+          "count": 51
+        },
+        "resume": {
+          "ms": 2706,
+          "count": 25
+        }
+      },
+      "graph": "97ad1bf456ae765955e3f1ece7d1cdf2a5d3c6c2d6a348c9e3c24979df248299",
+      "deltas": 6352,
+      "acquiredRecords": 51,
+      "nodes": 821,
+      "traceEvents": 128,
+      "prefixHash": "1fdb82c07f95814b578a2ba55359bf617fc8be67b0264eac8067ab5a1e3a4a99",
+      "scoredMs": 10543,
+      "settlementMs": 231
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 5003,
+      "budget": {
+        "actions": 65,
+        "activeTimeMs": 110000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS04; level=2; commands=54; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 54,
+      "ms": 5751,
+      "gameMs": 14,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 4686,
+          "count": 54
+        },
+        "resume": {
+          "ms": 460,
+          "count": 4
+        }
+      },
+      "graph": "1480253f6cd53b5355b6686d64a92c0ec17acfce78707e50a9e42b42d03ac556",
+      "deltas": 7371,
+      "acquiredRecords": 105,
+      "nodes": 987,
+      "traceEvents": 128,
+      "prefixHash": "215818e10e5b3edf67b17d3a5cd095246eea4a6128c5fe868141d68261a0ce4f",
+      "scoredMs": 5181,
+      "settlementMs": 570
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 2523,
+      "budget": {
+        "actions": 19,
+        "activeTimeMs": 29000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS04; level=3; commands=14; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 14,
+      "ms": 2738,
+      "gameMs": 4,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1532,
+          "count": 14
+        },
+        "resume": {
+          "ms": 1034,
+          "count": 5
+        }
+      },
+      "graph": "bf91a1e7ea15dca0e9e76a9b60e8362847954107c419163e7e55e194fa178645",
+      "deltas": 8523,
+      "acquiredRecords": 119,
+      "nodes": 1074,
+      "traceEvents": 128,
+      "prefixHash": "793a2f06529d335ed6a0af04d4620431f03612bc06a7c11108cece40507a4745",
+      "scoredMs": 1912,
+      "settlementMs": 827
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 8133,
+      "budget": {
+        "actions": 56,
+        "activeTimeMs": 94000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS04; level=4; commands=46; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 47,
+      "ms": 9034,
+      "gameMs": 17,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 6558,
+          "count": 47
+        },
+        "resume": {
+          "ms": 1717,
+          "count": 14
+        },
+        "reset_level": {
+          "ms": 78,
+          "count": 1
+        }
+      },
+      "graph": "ed7c54263b95057bac685c43b878913c67a7b4fbda21965a3b5a8584730209be",
+      "deltas": 11794,
+      "acquiredRecords": 166,
+      "nodes": 1358,
+      "traceEvents": 128,
+      "prefixHash": "cdc0d6b7cdeeb5fd7c8aadea2714fb9b4c7f82157495b6ee9d2434613d719c1d",
+      "scoredMs": 8490,
+      "settlementMs": 544
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 10718,
+      "budget": {
+        "actions": 95,
+        "activeTimeMs": 160000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS04; level=5; commands=79; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 79,
+      "ms": 11833,
+      "gameMs": 20,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 10225,
+          "count": 79
+        },
+        "resume": {
+          "ms": 729,
+          "count": 5
+        },
+        "reset_level": {
+          "ms": 0,
+          "count": 0
+        }
+      },
+      "graph": "77f01952c6d0dc458273b4ddad5fb35f1b6df52a835d69a9d799fee81766b395",
+      "deltas": 13154,
+      "acquiredRecords": 245,
+      "nodes": 1652,
+      "traceEvents": 128,
+      "prefixHash": "a214350212b7fd189850b80548cb9e43737c2650e37855dbe92d7be23dd17070",
+      "scoredMs": 9889,
+      "settlementMs": 1944
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 4201,
+      "budget": {
+        "actions": 42,
+        "activeTimeMs": 71000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS04; level=6; commands=35; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 35,
+      "ms": 4729,
+      "gameMs": 11,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 3973,
+          "count": 35
+        },
+        "resume": {
+          "ms": 323,
+          "count": 3
+        },
+        "reset_level": {
+          "ms": 0,
+          "count": 0
+        }
+      },
+      "graph": "4ca76e4fa8348d01868fa8134a90dde9717f2141f0a1fc55a283bade370a5f8b",
+      "deltas": 13939,
+      "acquiredRecords": 280,
+      "nodes": 1797,
+      "traceEvents": 128,
+      "prefixHash": "f7b81750910e60cb6bc5693150e84b4f1b9b3adcb3fbce27b9b082825e7eb5c8",
+      "scoredMs": 4192,
+      "settlementMs": 537
+    },
+    {
+      "level": 7,
+      "won": true,
+      "activeMs": 13588,
+      "budget": {
+        "actions": 99,
+        "activeTimeMs": 167000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS04; level=7; commands=82; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 82,
+      "ms": 14823,
+      "gameMs": 24,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 12523,
+          "count": 82
+        },
+        "resume": {
+          "ms": 1311,
+          "count": 6
+        },
+        "reset_level": {
+          "ms": 0,
+          "count": 0
+        }
+      },
+      "graph": "3e2e72feb015c9f5afd1a1f89a7180c9687793bf65dd65c6d96cae69e7528bf2",
+      "deltas": 15601,
+      "acquiredRecords": 362,
+      "nodes": 2180,
+      "traceEvents": 128,
+      "prefixHash": "869988b5c8cbb02d512477ee3d7ae28f1f0190167bae42ab2da293be06df7be1",
+      "scoredMs": 14281,
+      "settlementMs": 542
+    },
+    {
+      "level": 8,
+      "won": true,
+      "activeMs": 14038,
+      "budget": {
+        "actions": 98,
+        "activeTimeMs": 165000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS04; level=8; commands=81; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 81,
+      "ms": 15231,
+      "gameMs": 22,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 12842,
+          "count": 81
+        },
+        "resume": {
+          "ms": 1438,
+          "count": 6
+        },
+        "reset_level": {
+          "ms": 0,
+          "count": 0
+        }
+      },
+      "graph": "2f87466d28d17d12f2e109a9cbfef2bbd327b26941ff6ff19516c1ad46eaac9e",
+      "deltas": 17276,
+      "acquiredRecords": 443,
+      "nodes": 2576,
+      "traceEvents": 128,
+      "prefixHash": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+      "scoredMs": 13270,
+      "settlementMs": 1961
+    }
+  ],
+  "trace": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

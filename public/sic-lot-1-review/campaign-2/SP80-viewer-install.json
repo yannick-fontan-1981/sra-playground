@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "SP80",
+  "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+  "reviewSha256": "b57745019b89fee2317c56d402fa8b291d93b38429f73c16489c8cec44bf0e27",
+  "proofSha256": "3f99f6c3ddf8366c868995de58bc2c52caae7dddb194f7071941c44c06b80327",
+  "counts": {
+    "reason": {
+      "approved": 53,
+      "rejected": 57,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 84,
+      "rejected": 26,
+      "pending": 0
+    },
+    "result": {
+      "approved": 91,
+      "rejected": 19,
+      "pending": 0
+    }
+  },
+  "fields": 330,
+  "nativeReplay": false
+}

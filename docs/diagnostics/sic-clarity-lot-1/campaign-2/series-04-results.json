@@ -1,0 +1,43 @@
+[
+  {
+    "game": "ETAG",
+    "sourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+    "levels": 6,
+    "commands": 274,
+    "recoveries": 0,
+    "fields": 822,
+    "before": [
+      5,
+      226,
+      0
+    ],
+    "after": [
+      244,
+      226,
+      220
+    ],
+    "white": 690,
+    "orange": 132,
+    "triplets": 205,
+    "coverage": {
+      "covered": 91,
+      "total": 91,
+      "score": 5
+    },
+    "axes": [
+      3.5,
+      4,
+      3.5,
+      4
+    ],
+    "previousGrade": 3.1,
+    "grade": 4,
+    "provisional": true,
+    "seal": "5f124867d8c3170c792dc94192bf1c00825e3cc640688c97c66644a154183bf0",
+    "reviewSha256": "a0c2fa204ad9d2520aa2c197c0be883641f79dfabdb3ad77e3d107dd87c58c6d",
+    "proofSha256": "005381375f73659ac062c6a40f7044ac8de62ae276491f37f44deee153269ea9",
+    "highlights": "A131 compte quatre pas de préparation. A135 est le test. Le précédent du L2 est unique. À A170, la position sur l’autre surface justifie l’hypothèse d’une connexion.",
+    "limits": "Les transitions entre surfaces restent peu décrites. À A196, la phrase ne dit plus explicitement qu’une seule ouverture non testée est accessible.",
+    "next": "Conserver le nombre de passages encore accessibles et rattacher l’arrivée à l’entrée effectivement testée."
+  }
+]

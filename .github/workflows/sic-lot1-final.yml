@@ -1,0 +1,198 @@
+name: SIC lot 1 final evidence checks
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-2/verification.json, docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-4/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-5/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-6/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-7/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-8/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-9/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-10/verify.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    name: Rebuild and audit the 21 retained reviews
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      D: docs/diagnostics/sic-clarity-lot-1/campaign-2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Confirm archived runs with their original clocks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/report"
+          jq -r '.artifacts[] | [.id, .name, .digest] | @tsv' "$D"/decisions-0[1234].json |
+          while read -r aid name digest; do
+            [[ "$aid" =~ ^[0-9]+$ && "$name" =~ ^[a-z]+$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/job.zip"
+            echo "${digest#sha256:}  $RUNNER_TEMP/job.zip" | sha256sum -c -
+            unzip -p "$RUNNER_TEMP/job.zip" native/execution.json > "$RUNNER_TEMP/report/$name.json"
+            jq -e '.startLevel==1 and .workers==1 and .serial and .exitCode==0' "$RUNNER_TEMP/report/$name.json"
+            echo "EXECUTION $(jq -c . "$RUNNER_TEMP/report/$name.json")"
+          done
+      - name: Verify historical results and the shared code
+        run: |
+          set -euo pipefail
+          npm ci > "$RUNNER_TEMP/install.log" 2>&1
+          node node_modules/typescript/bin/tsc --noEmit
+          python3 "$D/../verify-lot.py" | diff - "$D/../bilan-21.json"
+          test "$(jq -r '.registryBlob' "$D/verification.json")" = "$(git rev-parse HEAD:src/sic/exact-field-reviews.json)"
+          mapfile -t suite < <(jq -r '.unitTests[]' "$D/series.json")
+          node scripts/verify-sic-integration-retained.mjs
+          # The historical registry explicitly lists two missing delegated catalogues.
+          # Require the exact same omissions and the exact same generated output.
+          node scripts/build-sic-choice-rationale-registry.mjs > "$RUNNER_TEMP/report/registry.log"
+          jq -e '.missingCatalogues == ["docs/diagnostics/sic-choice-rationale-109/review-root.json","docs/diagnostics/sic-choice-rationale-109/review-architecture-b.json"]' scripts/sic-choice-rationale-reviewed.json
+          git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json || { git diff --unified=0 -- scripts/sic-choice-rationale-reviewed.json | cut -c1-150 | head -35; exit 1; }
+          suite+=(tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts)
+          if [ -f "$D/../campaign-3/verify.json" ]; then
+            suite+=(tests/sic-*-intent.test.* tests/sic-observed-relations.test.mjs tests/sic-lot1-summary.test.mjs)
+          fi
+          suite+=(tests/sic-{return-evidence,control-reading,experience-reading,residual-reading,lot1-fourth}.test.mjs)
+          suite+=(tests/sic-{contact-comparison,panel-comparison,plan-links,indirect-reading,comparison-reading,lot1-fifth}.test.mjs)
+          suite+=(tests/sic-{directional-recheck-choice,recording-reading,movement-reading,evidence-reading,visibility-reading,sequence-reading,lot1-sixth}.test.mjs)
+          suite+=(tests/sic-{trial,contrast,obligation,strategy}-reading.test.mjs tests/sic-lot1-seventh.test.mjs)
+          P=docs/diagnostics/sic-clarity-integration/lot-1-observed
+          suite+=(tests/sic-{impact,plan-evidence}-reading.test.mjs tests/sic-choice-evidence-reading.test.ts tests/sic-lot1-eighth.test.mjs)
+          suite+=(tests/sic-{resource-chain,evidence-scope,decision-link}-reading.test.mjs tests/sic-lot1-ninth.test.mjs)
+          suite+=(tests/sic-{measurement-context,path-detail,observation-limit}-reading.test.mjs tests/sic-lot1-tenth.test.mjs)
+          node --test --test-concurrency=1 "${suite[@]}" "$P"/*-return.test.mjs "$P"/*-choice.test.mjs > "$RUNNER_TEMP/report/tests.log" 2>&1 || { tail -100 "$RUNNER_TEMP/report/tests.log"; exit 1; }
+          tail -10 "$RUNNER_TEMP/report/tests.log"
+      - name: Verify each rendered field, source evidence and projection
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/report"
+          node scripts/verify-sic-lot1-campaign.mjs | tee "$RUNNER_TEMP/report/checks.log"
+      - name: Compare every reviewed change with the native command and previous text
+        if: always() && !cancelled() && hashFiles('docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json') != ''
+        run: |
+          set -euo pipefail
+          node scripts/sic-lot1-third.mjs verify "$RUNNER_TEMP/report/third"
+      - name: Audit cumulative reading, previous seals and grade anchors
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          node scripts/sic-lot1-fourth.mjs verify "$RUNNER_TEMP/report/fourth"
+          node "$D/../campaign-3/verifier-notes.mjs"
+          node "$D/../campaign-4/verifier-notes.mjs"
+          node scripts/sic-lot1-fifth.mjs verify "$RUNNER_TEMP/report/fifth"
+          node "$D/../campaign-5/verifier-notes.mjs"
+          node "$D/../campaign-5/verifier-decisions.mjs" "$RUNNER_TEMP/report/fifth"
+          node "$D/../campaign-5/resume-ordinaire.mjs"
+          node scripts/sic-lot1-fourth.mjs --sixth verify "$RUNNER_TEMP/report/sixth"
+          node "$D/../campaign-6/verifier-notes.mjs"
+          node "$D/../campaign-6/verifier-decisions.mjs" "$RUNNER_TEMP/report/sixth"
+          node "$D/../campaign-6/resume-ordinaire.mjs"
+          node scripts/sic-lot1-fourth.mjs --seventh verify "$RUNNER_TEMP/report/seventh"
+          node "$D/../campaign-7/verifier-notes.mjs"
+          node "$D/../campaign-7/verifier-decisions.mjs" "$RUNNER_TEMP/report/seventh"
+          node "$D/../campaign-7/resume-ordinaire.mjs"
+          node "$D/../campaign-7/rapprochement.mjs" --check
+          E="$D/../campaign-8"
+          node scripts/sic-lot1-fourth.mjs --eighth verify "$RUNNER_TEMP/report/eighth"
+          node "$E/verifier-decisions.mjs" "$RUNNER_TEMP/report/eighth"
+          node "$E/verifier-notes.mjs"
+          node "$E/resume-ordinaire.mjs"
+          node "$E/rapprochement.mjs" --check
+          node "$E/rapprochement-plus.mjs" --check --current
+          node "$E/mesurer.mjs"
+          node "$E/concordances.mjs"
+          N="$D/../campaign-9"
+          node scripts/sic-lot1-fourth.mjs --ninth verify "$RUNNER_TEMP/report/ninth"
+          node "$N/arbitrer.mjs" "$RUNNER_TEMP/report/ninth" --check
+          node "$N/verifier-decisions.mjs" "$RUNNER_TEMP/report/ninth"
+          node "$N/verifier-notes.mjs"
+          node "$N/resume-ordinaire.mjs"
+          node "$N/rapprochement.mjs" --check
+          node "$N/rapprochement-plus.mjs" --check --current
+          node "$N/mesurer.mjs"
+          node "$N/concordances.mjs"
+          N="$D/../campaign-10"
+          node scripts/sic-lot1-fourth.mjs --tenth verify "$RUNNER_TEMP/report/tenth"
+          node "$N/arbitrer.mjs" "$RUNNER_TEMP/report/tenth" --check
+          node "$N/verifier-decisions.mjs" "$RUNNER_TEMP/report/tenth"
+          node "$N/verifier-notes.mjs"
+          node "$N/resume-ordinaire.mjs"
+          node "$N/rapprochement.mjs" --check
+          node "$N/rapprochement-plus.mjs" --check --current
+          node "$N/mesurer.mjs"
+          node "$N/concordances.mjs"
+          python3 "$N/historique.py" --check
+          cp "$N"/{notes,concordances,resume-ordinaire,temoins,refus,mesures,rapprochement,rapprochement-plus,counts,decisions}.json "$RUNNER_TEMP/report/"
+      - name: Recheck protected continuity against the original tickets
+        if: always() && !cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/report"
+          source=$(jq -er '.continuity.sourceSha' "$D/verification.json")
+          aid=$(jq -er '.continuity.id' "$D/verification.json")
+          digest=$(jq -er '.continuity.digest' "$D/verification.json")
+          [[ "$aid" =~ ^[0-9]+$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/check.zip"
+          echo "${digest#sha256:}  $RUNNER_TEMP/check.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/check.zip" -d "$RUNNER_TEMP/check"
+          jq -e --arg s "$source" '.sourceSha==$s and .exitCode==0 and .games==27 and .longest<=16' "$RUNNER_TEMP/check/summary.json"
+          for item in summary tickets; do
+            want=$(jq -er --arg key "${item}Sha256" '.continuity[$key]' "$D/verification.json")
+            echo "$want  $RUNNER_TEMP/check/$item.json" | sha256sum -c -
+          done
+          cp "$RUNNER_TEMP/check/summary.json" "$RUNNER_TEMP/report/continuity-summary.json"
+          mapfile -t files < <(find "$RUNNER_TEMP/check" -path '*/witnesses/sic-continuity-*/*.jsonl' | sort)
+          test "${#files[@]}" -eq 26
+          npm run test:sic-continuity -- "${files[@]}" > "$RUNNER_TEMP/report/continuity.log"
+          node scripts/verify-sic-lot1-witnesses.mjs "${files[@]}" | tee "$RUNNER_TEMP/report/cross-checks.log"
+          echo "Checked 26 files and the exact protected cohort on $GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot1-audit-${{ github.sha }}
+          path: ${{ runner.temp }}/report/
+          retention-days: 90
+  reading:
+    name: Inspect both readings and recovery chronology
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        series: [1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Inspect rendered fields, colours, images and links
+        if: hashFiles('docs/diagnostics/sic-clarity-lot-1/campaign-10/verify.json') != ''
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-runtime/node_modules/playwright/index.mjs
+          SERIES: ${{ matrix.series }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/reading"
+          mkdir -p "$dir"
+          npm ci > "$dir/install.log" 2>&1
+          npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > "$dir/playwright.log" 2>&1
+          "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install --with-deps chromium >> "$dir/playwright.log" 2>&1
+          jq ".requests[$((SERIES-1))]" docs/diagnostics/sic-clarity-lot-1/campaign-10/verify.json > "$dir/request.json"
+          node scripts/verify-sic-lot1-retained-viewer.mjs "$dir" "$dir/request.json"
+          jq -c '{chromium,verified,rejectedAlteredPatch,normalSummary,links:(.links|length),comparisonOrder,readingOrder,images,fields,summary:[.actions[]|select(.normalSummaryAvailable==false)|.sequence]}' "$dir/viewer-check.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reading-${{ matrix.series }}-${{ github.sha }}
+          path: ${{ runner.temp }}/reading/
+          retention-days: 90

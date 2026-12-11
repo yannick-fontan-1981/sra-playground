@@ -1,0 +1,368 @@
+{
+  "run": 48631980656,
+  "artifacts": [
+    {
+      "name": "preparation",
+      "id": 16448982826,
+      "digest": "sha256:c4d692baa15fbfbf80206c85e7bcc6cf5119e8ca240d6408751e9c2a9c1ba5ba",
+      "games": [
+        "SP80",
+        "SS03",
+        "SS04"
+      ]
+    },
+    {
+      "name": "contact",
+      "id": 16448847916,
+      "digest": "sha256:357e18467c46ce3139e5182d632f937834306d9b7f51c0510d759351511b0d6f",
+      "games": [
+        "SWCH",
+        "THER",
+        "TU93"
+      ]
+    }
+  ],
+  "games": {
+    "SP80": {
+      "game": "SP80",
+      "sha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "levels": 6,
+      "commands": 110,
+      "verified": true,
+      "fields": 330,
+      "previous": 137,
+      "unchangedWhite": 137,
+      "measured": 91,
+      "changed": 91,
+      "seal": "ba490ce86ba17abde7b77d099df2baceaf8e416d8cc71873cf4ab8d22b7dc4f3",
+      "axes": [
+        4,
+        4,
+        3.5,
+        4
+      ],
+      "highlights": "A82 donne la position atteinte, les trois pièces immobiles et les onze gestes prévus. A110 montre les quatre ouvertures remplies à l’image 22.",
+      "limits": "Les superpositions de A35 à A53 empêchent de suivre une seule pièce.",
+      "next": "Distinguer les masques superposés avec une observation indépendante.",
+      "choices": {
+        "result": [
+          [
+            "1-7,9-18,20-28,30-34,55-74,76-109",
+            "The bar or turn is identifiable before and after the command. The highlight and verified positions distinguish selection from motion. The guide disambiguates the reference cell."
+          ],
+          [
+            "8,19,29,54,75,110",
+            "The last opening fills on a numbered frame of this command, before the board changes. All receiver masks are full together."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        8,
+        34,
+        35,
+        53,
+        54,
+        75,
+        81,
+        82,
+        83,
+        99,
+        100,
+        109,
+        110
+      ],
+      "guide": "Pixel positions in the composed text start at (1, 1). An inherited board position starts at (0, 0). For a bent piece, follow its first occupied cell in reading order, which may differ from the corner of its bounding box.",
+      "expectedWhite": 228
+    },
+    "SS03": {
+      "game": "SS03",
+      "sha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "levels": 8,
+      "commands": 491,
+      "verified": true,
+      "fields": 1473,
+      "previous": 323,
+      "unchangedWhite": 323,
+      "measured": 15,
+      "changed": 15,
+      "seal": "9e805658a04740f67d598c85beb6f061ad11ea4cff6d46c30a79cea5b57cc73c",
+      "axes": [
+        3,
+        3.5,
+        2,
+        3.5
+      ],
+      "highlights": "A343 relie la libération du premier appui à l’inversion des passages. A399 et A400 distinguent maintien et déplacement.",
+      "limits": "A483 perd le lien entre le second déplacement et la prévision. Les marches ordinaires restent peu expliquées.",
+      "next": "Suivre séparément chaque corps et la seconde translation.",
+      "choices": {
+        "result": [
+          [
+            "51,53,64,70,275,320,343,399,400,484",
+            "The occupied marks and visible passages are distinguished on successive frames. Moving a piece and changing a passage are separate events."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        51,
+        63,
+        64,
+        274,
+        275,
+        320,
+        342,
+        343,
+        344,
+        399,
+        400,
+        483,
+        484,
+        491
+      ],
+      "rejected": {
+        "result": "The second shift is described without its relation to the prediction. Its effect on the next move remains unclear."
+      },
+      "expectedWhite": 333
+    },
+    "SS04": {
+      "game": "SS04",
+      "sha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "levels": 8,
+      "commands": 443,
+      "verified": true,
+      "fields": 1332,
+      "previous": 90,
+      "unchangedWhite": 87,
+      "measured": 308,
+      "changed": 310,
+      "seal": "eb4828b63d33d258d0fde6eceef26d2dd6816cd9217053112e1520d413399058",
+      "axes": [
+        3,
+        3,
+        2.5,
+        3.5
+      ],
+      "highlights": "A130 montre la perte avant le reset. A131 repart du plateau restauré. A438 et A442 localisent les appuis tenus et A443 atteint la sortie.",
+      "limits": "Le pluriel masque parfois la position de la seule pièce. A364 ne prouve pas encore le lien au passage.",
+      "next": "Énumérer les appuis visibles et rattacher le certificat de liaison après le contact.",
+      "choices": {
+        "result": [
+          [
+            "112,117-118,131-132,140-141,143-147,154-159,163-165,246,250,253-254,256-259,261-267,270-276,278-279,281,284,287,290-291,294,296-305,307-308,311-313,363,366-367,370-376,378-387,390-396,399-401,403-405,408-409,412-415,420-428,432-437,439-441",
+            "The controlled piece has a measured origin and destination. The other pieces keep their positions, without attributing a new effect to an approach."
+          ],
+          [
+            "130",
+            "Frame 3 distinguishes the rotating pattern from the final image, then the game reports a loss. The recovery is separate."
+          ],
+          [
+            "438,442,443",
+            "The response identifies the controls that remain occupied or the final arrival at the identified exit."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        48,
+        112,
+        129,
+        130,
+        131,
+        132,
+        363,
+        364,
+        438,
+        442,
+        443
+      ],
+      "recoveries": {
+        "reset:130:1/reason": "A loss after Right leaves 45 commands. Undo is unavailable. Restarting restores a playable arrangement.",
+        "reset:130:1/expectation": "Compare the reset with the entry board of this level, independently of the command that failed.",
+        "reset:130:1/result": "The reset returned to the retained entry board. It connects the loss to the next command without renumbering it."
+      },
+      "rejected": {
+        "result": "The wording omits a stationary piece’s location, a useful held position or the causal link between the new contact and a passage. Keep the more informative description.",
+        "reason": "The repeated coordinates obscure the purpose of testing two similar pieces.",
+        "expectation": "The four checks repeat both locations instead of clarifying how to compare the directions."
+      },
+      "expectedWhite": 217
+    },
+    "SWCH": {
+      "game": "SWCH",
+      "sha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "levels": 6,
+      "commands": 198,
+      "verified": true,
+      "fields": 594,
+      "previous": 184,
+      "unchangedWhite": 184,
+      "measured": 31,
+      "changed": 31,
+      "seal": "e3e090817ef8f2c419b3d379dbd5b006a1750a933e090747509ebcc32f2b23ec",
+      "axes": [
+        3.5,
+        3.5,
+        3,
+        3.5
+      ],
+      "highlights": "A160 situe le sol praticable. A162 montre un refus local et A168 distingue le contact de l’apparition de la salle.",
+      "limits": "La consommation d’une place à A28 manque. Le détour reste peu motivé.",
+      "next": "Lier la mesure de la jauge au contact et la déviation au refus.",
+      "choices": {
+        "result": [
+          [
+            "48,77,80,113,168",
+            "The controlled piece stays at a specific location. The light activates and the new room becomes visible at separately identified positions."
+          ],
+          [
+            "160-164,166-167,172-180,182-183,185,190-195",
+            "The command and two locations distinguish entering the unlit tile from staying at the starting point. A refusal is local."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        28,
+        48,
+        159,
+        160,
+        161,
+        162,
+        163,
+        167,
+        168,
+        183,
+        198
+      ],
+      "rejected": {
+        "result": "The light is visible, but the new account omits the cost of one capacity slot."
+      },
+      "expectedWhite": 214
+    },
+    "THER": {
+      "game": "THER",
+      "sha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "levels": 6,
+      "commands": 47,
+      "verified": true,
+      "fields": 141,
+      "previous": 17,
+      "unchangedWhite": 12,
+      "measured": 22,
+      "changed": 61,
+      "seal": "7693ab7d716c48e91fba215dc0ae31b63ddae1a7636753a3c3b456b719811474",
+      "axes": [
+        3.5,
+        4,
+        3,
+        3.5
+      ],
+      "highlights": "A47 justifie le clic par quatre cases manquantes et la limite suivante. Les sept longueurs et les dix comptes sont ensuite vérifiés.",
+      "limits": "Le premier apprentissage et les quotas unitaires restent insuffisamment décrits.",
+      "next": "Exprimer la valeur exacte d’un quota unitaire et l’essai qui l’a établi.",
+      "choices": {
+        "reason": [
+          [
+            "26-47",
+            "The earlier edit, the first unfinished tube and the row and column deficits justify the click without using its result."
+          ]
+        ],
+        "expectation": [
+          [
+            "26-32,34-39,41-44,46-47",
+            "The selected tube and the expected counts are located separately. The new proof retains the measured click effect and the same prefix target."
+          ]
+        ],
+        "result": [
+          [
+            "26-47",
+            "The observed fill is counted independently. Unchanged tubes and both sets of original marks are checked on the returned image."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        11,
+        25,
+        26,
+        32,
+        33,
+        40,
+        45,
+        46,
+        47
+      ],
+      "rejected": {
+        "expectation": "The single filled cell is mentioned but the exact quota of one is no longer explicit."
+      },
+      "expectedWhite": 75
+    },
+    "TU93": {
+      "game": "TU93",
+      "sha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "levels": 9,
+      "commands": 205,
+      "verified": true,
+      "fields": 615,
+      "previous": 23,
+      "unchangedWhite": 23,
+      "measured": 28,
+      "changed": 397,
+      "seal": "c5ec31960eb522b60c81a6f977dd0e9659fd1a21c75c3e8bf366f5ac3b384acf",
+      "axes": [
+        3,
+        3,
+        2.5,
+        3.5
+      ],
+      "highlights": "Les premières sondes distinguent mouvement et immobilité. A205 compare l’arrivée aux positions simultanées des trois mobiles.",
+      "limits": "A175 anticipe à tort un passage libre. A190 et A196 n’isolent pas le poursuivant.",
+      "next": "Contrôler la réoccupation et localiser les masquages sans inventer de trajectoire.",
+      "choices": {
+        "reason": [
+          [
+            "5,8-9,11,13-30,37-45,72-81,83-84,115-122,124-125,127-130,133,136-141,178-192,194-202,205",
+            "The route, departure point and prior motion evidence explain the move or the timed clearance. No frame from this return establishes the reason."
+          ]
+        ],
+        "expectation": [
+          [
+            "1-12,36,55-56,61,69-84,86-155,164",
+            "The test distinguishes staying in place from moving, or gives the positions to compare on the same turn."
+          ]
+        ],
+        "result": [
+          [
+            "178-189,191-195,197-205",
+            "The returned frame locates simultaneous motion. An earlier linked observation is required before naming the floor exposed after an overlap."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        5,
+        12,
+        36,
+        85,
+        161,
+        175,
+        178,
+        190,
+        191,
+        193,
+        194,
+        196,
+        204,
+        205
+      ],
+      "rejected": {
+        "reason": "The projected path or an exploratory command alone does not establish the reason for this particular diversion or timing.",
+        "expectation": "A list of coordinates or the lack of a prediction makes it difficult to distinguish the roles on the next frame.",
+        "result": "A position is uncertain. The inherited wording specifies where the expected pursuer could not be distinguished."
+      },
+      "expectedWhite": 241
+    }
+  }
+}

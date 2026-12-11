@@ -1,0 +1,248 @@
+[
+  {
+    "game": "SP80",
+    "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+    "levels": 6,
+    "commands": 110,
+    "recoveries": 0,
+    "fields": 330,
+    "before": [
+      53,
+      84,
+      0
+    ],
+    "after": [
+      53,
+      84,
+      91
+    ],
+    "white": 228,
+    "orange": 102,
+    "triplets": 41,
+    "coverage": {
+      "covered": 41,
+      "total": 41,
+      "score": 5
+    },
+    "axes": [
+      4,
+      4,
+      3.5,
+      4
+    ],
+    "previousGrade": 3.5,
+    "grade": 4.1,
+    "provisional": true,
+    "seal": "ba490ce86ba17abde7b77d099df2baceaf8e416d8cc71873cf4ab8d22b7dc4f3",
+    "reviewSha256": "b57745019b89fee2317c56d402fa8b291d93b38429f73c16489c8cec44bf0e27",
+    "proofSha256": "3f99f6c3ddf8366c868995de58bc2c52caae7dddb194f7071941c44c06b80327",
+    "highlights": "A82 donne la position atteinte, les trois pièces immobiles et les onze gestes prévus. A110 montre les quatre ouvertures remplies à l’image 22.",
+    "limits": "Les superpositions de A35 à A53 empêchent de suivre une seule pièce.",
+    "next": "Distinguer les masques superposés avec une observation indépendante."
+  },
+  {
+    "game": "SS03",
+    "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+    "levels": 8,
+    "commands": 491,
+    "recoveries": 0,
+    "fields": 1473,
+    "before": [
+      130,
+      193,
+      0
+    ],
+    "after": [
+      130,
+      193,
+      10
+    ],
+    "white": 333,
+    "orange": 1140,
+    "triplets": 7,
+    "coverage": {
+      "covered": 65,
+      "total": 77,
+      "score": 4.2
+    },
+    "axes": [
+      3,
+      3.5,
+      2,
+      3.5
+    ],
+    "previousGrade": 3,
+    "grade": 3.2,
+    "provisional": true,
+    "seal": "9e805658a04740f67d598c85beb6f061ad11ea4cff6d46c30a79cea5b57cc73c",
+    "reviewSha256": "4ad040e4fde6b8a592e38c2c4b9ee0b6c7c9a2010b3d7c7704e701251f67109c",
+    "proofSha256": "3b8916d4fbac2df30b0cd35b88f7b03b7b28056912c5d49df80078be35db0ee6",
+    "highlights": "A343 relie la libération du premier appui à l’inversion des passages. A399 et A400 distinguent maintien et déplacement.",
+    "limits": "A483 perd le lien entre le second déplacement et la prévision. Les marches ordinaires restent peu expliquées.",
+    "next": "Suivre séparément chaque corps et la seconde translation."
+  },
+  {
+    "game": "SS04",
+    "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+    "levels": 8,
+    "commands": 443,
+    "recoveries": 1,
+    "fields": 1332,
+    "before": [
+      30,
+      59,
+      1
+    ],
+    "after": [
+      30,
+      59,
+      128
+    ],
+    "white": 217,
+    "orange": 1115,
+    "triplets": 4,
+    "coverage": {
+      "covered": 63,
+      "total": 75,
+      "score": 4.2
+    },
+    "axes": [
+      3,
+      3,
+      2.5,
+      3.5
+    ],
+    "previousGrade": 2.8,
+    "grade": 3.2,
+    "provisional": true,
+    "seal": "eb4828b63d33d258d0fde6eceef26d2dd6816cd9217053112e1520d413399058",
+    "reviewSha256": "7a452caf4602622b7cb9af2400aae2e654f53028a67c5d020975066572cd7a2f",
+    "proofSha256": "158faecb47625a5c8293128478e8fb5696b100309f1aaafcc708587e91464691",
+    "highlights": "A130 montre la perte avant le reset. A131 repart du plateau restauré. A438 et A442 localisent les appuis tenus et A443 atteint la sortie.",
+    "limits": "Le pluriel masque parfois la position de la seule pièce. A364 ne prouve pas encore le lien au passage.",
+    "next": "Énumérer les appuis visibles et rattacher le certificat de liaison après le contact."
+  },
+  {
+    "game": "SWCH",
+    "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+    "levels": 6,
+    "commands": 198,
+    "recoveries": 0,
+    "fields": 594,
+    "before": [
+      14,
+      170,
+      0
+    ],
+    "after": [
+      14,
+      170,
+      30
+    ],
+    "white": 214,
+    "orange": 380,
+    "triplets": 0,
+    "coverage": {
+      "covered": 61,
+      "total": 61,
+      "score": 5
+    },
+    "axes": [
+      3.5,
+      3.5,
+      3,
+      3.5
+    ],
+    "previousGrade": 3,
+    "grade": 3.7,
+    "provisional": true,
+    "seal": "e3e090817ef8f2c419b3d379dbd5b006a1750a933e090747509ebcc32f2b23ec",
+    "reviewSha256": "c57c979be6e9137c6330dc00069c71e32d61d1e943b2ba509245604cf72d7516",
+    "proofSha256": "704be0583402a0177ad0f73c1cc215b3ec2523eab2f6b85ff44323e4cb53727b",
+    "highlights": "A160 situe le sol praticable. A162 montre un refus local et A168 distingue le contact de l’apparition de la salle.",
+    "limits": "La consommation d’une place à A28 manque. Le détour reste peu motivé.",
+    "next": "Lier la mesure de la jauge au contact et la déviation au refus."
+  },
+  {
+    "game": "THER",
+    "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+    "levels": 6,
+    "commands": 47,
+    "recoveries": 0,
+    "fields": 141,
+    "before": [
+      0,
+      17,
+      0
+    ],
+    "after": [
+      22,
+      31,
+      22
+    ],
+    "white": 75,
+    "orange": 66,
+    "triplets": 19,
+    "coverage": {
+      "covered": 26,
+      "total": 26,
+      "score": 5
+    },
+    "axes": [
+      3.5,
+      4,
+      3,
+      3.5
+    ],
+    "previousGrade": 2.8,
+    "grade": 3.8,
+    "provisional": true,
+    "seal": "7693ab7d716c48e91fba215dc0ae31b63ddae1a7636753a3c3b456b719811474",
+    "reviewSha256": "45bf3360aaefde5d90e49325a2e725baeae0ba1e6d43d9b0a4ae0d9a3f0f598b",
+    "proofSha256": "414c60f9cd2b648fb779402f56637d44df0a7738e83c63dbabc6bb3fd850d24a",
+    "highlights": "A47 justifie le clic par quatre cases manquantes et la limite suivante. Les sept longueurs et les dix comptes sont ensuite vérifiés.",
+    "limits": "Le premier apprentissage et les quotas unitaires restent insuffisamment décrits.",
+    "next": "Exprimer la valeur exacte d’un quota unitaire et l’essai qui l’a établi."
+  },
+  {
+    "game": "TU93",
+    "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+    "levels": 9,
+    "commands": 205,
+    "recoveries": 0,
+    "fields": 615,
+    "before": [
+      0,
+      23,
+      0
+    ],
+    "after": [
+      89,
+      126,
+      26
+    ],
+    "white": 241,
+    "orange": 374,
+    "triplets": 21,
+    "coverage": {
+      "covered": 54,
+      "total": 58,
+      "score": 4.7
+    },
+    "axes": [
+      3,
+      3,
+      2.5,
+      3.5
+    ],
+    "previousGrade": 1.7,
+    "grade": 3.3,
+    "provisional": true,
+    "seal": "c5ec31960eb522b60c81a6f977dd0e9659fd1a21c75c3e8bf366f5ac3b384acf",
+    "reviewSha256": "3df0b90d49d6edff4e4c90bdcb2412a9e9b970af2b9097a0bcecba96aa06d057",
+    "proofSha256": "4693f00fd673d3af5da6f75e73d9130a17f1927a319d6dce6b4e5127a3c7c7f2",
+    "highlights": "Les premières sondes distinguent mouvement et immobilité. A205 compare l’arrivée aux positions simultanées des trois mobiles.",
+    "limits": "A175 anticipe à tort un passage libre. A190 et A196 n’isolent pas le poursuivant.",
+    "next": "Contrôler la réoccupation et localiser les masquages sans inventer de trajectoire."
+  }
+]

@@ -1,0 +1,1442 @@
+[
+  {
+    "game": "KLOT",
+    "action": 51,
+    "field": "reason",
+    "criterion": "masked-pieces.route-vacancy-and-control-test.v1",
+    "before": "a362dd736a942af8afbf663ee02d7bc1d112ce67a3a2a79625bbc8318b2ebb8a",
+    "after": "5611990903bec6a0362628677a8cfea2f15443ba167a7469bed726f090fed3a9"
+  },
+  {
+    "game": "KLOT",
+    "action": 66,
+    "field": "reason",
+    "criterion": "masked-pieces.route-vacancy-and-control-test.v1",
+    "before": "18c6f49cc852cee1b373657001aae06e61f1a3cb3d4a713bcdcd35e1603a5201",
+    "after": "3f82ed3356580b357de265bba98f67c6c0ed0781b3aa7ba994207e3160130859"
+  },
+  {
+    "game": "REGN",
+    "action": 26,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "288066ab7e212fe1c976d3afb1c2893edf8450570bc115ba8b1a45e5b51c8f8c",
+    "after": "cabca9c40e42fc75dc4c99c77e1f266d701af0c02eb2876c284ace65202f5371"
+  },
+  {
+    "game": "REGN",
+    "action": 29,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "2891d423bf1fdbd3c22d82d517b5f353f051f6d0c652dc9169b0dc107658151a",
+    "after": "185dc367ceaaa3e682856464ec27dbd51cd786ec4033a814c2880b0c1fe0738f"
+  },
+  {
+    "game": "REGN",
+    "action": 34,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "7ae6c1156af1e64c56e8c6fc8e8abea9c199e7e0e7d399feac7287c5ac18c7ac",
+    "after": "674156f02ad44f4403b3fde3d22b83e209ab7d764c074ce9d116d9e258344c64"
+  },
+  {
+    "game": "REGN",
+    "action": 37,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "8e49c30b1e016dbc50f2dc6278ca42d9d7ee0537fe3c18a44dee4b3432886920",
+    "after": "58daffd733133647a9cb2359692cd1b7b0d30262677202ed228466a684c2d233"
+  },
+  {
+    "game": "REGN",
+    "action": 50,
+    "field": "result",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "b8ec8768df9398da480700e2c90faae005a09a666058ede3d210b2f66894bf97",
+    "after": "f064304d463ffcf2290a608b57e8e6073cce011df513610e09d09e6383b863ef"
+  },
+  {
+    "game": "REGN",
+    "action": 55,
+    "field": "result",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "b9552c0c41c783f9059cc41e12c095bb541c47d55c6f04d3f8d20b5495f3be35",
+    "after": "ca08019acf0e5fe756ebad2c5f75f5fa35d766a37e3c6e536d9598b1bb39500f"
+  },
+  {
+    "game": "DC22",
+    "action": 388,
+    "field": "result",
+    "criterion": "cavity-access.measured-stop-or-contrasting-control.v1",
+    "before": "23993d4cd758562d822e4013b952bddb7e06c3823a051e3dfde4ce88e946f7af",
+    "after": "99af20e55f97523308058cf023ef1a03658ff0ce78898c43b5ce510c45345375"
+  },
+  {
+    "game": "DC22",
+    "action": 389,
+    "field": "result",
+    "criterion": "cavity-access.measured-stop-or-contrasting-control.v1",
+    "before": "b4cf22a6fcadd2371ac1eeb761e2eadfc2f999b41881402c203055375e400670",
+    "after": "2b5d5c6c881e1341b11c6aad45101f29d8ac606125ac48b27f098d60a13ee831"
+  },
+  {
+    "game": "DC22",
+    "action": 390,
+    "field": "result",
+    "criterion": "cavity-access.measured-stop-or-contrasting-control.v1",
+    "before": "2a89dfed19407a66b41a098163181b4713a5ae9f4dd25c588809350a7850925d",
+    "after": "497768f801c31ba10ca4acad6f0524e797bdddc7d27ed2ec920829db34c57ef2"
+  },
+  {
+    "game": "ETAG",
+    "action": 129,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "bb68c132eb6bc6f8e57f423458a45a45e7e10da6706f0b330f38af81812b86ed",
+    "after": "c5a277281e21c4b96ee799303f97ac3163edf69658b448df8d8f2c9564f8ae7c"
+  },
+  {
+    "game": "ETAG",
+    "action": 197,
+    "field": "reason",
+    "criterion": "surfaces.prefer_successful_approach_context",
+    "before": "98354b0ad24ce1af5fb15106ab5c5d9b55beb15897a7c95cbfece4320e86e59e",
+    "after": "5d36d01a5c2759bb2c006972c9776597bfa2eb000300f026e8611350db8b6296"
+  },
+  {
+    "game": "ETAG",
+    "action": 198,
+    "field": "reason",
+    "criterion": "surfaces.prefer_successful_approach_context",
+    "before": "2274aafb7aca613af961809d1829d930e1f2a326558933cda8b803efe01c40f4",
+    "after": "4c841959ce7d2f29924d0cb13e1726592cc40162b7295b2bbecda5439f3da7b3"
+  },
+  {
+    "game": "ETAG",
+    "action": 199,
+    "field": "reason",
+    "criterion": "surfaces.prefer_successful_approach_context",
+    "before": "ace6ce746fbcfb123c042e02a7a11fd5b24ed1ed50b3bf8f3153f30b9be34f00",
+    "after": "4e218aee99570d57cbb12b9fd6f854b204a912154a54e4a81b38064168ec41d9"
+  },
+  {
+    "game": "ETAG",
+    "action": 200,
+    "field": "reason",
+    "criterion": "surfaces.prefer_successful_approach_context",
+    "before": "a261bce424a6b9e1428ae0ca99fd50da4b7e28164cebb01f2cc85050aa2ad636",
+    "after": "ecfb296628e5ad2a666fbaf5628a703c51c09ad946d582912e73b88b66d670e4"
+  },
+  {
+    "game": "ETAG",
+    "action": 203,
+    "field": "reason",
+    "criterion": "surfaces.prefer_successful_approach_context",
+    "before": "ddf4ba86d323ebfb7c5f98edcd06585725e91de345e1e9d13148591a61a6767e",
+    "after": "1e6d4cf7e49596a1451edfd4862eac7246d3b5af2d904e5f84162518d03b63da"
+  },
+  {
+    "game": "ETAG",
+    "action": 204,
+    "field": "reason",
+    "criterion": "surfaces.prefer_successful_approach_context",
+    "before": "3e4e9c9186e906f2498d062fe80a7395763ab47e023b1cfec0675e3051f9808e",
+    "after": "1959e4cb5df34d85a86b7e70b5b838416fe766f646ca01b7a6f5bc1531522509"
+  },
+  {
+    "game": "ETAG",
+    "action": 205,
+    "field": "reason",
+    "criterion": "surfaces.prefer_successful_approach_context",
+    "before": "3969732a1c9489c851c9c8bbc7421afb2e425e3b5cfa8c352779a81fb032fc4d",
+    "after": "80d8dff93b0384c3b61f79f7ad81047db215882e45d0f3bc20cbb5dcfa16e70f"
+  },
+  {
+    "game": "ETAG",
+    "action": 206,
+    "field": "reason",
+    "criterion": "surfaces.prefer_successful_approach_context",
+    "before": "88ec905d7f1c30b85daab3599f20349c79dbd17cf9ca421f1bab8de5b524cd75",
+    "after": "a74d39455c7820c1393e02adb31c25dbfaad3829c8dbfe19d64a072c8392eb45"
+  },
+  {
+    "game": "ETAG",
+    "action": 207,
+    "field": "reason",
+    "criterion": "surfaces.prefer_successful_approach_context",
+    "before": "828fcf7398318f6130dd3ec722b4b5b4a1e9779b451ae85f5ad4e039c448ab3b",
+    "after": "724147016ba0021b4aff9c929d214ab1b6842bd6e106951936f2210a89455929"
+  },
+  {
+    "game": "EVAS",
+    "action": 9,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "eee05238a50605f87968105a5d980f99e334ac53975001140f7b37e2bdb0da35",
+    "after": "74eddd5c41f7fcaf8b3866a61afc5c4d5c1de7e97a478b686d0e8582cd125300"
+  },
+  {
+    "game": "EVAS",
+    "action": 9,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "ce1fd7bf2f51384f2bb73f09d197a7a47527825ed3cbdd9bfebd913945b52d6f",
+    "after": "868f5ce4624a408782704fdf3276166679f6fabfb1b5a4700cd9c7892f045a9b"
+  },
+  {
+    "game": "EVAS",
+    "action": 10,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "7839e42a0130deef1a45f95e675d0eb8194b6655e2d12a7a1d793dbb7155c3cf",
+    "after": "ab99a94b10043f149e680611a696189f8d4cb86841720e6ae1c0be8ff8cad8bf"
+  },
+  {
+    "game": "EVAS",
+    "action": 10,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "84d295c60211704b11ccdbb57a7b94e291ad42382c41ab5c4b639868bd51dc14",
+    "after": "3c4aaf9d456fa0fff5a943c23117ba2b886a2f437122105ff017cbbf5ac8c75f"
+  },
+  {
+    "game": "EVAS",
+    "action": 11,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "146d1d1ddfbc29aed68243e171b9ffb7992c7f3eda1d2c7fcdc0c67f69bed44a",
+    "after": "13f0b32ba320982b53758501397c7329f667c8eb537c8580fa9e3f469f41109c"
+  },
+  {
+    "game": "EVAS",
+    "action": 11,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "a06ad0b5791eba036c1b3ccbc9622563b894026f0528b869c9cae457bacefb45",
+    "after": "96de85e486c5cdf8fcdb5e85a15a52fceed52b4c6d71ba9c44bafad7795bb5b2"
+  },
+  {
+    "game": "EVAS",
+    "action": 12,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "38ad0a0f158d4179e9060f84457a5208385a19c30ce51ba407204cfadc9480e1",
+    "after": "56fa50f3975731b383df7fa5274a0376243ce11f3ff99205217ed8b0a8cefc03"
+  },
+  {
+    "game": "EVAS",
+    "action": 12,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "36abe724b84e2feb134b9cd14ed55e8b7a100a3ddee2334ca62d5e2add2fd5da",
+    "after": "8bcd4144f4984c2803a994fbe28e28c8055de77480ad3a2a68da1e7217eed0c3"
+  },
+  {
+    "game": "EVAS",
+    "action": 13,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "948093dff171767d5334a3b013f9dcf965f07efe08614fa4b294df409e93dbfc",
+    "after": "e91fdcf9c5e03a54851249acd63f0e907fe8b2b5a3860628b2934206c112c632"
+  },
+  {
+    "game": "EVAS",
+    "action": 13,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "24804a85f84c6bbe35237fecf135d2ea2db0b470d8183f56be157ac787e4efcb",
+    "after": "af7442d22bd67f01296e06075e01b4655708fe214bec713972aab0acc5134b85"
+  },
+  {
+    "game": "EVAS",
+    "action": 14,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "dbccc2353fbb5187519ed252e31d227cc298b3551689c00431592010b2de258d",
+    "after": "d3ee83891d60a33cbd49ded8c4d7a9c05939c7de0e0e867c9e1fb174972b523a"
+  },
+  {
+    "game": "EVAS",
+    "action": 14,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "fa4fdcad1cdc6980c04ae782cae4d2d537804b0cdc5bc6555fe4caef3a8381ea",
+    "after": "2a256934efa245a6db22518d331bb07a196272ad1404892e1469929a3c344535"
+  },
+  {
+    "game": "EVAS",
+    "action": 15,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "ec8f271e218e0549a178a07bef408d7075ed2165485285cfbf1340dcff9f9295",
+    "after": "41bfc33620464222f0aee04c6e0bc7dbb92c5fc09ac3a7ef8d230a6bd57f0225"
+  },
+  {
+    "game": "EVAS",
+    "action": 15,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "de7b361ff38cd6b98cb7e9dd342c29a8f843ef05917a8770e51f22be9e5dce53",
+    "after": "f818f20333094ae40dbc2832fa844ba0c3ca7cf54a9424001bf3f14270d0ce9f"
+  },
+  {
+    "game": "EVAS",
+    "action": 16,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "95c84a45250c2316b3462fef3251aee443fcc96cfe3f5873d2e754c28a3db8a1",
+    "after": "c85aaf85ca70ae13457e3f3efdf4e0e576c9f26abd217f285c212478f64e064d"
+  },
+  {
+    "game": "EVAS",
+    "action": 16,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "b6b3626f20393ee6b2991a1435f9d827c6825a8b9582c8ec85969d891e020f79",
+    "after": "781bf6894ca58277d293e88f56f9f739fcf1ca59e7f28036d2e3699a9af21604"
+  },
+  {
+    "game": "EVAS",
+    "action": 17,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "e269628ab3233732642d5a076a15590ed5510d3d3a3ad71bf4f4f6ef285b654c",
+    "after": "a774a0296a3e3de965e9ae0b82d523b55bff8fc41966f7411d5da8cbc97b3328"
+  },
+  {
+    "game": "EVAS",
+    "action": 22,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "585bb99878a00cfb427f973b085b1af2a15070635031cb9faabcf857741ca36c",
+    "after": "c8e7b45a409095bc2f4dc64b56f1db5fba96a77da92f07c3ff73bb5e820e4446"
+  },
+  {
+    "game": "EVAS",
+    "action": 22,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "1ded97ca1f477ddee7e5a3f48096b34b9051a19468c843f2f8b6d1afa5c74f63",
+    "after": "1849b9934d026e74f5bdacae93d14047fc073714969fe20af40735f4c9809b32"
+  },
+  {
+    "game": "EVAS",
+    "action": 23,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "77bb536cda28f6f0261397db1df01ddd4a13369b908b344d55e42e9077de8c02",
+    "after": "a199ca924f172144c4bb778239a767f5ca8fae99753cc2f9acdcd7e25e79b3f0"
+  },
+  {
+    "game": "EVAS",
+    "action": 26,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "f5011bbc9b6a58572c1fd3def881195b9f77519959e6c6f7ea96b886afd224cb",
+    "after": "ee83d0b7ac6dde3f0ad03d0aca00e5db671303a9a755003c80ae60802ab7bf1d"
+  },
+  {
+    "game": "EVAS",
+    "action": 26,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "5b4c7999ed42ffe648f8d0d0e34a848df7efa33ebe1c528026687a3eaba1a739",
+    "after": "5de527ef7f303f791d64a95fb4388a55ceadd397adf7f9999d0014c58a7297c6"
+  },
+  {
+    "game": "EVAS",
+    "action": 27,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "187cbbe8d1ddbecde908aa33bdaad4a8e01641a84a450f721ef0d55c813c71e7",
+    "after": "308251120894443b1b98cea711b185449dd4b3856459c4555d1e24bec72b118f"
+  },
+  {
+    "game": "EVAS",
+    "action": 27,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "d26cdb2acf1064fd1eb55e94c478f4c900b8ecb752d18b76a709d001e58e71e2",
+    "after": "20469aaad61241ecb9871b99fe211bcc45599365810ed3ee13d561194c94bd55"
+  },
+  {
+    "game": "EVAS",
+    "action": 28,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "82ca07cd3712be866996ac91bd47bb45f6937bfad89bc288986969519fe38126",
+    "after": "b00d99c186f0457abe43c57cfa52e27fc25dae6d5a1fd078a7d974bb34e77e17"
+  },
+  {
+    "game": "EVAS",
+    "action": 28,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "d6ec3c0a969bc8896b867d3cb3b471bab55fd28acb7c5bd29a506c71c1998ea7",
+    "after": "f550622f30e9c16cac853cfc15bcb03736649855eb8309445ac67d0d758ee717"
+  },
+  {
+    "game": "EVAS",
+    "action": 29,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "30e78d2b89896936d493fbcb637aef3c31003d5a468cee1748fa5032e8d1922a",
+    "after": "e460e073d2d5ba5a0c77bc6ecdd34e777563614b8bdcea264e5cd3cb1861181c"
+  },
+  {
+    "game": "EVAS",
+    "action": 29,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "3bf8fb352d09a53e8da7e996641f2492a3f78e0c73fd59f50191f94c431af891",
+    "after": "e7ca5f5ecb994bb3881a927e8048080041daa66b6a0727c78430e60d41485485"
+  },
+  {
+    "game": "EVAS",
+    "action": 30,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "c95881324ac0b51de3ec2d8e9d91e9a1b8e6b9d62328c1001ac9587b642ca9c4",
+    "after": "e4bf49131988d642483a75920f9d7e0106b66442915a0eaf3def668f5f8fd26d"
+  },
+  {
+    "game": "EVAS",
+    "action": 30,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "0a72fde7194ef6f9d084ba8f1f871dc3cc7584d7032bcce907585cd5461310cb",
+    "after": "c1d34ff33ef03c3d58ba8aa04f0fa90bc842f0fdcdd19f275df01d7c03ca3878"
+  },
+  {
+    "game": "EVAS",
+    "action": 31,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "0ac1d83e025545eeadfd2eb8686c4296da87bb4aee50af4d9ce8ced1ee8dc2b7",
+    "after": "b950e5d7ae501354884e54cc912279283cd05b8eaa50ca08b3f8858f9f363509"
+  },
+  {
+    "game": "EVAS",
+    "action": 31,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "9c711af6a14aeb04dd6eeffc443915b6bac9fef3e1535ab3f877bb704a74d8a7",
+    "after": "906309f4f9d7b353fc1474699cdbeb8a1cd4ffddeb1a72ea38b22e7533b26e07"
+  },
+  {
+    "game": "EVAS",
+    "action": 32,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "31126ebe4867502107cdd8c00eece4bb5ccda7a4e09079245684b782201afe71",
+    "after": "eac96ff678154cb76a3459bc9d46181aee5fc7f1752262803998fa6cd6b44561"
+  },
+  {
+    "game": "EVAS",
+    "action": 32,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "c92e73d3ce0015b48a2428fbf1692b004af0ec7e5c1284b77b3df55272db32ed",
+    "after": "bf8cc1b78cb2ace05eb3bb777aa9dfc5e7e1cf3845e11cbbbbc75ee97179e04b"
+  },
+  {
+    "game": "EVAS",
+    "action": 33,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "c80d3bfccc01c8cd3535663522d620917527657de7456db658f2965d082e598a",
+    "after": "b12f7db3c8a7a7dbfcd2d9ad7cf9042d3043d197844911d98cdb82968824bb1e"
+  },
+  {
+    "game": "EVAS",
+    "action": 38,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "eee05238a50605f87968105a5d980f99e334ac53975001140f7b37e2bdb0da35",
+    "after": "74eddd5c41f7fcaf8b3866a61afc5c4d5c1de7e97a478b686d0e8582cd125300"
+  },
+  {
+    "game": "EVAS",
+    "action": 38,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "ce1fd7bf2f51384f2bb73f09d197a7a47527825ed3cbdd9bfebd913945b52d6f",
+    "after": "868f5ce4624a408782704fdf3276166679f6fabfb1b5a4700cd9c7892f045a9b"
+  },
+  {
+    "game": "EVAS",
+    "action": 39,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "7839e42a0130deef1a45f95e675d0eb8194b6655e2d12a7a1d793dbb7155c3cf",
+    "after": "ab99a94b10043f149e680611a696189f8d4cb86841720e6ae1c0be8ff8cad8bf"
+  },
+  {
+    "game": "EVAS",
+    "action": 39,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "84d295c60211704b11ccdbb57a7b94e291ad42382c41ab5c4b639868bd51dc14",
+    "after": "3c4aaf9d456fa0fff5a943c23117ba2b886a2f437122105ff017cbbf5ac8c75f"
+  },
+  {
+    "game": "EVAS",
+    "action": 40,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "146d1d1ddfbc29aed68243e171b9ffb7992c7f3eda1d2c7fcdc0c67f69bed44a",
+    "after": "13f0b32ba320982b53758501397c7329f667c8eb537c8580fa9e3f469f41109c"
+  },
+  {
+    "game": "EVAS",
+    "action": 40,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "a06ad0b5791eba036c1b3ccbc9622563b894026f0528b869c9cae457bacefb45",
+    "after": "96de85e486c5cdf8fcdb5e85a15a52fceed52b4c6d71ba9c44bafad7795bb5b2"
+  },
+  {
+    "game": "EVAS",
+    "action": 41,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "38ad0a0f158d4179e9060f84457a5208385a19c30ce51ba407204cfadc9480e1",
+    "after": "56fa50f3975731b383df7fa5274a0376243ce11f3ff99205217ed8b0a8cefc03"
+  },
+  {
+    "game": "EVAS",
+    "action": 41,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "36abe724b84e2feb134b9cd14ed55e8b7a100a3ddee2334ca62d5e2add2fd5da",
+    "after": "8bcd4144f4984c2803a994fbe28e28c8055de77480ad3a2a68da1e7217eed0c3"
+  },
+  {
+    "game": "EVAS",
+    "action": 42,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "948093dff171767d5334a3b013f9dcf965f07efe08614fa4b294df409e93dbfc",
+    "after": "e91fdcf9c5e03a54851249acd63f0e907fe8b2b5a3860628b2934206c112c632"
+  },
+  {
+    "game": "EVAS",
+    "action": 45,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "13fd6c7cca268f44757a5264d6e47866fa6781f8d8162de1815afaa9fd9bd0da",
+    "after": "d137696d84382067a5cf686f47ee7210b4f8f50602500e8b50d23f2a30358d20"
+  },
+  {
+    "game": "EVAS",
+    "action": 45,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "a02b0c9071e7af1b6e2ec0e9814f362252a26eae47842d3015aaf04d679a111f",
+    "after": "a5d3da7381340cd7a492dcb3286f0555fd4a18833e1e1aa53d79f7b1472d859e"
+  },
+  {
+    "game": "EVAS",
+    "action": 46,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "5daa0f92811a36c5e449e262125eb75006aa85f95793f18e263737ac861e5bd8",
+    "after": "d2012560de856cf42787193313b4d0642a7e34d26487139b4bc4ead0b0e41ed2"
+  },
+  {
+    "game": "EVAS",
+    "action": 46,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "189fcbc19e1767387764bcaa5a981f949f31f819ae8146c94be5e1f171737c01",
+    "after": "04bf26ad3d763b72c23db373680c92dc4a47dd8f386675ac21316b8faeb60cd2"
+  },
+  {
+    "game": "EVAS",
+    "action": 47,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "2c2e5ebdc3962f4b671be6a464cb8679c3797697af2d448d709076c2aa248e89",
+    "after": "0ad7c5ec6bbdba04103a668f8a1cab03cee393a4571e3d1cff6c5a1e707dd8a3"
+  },
+  {
+    "game": "EVAS",
+    "action": 47,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "ced67869263f9ecdefd695df0f88872b6cb74332fc18602f11348167d85877b3",
+    "after": "37501335c3a5c550b86b99c757a1c70aff55f3672ef74cce9bf140d7744539ec"
+  },
+  {
+    "game": "EVAS",
+    "action": 48,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "d9fb49177751bd63b8f45c131278bd17ba4b3252112e1a1dedc16661147bc976",
+    "after": "e62eb2cbbfc6ec284750b6a250c4f6879a2009f08137331e070415a19ac97acd"
+  },
+  {
+    "game": "EVAS",
+    "action": 48,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "e6eb92e55ba132bdbbfcab1b9a8ad9c2bd4ff35fb8269f4fcff1251fdd69572c",
+    "after": "7e2be7dd5cf76db6ade092d5c97f4c1acdc1229c6c5bae007933a2aac936dcbd"
+  },
+  {
+    "game": "EVAS",
+    "action": 49,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "7fd37e2ba67fc4eb924a8ebe96916355b98375693f0d04d8265a1caf45d93bb7",
+    "after": "87317033fa8e5499f2a89b5c36a70eda96a94cf4faa73ae2d664b7602b01c85b"
+  },
+  {
+    "game": "EVAS",
+    "action": 49,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "33751988f3e992b727ed2831a0b6f1a71ba8df1b13e1704dc3824939dbeb3e6b",
+    "after": "a61899d8b40e45183a63230f0c1d73707770594d63df24a279bf9316620b53e5"
+  },
+  {
+    "game": "EVAS",
+    "action": 50,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "78f0100c15e7f8ffc87065c17ddbd7ecf0809dde6ebc25e62503dd53b72dbae9",
+    "after": "43bb2e4c6ab7f076878421f9c78866edbfd69b18475e069540b01b6ac5672f0c"
+  },
+  {
+    "game": "EVAS",
+    "action": 52,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "bf054e723c76fedc86c4da4053b2c863e7ae76f4d1420052c9a8732a6bafb20f",
+    "after": "a806574da7d78cb900137ebd6257ef8272940debda148bdabefc2bd7cec8eca8"
+  },
+  {
+    "game": "EVAS",
+    "action": 52,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "70a315b9e2b3901a9a94920d2206f9149967747ee6afa9b571fa501d5f3e48f6",
+    "after": "88b41261d9082b007a13203b79b114e38b49989bd458cd70dbcf6b3e0fad9106"
+  },
+  {
+    "game": "EVAS",
+    "action": 53,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "6ff1d738f1881a0797b249bdd0adf6d6c41671d131b909cfabadaba978e37df4",
+    "after": "120d2f5658eca54067ac5df7f23c9a609f06341d85d09e0b35c81061493d1ec4"
+  },
+  {
+    "game": "EVAS",
+    "action": 53,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "e63a6089e8df15d31ef0643daa35296c59c76809629cf26091c72f4ce64016d2",
+    "after": "f5a719ea20289c9f35b5cb6af0e839a2cb3b7627b589d95ab18899560236f432"
+  },
+  {
+    "game": "EVAS",
+    "action": 54,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "09d6a2dea4078d91dfeff960358fe6846aaf93d26f9724bdce90d182eae29c81",
+    "after": "1009083a7bd3b94798bce6afadde51bc8abe7f881a0ee1e70f4eb3e197df8b21"
+  },
+  {
+    "game": "EVAS",
+    "action": 54,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "bd3fbf9d4dc24c6ace2a64f7662e9758fa229dc6fad1c56a6085291fe823e0d6",
+    "after": "6a82c16b9c1ec1b7cef1c62a1ae495a52882c3d043fbedac25a7ee74ef36b499"
+  },
+  {
+    "game": "EVAS",
+    "action": 55,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "5d34ac10d09d2e476b916599fb41ce821d8f587c01764b88d3b6791edd91f6eb",
+    "after": "c803d86aed2f8d574afd715c5b4ac9d61ae139e617d190b6ae2930cde8faa3e2"
+  },
+  {
+    "game": "EVAS",
+    "action": 55,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "48a37fb81f7fb8efa55587078e7d2eb21a75b7c7617d3ee8729c63f0e4592508",
+    "after": "53652d85b80db15c10a1de1d6685b2adec1a25952139d8a8b36d6777a16f0518"
+  },
+  {
+    "game": "EVAS",
+    "action": 56,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "bd50ba22df8c690eabdf00df00dd17d8353c01d62421370b985352f9ef68049b",
+    "after": "e590835d9c866b5d4963a318abc52eb3ea3ca520295c8fd74cdf01298fbbabba"
+  },
+  {
+    "game": "EVAS",
+    "action": 56,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "3affa337b6a4bb17190d8652b73b86abb9f1f9d139eda6e9126d0e132ce9a53b",
+    "after": "74214c0342c4c8c33e13d59a6505386ecb2c9e961051b04d5b1a6249946cf0a6"
+  },
+  {
+    "game": "EVAS",
+    "action": 57,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "c3f7b25666aa47e90dc44c0a077a68399a3fe4a6756c1ddca16ac6876a869951",
+    "after": "f15a9cdb20908b231539d6cf12adc4233ab6c0899a95399eeb8604d0dfb1cec0"
+  },
+  {
+    "game": "EVAS",
+    "action": 57,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "2ea15b5fc2cb4013f56c654977363e0765b7a42234a746f4bb4d9f372c45e9f3",
+    "after": "c43ef3b2cb868fdfcae22d8b683304e82717c72b59e1905e054682d6adca9be7"
+  },
+  {
+    "game": "EVAS",
+    "action": 58,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "f0a1b294fc9dcb461623f1c1e912bd298993124fb47b224fd0e7ef937b897805",
+    "after": "d59b139804f90e0520e08d27b534da73ff3cc48ac427dd86a9e092c0120e426f"
+  },
+  {
+    "game": "EVAS",
+    "action": 58,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "a230da9db869eaf305d1cedd5d4cc9251e72dc36857812762e994017ee91e26b",
+    "after": "b6516f07d796428254186ffee6a7c17fb6e8dbd3f42b29c7b73071bd9924d758"
+  },
+  {
+    "game": "EVAS",
+    "action": 59,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "c164765b772ac6bed43fa4c1b5458faa8ae0bad6aaf0cc61c3acb99d05fa1293",
+    "after": "9a848d2b32be7d514a37cb8902213f7749e8bc1890cc6c60797b4a461a31bf87"
+  },
+  {
+    "game": "EVAS",
+    "action": 65,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "64db115f58ba2d89c192f29cd68c4b78f24552dc0e35c4ce03b0624a2bf19915",
+    "after": "05adb9c2ec0e9b13f027e6b102540409a8b9188e40537bdf3cc4d24c234eb3c4"
+  },
+  {
+    "game": "EVAS",
+    "action": 65,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "ccf13c8d1868ffa365d1470aa91a7b42fe3b9b85b0d4307f27062793c1c2c3e0",
+    "after": "b6238107c295bf8bdd6c90da524bb195883fd3eee9b7fee3fd0e6e8f511b65bf"
+  },
+  {
+    "game": "EVAS",
+    "action": 66,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "a32ff0596e018ebe901915e85dfc0f7c344f80001bce4ef1998cb5cc2e74ef57",
+    "after": "c260940c2c673bd94fd8fda8d727cb6515a5873d83e80a23ec4248a8de9fb9ca"
+  },
+  {
+    "game": "EVAS",
+    "action": 66,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "aef00a2b5863d4059d9a0807baac89a86444de73eab7f938d99b6fbb381760f3",
+    "after": "4b1fb7e4195e9e43d3916b5604c7cac69ffe4f89a5792e0f5bb751069ee0c057"
+  },
+  {
+    "game": "EVAS",
+    "action": 67,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "b98369d9b72fa143f9d3fce3d6c120ccdfdb67dea030f9539db1b4db94a22a8b",
+    "after": "4facb2e04161e004e0db1906f5791468a46ed8cbadb7f4a5e5a3ab7ab7d876a2"
+  },
+  {
+    "game": "EVAS",
+    "action": 70,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "bb75a6611ee8b936d0145ea4fba504dc213a84a09e4ed72c90361b79540ca79d",
+    "after": "2db5e69079c386c15f052781ad4ac88b2e84cfd9b8d87985b5efa246a4364abe"
+  },
+  {
+    "game": "EVAS",
+    "action": 70,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "76a12266110bbee76c9fb952c4a369afd1627e928679b9f78d2185e99a912228",
+    "after": "a36d89654ecfa41be3f7ef9ace19ccd74016144d8b847dbaac6319aabc699bf0"
+  },
+  {
+    "game": "EVAS",
+    "action": 71,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "b7efd39fd6d9fd9ba8aaa075cf21d6ac590f8db017db7a6d2b00b75ef090c273",
+    "after": "01767969ce1703f1f48f33bf8ded9a6637c27610a21878c11dcf532f70ea1d2d"
+  },
+  {
+    "game": "EVAS",
+    "action": 71,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "3898b70ff6bfe960ec9736917abb38aef41ee2561f7aba7cad1bbbb8b5d19f2f",
+    "after": "83dd7e74ee08de78dd65c23e7078041a296c93f58eb5fb6c04b31a3081890ca4"
+  },
+  {
+    "game": "EVAS",
+    "action": 72,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "bd16f4d3a0bfe3b5964f4575b4f87399eb86f29b447369240b2b6e52e0d4053b",
+    "after": "f32c29fd8877346d381960f098505794e5fd46449c984fefeef7fdbc25bb520e"
+  },
+  {
+    "game": "EVAS",
+    "action": 72,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "9af3485f0b63060eca9511fd91d24bc1b7fc412bd32847a49907335d13bc2f65",
+    "after": "44790605ebf9fa9c741b02d71031131ec45abbe1a232a45bf3da7b5d2c483622"
+  },
+  {
+    "game": "EVAS",
+    "action": 75,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "a76ed3b94883022c9925de11305aa06209acce053fda286ff909871b15d43dd4",
+    "after": "ee1a4d689100fdfe6283b48a689eb5339ef5ad51b7baf41180d5372212be355e"
+  },
+  {
+    "game": "EVAS",
+    "action": 75,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "4166df55b794a5e25659e3c307b50cdaf01a26aa96dcccf5971a84a18e4279e8",
+    "after": "44902a9bcca07282945a9b334a59ee44f6b5f5ee891441a16d12e0680d5d9ae9"
+  },
+  {
+    "game": "EVAS",
+    "action": 76,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "48ba837c2185d890ce7ed065b118fe172b4ad5609972a65c6891b28a2965e47c",
+    "after": "885ed50cb69539fe14e24ceab78e01fe174f11176c64f6dbb34b67a23ebba567"
+  },
+  {
+    "game": "EVAS",
+    "action": 76,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "8b28dec466b1f6a31844d7ece9ba0b63896b19f5369b68ce4b980a1163a47703",
+    "after": "ff1a1ec673fe26562530eb1e800e54a6234eeb377184bbae914926bc1a2651e4"
+  },
+  {
+    "game": "EVAS",
+    "action": 77,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "6881f9bf8e07d605ce2a2f55f7847b4efc051e9a2ea202c2f4b198710c9aac79",
+    "after": "d962f9bc9ffe61947b16748113e81f66e3524d06126a9ff9bb5e15d53f5a5de5"
+  },
+  {
+    "game": "EVAS",
+    "action": 77,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "1ac50cb9727b1c1a3e840656575d7049bd13f83526356d4ca7865881ba0112ec",
+    "after": "0cd48f366a8442b74e06b391216cc9d0de9bb98387fc20d2a7b4128421712bdb"
+  },
+  {
+    "game": "EVAS",
+    "action": 78,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "16626801d9fb34460d674bcfcb2cb19b5dff048198c74c27c07b1472a483e0ee",
+    "after": "dc6bb1c2b101cbd93e08e81d7c1fdde36e24e23b19c50d9d8289bec4fd2d0927"
+  },
+  {
+    "game": "EVAS",
+    "action": 78,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "ce10cf35d8985e57746e8cd6ba7060110eec948cd95170cae11a8a3f039c7111",
+    "after": "e1d151f4baea792261aea6bc6e353015b45b429921857e646fd6d0589bae6e26"
+  },
+  {
+    "game": "EVAS",
+    "action": 79,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "8b31a793a264b869c7864639aa3748e1d93a6602ba73bf1ed9216273be4f718c",
+    "after": "403d63be8b8baa58f4cea87e542a33bf295573371a1fb3d566864512b8ce3fe6"
+  },
+  {
+    "game": "EVAS",
+    "action": 79,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "1466e3cf0cf12d84f0f63dec607b9de75a389a807c8589508a2013ed99808d3e",
+    "after": "bcafe246cb55cdcbcdfc03b1d26150fc2d34dd7995f177bc7e35951083963eee"
+  },
+  {
+    "game": "EVAS",
+    "action": 80,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "9d57f470524c26c4e904934ca43b8af62f7587815501fe2dd693b0bf9d5a33c0",
+    "after": "cb43ab5621b91d7708a8c04f8c4079eaac5505d75c79241fb3b53d1007fa461e"
+  },
+  {
+    "game": "EVAS",
+    "action": 80,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "33753da511fccab697d0d91172f0f7c41e620b0ca34cb546c872173683c3d9a0",
+    "after": "35082f3e8b471deb163a0cfa428b7120a1ad1f8cd67d5967ee936e0f2d77d80f"
+  },
+  {
+    "game": "EVAS",
+    "action": 81,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "223d6656ce28eae6b14aa3a884ed1feb94f170d90778da43880f236883e906f0",
+    "after": "f1e945c42e88b4f1959819532981383941ba2e2f837d198df0a488fbd97dc83a"
+  },
+  {
+    "game": "EVAS",
+    "action": 81,
+    "field": "result",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "c1e42aa24a4797be163a71d2d0da1d522bbc18ce8cac3f8aebbcd108530dbddd",
+    "after": "aac3fbfcf8d4b8cf49bb03abd7ac735975559e66d7f4f77119c26af7bf192934"
+  },
+  {
+    "game": "EVAS",
+    "action": 82,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "244468b347c44a197778266678638343cc6882c35b2344ecd5bc581ea86c1090",
+    "after": "210d4ca4e9beb4703352912fa4e2fa361159cb0b02558978365ae2f6785a3d57"
+  },
+  {
+    "game": "FITE",
+    "action": 14,
+    "field": "expectation",
+    "criterion": "cavity-access.measured-stop-or-contrasting-control.v1",
+    "before": "12bea6073d0ea7cf612dbf52060bf71731b8b84ab132cb98286a67e546939383",
+    "after": "4d5c148a65bba8bf4efc21356d28e43600d3ac5a8b45dbbc27791ac55ab6caf4"
+  },
+  {
+    "game": "FITE",
+    "action": 15,
+    "field": "expectation",
+    "criterion": "cavity-access.measured-stop-or-contrasting-control.v1",
+    "before": "695b08eea6b94f04c735d946b1df92ef31c307bc63b2d1259b03bacfeab86114",
+    "after": "0c2fa4f3ad62474b005599ba274a82d3fe4aa7a508ff0c87d10dab14fd4c46fc"
+  },
+  {
+    "game": "FITE",
+    "action": 16,
+    "field": "expectation",
+    "criterion": "cavity-access.measured-stop-or-contrasting-control.v1",
+    "before": "f05557d5f779fada807665976f586e76331e9915381647c04b614254c0a63e36",
+    "after": "31022bf087a9c41d4d1b7c5a68ee99d972dbe739e8358baf0107cd16548ec26c"
+  },
+  {
+    "game": "FITE",
+    "action": 17,
+    "field": "expectation",
+    "criterion": "cavity-access.measured-stop-or-contrasting-control.v1",
+    "before": "89c9452efe55a0c8da24903b6a6943fde8a47aa5bd1152515c01a1427c712d4c",
+    "after": "1cc638bef1722d1e8aa044c93e470d88e32adf6989a0333e90065db51f5b0fd4"
+  },
+  {
+    "game": "FITE",
+    "action": 18,
+    "field": "expectation",
+    "criterion": "cavity-access.measured-stop-or-contrasting-control.v1",
+    "before": "12bea6073d0ea7cf612dbf52060bf71731b8b84ab132cb98286a67e546939383",
+    "after": "4d5c148a65bba8bf4efc21356d28e43600d3ac5a8b45dbbc27791ac55ab6caf4"
+  },
+  {
+    "game": "FUIT",
+    "action": 2,
+    "field": "reason",
+    "criterion": "reactive-target.response-hypotheses-and-contact-prerequisites.v1",
+    "before": "b22987b5117f3bfe1a4c0d8a1b7464ca0a0f45e0e94d114db59cc079616b2716",
+    "after": "5d4aa70ec038c2aa4d8e19b48590ab1345b2395e046bb00f51aa6767216ddbda"
+  },
+  {
+    "game": "FUIT",
+    "action": 15,
+    "field": "reason",
+    "criterion": "reactive-target.response-hypotheses-and-contact-prerequisites.v1",
+    "before": "5ad31a0edb6b089f13cd28abbe9883c7c0457be785429f74ed78a7e4e687be6e",
+    "after": "263a66a9569466f6a88c49274f0879f04647b151cd614f246bc7242781fab269"
+  },
+  {
+    "game": "FUIT",
+    "action": 22,
+    "field": "reason",
+    "criterion": "reactive-target.response-hypotheses-and-contact-prerequisites.v1",
+    "before": "c307ae02a738241be0292b72670dbf0dfd3aaaf1374e2f2e9edfec791dc1dbd1",
+    "after": "ddf4eb99a7a131c23f95aa84af1f970713e090bbc6fe4893a3a2eac51e337181"
+  },
+  {
+    "game": "FUIT",
+    "action": 29,
+    "field": "reason",
+    "criterion": "reactive-target.response-hypotheses-and-contact-prerequisites.v1",
+    "before": "9049182e918d0ed5803cd04908c054ce81252a4ab06c2f50f8f61a8e10e93674",
+    "after": "bc8edd93d28f0ebec46b97c407e2dae6e416f03adfc80e67983c1164b1258ad8"
+  },
+  {
+    "game": "FUIT",
+    "action": 38,
+    "field": "reason",
+    "criterion": "reactive-target.response-hypotheses-and-contact-prerequisites.v1",
+    "before": "99827c3dd2ed5298741c8026be8ac3fb770da4f434fae07468d6f9b1aaf416bb",
+    "after": "679e5c82a1936bdf88087fb1fdc2f34c60b36a8ec07fcd55ec99d83e876e9530"
+  },
+  {
+    "game": "FUIT",
+    "action": 41,
+    "field": "reason",
+    "criterion": "reactive-target.response-hypotheses-and-contact-prerequisites.v1",
+    "before": "cbe9d869402dae013555c1f814bce53d0fa78a1926f5912124ac2a812b1b6e89",
+    "after": "65e8e8b7c4ebec09e1dc41a1d623a7890013f5e31051935dd38954534ea89dcc"
+  },
+  {
+    "game": "G50T",
+    "action": 138,
+    "field": "expectation",
+    "criterion": "replay.only_reachable_contact",
+    "before": "a9cbde949c7e4755a4b0cdd97d621d62999cc959f02563f30f5db82288e3c640",
+    "after": "2c6fffa799725c6e2b0a64be781786a153ee07716b9b9bba84655a6193d2ef43"
+  },
+  {
+    "game": "G50T",
+    "action": 213,
+    "field": "expectation",
+    "criterion": "replay.only_reachable_contact",
+    "before": "f93fc14ebf81499ba85b039166d138c7544a16be9a296964f05e12e1d478c8ec",
+    "after": "5239ea63aa76d12afd1a82981431c0d59e52eeede7f17484917b8ae6fb8741dc"
+  },
+  {
+    "game": "GIGO",
+    "action": 27,
+    "field": "reason",
+    "criterion": "nested-passage.opening-connection-and-room-clearance.v1",
+    "before": "2b8176df0ff14a5f512c750c6e2fc694613b87ed005172aa8d047473673ffaac",
+    "after": "dca2e6804be58c1b3cefd6077daebb6189c076a82cf6c1034cf604fc74fc7550"
+  },
+  {
+    "game": "GIGO",
+    "action": 28,
+    "field": "reason",
+    "criterion": "nested-passage.opening-connection-and-room-clearance.v1",
+    "before": "ab8b6a35c53458b937eea9d5b7522020741cea4dbd2c1d7a73b14f10845cbbfa",
+    "after": "9b49c30f8d765389ece431c92d95fa149d64ab42b7fdeefaae58b950ee4ea18d"
+  },
+  {
+    "game": "GIGO",
+    "action": 38,
+    "field": "reason",
+    "criterion": "nested-passage.opening-connection-and-room-clearance.v1",
+    "before": "fc64ca773e6b42e62b7023e661a31177718491d33a0dd54db72769e4effdd33b",
+    "after": "067e9ae8082aca8ab895c0f9733377244a3f976dbbc050f480ca03b3999531ac"
+  },
+  {
+    "game": "GIGO",
+    "action": 39,
+    "field": "reason",
+    "criterion": "nested-passage.opening-connection-and-room-clearance.v1",
+    "before": "e486b68bc4d81319a6c9068ae576b55d5cdb3da5d00b731b70d2d955d09751e2",
+    "after": "ddcc57ffdc56f873a427b4ecb4cf437af1c17f44fb00cb4421a355278a173eee"
+  },
+  {
+    "game": "GIGO",
+    "action": 46,
+    "field": "reason",
+    "criterion": "nested-passage.opening-connection-and-room-clearance.v1",
+    "before": "923a105f1e89513de10d4292c84ca9952ae5831d7cc6750fb06e835e61c70fc9",
+    "after": "5bddde0681a3630505e31831156bc6615c994e3a80b74cd9e170aca46df6e885"
+  },
+  {
+    "game": "GIGO",
+    "action": 52,
+    "field": "reason",
+    "criterion": "nested-passage.opening-connection-and-room-clearance.v1",
+    "before": "ea8544f1414796b8a3d8dd9f9871f503543085cf3fb8840cbcb0e972b3ab093f",
+    "after": "44b042301d8524e9379893dbc98eb9a22032f3e9dc5e5efebb877f809b520ee4"
+  },
+  {
+    "game": "GIGO",
+    "action": 52,
+    "field": "result",
+    "criterion": "nested-passage.opening-connection-and-room-clearance.v1",
+    "before": "e80485e4b270c5fbae8e5d9ed6268124ea35b3711581fbcafcad9779e1017ffc",
+    "after": "c724a11245706561bbf55efd33f4359f2858623550263e0ac5d871c04e215ced"
+  },
+  {
+    "game": "GIGO",
+    "action": 54,
+    "field": "reason",
+    "criterion": "nested-passage.opening-connection-and-room-clearance.v1",
+    "before": "39045e2a9ea883b91f1982945c5c2dfb9446d9d78b533acd32ef17a7e80a2a1a",
+    "after": "51c14f3f295a7194a632f63900be00cd8da3f1daa0ba7bc0869750add3c9648b"
+  },
+  {
+    "game": "GIGO",
+    "action": 55,
+    "field": "reason",
+    "criterion": "nested-passage.opening-connection-and-room-clearance.v1",
+    "before": "6c6de28165bd05cbc23c186de4301a9ff4556c9a8169360c39163e62464b10ea",
+    "after": "f0a0f0a53cf61e723f37815c4d6ccedce4a8c9c8b3abf386adae4baf403b3880"
+  },
+  {
+    "game": "HOLE",
+    "action": 31,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "b286c187e713dcaffbc056457ae60f02dbf35231454675467db19211df5968da",
+    "after": "01bdd2ca2a6a792fbdde45b1bb5febf4b0ce8764f713b334513ef6b6535bc377"
+  },
+  {
+    "game": "HOLE",
+    "action": 31,
+    "field": "result",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "08cfc6bf6086e9ddc9d0fecc18de6cdc6c74f121ed0bd2ae5f92702dfade7258",
+    "after": "2d8a3b8eb44b2dc9541a6678269a1bf9cca6a4879ad074f3e4b10cb420ed42c6"
+  },
+  {
+    "game": "HOLE",
+    "action": 78,
+    "field": "result",
+    "criterion": "legend-recolor.example-correspondence.v1",
+    "before": "a884608c078376d199be896112839e31a3860b49ee483150ef0b2e3dbafcd9de",
+    "after": "0ef501c89f5bb0ef28911da8302a0da98be23fcdf6a325a514dc08592a4c3893"
+  },
+  {
+    "game": "ISOS",
+    "action": 6,
+    "field": "reason",
+    "criterion": "facets.test_exposed_branch",
+    "before": "7cf219613ddeee22cba4b6a9c061c4e0bf77a20fa3ef2856192a011a4c5600e6",
+    "after": "520d41ea90bb4358cba090a65c10421bf0779a03d3b7d52e02106855f458cf9a"
+  },
+  {
+    "game": "ISOS",
+    "action": 10,
+    "field": "reason",
+    "criterion": "facets.test_exposed_branch",
+    "before": "095f637d4cc8c808b40db099431fbb8b587b94f6488615f83e1ca8da51ad3478",
+    "after": "d6ba0cab09c3a8fc345431eed56051f106da925a4cc844458eab7cc7c17f7409"
+  },
+  {
+    "game": "ISOS",
+    "action": 21,
+    "field": "reason",
+    "criterion": "facets.test_exposed_branch",
+    "before": "c816d452b8e265116b457ac3bffe568281eaf2f6cf7566bd8a21efe9da27444c",
+    "after": "901279df4ff08f1ec56d4574eab75abf4dd707c660505a8e89acd6972bded93f"
+  },
+  {
+    "game": "ISOS",
+    "action": 29,
+    "field": "reason",
+    "criterion": "facets.test_exposed_branch",
+    "before": "c8d3a2645480ddd6c7ad84569139e61afd926499f24ec8a7fcbfbdf199497b86",
+    "after": "5174e25b3eeb0b9790348d78981f7c22ed858081592dc56c9290426757d9df11"
+  },
+  {
+    "game": "KEYD",
+    "action": 43,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "435ef1708680150f8e8e37fee5bed6218a51b689fb189e2c8f1396beb7471f05",
+    "after": "e75d886f1bf5e07771d38c4abf4dd71ace4c898ed3338ae1705a1332ee913e76"
+  },
+  {
+    "game": "KEYD",
+    "action": 43,
+    "field": "expectation",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "f5c2e20640ddbd9e0a31af00f430586ac16f05b6b211d69881151220a8fb4e7f",
+    "after": "32bad85eed199e9b4d9ebf770ebcf6265d33edf55fbcb5d611e1337f6cdd8001"
+  },
+  {
+    "game": "KEYD",
+    "action": 57,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "dbcbacf400fd6320e887263c3417ac854f41816f60488013fa18ac0f38e1cd9b",
+    "after": "45a5853b656aea5d4a6293966d6e83c7f33f0ed63a259066b9a1ed7faab0abf1"
+  },
+  {
+    "game": "KEYD",
+    "action": 57,
+    "field": "expectation",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "979eb25287ce2d93f5480e603c3779e390da3e95a67065ccde22b3fc0233eab4",
+    "after": "869cd67f8b284477545ba37fcb57bfeb479a69b7600cd3716642bd9a83009288"
+  },
+  {
+    "game": "KEYD",
+    "action": 60,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "93ca4784de3273667144907641de35ff99f64fe66f72d189c3f7c828cd0d98c3",
+    "after": "10df717c021a46e74f5bec605584c022acc1ac87afd3479b93a23cbb3d85b3c9"
+  },
+  {
+    "game": "KEYD",
+    "action": 62,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "138534efb2d0e0a94da0d8b341643f9fd0198335b665e9fb45149c18e71b1508",
+    "after": "db23d8ff844b3024ae7c7daa670dfe53298c91d1d705fca3c3dbfcb519cac069"
+  },
+  {
+    "game": "KEYD",
+    "action": 62,
+    "field": "expectation",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "305fd8b3b195b5ed8fe8ca9244280906d7e376313ab298c6ba9a4ab120b93a8b",
+    "after": "32bad85eed199e9b4d9ebf770ebcf6265d33edf55fbcb5d611e1337f6cdd8001"
+  },
+  {
+    "game": "KEYD",
+    "action": 73,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "cb4a81d9327b194e977836dfb88e9c736de68451888acde0df3d84087c3f374c",
+    "after": "fd9b4d91c9fd03f3e5ac87dffbb5428c89cc3a85efb02f86846b199eed41e6de"
+  },
+  {
+    "game": "KEYD",
+    "action": 73,
+    "field": "expectation",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "3f8503b33830b794219761ced8416d61dcba3e665272aee68d3395b15524688c",
+    "after": "b8f4256ea052d2f87d24e6f30a868a01628df2324ad6b686928b89dbad653aac"
+  },
+  {
+    "game": "KEYD",
+    "action": 88,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "7a01c4dc8ca0023ee0354317feab38b342f17a9a815738a261a535281959317d",
+    "after": "a32e1cf849ac3f4395ddf370f99a3c63d57304bfbe10fbac7dd54403f13a65d1"
+  },
+  {
+    "game": "KEYD",
+    "action": 88,
+    "field": "expectation",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "c2436c5db35472836a8f72a1a7a8a9fabb0de83f044f6726fc612533f931ff7f",
+    "after": "b8f4256ea052d2f87d24e6f30a868a01628df2324ad6b686928b89dbad653aac"
+  },
+  {
+    "game": "KEYD",
+    "action": 99,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "5c47908146f6bd81ad2bf124100664d5be1cbd43b8fcf5ccbb48d2b1e1c36ffd",
+    "after": "43fbbe22fc807cd750d80441705b9587b8c1ff5d4aa40debf94d946731fd0bf1"
+  },
+  {
+    "game": "KEYD",
+    "action": 99,
+    "field": "expectation",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "c414832ce66d62db90e1ee995db0050c12ce9187b4d9af79da6f8c1f2593a4fe",
+    "after": "bbacbd308d0c8d3f42e63cc8eb9965703174499564bcc48bab884f014d7e5cc7"
+  },
+  {
+    "game": "KEYD",
+    "action": 105,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "d699ee2c81e9a580b6df35f5bcd9ac1cd8512662617f5bae48c2cdf4a1578b78",
+    "after": "84773296985e18a49e433a7210595d70ba39a9728154254b3b5e3d091daabb3f"
+  },
+  {
+    "game": "KEYD",
+    "action": 114,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "31b73d92ccc5645305d476c3f84f8f0a9916768f259c49cf4e9db68e284f20e5",
+    "after": "ccced1f52cb5cb945b195c2e7c8047ff3596e46c108f8bd5694293099f78c115"
+  },
+  {
+    "game": "KEYD",
+    "action": 114,
+    "field": "expectation",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "7fc2a8e218bc983fba280a46e3eaa01e8771242ae85980c3951f60449ce35e22",
+    "after": "a4becafce7aeac6f44357099c8dc8e05c22a0c0e06a4669b9d49376f723aac61"
+  },
+  {
+    "game": "KEYD",
+    "action": 117,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "3b669a27bfec223f34fbfa79d058ec7a23521d05afaedcc2894a78ef92c41185",
+    "after": "f1a10ebabec1668abf183f2a5ede86c9cb3b62473400fff58920c6c3c07c9c91"
+  },
+  {
+    "game": "KEYD",
+    "action": 118,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "39f87f9bfbd68b6f19938deffe33a2d1a6d1f713e05b6bcf2df3523aeb13cb2e",
+    "after": "9ecb54df9620581b5b1182f0b709b02a5d955261f567727c43432c156723e761"
+  },
+  {
+    "game": "SS03",
+    "action": 170,
+    "field": "expectation",
+    "criterion": "circuit.reach_gate_or_pull_stance",
+    "before": "8642eaf9cbc6cd52358270695d6853875e4435f5d1514ba96297ab52f5e59c71",
+    "after": "e68df23db71320a22a59461edd7f5ca449cfcd711bdd52aea8d12fdcf9716dfa"
+  },
+  {
+    "game": "SS04",
+    "action": 106,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "2b4d41a01edca48a0378c42ed34d47ce1a0c9154849bb2b52ce48f3dc6109bc0",
+    "after": "dd758dcd740e0c785337db86bd161f3a939dbc939305a4b32897ee717194aeb2"
+  },
+  {
+    "game": "SS04",
+    "action": 107,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "63f7954a22d5fcc68218c112e39894037571a1055681a3a937983d4b5285ff31",
+    "after": "80a3e3c1014f8ffc7617dff691a0a3a630ae424e565c5d4ef9a35c03be74672a"
+  },
+  {
+    "game": "SS04",
+    "action": 109,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "4939fe7e699a40a0a94184f55f509dca2b379221d1484c39d31a5e54f48f0f58",
+    "after": "a61310ef0ed42a6e53d0f61dc6a87f5150729e1f6e02c6c5c6a169a1994b35c2"
+  },
+  {
+    "game": "SS04",
+    "action": 125,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "35e4eea83d52c371dd1f1417ae0ee80bf49062fa23155d9e90ba22cd3792cc40",
+    "after": "c2a3c79c4b81890bee9447fa00834af7f90fbb19edde3f1b1db08e0f8e498cbf"
+  },
+  {
+    "game": "SS04",
+    "action": 127,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "09d7f52fab719d88ed05086e55de1d00e28d7d82e585a97c5b2c4265d7dee40e",
+    "after": "7dba00945d4f3e430a900a3d81995c17cc313b0eb2a4cd73a5eef650f5bc476d"
+  },
+  {
+    "game": "SS04",
+    "action": 129,
+    "field": "reason",
+    "criterion": "prepared.recheck_witnessed_preview",
+    "before": "04db5ad7e452bc5fced38711960fcc64f2ac654ceef5d9a90fff7a6cd6eb8bd9",
+    "after": "0976a0e2e53fb8b27c8f449460c4eb5008d40d50a806f5bdfa8435dee8496b35"
+  },
+  {
+    "game": "THER",
+    "action": 12,
+    "field": "result",
+    "criterion": "input.encounter_order.input_order",
+    "before": "18b79788cddb76fa2f8754e638769b470fa0de042ede451712e62141f5a2281e",
+    "after": "25306d63fec9b64dd6a73ac5d5eea1e6522cd13199684b0b6a3d41ea223656b4"
+  },
+  {
+    "game": "THER",
+    "action": 13,
+    "field": "result",
+    "criterion": "input.encounter_order.larger_shape",
+    "before": "56338ecca4e0f96878f7779de6d6932703fddbc740cfb1da1a97f75d310827c8",
+    "after": "3637d2efad7b3fb54f8388cbc2f6e9590554caf456b88edd324c24118be21490"
+  },
+  {
+    "game": "THER",
+    "action": 15,
+    "field": "result",
+    "criterion": "input.encounter_order.input_order",
+    "before": "4aa82a9c8bd6b4b812c65d6962fa9d3a853fa902a07b739f3efb5a4478b3d0bf",
+    "after": "bb2f1725effaf7699e219580f438c1113d8c2902b8089fbd66286408ff6b1ea8"
+  },
+  {
+    "game": "THER",
+    "action": 16,
+    "field": "result",
+    "criterion": "input.encounter_order.larger_shape",
+    "before": "5263e7f26dea1d7060055f9da033a087c3d358684133868fc61c9244c2ba3b0b",
+    "after": "739e2c29292f91cb66816f814965ba69299ecbc5f6b38966a3c39e3bf18fecb1"
+  },
+  {
+    "game": "THER",
+    "action": 18,
+    "field": "result",
+    "criterion": "input.encounter_order.input_order",
+    "before": "e214fe7241261df8db2a641d950ef9cd69ed0835e30d3a80f131428a64557a26",
+    "after": "2704fee6fc8f63a7e13d50e1ee9762b940c62df6a06130b49882f42c59b3c102"
+  },
+  {
+    "game": "THER",
+    "action": 19,
+    "field": "result",
+    "criterion": "input.encounter_order.larger_shape",
+    "before": "b80af65a285baa056e4fe362bb73b5274a4dee53b4e35e91e71357854a7ef120",
+    "after": "d65826fbd21b0e8d3ea3ea1c74a9c5c85e822ab8f100486f1ef9820916e4a9c3"
+  },
+  {
+    "game": "THER",
+    "action": 21,
+    "field": "result",
+    "criterion": "input.encounter_order.input_order",
+    "before": "034868ce139026a914aa14579303654faf0fa7a4fd84301995be67921a366975",
+    "after": "dfdf5ffa0f0d1945366666e104571386ba45b8cdf3cfc4f7d1006342a2232166"
+  },
+  {
+    "game": "THER",
+    "action": 22,
+    "field": "result",
+    "criterion": "input.encounter_order.larger_shape",
+    "before": "23225870f18538c1a1e2b9e613e3711e0b171293b20f9c356d15d4e53917aa40",
+    "after": "53d34ff424f5a1b59dd889e36841d6dd3826aaae2a79714cd64d66d68c33ec61"
+  },
+  {
+    "game": "THER",
+    "action": 24,
+    "field": "result",
+    "criterion": "input.encounter_order.input_order",
+    "before": "be4bb1e71b640223dc878d7bc1f6611b40d4d289c3f2c55b10dca4eb4af83cf2",
+    "after": "ba39cdc9da53d87bc5555a89cdd3bc53f8a73edf50a147a5b8219bde2ac2c3a6"
+  }
+]

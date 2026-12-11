@@ -1,0 +1,11804 @@
+{
+  "code": "DC22",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "a7413bc2ed1fab0b2f8ad05599edf9a1da9f0f60bb08e464c2b4791d7b328abc",
+  "frozenSourceTreeFingerprint": "a7413bc2ed1fab0b2f8ad05599edf9a1da9f0f60bb08e464c2b4791d7b328abc",
+  "instrumentationSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 434678,
+  "rationaleAudit": {
+    "actions": 630,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 630,
+    "qualified": 0,
+    "gaps": 630,
+    "operations": 630,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 630,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 22,
+        "timeline": 22,
+        "completedAt": 22
+      },
+      {
+        "level": 2,
+        "actions": 44,
+        "timeline": 44,
+        "completedAt": 66
+      },
+      {
+        "level": 3,
+        "actions": 45,
+        "timeline": 45,
+        "completedAt": 111
+      },
+      {
+        "level": 4,
+        "actions": 76,
+        "timeline": 76,
+        "completedAt": 187
+      },
+      {
+        "level": 5,
+        "actions": 185,
+        "timeline": 185,
+        "completedAt": 372
+      },
+      {
+        "level": 6,
+        "actions": 258,
+        "timeline": 258,
+        "completedAt": 630
+      }
+    ]
+  },
+  "eventTrace": "8cb7b68347f15e48a2ac02979ed0608fae9233c363768d2cf858da7859e4479f",
+  "auditMs": 6200,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 498,
+  "gaps": {
+    "continued": {
+      "count": 131,
+      "median": 36
+    },
+    "boundary": {
+      "count": 498,
+      "median": 742
+    }
+  },
+  "series": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    2,
+    5,
+    3,
+    3,
+    5,
+    16,
+    3,
+    2,
+    9,
+    16,
+    2,
+    4,
+    9,
+    3,
+    8,
+    3,
+    4
+  ],
+  "pathKinds": [
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "click+move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "click+move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "click+move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 9,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 4,
+      "type": "move"
+    },
+    {
+      "length": 9,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 8,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 4,
+      "type": "move"
+    }
+  ],
+  "effects": [
+    [
+      1,
+      null,
+      9,
+      [
+        0,
+        38,
+        11,
+        63
+      ],
+      1,
+      0,
+      "test_supported_translation",
+      "sic_remote_support_route",
+      "Identify which piece moves across the visible support",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 48,
+        "y": 19
+      },
+      129,
+      [
+        1,
+        16,
+        55,
+        63
+      ],
+      1,
+      0,
+      "test_remote_support_control",
+      "sic_remote_support_route",
+      "Test whether the control changes a distant passage",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 48,
+        "y": 36
+      },
+      17,
+      [
+        2,
+        20,
+        21,
+        63
+      ],
+      1,
+      0,
+      "test_remote_support_control",
+      "sic_remote_support_route",
+      "Test whether the control changes a distant passage",
+      2
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        36,
+        11,
+        39
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      3
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        3,
+        34,
+        11,
+        63
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      3
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        32,
+        11,
+        35
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      5
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        4,
+        30,
+        11,
+        63
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 48,
+        "y": 19
+      },
+      49,
+      [
+        5,
+        24,
+        21,
+        63
+      ],
+      1,
+      0,
+      "change_support_to_continue",
+      "sic_remote_support_route",
+      "Use the measured control to prepare the next landing",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        10,
+        30,
+        13,
+        31
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        6,
+        30,
+        15,
+        63
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        14,
+        30,
+        17,
+        31
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        7,
+        30,
+        19,
+        63
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        18,
+        30,
+        21,
+        31
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 48,
+        "y": 19
+      },
+      49,
+      [
+        8,
+        24,
+        21,
+        63
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        9,
+        28,
+        21,
+        63
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        20,
+        26,
+        21,
+        29
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        10,
+        24,
+        21,
+        63
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 48,
+        "y": 36
+      },
+      17,
+      [
+        8,
+        20,
+        21,
+        63
+      ],
+      1,
+      0,
+      "change_support_to_continue",
+      "sic_remote_support_route",
+      "Use the measured control to prepare the next landing",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        20,
+        22,
+        21,
+        25
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        12,
+        20,
+        21,
+        63
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        20,
+        20,
+        23,
+        21
+      ],
+      1,
+      0,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      1101,
+      [
+        0,
+        8,
+        63,
+        63
+      ],
+      2,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 22
+      },
+      129,
+      [
+        0,
+        32,
+        27,
+        63
+      ],
+      1,
+      1,
+      "test_remote_support_control",
+      "sic_remote_support_route",
+      "Test whether the control changes a distant passage",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 40
+      },
+      25,
+      [
+        1,
+        28,
+        11,
+        63
+      ],
+      1,
+      1,
+      "test_remote_support_control",
+      "sic_remote_support_route",
+      "Test whether the control changes a distant passage",
+      3
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        6,
+        30,
+        7,
+        33
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      4
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        6,
+        32,
+        7,
+        35
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      4
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        2,
+        34,
+        7,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      4
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        6,
+        36,
+        7,
+        39
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        6,
+        38,
+        7,
+        41
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        3,
+        40,
+        7,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 22
+      },
+      128,
+      [
+        8,
+        32,
+        27,
+        51
+      ],
+      1,
+      1,
+      "change_support_to_continue",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      7
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        4,
+        42,
+        9,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        8,
+        42,
+        11,
+        43
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        10,
+        42,
+        13,
+        43
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        5,
+        42,
+        15,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        14,
+        42,
+        17,
+        43
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 22
+      },
+      129,
+      [
+        6,
+        32,
+        27,
+        63
+      ],
+      1,
+      1,
+      "change_support_to_continue",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      7
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        16,
+        42,
+        17,
+        45
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        16,
+        44,
+        17,
+        47
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        7,
+        46,
+        17,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        16,
+        48,
+        17,
+        51
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      2,
+      null,
+      60,
+      [
+        16,
+        29,
+        58,
+        54
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 31
+      },
+      129,
+      [
+        8,
+        16,
+        31,
+        63
+      ],
+      1,
+      1,
+      "test_remote_support_control",
+      "sic_remote_support_route",
+      "Test whether the control changes a distant passage",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        16,
+        50,
+        17,
+        53
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        9,
+        48,
+        17,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        16,
+        46,
+        17,
+        49
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        16,
+        44,
+        17,
+        47
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        10,
+        42,
+        17,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        16,
+        40,
+        17,
+        43
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        16,
+        38,
+        17,
+        41
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        11,
+        36,
+        17,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        16,
+        34,
+        17,
+        37
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        16,
+        32,
+        17,
+        35
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        12,
+        32,
+        19,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        18,
+        32,
+        21,
+        33
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        20,
+        30,
+        21,
+        33
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        13,
+        28,
+        21,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        20,
+        26,
+        21,
+        29
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        20,
+        24,
+        21,
+        27
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        14,
+        22,
+        21,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        20,
+        20,
+        21,
+        23
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        20,
+        18,
+        21,
+        21
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        15,
+        16,
+        21,
+        63
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        20,
+        14,
+        21,
+        17
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        20,
+        12,
+        21,
+        15
+      ],
+      1,
+      1,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      745,
+      [
+        0,
+        12,
+        58,
+        63
+      ],
+      2,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 18
+      },
+      129,
+      [
+        0,
+        16,
+        31,
+        63
+      ],
+      1,
+      2,
+      "test_remote_support_control",
+      "sic_remote_support_route",
+      "Test whether the control changes a distant passage",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 27
+      },
+      33,
+      [
+        1,
+        16,
+        27,
+        63
+      ],
+      1,
+      2,
+      "test_remote_support_control",
+      "sic_remote_support_route",
+      "Test whether the control changes a distant passage",
+      3
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        28,
+        18,
+        31,
+        19
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      4
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        26,
+        18,
+        29,
+        19
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      4
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        2,
+        18,
+        27,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      4
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        22,
+        18,
+        25,
+        19
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        22,
+        18,
+        23,
+        21
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        3,
+        20,
+        23,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        22,
+        22,
+        23,
+        25
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        20,
+        24,
+        23,
+        25
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 18
+      },
+      129,
+      [
+        4,
+        16,
+        31,
+        63
+      ],
+      1,
+      2,
+      "change_support_to_continue",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      7
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        18,
+        24,
+        21,
+        25
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        5,
+        24,
+        19,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        14,
+        24,
+        17,
+        25
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        12,
+        24,
+        15,
+        25
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 27
+      },
+      33,
+      [
+        4,
+        16,
+        27,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        10,
+        24,
+        13,
+        25
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        7,
+        24,
+        11,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        6,
+        24,
+        9,
+        25
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 27
+      },
+      33,
+      [
+        4,
+        16,
+        27,
+        63
+      ],
+      1,
+      2,
+      "change_support_to_continue",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        6,
+        22,
+        7,
+        25
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        6,
+        20,
+        7,
+        23
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        6,
+        18,
+        9,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        6,
+        16,
+        7,
+        19
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 36
+      },
+      9,
+      [
+        6,
+        16,
+        13,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Test the matching control while standing on one of the two patterned pads",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        12,
+        44,
+        13,
+        47
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        12,
+        42,
+        13,
+        45
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        11,
+        42,
+        15,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      4,
+      null,
+      58,
+      [
+        14,
+        42,
+        57,
+        47
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Reach the marker to test whether it makes the missing control available",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 45
+      },
+      37,
+      [
+        12,
+        32,
+        33,
+        63
+      ],
+      1,
+      2,
+      "test_remote_support_control",
+      "sic_remote_support_route",
+      "Test whether the control changes a distant passage",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        16,
+        40,
+        17,
+        43
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        16,
+        38,
+        17,
+        41
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        13,
+        36,
+        17,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        16,
+        34,
+        17,
+        37
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        16,
+        34,
+        19,
+        35
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 18
+      },
+      129,
+      [
+        12,
+        16,
+        31,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        18,
+        34,
+        21,
+        35
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        15,
+        34,
+        23,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        34,
+        25,
+        35
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        24,
+        34,
+        27,
+        35
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        16,
+        34,
+        29,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        28,
+        34,
+        31,
+        35
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        30,
+        34,
+        31,
+        37
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        17,
+        36,
+        31,
+        63
+      ],
+      1,
+      2,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      4,
+      null,
+      754,
+      [
+        0,
+        16,
+        59,
+        63
+      ],
+      2,
+      3,
+      "follow_supported_route",
+      "sic_remote_support_route",
+      "Move along a passage on the current layout",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      17,
+      [
+        0,
+        28,
+        15,
+        63
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      17,
+      [
+        1,
+        28,
+        17,
+        63
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      16,
+      [
+        8,
+        28,
+        19,
+        39
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      17,
+      [
+        2,
+        28,
+        21,
+        63
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      33,
+      [
+        3,
+        28,
+        23,
+        63
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      48,
+      [
+        4,
+        28,
+        23,
+        39
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      7
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      41,
+      [
+        4,
+        20,
+        31,
+        63
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      17,
+      [
+        5,
+        20,
+        27,
+        63
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      16,
+      [
+        12,
+        20,
+        29,
+        41
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      41,
+      [
+        6,
+        20,
+        31,
+        63
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      41,
+      [
+        7,
+        20,
+        31,
+        63
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      16,
+      [
+        12,
+        20,
+        29,
+        41
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      17,
+      [
+        8,
+        20,
+        27,
+        63
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      41,
+      [
+        8,
+        20,
+        31,
+        63
+      ],
+      1,
+      3,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the next support position while the cursor remains on fixed ground",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        4,
+        18,
+        5,
+        21
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        4,
+        20,
+        7,
+        21
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      17,
+      [
+        4,
+        28,
+        15,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      17,
+      [
+        6,
+        28,
+        17,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      16,
+      [
+        8,
+        28,
+        19,
+        39
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      17,
+      [
+        10,
+        28,
+        21,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      33,
+      [
+        12,
+        28,
+        23,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      40,
+      [
+        8,
+        20,
+        31,
+        41
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        6,
+        20,
+        14,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      16,
+      [
+        10,
+        20,
+        27,
+        41
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        8,
+        20,
+        15,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      16,
+      [
+        12,
+        20,
+        29,
+        41
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        10,
+        20,
+        16,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      36,
+      [
+        8,
+        20,
+        31,
+        41
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        12,
+        20,
+        17,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        14,
+        20,
+        17,
+        21
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        16,
+        20,
+        19,
+        21
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        18,
+        20,
+        21,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        20,
+        20,
+        23,
+        21
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        20,
+        25,
+        21
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        19,
+        20,
+        25,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        24,
+        22,
+        25,
+        25
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        24,
+        24,
+        25,
+        27
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        20,
+        26,
+        25,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        22,
+        28,
+        25,
+        29
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        20,
+        28,
+        23,
+        29
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        18,
+        28,
+        21,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        18,
+        28,
+        19,
+        31
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        18,
+        30,
+        19,
+        33
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      49,
+      [
+        4,
+        28,
+        23,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      41,
+      [
+        8,
+        20,
+        31,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      16,
+      [
+        12,
+        20,
+        29,
+        41
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      17,
+      [
+        10,
+        20,
+        27,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 28
+      },
+      41,
+      [
+        8,
+        20,
+        31,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 19
+      },
+      8,
+      [
+        4,
+        24,
+        19,
+        33
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Use the verified transfer between the two patterned pads",
+      10
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        4,
+        24,
+        26,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        4,
+        26,
+        7,
+        27
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        6,
+        26,
+        9,
+        27
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        8,
+        26,
+        27,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        8,
+        28,
+        9,
+        31
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        8,
+        30,
+        9,
+        33
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        8,
+        32,
+        28,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        8,
+        34,
+        9,
+        37
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        8,
+        36,
+        9,
+        39
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      17,
+      [
+        4,
+        28,
+        29,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        8,
+        38,
+        11,
+        39
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      17,
+      [
+        6,
+        28,
+        30,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        10,
+        38,
+        13,
+        39
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      17,
+      [
+        8,
+        28,
+        31,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        12,
+        38,
+        15,
+        39
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 28
+      },
+      17,
+      [
+        10,
+        28,
+        32,
+        63
+      ],
+      1,
+      3,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the support to a measured phase that still holds the cursor",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        14,
+        38,
+        17,
+        39
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        16,
+        38,
+        33,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        16,
+        40,
+        19,
+        41
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        18,
+        40,
+        21,
+        41
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        20,
+        40,
+        34,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        40,
+        25,
+        41
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        24,
+        40,
+        27,
+        41
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        26,
+        40,
+        35,
+        63
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        28,
+        40,
+        29,
+        43
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        28,
+        42,
+        29,
+        45
+      ],
+      1,
+      3,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      4,
+      null,
+      1956,
+      [
+        0,
+        0,
+        63,
+        63
+      ],
+      2,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross to the next supported cell in the current phase",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      1,
+      [
+        0,
+        63,
+        0,
+        63
+      ],
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the panel command and approach the matching grip",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 29
+      },
+      52,
+      [
+        2,
+        20,
+        9,
+        31
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the panel command and approach the matching grip",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 29
+      },
+      52,
+      [
+        2,
+        16,
+        9,
+        27
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Try the measured motion that brings the grip closer to the handle",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 29
+      },
+      52,
+      [
+        2,
+        12,
+        9,
+        23
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Try the measured motion that brings the grip closer to the handle",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      52,
+      [
+        2,
+        12,
+        13,
+        19
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure the panel command and approach the matching grip",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      52,
+      [
+        6,
+        12,
+        17,
+        19
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Try the measured motion that brings the grip closer to the handle",
+      7
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      52,
+      [
+        10,
+        12,
+        21,
+        19
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Try the measured motion that brings the grip closer to the handle",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 35
+      },
+      18,
+      [
+        17,
+        12,
+        21,
+        19
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Test the grip at the aligned handle",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      127,
+      [
+        1,
+        10,
+        25,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 29
+      },
+      0,
+      null,
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      126,
+      [
+        10,
+        10,
+        25,
+        21
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 59,
+        "y": 29
+      },
+      0,
+      null,
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 29
+      },
+      0,
+      null,
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      0,
+      null,
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      126,
+      [
+        10,
+        10,
+        25,
+        21
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      126,
+      [
+        6,
+        10,
+        21,
+        21
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 59,
+        "y": 29
+      },
+      1,
+      [
+        2,
+        63,
+        2,
+        63
+      ],
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      126,
+      [
+        2,
+        10,
+        17,
+        21
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 29
+      },
+      0,
+      null,
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      126,
+      [
+        2,
+        10,
+        17,
+        21
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 29
+      },
+      0,
+      null,
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      126,
+      [
+        6,
+        10,
+        21,
+        21
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 59,
+        "y": 29
+      },
+      0,
+      null,
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      126,
+      [
+        6,
+        10,
+        21,
+        21
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      127,
+      [
+        2,
+        10,
+        17,
+        63
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      0,
+      null,
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 59,
+        "y": 29
+      },
+      86,
+      [
+        2,
+        10,
+        13,
+        25
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        14,
+        54,
+        21,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        14,
+        44,
+        29,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 41
+      },
+      17,
+      [
+        4,
+        34,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        30,
+        34,
+        33,
+        35
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        28,
+        34,
+        31,
+        35
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        28,
+        32,
+        29,
+        35
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        28,
+        30,
+        29,
+        33
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        26,
+        30,
+        29,
+        31
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 59,
+        "y": 29
+      },
+      86,
+      [
+        2,
+        14,
+        13,
+        29
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 59,
+        "y": 29
+      },
+      86,
+      [
+        2,
+        18,
+        13,
+        33
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      127,
+      [
+        2,
+        22,
+        17,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      126,
+      [
+        6,
+        22,
+        21,
+        33
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      126,
+      [
+        10,
+        22,
+        25,
+        33
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        24,
+        30,
+        27,
+        31
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        28,
+        25,
+        31
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        26,
+        25,
+        29
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        24,
+        25,
+        27
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        22,
+        25,
+        25
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        6,
+        22,
+        27,
+        63
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        26,
+        20,
+        27,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      126,
+      [
+        10,
+        22,
+        25,
+        33
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      126,
+      [
+        6,
+        22,
+        21,
+        33
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      126,
+      [
+        2,
+        22,
+        17,
+        33
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 29
+      },
+      86,
+      [
+        2,
+        18,
+        13,
+        33
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 29
+      },
+      86,
+      [
+        2,
+        14,
+        13,
+        29
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 29
+      },
+      86,
+      [
+        2,
+        10,
+        13,
+        25
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      127,
+      [
+        2,
+        10,
+        17,
+        63
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      126,
+      [
+        6,
+        10,
+        21,
+        21
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      126,
+      [
+        10,
+        10,
+        25,
+        21
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        24,
+        20,
+        27,
+        21
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        18,
+        25,
+        21
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        16,
+        25,
+        19
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        14,
+        25,
+        17
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        12,
+        25,
+        15
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        8,
+        10,
+        25,
+        63
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        8,
+        25,
+        11
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        6,
+        25,
+        9
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 48
+      },
+      8,
+      [
+        10,
+        6,
+        25,
+        35
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Use the paired transfer from the reached island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      126,
+      [
+        10,
+        10,
+        25,
+        21
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      126,
+      [
+        6,
+        10,
+        21,
+        21
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Place the carried support to make the next island reachable",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      9,
+      [
+        9,
+        54,
+        23,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        16,
+        44,
+        27,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 41
+      },
+      16,
+      [
+        10,
+        34,
+        29,
+        41
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        18,
+        54,
+        25,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      9,
+      [
+        10,
+        44,
+        25,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        20,
+        54,
+        27,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      32,
+      [
+        14,
+        44,
+        29,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      16,
+      [
+        22,
+        54,
+        29,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      33,
+      [
+        11,
+        44,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      24,
+      [
+        14,
+        54,
+        29,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check whether a remote switch opens a route from the current island",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      126,
+      [
+        2,
+        10,
+        17,
+        21
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 59,
+        "y": 29
+      },
+      86,
+      [
+        2,
+        10,
+        13,
+        25
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      0,
+      null,
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      0,
+      null,
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 59,
+        "y": 29
+      },
+      86,
+      [
+        2,
+        14,
+        13,
+        29
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 44,
+        "y": 29
+      },
+      1,
+      [
+        12,
+        63,
+        12,
+        63
+      ],
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 29
+      },
+      0,
+      null,
+      3,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 59,
+        "y": 29
+      },
+      86,
+      [
+        2,
+        18,
+        13,
+        33
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Check the next position of the tool and the attached support",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        32,
+        11,
+        35
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        30,
+        11,
+        33
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        28,
+        11,
+        31
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        26,
+        11,
+        29
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        24,
+        11,
+        27
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        10,
+        22,
+        13,
+        63
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        20,
+        11,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Cross the support placed between two observed islands",
+      10
+    ],
+    [
+      1,
+      null,
+      58,
+      [
+        10,
+        12,
+        58,
+        21
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Reach a marker that may reveal the missing control",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        14,
+        54,
+        21,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        16,
+        54,
+        23,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      9,
+      [
+        14,
+        54,
+        25,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        20,
+        54,
+        27,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      16,
+      [
+        22,
+        54,
+        29,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      24,
+      [
+        14,
+        54,
+        29,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      9,
+      [
+        14,
+        54,
+        21,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        16,
+        54,
+        23,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        18,
+        54,
+        25,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        20,
+        54,
+        27,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      17,
+      [
+        16,
+        54,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      24,
+      [
+        14,
+        54,
+        29,
+        55
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        18,
+        44,
+        25,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        16,
+        44,
+        27,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      9,
+      [
+        14,
+        44,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        14,
+        44,
+        29,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        16,
+        44,
+        27,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        18,
+        44,
+        25,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      33,
+      [
+        14,
+        44,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      32,
+      [
+        14,
+        44,
+        29,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        18,
+        44,
+        25,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        16,
+        44,
+        27,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      9,
+      [
+        14,
+        44,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        14,
+        44,
+        29,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        16,
+        44,
+        27,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        18,
+        44,
+        25,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      33,
+      [
+        14,
+        44,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      32,
+      [
+        14,
+        44,
+        29,
+        45
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 41
+      },
+      16,
+      [
+        10,
+        34,
+        29,
+        41
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 41
+      },
+      16,
+      [
+        10,
+        34,
+        29,
+        41
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 41
+      },
+      17,
+      [
+        10,
+        34,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 41
+      },
+      16,
+      [
+        10,
+        34,
+        29,
+        41
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 14
+      },
+      36,
+      [
+        14,
+        46,
+        29,
+        53
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 14
+      },
+      36,
+      [
+        14,
+        46,
+        29,
+        53
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 14
+      },
+      37,
+      [
+        14,
+        46,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 14
+      },
+      36,
+      [
+        14,
+        46,
+        29,
+        53
+      ],
+      1,
+      4,
+      "P05",
+      "sic_remote_support_route",
+      "Measure successive support phases from a stable footing",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        18,
+        11,
+        21
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        20,
+        11,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        22,
+        11,
+        25
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        24,
+        11,
+        27
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        26,
+        11,
+        29
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        10,
+        28,
+        23,
+        63
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        30,
+        11,
+        33
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        32,
+        11,
+        35
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        34,
+        11,
+        37
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        36,
+        11,
+        39
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        38,
+        11,
+        41
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        40,
+        11,
+        43
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        42,
+        11,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 14
+      },
+      37,
+      [
+        14,
+        46,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        10,
+        44,
+        13,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        12,
+        44,
+        15,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        14,
+        44,
+        17,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        16,
+        44,
+        19,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      4,
+      null,
+      0,
+      null,
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        16,
+        44,
+        19,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        14,
+        44,
+        25,
+        63
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        12,
+        44,
+        15,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        18,
+        44,
+        25,
+        45
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        16,
+        44,
+        27,
+        45
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        14,
+        44,
+        29,
+        45
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      9,
+      [
+        14,
+        44,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        16,
+        44,
+        27,
+        45
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      8,
+      [
+        18,
+        44,
+        25,
+        45
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 22
+      },
+      32,
+      [
+        14,
+        44,
+        29,
+        45
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        12,
+        44,
+        27,
+        63
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        14,
+        44,
+        17,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        16,
+        44,
+        19,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        18,
+        44,
+        21,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        20,
+        44,
+        23,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        44,
+        25,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        24,
+        44,
+        27,
+        45
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        26,
+        44,
+        27,
+        47
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        26,
+        46,
+        28,
+        63
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        26,
+        48,
+        27,
+        51
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        14,
+        54,
+        21,
+        55
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        16,
+        54,
+        23,
+        55
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      8,
+      [
+        18,
+        54,
+        25,
+        55
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 47,
+        "y": 22
+      },
+      9,
+      [
+        20,
+        54,
+        29,
+        63
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        26,
+        50,
+        27,
+        53
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        26,
+        52,
+        27,
+        55
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        24,
+        54,
+        27,
+        55
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        22,
+        54,
+        25,
+        55
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      6,
+      {
+        "x": 52,
+        "y": 14
+      },
+      36,
+      [
+        14,
+        46,
+        29,
+        53
+      ],
+      1,
+      4,
+      "P02",
+      "sic_remote_support_route",
+      "Advance the measured phase from a stable footing",
+      10
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        22,
+        52,
+        30,
+        63
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        20,
+        52,
+        23,
+        53
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        18,
+        52,
+        21,
+        53
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        16,
+        52,
+        19,
+        53
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        14,
+        52,
+        17,
+        53
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        12,
+        52,
+        15,
+        53
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        10,
+        52,
+        13,
+        53
+      ],
+      1,
+      4,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      1,
+      null,
+      1748,
+      [
+        0,
+        0,
+        61,
+        63
+      ],
+      2,
+      5,
+      "P07",
+      "sic_remote_support_route",
+      "Follow the route through the measured support phases",
+      10
+    ],
+    [
+      2,
+      null,
+      1,
+      [
+        0,
+        63,
+        0,
+        63
+      ],
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        28,
+        50,
+        29,
+        53
+      ],
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        26,
+        50,
+        29,
+        51
+      ],
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        26,
+        50,
+        29,
+        51
+      ],
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        28,
+        48,
+        29,
+        51
+      ],
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      1,
+      null,
+      0,
+      null,
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        26,
+        48,
+        29,
+        49
+      ],
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        24,
+        48,
+        27,
+        49
+      ],
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        24,
+        48,
+        25,
+        51
+      ],
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        24,
+        50,
+        27,
+        51
+      ],
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        26,
+        48,
+        27,
+        51
+      ],
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        24,
+        48,
+        27,
+        49
+      ],
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        24,
+        48,
+        25,
+        51
+      ],
+      1,
+      5,
+      "reuse_observed_cursor",
+      "sic_cursor_role_memory",
+      "Move the cursor using its witnessed role and compatible landing",
+      3
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        24,
+        50,
+        25,
+        53
+      ],
+      1,
+      5,
+      "reuse_observed_cursor",
+      "sic_cursor_role_memory",
+      "Move the cursor using its witnessed role and compatible landing",
+      3
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        50,
+        25,
+        53
+      ],
+      1,
+      5,
+      "compare_access_to_slot",
+      "sic_cavity_access",
+      "Compare an untried direction while the purpose of the slot is still unknown",
+      1
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        24,
+        50,
+        25,
+        53
+      ],
+      1,
+      5,
+      "compare_access_to_slot",
+      "sic_cavity_access",
+      "Compare an untried direction while the purpose of the slot is still unknown",
+      2
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        1,
+        52,
+        25,
+        63
+      ],
+      1,
+      5,
+      "compare_access_to_slot",
+      "sic_cavity_access",
+      "Compare an untried direction while the purpose of the slot is still unknown",
+      2
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        52,
+        25,
+        53
+      ],
+      1,
+      5,
+      "compare_access_to_slot",
+      "sic_cavity_access",
+      "Compare an untried direction while the purpose of the slot is still unknown",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 25
+      },
+      120,
+      [
+        0,
+        4,
+        35,
+        59
+      ],
+      1,
+      5,
+      "test_composition",
+      "sic_test_observed_compositions",
+      "Test an underexplored continuation of the observed action sequence",
+      4
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        50,
+        25,
+        53
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      4
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        24,
+        48,
+        25,
+        51
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      4
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        22,
+        48,
+        25,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      4
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        20,
+        48,
+        23,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      4
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        18,
+        48,
+        21,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 25
+      },
+      120,
+      [
+        0,
+        4,
+        35,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the same panel control while the moving piece covers the matching marker",
+      3
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        32,
+        50,
+        33,
+        53
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        32,
+        48,
+        33,
+        51
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      4,
+      null,
+      38,
+      [
+        32,
+        17,
+        55,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 18
+      },
+      0,
+      null,
+      6,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      4
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        34,
+        48,
+        35,
+        51
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      6
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        34,
+        50,
+        35,
+        53
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      6
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        2,
+        52,
+        35,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 25
+      },
+      120,
+      [
+        0,
+        4,
+        35,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the same panel control while the moving piece covers the matching marker",
+      4
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        18,
+        48,
+        21,
+        49
+      ],
+      1,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Retest a measured direction on the changed board",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 4
+      },
+      0,
+      null,
+      1,
+      5,
+      "selectMarkedCursor",
+      "sic_test_prepared_effects",
+      "Test whether clicking a matching piece transfers the distinctive cursor mark",
+      2
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        20,
+        48,
+        23,
+        49
+      ],
+      1,
+      5,
+      "verifyMarkedCursor",
+      "sic_test_prepared_effects",
+      "Measure whether the newly selected piece moves while the previous piece stays in place",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 8
+      },
+      36,
+      [
+        6,
+        54,
+        21,
+        59
+      ],
+      1,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test a distinct control on the visible panel",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 8
+      },
+      32,
+      [
+        6,
+        54,
+        21,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the terrain control from a newly observed configuration",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 8
+      },
+      40,
+      [
+        6,
+        54,
+        21,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the terrain control from a newly observed configuration",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 8
+      },
+      28,
+      [
+        6,
+        54,
+        21,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the terrain control from a newly observed configuration",
+      2
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        22,
+        48,
+        23,
+        51
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        22,
+        50,
+        23,
+        53
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        3,
+        52,
+        23,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        18,
+        52,
+        21,
+        53
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        18,
+        52,
+        19,
+        55
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        18,
+        54,
+        19,
+        57
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 8
+      },
+      44,
+      [
+        6,
+        54,
+        21,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the terrain control from a newly observed configuration",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 8
+      },
+      52,
+      [
+        6,
+        54,
+        21,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the terrain control from a newly observed configuration",
+      2
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        16,
+        56,
+        19,
+        57
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        16,
+        56,
+        17,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        14,
+        58,
+        17,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        12,
+        58,
+        15,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        12,
+        56,
+        13,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        10,
+        56,
+        13,
+        57
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        54,
+        11,
+        57
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        52,
+        11,
+        55
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        4,
+        50,
+        11,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        48,
+        11,
+        51
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        46,
+        11,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        44,
+        11,
+        47
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        42,
+        11,
+        45
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        40,
+        11,
+        43
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        38,
+        11,
+        41
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        36,
+        11,
+        39
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        34,
+        11,
+        37
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        10,
+        32,
+        11,
+        35
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        8,
+        32,
+        11,
+        33
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        8,
+        32,
+        9,
+        35
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        8,
+        34,
+        11,
+        35
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        10,
+        34,
+        13,
+        35
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      6
+    ],
+    [
+      4,
+      null,
+      0,
+      null,
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        12,
+        32,
+        13,
+        35
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      1,
+      [
+        5,
+        63,
+        5,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        10,
+        32,
+        13,
+        33
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        8,
+        32,
+        11,
+        33
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        8,
+        30,
+        9,
+        33
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        8,
+        28,
+        9,
+        31
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        8,
+        26,
+        9,
+        29
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        8,
+        24,
+        9,
+        27
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        8,
+        22,
+        9,
+        25
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        8,
+        20,
+        9,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        6,
+        18,
+        52,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      7
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 46
+      },
+      4,
+      [
+        18,
+        48,
+        19,
+        49
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 46
+      },
+      4,
+      [
+        18,
+        48,
+        19,
+        49
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 48
+      },
+      4,
+      [
+        18,
+        48,
+        19,
+        49
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 48
+      },
+      5,
+      [
+        6,
+        48,
+        19,
+        63
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      3
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        8,
+        18,
+        11,
+        19
+      ],
+      1,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Retest a measured direction on the changed board",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 46
+      },
+      4,
+      [
+        18,
+        48,
+        19,
+        49
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a selector that gave the source marker the same pattern as a new destination",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 46
+      },
+      4,
+      [
+        18,
+        48,
+        19,
+        49
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a selector that gave the source marker the same pattern as a new destination",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 48
+      },
+      4,
+      [
+        18,
+        48,
+        19,
+        49
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a selector that gave the source marker the same pattern as a new destination",
+      3
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        18,
+        11,
+        21
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        20,
+        11,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        22,
+        11,
+        25
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        24,
+        11,
+        27
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        26,
+        11,
+        29
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        28,
+        11,
+        31
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        30,
+        11,
+        33
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        7,
+        32,
+        11,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        34,
+        11,
+        37
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        36,
+        11,
+        39
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        38,
+        11,
+        41
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        40,
+        11,
+        43
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        42,
+        11,
+        45
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        44,
+        11,
+        47
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        46,
+        11,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        48,
+        11,
+        51
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      14
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        50,
+        11,
+        53
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      12
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        10,
+        52,
+        11,
+        55
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      12
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 8
+      },
+      36,
+      [
+        6,
+        54,
+        21,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Advance the measured terrain phase to open the next section of the route",
+      10
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        10,
+        54,
+        13,
+        55
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 8
+      },
+      32,
+      [
+        6,
+        54,
+        21,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Advance the measured terrain phase to open the next section of the route",
+      9
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        8,
+        54,
+        15,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 8
+      },
+      40,
+      [
+        6,
+        54,
+        21,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Advance the measured terrain phase to open the next section of the route",
+      8
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        14,
+        54,
+        17,
+        55
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      7
+    ],
+    [
+      6,
+      {
+        "x": 56,
+        "y": 8
+      },
+      28,
+      [
+        6,
+        54,
+        21,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Advance the measured terrain phase to open the next section of the route",
+      7
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        16,
+        54,
+        19,
+        55
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        18,
+        52,
+        19,
+        55
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        18,
+        50,
+        19,
+        53
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      6
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        18,
+        48,
+        19,
+        51
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 25
+      },
+      120,
+      [
+        0,
+        4,
+        35,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the same panel control while the moving piece covers the matching marker",
+      4
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      40,
+      [
+        22,
+        26,
+        29,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 18
+      },
+      0,
+      null,
+      6,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Retest the command after the animated piece changes",
+      4
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      1,
+      [
+        9,
+        63,
+        9,
+        63
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      4
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        34,
+        39,
+        52,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 40
+      },
+      40,
+      [
+        22,
+        26,
+        29,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 18
+      },
+      0,
+      null,
+      6,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Retest the command after the animated piece changes",
+      4
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        34,
+        39,
+        52,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 40
+      },
+      0,
+      null,
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      4
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        32,
+        35,
+        48,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 36
+      },
+      40,
+      [
+        18,
+        30,
+        29,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 18
+      },
+      0,
+      null,
+      6,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Retest the command after the animated piece changes",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 36
+      },
+      40,
+      [
+        14,
+        30,
+        25,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Use the measured movement that brings the tool closer to the support",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 18
+      },
+      0,
+      null,
+      6,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Retest the command after the animated piece changes",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 36
+      },
+      38,
+      [
+        10,
+        30,
+        21,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Use the measured movement that brings the tool closer to the support",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 18
+      },
+      0,
+      null,
+      6,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Retest the command after the animated piece changes",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 36
+      },
+      38,
+      [
+        6,
+        30,
+        17,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Use the measured movement that brings the tool closer to the support",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 18
+      },
+      49,
+      [
+        6,
+        30,
+        13,
+        63
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Retest the command after the animated piece changes",
+      4
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        32,
+        35,
+        48,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 36
+      },
+      0,
+      null,
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      4
+    ],
+    [
+      4,
+      null,
+      22,
+      [
+        34,
+        35,
+        56,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 36
+      },
+      88,
+      [
+        0,
+        30,
+        23,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      4
+    ],
+    [
+      3,
+      null,
+      22,
+      [
+        34,
+        35,
+        56,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      0,
+      null,
+      3,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a measured tool command from this position of the attached support",
+      5
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        34,
+        39,
+        52,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 40
+      },
+      0,
+      null,
+      3,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a measured tool command from this position of the attached support",
+      5
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        34,
+        39,
+        52,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      9
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        32,
+        35,
+        48,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 36
+      },
+      88,
+      [
+        0,
+        30,
+        23,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a measured tool command from this position of the attached support",
+      5
+    ],
+    [
+      4,
+      null,
+      24,
+      [
+        11,
+        35,
+        48,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      0,
+      null,
+      3,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a measured tool command from this position of the attached support",
+      5
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        34,
+        39,
+        52,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 40
+      },
+      0,
+      null,
+      3,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a measured tool command from this position of the attached support",
+      5
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        34,
+        39,
+        52,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      9
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        32,
+        35,
+        48,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 36
+      },
+      0,
+      null,
+      3,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a measured tool command from this position of the attached support",
+      5
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        32,
+        35,
+        48,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      9
+    ],
+    [
+      4,
+      null,
+      22,
+      [
+        34,
+        35,
+        56,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 36
+      },
+      88,
+      [
+        0,
+        30,
+        23,
+        37
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Return to an observed position of the attached support to test another move",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 36
+      },
+      88,
+      [
+        4,
+        30,
+        27,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a measured tool command from this position of the attached support",
+      4
+    ],
+    [
+      3,
+      null,
+      22,
+      [
+        34,
+        35,
+        56,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      1,
+      null,
+      24,
+      [
+        12,
+        31,
+        52,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      0,
+      null,
+      3,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a measured tool command from this position of the attached support",
+      5
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        34,
+        39,
+        52,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 40
+      },
+      0,
+      null,
+      3,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a measured tool command from this position of the attached support",
+      5
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        34,
+        39,
+        52,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      9
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        32,
+        35,
+        48,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      8
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 36
+      },
+      88,
+      [
+        4,
+        30,
+        27,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a measured tool command from this position of the attached support",
+      5
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        32,
+        35,
+        48,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      9
+    ],
+    [
+      4,
+      null,
+      22,
+      [
+        34,
+        35,
+        56,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing that activates a command for the attached support",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 36
+      },
+      88,
+      [
+        4,
+        30,
+        27,
+        37
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Return to an observed position of the attached support to test another move",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 36
+      },
+      88,
+      [
+        8,
+        30,
+        31,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a measured tool command from this position of the attached support",
+      4
+    ],
+    [
+      3,
+      null,
+      22,
+      [
+        34,
+        35,
+        56,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing for the next move toward the projected bridge placement",
+      9
+    ],
+    [
+      1,
+      null,
+      24,
+      [
+        13,
+        31,
+        52,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing for the next move toward the projected bridge placement",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      168,
+      [
+        12,
+        26,
+        31,
+        37
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Check the next tool move toward the placement that opens access from the matched landing",
+      6
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing for the next move toward the projected bridge placement",
+      10
+    ],
+    [
+      4,
+      null,
+      22,
+      [
+        34,
+        35,
+        56,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing for the next move toward the projected bridge placement",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 36
+      },
+      88,
+      [
+        12,
+        26,
+        35,
+        33
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Check the next tool move toward the placement that opens access from the matched landing",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 36
+      },
+      88,
+      [
+        16,
+        26,
+        39,
+        33
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Check the next tool move toward the placement that opens access from the matched landing",
+      5
+    ],
+    [
+      3,
+      null,
+      22,
+      [
+        34,
+        35,
+        56,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing for the next move toward the projected bridge placement",
+      9
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing for the next move toward the projected bridge placement",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      168,
+      [
+        20,
+        22,
+        39,
+        33
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Check the next tool move toward the placement that opens access from the matched landing",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      168,
+      [
+        20,
+        18,
+        39,
+        29
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Check the next tool move toward the placement that opens access from the matched landing",
+      5
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing for the next move toward the projected bridge placement",
+      10
+    ],
+    [
+      3,
+      null,
+      24,
+      [
+        14,
+        35,
+        48,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing for the next move toward the projected bridge placement",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 36
+      },
+      88,
+      [
+        16,
+        18,
+        39,
+        25
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Check the next tool move toward the placement that opens access from the matched landing",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 36
+      },
+      88,
+      [
+        12,
+        18,
+        35,
+        25
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Check the next tool move toward the placement that opens access from the matched landing",
+      5
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        32,
+        35,
+        48,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing for the next move toward the projected bridge placement",
+      9
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Reach the footing for the next move toward the projected bridge placement",
+      9
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      168,
+      [
+        12,
+        14,
+        31,
+        25
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Check the next tool move toward the placement that opens access from the matched landing",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      168,
+      [
+        12,
+        10,
+        31,
+        21
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Check the next tool move toward the placement that opens access from the matched landing",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      168,
+      [
+        12,
+        6,
+        31,
+        17
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Check the next tool move toward the placement that opens access from the matched landing",
+      5
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        34,
+        31,
+        52,
+        59
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      7
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 25
+      },
+      120,
+      [
+        4,
+        0,
+        35,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the same panel control while the moving piece covers the matching marker",
+      6
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        15,
+        48,
+        19,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Step onto measured ground to uncover the source pattern before selecting a new destination",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 48
+      },
+      4,
+      [
+        18,
+        48,
+        19,
+        49
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a selector that gave the source marker the same pattern as a new destination",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 46
+      },
+      4,
+      [
+        18,
+        48,
+        19,
+        49
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a selector that gave the source marker the same pattern as a new destination",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 46
+      },
+      4,
+      [
+        18,
+        48,
+        19,
+        49
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test a selector that gave the source marker the same pattern as a new destination",
+      5
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        18,
+        48,
+        19,
+        51
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Follow the measured terrain to test a panel control from a matching marker",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 51,
+        "y": 25
+      },
+      120,
+      [
+        4,
+        0,
+        35,
+        59
+      ],
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the same panel control while the moving piece covers the matching marker",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 54,
+        "y": 36
+      },
+      0,
+      null,
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 32
+      },
+      0,
+      null,
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 50,
+        "y": 40
+      },
+      0,
+      null,
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 46,
+        "y": 36
+      },
+      0,
+      null,
+      1,
+      5,
+      "P05",
+      "sic_public_input_exploration",
+      "Test the panel command that appeared after contact",
+      3
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        4,
+        4,
+        5,
+        7
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        4,
+        6,
+        5,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        4,
+        8,
+        16,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        6,
+        8,
+        9,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        8,
+        8,
+        11,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        10,
+        8,
+        13,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        12,
+        8,
+        15,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        14,
+        8,
+        17,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      6,
+      [
+        16,
+        8,
+        18,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      2,
+      null,
+      4,
+      [
+        18,
+        8,
+        18,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      4,
+      null,
+      6,
+      [
+        18,
+        10,
+        21,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        20,
+        8,
+        21,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      1,
+      null,
+      6,
+      [
+        20,
+        6,
+        21,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      4,
+      null,
+      4,
+      [
+        20,
+        6,
+        23,
+        6
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      6,
+      [
+        22,
+        6,
+        23,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        22,
+        8,
+        23,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      6,
+      [
+        22,
+        10,
+        23,
+        13
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      0,
+      null,
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      3,
+      null,
+      5,
+      [
+        17,
+        13,
+        23,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      3
+    ],
+    [
+      2,
+      null,
+      0,
+      null,
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      1,
+      null,
+      6,
+      [
+        20,
+        10,
+        21,
+        13
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      6
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        20,
+        10,
+        23,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      6
+    ],
+    [
+      4,
+      null,
+      6,
+      [
+        22,
+        10,
+        25,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      6
+    ],
+    [
+      1,
+      null,
+      4,
+      [
+        25,
+        8,
+        25,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      4,
+      null,
+      6,
+      [
+        25,
+        8,
+        27,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        26,
+        8,
+        29,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        28,
+        8,
+        31,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        30,
+        8,
+        33,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        32,
+        8,
+        35,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        34,
+        8,
+        37,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        36,
+        8,
+        39,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      4,
+      null,
+      0,
+      null,
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      5
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        38,
+        6,
+        39,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        38,
+        4,
+        39,
+        7
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      4,
+      null,
+      1,
+      [
+        18,
+        63,
+        18,
+        63
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        38,
+        4,
+        39,
+        7
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        38,
+        6,
+        39,
+        9
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        38,
+        8,
+        39,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        38,
+        10,
+        41,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      0,
+      null,
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        40,
+        10,
+        43,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      0,
+      null,
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        42,
+        10,
+        45,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      0,
+      null,
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        44,
+        10,
+        47,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      2,
+      null,
+      0,
+      null,
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        46,
+        8,
+        47,
+        11
+      ],
+      1,
+      5,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      3
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        46,
+        6,
+        47,
+        9
+      ],
+      1,
+      6,
+      "P07",
+      "sic_public_input_exploration",
+      "Explore the new landing and test contact with an object at the edge of the known floor",
+      4
+    ]
+  ],
+  "decisions": {
+    "test_supported_translation": 1,
+    "test_remote_support_control": 8,
+    "follow_supported_route": 96,
+    "change_support_to_continue": 6,
+    "P05": 168,
+    "P07": 282,
+    "P02": 45,
+    "witnessedPreview": 12,
+    "reuse_observed_cursor": 2,
+    "compare_access_to_slot": 4,
+    "test_composition": 1,
+    "compare_public_input": 3,
+    "selectMarkedCursor": 1,
+    "verifyMarkedCursor": 1
+  },
+  "usage": {
+    "sic_remote_support_route": 372,
+    "sic_test_prepared_effects": 14,
+    "sic_cursor_role_memory": 2,
+    "sic_cavity_access": 4,
+    "sic_test_observed_compositions": 1,
+    "sic_public_input_exploration": 237
+  },
+  "actions": 630,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 630,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 6812,
+      "budget": {
+        "actions": 27,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 22,
+      "ms": 7313,
+      "gameMs": 148,
+      "costs": {
+        "init": {
+          "ms": 928,
+          "count": 1
+        },
+        "advance": {
+          "ms": 3813,
+          "count": 22
+        },
+        "resume": {
+          "ms": 2067,
+          "count": 14
+        }
+      },
+      "graph": "11b9b789d8dce9fda5555ae9ab7aebc8ea6d459dd2a820c90bc5f037f01ce719",
+      "deltas": 3794,
+      "acquiredRecords": 22,
+      "nodes": 600,
+      "traceEvents": 109,
+      "prefixHash": "b1b5c16f11a012560f0638c481b4b7d346e4fa119ef5fb943357f3185d5e0c8e",
+      "scoredMs": 7201,
+      "settlementMs": 112
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 14173,
+      "budget": {
+        "actions": 53,
+        "activeTimeMs": 34000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 44,
+      "ms": 15523,
+      "gameMs": 284,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 9717,
+          "count": 44
+        },
+        "resume": {
+          "ms": 4512,
+          "count": 22
+        }
+      },
+      "graph": "a1626f33630d4e6197bb4512cfdeaf393efaf02e96bf3610ae4cae918a1b7d0b",
+      "deltas": 8869,
+      "acquiredRecords": 66,
+      "nodes": 984,
+      "traceEvents": 128,
+      "prefixHash": "8773b34b1edba0ca44544949307c9a563b9d9af493488a916c795912a161b910",
+      "scoredMs": 15361,
+      "settlementMs": 162
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 11948,
+      "budget": {
+        "actions": 54,
+        "activeTimeMs": 27000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 45,
+      "ms": 13158,
+      "gameMs": 286,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 9799,
+          "count": 45
+        },
+        "resume": {
+          "ms": 2190,
+          "count": 23
+        }
+      },
+      "graph": "dde68515b9dceb8b0f081542236f905a0eb2e0830b5b55cb900d68b2202394a2",
+      "deltas": 14123,
+      "acquiredRecords": 111,
+      "nodes": 1331,
+      "traceEvents": 128,
+      "prefixHash": "0750b95ce856e9bedf3cc4ec9662c081823559bdc232b23788eefe5bf677c11f",
+      "scoredMs": 13004,
+      "settlementMs": 155
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 30923,
+      "budget": {
+        "actions": 92,
+        "activeTimeMs": 64000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 76,
+      "ms": 33520,
+      "gameMs": 492,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 21919,
+          "count": 76
+        },
+        "resume": {
+          "ms": 9350,
+          "count": 76
+        }
+      },
+      "graph": "e77129ba8ab00a63020b93eda737f1f12b757248e10135efbb67d5c578aaa3b2",
+      "deltas": 31434,
+      "acquiredRecords": 187,
+      "nodes": 2421,
+      "traceEvents": 128,
+      "prefixHash": "87e1c51418d91b86058950faeac3bbb2dd173f92191a3def59b435a0d2d72cbe",
+      "scoredMs": 33266,
+      "settlementMs": 254
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 132643,
+      "budget": {
+        "actions": 215,
+        "activeTimeMs": 228000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 185,
+      "ms": 139345,
+      "gameMs": 1298,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 82301,
+          "count": 185
+        },
+        "resume": {
+          "ms": 51252,
+          "count": 185
+        }
+      },
+      "graph": "38bb7b13cb99b16089958a5fea1b21efda1a9fc2cc331c5d1be789f87c8306fb",
+      "deltas": 74206,
+      "acquiredRecords": 372,
+      "nodes": 5662,
+      "traceEvents": 128,
+      "prefixHash": "58c84f6d809d7558184d9a844e5a1058874644183e7f7bf25e5861ea07918509",
+      "scoredMs": 138873,
+      "settlementMs": 472
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 217231,
+      "budget": {
+        "actions": 271,
+        "activeTimeMs": 455000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=6; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 258,
+      "ms": 225162,
+      "gameMs": 1992,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 138555,
+          "count": 258
+        },
+        "resume": {
+          "ms": 79376,
+          "count": 178
+        }
+      },
+      "graph": "8f87da257b79103944bfcefdbd7959b2dbd2d5a86d9f81607db7664c285f4ed1",
+      "deltas": 116398,
+      "acquiredRecords": 630,
+      "nodes": 9844,
+      "traceEvents": 128,
+      "prefixHash": "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36",
+      "scoredMs": 224554,
+      "settlementMs": 608
+    }
+  ],
+  "trace": "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

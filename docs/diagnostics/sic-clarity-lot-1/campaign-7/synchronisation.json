@@ -1,0 +1,66 @@
+{
+  "codex/sic-clarity-integration-109": {
+    "initial": "68e774ac756073ea03e71441072f0e1adb42fbdd",
+    "sha": "68e774ac756073ea03e71441072f0e1adb42fbdd"
+  },
+  "codex/sic-clarity-lot-1": {
+    "initial": "ea038ddb3afe5091b0d0664ef0846531ae43621d",
+    "sha": "cec1792195f622c9bc487257ce1fea7fcce19189",
+    "synchronization": {
+      "base": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+      "mergeBase": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+      "ahead_by": 91,
+      "behind_by": 0,
+      "status": "already up to date",
+      "afterRun": 48705036947
+    }
+  },
+  "main": {
+    "initial": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "sha": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "ahead": 0,
+    "behind": 0
+  },
+  "codex/sic-clarity-lot-3": {
+    "initial": "cf37819925ff9ca70d556478428da758370b054c",
+    "sha": "9b6060268b9ea117e32245c7700f1fded4ff5bb7",
+    "ahead": 1,
+    "behind": 0,
+    "title": "SIC lot 3 — clore la série 21, 175 niveaux de continuité inchangés et 221 décisions vérifiées dans Chromium",
+    "files": 4,
+    "common": []
+  },
+  "codex/sic-clarity-lot-2": {
+    "initial": "2646d1ddf19afaf60765cdd6d0dfd2726b4cf54c",
+    "sha": "adb559af3c176092e2fef0861d8f1d1a743052b0",
+    "ahead": 6,
+    "behind": 0,
+    "title": "SIC lot 2 C8 · Regenerate the review index after rebinding the two rendering sources",
+    "files": 50,
+    "common": [
+      "scripts/build-sic-exact-field-reviews.mjs",
+      "scripts/sic-choice-rationale-reviewed.json",
+      "src/sic/exact-field-reviews.json"
+    ]
+  },
+  "codex/sic-clarity-lot-5": {
+    "initial": "e26cfb963e4600cddd0448274022edd798cb7bbf",
+    "sha": "caccb07d4505498138c8dd7233cc2585c4f9e871",
+    "ahead": 3,
+    "behind": 0,
+    "title": "Close lot 5 campaign 5 with 116 new admissions, 17 revisions and 2192 reconstructed signatures",
+    "files": 15,
+    "common": [
+      "src/sic/exact-field-reviews.json"
+    ]
+  },
+  "codex/sic-clarity-lot-4": {
+    "initial": "69478c025f7807fc963c1c806ea59395c6b9a4bd",
+    "sha": "2b2eca5ebac33b916c6d16c8ebcc682958beeebe",
+    "ahead": 6,
+    "behind": 0,
+    "title": "SIC 4.7 · Conserver 9 634 positions, certifier 128 ajouts et expliquer les 470 pertes d’affichage",
+    "files": 96,
+    "common": []
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "proposedButRetained": [
+    {
+      "game": "KLOT",
+      "action": 17,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "REGN",
+      "action": 30,
+      "field": "result",
+      "reason": "La couleur et la perte du suivi sont déjà localisées. La reformulation n’apporte ni comparaison supplémentaire ni repère plus clair."
+    },
+    {
+      "game": "REGN",
+      "action": 35,
+      "field": "result",
+      "reason": "La couleur et la perte du suivi sont déjà localisées. La reformulation n’apporte ni comparaison supplémentaire ni repère plus clair."
+    },
+    {
+      "game": "REGN",
+      "action": 46,
+      "field": "result",
+      "reason": "La couleur et la perte du suivi sont déjà localisées. La reformulation n’apporte ni comparaison supplémentaire ni repère plus clair."
+    },
+    {
+      "game": "REGN",
+      "action": 49,
+      "field": "result",
+      "reason": "La couleur et la perte du suivi sont déjà localisées. La reformulation n’apporte ni comparaison supplémentaire ni repère plus clair."
+    },
+    {
+      "game": "REGN",
+      "action": 73,
+      "field": "result",
+      "reason": "La couleur et la perte du suivi sont déjà localisées. La reformulation n’apporte ni comparaison supplémentaire ni repère plus clair."
+    },
+    {
+      "game": "EVAS",
+      "action": 20,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "EVAS",
+      "action": 36,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "EVAS",
+      "action": 63,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "EVAS",
+      "action": 86,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "FITE",
+      "action": 19,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 20,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 21,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 22,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 23,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 24,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 25,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 26,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 27,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 28,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 29,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 30,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 31,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "FITE",
+      "action": 32,
+      "field": "expectation",
+      "reason": "Les deux axes ont déjà été donnés pour cette direction. Répéter toutes les coordonnées à chaque essai alourdirait la lecture."
+    },
+    {
+      "game": "HOLE",
+      "action": 67,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "HOLE",
+      "action": 69,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "HOLE",
+      "action": 70,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "HOLE",
+      "action": 71,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "HOLE",
+      "action": 72,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "HOLE",
+      "action": 74,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "HOLE",
+      "action": 75,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "HOLE",
+      "action": 76,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "HOLE",
+      "action": 78,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "KEYD",
+      "action": 8,
+      "field": "result",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "KEYD",
+      "action": 66,
+      "field": "reason",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 44,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 57,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 61,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 65,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 72,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 74,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 78,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 80,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 84,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 86,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 91,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 93,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 95,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 97,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 99,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 114,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SB26",
+      "action": 122,
+      "field": "expectation",
+      "reason": "La formulation signée reste liée à la preuve ordinaire. La variante ferait diverger les deux lectures."
+    },
+    {
+      "game": "SP80",
+      "action": 95,
+      "field": "reason",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "SP80",
+      "action": 96,
+      "field": "reason",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "SP80",
+      "action": 97,
+      "field": "reason",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "SP80",
+      "action": 98,
+      "field": "reason",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 178,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 179,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 180,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 181,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 182,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 183,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 184,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 185,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 186,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 187,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 188,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 189,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 192,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 194,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 195,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 198,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 199,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 200,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 201,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 202,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    },
+    {
+      "game": "TU93",
+      "action": 205,
+      "field": "expectation",
+      "reason": "La formulation C7 est déjà reproductible avec empreinte exacte. Préserver cette concordance non admise."
+    }
+  ],
+  "orangeByCriterion": {},
+  "totals": {
+    "preserved": 11661,
+    "unchanged": 11481,
+    "reworded": 180,
+    "added": 0,
+    "keptWhite": 77,
+    "rejected": 0,
+    "noProposal": 0,
+    "previouslyRefusedNowAccepted": 0
+  }
+}

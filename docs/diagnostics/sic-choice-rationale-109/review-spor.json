@@ -19,11 +19,11 @@
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "4d221b39a8ef123d0fcce3113e8990287c5c5dbe73b7ef3369c73b4b93767a41"
+      "sha256": "5136b5f24f56d0fcd083c9ee87b75c49f7777c836da610c572ee1848e5600c62"
     },
     {
       "path": "src/sic/resolution-reasoning.ts",
-      "sha256": "aab6563ab7634799735bfabb23debb94a41e9cc1a7124a1c2a81a342b6dc1a60"
+      "sha256": "dcd1a6894d12972c22b52f1df8d402a94944ba405fc93abecd64a7b3d4ffcf1c"
     },
     {
       "path": "src/sic/resolution-language-en.ts",
@@ -43,11 +43,11 @@
     },
     {
       "path": "src/sic/choice-input-rationale.ts",
-      "sha256": "cf670c5be2588a3cb0752d6b2be1bde1fd2fce663b8381175151d357bef2f9e7"
+      "sha256": "b6494dfe32da095dd6c48ade11e10b46cd83602713b47beb24d770b95aad4450"
     },
     {
       "path": "src/sic/choice-prepared-rationale.ts",
-      "sha256": "2f6865cedfd1f5c2fbe656b46bd87bbb344d539cb050594b4356c72939124c77"
+      "sha256": "78c0d16b1d07d6a33871b44fccdc55203878be7e2837784d45e99c354085c284"
     },
     {
       "path": "src/sic/configuration-trial-explanation.ts",

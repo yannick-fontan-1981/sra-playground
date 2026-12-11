@@ -1,0 +1,412 @@
+{
+  "totals": {
+    "fields": 11661,
+    "unchanged": 11453,
+    "revised": 208,
+    "reason": 130,
+    "expectation": 38,
+    "result": 40,
+    "shorter": 178,
+    "equal": 0,
+    "longer": 30,
+    "wordsBefore": 9302,
+    "wordsAfter": 7322
+  },
+  "games": [
+    {
+      "game": "CD82",
+      "fields": 333,
+      "unchanged": 329,
+      "revised": 4,
+      "reason": 0,
+      "expectation": 0,
+      "result": 4,
+      "shorter": 0,
+      "equal": 0,
+      "longer": 4,
+      "wordsBefore": 132,
+      "wordsAfter": 168,
+      "displaySha256": [
+        "f214fd5ce67a86e9802199731734eb4d78de85b3cc8f95d3796c3c252cca33e1",
+        "6642eb0efb5049b9405452bbd87670a223a06c842eeea7f0db1b765bb50bcd8d"
+      ]
+    },
+    {
+      "game": "DC22",
+      "fields": 1890,
+      "unchanged": 1886,
+      "revised": 4,
+      "reason": 3,
+      "expectation": 0,
+      "result": 1,
+      "shorter": 1,
+      "equal": 0,
+      "longer": 3,
+      "wordsBefore": 123,
+      "wordsAfter": 137,
+      "displaySha256": [
+        "ea146cc47b706681bd0262d3aa810500f789db1f03c951547c6f0b4fbe6f25ab",
+        "c8c6e6fcc52ff639cb5c889b0ec759ce836467701a77c4d81d0b0570c2bc6431"
+      ]
+    },
+    {
+      "game": "ETAG",
+      "fields": 822,
+      "unchanged": 822,
+      "revised": 0,
+      "reason": 0,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 0,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 0,
+      "wordsAfter": 0,
+      "displaySha256": [
+        "c5a8a154e8acabe11f0bfff35309f0efa659278698ba496c89f8080bb182aaaa",
+        "c5a8a154e8acabe11f0bfff35309f0efa659278698ba496c89f8080bb182aaaa"
+      ]
+    },
+    {
+      "game": "EVAS",
+      "fields": 258,
+      "unchanged": 258,
+      "revised": 0,
+      "reason": 0,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 0,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 0,
+      "wordsAfter": 0,
+      "displaySha256": [
+        "e4cdfba142c39852199cffef95541a8ffc549d93b50aa783ee71640f74b40a96",
+        "e4cdfba142c39852199cffef95541a8ffc549d93b50aa783ee71640f74b40a96"
+      ]
+    },
+    {
+      "game": "FITE",
+      "fields": 192,
+      "unchanged": 154,
+      "revised": 38,
+      "reason": 19,
+      "expectation": 19,
+      "result": 0,
+      "shorter": 38,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 1449,
+      "wordsAfter": 1003,
+      "displaySha256": [
+        "75e0193d7650097577310b3b4f3cbeb6f692d3d416689c51dde2eb394f767325",
+        "d0b57d5d3ca38bf7a539d8b600dc7df42388a4b291d6f61602836459738e937c"
+      ]
+    },
+    {
+      "game": "FUIT",
+      "fields": 570,
+      "unchanged": 570,
+      "revised": 0,
+      "reason": 0,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 0,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 0,
+      "wordsAfter": 0,
+      "displaySha256": [
+        "cacd0c3a1974a44c558664a403a804a1cd57d81c0d7742c382d032a66a8fcf4c",
+        "cacd0c3a1974a44c558664a403a804a1cd57d81c0d7742c382d032a66a8fcf4c"
+      ]
+    },
+    {
+      "game": "G50T",
+      "fields": 903,
+      "unchanged": 900,
+      "revised": 3,
+      "reason": 3,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 3,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 197,
+      "wordsAfter": 164,
+      "displaySha256": [
+        "f4460d5a0f101650de76dd49be6e3cea3083a48637882f8057bb0f75d72f5335",
+        "c6e1c5b848a76497439b345ed234c885cc00889896040ea04d373e2131a89f74"
+      ]
+    },
+    {
+      "game": "GIGO",
+      "fields": 210,
+      "unchanged": 194,
+      "revised": 16,
+      "reason": 8,
+      "expectation": 8,
+      "result": 0,
+      "shorter": 16,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 777,
+      "wordsAfter": 550,
+      "displaySha256": [
+        "bf21dcfa71c76084911c2299a6cf0357a1ea1f70460cc2dc2cee2ea15083b304",
+        "cc8d74805d551f8a75513ee1ac7608d8e361e77ebaa94712e05513628107eb1e"
+      ]
+    },
+    {
+      "game": "GORI",
+      "fields": 138,
+      "unchanged": 128,
+      "revised": 10,
+      "reason": 10,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 10,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 561,
+      "wordsAfter": 323,
+      "displaySha256": [
+        "eae5e32e12216891713b4ebb5d4bef4bc74ca289097f2479fc2c055b64f7002b",
+        "52991e77cbd2f34b582b4bbeb2ba69a15a2af5085edf575e5d5bf79b3b32def3"
+      ]
+    },
+    {
+      "game": "HOLE",
+      "fields": 234,
+      "unchanged": 231,
+      "revised": 3,
+      "reason": 1,
+      "expectation": 1,
+      "result": 1,
+      "shorter": 2,
+      "equal": 0,
+      "longer": 1,
+      "wordsBefore": 100,
+      "wordsAfter": 93,
+      "displaySha256": [
+        "bcd6fe0cc93fb21705a23fb6e27857a6263796a005f0ff82883fdbca45ade6a2",
+        "8e9449fb9df969dbce5c97a15e98eccc259aa5e2f85c2d9b1c66fce20ede42ed"
+      ]
+    },
+    {
+      "game": "ISOS",
+      "fields": 99,
+      "unchanged": 74,
+      "revised": 25,
+      "reason": 5,
+      "expectation": 10,
+      "result": 10,
+      "shorter": 25,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 871,
+      "wordsAfter": 805,
+      "displaySha256": [
+        "640d3b6a57dd54551d4551715951cedb6a55fa67e1e1c05610a66e53a1becbf2",
+        "9e464ed82f163b9f8d31d02dbfb1c9dc36cfe418824251bf76ce777866846d49"
+      ]
+    },
+    {
+      "game": "KEYD",
+      "fields": 459,
+      "unchanged": 458,
+      "revised": 1,
+      "reason": 1,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 0,
+      "equal": 0,
+      "longer": 1,
+      "wordsBefore": 40,
+      "wordsAfter": 45,
+      "displaySha256": [
+        "7cd23d481ae18e05cdb0c8fe2e45d95027f66b5289a38f6c7294575885d34911",
+        "332c3f1bdf31bd4db0b268c30ac3f03bb5bddde1a8856d2ca99d95ea3b2f2d9a"
+      ]
+    },
+    {
+      "game": "KLOT",
+      "fields": 300,
+      "unchanged": 294,
+      "revised": 6,
+      "reason": 6,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 6,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 346,
+      "wordsAfter": 312,
+      "displaySha256": [
+        "fb9bae5b56ddf3579b6206ceb20eafe35943e7acbc5c863b7b5ac7365768a31a",
+        "6b4d459faf81c6442707a1f4ee062a57fc8810fa3b7fbe3f2e0be001bc60da86"
+      ]
+    },
+    {
+      "game": "REGN",
+      "fields": 396,
+      "unchanged": 389,
+      "revised": 7,
+      "reason": 0,
+      "expectation": 0,
+      "result": 7,
+      "shorter": 6,
+      "equal": 0,
+      "longer": 1,
+      "wordsBefore": 273,
+      "wordsAfter": 269,
+      "displaySha256": [
+        "3b2ddcd858aacaeb8aee91f94a6df25b0f6ae68adff28d45c3c97c90a5e0617b",
+        "aa7b3d1ea2444d239c91da88b89f557b4197f7e7dac1e053eab608ed7eddf03a"
+      ]
+    },
+    {
+      "game": "SB26",
+      "fields": 372,
+      "unchanged": 355,
+      "revised": 17,
+      "reason": 17,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 0,
+      "equal": 0,
+      "longer": 17,
+      "wordsBefore": 577,
+      "wordsAfter": 633,
+      "displaySha256": [
+        "aad62af5409087d36b7f4fc5259c86f3d960dc39420ecffdf1dbab00f9155b4a",
+        "4869bae9bf9a753e6d0c1ecf3a35901bd2ca97a6d0c71fe3cdcecb2049fad35d"
+      ]
+    },
+    {
+      "game": "SP80",
+      "fields": 330,
+      "unchanged": 330,
+      "revised": 0,
+      "reason": 0,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 0,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 0,
+      "wordsAfter": 0,
+      "displaySha256": [
+        "8742f0616f350e0722b26226a9397d25e303203c98ead4c19f82477a684b49d3",
+        "8742f0616f350e0722b26226a9397d25e303203c98ead4c19f82477a684b49d3"
+      ]
+    },
+    {
+      "game": "SS03",
+      "fields": 1473,
+      "unchanged": 1463,
+      "revised": 10,
+      "reason": 8,
+      "expectation": 0,
+      "result": 2,
+      "shorter": 8,
+      "equal": 0,
+      "longer": 2,
+      "wordsBefore": 368,
+      "wordsAfter": 344,
+      "displaySha256": [
+        "6e6a40219a25c42f8e4094583059c30e9762ffd06d3ff74de58b67bf08aa7fd6",
+        "5206b23b58b2e19dc363b63fe3bb0220cc2a7152afb5d6d4d18be3a64d24d60a"
+      ]
+    },
+    {
+      "game": "SS04",
+      "fields": 1332,
+      "unchanged": 1332,
+      "revised": 0,
+      "reason": 0,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 0,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 0,
+      "wordsAfter": 0,
+      "displaySha256": [
+        "9bd1f6a99ef2f5de026c1b6dbe6229b4fac6ea62001272ceb259c75ef50e5597",
+        "9bd1f6a99ef2f5de026c1b6dbe6229b4fac6ea62001272ceb259c75ef50e5597"
+      ]
+    },
+    {
+      "game": "SWCH",
+      "fields": 594,
+      "unchanged": 561,
+      "revised": 33,
+      "reason": 33,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 32,
+      "equal": 0,
+      "longer": 1,
+      "wordsBefore": 2025,
+      "wordsAfter": 1386,
+      "displaySha256": [
+        "9abad2039b87c71f33f71be1ac7fc95e7ee97c375ddb18e682b72bbf52bdaf2d",
+        "acd10a5cdf158e692ceabe5cc277629cf24b988506bb7b8ea17445344e07fe7c"
+      ]
+    },
+    {
+      "game": "THER",
+      "fields": 141,
+      "unchanged": 110,
+      "revised": 31,
+      "reason": 16,
+      "expectation": 0,
+      "result": 15,
+      "shorter": 31,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 1463,
+      "wordsAfter": 1090,
+      "displaySha256": [
+        "61647ce4b3fda3023dbf734c71b84fd641ec84540bb764170f02b08ec75ac82f",
+        "759f5d994b17f73d3b431d9f01398a1892553ed061314eaec16570b38977a0f3"
+      ]
+    },
+    {
+      "game": "TU93",
+      "fields": 615,
+      "unchanged": 615,
+      "revised": 0,
+      "reason": 0,
+      "expectation": 0,
+      "result": 0,
+      "shorter": 0,
+      "equal": 0,
+      "longer": 0,
+      "wordsBefore": 0,
+      "wordsAfter": 0,
+      "displaySha256": [
+        "56c07fd6c5112504b1cc685f60bb4f8d18c628ed1e804868316ea99636db1ec8",
+        "56c07fd6c5112504b1cc685f60bb4f8d18c628ed1e804868316ea99636db1ec8"
+      ]
+    }
+  ],
+  "signatures": [
+    {
+      "path": "src/sic/exact-field-revalidations.json",
+      "sha256": "71f6e7e0182778f87c851686a2208bde832e85739ff22cfa0091a4da851de5dc",
+      "keys": 217
+    },
+    {
+      "path": "src/sic/exact-field-reviews.json",
+      "sha256": "d7cf38ff2bd7df54483cc6e56959effd7459752c951a073f4c63e7afc682d9df",
+      "keys": 82
+    },
+    {
+      "path": "src/sic/choice-rationale-reviewed.json",
+      "sha256": "838d5d8bca2ebcea5aa12d94fdd7987cafe096933efe8c5993d1f4c6d6a26bcc",
+      "keys": 2
+    }
+  ]
+}

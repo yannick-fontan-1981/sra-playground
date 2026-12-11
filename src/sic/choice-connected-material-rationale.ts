@@ -1,3 +1,4 @@
+import { materialStep, timedClearance } from './choice-material-step.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, input, noun, pair, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 
@@ -27,7 +28,7 @@ export function connectedMaterialChoice(facts: ConnectedMaterialFacts, evidence:
   const danger = termList(...after.patrols.map(track => noun('position', { modifier: 'projected', of: noun('patrol'), location: pixel(track.position) })),
     noun('position', { modifier: 'projected', of: following, location: pixel(after.pursuer) }));
   const terminal = after.at.every((value, index) => value === before.target[index]);
-  const why = sentences(
+  const why = timedClearance(facts, evidence) ?? sentences(
     action('move', { subject: direction, object: piece, destination: { preposition: 'to', term: landing },
       purpose: action(terminal ? 'test' : 'approach', { object: terminal ? noun('contact', { with: target }) : target }), tense: 'may' }),
     relate('because', action('use', { subject: noun('route'), object: landing }),
@@ -47,9 +48,13 @@ export function connectedMaterialChoice(facts: ConnectedMaterialFacts, evidence:
 function genericConnectedMaterialChoice(facts: {
   mechanism: 'frontier' | 'repeat' | 'probe' | 'encounter_measure' | 'encounter_contact' | 'encounter_route' | 'contact'
     | 'watch' | 'diversion_awake' | 'diversion_follow' | 'diversion_prepare' | 'patrol_measure' | 'patrol_route' | 'guarded' | 'route';
+  command?: string; routeEnd?: readonly [number, number];
   shortest: number | null; alternatives: number; obstacles: number; clearLanding: boolean; ordinary: boolean;
   guardState: unknown; current: unknown; projected: unknown; controls: unknown; measuredEdges: unknown; removals: unknown;
 }, evidence: readonly string[]) {
+  const bound = materialStep(facts, evidence);
+  if (bound) return choiceRationale('material-route.connected-floor-and-timed-clearance.v1',
+    bound.why, facts, evidence, { expected: bound.expected });
   const clear = action('avoid', { subject: n('landing', 'selected'), object: noun('position', { modifier: 'projected', of: n('guard') }) });
   const contact = relate('so', action('reveal', { subject: n('contact', 'earlier'), object: n('tile', 'open'),
     destination: { preposition: 'after', term: n('move', 'next') }, tense: 'past' }),
