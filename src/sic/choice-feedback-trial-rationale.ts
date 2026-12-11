@@ -16,6 +16,12 @@ export interface FeedbackChoiceFacts {
 }
 export const feedbackPixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 
+// The finite solver keeps exactly one convention while its mark history is
+// empty. Continuing the prefix and submitting it reuse that estimate. Once
+// marks arrive the union of compatible readings can exceed this first bound.
+const openingRule = () => action('use', { subject: noun('model'), object: count('rule', 1),
+  destination: { preposition: 'for', term: noun('mark', { modifier: 'positional', plural: true }) } });
+
 /** The retained plan supplies a conditional bound, not a count observed after
  * this entry. Past submission claims require their own durable public witness. */
 export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: readonly string[]) {
@@ -29,6 +35,9 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
     return noun('tile', { ink, ...(position ? { location: feedbackPixel(position) } : {}) });
   }));
   const clauses: Clause[] = [], checks: Clause[] = [];
+  const openingContinuation = facts.prefix.length > 0 && Array.isArray(facts.feedbackRows)
+    && !facts.feedbackRows.length && (facts.feedbackRuleCount === undefined || facts.feedbackRuleCount === 1)
+    && evidence.length > 0;
   let criterion: string;
   if (facts.value === null) {
     criterion = facts.knownSubmission ? 'feedback.reuse_submission' : 'feedback.test_only_submission_control';
@@ -64,6 +73,7 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
       facts.candidates !== null && Number.isSafeInteger(facts.candidates) && facts.candidates > 1 &&
       bound !== undefined && Number.isSafeInteger(bound) && bound >= 0 && bound < facts.candidates) {
       clauses.push(action('remain', { subject: count('answer', facts.candidates, undefined, 'possible') }),
+        ...(openingContinuation ? [openingRule()] : []),
         relate('if', action('predict', { subject: noun('model'), object: { ...count('answer', bound, undefined, 'remaining'), quantity: 'at most' } }),
           action('contradict', { subject: noun('feedback', { modifier: 'positional' }), object: noun('trial', { modifier: 'complete' }) })));
     }
@@ -89,8 +99,7 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
     if (!facts.prefix.length && !facts.continuedPlan && Array.isArray(facts.feedbackRows)
       && ruleCount !== undefined && Number.isSafeInteger(ruleCount) && ruleCount > 0 && evidence.length) {
       if (!facts.feedbackRows.length && ruleCount === 1) {
-        clauses.push(action('use', { subject: noun('model'), object: count('rule', ruleCount),
-          destination: { preposition: 'for', term: noun('mark', { modifier: 'positional', plural: true }) } }));
+        clauses.push(openingRule());
       } else if (facts.feedbackRows.length && facts.feedbackRows.every(row =>
         row && typeof row.ref === 'string' && evidence.includes(row.ref) && Array.isArray(row.marks) && row.marks.length === facts.slots)) {
         clauses.push(action('fit', { subject: count('rule', ruleCount, undefined, 'possible'),
@@ -123,6 +132,7 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
     }
     if (!unique && facts.prefix.length) clauses.push(place);
     if (!unique && facts.worstResidual !== undefined) {
+      if (openingContinuation) clauses.push(openingRule());
       clauses.push(relate('if', action('predict', { subject: noun('model'), object: { ...count('answer', facts.worstResidual, undefined, 'remaining'), quantity: 'at most' } }),
         action('contradict', { subject: noun('feedback', { modifier: 'positional' }), object: noun('trial', { modifier: 'complete' }),
           destination: { preposition: 'after', term: noun('submission') } })));

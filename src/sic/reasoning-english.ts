@@ -1,5 +1,6 @@
 import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
+import { refillForecast } from './refill-forecast-english.ts';
 
 function rankWord(n: number): string {
   const small = ['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
@@ -368,9 +369,15 @@ function plural(value: Term | undefined): boolean {
 }
 
 export function renderClause(clause: Clause, palette: readonly string[] = []): string {
-  if (clause.kind === 'sentences') return clause.clauses.map(part => {
-    const text = renderClause(part, palette); return text.charAt(0).toUpperCase() + text.slice(1);
-  }).join('. ');
+  if (clause.kind === 'sentences') {
+    const forecast = refillForecast(clause.clauses, term => renderTerm(term, palette));
+    const parts = forecast ? clause.clauses.slice(0, -forecast.length) : clause.clauses;
+    const words = parts.map(part => {
+      const text = renderClause(part, palette); return text.charAt(0).toUpperCase() + text.slice(1);
+    });
+    if (forecast) words.push(forecast.text);
+    return words.join('. ');
+  }
   if (clause.kind === 'comparison') {
     const relation = plural(clause.left) ? { exceeds: 'exceed', 'is less than': 'are less than', equals: 'equal', 'is at most': 'are at most' }[clause.relation] : clause.relation;
     return `${renderTerm(clause.left, palette)} ${relation} ${renderTerm(clause.right, palette)}`;
