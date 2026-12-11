@@ -293,6 +293,7 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
     else if (facts.receivers?.length) why.push(action('preserve', { subject: noun('movement', { modifier: 'projected' }), object: noun('clearance', { of: count('bar', facts.receivers.length) }) }));
     const dependency = facts.markerDependency;
     if (dependency) {
+      const startOfGoal = why.length;
       const mark = markerAt(facts, dependency.before);
       why.push(action('require', { subject: noun('alignment'), object: mark, purpose: action('reach', { object: targetAt(dependency.target) }) }));
       if (!same(dependency.before, dependency.after)) why.push(action('move', { subject: noun('press', { modifier: 'current' }),
@@ -323,6 +324,12 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
             : dependency.omission === 'marker_support' ? noun('support', { modifier: 'missing', of: mark }) : noun('obstacle');
         why.push(relate('if', action('block', { subject: obstruction, object: noun('route', { modifier: 'modeled' }), tense: dependency.conditional ? 'may' : 'would',
           destination: { preposition: 'after', term: count('press', dependency.blockedAfter ?? 0) } }), omitted));
+      }
+      // Explain the imminent orientation constraint before the distant
+      // alignment goal. Keep the mark and its predicted location together.
+      if (dependency.operation==='turn' && dependency.omission!=='misaligned') {
+        const goalSize = same(dependency.before,dependency.after) ? 1 : 2;
+        why.push(...why.splice(startOfGoal,goalSize));
       }
     } else if (!facts.reopensTarget && !facts.restoresTarget && !facts.receivers?.length) why.push(action('give', { subject: noun('movement', { modifier: 'projected' }),
       object: noun('clearance'), destination: { preposition: 'to', term: noun('route', { of: noun('bar', { modifier: 'marked', plural: true }) }) } }));

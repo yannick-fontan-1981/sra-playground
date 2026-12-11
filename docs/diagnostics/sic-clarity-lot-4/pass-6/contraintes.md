@@ -1,0 +1,7 @@
+# Recette, orientation et contrainte d’entrée
+
+**CRAF** · A5 est le dernier retour réservé. Le producteur recherche dans l’image de départ une unique paire compatible avec la ligne lue. Il vérifie la modification des deux centres et les nouveaux carrés en dehors des emplacements chargés. Le texte indique les deux centres et le produit effectivement compté. A14 et A82, la sélection fournit un opérande précis. La quantité produite et le besoin ultérieur restent séparés. A82, l’existence de deux produits ne prouve aucune livraison.
+
+**S5I5** · À A195, le quart de tour orienterait la barre bleue vers la verte. Le demi-tour modifie le sens de la prochaine extension. L’obstacle est la conséquence simulée de l’omission, pas une collision déjà observée. Ces trois éléments précèdent désormais le but plus lointain de la marque. Une hypothèse de sens absente ne justifie aucun sens de rotation.
+
+**ZIPP** · A40, A48 et A69, distinguer une case déjà visitée et une case qui perdrait sa sortie. A69, les deux départs concurrents laissent une seule connexion à la même case, alors qu’il faut pouvoir entrer et sortir. Conserver les deux coordonnées, regrouper la condition et éviter la seconde mention de la dernière visite. Expliquer le classement lorsque plusieurs options subsistent, les exclusions lorsqu’elles suffisent. A78 reste une priorité de recherche, sans exclusivité. Le test local déplace une seule des deux cases compromises pour imposer de nouveau deux explications distinctes.

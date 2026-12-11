@@ -114,14 +114,14 @@ function recipeResult(s: SymbolContributionChoiceFacts, f: Facts, boards: Boards
     const recipes = measureDiagramRows(first);
     const candidates = measureEqualRowPairs(first).flatMap(pair => {
       const inputs = pair.map(({ center: [y, x] }) => boards.before[y]?.[x]);
-      return recipes.filter(recipe => same(recipe.left_values, inputs));
+      return recipes.filter(recipe => same(recipe.left_values, inputs)).map(recipe => ({recipe,pair}));
     });
-    const candidate = candidates[0];
+    const candidate = candidates[0]?.recipe;
     if (candidates.length !== 1 || !candidate || candidate.branch_value !== s.recipe.branch_value
       || candidate.symbol_extent !== s.recipe.symbol_extent || !same(candidate.left_values, s.recipe.left_values)
       || !same(candidate.right_values, s.recipe.right_values) || measureDiagramTransition(first, second) !== 1) return;
     return sentences(action('change', { subject: count('position', candidate.left_values.length, candidate.left_values.length, 'loaded'),
-      state: 'together', tense: 'past' }),
+      location: termList(...candidates[0]!.pair.map(({center:[y,x]}) => site(x+1,y+1,'pixel'))), tense: 'past' }),
     action('include', { subject: noun('result', { of: noun('recipe') }), object: quantities(candidate.right_values), tense: 'past' }));
   }
   const stock = f.stock as Inventory | undefined;

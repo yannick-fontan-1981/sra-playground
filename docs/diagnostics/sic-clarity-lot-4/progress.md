@@ -8,3 +8,4 @@ Branche codex/sic-clarity-lot-4, départ fa8709a3 sur main 1e48ce6c, 81 commits 
 - [LS19 et CN04](pass-6/transformations.md) · 35 tests. Revoir le retour de rotation et les connecteurs au gel.
 - [GABA et SC25](pass-6/contacts-preuves.md) · 70 tests dont cinq communs. Vérifier les largeurs et le contact avant admission.
 - [PIPE, HPDL et TICT](pass-6/transformations-reglages.md) · 77 tests. Conserver les deux sens si les effets diffèrent.
+- [CRAF, S5I5 et ZIPP](pass-6/contraintes.md) · 58 tests communs aux deux dernières séries de fluidité. Vérifier les deux centres A5 et les degrés A69.

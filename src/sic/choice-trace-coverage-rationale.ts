@@ -66,6 +66,7 @@ export function traceCoverageChoice(f:TraceCoverageFacts,evidence:readonly strin
   else clauses.push(action('cover',{object:count('cell',remaining-1,undefined,'unvisited'),
     destination:{preposition:'before',term:endpoint}}));
 
+  let needsPassage=false;
   const grouped=new Map<string,TraceConstraint[]>();
   for(const alternative of f.alternatives) {
     const key=alternative.reason==='degree'?JSON.stringify([alternative.reason,alternative.stranded,alternative.links,alternative.required])
@@ -77,12 +78,12 @@ export function traceCoverageChoice(f:TraceCoverageFacts,evidence:readonly strin
     const options=noun('neighbor',{modifier:'other',plural:alternatives.length>1?true:undefined,location:termList(...alternatives.map(a=>at(a.point)))});
     if(first.reason==='degree') {
       clauses.push(relate('while',
-      action('leave',{subject:noun('step',{of:options}),object:cell(first.stranded!,'remaining'),
+      action('leave',{subject:alternatives.length===1?noun('click',{article:'a',location:at(first.point)}):options,object:at(first.stranded!),
         destination:{preposition:'with',term:count('connection',first.links!,undefined,'remaining')},tense:'would'}),
       action('need',{subject:noun('cell',{article:'this'}),object:count('connection',first.required!)})));
-      if(first.required===2) clauses.push(action('require',{subject:noun('visit',{article:'a'}),object:termList(noun('entry',{article:'a'}),noun('exit',{article:'a'}))}));
+      if(first.required===2) needsPassage=true;
     }
-    else if(first.reason==='endpoint') clauses.push(action('reach',{subject:noun('step',{of:options}),object:endpoint,
+    else if(first.reason==='endpoint') clauses.push(action('reach',{subject:options,object:noun('endpoint',{modifier:'modeled'}),
       destination:{preposition:'with',term:count('cell',first.remaining??remaining-1,undefined,'unvisited')},tense:'would'}));
     else if(first.reason==='visited') clauses.push(action('cover',{subject:noun('trace'), object:options, tense:'past'}));
     else if(first.reason==='closed') clauses.push(action('exclude',{subject:noun('model',{modifier:'current'}),object:options,instrument:noun('separator',{modifier:'wider'})}));
@@ -107,13 +108,15 @@ export function traceCoverageChoice(f:TraceCoverageFacts,evidence:readonly strin
         destination:{preposition:'through',term:cell(f.chosen)},tense:'past'}));
     }
   }
-  if(f.candidateOrder&&f.candidateOrder.length>1) clauses.push(action('rank',{subject:noun('search'),object:noun('neighbor',{plural:true}),
+  if(needsPassage) clauses.push(action('require',{subject:noun('visit',{article:'a'}),object:termList(noun('entry',{article:'a'}),noun('exit',{article:'a'}))}));
+  // A ranking explains the order of exploration. Where every alternative
+  // is excluded locally, the exclusions themselves determine the move.
+  if(f.candidateOrder&&f.candidateOrder.length>1&&f.alternatives.some(a=>!['visited','degree','endpoint','closed','forced'].includes(a.reason))) clauses.push(action('rank',{subject:noun('search'),object:noun('neighbor',{plural:true}),
     destination:{preposition:'by',term:noun('count',{of:noun('connection',{modifier:'remaining',plural:true})})}}));
   // The route has just located the endpoint. State the single-visit
   // condition and the required final visit as one constraint.
   clauses.push(action('require',{subject:noun('test',{modifier:'planned'}),object:count('visit',1),
-    location:noun('cell',{article:'each'}),
-    instrument:noun('visit',{modifier:'last',location:noun('endpoint',{modifier:'modeled'})})}));
+    location:noun('cell',{article:'each'})}));
   if(f.measuredExtensions<2&&!f.transferredEffect) clauses.push(action('remain',{subject:noun('role',{of:endpoint}),state:'unconfirmed'}));
   clauses.push(f.transferredEffect?action('support',{subject:noun('return',{modifier:'earlier'}),object:noun('extension',{modifier:'compatible'}),tense:'past'})
     :f.measuredExtensions>=2?action('support',{subject:count('return',f.measuredExtensions,undefined,'earlier'),object:noun('extension',{modifier:'local'}),tense:'past'})

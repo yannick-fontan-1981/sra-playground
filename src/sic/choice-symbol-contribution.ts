@@ -130,7 +130,9 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
       const inStock = action('be', { subject: noun('symbol', { ...(value === undefined ? {} : { ink: value }), location: target }),
         destination: { preposition: 'in', term: noun('stock') } });
       clause = facts.transferred ? facts.recipeInput && row?.left_values.length && row.right_values.length && value !== undefined && row.left_values.includes(value)
-        ? sentences(action('need', { subject: recipe, object: quantities(row.left_values), purpose: action('produce', { object: quantities(row.right_values) }) }), inStock, ...later)
+        ? sentences(action('need', { subject: recipe, object: quantities(row.left_values), purpose: action('produce', { object: quantities(row.right_values) }) }),
+          action('select', { object: noun('symbol', { ink:value, location:target }), origin: noun('stock'),
+            purpose: action('supply', { object: noun('inputValue', { article:'a', modifier:'required' }) }) }), ...later)
         : sentences(inStock, action('need', { subject: facts.recipeInput ? recipe : noun('request', { modifier: 'open', ...(facts.demand ? {
           location: pixel([(facts.demand.box[0]+facts.demand.box[2])/2,(facts.demand.box[1]+facts.demand.box[3])/2]) } : {}) }),
           object: noun('symbol', { article: 'this' }) }))
