@@ -14,6 +14,8 @@ const [folder, out] = process.argv.slice(2).map(x=>resolve(x));
 const read = name=>readFileSync(join(folder,name));
 const {sources,cases}=JSON.parse(read('field-review-viewer.json'));
 const {fullyOrange}=JSON.parse(readFileSync(new URL('../campaign-11/checks/proofs.json',import.meta.url))).display;
+const thirteenthCaptures=new Set(JSON.parse(readFileSync(new URL('../campaign-13/verdicts.json',import.meta.url))).map(r=>r.game+'-'+r.sequence));
+assert.equal(thirteenthCaptures.size,55);
 const twelfthCaptures=new Set(Object.entries(fullyOrange).flatMap(([g,ns])=>ns.map(n=>g+'-'+n)));
 assert.equal(twelfthCaptures.size,28);
 const sha=v=>createHash('sha256').update(v).digest('hex');
@@ -119,7 +121,7 @@ try {
             'decision or observation canvas does not reproduce its public pixels');
           result.images++;v.images++;
         }
-        const capture=twelfthCaptures.has(game+'-'+n) || ['SS07-41','SS07-43','SS07-172','SS07-221','SS07-416','SS07-445','SS07-549','DNOI-2','DNOI-3','CATL-17','CATR-1','M0R0-14','COMB-4','UPST-18','RECR-86','MEMO-30','LOGI-18','SEQN-15','R11L-10','R11L-42','R11L-43','R11L-44','R11L-53','UPST-40','UPST-28','CATR-55','CATR-111','SNAR-105','SNAR-106','SNAR-158','RE86-411','RE86-419','M0R0-198','DNOI-42','SS07-367','SEQN-22','AR25-225','R11L-52','SS07-7','SS07-42','BP35-237','BP35-242','CWSE-40','DNOI-59','CATL-41','CONN-44','LOGI-30','MEMO-24','SEQN-3','COLM-68','COMB-9','SS07-320','SS07-446','CWSE-8','SS07-498','SEQN-4','SK48-19','CGWL-83','SELE-82','RECR-3','SNAR-126','COLM-38','M0R0-117','M0R0-166','CGWL-126','CGWL-127'].includes(game+'-'+n);
+        const capture=thirteenthCaptures.has(game+'-'+n) || twelfthCaptures.has(game+'-'+n) || ['SS07-41','SS07-43','SS07-172','SS07-221','SS07-416','SS07-445','SS07-549','DNOI-2','DNOI-3','CATL-17','CATR-1','M0R0-14','COMB-4','UPST-18','RECR-86','MEMO-30','LOGI-18','SEQN-15','R11L-10','R11L-42','R11L-43','R11L-44','R11L-53','UPST-40','UPST-28','CATR-55','CATR-111','SNAR-105','SNAR-106','SNAR-158','RE86-411','RE86-419','M0R0-198','DNOI-42','SS07-367','SEQN-22','AR25-225','R11L-52','SS07-7','SS07-42','BP35-237','BP35-242','CWSE-40','DNOI-59','CATL-41','CONN-44','LOGI-30','MEMO-24','SEQN-3','COLM-68','COMB-9','SS07-320','SS07-446','CWSE-8','SS07-498','SEQN-4','SK48-19','CGWL-83','SELE-82','RECR-3','SNAR-126','COLM-38','M0R0-117','M0R0-166','CGWL-126','CGWL-127'].includes(game+'-'+n);
         if(capture){
           result.captures++;
           await row.evaluate(el=>el.querySelectorAll('details[data-sic-phase]').forEach(d=>{d.open=true}));

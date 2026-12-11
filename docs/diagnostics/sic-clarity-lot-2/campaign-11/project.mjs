@@ -1,3 +1,4 @@
+import {twelfthRegistry} from '../campaign-13/import-reviews.mjs';
 import {eleventhRegistry} from '../campaign-12/import-reviews.mjs';
 import {capturePassages} from '../../../../src/sic/passage-proof.ts';
 // Run after the byte-for-byte C10 reconstruction. Read the action stream once,
@@ -199,7 +200,7 @@ for(const [name,x] of Object.entries({'verdicts.json':approvals,'quality-c11.jso
   save(name,x);
   if(!draft)assert.equal(sha(x),sha(read(local(name))),name);
 }
-if(!draft)assert.equal(account.registry,hash(JSON.stringify(eleventhRegistry(read('src/sic/exact-field-reviews.json')))+'\n'));
+if(!draft)assert.equal(account.registry,hash(JSON.stringify(eleventhRegistry(twelfthRegistry(read('src/sic/exact-field-reviews.json'))))+'\n'));
 save('ratings-c11.json',quality);
 save('field-review-viewer.json',receipt);
 save('field-reviews.json',registry);

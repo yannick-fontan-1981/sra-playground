@@ -1,5 +1,7 @@
 # SIC · Lot 2 · Campagne 13 ouverte
 
+Projection commune · 130 gestes relus, 110 champs proposés dont 48 Why, 17 Check et 45 Observed. Registre attendu b8b658e4. [Lectures](campaign-13/readings.json) et [axes](campaign-13/axes.json). Contrôler les deux workflows du dernier commit de production avant clôture.
+
 Série 6 · [COMB A1](campaign-13/outline.md). Le contour initial change de couleur. L’identité du contour voisin reste indéterminée. Qualifier les 55 gestes ensemble.
 
 Série 5 · [M0R0 et CGWL](campaign-13/object-route.md). Trente-six propositions vérifiées, avec un contrôle du chargement qui touche le bord à CGWL A24. Garder le repère de A25 parmi les limites à relire.

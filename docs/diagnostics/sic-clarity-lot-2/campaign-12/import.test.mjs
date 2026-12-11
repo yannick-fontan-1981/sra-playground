@@ -1,10 +1,11 @@
+import {twelfthRegistry} from '../campaign-13/import-reviews.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {readFieldReviews} from '../../../../scripts/sic-exact-field-catalogue.mjs';
 import {withTwelfthCampaign,eleventhRegistry} from './import-reviews.mjs';
 
-const exact=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
+const exact=twelfthRegistry(JSON.parse(readFileSync('src/sic/exact-field-reviews.json')));
 const changes=JSON.parse(readFileSync(new URL('verdicts.json',import.meta.url)));
 test('C12 preserves the catalogue and adds only the 28 formerly orange triplets',()=>{
   const prior=eleventhRegistry(exact);

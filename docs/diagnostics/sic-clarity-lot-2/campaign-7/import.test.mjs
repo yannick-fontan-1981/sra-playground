@@ -1,3 +1,4 @@
+import {twelfthRegistry} from '../campaign-13/import-reviews.mjs';
 import {eleventhRegistry} from '../campaign-12/import-reviews.mjs';
 import {tenthRegistry} from '../campaign-11/import-reviews.mjs';
 import {ninthRegistry} from '../campaign-10/import-reviews.mjs';
@@ -9,7 +10,7 @@ import {readFileSync} from 'node:fs';
 import {readFieldReviews} from '../../../../scripts/sic-exact-field-catalogue.mjs';
 import {withSeventhCampaign,sixthRegistry} from './import-reviews.mjs';
 
-const exact=seventhRegistry(eighthRegistry(ninthRegistry(tenthRegistry(eleventhRegistry(JSON.parse(readFileSync('src/sic/exact-field-reviews.json')))))));
+const exact=seventhRegistry(eighthRegistry(ninthRegistry(tenthRegistry(eleventhRegistry(twelfthRegistry(JSON.parse(readFileSync('src/sic/exact-field-reviews.json'))))))));
 const changes=JSON.parse(readFileSync(new URL('verdicts.json',import.meta.url)));
 test('All historical certificates and the reviewed replacements are accounted for',()=>{
   const prior=sixthRegistry(exact);
