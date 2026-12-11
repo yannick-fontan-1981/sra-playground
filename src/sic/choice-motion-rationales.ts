@@ -140,6 +140,32 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
         trials, check(action('move', { subject: direction, object: piece,
           destination: { preposition: 'into', term: opening } })));
     }
+    // A two-dimensional opening gives us a centre to inspect, not a proven
+    // destination. Name the closest rival only when the ordering is complete.
+    else if (facts.strategy === 'compare_access_to_slot' && !facts.tracked && !facts.replayFrame
+      && facts.slots > 1 && facts.openings?.length === facts.slots
+      && facts.openings.every(([l,t,r,b]) => l < r && t < b)
+      && control?.depth === 0 && !control.previousChange && cmp && rival && cmp.probe === facts.command
+      && cmp.nearestAlternatives?.length === cmp.otherInputs && cmp.nearestAlternatives[0]?.action === cmp.alternative
+      && cmp.nearestAlternatives[0].returns === cmp.alternativeReturns
+      && cmp.nearestAlternatives.every(a => !a.deferred && /^ACTION[1-4]$/.test(a.action) && a.action !== cmp.probe)
+      && (cmp.criterion === 'encounter_order' && cmp.witnessedReturns === cmp.alternativeReturns
+        || cmp.criterion === 'fewer_returns' && cmp.witnessedReturns < cmp.alternativeReturns)) {
+      const tried = (command: typeof direction, total: number) =>
+        action('have', { subject: command, object: total ? c('test', total, 'recorded') : noun('test', { article: 'no', modifier: 'recorded' }) });
+      const reason = cmp.criterion === 'encounter_order'
+        ? sentences(cmp.witnessedReturns
+          ? relate('and', tried(direction, cmp.witnessedReturns), tried(rival, cmp.alternativeReturns))
+          : action('have', { subject: pair(direction, rival), object: noun('test', { article: 'no', modifier: 'recorded' }) }),
+          action('rank', { subject: n('testOrder'), object: direction, state: 'first' }))
+        : relate('while', tried(direction, cmp.witnessedReturns), tried(rival, cmp.alternativeReturns), 'comma');
+      why.splice(0, why.length,
+        action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'possible') }),
+        action('include', { subject: noun('opening', { article: 'these', plural: true }),
+          object: termList(...facts.openings.slice(0, 3).map(center)) }),
+        ...(facts.revised ? [action('repeat', { subject: n('return', 'earlier'), object: n('arrangement', 'known'), tense: 'past' })] : []),
+        reason, check(action('move', { subject: direction, object: piece, destination: { preposition: 'into', term: opening } })));
+    }
     return choiceRationale('cavity-access.measured-stop-or-contrasting-control.v1', sentences(...why),
       { ...facts, ...(frontier ? { frontier: frontier.facts } : {}) }, [...evidence, ...(frontier?.evidence ?? [])], { expected });
   }

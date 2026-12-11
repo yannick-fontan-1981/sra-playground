@@ -205,7 +205,7 @@ type Modifier = 'single' | 'board-wide' | 'first untested' | 'last untested' | '
   | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied'
   | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
-    relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
+    relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' | 'pixel' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step' | 'panel' | 'reading'; index: number }
@@ -423,7 +423,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
         && (t.relativeTo === undefined || (() => {
           const r = t.relativeTo as Record<string, unknown>;
           return !!r && typeof r === 'object' && term(r.anchor, n + 1) && finite(r.dx) && finite(r.dy)
-            && ['cell', 'square'].includes(String(r.unit));
+            && ['cell', 'square', 'pixel'].includes(String(r.unit));
         })());
       case 'input': return finite(t.command) && (t.point === undefined || Array.isArray(t.point) && t.point.length === 2 && t.point.every(finite));
       case 'reference': return ['level', 'frame', 'action', 'step', 'panel', 'reading'].includes(String(t.unit)) && finite(t.index);

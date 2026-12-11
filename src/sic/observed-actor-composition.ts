@@ -4674,11 +4674,24 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
       const subsequent = relayLine[1];
       const nextHolder = handoff === 1 && held && subsequent && subsequent.before.actors[subsequent.actor] === held.control
         ? inks[subsequent.actor] : undefined;
+      // The first change in the group can move a load or the partner.
+      // Look past it for the projected transfer of this particular body.
+      const later = linkedIndex >= 0 && goal && moves && step.select === undefined && !held
+        && (offer.kind === 'compose_group_destination_after_access' || offer.kind === 'compose_reflection_and_linked_gate_access')
+        && (!transfer?.pieces.length || offer.kind === 'compose_reflection_and_linked_gate_access')
+        ? relayLine.find((part, i) => i > 0 && part.projected.length
+          && part.before.actors[linked.actor] !== part.after.actors[linked.actor]
+          && part.projected.includes(part.after.actors[linked.actor]!)) : undefined;
+      const laterTransfer = later && later.action === h.trigger && h.transfer?.triggerEvidence && h.transfer.trigger === later.action
+        && later.before.actors.length === inks.length && later.after.actors.length === inks.length
+        ? { command: later.action, offset: relayLine.indexOf(later), evidence: h.transfer.triggerEvidence,
+          piece: motions(later)[linked.actor]! } : undefined;
       facts.relayStep = {
         pieces: motions(linked),
         ...(linkedIndex >= 0 && goal && endpoint !== undefined && moves ? { remaining: { moves, goal: point(decodeCell(endpoint)) } } : {}),
         ...(linkedIndex >= 0 && nextHolder !== undefined ? { nextHolder } : {}),
         ...(transfer?.pieces.length ? { transfer } : {}),
+        ...(laterTransfer ? { laterTransfer } : {}),
         ...(step.select !== undefined && handoff > 0 ? { turnLength: handoff } : {}),
       };
     }
@@ -4872,6 +4885,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     const references = [...new Set([...evidence, ...(facts.control?.evidence ?? []), ...(facts.revision?.evidence ?? []),
       ...(facts.exchangeTrial ? [facts.exchangeTrial.evidence] : []), ...(facts.battery?.evidence ?? []),
       ...(facts.relay?.future?.evidence ? [facts.relay.future.evidence] : []),
+      ...(facts.relayStep?.laterTransfer ? [facts.relayStep.laterTransfer.evidence] : []),
       ...(facts.pressure?.evidence ?? []), ...(facts.hydraulic?.supportEvidence ? [facts.hydraulic.supportEvidence] : []),
       ...(facts.hydraulic?.responseEvidence ? [facts.hydraulic.responseEvidence] : []),
       ...(facts.reflection?.evidence ? [facts.reflection.evidence] : [])])];
@@ -7178,6 +7192,20 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[],...proof};
 
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
+      // Record the independent reading before learning new bindings. The
+      // renderer will compare it with the original forecast, never the next
+      // plan (which may already have revised an occluded foothold).
+      if (resolutionObservation && after && step.relay
+        && step.resolutionExplanation?.choice?.criterion === 'actors.follow_required_route') {
+        const pose = relayPose(after, h);
+        if (pose && !sameRelayPose(pose, step.relay.after)) {
+          const loc = (id: number) => point(decodeCell(id));
+          Object.assign(resolutionObservation, { reading: {
+            actors: pose.actors.map(loc), load: pose.loads.map(loc), reflector: pose.reflectors.map(loc),
+            support: pose.supports.map(loc), subject: (pose.subjects ?? []).map(loc),
+          } });
+        }
+      }
       if(!before) return {events:[],...proof};
       const risk = h.riskExperiment;
       if (p.offer.experiment && risk && !step.experimentStep) {

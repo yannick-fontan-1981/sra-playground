@@ -198,3 +198,15 @@ test('a landing can miss the expected turn, or undo a match on the way out', () 
   assert.equal(candidates.length,1);
   assert.match(renderSentence(candidates[0]!), /repeated the observed turn.*motif does not match the exit/);
 });
+
+test('an exit route separates the recorded map, next step and projected reserve', () => {
+  const state = { ...local, target: { ...local.target, at: [4, 0] }, units: 5,
+    atlas: { '2,0': 'floor', '4,0': 'exit' }, refs: [ref(3)] };
+  const route = { ...step, target: [4, 0], entry: step.to, distance: 3 };
+  const plan = fogGlyphChoice(state, route, [ref(3), ref(9)], false);
+  assert.match(renderSentence(plan.clause), /Right should move the piece to pixel \(3, 1\).*remembered map.*3 moves.*5 remaining moves.*Expect 2 remaining moves at the exit/);
+  assert.match(renderSentence(plan.expected!), /4 remaining moves/);
+  assert.doesNotMatch(renderSentence(fogGlyphChoice(state, route, [ref(9)], false).clause), /remembered map/);
+  const missing = { ...state, atlas: { '4,0': 'exit' } };
+  assert.doesNotMatch(renderSentence(fogGlyphChoice(missing, route, [ref(3)], false).clause), /remembered map/);
+});

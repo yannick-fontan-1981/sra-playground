@@ -254,3 +254,22 @@ test('A revised route counts future movements only for the body bound to its end
   assert.match(renderSentence(choice.clause), /revised the route.*Right should move.*4 remaining moves.*row 3, column 4/);
   assert.doesNotMatch(renderSentence(actorChoiceRationale(route,[afterRef])!.clause), /4 remaining moves/);
 });
+
+test('A later transfer binds the moving body after an intervening contact', () => {
+  const goal: ActorCell = [5,2], landing: ActorCell = [4,2], alignment: ActorCell = [2,3];
+  const laterTransfer = { command:'ACTION5', offset:3, evidence:beforeRef, piece:{ ink:8, from:alignment, to:landing } };
+  const route: ActorChoiceFacts = { ...facts, kind:'compose_group_destination_after_access', command:'ACTION4',
+    select:undefined, to:c, reflection:undefined, relay:{ ...facts.relay!, goals:[goal,b], finalActors:[goal,b], remaining:7,
+      future:{ kind:'contact', at:c, target:alignment, command:'ACTION2', remaining:1 } },
+    relayStep:{ pieces, remaining:{ moves:5, goal }, laterTransfer } };
+  const render = (transfer = laterTransfer, kind = route.kind) => actorChoiceRationale({
+    ...route, kind, relayStep:{ ...route.relayStep!, laterTransfer:transfer } }, [beforeRef])!;
+  const reason = renderSentence(render().clause);
+  assert.match(reason, /Right should move .*row 1, column 3\. It needs 5 remaining moves.*row 3, column 6\. Space may transfer the piece to row 3, column 5 if it is at row 4, column 3/);
+  assert.equal(renderSentence(render(laterTransfer,'compose_reflection_and_linked_gate_access').clause), reason);
+  for (const invalid of [{...laterTransfer, evidence:''}, {...laterTransfer, evidence:afterRef}, {...laterTransfer, offset:7}, {...laterTransfer, offset:0},
+    {...laterTransfer, piece:{ ...laterTransfer.piece, ink:2 }}, {...laterTransfer, piece:{ ...laterTransfer.piece, to:alignment }}]) {
+    assert.doesNotMatch(renderSentence(render(invalid).clause), /may transfer/);
+    assert.equal((render(invalid).facts as unknown as ActorChoiceFacts).relayStep?.laterTransfer, undefined);
+  }
+});

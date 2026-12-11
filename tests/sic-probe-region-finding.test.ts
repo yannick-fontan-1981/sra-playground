@@ -38,3 +38,27 @@ test('a local redraw leaves motion unconfirmed and a second change defeats that 
   assert.ok(finding);
   assert.match(renderSentence(finding),/Left changed the pattern.*pattern at pixel \(1, 3\) stayed unchanged.*movement of a piece remains unconfirmed/);
 });
+
+test('a recalled direction can match an entire mask without proving control', () => {
+  const c = {...decision(false),criterion:'panel.recheck_prior_level_direction',
+    facts:{ command:{action_ref:command}, source:{recalledDirection:{inputs:[command]}} }};
+  const a=[[1,1,0,0],[0,0,0,0],[0,0,0,0]], b=[[2,2,0,0],[0,0,0,0],[0,0,1,1]];
+  const r={...receipt,changes:{...receipt.changes!,totalPixels:4,regionCount:2}};
+  const finding=probeRegionFinding(c,r,{before:a,after:b});
+  assert.ok(finding);
+  assert.match(renderSentence(finding),/2 pixels below and 2 pixels to the right.*Direct control remains unconfirmed/);
+  assert.equal(probeRegionFinding(c,r,{before:a,after:[b[0]!,[0,0,0,1],[0,0,0,1]]}),undefined);
+  assert.equal(probeRegionFinding(c,{...r,command:1},{before:a,after:b}),undefined);
+});
+
+test('four separate edits outside both patterns do not demonstrate movement', () => {
+  const a=Array.from({length:5},()=>[0,0,0,0,0]);
+  const b=a.map(r=>[...r]);
+  for (const y of [1,3]) for (const x of [0,4]) b[y]![x]=1;
+  const r={...receipt,changes:{...receipt.changes!,totalPixels:4,regionCount:4}};
+  const finding=probeRegionFinding(decision(true),r,{before:a,after:b});
+  assert.ok(finding);
+  assert.match(renderSentence(finding),/4 separate regions. Both patterns stayed unchanged/);
+  b[1]![0]=0; b[0]![0]=1;
+  assert.equal(probeRegionFinding(decision(true),r,{before:a,after:b}),undefined);
+});

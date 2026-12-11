@@ -14,6 +14,7 @@ export interface ActorChoiceFacts {
   relayStep?: {
     pieces: readonly RelayMotion[];
     transfer?: { command: string; pieces: readonly RelayMotion[] };
+    laterTransfer?: { command: string; offset: number; evidence: string; piece: RelayMotion };
     turnLength?: number;
     remaining?: { moves: number; goal: ActorCell };
     nextHolder?: number;
@@ -199,6 +200,13 @@ function relayReason(f: ActorChoiceFacts, evidence: readonly string[]) {
 /** Only structured decision premises enter these clauses. An unknown mechanism
  * deliberately leaves a gap; legacy purpose/why strings are never read. */
 export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly string[]) {
+  // Keep this projection local to its Why. Unrelated choices must retain
+  // their own premises even when a later part of the plan changes.
+  const later = facts.relayStep?.laterTransfer;
+  if (later && facts.relayStep) {
+    const { laterTransfer: unused, ...step } = facts.relayStep;
+    facts = { ...facts, relayStep: step };
+  }
   const relay = relayReason(facts, facts.relayStep && facts.knownSelection && facts.select === undefined
     ? [...evidence, facts.knownSelection] : evidence);
   if (relay) return relay;
@@ -246,7 +254,8 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
   // Bind the next intermediate goal to the moving body, not to the
   // recipient of a future command (a reflection may move its partner).
   const step = facts.relayStep, remaining = step?.remaining, transfer = step?.transfer;
-  if (facts.kind === 'compose_group_destination_after_access' && route && step && motion && end
+  const linkedApproach = later && facts.kind === 'compose_reflection_and_linked_gate_access';
+  if ((facts.kind === 'compose_group_destination_after_access' || linkedApproach) && route && step && motion && end
       && facts.select === undefined && /^ACTION[1-4]$/.test(facts.command) && step.pieces.length === 2
       && sameCell(facts.from, motion.from) && sameCell(motion.to, end) && !sameCell(facts.from, end)
       && step.pieces.some(q => q.ink !== facts.actor && sameCell(q.from, q.to))
@@ -262,7 +271,24 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
     why.push(action('move', { subject:command(facts.command), object:active,
       destination:{ preposition:'to', term:at(end) }, tense:'should' }));
     const arrival = transfer?.pieces.length === 1 ? transfer.pieces[0] : undefined;
-    if (arrival && transfer && arrival.ink === facts.actor && route.future?.kind === 'transfer'
+    if (later && remaining && later.piece.ink === facts.actor && later.evidence && evidence.includes(later.evidence)
+      && Number.isInteger(later.offset) && later.offset > 0 && later.offset < route.remaining
+      && /^ACTION[1-5]$/.test(later.command) && !sameCell(later.piece.from,later.piece.to)
+      && (!transfer || (arrival?.ink === facts.actor && transfer.command === later.command
+        && sameCell(arrival.from,later.piece.from) && sameCell(arrival.to,later.piece.to)))
+      && remaining.moves > 0 && remaining.moves < route.remaining && !sameCell(end,remaining.goal)
+      && route.goals.some(g => sameCell(g,remaining.goal)) && route.finalActors.some(g => sameCell(g,remaining.goal))) {
+      // Count from the end of the current command, including the transfer.
+      why.push(action('need', { subject:such('it'), object:count('move',remaining.moves,undefined,'remaining'),
+        purpose:action('reach', { object:destination(remaining.goal) }) }));
+      const project = action('transfer', { subject:command(later.command), object:noun('piece'),
+        destination:{ preposition:'to', term:at(later.piece.to) }, tense:'may' });
+      why.push(relate('if', project, action('be', { subject:such('it'), location:at(later.piece.from) })));
+      return choiceRationale('actors.follow_required_route', sentences(...why),
+        { ...facts, relayStep: { ...step, laterTransfer:later } }, evidence);
+    }
+    if (linkedApproach) why.length = 0;
+    else if (arrival && transfer && arrival.ink === facts.actor && route.future?.kind === 'transfer'
       && route.future.remaining > 0 && transfer.command === route.future.command
       && !sameCell(arrival.from, arrival.to) && !sameCell(arrival.from,end)) {
       why.push(action('require', { subject:noun('transfer', { modifier:'planned' }), object:noun('piece', { ink:facts.actor, location:at(arrival.from) }) }),

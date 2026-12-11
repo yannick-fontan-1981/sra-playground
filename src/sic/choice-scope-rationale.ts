@@ -57,11 +57,18 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
   }
   const allRespond = action('reach', { subject: noun('response'), object: count('cell', f.totalSites, f.totalSites) });
   const staysInside = action('stay', { subject: noun('response'), destination: { preposition: 'within', term: chosen.mode === 'candidate' ? noun('cell', { modifier: 'selected' }) : group } });
+  const individual = f.basis === 'first_candidate' && f.knownSplits===0 && f.posterior && evidence.includes(f.posterior.ref);
   const noKnownSplit = action('divide', {
-    subject: { ...count('groupTest', f.knownSplits, undefined, 'available'), ...(f.knownSplits === 0 ? { quantity: 'no' as const } : {}) },
-    object: noun(f.basis === 'first_candidate' ? 'candidate' : 'answerCell', { modifier: 'remaining', plural: true }), destination: { preposition: 'in', term: noun('view', { modifier: 'current' }) },
+    subject: individual ? noun('groupTest',{article:'no',modifier:'known'}) : { ...count('groupTest', f.knownSplits, undefined, 'available'), ...(f.knownSplits === 0 ? { quantity: 'no' as const } : {}) },
+    object: individual ? such('them') : noun(f.basis === 'first_candidate' ? 'candidate' : 'answerCell', { modifier: 'remaining', plural: true }), destination: { preposition: 'in', term: individual ? noun('view',{article:'this'}) : noun('view', { modifier: 'current' }) },
   });
-  if (f.posterior && evidence.includes(f.posterior.ref)) clauses.push(relate('so',
+  if (individual && f.posterior) {
+    clauses.push(action('leave',{
+      subject:noun('response',{modifier:f.posterior.response === 'GLOBAL' ? 'board-wide' : 'local'}),
+      object:count('candidate',remaining,f.posterior.previousCount),
+      destination:{preposition:'under',term:noun('hypothesis',{article:'this'})}
+    }));
+  } else if (f.posterior && evidence.includes(f.posterior.ref)) clauses.push(relate('so',
     f.posterior.response === 'GLOBAL'
       ? action('reach', { subject: noun('response', { modifier: 'earlier' }), object: count('cell', f.totalSites, f.totalSites), tense: 'past' })
       : action('stay', { subject: noun('response', { modifier: 'earlier' }), destination: { preposition: 'within', term: noun('group', { modifier: 'tested' }) }, tense: 'past' }),

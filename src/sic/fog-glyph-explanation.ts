@@ -142,23 +142,31 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
     ? noun('position', { modifier: 'predicted', of: noun('station', { modifier: 'moving' }), location: pixel(step.target) })
     : noun('station', { location: pixel(step.target) });
   const gap = ([x, y]: NativePoint) => Math.abs(x - step.target[0]) + Math.abs(y - step.target[1]);
+  // Name the remembered map only if the route's next cells and its matching
+  // exit are present in the pre-command atlas with retained observations.
+  const mapped = need === 'exit' && distance > 1 && step.entry && same(step.target, target.at)
+    && local.refs?.length && local.refs.every(ref => refs.includes(ref))
+    && local.atlas?.[pointKey(target.at)] === 'exit'
+    && [step.entry, step.to].every(at => local.atlas[pointKey(at)] && local.atlas[pointKey(at)] !== 'wall');
   if (contact || finish) {
     why.push(action('bring', { subject: command, object: piece, tense: 'should',
       destination: { preposition: 'to', term: destination },
       ...(need === 'color' ? { purpose: action('recolor', { object: motif }) } : {}) }));
-  } else if (stop || gap(step.to) >= gap(local.at)) {
+  } else if (mapped || stop || gap(step.to) >= gap(local.at)) {
     if (stop === 'transfer') why.push(action('carry', { subject: noun('transfer', { modifier: 'earlier' }), object: piece,
       origin: pixel(step.entry), destination: { preposition: 'to', term: pixel(step.to) }, tense: 'past' }));
     const next = stop === 'transfer' ? noun('entry', { location: pixel(step.entry) })
       : stop === 'refill' ? noun('refill', { location: pixel(step.to) }) : pixel(step.to);
-    why.push(action('move', { subject: command, object: piece, origin: pixel(local.at), tense: 'should',
-      destination: { preposition: 'to', term: next }, purpose: action('follow', { object: noun('route'),
+    why.push(action('move', { subject: command, object: piece, ...(!mapped ? { origin: pixel(local.at) } : {}), tense: 'should',
+      destination: { preposition: 'to', term: next }, purpose: mapped ? undefined : action('follow', { object: noun('route'),
         destination: { preposition: 'to', term: destination } }) }));
   } else {
     why.push(action('use', { subject: such('SIC'), object: command,
       purpose: action('approach', { object: destination }) }));
   }
-  const cost = action('require', { subject: noun('route'), object: count('move', distance) });
+  const cost = mapped ? action('show', { subject: noun('map', { modifier: 'remembered' }),
+    object: noun('route', { article: 'a', of: count('move', distance) }), destination: { preposition: 'to', term: destination } })
+    : action('require', { subject: noun('route'), object: count('move', distance) });
   const available = action('show', { subject: noun('gauge'), object: count('move', units, undefined, 'remaining') });
   why.push(relate(distance > units ? 'but' : 'and', cost, available, 'comma'));
   if (step.refills?.length && (stop !== 'refill' || step.refills.length > 1)) {
@@ -169,7 +177,8 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
     } else why.push(action('include', { subject: noun('route'), object: refills.length === 1 ? refills[0] : termList(...refills) }));
   }
   if (stop === 'refill') why.push(action('restore', { subject: noun('refill'), object: noun('reserve'), tense: 'should' }));
-  why.push(action('leave', { subject: noun('route'), object: count('move', step.units, undefined, 'available'), tense: 'should' }));
+  why.push(mapped ? action('expect', { object: count('move', step.units, undefined, 'remaining'), location: destination })
+    : action('leave', { subject: noun('route'), object: count('move', step.units, undefined, 'available'), tense: 'should' }));
   const expected: Clause[] = [];
   if (stop === 'transfer') expected.push(check(action('reach', { subject: piece,
     object: noun('entry', { location: pixel(step.entry) }), state: 'first' })));

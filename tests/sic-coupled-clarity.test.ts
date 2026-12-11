@@ -141,3 +141,13 @@ test('a retained clearance after returning control to the pair is not a fictitio
   assert.equal(sites.clearedUse?.evidence, sample(1).decisionRef);
   assert.doesNotThrow(() => retainNativeJson(sites));
 });
+
+test('a pair probe distinguishes a motionless return from a single moving member', () => {
+  const { row, facts } = pairFixture(1);
+  const probe = { ...facts, input: 'ACTION2', untested: ['ACTION2', 'ACTION3'],
+    sites: { ...facts.sites, matchingAppearance: true },
+    samples: [{ input: 'ACTION1', first: [0, 0], second: [0, 0] }] };
+  assert.match(text(probe, row).why, /Both pieces stayed in place after Up.*Down and Left.*ranks Down first.*each piece/);
+  probe.samples[0]!.second[1] = 1;
+  assert.doesNotMatch(text(probe, row).why, /stayed in place/);
+});
