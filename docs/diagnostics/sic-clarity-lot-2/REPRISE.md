@@ -1,5 +1,6 @@
 # SIC · Lot 2 · Campagne 9 en cours
 
+Série 4. [Quinze Why relus](campaign-9/approche.md). Projection C9 sur 71 gestes, 36 ajouts et 15 reformulations. Qualification du registre et de Chromium en cours.
 Série 3. [SK48 et SS07](campaign-9/contact.md) relus. Comparer maintenant les longues raisons avant admission.
 Série 2. [CWSE et BP35](campaign-9/motion.md) relus, huit retours proposés. Prochaine lecture SK48 L4 A93–94.
 Série 1. [RE86](campaign-9/selection.md) relu, candidats sans signature. Prochain contrôle CWSE L5 A113–114.

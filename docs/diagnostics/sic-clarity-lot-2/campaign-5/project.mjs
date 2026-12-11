@@ -1,3 +1,4 @@
+import {eighthRegistry} from '../campaign-9/import-reviews.mjs';
 import {seventhRegistry} from '../campaign-8/import-reviews.mjs';
 import {sixthRegistry} from '../campaign-7/import-reviews.mjs';
 // Verify C5 against the rebuilt C4 receipt before supplying the real viewer.
@@ -23,7 +24,7 @@ const c4 = read(local('../campaign-4/review-index.json'));
 const readings = read(local('readings.json')), approvals = read(local('verdicts.json'));
 const receipt = read(join(out,'field-review-viewer.json'));
 import { fifthRegistry } from '../campaign-6/import-reviews.mjs';
-const registry = fifthRegistry(sixthRegistry(seventhRegistry(read('src/sic/exact-field-reviews.json'))));
+const registry = fifthRegistry(sixthRegistry(seventhRegistry(eighthRegistry(read('src/sic/exact-field-reviews.json')))));
 const prev = readFileSync(join(out,'field-reviews.json'));
 assert.equal(hash(prev), c4.registrySha256);
 const merged = JSON.parse(prev);

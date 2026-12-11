@@ -1,3 +1,4 @@
+import { assignedApproach } from './assigned-approach-en.ts';
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { CursorTrial } from './marked-cursor-selection.ts';
@@ -198,6 +199,6 @@ export function transitionReason(choice: Choice, palette: readonly string[]): st
     if(Math.abs(dx)+Math.abs(dy)!==1||to[0]-from[0]!==dx||to[1]-from[1]!==dy)return;
     return `The planned push from ${xy(from)} to ${xy(to)} requires the controlled piece at ${xy(stance)}. This is the first of ${n} ${n===1?'move':'moves'} to get behind the piece. The route then aims for the mark at ${xy(futureSite)}.`;
   }
-  return pair(choice,palette)?.reason;
+  return assignedApproach(choice,palette) ?? pair(choice,palette)?.reason;
 }
 

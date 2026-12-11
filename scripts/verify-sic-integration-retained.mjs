@@ -200,6 +200,11 @@ const eighth = {
     "5c1bb5e77b3994e1cef6dface2289e067dee78913126f55f01f84cd6f4652bb5"
   ]
 };
+const ninth = {
+  'src/sic/resolution-summary.ts': ['5c1bb5e77b3994e1cef6dface2289e067dee78913126f55f01f84cd6f4652bb5',
+    'c05a029401e8e45d2b474bdddb8099cc1beacea22112ec3a2c95e4af401e4bd2'],
+};
+const checkedNinth = new Set();
 const checkedEighth = new Set();
 const checkedSeventh = new Set();
 const checkedFourth = new Set();
@@ -221,7 +226,12 @@ for (const [key, original] of Object.entries(originals)) {
       assert.equal(currentPair[0], preEighth, source.path + ' pre-C8 producer');
       checkedEighth.add(source.path);
     }
-    const expected = currentPair?.[1] ?? preEighth;
+    const revision = ninth[source.path], preNinth = currentPair?.[1] ?? preEighth;
+    if (revision) {
+      assert.equal(revision[0], preNinth, source.path + ' pre-C9 producer');
+      checkedNinth.add(source.path);
+    }
+    const expected = revision?.[1] ?? preNinth;
     if (latest) checkedSeventh.add(source.path);
     assert.equal(actual, expected, source.path + ' current producer');
     assert.equal(source.sha256, refresh ? initial : expected, name + ' source fingerprint');
@@ -232,6 +242,7 @@ for (const [key, original] of Object.entries(originals)) {
   assert.equal(digest(previous), original, name + ' historical catalogue');
   updates.set(name, current);
 }
+assert.equal(checkedNinth.size, Object.keys(ninth).length, 'Every C9 source must be accounted for');
 assert.equal(checkedEighth.size, Object.keys(eighth).length, 'Every C8 source must be accounted for');
 assert.equal(checkedSeventh.size, Object.keys(seventh).length, 'Every C7 fingerprint must match a source record');
 assert.equal(checkedFourth.size, Object.keys(fourth).length, 'Every C4 fingerprint must match a source record');

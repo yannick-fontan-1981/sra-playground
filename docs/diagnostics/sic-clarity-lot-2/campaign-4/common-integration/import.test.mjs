@@ -1,3 +1,4 @@
+import {eighthRegistry} from '../../campaign-9/import-reviews.mjs';
 import {seventhRegistry} from '../../campaign-8/import-reviews.mjs';
 import {sixthRegistry} from '../../campaign-7/import-reviews.mjs';
 import {fifthRegistry} from '../../campaign-6/import-reviews.mjs';
@@ -9,7 +10,7 @@ import {withFourthCampaign,checkLotTwoProjection} from './import-reviews.mjs';
 
 const read=file=>JSON.parse(readFileSync(new URL(file,import.meta.url)));
 const initial=readFieldReviews(), result=withFourthCampaign(initial);
-const native=fifthRegistry(sixthRegistry(seventhRegistry(read('../../../../../src/sic/exact-field-reviews.json'))));
+const native=fifthRegistry(sixthRegistry(seventhRegistry(eighthRegistry(read('../../../../../src/sic/exact-field-reviews.json')))));
 const catalogue=read('./catalogue.json');
 test('Every C4 opinion and renewal follows earlier reviews without altering the other lots',()=>{
   for(const [key,token] of result.lotTwoSignatures){

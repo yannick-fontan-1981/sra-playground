@@ -1,3 +1,4 @@
+import {eighthRegistry} from '../campaign-9/import-reviews.mjs';
 import {seventhRegistry} from '../campaign-8/import-reviews.mjs';
 // Run after the byte-for-byte C6 reconstruction. Read the action stream once,
 // before touching the evidence for the next command. No search or simulation.
@@ -194,7 +195,7 @@ for(const [name,x] of Object.entries({'verdicts.json':approvals,'quality-c7.json
   save(name,x);
   if(!draft)assert.equal(sha(x),sha(read(local(name))),name);
 }
-if(!draft)assert.equal(account.registry,hash(JSON.stringify(seventhRegistry(read('src/sic/exact-field-reviews.json')))+'\n'));
+if(!draft)assert.equal(account.registry,hash(JSON.stringify(seventhRegistry(eighthRegistry(read('src/sic/exact-field-reviews.json'))))+'\n'));
 save('ratings-c7.json',quality);
 save('field-review-viewer.json',receipt);
 save('field-reviews.json',registry);
