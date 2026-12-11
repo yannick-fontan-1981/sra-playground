@@ -40,9 +40,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        games: ['GLOB,GMAP,TRIA,ONDE,DICO','RSWP,REWI,UPST,CATR','LS20,LS19,TR87','SS06','SS09','SS08','SS07','WA30','CASC,GRAV,KATA,TRCP,MOTO','VC33,TEQU,VALV,VOIS','REGN,DC22','LP85','SS01','SS05','SC25']
+        include:
+          - id: probes
+            groups: 'GLOB,GMAP,TRIA,ONDE,DICO RSWP,REWI,UPST,CATR'
+          - id: patterns
+            groups: 'REGN,DC22 SC25'
+          - id: route
+            groups: 'LS20,LS19,TR87'
+          - id: links
+            groups: 'SS06 LP85'
+          - id: turns
+            groups: 'CASC,GRAV,KATA,TRCP,MOTO VC33,TEQU,VALV,VOIS'
+          - id: relay
+            groups: 'SS09'
+          - id: gates
+            groups: 'SS08'
+          - id: checks
+            groups: 'SS07'
+          - id: clicks
+            groups: 'WA30'
+          - id: contacts
+            groups: 'SS01 SS05'
     env:
-      GAMES: ${{ matrix.games }}
+      GROUPS_TO_READ: ${{ matrix.groups }}
       SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
     steps:
       - uses: actions/checkout@v4
@@ -52,28 +72,51 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Reproduce native prefixes in order
-        run: |
-          mkdir reader
-          git rev-parse HEAD > reader/source.sha
-          npm ci
-          node scripts/prepare-python.mjs
-          node scripts/check-sic-choice-rationale.mjs "$GAMES" auto reader/run.jsonl 1 sic > reader/native.log 2>&1 || { tail -c 1300 reader/native.log; exit 1; }
-      - name: Compare decisions and the rendered fields in Chromium
+      - name: Verify native sources and compare the rendered fields in Chromium
         env:
+          SIC_FRESH_SHA: '817d3b1ba8c21b86c501dad71ad486b0b0e6d5db'
           GH_TOKEN: ${{ github.token }}
-          # Capture all candidates before renewing any modified signatures.
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser/node_modules/playwright/index.mjs
         run: |
+          npm ci
+          source=817d3b1ba8c21b86c501dad71ad486b0b0e6d5db
+          run=48700193413
+          git fetch --no-tags --depth=1 origin "$source"
+          git diff --quiet "$source" HEAD -- src package.json package-lock.json ':!src/sic/exact-field-reviews.json' || {
+            echo "Run a new native audit for changed producers before activating these reviewed fields."
+            exit 1
+          }
           npm install --prefix "$RUNNER_TEMP/browser" --no-save --package-lock=false playwright@1.56.1
-          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium > reader/browser-setup.log
-          gh run download 48690710419 --name "reader-$GAMES-1" -D frozen
-          test "$(cat frozen/source.sha)" = "81d8b01654aafc194574146bbf18473f8182112b"
-          base=(frozen/fields.json)
-          node --max-old-space-size=6000 scripts/sic-lot5-inspect.mjs reader "${base[@]}" | tee reader/review.log
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium > "$RUNNER_TEMP/browser-setup.log"
+          fail=0
+          for games in $GROUPS_TO_READ; do
+            dir="report/$games"
+            archive="$run"
+            attempt=1
+            case "$games" in
+              LS20,LS19,TR87) attempt=2 ;;
+            esac
+            expected="$source"
+            for retry in $(seq 1 32); do
+              if gh run download "$archive" --name "reader-$games-$attempt" -D "$dir"; then break; fi
+              sleep 15
+            done
+            test "$(cat "$dir/source.sha")" = "$expected"
+            if [[ -f "$dir/fields.json" ]]; then mv "$dir/fields.json" "$dir/pre-admission.json"; fi
+            rm -f "$dir"/*-browser.json
+            git rev-parse HEAD > "$dir/renderer.sha"
+            base=()
+            if [[ ! "$games" =~ ^(LP85|SS01|SS05|SC25)$ ]]; then
+              gh run download 48631086560 --name "reader-$games-1" -D "frozen/$games"
+              test "$(cat "frozen/$games/source.sha")" = "7674863dd105f5b281389df3561dfa579904c443"
+              base=("frozen/$games/fields.json")
+            fi
+            node --max-old-space-size=6000 scripts/sic-lot5-inspect.mjs "$dir" "${base[@]}" | tee "$dir/review.log" || fail=1
+          done
+          exit "$fail"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reader-${{ matrix.games }}-${{ github.run_attempt }}
-          path: reader/
+          name: verified-${{ matrix.id }}-${{ github.run_attempt }}
+          path: report/
           retention-days: 60

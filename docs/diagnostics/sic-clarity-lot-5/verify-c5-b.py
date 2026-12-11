@@ -120,8 +120,8 @@ def check(row, fields, browser, initial, seen, args):
     offset = future['offset']
     assert 0 < offset < route['remaining']
     assert future['evidence'] in choice['evidence']
-    earlier, trigger = seen[future['evidence']]
-    assert earlier<row['sequence'] and future['command']=='ACTION'+str(trigger)
+    earlier, trigger, matched = seen[future['evidence']]
+    assert matched is True and earlier<row['sequence'] and future['command']=='ACTION'+str(trigger)
     # Only the executable prefix is archived in availableDecision. If the
     # transfer lies inside that prefix, independently compare the named body.
     suffix = row['availableDecision']['proposal']['steps'][f['index']:]
@@ -132,6 +132,13 @@ def check(row, fields, browser, initial, seen, args):
         assert projected['before']['actors'][who]==packed(origin) and projected['after']['actors'][who]==packed(body['to'])
     moves,goal = step_facts['remaining']['moves'], step_facts['remaining']['goal']
     assert 0<moves<route['remaining'] and goal in route['goals'] and route['finalActors'][who]==goal
+    # Distinguish a transfer onto the final goal from a visit followed by
+    # a departure. The first projected event in the group may concern a load.
+    assert origin != goal
+    if body['to']==goal:
+        assert offset == route['remaining']-1
+    assert all(part['after']['actors'][who]!=packed(goal) for part in prefix[:-1])
+    assert len(prefix)==route['remaining'] or prefix[-1]['after']['actors'][who]!=packed(goal)
     option, = (o for o in reason['options'] if ' may transfer the piece to ' in o.get('text',''))
     text = option['text']
     assert LABEL[row['command']['id']]+' should move the '+alignment[1]+' piece to ' in text
@@ -192,7 +199,7 @@ def audit(path,args,requested,panels):
                         raise ValueError(key) from exc
                 receipt = row['receipt'].get('nativeCheck') or {}
                 if receipt.get('observationRef'):
-                    seen[g][receipt['observationRef']] = n,row['command']['id']
+                    seen[g][receipt['observationRef']] = n,row['command']['id'],receipt.get('matched')
 
 
 if __name__=='__main__':
