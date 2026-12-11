@@ -83,8 +83,8 @@ export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: read
       // states the constraint without repeating an abstract ordering rule.
       origin: facts.source === facts.target ? from : source,
       destination: { preposition: 'to', term: facts.destination === facts.target ? to : destination } });
-  const clauses: Clause[] = [
-    compatible, transfer,
+  const clauses: Clause[] = [compatible, transfer];
+  const finalGoal = [
     action('mark', { subject: noun('reference', { modifier: 'visible' }), object: support(facts, facts.target) }),
     action('have', { subject: noun('plan'), object: count('transfer', facts.route.length, undefined, 'remaining'),
       purpose: action('form', { object: noun('stack', { article: 'a' }),
@@ -121,6 +121,8 @@ export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: read
         purpose: action('receive', { object: incoming }) }));
   }
 
+  // Keep the immediate hand-off next to the move that makes it possible.
+  clauses.push(...finalGoal);
   const arrival = action('reach', { subject: selected, object: destination });
   const expected = facts.selection
     ? check(action('select', { subject: noun('click'), object: facts.memberInk === undefined ? selection

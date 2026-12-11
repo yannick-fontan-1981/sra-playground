@@ -98,7 +98,8 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
     if (!combined) clauses.push(Array.isArray(facts.feedbackRows) && facts.feedbackRows.length === 0
       ? action('remain', { subject: count('answer', facts.candidates!, undefined, 'possible') })
       : action('fit', { subject: count('answer', facts.candidates!), object: noun('feedback', { modifier: 'observed' }) }));
-    clauses.push(action('fill', { subject: tile, object: slot, tense: 'should', purpose: action(unique ? 'match' : 'continue', { object: trial }) }));
+    clauses.push(action('fill', { subject: tile, object: slot, tense: 'should',
+      ...(unique || !facts.prefix.length ? { purpose: action(unique ? 'match' : 'continue', { object: trial }) } : {}) }));
     // Long sequences are easier to compare in order. The Check below still
     // locates each tile, including repeated colors, at its own measured slot.
     if (facts.prefix.length) {

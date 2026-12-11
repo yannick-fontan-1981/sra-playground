@@ -56,8 +56,8 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
           && (f.from[0] !== f.to[0] || f.from[1] !== f.to[1])
           && (f.to[0] !== f.target[0] || f.to[1] !== f.target[1])) {
           clauses.push(action('move', { subject: controlled, tense: 'should',
-            destination: { preposition: 'to', term: px(f.to) }, purpose: action('approach', { object: noun('support') }) }));
-          clauses.push(relate('when',check(pendingChange),action('occupy',{subject:noun('piece'),object:noun('support')})));
+            destination: { preposition: 'to', term: px(f.to) }, purpose: action('follow', { object: noun('route', { article: 'this' }) }) }));
+          clauses.push(relate('when',check(pendingChange),action('reach',{subject:noun('piece'),object:noun('support',{ink:f.activeColor})})));
         } else clauses.push(action('occupy', { subject: controlled, object: noun('support'), tense: 'should', purpose: check(pendingChange) }));
       }
     } else {
