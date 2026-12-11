@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {inflateSync} from 'node:zlib';
 import {toV6PublicObservation,validateV6PublicObservation} from '../../../src/runtime/v6-agent-protocol.ts';
 import {game,fresh,transition} from './engine.mjs';
 import {region} from './board.mjs';
@@ -15,7 +16,8 @@ const pick=i=>act(i?41:22,54);
 const witness=[['01','10'],['00','01'],['11','11'],['10','10'],['011','00'],['100','11']];
 const digest=data=>createHash('sha256').update(data).digest('hex');
 const page=execFileSync(process.execPath,[fileURLToPath(new URL('./offline.mjs',import.meta.url))],{encoding:'utf8'});
-assert.match(page,/<body><canvas width="64" height="64"><\/canvas><script type="module">[^<]*(?:[\s\S]*)<\/script><\/body>/);
+assert.equal(page.slice(page.indexOf('<body>')),'<body><canvas width="64" height="64"></canvas></body></html>');
+assert.match(page,/canvas\{display:block;width:64px;height:64px/);
 assert.doesNotMatch(page,/fillText|strokeText|<button|<input|<svg|<img|<video|\balert\(|textContent|innerHTML|\bsrc=|\bfetch\(/);
 let receipts=0, frames=0;
 function check(o){
@@ -29,10 +31,13 @@ function check(o){
   assert.ok(o.frameDurationsMs.slice(0,-1).every(ms=>ms>0));
   for(const image of p.frames){
     assert.equal(image.length,64);
+    let used=0;
     for(const row of image) {
       assert.equal(row.length,64);
       assert.ok(row.every(v=>Number.isInteger(v)&&v>=0&&v<16));
+      for(const v of row) used|=1<<v;
     }
+    assert.equal(used,65535);
     frames++;
   }
   receipts++;
@@ -40,6 +45,27 @@ function check(o){
 }
 const g=game();
 const opening=check(g.observe());
+// A preview that suppresses scripts must still have the exact same raster.
+const png=Buffer.from(page.match(/data:image\/png;base64,([A-Za-z0-9+/=]+)/)[1],'base64');
+const chunks={};
+for(let k=8;k<png.length;){
+  const size=png.readUInt32BE(k);
+  chunks[png.toString('ascii',k+4,k+8)]=png.subarray(k+8,k+8+size);
+  k+=size+12;
+}
+assert.equal(chunks.IHDR.readUInt32BE(0),64);
+assert.equal(chunks.IHDR.readUInt32BE(4),64);
+assert.deepEqual([...chunks.IHDR.subarray(8)],[4,3,0,0,0]);
+assert.equal(chunks.PLTE.toString('hex').toUpperCase(),colors.join('').replaceAll('#',''));
+const packed=inflateSync(chunks.IDAT);
+assert.equal(packed.length,64*33);
+for(let y=0;y<64;y++) {
+  assert.equal(packed[y*33],0);
+  for(let x=0;x<64;x++){
+    const b=packed[33*y+1+(x>>1)];
+    assert.equal(x%2?b&15:b>>4,opening.frame[y][x]);
+  }
+}
 for(const bad of [null,{id:5},act(-1,0),act(0,64),act(0.1,1),{...act(1,1),extra:true}])
   assert.throws(()=>g.step(bad),RangeError);
 assert.deepEqual(g.observe(),opening);
@@ -67,6 +93,8 @@ const stable=(a)=>{
   assert.deepEqual(after.frame,before.frame);
   assert.equal(after.stepIndex,before.stepIndex+1);
 };
+assert.equal(region(32,14,fresh()),'zoom');
+stable(act(32,14));
 stable(act(2,25)); stable(pick(0)); stable(act(5,54));
 const slow=play(probe(0));
 stable(pick(1));
@@ -112,5 +140,6 @@ for(const [reads,answers] of witness){
   }
 }
 assert.ok(s.round.won);
+assert.equal(region(5,54,s),'zoom');
 assert.equal(next(s,act(32,53)).level,0);
 console.log({sha256:digest(page),totals,canonicalFrames,receipts,frames,clickable});

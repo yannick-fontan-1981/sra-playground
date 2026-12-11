@@ -7,9 +7,10 @@ const ctx=canvas.getContext('2d',{alpha:false});
 ctx.imageSmoothingEnabled=false;
 const bitmap=ctx.createImageData(64,64);
 const rgb=palette.map(s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)));
+let magnified=false;
 const fit=()=>{
   const bound=Math.min(window.innerWidth,window.innerHeight);
-  const side=64*Math.max(1,Math.floor(bound/64));
+  const side=magnified?64*Math.max(1,Math.floor(bound/64)):64;
   canvas.style.width=canvas.style.height=side+'px';
 };
 window.addEventListener('resize',fit);
@@ -52,8 +53,10 @@ canvas.addEventListener('click',e=>{
   if(busy) return;
   const data=point(e);
   if(data.x<0||data.x>63||data.y<0||data.y>63) return;
+  const zoom=region(data.x,data.y,state)==='zoom';
   const next=transition(state,{id:6,data});
   state=next.state;
+  if(zoom){magnified=!magnified;fit();}
   play(next.observation);
 });
 canvas.addEventListener('pointermove',e=>{

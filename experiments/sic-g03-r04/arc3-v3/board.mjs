@@ -11,6 +11,8 @@ export const metal = [2,1], cool = [9,10], warm = [12,11], success = [14,0];
 const colors = [cool,warm];
 export const gateX = [15,48], keyX = [12,51], choiceX = [22,41];
 const lampX = [12,20,28,36,44,52];
+const gems = [[9,10],[14,1],[12,11],[13,8],[6,7],[15,2]];
+const zoomSpot = won=>won?[5,54]:[32,14];
 const center = 32;
 const emblems = [
   [62,99,65,65,65,99,62],
@@ -26,7 +28,7 @@ const tick = [0,1,3,70,108,56,16];
 const hintIcon = [28,34,42,34,20,0,28];
 const speedIcon = [0,68,102,119,102,68,0];
 const resetIcon = [30,33,65,64,69,38,7];
-const replayIcon = [62,65,73,77,73,65,62];
+const replayIcon = [32,48,60,62,60,48,32];
 const cross = [65,34,20,8,20,34,65];
 
 export function region(x,y,s) {
@@ -38,6 +40,7 @@ export function region(x,y,s) {
   };
   if (box(3,3,3,3)) return 'reset';
   if (box(60,3,3,3)) return 'speed';
+  if (box(...zoomSpot(s.round.won),5,5)) return 'zoom';
   const n=lampX.findIndex(a=>box(a,3,3,3));
   if(n>=0 && n<s.cleared && n!==s.level) return 'board'+n;
   if(s.round.won) return key(32,53,8,6) ? 'reset' : null;
@@ -136,12 +139,23 @@ export function raster(s, fx={}) {
   mask(3,3,resetIcon,2); mask(60,3,speedIcon,s.fast?11:3);
   rect(10,3,45,1,4);
   lampX.forEach((x,n)=>{
+    const [base,glint]=gems[n];
     if(s.level===n && !r.won) {
-      beveled(x,3,3,3,0,2); beveled(x,3,2,2,5,1); rect(x-1,2,3,3,11);
+      beveled(x,3,3,3,0,2); beveled(x,3,2,2,5,1);
     } else if(n<s.cleared) {
-      beveled(x,3,2,2,14,1); dot(x-1,2,0);
-    } else rect(x-1,2,3,3,3);
+      beveled(x,3,2,2,base,1);
+      rect(x-1,6,3,1,14);
+    }
+    rect(x-1,2,3,3,base);
+    rect(x-1,2,3,1,glint);
+    if(n<s.cleared) dot(x-1,3,0);
   });
+
+  // A gesture on this icon changes only the viewing scale.
+  const [zx,zy]=zoomSpot(r.won);
+  beveled(zx,zy,5,5,3); beveled(zx,zy,4,4,4);
+  marks(zx,zy,3,3,0);
+  for(const dx of [-1,1]) for(const dy of [-1,1]) dot(zx+2*dx,zy+2*dy,1);
 
   if (r.won) {
     // Six faceted lights above a trophy. The lower key starts a new run.
@@ -239,8 +253,6 @@ export function raster(s, fx={}) {
   } else if(sample==='conflict') {
     mask(center,36,[65,34,20,8,20,34,65],8);
     rect(center-3,36,7,1,12);
-  } else {
-    rect(30,36,5,1,3);dot(32,36,2);
   }
   if(fx.reward) {
     beveled(center,36,5,5,5,3);
@@ -262,7 +274,7 @@ export function raster(s, fx={}) {
       symbol(x,54,level.skin,i);
     } else {
       beveled(x,54,7,5,4); beveled(x,54,6,4,5);
-      for(let z=-3;z<=3;z+=3) rect(x+z-1,54,2,1,3);
+      for(let z=-4;z<=3;z+=3) for(let j=0;j<4;j++) dot(x+z+j,56-j,4);
     }
   }
   if(s.hint && ask && resting) {
