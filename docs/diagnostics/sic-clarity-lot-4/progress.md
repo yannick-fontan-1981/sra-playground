@@ -23,3 +23,5 @@ Le gel [c9ccd37c](https://github.com/yannick-fontan-1981/sra-playground/commit/c
 AS66 et GARE sont rejoués, puis GABA, PIPE et HANO. Les couples de masques d’AS66 ne démontrent aucun contrôle direct. Les deux indicateurs visibles de GABA A347 mesurent cinq et un pixels de large au même centre. Le Why peut être proposé. PIPE perd douze correspondances, six textes étant inchangés. Les 872 tests de contrats passent. Poursuivre par les contacts et les preuves de rotation.
 
 WA30 et SC25 séparent contact et progression. SERI, FOGW, PORT et S5I5 sont vérifiés dans Chromium. La mise à jour des producteurs invalide notamment 344 correspondances supplémentaires sur WA30. Les 24 Why de SERI départagent des clics jamais essayés. Sur PORT, le coût du passage reste distinct des visites restantes. Préparer les certificats sans écrire dans le registre.
+
+LS19 et TICT sont rejoués avec LS20 témoin. Le Check et le retour de A324 comparent le motif à la sortie mémorisée. Les six renvois à A272 sont conservés. CRAF, HPDL et MIND ont également terminé. Dernière étape de lecture, contrôler SS02 et SKBN puis construire le dossier de qualification et la continuité.

@@ -35,3 +35,11 @@ Le producteur de trajet est commun avec LS20. Le niveau 7 A346 du lot 5 illustre
 ## Portée des vérifications
 
 Les [tests dédiés](../../../../tests/sic-lot4-transformations-pass5.test.ts) distinguent le contact prévu du résultat lu et les premières rotations discriminantes des rotations ambiguës. Les quatre fichiers de tests ciblés (rotation, indicateurs, orientation des ouvertures, transformations) totalisent 17 cas locaux réussis. Les propositions sur les parcours complets restent soumises à la vérification commune. Aucun changement de politique de choix ou de registre.
+
+## Décisions après les groupes 2, 7 et 9
+
+Les quatre Why d’A321 à A324 de LS19 et le dernier Observed sont proposés. Les six choix A315–320 conservent A272. À A321–322, A320 est disponible et deux contacts sont encore prévus. À A323–324, A322 est également disponible et un seul contact reste à faire. A278 lie la cible mémorisée à la comparaison finale. À A324 la pièce atteint (25, 21), le motif tourne dans le sens horaire et la forme et la couleur ne changent pas. Le motif correspond à la sortie mémorisée en (49, 13). Les réserves 16 puis 15 sont respectivement mesurées avant et après. L’Observed ne prétend pas que l’agent soit déjà sorti.
+
+A66 et A71 décrivent un manque de quatre mouvements, sans confondre la réserve du départ avec la réserve prévue au contact. A204, A225 et A227 doivent encore mieux distinguer une recharge prévue d’une obligation. Le coût total est déjà couvert. Le témoin [LS20](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48676243130/job/149615103652) conserve ses sept niveaux et 393 gestes. Ses résultats sont hors des totaux éditoriaux.
+
+HPDL A24–25. Le texte hérité emploie « cyan ». La palette contrastée utilisée par le rendu dynamique l’appelle « blue ». Le premier retour atteint le violet et le second le bleu. Les quatre Why modifiés n’ajoutent pas de nouveau champ. TICT A23–26 distinguent l’ancien clic et le clic actuel. La réussite antérieure motive l’essai sans prédire sa réussite.
