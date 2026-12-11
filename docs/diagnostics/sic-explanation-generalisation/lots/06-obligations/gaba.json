@@ -1,0 +1,171 @@
+{
+  "source": "162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+  "run": 48713907139,
+  "consolidation": 48716157006,
+  "proofs": {
+    "16488205018": {
+      "zip": "1d05522f892378da0b5249a7822161a965a5e42b18baa70d6d400959112d7d6f",
+      "member": "cargo-transport.jsonl",
+      "sha256": "26d72e3ee9b61bb426aecfbdc8bbeb75efd4d80c92125bdc1c6f5ac3a96879e2"
+    },
+    "16488371005": {
+      "zip": "2490a3b6167601432cb862486e705f1a6f5fe66dfdbf0a741c6bd68118c84aff",
+      "member": "cargo-transport.jsonl",
+      "sha256": "4e457cb927b8b4fa4141fd28a0055e4d3c646856f3e8ebddc6efdd82152d279b"
+    },
+    "16487961876": {
+      "zip": "9c42fd1556383cddb7f2299c7cc6bb4a758cc18ab027e5699f9ff47cf21da6ac",
+      "member": "continuity.json",
+      "sha256": "2f605c346ab9a73c9d8c9310863bb855e7582dce8bf4d7076779f579e1e7f8eb"
+    }
+  },
+  "commonPrefix": 346,
+  "identicalSuffix": 100,
+  "normalizedTickets": 446,
+  "previewsReference": [
+    {
+      "action": 346,
+      "actor": "04789221138c1fce0d66c86f",
+      "indicator": "525e9ff1d48002f8fcab90e9",
+      "interface": {
+        "subject": [],
+        "indicator": []
+      },
+      "command": "ACTION1",
+      "basis": "observed_in_previous_level",
+      "witness": [
+        "5:revision:242:frame:214bfc6087040a0e",
+        "5:revision:243:frame:9f1641178516f90f"
+      ],
+      "source": [
+        108,
+        26
+      ],
+      "indicated": [
+        108,
+        16
+      ],
+      "actual": [
+        108,
+        26
+      ],
+      "status": "contradicted",
+      "previousMiss": "5:revision:284:frame:353e1327fec817cd",
+      "misses": 8
+    },
+    {
+      "action": 347,
+      "actor": "04789221138c1fce0d66c86f",
+      "indicator": "94e49564b8b865b18a4d073b",
+      "interface": {
+        "subject": [],
+        "indicator": []
+      },
+      "command": "ACTION1",
+      "basis": "observed_in_previous_level",
+      "witness": [
+        "5:revision:242:frame:214bfc6087040a0e",
+        "5:revision:243:frame:9f1641178516f90f"
+      ],
+      "source": [
+        108,
+        26
+      ],
+      "indicated": [
+        108,
+        16
+      ],
+      "actual": [
+        108,
+        26
+      ],
+      "status": "contradicted",
+      "previousMiss": "6:revision:347:frame:d9f750968ce8dd6a",
+      "misses": 9
+    }
+  ],
+  "reference": [
+    {
+      "action": 242,
+      "command": "ACTION1",
+      "reason": "cargo_translation_confirmed",
+      "before": "214bfc6087040a0e",
+      "after": "9f1641178516f90f",
+      "pixels": 50
+    },
+    {
+      "action": 346,
+      "command": "ACTION1",
+      "reason": "measure_prepared_return",
+      "before": "d9f750968ce8dd6a",
+      "after": "d9f750968ce8dd6a",
+      "pixels": 0
+    },
+    {
+      "action": 347,
+      "command": "ACTION1",
+      "reason": "measure_prepared_return",
+      "before": "d9f750968ce8dd6a",
+      "after": "d9f750968ce8dd6a",
+      "pixels": 0
+    },
+    {
+      "action": 348,
+      "command": "ACTION3",
+      "reason": "cargo_translation_confirmed",
+      "before": "d9f750968ce8dd6a",
+      "after": "9e50a773f432f231",
+      "pixels": 50
+    }
+  ],
+  "candidate": [
+    {
+      "action": 346,
+      "command": "ACTION1",
+      "reason": "measure_prepared_return",
+      "before": "d9f750968ce8dd6a",
+      "after": "d9f750968ce8dd6a",
+      "pixels": 0
+    },
+    {
+      "action": 347,
+      "command": "ACTION3",
+      "reason": "cargo_translation_confirmed",
+      "before": "d9f750968ce8dd6a",
+      "after": "9e50a773f432f231",
+      "pixels": 50
+    },
+    {
+      "action": 355,
+      "command": "ACTION5",
+      "reason": "attachment_distinguishes_touching_loads",
+      "before": "32e4d92d32164307",
+      "after": "6dc37886484d822a",
+      "pixels": 24
+    },
+    {
+      "action": 365,
+      "command": "ACTION5",
+      "reason": "cargo_delivery_confirmed",
+      "before": "421eb17bb65eac0e",
+      "after": "0a7978e8a3fffeea",
+      "pixels": 24
+    },
+    {
+      "action": 366,
+      "command": "ACTION1",
+      "reason": "cargo_translation_confirmed",
+      "before": "0a7978e8a3fffeea",
+      "after": "8cefc6367e7e3980",
+      "pixels": 50
+    },
+    {
+      "action": 446,
+      "command": "ACTION5",
+      "reason": "official_boundary",
+      "before": "d6f0826d3cc19aa3",
+      "after": "0f78d84375c521e1",
+      "pixels": 78
+    }
+  ]
+}
