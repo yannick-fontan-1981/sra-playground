@@ -1,3 +1,7 @@
+# SIC · Lot 2 · Campagne 6 en cours
+
+Série 1, [lecture SS07](campaign-6/ss07.md). Les reçus sont conservés, les nouvelles propositions restent à signer et à contrôler dans Playground. Base de reprise 73afc39d, main 1e48ce6c.
+
 # SIC · Lot 2 · Campagne 5 vérifiée
 
 **Prêt pour le rapprochement coordonné des cinq lots.** Branche `codex/sic-clarity-lot-2`. Le lot n’est pas fusionné vers main et le site n’a pas été publié.
