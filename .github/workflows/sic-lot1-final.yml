@@ -92,6 +92,7 @@ jobs:
           node "$D/../campaign-7/verifier-notes.mjs"
           node "$D/../campaign-7/verifier-decisions.mjs" "$RUNNER_TEMP/report/seventh"
           node "$D/../campaign-7/resume-ordinaire.mjs"
+          node "$D/../campaign-7/rapprochement.mjs" --check
       - name: Recheck protected continuity against the original tickets
         if: always() && !cancelled()
         env:
