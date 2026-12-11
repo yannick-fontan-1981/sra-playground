@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## ebdf07b1e470a980d89874aa98ca681e390500ac
+
+Les 21 jeux, 136 niveaux et 3 882 gestes réussissent sur e0c97021. LS20 conserve ses sept niveaux et 393 gestes. WA30 termine A613 avec L9 à 40 199 ms sur 51 000. Chromium vérifie 554 décisions, huit renvois, 1 686 champs ciblés et l’intégralité des 11 646 champs. La sélection propose 9 942 champs, dont les 9 762 positions P7. Elle laisse 1 704 réserves. 118 blancs sont devenus orange, dont 71 phrases identiques. Aucune signature installée.
+
+Prochaine action · Lire le premier éventuel refus de certificat, conserver les 9 762 positions P7, puis vérifier le verdict de continuité et synchroniser les références après validation.
+
 ## 5394df045ceaad20694c337ffde78e5e7f2a5bae
 
 Le second gel a terminé quatorze jeux et LS20. MIND A4 garde 27 possibles puis une borne de deux. A75 garde 7 776 puis au plus 155 si l’essai est rejeté. Ces bornes ne sont pas des observations du retour. Les quinze Why modifiés restent liés à leurs propres Check et Observed. Deux anciens blancs MIND et huit SC25 sont à rapprocher au bilan.
