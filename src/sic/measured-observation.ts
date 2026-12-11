@@ -1,3 +1,6 @@
+import { observedJointContradiction } from './observed-joint-contradiction.ts';
+import { observedControlTest } from './observed-control-test.ts';
+import { observedReorder } from './observed-reorder.ts';
 import { observedCarryReset } from './observed-carry-reset.ts';
 import { observedHighlight } from './observed-highlight.ts';
 import { observedMotion } from './observed-motion.ts';
@@ -23,10 +26,12 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
     || receipt.sequence!==choice.capturedAt.sequence+1 || receipt.fromLevel!==choice.capturedAt.level
     || (!won && receipt.toLevel!==receipt.fromLevel))return;
   const observation=guard.matched===false
-    ? (won ? undefined : observedCarryReset(choice,receipt,boards))
-    : observedPair(choice,receipt,won,boards.frames?.length??0,true)
+    ? (won ? undefined : observedCarryReset(choice,receipt,boards) ?? observedJointContradiction(choice,receipt,plan,boards))
+    : (won ? undefined : observedControlTest(choice,receipt,boards))
+    ?? observedPair(choice,receipt,won,boards.frames?.length??0,true)
     ?? observedCarry(choice,receipt,boards,won)
-    ?? (won ? undefined : observedMotion(choice,receipt,boards) ?? observedHighlight(choice,receipt,boards));
+    ?? (won ? undefined : observedMotion(choice,receipt,boards)
+      ?? observedHighlight(choice,receipt,boards) ?? observedReorder(choice,receipt,boards));
   if(!observation)return;
   const prefix=receipt.sessionId+':epoch:';
   const before=choice.capturedAt.observationRef, after=guard.observationRef;

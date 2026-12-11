@@ -64,29 +64,74 @@ function outline(choice: CapturedChoiceRationale, command: string, {before,after
 
 // A lateral guard establishes the column only. Require an exact translation
 // centered on the two tracked sites and a single unbroken animation track.
+// In a continued corridor the choice retains the route origin. Bind the
+// current step to its own pair of adjacent tile centres, then measure them.
 function lateral(choice: CapturedChoiceRationale, receipt: DirectionalReturn, {before,after,frames}: Boards): Clause | undefined {
-  const f = choice.facts as unknown as DescentClarityFacts, t = receipt.translation;
-  if (!t || f.input !== 'ACTION'+receipt.command || f.drop || !point(f.origin) || !point(f.target)
-    || f.origin[1] !== f.target[1] || f.origin[0] === f.target[0] || !inside(before,t.from) || !inside(after,t.to)
-    || !same(center(t.from),f.origin) || !same(center(t.to),f.target)
-    || !same(crop(before,t.from),t.sprite) || !same(crop(after,t.to),t.sprite)
-    || !same(crop(before,t.to),t.targetBefore) || same(t.targetBefore,t.sprite)
+  const f = choice.facts as unknown as DescentClarityFacts;
+  if (f.input !== 'ACTION'+receipt.command || f.drop || !point(f.origin) || !point(f.target)
+    || f.origin[1] !== f.target[1] || f.origin[0] === f.target[0]
     || !frames?.length || receipt.frameCount !== frames.length || !same(frames.at(-1),after)) return;
-  const {sprite} = t, width = sprite[0]!.length, direction = Math.sign(f.target[0]-f.origin[0]);
+  const direction = Math.sign(f.target[0]-f.origin[0]);
+  let origin = f.origin, t = receipt.translation;
+  if (choice.capturedAt.stepIndex > 0) {
+    const previous = choice.continuation;
+    const pitch = Math.abs(f.target[0]-f.origin[0])/(f.index+1);
+    if (!previous?.matched || previous.observationRef !== choice.capturedAt.observationRef
+      || previous.action !== choice.capturedAt.sequence || previous.reason !== 'lateral_displacement_observed'
+      || previous.guard !== 'descent_corridor_and_target_retained' || !f.movementKnown || !f.tiles
+      || f.index !== choice.capturedAt.stepIndex || !valid(f.index) || !valid(f.commands) || f.index >= f.commands
+      || !valid(pitch) || pitch < 3 || direction !== (receipt.command===3 ? -1 : receipt.command===4 ? 1 : 0)) return;
+    origin = [f.target[0]-direction*pitch, f.target[1]];
+    if (f.tiles[origin.join(',')] !== 'air' || f.tiles[f.target.join(',')] !== 'air'
+      || Object.keys(f.tiles).some(k=>{
+        const [x,y] = k.split(',').map(Number);
+        return y===origin[1] && Math.abs(x!-origin[0])>0 && Math.abs(x!-origin[0])<pitch;
+      })) return;
+    // A scrolling background may suppress native translation. Use only a
+    // complete, uniquely tracked patch inside the measured tile interval.
+    if (!t) {
+      const radius = Math.floor((pitch-1)/2);
+      const box = ([x,y]: Point): Box => [x-radius,y-radius,x+radius,y+radius];
+      const from = box(origin), to = box(f.target);
+      if (!same(f.target,f.endpoint) || f.index+1!==f.commands || !inside(before,from) || !inside(before,to)) return;
+      t = {from,to,sprite:crop(before,from),targetBefore:crop(before,to)};
+    }
+  }
+  if (!t || !inside(before,t.from) || !inside(after,t.to)
+    || !same(center(t.from),origin) || !same(center(t.to),f.target)
+    || !same(crop(before,t.from),t.sprite) || !same(crop(after,t.to),t.sprite)
+    || !same(crop(before,t.to),t.targetBefore) || same(t.targetBefore,t.sprite)) return;
+  const {sprite} = t, width = sprite[0]!.length;
   if (!(width%2 && sprite.length%2) || new Set(sprite.flat()).size < 2) return;
-  let last = t.from[0];
+  let last = t.from[0], lastY = t.from[1], extreme = t.to[1], returning = false;
   for (const rows of [before,...frames]) {
-    let found: number | undefined;
+    let found: Point | undefined;
     for (let y=0;y<=rows.length-sprite.length;y++) for (let x=0;x<=rows[y]!.length-width;x++) {
       if (rows[y]![x] !== sprite[0]![0] || !sprite.every((row,j) => row.every((ink,i) => rows[y+j]?.[x+i] === ink))) continue;
-      if (y !== t.from[1] || found !== undefined) return;
-      found = x;
+      if (found !== undefined) return;
+      found = [x,y];
     }
-    if (found === undefined || (found-last)*direction < 0) return;
-    last = found;
+    if (!found || (found[0]-last)*direction < 0) return;
+    const [x,y] = found;
+    if (y !== t.from[1] || extreme !== t.from[1]) {
+      if (receipt.translation || last !== t.to[0] || x !== last) return;
+      const offset = y-t.from[1], prior = lastY-t.from[1];
+      if (offset*prior < 0) return;
+      if (Math.abs(offset)>Math.abs(prior)) {
+        if (returning) return;
+        extreme = y;
+      } else if (Math.abs(offset)<Math.abs(prior)) returning = true;
+    }
+    last = x; lastY = y;
   }
-  if (last !== t.to[0]) return;
-  const motion = moved(noun('piece'),f.origin,f.target);
+  if (last !== t.to[0] || lastY !== t.to[1]) return;
+  const motion = moved(noun('piece'),origin,f.target);
+  if (extreme !== t.from[1]) {
+    const turn: Point = [f.target[0],extreme+Math.floor(sprite.length/2)];
+    return sentences(motion,relate('and',
+      action('reach',{subject:noun('pattern',{article:'its'}),object:pixel(turn),tense:'past'}),
+      action('return',{destination:{preposition:'to',term:pixel(f.target)},tense:'past'})));
+  }
   return frames.length > 1 ? {...motion,extent:count('frame',frames.length)} : motion;
 }
 
