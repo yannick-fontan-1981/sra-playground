@@ -1,5 +1,15 @@
 # Lot 5 — registre final des revues
 
+## Campagne 9 · 11 décembre 2026
+
+**6 488 champs blancs (55,61 %) et 5 179 orange (44,39 %).** Sur les 11 667 champs de 3 889 gestes, aucun ne manque. Les 105 admissions font gagner 0,90 point de couverture. Les 21 notes restent partielles, avec une moyenne de 4,09/5. Le gain de précision local ne suffit pas à rehausser la note d’un parcours.
+
+La relecture de 292 décisions sur 25 niveaux en ajoute 8 dans SS08. Le cumul atteint 1 449 décisions sur 100 niveaux, soit 37,26 % des gestes du lot. Tous les sauts du cumul ont été vérifiés dans Chromium. La comparaison automatique couvre les 134 niveaux des 21 jeux du lot et les onze jeux témoins.
+
+[Bilan](campagne-9-relecture.md) · [Journal](campagne-9-journal.md) · [Champs](reader-field-review.json) · [Signatures](campagne-9-signatures.json) · [Reçus](campagne-9-recus.json) · [Évaluation](campagne-9-evaluation.json) · [Validation](final-validation.json)
+
+Pour les campagnes 5 à 8, consulter les sections correspondantes de [REPRISE.md](REPRISE.md).
+
 ## Campagne 4 · 10 décembre 2026
 
 Les 21 jeux totalisent **5 761 champs blancs et 5 906 orange**, sans absence. La moyenne partielle de 3,99/5 porte sur 938 décisions et 90 niveaux. Les 241 remplacements et 53 améliorations visibles expliquent les 294 écarts de rendu. Les 196 renouvellements supplémentaires de SS07 concernent uniquement des contrôles déjà blancs. Les 2 076 signatures sont reconstruites, sans perte historique ni différence hors périmètre.
@@ -79,9 +89,9 @@ Le [détail des preuves](lecture-21.md#lire-les-enchaînements), les [textes ava
 
 ## Première activation · 4 345 blancs
 
-Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639459037) sur `92c56118` vérifie les 190 décisions du lot 5 et les 23 Check conservés pour SS07. Les 716 tests, le typage et la continuité sur archives passent. Les 11 667 champs du lot concordent avec le panneau. Les 142 actions relues donnent 420 images comparées pixel par pixel et 142 liens suivis. Le gain net est de 182 blancs, de 4 163 à 4 345, après renouvellement de huit Why de TR87. 
+Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639459037) sur `92c56118` vérifie les 190 décisions du lot 5 et les 23 Check conservés pour SS07. Les 716 tests, le typage et la continuité sur archives passent. Les 11 667 champs du lot concordent avec le panneau. Les 142 actions relues donnent 420 images comparées pixel par pixel et 142 liens suivis. Le gain net est de 182 blancs, de 4 163 à 4 345, après renouvellement de huit Why de TR87.
 
-Sur LS20, A345 à A347 et A392–393 citent directement A8 et A295. Sur REWI, A31 cite A27 et A30. SS09 A450 montre la pièce orange à l’image 3. La trace du préfixe n’enregistre ce retour qu’à A465. La preuve de l’Observed affiché vient du reçu immédiat. VOIS A181 et A185 sont inscrits dans la trace à A182 et A196. 
+Sur LS20, A345 à A347 et A392–393 citent directement A8 et A295. Sur REWI, A31 cite A27 et A30. SS09 A450 montre la pièce orange à l’image 3. La trace du préfixe n’enregistre ce retour qu’à A465. La preuve de l’Observed affiché vient du reçu immédiat. VOIS A181 et A185 sont inscrits dans la trace à A182 et A196.
 
 La lecture des couleurs du panneau confirme une erreur de désignation des pigments à TRCP A54 et une ambiguïté de cible à ONDE A8–9. Recontrôler ces deux parcours et les consommateurs du rendu partagé.
 

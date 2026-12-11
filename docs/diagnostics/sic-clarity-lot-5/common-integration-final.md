@@ -1,5 +1,11 @@
 # Lot 5 — dossier final pour l’intégration commune SIC
 
+## Campagne 9 · Intégration de tout le lot 5
+
+La [reprise de campagne 9](REPRISE.md) fait foi pour les références à intégrer et les protections communes. La demande finale de Yannick autorise la fusion du lot complet sur main et sa livraison privée. Les anciennes consignes de report sont conservées ci-dessous pour l’historique.
+
+Le [bilan](campagne-9-relecture.md) distingue 105 nouveaux blancs, 43 reformulations et 99 renouvellements sans changement de texte. La comparaison couvre 22 551 champs sur 32 jeux, dont les 21 du lot. Les 2 803 signatures sont reconstruites. Les 148 changements visibles concordent avec la sélection relue. Les 33 témoins de SS01 et SS05 et les 219 Check de SS07 sont préservés.
+
 ## Campagne 3 · 10 décembre 2026
 
 Le lot compte 5 520 champs blancs et 6 147 orange. Les 21 notes partielles donnent 3,94/5. Les 1 639 signatures sont contrôlées sur le rendu `fcd7d10a`. Les cinq lots conservent les mêmes champs témoins. Aucun déploiement.
@@ -86,9 +92,9 @@ Le [détail des preuves](lecture-21.md#lire-les-enchaînements), les [textes ava
 
 ## Première activation · 4 345 blancs
 
-Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639459037) sur `92c56118` vérifie les 190 décisions du lot 5 et les 23 Check conservés pour SS07. Les 716 tests, le typage et la continuité sur archives passent. Les 11 667 champs du lot concordent avec le panneau. Les 142 actions relues donnent 420 images comparées pixel par pixel et 142 liens suivis. Le gain net est de 182 blancs, de 4 163 à 4 345, après renouvellement de huit Why de TR87. 
+Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639459037) sur `92c56118` vérifie les 190 décisions du lot 5 et les 23 Check conservés pour SS07. Les 716 tests, le typage et la continuité sur archives passent. Les 11 667 champs du lot concordent avec le panneau. Les 142 actions relues donnent 420 images comparées pixel par pixel et 142 liens suivis. Le gain net est de 182 blancs, de 4 163 à 4 345, après renouvellement de huit Why de TR87.
 
-Sur LS20, A345 à A347 et A392–393 citent directement A8 et A295. Sur REWI, A31 cite A27 et A30. SS09 A450 montre la pièce orange à l’image 3. La trace du préfixe n’enregistre ce retour qu’à A465. La preuve de l’Observed affiché vient du reçu immédiat. VOIS A181 et A185 sont inscrits dans la trace à A182 et A196. 
+Sur LS20, A345 à A347 et A392–393 citent directement A8 et A295. Sur REWI, A31 cite A27 et A30. SS09 A450 montre la pièce orange à l’image 3. La trace du préfixe n’enregistre ce retour qu’à A465. La preuve de l’Observed affiché vient du reçu immédiat. VOIS A181 et A185 sont inscrits dans la trace à A182 et A196.
 
 La lecture des couleurs du panneau confirme une erreur de désignation des pigments à TRCP A54 et une ambiguïté de cible à ONDE A8–9. Recontrôler ces deux parcours et les consommateurs du rendu partagé.
 

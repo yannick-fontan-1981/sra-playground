@@ -1,5 +1,47 @@
 # SIC · Lot 5 · Reprise du 11 décembre 2026
 
+## Campagne 9 · Clôture du 11 décembre 2026 à Recife
+
+**6 488 champs blancs (55,61 %) et 5 179 orange (44,39 %).** Sur les 11 667 champs de 3 889 gestes, aucun ne manque. Les 105 admissions font gagner 0,90 point de couverture. Les 21 notes restent partielles, avec une moyenne de 4,09/5. Le gain de précision local ne suffit pas à rehausser la note d’un parcours.
+
+La relecture de 292 décisions sur 25 niveaux en ajoute 8 dans SS08. Le cumul atteint 1 449 décisions sur 100 niveaux, soit 37,26 % des gestes du lot. Tous les sauts du cumul ont été vérifiés dans Chromium. La comparaison automatique couvre les 134 niveaux des 21 jeux du lot et les onze jeux témoins.
+
+[Bilan](campagne-9-relecture.md) · [Journal](campagne-9-journal.md) · [Champs](reader-field-review.json) · [Signatures](campagne-9-signatures.json) · [Reçus](campagne-9-recus.json) · [Évaluation](campagne-9-evaluation.json) · [Validation](final-validation.json)
+
+### Effets sur la lecture
+
+| Champ | Orange devenu blanc | Blanc reformulé | Texte inchangé, preuve renouvelée |
+| --- | ---: | ---: | ---: |
+| Why | 29 | 0 | 61 |
+| Check | 44 | 35 | 9 |
+| Observed | 32 | 8 | 29 |
+| Total | 105 | 43 | 99 |
+
+Les 148 changements visibles se répartissent entre 105 nouveaux blancs et 43 reformulations. Les 99 renouvellements conservent la formulation et la couleur. Les 2 698 positions historiques ont été conservées. Les admissions nouvelles concernent SS09 (+50), LS20 (+29), SS08 (+14), SS06 (+6) et CASC (+6). Chaque choix est documenté avec le texte antérieur et la preuve de la composition retenue.
+
+### Vérifications
+
+**Production** [`8cb573a00d84ff78d026c197ac3d396958070533`](https://github.com/yannick-fontan-1981/sra-playground/commit/8cb573a00d84ff78d026c197ac3d396958070533). Les quinze groupes de [48811631160](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48811631160) ont rejoué depuis L1 avec un worker par jeu, sur la première tentative de ce gel. Les seize jobs ont réussi. Le typage, 910 tests principaux, 216 tests ciblés et les consommateurs communs ([48811631307](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48811631307)) ont réussi. La continuité porte sur 175 entrées réparties dans 26 fichiers. Le rapprochement des 32 jeux, 213 niveaux et 7 517 gestes ([48812523209](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48812523209), artefact `16537799991`) conserve commandes, images, animations, préfixes, effets physiques, budgets et résultats. Le complément [48814361006](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48814361006) vérifie 26 décisions.
+
+**Rendu** [`00753456cbd47c47a9a2257e20cc30fd9a589e65`](https://github.com/yannick-fontan-1981/sra-playground/commit/00753456cbd47c47a9a2257e20cc30fd9a589e65). Les dix groupes Chromium, le contrôle et la compilation de [48815224516](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48815224516) ont réussi. La référence est [48803174819](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48803174819). Sur les 22 551 champs comparés, les 148 différences visibles sont toutes prévues. Avec les témoins, 5 771 images et 1 927 liens ont été contrôlés. Le lot en compte respectivement 5 054 et 1 688. Les 89 fichiers compilés de l’artefact `16538842105` ont été vérifiés par empreinte, ainsi que le registre actif. Les 2 803 empreintes du lot sont présentes dans le JavaScript livré.
+
+**Reconstruction** [`436616e57f3899d5ded245da4f267a27b24c39ae`](https://github.com/yannick-fontan-1981/sra-playground/commit/436616e57f3899d5ded245da4f267a27b24c39ae), [48815909769](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48815909769), artefact `16540525049`. Les quatre relectures et les vérifications historiques couvrent les 2 803 signatures du registre. Les 33 champs de SS01 et SS05 gardent leur affichage et les 31 blancs de ce témoin ont été reconstruits. À SS01 A37, Why reste orange et les deux autres champs blancs. Les 219 Check de SS07 sont identiques. Aucune régression relevée sur les parcours vérifiés. Le premier gel refusé pour la sérialisation de Space est détaillé dans le journal.
+
+**Mesures**. Du premier groupe natif du gel retenu au dernier contrôle, 29,67 minutes. Les rejeux ont demandé 8,27 minutes murales et 48,07 minutes cumulées avec un pic de 10 groupes simultanés. Le temps imputé aux niveaux totalise 2 481 232 ms. Les marges observées atteignent 12 536 ms à LS20 L6, 8 155 ms à WA30 L9 et 10 883 ms à CASC L6. Les budgets restent inchangés.
+
+**Intégration**. Le dernier `main` contrôlé avant fusion est [`1e48ce6c03513fe87ef14be3f751fe5031a7fd01`](https://github.com/yannick-fontan-1981/sra-playground/commit/1e48ce6c03513fe87ef14be3f751fe5031a7fd01). Il est entièrement inclus. La demande finale de Yannick autorise la fusion de tout le lot 5 dans `main` et sa livraison privée. Le contrôle de publication doit vérifier l’égalité des arbres Git complets et l’accès existant. Les identifiants de fusion et de version sont à relever après publication.
+
+### Reprise pour la campagne 10
+
+Partir de la tête distante effectivement livrée. Vérifier les deux références et les admissions communes avant tout changement. Lire [les notes](lecture-21.md) et les sections nécessaires du [bilan](campagne-9-relecture.md). Utiliser les reçus et les quatre séries de campagne 9 avant tout nouveau rejeu. Pour reconstruire les registres, partir du registre de campagne 8 au commit `34f49d5bd391e9d053b7c048dc2fff901a763a55` et utiliser les versions des scripts au SHA de reconstruction.
+
+1. Reprendre les Why de SS09 A86, A94, A102, A110 et A111. Préciser le choix utile après perte de la première prémisse. Distinguer proposition et essai exécuté à A528–541.
+2. Reprendre les retours de LS20 après les dix transferts et les contacts répétés. Conserver la distinction entre prévision, réserve mesurée et position effectivement vue.
+3. Approfondir les autres poussées de SS06 et SS08. Refuser toute perte des deux passages ou des diagnostics d’appui masqué. Conserver la différence entre poussée décalée et échange établi.
+4. Étudier les récepteurs d’états différents dans RSWP et les possibilités de lecture isolée plus courte de DICO. Pour CASC A68, GMAP, GRAV et TR87, préserver les incertitudes tant que les observations ne tranchent pas.
+
+Maintenir les justificatifs pour chaque champ, les témoins communs, le typage, les tests, le rejeu GitHub depuis L1 et la continuité. Vérifier les retours physiques, Chromium et la reconstruction indépendante. Mettre à jour ce dossier à chaque série confirmée. Terminer chaque campagne par le tableau complet et un prompt autonome pour la suivante, qui reconduit lui-même cette obligation.
+
 ## Campagne 8 · Clôture du 11 décembre 2026 à Recife
 
 **6 383 blancs (54,71 %) et 5 284 orange (45,29 %) sur 11 667 champs.** Aucun absent. Les 194 nouvelles admissions font gagner 1,66 point de couverture. La moyenne des 21 notes partielles passe de 4,08 à 4,09/5. La couleur ne décide pas de la note.
@@ -196,9 +238,9 @@ Le [détail des preuves](lecture-21.md#lire-les-enchaînements), les [textes ava
 
 ## Première activation · 4 345 blancs
 
-Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639459037) sur `92c56118` vérifie les 190 décisions du lot 5 et les 23 Check conservés pour SS07. Les 716 tests, le typage et la continuité sur archives passent. Les 11 667 champs du lot concordent avec le panneau. Les 142 actions relues donnent 420 images comparées pixel par pixel et 142 liens suivis. Le gain net est de 182 blancs, de 4 163 à 4 345, après renouvellement de huit Why de TR87. 
+Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639459037) sur `92c56118` vérifie les 190 décisions du lot 5 et les 23 Check conservés pour SS07. Les 716 tests, le typage et la continuité sur archives passent. Les 11 667 champs du lot concordent avec le panneau. Les 142 actions relues donnent 420 images comparées pixel par pixel et 142 liens suivis. Le gain net est de 182 blancs, de 4 163 à 4 345, après renouvellement de huit Why de TR87.
 
-Sur LS20, A345 à A347 et A392–393 citent directement A8 et A295. Sur REWI, A31 cite A27 et A30. SS09 A450 montre la pièce orange à l’image 3. La trace du préfixe n’enregistre ce retour qu’à A465. La preuve de l’Observed affiché vient du reçu immédiat. VOIS A181 et A185 sont inscrits dans la trace à A182 et A196. 
+Sur LS20, A345 à A347 et A392–393 citent directement A8 et A295. Sur REWI, A31 cite A27 et A30. SS09 A450 montre la pièce orange à l’image 3. La trace du préfixe n’enregistre ce retour qu’à A465. La preuve de l’Observed affiché vient du reçu immédiat. VOIS A181 et A185 sont inscrits dans la trace à A182 et A196.
 
 La lecture des couleurs du panneau confirme une erreur de désignation des pigments à TRCP A54 et une ambiguïté de cible à ONDE A8–9. Recontrôler ces deux parcours et les consommateurs du rendu partagé.
 
