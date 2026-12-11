@@ -33,3 +33,9 @@ Les sept groupes nécessaires du run 48704722495 et les dix de 48712242669 sont 
 | MIND Check | 1 | 0 |
 
 Sur les 71 phrases inchangées, 59 relèvent du seul contexte et 12 Check de WA30 sont identiques à la lecture malgré une clause modifiée. Les 47 phrases restantes ont aussi changé. Les [positions précises](preflight-context.json) ne sont pas des admissions. Dans le groupe des 1 817 pertes plus anciennes, les six nouveaux changements de phrase portent sur quatre Check de WA30 et un Why de chacun des jeux GABA et CRAF.
+
+## Premier écart du gel
+
+Le [premier groupe WA30](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48788076762/job/149994187344) a terminé huit niveaux et 61 gestes de L9. Le contrôle s’arrête à 51 001 ms pour un budget de 51 000 ms. Les 608 commandes et leurs images initiales et finales correspondent au préfixe de P8. La [fiche d’écart](first-attempt.json) conserve les empreintes du ZIP et du préfixe. Celui-ci est la concaténation des listes JSON compactes de numéro, commande et images avant et après, avec un saut de ligne final par geste.
+
+Les neuf autres groupes du même gel ont réussi. LS20 conserve les trois formulations de chacun de ses 393 gestes. Un contrôle local des clauses des vingt autres jeux retrouve 8 412 propositions, dont 76 nouvelles. Il reste à contrôler les preuves liées dans les journaux natifs. Seul le groupe WA30 a été relancé depuis L1, sur le SHA a6be06c8 avec les mêmes limites. Le manifeste de qualification exige exactement une archive réussie par groupe et exclut la tentative incomplète.

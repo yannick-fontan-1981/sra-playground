@@ -23,7 +23,16 @@ for await (const line of lines(reviews)) {
 }
 const total=index.size;
 const unique=new Set();
-for(const dir of readdirSync(root).filter(s=>s.startsWith('lot4-'+source.sha+'-')).sort()){
+// A failed job and a same-SHA retry can coexist in the run. Only the
+// ten explicitly checked ZIPs from collect.py enter the qualification.
+const manifest=JSON.parse(readFileSync(new URL('./artifacts.json',import.meta.url)));
+const chosen=manifest.replays.map(a=>a.name).sort();
+const disk=new Set(readdirSync(root));
+assert.equal(new Set(chosen).size,10);
+assert.equal(chosen.length,10);
+for(const [batch,dir] of chosen.entries()){
+  assert.ok(dir.startsWith('lot4-'+source.sha+'-'+batch+'-') && /^lot4-[0-9a-f]{40}-[0-9]-[1-9][0-9]*$/.test(dir));
+  assert.ok(disk.has(dir));
   const path=join(root,dir),receipt=JSON.parse(readFileSync(join(path,'receipt.json')));
   assert.ok(receipt.validationPassed && receipt.sourceSha===source.sha && Number(receipt.runId)===source.run);
   if(receipt.games.length===1 && receipt.games[0]==='LS20')continue;
