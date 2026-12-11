@@ -1269,6 +1269,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
           schema: 'sic.preview-return.v1', beforeRef: b.observation_ref, afterRef: a.observation_ref,
           from: measuredPreview.forecast.from, indicated: measuredPreview.forecast.indicated,
           actual: measuredPreview.actual, status: measuredPreview.status, peers: measuredPreview.forecast.peers.length,
+          ...(measuredPreview.counts ? { counts: measuredPreview.counts } : {}),
         } : undefined;
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
         ? showPreparedControlReturn(outcome?.transport, a, n, frames)

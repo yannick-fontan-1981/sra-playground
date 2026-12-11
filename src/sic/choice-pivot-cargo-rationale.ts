@@ -135,9 +135,8 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
           object: noun('cell', { modifier: occupied ? 'occupied' : 'blocked', location: cell(blocked) }), instrument: command(input) }));
       }
     }
-    if (equalDetour) clauses.push(relate('and',
-      action('begin', {subject:noun('detour'),destination:{preposition:'with',term:command(facts.input)}}),
-      action('use', {subject:noun('plan'),object:command(input),origin:cell(start)}), 'comma'));
+    if (equalDetour) clauses.push(action('use', { object: command(facts.input),
+      purpose: action('enable', { object: command(input), origin: cell(start) }) }));
     else clauses.push(relate('and', action('move', { subject: command(facts.input), object: noun('piece', { modifier: 'controlled' }),
       tense: 'should', destination: { preposition: 'toward', term: cell(start) } }),
       action('use', { subject: noun('plan'), object: command(input), origin: cell(start) }), 'comma'));
@@ -207,7 +206,7 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
     }
   } else if (next?.intent === 'drop') {
     if (single && next.subject === subject && next.cargo[subject]?.length === 1) {
-      if (equalDetour) clauses.push(action('release', { subject: noun('piece',{modifier:'controlled'}),
+      if (equalDetour) clauses.push(action('release', { subject: such('SIC'),
         object: noun('tile',{modifier:'held'}), tense: facts.known ? 'can' : 'may', origin: cell(next.actor),
         destination: {preposition:'onto',term:receivers(next.cargo[subject])} }));
       else {
@@ -256,6 +255,9 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
         destination: { preposition: 'before', term: noun('sequence', { modifier: 'longer', plural: true }) } }),
       action('rank', { subject: noun('route', { modifier: 'complete', of: count('command', facts.plan.length) }), state: 'first',
         destination: { preposition: 'among', term: noun('sequence', { modifier: 'compared', plural: true }) } }));
+    else if (equalDetour) clauses.push(action('need', {
+      subject: noun('route', { modifier: 'shortest complete', of: noun('comparison', { article: 'this' }) }),
+      object: count('command', facts.plan.length) }));
     else clauses.push(action('use', { subject: noun('route', { modifier: 'complete', of: count('command', facts.plan.length) }),
       object: noun('command', { modifier: 'fewest', plural: true }),
       destination: { preposition: 'among', term: noun('route', { modifier: 'compared', plural: true }) } }));

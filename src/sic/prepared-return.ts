@@ -23,6 +23,7 @@ export interface PreviewReturnFacts {
   readonly actual: XY | null;
   readonly status: 'realized' | 'contradicted' | 'unobserved';
   readonly peers: number;
+  readonly counts?: { readonly before: number; readonly after: number };
 }
 type PreparedReturnFacts = ConfigurationReturnFacts | PreviewReturnFacts;
 const coordinate = (value: unknown): value is XY => Array.isArray(value) && value.length === 2 && value.every(Number.isSafeInteger);
@@ -95,6 +96,10 @@ export function composePreparedReturn(f: PreparedReturnFacts, receipt?: Directio
       ? action('predict', { subject: noun('mark', { location: point(f.indicated) }), object: noun('arrival', { article: 'a', modifier: 'new' }), negative: true, tense: 'past' })
       : action('cover', { subject: such('it'), object: noun('position', { modifier: 'indicated', location: point(f.indicated) }),
         ...(f.status === 'contradicted' ? { negative: true as const } : {}), tense: 'past' }));
+    if (!f.peers && f.counts?.before === 1 && f.counts.after === 1 && f.status !== 'unobserved') {
+      clauses.push(action('show', { subject: noun('board', { modifier: 'both', plural: true }), tense: 'past',
+        object: count('piece', f.counts.after, undefined, 'matching') }));
+    }
     if (!moved && f.status==='contradicted' && receipt) clauses.push(...temporaryChange(receipt,f));
     if (f.status === 'realized' && f.peers) clauses.push(action('stay', {
       subject: count('piece', f.peers, undefined, 'matching'), manner: 'in place', tense: 'past' }));

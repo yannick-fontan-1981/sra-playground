@@ -566,7 +566,11 @@ export function measureWitnessedArrival(
       : !same(subject.at, x.from) && covers(subject, x.indicated)
         ? 'realized'
         : 'contradicted';
-  return { forecast: x, status, actual: subject?.at ?? null, actualBox: subject?.box ?? null };
+  // The prediction lists peers. Count the actor independently on both boards
+  // before saying that it was the only matching piece.
+  const counts = live && subject && !x.peers.length && prior.length === 1 && now.length === 1
+    ? { before: prior.length, after: now.length } : undefined;
+  return { forecast: x, status, actual: subject?.at ?? null, actualBox: subject?.box ?? null, counts };
 }
 
 const visibleAtRecordedPosition = (frame: NativeRows, item: NativeObservation['entities'][number]) => item.mask.every(([dx, dy]) =>
