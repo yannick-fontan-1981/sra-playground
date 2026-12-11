@@ -1,10 +1,11 @@
+import {ninthRegistry} from '../campaign-10/import-reviews.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {readFieldReviews} from '../../../../scripts/sic-exact-field-catalogue.mjs';
 import {withNinthCampaign,eighthRegistry} from './import-reviews.mjs';
 
-const exact=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
+const exact=ninthRegistry(JSON.parse(readFileSync('src/sic/exact-field-reviews.json')));
 const changes=JSON.parse(readFileSync(new URL('verdicts.json',import.meta.url)));
 test('All historical certificates and the reviewed replacements are accounted for',()=>{
   const prior=eighthRegistry(exact);

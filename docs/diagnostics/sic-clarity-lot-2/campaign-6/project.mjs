@@ -1,3 +1,4 @@
+import {ninthRegistry} from '../campaign-10/import-reviews.mjs';
 import {eighthRegistry} from '../campaign-9/import-reviews.mjs';
 import {seventhRegistry} from '../campaign-8/import-reviews.mjs';
 import {sixthRegistry} from '../campaign-7/import-reviews.mjs';
@@ -154,7 +155,7 @@ for(const [name,x] of Object.entries({'verdicts.json':approvals,'quality-c6.json
   save(name,x);
   if(!draft)assert.equal(sha(x),sha(read(local(name))),name);
 }
-if(!draft)assert.equal(account.registry,hash(JSON.stringify(sixthRegistry(seventhRegistry(eighthRegistry(read('src/sic/exact-field-reviews.json')))))+'\n'));
+if(!draft)assert.equal(account.registry,hash(JSON.stringify(sixthRegistry(seventhRegistry(eighthRegistry(ninthRegistry(read('src/sic/exact-field-reviews.json'))))))+'\n'));
 save('ratings-c6.json',quality);
 save('field-review-viewer.json',receipt);
 save('field-reviews.json',registry);

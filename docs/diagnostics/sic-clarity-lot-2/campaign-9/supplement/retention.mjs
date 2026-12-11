@@ -1,3 +1,4 @@
+import {ninthRegistry} from '../../campaign-10/import-reviews.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -6,7 +7,7 @@ import {eighthRegistry} from '../import-reviews.mjs';
 const here=p=>new URL(p,import.meta.url);
 const read=p=>JSON.parse(readFileSync(here(p)));
 const hash=data=>createHash('sha256').update(JSON.stringify(data)+'\n').digest('hex');
-const current=read('../../../../../src/sic/exact-field-reviews.json');
+const current=ninthRegistry(read('../../../../../src/sic/exact-field-reviews.json'));
 const previous=eighthRegistry(current), report=read('../quality-c9.json');
 const old=read('../../campaign-8/quality-c8.json');
 const keys=(g,n,k)=>[g,n,k].join('/');

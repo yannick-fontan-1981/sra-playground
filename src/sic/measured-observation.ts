@@ -1,11 +1,14 @@
 import { observedTerminalMark } from './observed-terminal-mark.ts';
+import { observedContactLimit } from './observed-contact-limit.ts';
 import { observedAssignedFit } from './observed-assigned-fit.ts';
+import { observedClippedFit } from './observed-clipped-fit.ts';
 import { observedReceiverSites } from './observed-receiver-sites.ts';
 import { observedJointContradiction } from './observed-joint-contradiction.ts';
 import { observedControlTest } from './observed-control-test.ts';
 import { observedReorder } from './observed-reorder.ts';
 import { observedCarryReset } from './observed-carry-reset.ts';
 import { observedHighlight } from './observed-highlight.ts';
+import { observedHighlightAppearance } from './observed-highlight-appearance.ts';
 import { observedMotion } from './observed-motion.ts';
 import { observedCarry } from './observed-carry.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -34,9 +37,9 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
     ?? observedPair(choice,receipt,won,boards.frames?.length??0,true)
     ?? observedCarry(choice,receipt,boards,won)
     ?? (won ? undefined : observedMotion(choice,receipt,boards)
-      ?? observedHighlight(choice,receipt,boards) ?? observedReorder(choice,receipt,boards)
-      ?? observedAssignedFit(choice,receipt,boards) ?? observedReceiverSites(choice,receipt,boards)
-      ?? observedTerminalMark(choice,receipt,boards));
+      ?? observedHighlight(choice,receipt,boards) ?? observedHighlightAppearance(choice,receipt,boards) ?? observedReorder(choice,receipt,boards)
+      ?? observedAssignedFit(choice,receipt,boards) ?? observedClippedFit(choice,receipt,boards) ?? observedReceiverSites(choice,receipt,boards)
+      ?? observedTerminalMark(choice,receipt,boards) ?? observedContactLimit(choice,receipt,boards));
   if(!observation)return;
   const prefix=receipt.sessionId+':epoch:';
   const before=choice.capturedAt.observationRef, after=guard.observationRef;

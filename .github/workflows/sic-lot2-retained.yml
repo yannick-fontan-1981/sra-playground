@@ -3,6 +3,8 @@ on:
   push:
     branches: [codex/sic-clarity-lot-2]
     paths:
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/import*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/verdicts.json
       - docs/diagnostics/sic-clarity-lot-2/campaign-4/common-integration/import.test.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-6/import*.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-9/import*.mjs
@@ -39,7 +41,7 @@ jobs:
       - name: Exercise the optional joint importer and its negative cases
         run: |
           root=docs/diagnostics/sic-clarity-lot-2
-          node --test --test-concurrency=1 "$root"/campaign-{2,3,4}/common-integration/import.test.mjs "$root"/campaign-5/*.test.mjs "$root"/campaign-{6,7,8,9}/import.test.mjs
+          node --test --test-concurrency=1 "$root"/campaign-{2,3,4}/common-integration/import.test.mjs "$root"/campaign-5/*.test.mjs "$root"/campaign-{6,7,8,9,10}/import.test.mjs
       - name: Build the ordinary Playground with the reviewed sources
         run: |
           mkdir -p /tmp/retained
@@ -53,6 +55,7 @@ jobs:
           sha256sum src/sic/choice-rationale-reviewed.json src/sic/exact-field-reviews.json
           set -o pipefail
           node scripts/verify-sic-integration-retained.mjs | tee /tmp/retained/decisions.json
+          node docs/diagnostics/sic-clarity-lot-2/campaign-10/supplement/retention.mjs | tee /tmp/retained/campaign-10.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

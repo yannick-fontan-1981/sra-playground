@@ -1,4 +1,17 @@
-# SIC · Lot 2 · Campagne 9
+# SIC · Lot 2 · Campagne 10 en qualification
+
+Départ vérifié : f37a475fe74f4f3c4b5cb87b691b48bc0b8d566c. Main : 1e48ce6c03513fe87ef14be3f751fe5031a7fd01. Le code de C10 conserve les faits natifs et les deux sources séparées. Aucune fusion vers main ni publication du site.
+
+43 actions relues ; 8 admissions nouvelles, 4 Check CWSE reformulés, zéro renouvellement identique. Projection : 10 142 blancs, 1 522 orange, 2 634 triplets, 1 120 moments décisifs complets. Les notes C10 réévaluées sont RE86 4,8, SK48 4,6 et CWSE 4,5 ; les 19 autres gardent leurs axes, échantillons et versions. Qualification GitHub et Chromium encore à terminer : aucun résultat de contrôle non exécuté n’est déclaré acquis.
+
+Lectures : [RE86](campaign-10/re86.md), [SK48](campaign-10/sk48.md), [CWSE](campaign-10/cwse.md). La première action traitée a été RE86 L1 A25 après A24, sans utiliser la victoire A26. A164 n’a aucun point blanc avant Space ; le texte décrit son apparition. Les candidats facultatifs C9 ont été extraits avant modification des lecteurs, avec 71 comparaisons et 139 absences conservées.
+
+Suite immédiate : qualifier C4–C10, conservation, continuité, construction, TypeScript et Chromium sur la même source ; vérifier les nouvelles chaînes de renouvellement SS07 du lot 5 ; puis contrôler main distant et archiver bilan, 22 notes et prompt C11. Voir [progression](campaign-10/progress.md).
+
+---
+
+## Référence close : campagne 9
+
 
 Branche codex/sic-clarity-lot-2. Vérifier la tête distante, puis main et les autres lots. Dernier code entièrement testé `ed26a001489fe6e70c69c6dd5435d7292d3516bc`. Main de référence `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Aucune fusion du lot vers main et aucune publication indépendante du site.
 

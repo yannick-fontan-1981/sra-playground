@@ -78,8 +78,11 @@ export function observedHighlight(choice:CapturedChoiceRationale, r:DirectionalR
     if(!['marker_placement.test_selector','marker_placement.reuse_selector'].includes(choice.criterion)
       || f.active===null || !valid(f.active) || !same(f.cursor,f.from) || f.acquisitionProjection)return;
     const changes=before.reduce((n,row,j)=>n+row.filter((k,i)=>k!==after[j]![i]).length,0);
-    if(changes===3 && choice.criterion==='marker_placement.reuse_selector' && f.knownSelector
-      && !f.unmeasured.includes(f.command)){
+    const reused=choice.criterion==='marker_placement.reuse_selector' && f.knownSelector
+      && !f.unmeasured.includes(f.command);
+    const trial=choice.criterion==='marker_placement.test_selector' && !f.knownSelector
+      && f.unmeasured.includes(f.command) && !f.acquiredControls.some(c=>c[0]===f.command) && r.frameCount===1;
+    if(changes===3 && (reused || trial)){
       // Separate *locations*, not causes. The third change must be outside
       // both neighbourhoods and share neither endpoint colour. No HUD mask.
       const extra=before.flatMap((row,j)=>row.flatMap((a,i)=>{

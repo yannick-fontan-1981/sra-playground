@@ -1,8 +1,12 @@
-name: SIC lot 2 · Campaign 9 registry and Playground
+name: SIC lot 2 · Campaign 10 registry and Playground
 on:
   push:
     branches: [codex/sic-clarity-lot-2]
     paths:
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/checks/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/supplement/*.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-9/*.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-9/*.json
       - docs/diagnostics/sic-clarity-lot-2/campaign-9/checks/*.mjs
@@ -31,6 +35,7 @@ permissions:
 env:
   D: docs/diagnostics/sic-clarity-lot-2/campaign-5
   C: docs/diagnostics/sic-clarity-lot-2/campaign-4
+  TEN: docs/diagnostics/sic-clarity-lot-2/campaign-10
   NINE: docs/diagnostics/sic-clarity-lot-2/campaign-9
   EIGHT: docs/diagnostics/sic-clarity-lot-2/campaign-8
   SEVEN: docs/diagnostics/sic-clarity-lot-2/campaign-7
@@ -71,9 +76,10 @@ jobs:
           mkdir -p "$P/v382"
           mv frozen-source /tmp/c3
           node "$C/plan.mjs" "$C/sources.json" --all > "$P/all.json"
-          gh api "repos/{owner}/{repo}/actions/artifacts/16485065492/zip" > /tmp/viewer-c8.zip
-          unzip -q /tmp/viewer-c8.zip field-review-viewer.json browser/viewer.json reviews-c8.json.gz -d /tmp/c8
-          echo "c67494ecd53412f1972e2cc83166091a6a25f8aa72db9d26b30484cf450db978  /tmp/c8/reviews-c8.json.gz" | sha256sum -c -
+          gh api "repos/{owner}/{repo}/actions/artifacts/16486034598/zip" > /tmp/viewer-c9.zip
+          unzip -q /tmp/viewer-c9.zip field-review-viewer.json browser/viewer.json reviews-c9.json.gz -d /tmp/c9
+          echo "924d378a6bad66c06ddc407e73572605c764670e07ff4a42c8050c78101ccf13  /tmp/c9/reviews-c9.json.gz" | sha256sum -c -
+          node "$TEN/checks/c9-candidates.mjs" /tmp/c9/reviews-c9.json.gz
           python "$C/../campaign-2/acquire.py" "$P" "$P/all.json" --continuity
       - name: Verify the exact registry, command stream and all public returns
         id: registry
@@ -85,6 +91,8 @@ jobs:
           node "$SEVEN/project.mjs" "$P/fresh" "$OUT"
           node "$EIGHT/project.mjs" "$P/fresh" "$OUT"
           node "$NINE/project.mjs" "$P/fresh" "$OUT"
+          node "$TEN/project.mjs" "$P/fresh" "$OUT"
+          node "$TEN/supplement/retention.mjs"
           cmp src/sic/exact-field-reviews.json "$OUT/field-reviews.json"
           cmp "$D/quality-c5.json" "$OUT/quality-c5.json"
           node "$D/check-releases.mjs" "$P/fresh"
@@ -96,8 +104,8 @@ jobs:
         run: |
           npm run test:sic-continuity -- "$P"/continuity/*.jsonl > "$OUT/continuity.log" 2>&1 || { tail -c 850 "$OUT/continuity.log"; exit 1; }
           tail -c 520 "$OUT/continuity.log"
-          node "$NINE/checks/joint.mjs" "$P/fresh" /tmp/joint > "$OUT/joint.log" 2>&1 || { tail -c 1200 "$OUT/joint.log"; exit 1; }
-          node --test --test-concurrency=1 "$NINE"/*.test.mjs "$C"/../campaign-2/common-integration/import.test.mjs "$EIGHT"/*.test.mjs "$SEVEN"/*.test.mjs "$SIX"/*.test.mjs tests/sic-check-transition-en.test.ts tests/sic-check-carry-en.test.ts "$D"/*.test.mjs "$C"/common-integration/*.test.mjs "$C"/../campaign-3/common-integration/*.test.mjs tests/sic-clarity-transitions.test.ts tests/sic-clarity-interactions.test.ts tests/sic-choice-spatial-rationales.test.ts tests/sic-choice-recalled-rationales.test.ts tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts tests/sic-priority-returns.test.mjs tests/sic-linked-clarity.test.ts tests/sic-compartment-growth-clarity.test.ts tests/sic-shared-relation-clarity.test.ts tests/sic-repeated-linear-clarity.test.ts tests/sic-reflection-clarity.test.ts tests/sic-gravity-clarity.test.ts tests/sic-labeled-rule-clarity.test.ts tests/sic-guarded-carry-clarity.test.ts tests/sic-sequential-carry-clarity.test.ts tests/sic-reception-clarity.test.ts tests/sic-occurrence-clarity.test.ts tests/sic-prefix-clarity.test.ts tests/sic-column-clarity.test.ts tests/sic-queued-clarity.test.ts tests/sic-display-coupling-clarity.test.ts tests/sic-visible-configuration-clarity.test.ts tests/sic-visible-configuration-coverage.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-dnoi-field-candidate.test.ts tests/sic-coupled-clarity.test.ts tests/sic-observed-relay-clarity.test.ts tests/sic-replenishment-clarity.test.ts tests/sic-marker-placement-clarity.test.ts tests/sic-marker-layers.test.ts tests/sic-ordered-contact-clarity.test.ts tests/sic-support-selection-continuity.test.ts tests/sic-revealed-grid-clarity.test.ts tests/sic-navigate-revealed-grid.test.ts tests/sic-actor-composition-clarity-candidate.test.ts > "$OUT/controls.log" 2>&1 || { grep -A22 -E "✖|not ok" "$OUT/controls.log" | tail -160; exit 1; }
+          node "$TEN/checks/joint.mjs" "$P/fresh" /tmp/joint > "$OUT/joint.log" 2>&1 || { tail -c 1200 "$OUT/joint.log"; exit 1; }
+          node --test --test-concurrency=1 "$TEN"/*.test.mjs "$NINE"/*.test.mjs "$C"/../campaign-2/common-integration/import.test.mjs "$EIGHT"/*.test.mjs "$SEVEN"/*.test.mjs "$SIX"/*.test.mjs tests/sic-check-transition-en.test.ts tests/sic-check-carry-en.test.ts "$D"/*.test.mjs "$C"/common-integration/*.test.mjs "$C"/../campaign-3/common-integration/*.test.mjs tests/sic-clarity-transitions.test.ts tests/sic-clarity-interactions.test.ts tests/sic-choice-spatial-rationales.test.ts tests/sic-choice-recalled-rationales.test.ts tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts tests/sic-priority-returns.test.mjs tests/sic-linked-clarity.test.ts tests/sic-compartment-growth-clarity.test.ts tests/sic-shared-relation-clarity.test.ts tests/sic-repeated-linear-clarity.test.ts tests/sic-reflection-clarity.test.ts tests/sic-gravity-clarity.test.ts tests/sic-labeled-rule-clarity.test.ts tests/sic-guarded-carry-clarity.test.ts tests/sic-sequential-carry-clarity.test.ts tests/sic-reception-clarity.test.ts tests/sic-occurrence-clarity.test.ts tests/sic-prefix-clarity.test.ts tests/sic-column-clarity.test.ts tests/sic-queued-clarity.test.ts tests/sic-display-coupling-clarity.test.ts tests/sic-visible-configuration-clarity.test.ts tests/sic-visible-configuration-coverage.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-dnoi-field-candidate.test.ts tests/sic-coupled-clarity.test.ts tests/sic-observed-relay-clarity.test.ts tests/sic-replenishment-clarity.test.ts tests/sic-marker-placement-clarity.test.ts tests/sic-marker-layers.test.ts tests/sic-ordered-contact-clarity.test.ts tests/sic-support-selection-continuity.test.ts tests/sic-revealed-grid-clarity.test.ts tests/sic-navigate-revealed-grid.test.ts tests/sic-actor-composition-clarity-candidate.test.ts > "$OUT/controls.log" 2>&1 || { grep -A22 -E "✖|not ok" "$OUT/controls.log" | tail -160; exit 1; }
           tail -8 "$OUT/controls.log"
           node "$C/common-integration/check-framed-centres.mjs" "$P/fresh/CATR/native.jsonl.audit.jsonl.gz"
           node "$C/common-integration/recheck-interactions.mjs" "$P/fresh" > "$OUT/measurements.log"
@@ -113,13 +121,13 @@ jobs:
         run: |
           node --max-old-space-size=6000 "$C/playground.mjs" "$OUT" "$OUT/browser"
           node "$NINE/passages.mjs" "$OUT" "$OUT/browser"
-          node "$NINE/checks/compare-dom.mjs" /tmp/c8 "$OUT" | tee "$OUT/dom-c9.json"
-          test -s "$OUT/dom-c9.json"
+          node "$TEN/checks/compare-dom.mjs" /tmp/c9 "$OUT" | tee "$OUT/dom-c10.json"
+          test -s "$OUT/dom-c10.json"
           cat "$OUT/joint.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lot2-c9-viewer-${{ github.sha }}
+          name: lot2-c10-viewer-${{ github.sha }}
           path: /tmp/lot2-release/
           retention-days: 30
 
