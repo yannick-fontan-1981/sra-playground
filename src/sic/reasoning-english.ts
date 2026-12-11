@@ -216,7 +216,7 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'remembered' | 'retained' | 'internal' | 'smaller' | 'behind' | 'occupied' | 'unplanned' | 'failed'
   | 'equal' | 'unknown' | 'predicted' | 'narrow' | 'wider' | 'facing' | 'autonomous'
   | 'waiting' | 'allowed' | 'resting' | 'fixed' | 'feasible' | 'swatch' | 'solid' | 'clear' | 'mapped' | 'additional' | 'protected'
-  | 'stored' | 'local' | 'relative' | 'unrefused' | 'rightmost' | 'lowest' | 'aligned' | 'tracked' | 'pending' | 'minimum' | 'unconfirmed' | 'vacated' | 'periodic' | 'directional' | 'direct' | 'unmapped' | 'recorded' | 'displayed' | 'moving' | 'last' | 'untried' | 'refused'
+  | 'stored' | 'local' | 'relative' | 'unrefused' | 'rightmost' | 'lowest' | 'aligned' | 'tracked' | 'pending' | 'minimum' | 'unconfirmed' | 'vacated' | 'periodic' | 'directional' | 'direct' | 'unmapped' | 'recorded' | 'displayed' | 'moving' | 'last' | 'last untried' | 'untried' | 'refused'
   | 'either' | 'unique' | 'nominal' | 'unserved' | 'unlit' | 'clipped' | 'unvisited' | 'enclosing' | 'independent'
   | 'corresponding' | 'local' | 'consecutive' | 'covered' | 'competing' | 'contradicted' | 'occluded' | 'patterned' | 'unavailable'
   | 'conditional' | 'opposing' | 'closest' | 'trapped' | 'composed' | 'material' | 'connected'
@@ -237,7 +237,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
 
 type Action = {
   kind: 'action'; afterMoves?: { moves: number; anchor: Term }; subject?: Term; verb: keyof typeof verbs; object?: Term;
-  manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'clockwise' | 'counterclockwise';
+  manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'up' | 'down' | 'left' | 'right' | 'clockwise' | 'counterclockwise';
   state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed' | 'vertical' | 'horizontal';
   origin?: Term;
   instrument?: Term;

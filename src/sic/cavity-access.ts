@@ -1,4 +1,4 @@
-import { controlSample } from './slide-control-return.ts';
+import { controlSample, openingSample } from './slide-control-return.ts';
 import { explainSlide, measureSlide } from './slide-projection-clarity.ts';
 import { cavityAccessChoice, jointSlideChoice } from './choice-motion-rationales.ts';
 import { inputChoiceRationale } from './choice-input-rationale.ts';
@@ -689,7 +689,11 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
           ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
       const sample = !scored && proposal.measuresDirection && before.level_epoch === after.level_epoch
-        ? controlSample(proposal.actions[_index]!.action_ref, before.observation_ref, after.observation_ref, { before:first, after:second }) : undefined;
+        ? controlSample(proposal.actions[_index]!.action_ref, before.observation_ref, after.observation_ref, { before:first, after:second, frames })
+        : !scored && proposal.comparesSlot && !proposal.expectedFrame && before.level_epoch === after.level_epoch
+          && before.state === after.state && proposal.reviewOpenings && !observeMeasuredOpening(first, frames ?? [], state, proposal.reviewOpenings)
+          ? openingSample(proposal.actions[_index]!.action_ref, before.observation_ref, after.observation_ref,
+            { before:first, after:second }, proposal.reviewOpenings) : undefined;
       const boxes = proposal.expectedStop && state.body ? bodyOutsideMask(second, state.body, state.motion) : [];
       const matched = scored ? null : proposal.expectedFrame ? after.frame_hash === proposal.expectedFrame
         : proposal.expectedStop && boxes.length === 1

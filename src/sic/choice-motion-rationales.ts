@@ -89,6 +89,8 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
       if (facts.priorTests) {
         why.push(action('establish', { subject: c('test', facts.priorTests, 'earlier'), object: noun('slide', { of: direction }), tense: 'past', negative: true }),
           action('change', { subject: n('arrangement'), tense: 'past' }));
+      } else if (facts.firstTests === 1) {
+        why.push(action('be', { subject: direction, object: n('direction', 'last untried') }));
       } else {
         why.push(action('rank', { subject: n('testOrder'), object: direction, state: 'first',
           destination: { preposition: 'among', term: c('direction', facts.firstTests, 'untried') } }));
@@ -102,10 +104,12 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
           object: pair(n('position', 'initial'), n('position', 'resting')), destination: { preposition: 'after', term: direction } }));
     } else {
       if (facts.slots) {
-        why.push(action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'candidate') }));
-        if (facts.openings?.length) why.push(action('include', { subject: noun('opening', { modifier: 'candidate', plural: true }),
+        const locations = facts.openings?.length === facts.slots && facts.slots <= 3
+          ? termList(...facts.openings.map(center)) : undefined;
+        why.push(action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'candidate'),
+          ...(locations ? { location: locations } : {}) }));
+        if (!locations && facts.openings?.length) why.push(action('include', { subject: noun('opening', { modifier: 'candidate', plural: true }),
           object: termList(...facts.openings.slice(0, 3).map(center)) }));
-        why.push(action('remain', { subject: noun('role', { of: noun('opening', { article: 'these', plural: true }) }), state: 'unknown' }));
       } else why.push(action('change', { subject: n('obstacle'), object: noun('stop', { of: piece }), tense: 'may' }));
       if (control?.depth && probe) why.push(action('repeat', { subject: direction, object: n('transition', 'observed'),
         purpose: action('prepare', { object: noun('test', { of: probe }) }) }));
@@ -113,6 +117,7 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
         ? action('test', { subject: direction, object: noun('entry', { of: piece }), destination: { preposition: 'into', term: opening } })
         : action('measure', { subject: direction, object: noun('stop', { of: piece }), destination: { preposition: 'after', term: noun('movement', { of: n('obstacle') }) } }));
       if (!control?.depth && !facts.tracked) why.push(action('identify', { subject: direction, object: n('piece', 'controlled'), tense: 'may' }));
+      if (facts.slots) why.push(action('remain', { subject: noun('role', { of: noun('opening', { article: facts.slots === 1 ? 'this' : 'these', ...(facts.slots > 1 ? { plural: true } : {}) }) }), state: 'unknown' }));
       if (frontier) why.push(frontier.clause);
       if (facts.revised) why.push(action('repeat', { subject: n('return', 'earlier'), object: n('arrangement', 'known'), tense: 'past' }));
       expected = control?.depth
