@@ -15,16 +15,16 @@
   },
   "BP35": {
     "axes": [
-      4.2,
-      4.6,
       4.3,
+      4.6,
+      4.4,
       4.7
     ],
     "comments": [
-      "Le support sert de repère pendant le déplacement du cadre.",
-      "Le clic réemploie une inversion connue. La nouvelle direction de chute reste à établir.",
-      "Le déplacement latéral place la pièce avant le clic, puis vient une intervention sur son support.",
-      "Les repères de la pièce et du support permettent de distinguer le changement de vue du déplacement physique."
+      "Le lecteur sait maintenant à quel support comparer la pièce lorsque le cadre bouge. Le changement de repère reste exigeant sur les longues chutes.",
+      "L’état de la case disparue à A92 reste inconnu. À A197 et A311, le changement de direction est traité comme une prévision.",
+      "La préparation de l’appui puis le passage dessous expliquent l’ordre A85–86. Les inversions successives A350–353 gardent un but lointain peu visible.",
+      "Les cases communes et les positions confirment les déplacements. Les deux plus grandes translations dépendent de la mémoire du terrain."
     ]
   }
 }

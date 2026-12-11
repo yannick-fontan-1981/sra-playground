@@ -1,5 +1,7 @@
 # SIC · Lot 2 · Campagne 13 ouverte
 
+Série 4 · BP35. Les quatorze autres moments décisifs sont relus. Le support permet de mesurer le déplacement malgré le changement de vue. Les 1 235 anciennes signatures de COLM et BP35 sont conservées.
+
 Série 3 · [Neuf SS07 et quatre CWSE](campaign-13/transfer-probe.md). Vingt-six propositions vérifiées. Les treize Check et les cinq contradictions globales sont conservés.
 
 Série 2 · [COLM A56–58 et BP35 A311](campaign-13/gravity-pair.md). Huit propositions de plan vérifiées, les quatre retours restent inchangés.
