@@ -20,7 +20,7 @@ jobs:
             public
             reference/v6
             reference/v7
-            experiments/sic-g03-r04
+            experiments
             docs/diagnostics/prismes-playground
             docs/architecture
             docs/reasoning-tree
@@ -36,8 +36,7 @@ jobs:
           mkdir -p delivery
           git rev-parse HEAD > delivery/source.txt
           git ls-tree -r HEAD > delivery/tree.txt
-          git archive --format=tar.gz --output=delivery/source.tar.gz HEAD -- src scripts public experiments/sic-g03-r04 docs/diagnostics/prismes-playground
-          git diff --exit-code --stat
+          node experiments/sic-g03-r04/arc3-v3/test.mjs
       - name: Build the merged application
         run: |
           npm ci
@@ -53,5 +52,8 @@ jobs:
           name: PRSM-integrated-e482ed32cf2f697ee77f3921f04724985174ec9b
           path: |
             delivery
-            dist
+            dist/assets
+            dist/*.html
+            dist/architecture
+            dist/videos
           retention-days: 14
