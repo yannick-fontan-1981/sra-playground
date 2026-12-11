@@ -1,3 +1,4 @@
+import { travelQuestion } from './travel-reading.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 import type { BoundWalkingStep } from './verified-walking-series.ts';
 import type { ObservedTravel } from './observed-travel-frontier.ts';
@@ -32,13 +33,15 @@ export function markApproach(choice: ChoiceRationale | undefined, grid: Observed
   const expected = last ? sentences(check(test), check(advance))
     : check(relate('while', test, action('stay', { subject: noun('rest', { of: noun('board') }), state: 'unchanged' })));
   return choiceRationale(choice.criterion, index ? why : sentences(first, why), {
-    ...choice.facts, walk: { from: step.from, to: step.to, command: step.command.action_ref, index, pitch, phase }
+    ...choice.facts, travelGrid:grid, walk: { from: step.from, to: step.to, command: step.command.action_ref, index, pitch, phase }
   }, choice.evidence, { goal: action('reach', { object: mark }), expected });
 }
 
 // The first use of a changed tile has no known landing. A later use can
 // cite the observed landing but must still check the transfer itself.
-export function travelTrial(choice: ChoiceRationale | undefined, grid: ObservedTravel['grid']) {
+export function travelTrial(choice: ChoiceRationale | undefined, grid: ObservedTravel['grid'], moves?: ObservedTravel['moves']) {
+  const question=choice && travelQuestion(choice,grid,moves);
+  if (question) return question;
   if (!choice || !grid.pitch || !['travel.switch_on_changed_surface','travel.reuse_switch',
     'travel.reach_mark_before_contact'].includes(choice.criterion)) return choice;
   const { actor, target, command, reuse } = choice.facts;
@@ -52,7 +55,7 @@ export function travelTrial(choice: ChoiceRationale | undefined, grid: ObservedT
   if (!op || ![from,to,...(landing ? [landing] : [])].every(c => c.kind === 'site' && Number.isSafeInteger(c.column)
     && Number.isSafeInteger(c.row) && c.column > 0 && c.row > 0)) return choice;
   const piece = noun('piece',{ modifier:'controlled' });
-  const facts = { ...choice.facts, pitch, phase };
+  const facts = { ...choice.facts, pitch, phase, travelGrid:grid };
   if (choice.criterion === 'travel.switch_on_changed_surface' && actor === target)
     return choiceRationale(choice.criterion,sentences(
       action('change',{ subject:noun('surface',{ location:from }), tense:'past' }),

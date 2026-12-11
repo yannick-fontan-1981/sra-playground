@@ -1,5 +1,9 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Série 20 · Revue en cours · SS01 et SS05
+
+Départ `3d239957`. Artefacts de série 19 vérifiés avant tout rejeu. Les premiers producteurs sont sur `af963e24` et `2bc0b941`. Lancement de la revue depuis L1 avec le témoin de série 19. Comparer chaque champ aux deux versions, conserver les 1 336 admissions, puis synchroniser main et contrôler le registre, la continuité et Chromium. Aucun déploiement.
+
 ## Série 19 · Terminée · SS01 et SS05
 
 Branche `codex/sic-clarity-lot-3`, départ `a3adb7ff`. Corrections `6d9e16d3`, `280cd116`, `950e8026` et `b40332f1`. [Revue](series-19.md) et [notes](SCORES.md) enregistrées sur `caa73fcb`. Après la campagne, `origin/main` à `1e48ce6c` est déjà intégré. Le contrôle `c7488649` a relevé deux empreintes de source à renouveler pour SPOR. Registre historique revalidé à affichage identique. Aucune fusion vers main ni publication.

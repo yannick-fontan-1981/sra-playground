@@ -1,3 +1,4 @@
+import { relaySelectionReturn } from './relay-selection.ts';
 import { commandTerm } from './choice-input-rationale.ts';
 import { observedContactProgress } from './contact-progress.ts';
 import { observedTransferContact } from './transfer-contact.ts';
@@ -189,6 +190,7 @@ export function preparedPhysicalReturn(receipt: DirectionalReturn, choice: Captu
   const pre = /:revision:(\d+):frame:[a-f0-9]+$/.exec(observationRef), post = /:revision:(\d+):frame:([a-f0-9]+)$/.exec(after);
   if (!observationRef.startsWith(prefix) || !after.startsWith(prefix) || !pre || !post
     || Number(post[1]) !== Number(pre[1]) + 1 || nativeCheck.boardFingerprint && nativeCheck.boardFingerprint !== post[2]) return;
+  if (choice.facts.relaySelection) return won ? undefined : relaySelectionReturn(choice,receipt,boards);
   if (choice.criterion === 'prepared.test_aligned_transfer' || choice.criterion === 'prepared.reuse_witnessed_access' && choice.facts.transfer)
     return !won && receipt.frameCount === boards.frames?.length && boards.frames?.length && identical(boards.after, boards.frames.at(-1)!)
       ? observedTransferContact(choice, receipt, boards.before, boards.after) : undefined;

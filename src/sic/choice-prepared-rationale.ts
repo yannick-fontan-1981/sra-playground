@@ -1,3 +1,4 @@
+import { relaySelection } from './relay-selection.ts';
 import { contactProgress } from './contact-progress.ts';
 import { terminalTest, transferContact } from './transfer-contact.ts';
 import { contactPlacement } from './contact-placement.ts';
@@ -82,6 +83,9 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     if (relay) return emit('relay_finish', relay.why, { ...facts, scoring: null, relay: relay.proof },
       relay.goal, [...refs, contact.relay!.witness], relay.expected);
     const goal = check(action('reach', { subject: noun('actor'), object: target }));
+    const selection = relaySelection(contact,index,refs);
+    if (selection) return emit(step.passenger ? "prepare_boundary_support" : "test_aligned_transfer", selection.why,
+      { ...facts, relaySelection: selection.proof }, goal, refs, selection.expected);
     const contactCheck = preparedContactCheck(facts, refs);
     const leg = contactLeg(contact, index, rows, contactCheck);
     if (leg) return emit(step.role ? 'prepare_object_displacement' : 'reach_contact_stance',

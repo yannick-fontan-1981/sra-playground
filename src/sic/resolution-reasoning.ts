@@ -1,3 +1,4 @@
+import { travelReading } from './travel-reading.ts';
 import { measuredFinding } from './measured-finding.ts';
 import { observedCarryContact } from './carry-contact-return.ts';
 import { observedSharedArrivalReturn } from './shared-arrival-return.ts';
@@ -379,7 +380,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     ? pole.completion?.level === receipt.fromLevel : !pole.completion) ? composePoleTurnReturn(pole) : undefined);
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards) ?? fieldRepairReturn(receipt, choice, won, boards);
   const measured = compartment ? composeCompartmentReturn(compartment)
-    : preparedFinding ?? inputFinding ?? routeFinding ?? markedFinding ?? carryFinding ?? materialFinding ?? codeFinding ?? arrivalFinding ?? crossingFinding ?? poleFinding ?? fieldFinding
+    : preparedFinding ?? travelReading(choice,receipt,won,boards) ?? inputFinding ?? routeFinding ?? markedFinding ?? carryFinding ?? materialFinding ?? codeFinding ?? arrivalFinding ?? crossingFinding ?? poleFinding ?? fieldFinding
       ?? measuredFinding(receipt, plan, won, boards);
   const finding = measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {

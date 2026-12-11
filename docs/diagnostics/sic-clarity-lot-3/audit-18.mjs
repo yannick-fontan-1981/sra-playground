@@ -13,9 +13,9 @@ import { resolutionSentence, resultClauses } from '../../../src/sic/resolution-l
 
 const root = process.argv[2], read = path => JSON.parse(readFileSync(join(root,path)));
 const report = read('report.json'), source = report.sourceSha;
-assert.ok(report.verified && ['series-18','series-19'].includes(report.series));
+assert.ok(report.verified && ['series-18','series-19','series-20'].includes(report.series));
 const series = report.series.slice('series-'.length);
-const revision = series === '19';
+const revision = Number(series) >= 19;
 assert.deepEqual(report.games.map(g=>g.code),['SS01','SS05']);
 const hash = v => createHash('sha256').update(v).digest('hex'), digest = v=>hash(JSON.stringify(v));
 const key = e => (e.kind==='recovery' ? e.operation+':' : '')+e.sequence;
@@ -24,14 +24,22 @@ const short = ref => ref?.slice(ref.indexOf(':epoch:'));
 const local = path => readFileSync(new URL(path,import.meta.url));
 const manifest=JSON.parse(local('series-16-manifest.json'));
 const fields={Why:'reason',Check:'expectation',Observed:'result'}, coverage={};
-// The two native readings were extracted from artifact 16462736649, run 48658732686.
-// Keep the original observations as an independent physical reference.
-const previousSource='8bbf37e60bc959c34d9433043b51d4a667c27c72';
-const baseline=revision ? gunzipSync(local('series-18-readings.json.gz')) : null;
-if(baseline)assert.equal(hash(baseline),'5618e49218c291bfe28ca5386c7351fb96e03bc99462300e0212615defc1c6d3');
+// The native readings came from run 48658732686, artifact 16462736649 (S18)
+// and run 48680611424, artifact 16473821294 (S19). The original observations
+// are still checked independently against the frozen physical reference.
+const reference = series === '20' ? {
+  number:19, source:'d57682d259227060037e239373a2441ba6444737', approved:{SS01:710,SS05:626},
+  digest:'1a2310daee7a82b40dc63da6a7c5d30dfb70bc7f34d2d7e8fcb697fb940bc57c',
+} : {
+  number:18, source:'8bbf37e60bc959c34d9433043b51d4a667c27c72', approved:{SS01:400,SS05:491},
+  digest:'5618e49218c291bfe28ca5386c7351fb96e03bc99462300e0212615defc1c6d3',
+};
+const previousSource=reference.source, prefix='series-'+reference.number;
+const baseline=revision ? gunzipSync(local(prefix+'-readings.json.gz')) : null;
+if(baseline)assert.equal(hash(baseline),reference.digest);
 const priorReadings=baseline && JSON.parse(baseline);
-const previous=revision ? JSON.parse(local('series-18-review.json')).decisions : [];
-const delta={source,previousSource,wordingReference:baseline?'series-18':'series-16',games:{}};
+const previous=revision ? JSON.parse(local(prefix+'-review.json')).decisions : [];
+const delta={source,previousSource,wordingReference:baseline?prefix:'series-16',games:{}};
 for(const {code:game,actions,verified,comparison} of report.games) {
   const name='series-16-'+game+'-timeline.json.gz', bytes=local(name);
   assert.equal(hash(bytes),manifest.files.find(f=>f.path===name).sha256);
@@ -120,7 +128,10 @@ for(const {code:game,actions,verified,comparison} of report.games) {
       const clause=field==='reason'?step.reasoning?.why:field==='expectation'?step.reasoning?.expected:resultClauses(step).find(Boolean);
       const value=resolutionSentence(clause,a.publicBefore.palette,choice)??null;
       row.text[label]=value;
-      if(texts[label]!==orig.candidate[label])row.changed.push(label);
+      // Compare the actual candidate offered to the viewer. The complete native
+      // reading can concatenate several alternatives for a single observation.
+      const changed=series==='20' ? value!==approved.get(n).text[label] : texts[label]!==orig.candidate[label];
+      if(changed)row.changed.push(label);
       if(!value||!available||value===r.legacy[label]||(field==='result'&&!resultReady)) continue;
       const input={gameCode:game,field,choice,clause,legacy:r.legacy[label],palette:a.publicBefore.palette,
         returnedRef:returned,knownEvidence:retained};
@@ -136,6 +147,12 @@ for(const {code:game,actions,verified,comparison} of report.games) {
         assert.equal(exactFieldDigest({...input,knownEvidence:deprived}),undefined,game+n+label);
         negativeControls++;
       }
+    }
+    if(series==='20') {
+      const priorDecision=approved.get(n);
+      assert.equal(priorDecision.level,row.level);
+      for(const field of ['beforeSha256','afterSha256'])assert.equal(row.proof[field],priorDecision.proof[field]);
+      assert.deepEqual(priorDecision.legacy,orig.legacy);
     }
     if(row.changed.length)changes.candidate.push({action:n,fields:row.changed});
     const earlier=approved.get(n);
@@ -158,7 +175,7 @@ for(const {code:game,actions,verified,comparison} of report.games) {
   // A new clause shape can introduce an extra decisive moment. Also retain
   // the previous denominator so improved wording cannot hide a lost witness.
   if (revision) {
-    const fixed=JSON.parse(local('series-18-coverage.json'))[game];
+    const fixed=JSON.parse(local(prefix+'-coverage.json'))[game];
     const byId = new Map(rows.map(row => {
       const [moment] = selectDecisiveMoments([row], []);
       return [moment.id, moment];
@@ -168,18 +185,18 @@ for(const {code:game,actions,verified,comparison} of report.games) {
       assert.ok(current, id);
       return !current.hasDynamicTriplet || !current.sourceChoiceRetained || !current.priorEvidenceLinked;
     });
-    coverage[game].series18Panel={before:fixed.complete,after:fixed.total-absent.length,total:fixed.total,
+    coverage[game]['series'+reference.number+'Panel']={before:fixed.complete,after:fixed.total-absent.length,total:fixed.total,
       missing:absent,lost:absent.filter(id=>!fixed.missing.some(m=>m.id===id))};
   }
   writeFileSync(join(root,game+'-fields.json'),JSON.stringify(decisions));
   console.log(game,actions,frames,complete,moments.length,coverage[game].score);
   if(revision) {
     changes.negativeControls=negativeControls;
-    assert.equal(changes.unchangedApprovals+changes.reviewAgain.length,game==='SS01'?400:491);
-    console.log('S19_DELTA',game,JSON.stringify({legacy:changes.legacy,wordingReference:delta.wordingReference,
+    assert.equal(changes.unchangedApprovals+changes.reviewAgain.length,reference.approved[game]);
+    console.log('S'+series+'_DELTA',game,JSON.stringify({legacy:changes.legacy,wordingReference:delta.wordingReference,
       changedActions:changes.candidate.length,reviewAgain:changes.reviewAgain.length,
       unchangedApprovals:changes.unchangedApprovals}));
   }
 }
-if(revision)writeFileSync(join(root,'series-19-delta.json'),JSON.stringify(delta,null,2)+'\n');
+if(revision)writeFileSync(join(root,report.series+'-delta.json'),JSON.stringify(delta,null,2)+'\n');
 writeFileSync(join(root,report.series+'-coverage.json'),JSON.stringify(coverage,null,2)+'\n');

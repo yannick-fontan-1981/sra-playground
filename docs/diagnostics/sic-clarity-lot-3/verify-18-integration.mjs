@@ -22,11 +22,13 @@ const counts = { SS01: [36,32,42,79,61,116,37,41], SS05: [36,65,51,87,31,26,59,3
 const previous = local('series-17-review.json');
 const rounds = [[...previous.decisions, { ...previous.witness, approved: ['Check', 'Observed'] }],
   local('series-18-review.json').decisions];
-assert.ok(['series-18', 'series-19'].includes(request.series));
-const revision = request.series === 'series-19';
+assert.ok(['series-18', 'series-19', 'series-20'].includes(request.series));
+const series = Number(request.series.slice('series-'.length));
+const revision = series >= 19;
 if (revision) {
   assert.equal(request.phase, 'strict');
   rounds.push(local('series-19-review.json').decisions);
+  if (series === 20) rounds.push(local('series-20-review.json').decisions);
 }
 const address = (game, sequence) => game + '-' + sequence;
 const sampleId = sample => address(sample.game, sample.sequence);
@@ -41,18 +43,25 @@ for (const game of games) {
   assert.ok(request.priorityActions[game].length);
   targets[game] = [...new Set([...targets[game], ...request.priorityActions[game]])].sort((a,b) => a-b);
 }
-for (const rows of rounds) {
+for (const [idx, rows] of rounds.entries()) {
   const seen = new Set();
   for (const row of rows) {
     const key = address(row.game, row.action);
     assert.ok(games.includes(row.game) && Number.isInteger(row.action) && !seen.has(key), key);
     seen.add(key);
+    if (idx >= 3) {
+      const prior = reviewed.get(key);
+      assert.ok(prior, key + ' outside previous trajectory');
+      assert.equal(row.level, prior.level);
+      for (const name of ['beforeSha256','afterSha256']) assert.equal(row.proof[name], prior.proof[name]);
+    }
     assert.deepEqual([...new Set(row.approved)], row.approved);
     assert.ok(row.approved.every(label => Object.hasOwn(fields, label)), key);
     for (const label of reviewed.get(key)?.approved ?? [])
       assert.ok(row.approved.includes(label), key + ' dropped an earlier ' + label);
     reviewed.set(key, row);
   }
+  if (idx >= 2) assert.equal(seen.size, 837, 'full review required');
 }
 assert.ok(reviewed.get('SS01-376').approved.includes('Why'), 'missing reviewed Why at SS01 A376');
 if (revision) {
@@ -61,6 +70,27 @@ if (revision) {
   for (const [game, minimum] of [['SS01',400],['SS05',491]]) {
     const inherited = rounds[1].filter(r=>r.game===game).reduce((sum,r)=>sum+r.approved.length,0);
     assert.equal(inherited, minimum);
+  }
+}
+if (series === 20) {
+  for (const [game, minimum, missing] of [['SS01',710,26],['SS05',626,32]]) {
+    // Reserved candidates never enter the exact registry. Check them too so
+    // the editorial comparison and the scoring refer to the code under test.
+    const measured = read(join(out, game + '-fields.json'));
+    assert.equal(measured.length, counts[game].reduce((sum, n) => sum + n, 0));
+    for (const [index, decision] of measured.entries()) {
+      const id = address(game, index + 1), row = reviewed.get(id);
+      assert.ok(row, id);
+      for (const key of ['game','action','level','criterion','decisionRef','afterRef','links','legacy','text','sha256','signatures'])
+        assert.deepEqual(decision[key], row[key], id + ' ' + key);
+    }
+    const prior = rounds[2].filter(r => r.game === game);
+    assert.equal(prior.reduce((sum,r)=>sum+r.approved.length,0), minimum);
+    const absent = prior.filter(r => !r.text.Check).map(r => r.action);
+    assert.equal(absent.length, missing);
+    const critical = game === 'SS01' ? [23,45,61,198,199,204,425,433] : [4,11,18,230,231,239,253,297,298,330];
+    for (const n of [...absent, ...critical])
+      assert.ok(targets[game].includes(n), address(game,n) + ' missing browser witness');
   }
 }
 const ids = games.flatMap(game => targets[game].map(n => address(game,n)));
@@ -176,7 +206,7 @@ function project() {
   // The browser compares against the full catalogue installed for all games.
   copyFileSync(file('field-reviews.json'), file('partial-field-reviews.json'));
   copyFileSync(registry, file('field-reviews.json'));
-  console.log(revision ? 'S19_MATCHES' : 'S18_MATCHES', JSON.stringify({ approved, targets: selected.length, summaries: result.summaries }));
+  console.log('S'+series+'_MATCHES', JSON.stringify({ approved, targets: selected.length, summaries: result.summaries }));
 }
 
 function checkBrowser() {
@@ -196,6 +226,6 @@ function checkBrowser() {
     assert.deepEqual(Object.keys(entry.fields), Object.values(fields));
     assert.ok(entry.links.length && entry.links.every(l => l.target > 0 && l.targetLevel > 0));
   }
-  console.log(revision ? 'S19_VIEWER' : 'S18_VIEWER', JSON.stringify({ source: viewer.git, actions: viewer.cases.length,
+  console.log('S'+series+'_VIEWER', JSON.stringify({ source: viewer.git, actions: viewer.cases.length,
     fields: viewer.fields, colors: viewer.colors, images: viewer.images, links: viewer.links }));
 }
