@@ -1,0 +1,1455 @@
+{
+  "source": "162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+  "run": 48713907139,
+  "cells": {
+    "deprived-sic-coupled": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 301,
+      "wallMs": 152737,
+      "trace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "withdrawals": [],
+      "families": {
+        "sic_verify_remote_replay": 295,
+        "sic_test_prepared_effects": 6
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "actions": 27,
+          "ms": 9150,
+          "budget": {
+            "actions": 33,
+            "activeTimeMs": 28000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 2,
+          "actions": 32,
+          "ms": 13072,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 36000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 3,
+          "actions": 65,
+          "ms": 30581,
+          "budget": {
+            "actions": 77,
+            "activeTimeMs": 83000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 4,
+          "actions": 32,
+          "ms": 14871,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 41000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 5,
+          "actions": 51,
+          "ms": 26958,
+          "budget": {
+            "actions": 60,
+            "activeTimeMs": 73000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 6,
+          "actions": 50,
+          "ms": 28900,
+          "budget": {
+            "actions": 59,
+            "activeTimeMs": 47000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 6, synchroniser les enregistrements avec un porteur autonome",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 7,
+          "actions": 44,
+          "ms": 28127,
+          "budget": {
+            "actions": 52,
+            "activeTimeMs": 46000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 7, synchroniser deux transferts distincts",
+            "timeBasis": "measured"
+          },
+          "won": true
+        }
+      ],
+      "needs": [],
+      "experiments": [
+        {
+          "sequence": 28,
+          "level": 2,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 60,
+          "level": 3,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 125,
+          "level": 4,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 157,
+          "level": 5,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 208,
+          "level": 6,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 258,
+          "level": 7,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        }
+      ]
+    },
+    "candidate-sic-coupled": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 296,
+      "wallMs": 197018,
+      "trace": "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "withdrawals": [],
+      "families": {
+        "sic_verify_remote_replay": 295,
+        "sic_test_prepared_effects": 1
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "actions": 27,
+          "ms": 13103,
+          "budget": {
+            "actions": 33,
+            "activeTimeMs": 28000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 2,
+          "actions": 32,
+          "ms": 17852,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 36000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 3,
+          "actions": 64,
+          "ms": 41146,
+          "budget": {
+            "actions": 77,
+            "activeTimeMs": 83000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 4,
+          "actions": 31,
+          "ms": 18968,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 41000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 5,
+          "actions": 50,
+          "ms": 35532,
+          "budget": {
+            "actions": 60,
+            "activeTimeMs": 73000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 6,
+          "actions": 49,
+          "ms": 36249,
+          "budget": {
+            "actions": 59,
+            "activeTimeMs": 47000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 6, synchroniser les enregistrements avec un porteur autonome",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 7,
+          "actions": 43,
+          "ms": 33497,
+          "budget": {
+            "actions": 52,
+            "activeTimeMs": 46000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 7, synchroniser deux transferts distincts",
+            "timeBasis": "measured"
+          },
+          "won": true
+        }
+      ],
+      "needs": [
+        {
+          "sequence": 29,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        },
+        {
+          "sequence": 60,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:b4753a2ff4637d8b",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        },
+        {
+          "sequence": 124,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:124:frame:f0a477c569ed254f",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        },
+        {
+          "sequence": 155,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:155:frame:743b02c8590a49f9",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        },
+        {
+          "sequence": 205,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:205:frame:1cec4a8f41f61e9b",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        },
+        {
+          "sequence": 254,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:254:frame:9d0cbbaba84e95f8",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        }
+      ],
+      "experiments": [
+        {
+          "sequence": 28,
+          "level": 2,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        }
+      ]
+    },
+    "reference-sic-fallback-withdraw-only": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 301,
+      "wallMs": 208362,
+      "trace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "withdrawals": [
+        {
+          "sequence": 1,
+          "kind": "sic_fallback_primary_withdrawn",
+          "family": "sic_verify_remote_replay",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f79ab0e9d856fdf8"
+        }
+      ],
+      "families": {
+        "sic_public_input_exploration": 2,
+        "sic_learn_remote_replay": 293,
+        "sic_test_prepared_effects": 6
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "actions": 27,
+          "ms": 13498,
+          "budget": {
+            "actions": 33,
+            "activeTimeMs": 28000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 2,
+          "actions": 32,
+          "ms": 18206,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 36000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 3,
+          "actions": 65,
+          "ms": 43182,
+          "budget": {
+            "actions": 77,
+            "activeTimeMs": 83000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 4,
+          "actions": 32,
+          "ms": 20504,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 41000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 5,
+          "actions": 51,
+          "ms": 37918,
+          "budget": {
+            "actions": 60,
+            "activeTimeMs": 73000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 6,
+          "actions": 50,
+          "ms": 37656,
+          "budget": {
+            "actions": 59,
+            "activeTimeMs": 47000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 6, synchroniser les enregistrements avec un porteur autonome",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 7,
+          "actions": 44,
+          "ms": 36278,
+          "budget": {
+            "actions": 52,
+            "activeTimeMs": 46000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 7, synchroniser deux transferts distincts",
+            "timeBasis": "measured"
+          },
+          "won": true
+        }
+      ],
+      "needs": [],
+      "experiments": [
+        {
+          "sequence": 28,
+          "level": 2,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 60,
+          "level": 3,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 125,
+          "level": 4,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 157,
+          "level": 5,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 208,
+          "level": 6,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 258,
+          "level": 7,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        }
+      ]
+    },
+    "deprived-sic-fallback-coupled": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 301,
+      "wallMs": 204444,
+      "trace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "withdrawals": [
+        {
+          "sequence": 1,
+          "kind": "sic_fallback_primary_withdrawn",
+          "family": "sic_verify_remote_replay",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f79ab0e9d856fdf8"
+        }
+      ],
+      "families": {
+        "sic_public_input_exploration": 2,
+        "sic_learn_remote_replay": 293,
+        "sic_test_prepared_effects": 6
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "actions": 27,
+          "ms": 13664,
+          "budget": {
+            "actions": 33,
+            "activeTimeMs": 28000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 2,
+          "actions": 32,
+          "ms": 17979,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 36000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 3,
+          "actions": 65,
+          "ms": 42403,
+          "budget": {
+            "actions": 77,
+            "activeTimeMs": 83000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 4,
+          "actions": 32,
+          "ms": 19369,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 41000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 5,
+          "actions": 51,
+          "ms": 36777,
+          "budget": {
+            "actions": 60,
+            "activeTimeMs": 73000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 6,
+          "actions": 50,
+          "ms": 36983,
+          "budget": {
+            "actions": 59,
+            "activeTimeMs": 47000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 6, synchroniser les enregistrements avec un porteur autonome",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 7,
+          "actions": 44,
+          "ms": 36248,
+          "budget": {
+            "actions": 52,
+            "activeTimeMs": 46000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 7, synchroniser deux transferts distincts",
+            "timeBasis": "measured"
+          },
+          "won": true
+        }
+      ],
+      "needs": [],
+      "experiments": [
+        {
+          "sequence": 28,
+          "level": 2,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 60,
+          "level": 3,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 125,
+          "level": 4,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 157,
+          "level": 5,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 208,
+          "level": 6,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 258,
+          "level": 7,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        }
+      ]
+    },
+    "reference-sic-coupled": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 301,
+      "wallMs": 174467,
+      "trace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "withdrawals": [],
+      "families": {
+        "sic_verify_remote_replay": 295,
+        "sic_test_prepared_effects": 6
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "actions": 27,
+          "ms": 10902,
+          "budget": {
+            "actions": 33,
+            "activeTimeMs": 28000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 2,
+          "actions": 32,
+          "ms": 15174,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 36000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 3,
+          "actions": 65,
+          "ms": 35776,
+          "budget": {
+            "actions": 77,
+            "activeTimeMs": 83000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 4,
+          "actions": 32,
+          "ms": 17051,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 41000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 5,
+          "actions": 51,
+          "ms": 31276,
+          "budget": {
+            "actions": 60,
+            "activeTimeMs": 73000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 6,
+          "actions": 50,
+          "ms": 32533,
+          "budget": {
+            "actions": 59,
+            "activeTimeMs": 47000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 6, synchroniser les enregistrements avec un porteur autonome",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 7,
+          "actions": 44,
+          "ms": 30855,
+          "budget": {
+            "actions": 52,
+            "activeTimeMs": 46000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 7, synchroniser deux transferts distincts",
+            "timeBasis": "measured"
+          },
+          "won": true
+        }
+      ],
+      "needs": [],
+      "experiments": [
+        {
+          "sequence": 28,
+          "level": 2,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 60,
+          "level": 3,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 125,
+          "level": 4,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 157,
+          "level": 5,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 208,
+          "level": 6,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 258,
+          "level": 7,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        }
+      ]
+    },
+    "reference-sic-fallback-coupled": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 301,
+      "wallMs": 154792,
+      "trace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "withdrawals": [
+        {
+          "sequence": 1,
+          "kind": "sic_fallback_primary_withdrawn",
+          "family": "sic_verify_remote_replay",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f79ab0e9d856fdf8"
+        }
+      ],
+      "families": {
+        "sic_public_input_exploration": 2,
+        "sic_learn_remote_replay": 293,
+        "sic_test_prepared_effects": 6
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "actions": 27,
+          "ms": 9888,
+          "budget": {
+            "actions": 33,
+            "activeTimeMs": 28000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 2,
+          "actions": 32,
+          "ms": 13492,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 36000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 3,
+          "actions": 65,
+          "ms": 31714,
+          "budget": {
+            "actions": 77,
+            "activeTimeMs": 83000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 4,
+          "actions": 32,
+          "ms": 14897,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 41000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 5,
+          "actions": 51,
+          "ms": 28115,
+          "budget": {
+            "actions": 60,
+            "activeTimeMs": 73000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 6,
+          "actions": 50,
+          "ms": 28286,
+          "budget": {
+            "actions": 59,
+            "activeTimeMs": 47000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 6, synchroniser les enregistrements avec un porteur autonome",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 7,
+          "actions": 44,
+          "ms": 27460,
+          "budget": {
+            "actions": 52,
+            "activeTimeMs": 46000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 7, synchroniser deux transferts distincts",
+            "timeBasis": "measured"
+          },
+          "won": true
+        }
+      ],
+      "needs": [],
+      "experiments": [
+        {
+          "sequence": 28,
+          "level": 2,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 60,
+          "level": 3,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 125,
+          "level": 4,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 157,
+          "level": 5,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 208,
+          "level": 6,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 258,
+          "level": 7,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        }
+      ]
+    },
+    "reference-sic-fallback-priority-only": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 301,
+      "wallMs": 169306,
+      "trace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "withdrawals": [
+        {
+          "sequence": 1,
+          "kind": "sic_fallback_primary_retained",
+          "family": "sic_verify_remote_replay",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f79ab0e9d856fdf8"
+        }
+      ],
+      "families": {
+        "sic_verify_remote_replay": 295,
+        "sic_test_prepared_effects": 6
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "actions": 27,
+          "ms": 11161,
+          "budget": {
+            "actions": 33,
+            "activeTimeMs": 28000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 2,
+          "actions": 32,
+          "ms": 14815,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 36000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 3,
+          "actions": 65,
+          "ms": 34604,
+          "budget": {
+            "actions": 77,
+            "activeTimeMs": 83000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 4,
+          "actions": 32,
+          "ms": 16515,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 41000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 5,
+          "actions": 51,
+          "ms": 30800,
+          "budget": {
+            "actions": 60,
+            "activeTimeMs": 73000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 6,
+          "actions": 50,
+          "ms": 31381,
+          "budget": {
+            "actions": 59,
+            "activeTimeMs": 47000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 6, synchroniser les enregistrements avec un porteur autonome",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 7,
+          "actions": 44,
+          "ms": 29185,
+          "budget": {
+            "actions": 52,
+            "activeTimeMs": 46000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 7, synchroniser deux transferts distincts",
+            "timeBasis": "measured"
+          },
+          "won": true
+        }
+      ],
+      "needs": [],
+      "experiments": [
+        {
+          "sequence": 28,
+          "level": 2,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 60,
+          "level": 3,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 125,
+          "level": 4,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 157,
+          "level": 5,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 208,
+          "level": 6,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        },
+        {
+          "sequence": 258,
+          "level": 7,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        }
+      ]
+    },
+    "candidate-sic-fallback-coupled": {
+      "status": "stopped",
+      "reason": "target_levels_completed",
+      "levels": 7,
+      "actions": 296,
+      "wallMs": 130345,
+      "trace": "35f93a47c6617fbce1e71be9c873ad54d54613496f2bc5fb6dbace1400a339b9",
+      "series": [
+        2,
+        2,
+        2
+      ],
+      "withdrawals": [
+        {
+          "sequence": 1,
+          "kind": "sic_fallback_primary_withdrawn",
+          "family": "sic_verify_remote_replay",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f79ab0e9d856fdf8"
+        }
+      ],
+      "families": {
+        "sic_public_input_exploration": 2,
+        "sic_learn_remote_replay": 293,
+        "sic_test_prepared_effects": 1
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "actions": 27,
+          "ms": 8393,
+          "budget": {
+            "actions": 33,
+            "activeTimeMs": 28000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 2,
+          "actions": 32,
+          "ms": 11334,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 36000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 3,
+          "actions": 64,
+          "ms": 26842,
+          "budget": {
+            "actions": 77,
+            "activeTimeMs": 83000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 4,
+          "actions": 31,
+          "ms": 12293,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 41000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 5,
+          "actions": 50,
+          "ms": 23556,
+          "budget": {
+            "actions": 60,
+            "activeTimeMs": 73000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 6,
+          "actions": 49,
+          "ms": 24648,
+          "budget": {
+            "actions": 59,
+            "activeTimeMs": 47000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 6, synchroniser les enregistrements avec un porteur autonome",
+            "timeBasis": "measured"
+          },
+          "won": true
+        },
+        {
+          "level": 7,
+          "actions": 43,
+          "ms": 22506,
+          "budget": {
+            "actions": 52,
+            "activeTimeMs": 46000,
+            "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 7, synchroniser deux transferts distincts",
+            "timeBasis": "measured"
+          },
+          "won": true
+        }
+      ],
+      "needs": [
+        {
+          "sequence": 29,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        },
+        {
+          "sequence": 60,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:b4753a2ff4637d8b",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        },
+        {
+          "sequence": 124,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:124:frame:f0a477c569ed254f",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        },
+        {
+          "sequence": 155,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:155:frame:743b02c8590a49f9",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        },
+        {
+          "sequence": 205,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:205:frame:1cec4a8f41f61e9b",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        },
+        {
+          "sequence": 254,
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:254:frame:9d0cbbaba84e95f8",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          }
+        }
+      ],
+      "experiments": [
+        {
+          "sequence": 28,
+          "level": 2,
+          "check": {
+            "matched": null,
+            "reason": "measure_prepared_return",
+            "experimentVerdict": "refuted"
+          }
+        }
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "solver": "sic",
+      "variant": "candidate",
+      "firstChangedCommand": 60,
+      "actionDifference": -5,
+      "sameTrace": false
+    },
+    {
+      "solver": "sic",
+      "variant": "deprived",
+      "firstChangedCommand": null,
+      "actionDifference": 0,
+      "sameTrace": true
+    },
+    {
+      "solver": "sic-fallback",
+      "variant": "candidate",
+      "firstChangedCommand": 60,
+      "actionDifference": -5,
+      "sameTrace": false
+    },
+    {
+      "solver": "sic-fallback",
+      "variant": "deprived",
+      "firstChangedCommand": null,
+      "actionDifference": 0,
+      "sameTrace": true
+    }
+  ]
+}
