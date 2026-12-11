@@ -6,6 +6,7 @@ on:
       - 'docs/diagnostics/sic-clarity-lot-4/pass-11/README.md'
 permissions:
   contents: read
+  actions: read
 jobs:
   integrity:
     runs-on: ubuntu-24.04
@@ -26,6 +27,26 @@ jobs:
             src/sic
             scripts
             tests
+      - name: Verify the 28 immutable continuity ZIPs independently
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd docs/diagnostics/sic-clarity-lot-4/pass-11
+          mkdir -p /tmp/lot4-continuity
+          python3 - <<'PY'
+          import json,os,pathlib,re,subprocess
+          here=pathlib.Path('/tmp/lot4-continuity')
+          for a in json.load(open('continuity-artifacts.json')):
+              assert type(a['id']) is int and re.fullmatch('[a-zA-Z0-9_.-]+',a['name'])
+              with (here/(a['name']+'.zip')).open('wb') as f:
+                  subprocess.run(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{a['id']}/zip"],stdout=f,check=True)
+          audit=json.load(open('continuity.json'))
+          json.dump({k:audit[k] for k in ['contracts','timings']},open('/tmp/lot4-metadata.json','w'))
+          PY
+          cp continuity.json /tmp/lot4-initial.json
+          python3 continuity.py /tmp/lot4-continuity /tmp/lot4-metadata.json
+          python3 -c "import json;assert json.load(open('/tmp/lot4-initial.json'))==json.load(open('continuity.json'))"
+          cp /tmp/lot4-initial.json continuity.json
       - name: Rebuild 21 matrices and compare all native and rendered receipts
         run: |
           cd docs/diagnostics/sic-clarity-lot-4/pass-11

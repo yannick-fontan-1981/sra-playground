@@ -1,4 +1,10 @@
-# SIC · lot 4 · campagne 11 en cours
+# SIC · lot 4 · campagne 11
+
+[Bilan](pass-11/README.md) · [Notes et réserves](pass-11/review.md) · [Comparaisons](pass-11/examples.md) · [Preuves](pass-11/evidence.md) · [Suivi P10](history-pass-11.md)
+
+Dernière tête vérifiée avant la clôture `afa2189aed0627b92713d72730c859444ef7047b`. Source commune `d284fbc4e2f8748348d2272333c93e65fa5bab11`, main inclus `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. 21 parcours et LS20 réussis, 519 tests ciblés, 30 tâches de continuité, 10 079 certificats sans refus et aucune nouvelle perte. Les 118 pertes P8 et les 1 817 plus anciennes restent orange.
+
+Pour P12, reprendre les dix ZIP du run 48809284440, la qualification 48811274556, l’archive 16537710142 et la continuité 48809284102. Vérifier d’abord la livraison sur main. Conserver les 10 079 positions et les admissions. Prioriser la marge de WA30 L9, la contradiction AS66 A127, les tuiles fixes de GABA, SS02 A151–152 et les quinze Why LS19. Poursuivre les 21 jeux selon review.md.
 
 Départ vérifié `2a48128bbb93514f5ae3f764011e2ce7cce23d77`. Main `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Intégration commune `68e774ac756073ea03e71441072f0e1adb42fbdd` inchangée depuis le contrôle P10. Les quatre runs P10 sont verts. Reprise sur les dix groupes de 48798461780, dont le second essai du groupe 0. Archive 16532145784 de qualification. Conserver 10 026 positions et 39 ajouts. Examiner séparément 118 et 1 817 pertes. Aucun changement des admissions.
 
@@ -13,11 +19,3 @@ Prochaine étape · contrôler les textes de WA30, AS66, SS02, LS19, GARE et PIP
 - Après fe4d1ba7cb7a836569c4c5077eb074610a231bd6 · 10 archives et 10 065 dossiers de P10 vérifiés. 118 pertes P8 et 1 817 antérieures, 12 285 signatures hors lot. WA30 sépare le départ du porteur de la charge et situe le contact antérieur. Sur SS02, examiner A84, A130 et A491 entre deux créations d’appui. Les quinze Why LS19 avec une seule recharge ou aucune conservent l’hérité. Suite · figer la source commune pour les dix groupes et la continuité.
 
 - Après `fb9a77209da6166799097bf2d9fab4566a302902` · 519 tests ciblés réussis localement, dont les six anciens cas de PIPE. Dix groupes, 643 décisions à visiter. Les plafonds, le catalogue et la chronologie restent inchangés. Suite · recueillir les résultats et traiter uniquement les groupes en échec.
-
-- Gel commun d284fbc4e2f8748348d2272333c93e65fa5bab11. [Parcours et Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48809284440), [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48809284102). Contrôle local TypeScript réussi. Les quatre registres correspondent à main et les références de l’intégration commune sont stables. GABA A357, dix altérations d’un seul pixel central retirent la conclusion et dix restaurations la rétablissent. Suite · vérifier les reçus de chaque groupe, puis qualifier les trois champs séparément.
-
-- Après d4151f235df23ce910f2f53c76f1beee0531df16 · 11 tâches réussies sur 11 au premier essai. 3 882 gestes, 136 niveaux et témoin LS20 de 393 gestes. WA30 L9 passe en 48 940 ms sur 51 000. 652 visites Chromium, 1 739 blancs et 9 907 orange inchangés. Sélection de 10 079 positions à qualifier. Suite · contrôler les certificats, finir la continuité, actualiser main et livrer le lot 4 selon la nouvelle consigne.
-
-- Après 8a2190ba1b42812468fe2cadceb9ca99e8b59c22 · [Qualification 48811274556](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48811274556), archive 16537710142. 10 079 propositions, aucun refus. 10 065 positions protégées, 295 signatures renouvelées et 14 ajouts. Les deux cohortes de 118 et de 1 817 restent orange. Aucune perte nouvelle. Suite · confirmer la continuité, contrôler les têtes distantes et effectuer la livraison.
-
-- Après 916d4228d869d2f485f8ff9a396b737381beeab7 · 39 textes modifiés sur 34 gestes. 651 comparaisons, huit Why resserrés sur LS19 et sept sur GRIL. Le témoin WA30 confirme les six commandes finales et leurs retours. Suite · terminer la réconciliation des 28 archives et la vérification indépendante du dossier.
