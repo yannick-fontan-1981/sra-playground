@@ -1,6 +1,7 @@
 // Rebuild both trajectories from their native audit and check the installed catalogue.
 // Only the selected actions are sent to Chromium. No additional game is started.
 import assert from 'node:assert/strict';
+import { expectedImages as countImages } from './image-count-22.mjs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -114,23 +115,10 @@ const samplesFile = file('field-review-viewer.json');
 if (process.argv[3] === '--check-browser') checkBrowser();
 else project();
 
-// A winning command can return only the next level. The viewer retains
-// the final known board and the projected move in that case, not a fabricated
-// after-image. Require the native transition and an explicit editorial reserve.
+// Count the images actually supplied by the native observation.
+// A white completion can explicitly preserve uncertainty about the contact.
 function expectedImages(sample) {
-  const { step } = sample;
-  assert.ok(step.decisionBoard?.rows, sampleId(sample));
-  // A fully unchanged observation can have only the board at decision time.
-  // Require the same public state, a single unchanged return frame and three reserves.
-  if (revision && !step.proof) {
-    assert.ok(!step.completed && Object.values(sample.expected).every(p=>p.status==='prewritten'), sampleId(sample));
-    return 1;
-  }
-  assert.ok(step.proof?.before, sampleId(sample));
-  if (step.proof.after) return 3;
-  assert.ok(step.completed && step.proof.projectedMove && step.proof.after === null, sampleId(sample));
-  assert.equal(sample.expected.result.status, 'prewritten');
-  return 2;
+  return countImages(sample, revision, series);
 }
 
 function project() {
