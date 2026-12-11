@@ -96,7 +96,19 @@ async function proof(page, data, report) {
     await openDetails(before);
     await openDetails(detail);
     assert.equal((await images(before.locator('canvas')))[0], rgba(action.before,data.palette));
-    const expected = [source.proof.before,source.proof.after].map(rows=>rgba(rows,data.palette));
+    // Beyond the 96-return detail window, the ordinary history retains the
+    // first changed patch instead of the button sprite used by the review.
+    // Validate the exact native patch as well as the two full comparison boards.
+    let crop=source.proof;
+    if (source.proof.label==='Clicked area' && data.actions.length-n>=96) {
+      const native=JSON.parse(gunzipSync(readFileSync(corpus+data.code+'-source-proof.json.gz'))).examples[n-1];
+      assert.equal(native.sequence,n);
+      assert.deepEqual(native.publicBefore.frame,action.before);
+      assert.deepEqual(native.publicAfter.frame,action.after);
+      crop=native.receipt.changes.samples[0];
+      assert.notDeepEqual(crop.before,crop.after);
+    }
+    const expected = [crop.before,crop.after].map(rows=>rgba(rows,data.palette));
     const observed = await images(detail.locator('canvas'));
     assert.deepEqual(observed.slice(0,2),expected,'visible proof '+n);
     const next = id(n+1).locator('[data-sic-phase="5:'+(n+1)+':decision-board"]');

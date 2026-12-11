@@ -11,3 +11,5 @@ C10 `2a34ae3d8807745c662b56210017210ca002c83f`, [8 jobs réussis](https://github
 
 Validation sur 21 jeux lancée par ordinary-request.json, demande 2. Contrôler les erreurs, comparer chaque canal à Chromium et vérifier main avant fusion. Site v382 au départ. Publication encore à effectuer.
 `node scripts/audit-sic-lot1-circuit.mjs /tmp/circuit.json && CIRCUITS=/tmp/circuit.json node scripts/sign-sic-lot1-ordinary.mjs`
+
+[Qualification e11fbd5c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48816493771). Le premier pilote a montré WIN, les six phrases blanches et deux liens arrière. L’assertion comparait à tort la zone 7 × 7 du bouton du viewer à la zone changée 5 × 2 du résumé ordinaire au-delà des 96 retours. Les deux empreintes observées concordent exactement avec le premier échantillon natif du reçu. Demande 3 pour contrôler en plus les plateaux complets et le lien avant. Code de production inchangé.
