@@ -120,12 +120,29 @@ export function deliveryWalkFinding(receipt: DirectionalReturn, choice: Captured
 }
 
 type Peer = { point: NativePoint; inset: boolean };
+export type PriorReceiverRemoval = {
+  ref: string; contactRef: string; level: number; targets: NativePoint[]; from: NativePoint; to: NativePoint;
+};
 type ContactRead = {
+  previousRemoval?: PriorReceiverRemoval;
   removal?: { ref: string; from: NativePoint; to: NativePoint };
   schema: 'sic.carrier-contact.v1'; family: string; beforeRef: string; afterRef: string; input: string;
   old: Scene; actual: Scene; targets: NativePoint[]; resting: number;
   initialPeers: Peer[]; finalPeers: Peer[]; shifts: {from:NativePoint;to:NativePoint}[]; due: NativePoint | null;
 };
+function supportsEarlierRemoval(earlier: PriorReceiverRemoval, receipt: DirectionalReturn,
+  choice: CapturedChoiceRationale, beforeRef: string) {
+  if (!Number.isSafeInteger(earlier.level) || earlier.level < 1 || earlier.level + 1 !== receipt.fromLevel
+    || !point(earlier.from) || !point(earlier.to) || !distinct(earlier.targets)
+    || !earlier.targets.some(p => same(p, earlier.from)) || earlier.targets.some(p => same(p, earlier.to))) return false;
+  const revision = (ref: string, level: number) => {
+    const prefix = receipt.sessionId + ':epoch:' + level + ':revision:';
+    if (typeof ref !== 'string' || !ref.startsWith(prefix) || !choice.evidence.includes(ref)) return NaN;
+    return Number(/^(\d+):frame:[a-f0-9]+$/.exec(ref.slice(prefix.length))?.[1]);
+  };
+  const removal = revision(earlier.ref, earlier.level), contact = revision(earlier.contactRef, earlier.level);
+  return removal > 1 && removal < contact && contact < revision(beforeRef, receipt.fromLevel);
+}
 const direction = ([x,y]: NativePoint) => noun('orientation', {
   modifier: x === 1 ? 'rightward' : x === -1 ? 'leftward' : y === -1 ? 'upward' : 'downward',
 });
@@ -162,6 +179,15 @@ function contactResult(receipt:DirectionalReturn, choice:CapturedChoiceRationale
         clauses.push(action('show', { subject: noun('observation',{modifier:'earlier', evidenceActionRef:prior.ref}),
           tense:'past', content:action('move', {subject:other,object:noun('piece',{article:'a'}),
             origin:noun('receiver',{location:at(prior.from)}),destination:{preposition:'to',term:at(prior.to)},tense:'past'}) }));
+      }
+      const earlier = r.previousRemoval;
+      // The old receiver belongs to the earlier board. The same appearance
+      // across levels does not establish the identity of an individual.
+      if (!prior && earlier && supportsEarlierRemoval(earlier,receipt,choice,r.beforeRef)) {
+        clauses.push(action('show', { subject:noun('observation',{of:reference('level',earlier.level),
+          evidenceActionRef:earlier.ref}), tense:'past',
+          content:action('move',{subject:noun('piece',{article:'a'}),origin:noun('receiver',{location:at(earlier.from)}),
+            destination:{preposition:'to',term:at(earlier.to)},tense:'past'}) }));
       }
     } else {
       if (finalPeers.length!==1 || !end || !point(end.point) || typeof end.inset!=='boolean') return;

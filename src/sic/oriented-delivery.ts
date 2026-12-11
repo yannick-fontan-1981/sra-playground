@@ -11,7 +11,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { measureSectorNetwork, type SectorNetwork } from './sector-delivery.ts';
 import { measureDeliveryPassage, type DeliveryPassage } from './delivery-passage.ts';
-import { measureDeliveryWalk } from './delivery-walk-return.ts';
+import { measureDeliveryWalk, type PriorReceiverRemoval } from './delivery-walk-return.ts';
 import { deliveryChoiceRationale, type DeliveryChoiceFacts } from './choice-oriented-delivery-rationale.ts';
 
 export const orientedDeliveryId = 'sic_oriented_delivery';
@@ -32,6 +32,7 @@ type State = { epoch: number; geometry: Geometry; color: number; held: NativePoi
   ownTransportRef?: string;
   relay?: Relay; sectorNetwork?: SectorNetwork; passage?: DeliveryPassage; waits?: number; stalledWaits?: number; stopped?: boolean;
   interference?: { ink: number; ref: string; removal?: { from: NativePoint; to: NativePoint } }; interceptionRef?: string; interceptedInk?: number;
+  removalWitness?: PriorReceiverRemoval;
   rendezvousWaits?: number; transferEvidence?: { part: NativePoint; ref: string }; parallel?: ParallelDelivery;
   sectorInterception?: ParallelDelivery; routeRevision?: RouteRevision };
 type Transport = { readonly carrier: string; readonly pose: NativePoint; readonly box: NativePoint;
@@ -1503,6 +1504,10 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       const interference = predecessor ?? sectorOpponent;
       let local: State = !prior && (handsOff || inset) && previous
         ? { ...initial, ...(interference ? { interference } : {}), ...(relay ? { relay } : {}), ...(sectorNetwork ? { sectorNetwork } : {}), ...(passage ? { passage } : {}),
+          // Only a unique recovered peer retains a link to the previous
+          // interception. Never feed its receiver sites into the new plan.
+          ...(predecessor && previous.removalWitness?.contactRef === predecessor.ref
+            ? { removalWitness: previous.removalWitness } : {}),
           ...(parallel ? { parallel } : {}),
           free: previous.free, loaded: previous.loaded, sharedEvidence: previous.sharedEvidence!,
           transportCarriers: [...(previous.transportCarriers ?? [])], transportCouplings: [...(previous.transportCouplings ?? [])],
@@ -1666,6 +1671,9 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             : !motion && local.held ? 'Check whether the part follows the controlled piece and keeps the same relative position when it moves.'
               : deliveryMovement(origin, motion) + partsForecast;
           const transportRef = index === 0 ? deliveryMotionRef : undefined;
+          const witness = local.removalWitness;
+          const removalRef = step.intercept && witness && witness.contactRef === rendezvousRef
+            && witness.level === observation.levels_completed && evidence.includes(witness.ref) ? witness.ref : undefined;
           const explanation = explainDeliveryChoice(local, origin, step, index, !!known, observation.palette ?? []);
           const why = transportRef ? `An earlier move showed an attached part following the controlled piece. ${explanation}` : explanation;
           const alternatives = index === 0 ? explainDeliveryAlternatives(step) : [];
@@ -1716,7 +1724,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             ...(index===0&&revision?.detail?{revisionDetail:revision.detail}:{}),
           },evidence);
           return { action, expected_after, resolutionExplanation: { why, expected, evidence,choice,
-            ...(transportRef || rendezvousRef ? { primaryEvidence: transportRef ?? rendezvousRef } : {}),
+            ...(removalRef && rendezvousRef ? { primaryEvidence: [rendezvousRef, removalRef] }
+              : transportRef || rendezvousRef ? { primaryEvidence: transportRef ?? rendezvousRef } : {}),
             ...(deliveryFocus.length ? { boardFocus: deliveryFocus, retainDecisionBoard: true } : {}),
             ...(step.rendezvous ? { boardFocus: rendezvousFocus(geometry, step.rendezvous), retainDecisionBoard: true } : {}),
             ...(index === 0 && revision ? { revision: { ...revision,
@@ -1810,6 +1819,9 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           shifts: step.waitForTransport ? transportReturn(before, after, local, old, actual).shifts : [],
           ...(step.intercept && local.interference?.removal && ink === local.interference.ink
             ? { removal: { ...local.interference.removal, ref: local.interference.ref } } : {}),
+          ...(step.intercept && local.interference && ink === local.interference.ink
+            && local.removalWitness?.contactRef === local.interference.ref
+            ? { previousRemoval: local.removalWitness } : {}),
           due: contactForecastDue(step, index),
         } };
       };
@@ -2038,6 +2050,13 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           delete next.sectorInterception;
           next.interceptionRef = after.observation_ref;
           next.interceptedInk = local.interference.ink;
+          // Preserve the removal and its own board, not just the later
+          // contact. A repeated contact cannot renew a historical removal.
+          if (local.interference.removal) next.removalWitness = {
+            ...local.interference.removal, ref: local.interference.ref, contactRef: after.observation_ref,
+            level: before.levels_completed + 1, targets: local.geometry.targets,
+          };
+          else delete next.removalWitness;
           delete next.transferEvidence;
           delete next.rendezvousWaits;
           state = next;

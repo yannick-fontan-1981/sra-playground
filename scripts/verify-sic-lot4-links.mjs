@@ -18,6 +18,7 @@ const file = statSync(archive).isDirectory() ? join(archive, 'candidate.jsonl.au
 const out = resolve(output);
 mkdirSync(out, { recursive: true });
 const links = { GRIL: [[40, 29], [41, 32], [42, 35], [72, 61]], PIPE: [[49, 42], [50, 42], [51, 42], [84, 61]] };
+if (process.env.SIC_LOT4_VERIFY_REMOVAL === "1") links.WA30 = [[381, 327]];
 const focus = process.env.SIC_VIEW_SAMPLE ? JSON.parse(readFileSync(process.env.SIC_VIEW_SAMPLE,'utf8')) : null;
 const pairs = !focus ? links : Object.fromEntries(Object.entries(focus).map(([g,ns]) => [g,ns.map(n=>[n,links[g]?.find(([j])=>j===n)?.[1]??null])]));
 const only = process.argv[5];
