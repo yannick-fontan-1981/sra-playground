@@ -2,7 +2,7 @@ name: SIC lot 1 final evidence checks
 on:
   push:
     branches: [codex/sic-clarity-lot-1]
-    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-2/verification.json, docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json]
+    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-2/verification.json, docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-4/verify.json]
 permissions:
   contents: read
   actions: read
@@ -55,6 +55,7 @@ jobs:
           if [ -f "$D/../campaign-3/verify.json" ]; then
             suite+=(tests/sic-*-intent.test.* tests/sic-observed-relations.test.mjs tests/sic-lot1-summary.test.mjs)
           fi
+          suite+=(tests/sic-{return-evidence,control-reading,experience-reading,residual-reading,lot1-fourth}.test.mjs)
           P=docs/diagnostics/sic-clarity-integration/lot-1-observed
           node --test --test-concurrency=1 "${suite[@]}" "$P"/*-return.test.mjs "$P"/*-choice.test.mjs > "$RUNNER_TEMP/report/tests.log" 2>&1 || { tail -100 "$RUNNER_TEMP/report/tests.log"; exit 1; }
           tail -10 "$RUNNER_TEMP/report/tests.log"
@@ -69,6 +70,13 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/sic-lot1-third.mjs verify "$RUNNER_TEMP/report/third"
+      - name: Audit cumulative reading, previous seals and grade anchors
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          node scripts/sic-lot1-fourth.mjs verify "$RUNNER_TEMP/report/fourth"
+          node "$D/../campaign-3/verifier-notes.mjs"
+          node "$D/../campaign-4/verifier-notes.mjs"
       - name: Recheck protected continuity against the original tickets
         if: always() && !cancelled()
         env:
@@ -118,7 +126,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Inspect rendered fields, colours, images and links
-        if: hashFiles('docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json') != ''
+        if: hashFiles('docs/diagnostics/sic-clarity-lot-1/campaign-4/verify.json') != ''
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-runtime/node_modules/playwright/index.mjs
           SERIES: ${{ matrix.series }}
@@ -129,9 +137,9 @@ jobs:
           npm ci > "$dir/install.log" 2>&1
           npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > "$dir/playwright.log" 2>&1
           "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install --with-deps chromium >> "$dir/playwright.log" 2>&1
-          jq ".requests[$((SERIES-1))]" docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json > "$dir/request.json"
+          jq ".requests[$((SERIES-1))]" docs/diagnostics/sic-clarity-lot-1/campaign-4/verify.json > "$dir/request.json"
           node scripts/verify-sic-lot1-retained-viewer.mjs "$dir" "$dir/request.json"
-          jq -c '{chromium,verified,links:(.links|length),comparisonOrder,readingOrder,images,fields,summary:[.actions[]|select(.normalSummaryAvailable==false)|.sequence]}' "$dir/viewer-check.json"
+          jq -c '{chromium,verified,rejectedAlteredPatch,normalSummary,links:(.links|length),comparisonOrder,readingOrder,images,fields,summary:[.actions[]|select(.normalSummaryAvailable==false)|.sequence]}' "$dir/viewer-check.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

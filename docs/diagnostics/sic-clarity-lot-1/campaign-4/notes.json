@@ -1,0 +1,579 @@
+{
+  "provisional": true,
+  "axes": [
+    "clarity",
+    "fidelity",
+    "continuity",
+    "evidence",
+    "decisiveCoverage"
+  ],
+  "reviews": [
+    {
+      "game": "DC22",
+      "source": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "first": 1.7,
+      "second": 2.4,
+      "third": 4,
+      "anchorActions": [
+        1,
+        42,
+        195,
+        281,
+        349,
+        515,
+        518,
+        536,
+        549,
+        550,
+        570
+      ],
+      "scores": [
+        4,
+        4.5,
+        4.5,
+        4.5,
+        4.1
+      ],
+      "gain": "Le lecteur peut suivre les cellules gagnées et perdues, la prise encore incertaine et le test d’entraînement. À A518, le changement de l’image 2 ne persiste pas, contrairement au déplacement commun d’A515.",
+      "limits": "Le choix du sélecteur et plusieurs clics préparatoires restent difficiles à relier au dernier appui. Une approche bloquée ne suffit pas à identifier l’obstacle.",
+      "fourth": 4.3,
+      "anchorDigest": "4d44ad77797ffa2aea09f0444ba43a803ccf335286da78efd33f7014d2646fc4"
+    },
+    {
+      "game": "REGN",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 2,
+      "second": 2.2,
+      "third": 3.1,
+      "anchorActions": [
+        1,
+        2,
+        11,
+        16,
+        19,
+        26,
+        31,
+        33,
+        38,
+        42,
+        45,
+        59,
+        62,
+        65,
+        67,
+        68,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4.6
+      ],
+      "gain": "La forme perdue se raccorde à une zone voisine dès la première image. L’échec de la traversée laisse la prochaine expérience ouverte. Les retours en terrain connu sont séparés du test en attente.",
+      "limits": "Le lien entre la pièce de la frontière et la nouvelle silhouette est inconnu. Les bandes à la fin du niveau et plusieurs manipulations ne sont pas encore recomposées.",
+      "fourth": 4.1,
+      "anchorDigest": "2ba92bae8f362912d3586fbce04002b06f2136b06634cf39e68c6e6f4e55a30d"
+    },
+    {
+      "game": "SS03",
+      "source": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "first": 3,
+      "second": 3.2,
+      "third": 3.9,
+      "anchorActions": [
+        1,
+        9,
+        39,
+        48,
+        49,
+        50,
+        51,
+        64,
+        65,
+        71,
+        401,
+        483
+      ],
+      "scores": [
+        4.5,
+        4,
+        4,
+        4.5,
+        4.7
+      ],
+      "gain": "La marche prépare une traction précise. La prévision de fermeture est conditionnée à l’occupation d’un contrôle ultérieur. Le nombre de contrôles est séparé du nombre de pièces.",
+      "limits": "Les liaisons masquées et les projections qui ne sont pas entièrement dans la série émise limitent la lecture des changements de barrière.",
+      "fourth": 4.3,
+      "anchorDigest": "21a17afc2eb64dbf971c173d7e36129cf3f4370979b699eb1716a4db2d15984d"
+    },
+    {
+      "game": "SS04",
+      "source": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "first": 2.8,
+      "second": 3.6,
+      "third": 4,
+      "anchorActions": [
+        95,
+        120,
+        123,
+        129,
+        130,
+        131,
+        132,
+        239,
+        240,
+        319,
+        364
+      ],
+      "scores": [
+        4,
+        4.5,
+        4.5,
+        4.5,
+        4.5
+      ],
+      "gain": "La position quittée et le nouvel occupant sont séparés. A239 situe les quatre ouvertures. A240 puis A241 expliquent comment garder le contrôle couvert en repartant. A130, le reset et A131 restent distincts.",
+      "limits": "L’origine du nouvel appui d’A364 et les essais de marqueurs comme A129 demandent encore une lecture de l’héritage. Une ouverture simultanée ne désigne pas sa cause à elle seule.",
+      "fourth": 4.4,
+      "anchorDigest": "eaf044688ea5c70cf0ac6ab624127e1ccd779685d48d52e2140f3ba03f340b66"
+    },
+    {
+      "game": "G50T",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 3,
+      "second": 3.2,
+      "third": 4,
+      "anchorActions": [
+        6,
+        29,
+        37,
+        45,
+        143,
+        147,
+        153,
+        154,
+        280
+      ],
+      "scores": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "gain": "A6 relie le geste au contact visé. A143 distingue deux trajets prévus d’une seule empreinte. A153 isole le signal des images 14 à 27, puis A154 reprend la route depuis la sortie observée.",
+      "limits": "Les contacts simultanés ne révèlent pas toujours qui tient chaque appui. Certaines comparaisons de routes restent longues et la restauration du sol doit encore être reliée à A280.",
+      "fourth": 4.4,
+      "anchorDigest": "e6a3ef9dfb8113cc8df265afecaa0ae7c11ccd86053e3890deb756eb5325b39c"
+    },
+    {
+      "game": "ISOS",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 2.8,
+      "second": 3.1,
+      "third": 4,
+      "anchorActions": [
+        6,
+        12,
+        28,
+        33
+      ],
+      "scores": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "gain": "Le retour compare toutes les couleurs et le contour à la projection. Il distingue l’extension vers le haut de la branche latérale et indique combien de pièces manquent encore, notamment à A6 et A28.",
+      "limits": "Les trois premières mesures restent à relier à la largeur et à la base des faces. Les coordonnées de l’aire modifiée et les couleurs peuvent encore alourdir la lecture.",
+      "fourth": 4.4,
+      "anchorDigest": "92cd0412b1064763cea3da87e2efbd13a0c3d00b6e2294683855326629370c39"
+    },
+    {
+      "game": "FUIT",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 1.4,
+      "second": 3.3,
+      "third": 3.9,
+      "anchorActions": [
+        1,
+        2,
+        14,
+        28,
+        47,
+        159
+      ],
+      "scores": [
+        4,
+        4.5,
+        4.5,
+        4.5,
+        5
+      ],
+      "gain": "Les ordres à égalité rendent visible le choix entre deux réactions. Les réponses qui contredisent le trajet précisent quelle hypothèse gagne en crédit et d’où repart le calcul.",
+      "limits": "Les ordres de priorité des directions restent abstraits pour un novice. Les derniers contacts et des transitions animées restent à documenter.",
+      "fourth": 4.5,
+      "anchorDigest": "f465d61aea4bf98b4ecc1c0591cd94ffe56d2519a330cc3c467239f6cb154e9f"
+    },
+    {
+      "game": "KEYD",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 2.7,
+      "second": 3.3,
+      "third": 4.1,
+      "anchorActions": [
+        20,
+        43,
+        99,
+        126,
+        144
+      ],
+      "scores": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "gain": "Les prises et dépôts se lisent avec le numéro d’emplacement, la case et, si elle est visible, la couleur. À A126, le mouvement et la dépense attendus restent vérifiables malgré l’échec du contrôle de trajet.",
+      "limits": "Les premiers transferts à A5 et A24 manquent encore d’une correspondance sûre des motifs. Quand l’inventaire est masqué, la vérification de SIC ne fournit pas une lecture directe du contenu.",
+      "fourth": 4.4,
+      "anchorDigest": "df69ca118993c756369ae1407ccf24b46fb7c26654c8550a1c7cbe55117be75d"
+    },
+    {
+      "game": "GIGO",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 3,
+      "second": 3.4,
+      "third": 3.9,
+      "anchorActions": [
+        4,
+        27,
+        28,
+        69
+      ],
+      "scores": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "gain": "A4 et A69 distinguent le mur cliqué du coin de la salle. A27–28 suivent les quatre salles intérieures et la source. L’ouverture atteint les colonnes 51 puis 50, la colonne 49 reste la cible.",
+      "limits": "Les phrases de déplacement restent longues. Les sélections A16 et A21 et le dégagement A52 manquent de preuves pour cette nouvelle lecture. Les fins animées restent à qualifier.",
+      "fourth": 4.4,
+      "anchorDigest": "3c2e06f5535f1a5c74d240eaa6331e0ae5c90da1d79ccc1a68f341504c668bf9"
+    },
+    {
+      "game": "EVAS",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 3.1,
+      "second": 3.5,
+      "third": 3.9,
+      "anchorActions": [
+        17,
+        48,
+        49,
+        70,
+        85
+      ],
+      "scores": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "gain": "A17 distingue la répétition après 192 images de la prévision testée à A18. A48 étend la série de 81 à 101 mesures sans conclure. A49 justifie un nouvel essai ailleurs. A70 et A85 séparent mesure et traversée.",
+      "limits": "Le rappel des attentes reste répétitif et la trajectoire entre les deux positions est peu décrite. A4–5 et l’animation A36 ne sont pas requalifiées.",
+      "fourth": 4.4,
+      "anchorDigest": "7eef1a629bc10aaaa0b4ae055acadeb3471bcd52d1a8095629429a3d1d32ee93"
+    },
+    {
+      "game": "SB26",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 3,
+      "second": 3.5,
+      "third": 4.2,
+      "anchorActions": [
+        44,
+        58,
+        74,
+        123
+      ],
+      "scores": [
+        4,
+        4,
+        4.5,
+        4,
+        5
+      ],
+      "gain": "Les soumissions indiquent l’ordre des couleurs ou les emplacements des séquences liées. La correspondance au moment de l’envoi est distinguée de l’avancement qui suit.",
+      "limits": "Les renvois imbriqués sont encore à développer pour comprendre les correspondances internes sans remonter au geste de sélection.",
+      "fourth": 4.3,
+      "anchorDigest": "03b5176a8bdfa34a8a4e35fbe7a5acad4b20332671d4beb65b0429932a026c3d"
+    },
+    {
+      "game": "TU93",
+      "source": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "first": 1.7,
+      "second": 3.5,
+      "third": 4.1,
+      "anchorActions": [
+        175,
+        190,
+        191,
+        196,
+        197
+      ],
+      "scores": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "gain": "A85 sépare l’arrivée à l’image 6 et la nouvelle formation à l’image 13. A175 situe le retour du poursuivant dans le passage. A190 et A196 situent sa position prévue sous un marqueur, puis A191 et A197 le montrent séparément.",
+      "limits": "Les groupes de marqueurs restent longs à lire. L’identité d’un poursuivant masqué et son trajet pendant le recouvrement demeurent ouverts. Le décompte brut des autres zones modifiées ne nomme pas leur rôle.",
+      "fourth": 4.4,
+      "anchorDigest": "04b82f3f242a023ee998e6928d8e390aa9d2102da0965672e0449992dc2d91c6"
+    },
+    {
+      "game": "FITE",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 3.2,
+      "second": 3.6,
+      "third": 4.1,
+      "anchorActions": [
+        7,
+        34,
+        43,
+        44,
+        45,
+        46,
+        61
+      ],
+      "scores": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "gain": "À A44–46, la pièce atteint la case prévue en cours de mouvement puis la dépasse. Sa position finale explique pourquoi SIC interrompt le plan. A5–6 indique les deux arrivées et la réduction de l’écart.",
+      "limits": "À A17 le retour à un état connu importe encore. Le contact bref à A28 et la fin du compteur dans les animations de victoire demandent leur propre preuve. Les groupes de mouvements à A13 restent denses.",
+      "fourth": 4.4,
+      "anchorDigest": "fdee2f2e15b57b73b1d88b4ac292cf43ab96f09fa3e8836bc6e3d2cf601537a2"
+    },
+    {
+      "game": "SWCH",
+      "source": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "first": 3,
+      "second": 3.7,
+      "third": 3.9,
+      "anchorActions": [
+        1,
+        28,
+        165,
+        198
+      ],
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "gain": "A1 situe le cadre et le déplacement. A28 distingue la pièce immobile et la lumière distante. A52 relie commande et passage à capacité constante. A165 mesure un gain net de six mouvements, de 34 à 40.",
+      "limits": "Le motif de la réserve à A165 reste hérité. Les pas en zone sombre, les refus et la preuve animée d’entrée à A198 demandent une autre lecture. Le cadre reste répétitif au premier niveau.",
+      "fourth": 4.2,
+      "anchorDigest": "3ae8e70e1e0f793f2bfcf6d4b85874fbda1053432e8bb4c80bc00e2ffeb26533"
+    },
+    {
+      "game": "GORI",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 3.4,
+      "second": 3.7,
+      "third": 4.1,
+      "anchorActions": [
+        1,
+        2,
+        13,
+        30,
+        32
+      ],
+      "scores": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "gain": "Les contacts gagnants sont datés dans l’animation. A7 indique la distance minimale observée et A22 distingue une approche d’un contact. A34 et A38 séparent la réaction temporaire du changement qui subsiste.",
+      "limits": "À A13 le nouvel énoncé perd la relation avec l’obstacle. À A21 le suivi est incertain. A43 ne permet pas de déduire la condition de victoire de la seule translation.",
+      "fourth": 4.4,
+      "anchorDigest": "3da239ba6778d890c7335df92dbddc780b69e69f97db951abdca528d9750e7e8"
+    },
+    {
+      "game": "CD82",
+      "source": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "first": 3.3,
+      "second": 3.8,
+      "third": 4.2,
+      "anchorActions": [
+        1,
+        2,
+        16,
+        81,
+        82,
+        85,
+        95,
+        110
+      ],
+      "scores": [
+        4,
+        4.5,
+        4.5,
+        4.5,
+        5
+      ],
+      "gain": "A1 distingue les 192 modèles compatibles des 288 éliminés malgré un retour visuellement identique. A40 et A85 séparent surface changée et écarts restants. La comparaison reste reproductible après le tampon et les changements de couleur.",
+      "limits": "Le sens concret des modèles reste à expliquer à un débutant. Les positions de l’outil sont des secteurs et les rotations aux A16, A95 et A110 restent répétitives. Tous les champs du reçu ont été admis, sans extension automatique à d’autres parcours.",
+      "fourth": 4.5,
+      "anchorDigest": "0643ff7241eba173fc0100aad7a0a40753a91bd3fd0cf57635f84d095273b02c"
+    },
+    {
+      "game": "THER",
+      "source": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "first": 2.8,
+      "second": 3.8,
+      "third": 4,
+      "anchorActions": [
+        1,
+        4,
+        10,
+        12,
+        13,
+        22
+      ],
+      "scores": [
+        4,
+        4,
+        3.5,
+        4.5,
+        5
+      ],
+      "gain": "Le compte rendu situe la zone principale et mesure séparément les changements dans le cadre de la forme cliquée. Le lecteur peut comparer les essais à A10–24 avec les commandes encore disponibles.",
+      "limits": "Les nombres et les coordonnées restent nombreux. Les déplacements apparents ne suffisent pas à expliquer la règle de transformation. À A25 l’effet temporaire avant la victoire reste à isoler.",
+      "fourth": 4.2,
+      "anchorDigest": "d64d3fd56fe0081b29dfded3c9023acb567c119b3c2487915a7a5821cdf079da"
+    },
+    {
+      "game": "HOLE",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 3.6,
+      "second": 3.9,
+      "third": 4.2,
+      "anchorActions": [
+        4,
+        5,
+        31,
+        51
+      ],
+      "scores": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "gain": "Le clic est relié à une zone précise et à la légende stable. A31 rattache le nouvel essai au précédent et vérifie la forme au point annoncé. A67 isole aussi les pixels changés hors de la poche.",
+      "limits": "Les contours qui fusionnent peuvent empêcher de reconstituer toutes les régions à la fin, notamment à A78. Les coordonnées à demi-pixel demandent encore de l’attention.",
+      "fourth": 4.4,
+      "anchorDigest": "586646fa26c6fd84e8041e5985d5387a3458d4189a093fc426871b16d35a0ea7"
+    },
+    {
+      "game": "ETAG",
+      "source": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "first": 3.1,
+      "second": 4,
+      "third": 4.2,
+      "anchorActions": [
+        8,
+        9,
+        14,
+        196,
+        197
+      ],
+      "scores": [
+        4,
+        4,
+        4.5,
+        4.5,
+        5
+      ],
+      "gain": "A8 distingue l’entrée et l’arrivée. A9 poursuit sur la même surface. A14 confirme un lien à coordonnées identiques grâce au changement de surface. A41 localise le marqueur de destination sans le répéter.",
+      "limits": "L’accès initial et les animations finales restent à qualifier. La préférence pour un passage est encore longue à lire aux A196–197. La visibilité du marqueur ne garantit pas un accès libre.",
+      "fourth": 4.4,
+      "anchorDigest": "008cd1414347ced7db68114ae29d1677aed891bcb06cfe5f9b4860044fe6aafa"
+    },
+    {
+      "game": "KLOT",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "first": 3.7,
+      "second": 4.1,
+      "third": 4.3,
+      "anchorActions": [
+        8,
+        9,
+        14,
+        51,
+        55,
+        68
+      ],
+      "scores": [
+        4.5,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "gain": "La même vue vérifie le masque entier dans l’ouverture et le maintien des autres pièces. Le contrôle prend les positions juste avant le dernier geste d’un plan, notamment à A81.",
+      "limits": "Les raisons des déplacements préparatoires peuvent encore répéter le nom de la pièce et la case. L’arrivée visible seule ne justifie pas le choix initial du détour.",
+      "fourth": 4.5,
+      "anchorDigest": "7b21d1eeeb86b85f670a9644f6a3c596180751a3c643110e6e64e7c105599425"
+    },
+    {
+      "game": "SP80",
+      "source": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "first": 3.5,
+      "second": 4.1,
+      "third": 4.2,
+      "anchorActions": [
+        5,
+        35,
+        68,
+        69,
+        74
+      ],
+      "scores": [
+        4.5,
+        4,
+        4.5,
+        4,
+        5
+      ],
+      "gain": "De A35 à A53, le lecteur suit la sélection, chaque déplacement et la distance restante. À A38 et A50 seule la surbrillance change, ce qui prépare le mouvement suivant.",
+      "limits": "La disposition des barres est contrôlée avant le lancement. Leur position ne prouve pas encore le trajet futur du flux ni son effet à chaque ouverture.",
+      "fourth": 4.4,
+      "anchorDigest": "9af19b70f469f7d94e08334dd13c779a891efb8964d850ba5f4bc92aa01a9dce"
+    }
+  ]
+}
