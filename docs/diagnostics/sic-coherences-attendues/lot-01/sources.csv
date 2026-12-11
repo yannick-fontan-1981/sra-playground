@@ -1,0 +1,46 @@
+sha,fichier,type,session,ids
+3566c780b87ca124dc45dcc6c3d876d4cff6672d,docs/diagnostics/prismes-playground/site-sic.json,résumé et vue rapportée,Solve All site 385,PRSM-A059 PRSM-A124
+3566c780b87ca124dc45dcc6c3d876d4cff6672d,docs/diagnostics/prismes-playground/BILAN.md,analyse et préfixes hors agent,comparaison,PRSM-A059 PRSM-A124
+3566c780b87ca124dc45dcc6c3d876d4cff6672d,docs/diagnostics/prismes-playground/sic-integration.json,commande reçue,natif 555,PRSM-A059 PRSM-A124
+d464a323f17021ce858ffd580c3ac81c97369859,docs/diagnostics/sic-generalisation/G03/PRSM.md,contre-épreuve,hors SIC,PRSM-A059 PRSM-A124
+d464a323f17021ce858ffd580c3ac81c97369859,docs/diagnostics/sic-generalisation/G03/PRSM-verifier.mjs,code de contrôle,hors SIC,PRSM-A059 PRSM-A124
+e482ed32cf2f697ee77f3921f04724985174ec9b,src/sic/public-input-exploration.ts,code,natif 555,PRSM-A059
+e482ed32cf2f697ee77f3921f04724985174ec9b,src/sic/observed-command-frontier.ts,code,natif 555,PRSM-A059
+e482ed32cf2f697ee77f3921f04724985174ec9b,src/sic/observed-command-explanation.ts,code,natif 555,PRSM-A059
+e482ed32cf2f697ee77f3921f04724985174ec9b,src/sic/observed-click-focus.ts,code,natif 555,PRSM-A059
+e482ed32cf2f697ee77f3921f04724985174ec9b,src/sic/test-observed-compositions.ts,code,natif 555,PRSM-A124
+e482ed32cf2f697ee77f3921f04724985174ec9b,src/logos-engine/v6-native-observer.ts,code,natif 555,PRSM-A124
+e482ed32cf2f697ee77f3921f04724985174ec9b,src/logos-engine/v6-native-runtime.ts,code,natif 555,PRSM-A124
+d464a323f17021ce858ffd580c3ac81c97369859,docs/diagnostics/sic-generalisation/G01/indices.csv,témoin et retour rapporté,F,R11-ZIPP-A024 R11-WA30-A548 R11-RECR-A090 R11-CAVA-A008 R11-CGWL-A126 R11-DC22-A373 R11-G50T-A028 R11-G50T-A258 R11-GABA-A346 R11-GIGO-A025 R11-GRIL-A040 R11-HOLE-A031 R11-LKEY-A017 R11-PORT-A061 R11-PORT-A099 R11-PRTL-A007 R11-PRTL-A075 R11-TN36-A098 R11-TU93-A031
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability-corpus.json.gz,décision et prédiction,F,R11-ZIPP-A024 R11-WA30-A548 R11-RECR-A090 R11-CAVA-A008 R11-CGWL-A126 R11-DC22-A373 R11-G50T-A028 R11-G50T-A258 R11-GABA-A346 R11-GIGO-A025 R11-GRIL-A040 R11-HOLE-A031 R11-LKEY-A017 R11-PORT-A061 R11-PORT-A099 R11-PRTL-A007 R11-PRTL-A075 R11-TN36-A098 R11-TU93-A031
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/ZIPP.json,commande reçue,F,R11-ZIPP-A024
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-projection-exact-proof.json.gz,index de citations,F,R11-ZIPP-A024 R11-WA30-A548 R11-RECR-A090 R11-CAVA-A008 R11-CGWL-A126 R11-DC22-A373 R11-G50T-A028 R11-G50T-A258 R11-GABA-A346 R11-GIGO-A025 R11-GRIL-A040 R11-HOLE-A031 R11-LKEY-A017 R11-PORT-A061 R11-PORT-A099 R11-PRTL-A007 R11-PRTL-A075 R11-TN36-A098 R11-TU93-A031
+4f9d2632957dfafcb9752a870435ca91d6ac4bc4,src/sic/witnessed-preview-transfer.ts,code,F,R11-ZIPP-A024 R11-WA30-A548 R11-RECR-A090 R11-CAVA-A008 R11-CGWL-A126 R11-DC22-A373 R11-G50T-A028 R11-G50T-A258 R11-GABA-A346 R11-GIGO-A025 R11-GRIL-A040 R11-HOLE-A031 R11-LKEY-A017 R11-PORT-A061 R11-PORT-A099 R11-PRTL-A007 R11-PRTL-A075 R11-TN36-A098 R11-TU93-A031
+4f9d2632957dfafcb9752a870435ca91d6ac4bc4,src/sic/preparation-experiments.ts,code,F,R11-ZIPP-A024 R11-WA30-A548 R11-RECR-A090 R11-CAVA-A008 R11-CGWL-A126 R11-DC22-A373 R11-G50T-A028 R11-G50T-A258 R11-GABA-A346 R11-GIGO-A025 R11-GRIL-A040 R11-HOLE-A031 R11-LKEY-A017 R11-PORT-A061 R11-PORT-A099 R11-PRTL-A007 R11-PRTL-A075 R11-TN36-A098 R11-TU93-A031
+4f9d2632957dfafcb9752a870435ca91d6ac4bc4,src/sic/choice-prepared-rationale.ts,code,F,R11-ZIPP-A024 R11-WA30-A548 R11-RECR-A090 R11-CAVA-A008 R11-CGWL-A126 R11-DC22-A373 R11-G50T-A028 R11-G50T-A258 R11-GABA-A346 R11-GIGO-A025 R11-GRIL-A040 R11-HOLE-A031 R11-LKEY-A017 R11-PORT-A061 R11-PORT-A099 R11-PRTL-A007 R11-PRTL-A075 R11-TN36-A098 R11-TU93-A031
+4f9d2632957dfafcb9752a870435ca91d6ac4bc4,src/sic/experiment-arbitration.ts,code,F,R11-ZIPP-A024 R11-WA30-A548 R11-RECR-A090 R11-CAVA-A008 R11-CGWL-A126 R11-DC22-A373 R11-G50T-A028 R11-G50T-A258 R11-GABA-A346 R11-GIGO-A025 R11-GRIL-A040 R11-HOLE-A031 R11-LKEY-A017 R11-PORT-A061 R11-PORT-A099 R11-PRTL-A007 R11-PRTL-A075 R11-TN36-A098 R11-TU93-A031
+4f9d2632957dfafcb9752a870435ca91d6ac4bc4,src/sic/test-prepared-effects.ts,code,F,R11-ZIPP-A024 R11-WA30-A548 R11-RECR-A090 R11-CAVA-A008 R11-CGWL-A126 R11-DC22-A373 R11-G50T-A028 R11-G50T-A258 R11-GABA-A346 R11-GIGO-A025 R11-GRIL-A040 R11-HOLE-A031 R11-LKEY-A017 R11-PORT-A061 R11-PORT-A099 R11-PRTL-A007 R11-PRTL-A075 R11-TN36-A098 R11-TU93-A031
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/WA30.json,commande reçue,F,R11-WA30-A548
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/RECR.json,commande reçue,F,R11-RECR-A090
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/CAVA.json,commande reçue,F,R11-CAVA-A008
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/CGWL.json,commande reçue,F,R11-CGWL-A126
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/DC22.json,commande reçue,F,R11-DC22-A373
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/G50T.json,commande reçue,F,R11-G50T-A028 R11-G50T-A258
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/GABA.json,commande reçue,F,R11-GABA-A346
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/GIGO.json,commande reçue,F,R11-GIGO-A025
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/GRIL.json,commande reçue,F,R11-GRIL-A040
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/HOLE.json,commande reçue,F,R11-HOLE-A031
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/LKEY.json,commande reçue,F,R11-LKEY-A017
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/PORT.json,commande reçue,F,R11-PORT-A061 R11-PORT-A099
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/PRTL.json,commande reçue,F,R11-PRTL-A007 R11-PRTL-A075
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/TN36.json,commande reçue,F,R11-TN36-A098
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/TU93.json,commande reçue,F,R11-TU93-A031
+d464a323f17021ce858ffd580c3ac81c97369859,docs/diagnostics/sic-generalisation/G01/demarches.csv,table historique,V8,R17-D63 R17-D78
+d464a323f17021ce858ffd580c3ac81c97369859,docs/diagnostics/sic-generalisation/G01/comparaison.csv,rapprochement,comparaison,R17-D63 R17-D78
+d464a323f17021ce858ffd580c3ac81c97369859,docs/diagnostics/sic-generalisation/G01/epreuves.csv,variation proposée,hors SIC,R17-D63 R17-D78
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/architecture/sic-v8-strategies-observees.md,texte rapporté,V8,R17-D63 R17-D78
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/architecture/sic-v8-composition-des-98-strategies.md,composition proposée,hors SIC,R17-D63 R17-D78
+8ce7ee3563fa1d5eca1639c6ad03975cfc962460,src/logos-engine/v6-recurrent-series-access.ts,code,V8,R17-D63
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/CONN.json,commande reçue,F,R17-D63
+8ce7ee3563fa1d5eca1639c6ad03975cfc962460,src/logos-engine/v6-field-constraints.ts,code,V8,R17-D78
+1e48ce6c03513fe87ef14be3f751fe5031a7fd01,docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SYME.json,commande reçue,F,R17-D78
