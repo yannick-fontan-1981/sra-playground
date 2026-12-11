@@ -1,16 +1,24 @@
 # Prismes dans le SRA Playground
 
+**Version 385 vérifiée sur le site privé.** PR #326 intégrée sur [main](https://github.com/yannick-fontan-1981/sra-playground/commit/7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6). [Jouer depuis L1](https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM#playground) dans Experimental → PRSM — Prismes.
+
+[Synthèse G03](BILAN.md) · [Reprise et contrôles](REPRISE.md) · [Session publiée](site-sic.json) · [Contrôle manuel](site-manuel.json).
+
+**SIC obtient 1/6 en 494 gestes**, avec un arrêt au plafond de temps actif du L2. Le bouton de navigation historique est supprimé. Les six voyants sont passifs. L’archive citée dans le texte historique ci-dessous reproduit l’ancienne interface. Ne pas l’utiliser pour tester les voyants actuels.
+
+## Archive du premier essai à 104 clics
+
 **Résultat sur le jeu humain ARC-3. Un niveau distinct validé sur six.** Depuis une session vierge sur L1, SIC termine le premier tableau au clic 34. Au deuxième tableau, il revient au premier puis le termine une seconde fois. Le compteur reste à 1. Le jeu affiche alors le tableau 2. Le message « Level completed. » concerne le dernier passage du tableau 1.
 
-## Reproduire
+### Reproduire
 
 [Télécharger la copie locale pour Prismes](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48861814609/artifacts/16562926762) depuis GitHub avant le 10 janvier 2027. Décompresser le ZIP et lancer `Prismes.py` avec Python 3. Le lanceur utilise la bibliothèque standard, sert uniquement le dossier `app` sur 127.0.0.1 et ouvre le plateau. Fermer le serveur avec Ctrl+C. Le paquet vise le jeu natif PRSM et SIC. Les ressources WebAssembly des jeux Python ne sont pas préparées dans ce paquet.
 
 Dans la branche `experiment/prismes-sra-playground-20261211`, choisir **Experimental → PRSM — Prismes** ou ouvrir `/?game=PRSM#playground`. L’entrée reste séparée de la galerie et des effectifs de référence. Les commandes manuelles sont dans le canevas 64 × 64. L’onglet **SRA Agent** conserve les commandes du Playground. Lancer **SIC → Solve All** sur un chargement neuf depuis L1. Pour commencer une autre partie, recharger le jeu.
 
-Le [protocole de cet essai](../../experiments/sic-g03-r04/README.md) est antérieur au premier parcours. Le jeu reprend la [version humaine](https://github.com/yannick-fontan-1981/sra-playground/tree/5fa920c9ec60e446a5e78e0c7768ea0d073ae2ca/experiments/sic-g03-r04/arc3-v3), avec relectures libres, indices et retour aux tableaux déjà terminés. Le moteur est celui de `a892ea9f7bde40ee8f3b8d13615660591a5d0441`. Aucun changement des stratégies, des déclarations de raisonnement ou du budget. Le worker de jeu est séparé du worker de raisonnement. La projection V6 copiée ne comporte que les images, la palette, les actions disponibles, l’état public, le niveau, le nombre de niveaux crédités et l’indice de pas.
+Le [protocole de cet essai](../../../experiments/sic-g03-r04/README.md) est antérieur au premier parcours. Le jeu reprend la [version humaine](https://github.com/yannick-fontan-1981/sra-playground/tree/5fa920c9ec60e446a5e78e0c7768ea0d073ae2ca/experiments/sic-g03-r04/arc3-v3), avec relectures libres, indices et retour aux tableaux déjà terminés. Le moteur est celui de `a892ea9f7bde40ee8f3b8d13615660591a5d0441`. Aucun changement des stratégies, des déclarations de raisonnement ou du budget. Le worker de jeu est séparé du worker de raisonnement. La projection V6 copiée ne comporte que les images, la palette, les actions disponibles, l’état public, le niveau, le nombre de niveaux crédités et l’indice de pas.
 
-## Ce que montrent les retours
+### Ce que montrent les retours
 
 | Séquence | Résultat observé | Clics | Image finale identique à l’image précédente |
 | --- | --- | ---: | ---: |
@@ -36,11 +44,11 @@ Le [vérificateur](replay.mjs) rejoue chaque préfixe de la [trace](trace.json) 
 
 **Pourquoi l’arrêt.** Le passage de L1 à L2 interrompt naturellement une séquence V6. La commande Solve All compare le niveau et le crédit en fin de séquence à ceux du début. Tous deux sont inchangés sur la deuxième séquence, commencée et terminée à L2 avec un niveau validé. La boucle rend donc la main sans épuiser les 600 gestes autorisés par niveau. Il n’y a aucune observation de L3 à L6 pour SIC.
 
-## Portée
+### Portée
 
 Le parcours manuel automatisé gagne en 26 clics, soit 4, 4, 4, 4, 5 et 5. Il confirme la jouabilité et l’identité des images avec le jeu autonome. Il n’est jamais fourni au solveur. La victoire sur L1 ne démontre pas qu’une règle de répétition a été apprise. Le choix en A59 montre une occasion manquée, sans identifier à lui seul ce qui manquait entre lecture, mémorisation et décision. Le voyant interactif et la règle d’arrêt expliquent pourquoi L2 n’a pas été mené jusqu’au bout. Conserver séparés le jeu humain, le contraste contrôlé G03 et toute réserve future.
 
-## Contrôles et reçus du 11 décembre 2026
+### Contrôles et reçus du 11 décembre 2026
 
 - [Essai initial](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48860472593) sur `7c2435ca346838e1d9cf15da7bd650493d790378`. Le contrôle natif a abouti. Le premier lancement du navigateur n'a pas atteint le jeu, la version de Playwright refusant Ubuntu 26.04. Le runner est fixé à Ubuntu 24.04 pour la suite.
 - [Première concordance](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48860802992) sur `a83d0d7ed042e8433c3aca9c66766c61cd8e5154`. Le test TypeScript, le build, le parcours manuel et le parcours SIC sont passés. La trace archivée dans ce dossier vient de ce run. Un avertissement de compilation concernait un fichier de référence V7 hors de l’extraction. Le run suivant l’inclut.

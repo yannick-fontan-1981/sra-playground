@@ -1,17 +1,32 @@
-# Reprise Prismes · G03
+# Prismes · G03 · Bilan de livraison
+
+**Livraison et vérifications terminées.** [Bilan et essai proposé](BILAN.md) · [Manuel en ligne](site-manuel.json) · [SIC en ligne](site-sic.json).
 
 ## Livraison vérifiée le 11 décembre 2026
 
 - [PR #326](https://github.com/yannick-fontan-1981/sra-playground/pull/326) depuis `experiment/prismes-sra-playground-20261211`, tête poussée `e482ed32cf2f697ee77f3921f04724985174ec9b`. 2 jobs Prismes, 11 de rejeu strict et 30 de continuité réussis. Fusion confirmée sur [main](https://github.com/yannick-fontan-1981/sra-playground/commit/7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6) à `7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6`.
 - [Prismes sur le site existant](https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM#playground), version **385**, déploiement `appgdep_6b1c64179c74819187d413a19ebd9ad3` réussi, politique d’accès privée inchangée. SHA local et distant Sites `a1f943ad21608134999014bb5728e04099567b76`. Une publication concomitante a avancé la source Sites pendant l’envoi. Le premier envoi local a été rejeté sans écrasement. Après réouverture, les sources Git de la version 385, du build local, de la tête qualifiée et de main ont toutes l’arbre `bc7f7d2728da6f8c3f3979205729a84f5cc976b7`. Aucune seconde version déclenchée. Le hash d’archive déclaré par l’hébergeur pour les 513 fichiers est `sha256:85d9e6fe3d6d5667c9c9521bdb67c6c2428b91a62ea476fcc1eb864439951c24`.
 
-## Étape suivante
+L1 résolu manuellement en quatre gestes, puis zéro changement sur chacun des six voyants depuis L2. En session SIC vierge, 1/6, 494 actions dont 34 en L1 et 460 en L2, arrêt au budget de temps actif du niveau. Un premier essai Chrome interrompu est exclu. Voir le bilan pour les limites du résumé et la distinction entre l’essai en ligne et les contrôles natifs.
 
-[Contrôle manuel publié](site-manuel.json) réussi. L1 résolu en quatre actions. Voyants testés en L2 sur les six centres, six retours avec zéro pixel modifié. [Solve All en ligne](site-sic.json) lancé à 21 h 05 UTC après un incident de rendu écarté. À 21 h 06, A71 est toujours au L2 avec un crédit. Laisser terminer avant le bilan. Les [traces de qualification](BILAN.md) ci-dessous ne remplacent pas cette mesure.
+Cette branche de suivi `docs/prismes-g03-livraison-20261211` conserve les preuves hors production. Son code initial vient de la tête de développement de Prismes. Pour retrouver la production, prendre le commit d’intégration ci-dessus. Pour contrôler les reçus, sur la branche de suivi avec Node 24, lancer les deux commandes suivantes.
 
-# Prismes et G03 — point de reprise du 11 décembre 2026
+```sh
+node docs/diagnostics/prismes-playground/verifier-site.mjs
+node docs/diagnostics/prismes-playground/replay-passif.mjs
+```
 
-Branche de suivi `docs/prismes-g03-livraison-20261211`. Publication visée sur le site privé existant, sans changement d’accès. Aucun changement du moteur, du protocole ou des budgets.
+Le premier vérifie les compteurs, l’intégrité de la projection des 494 plans et les coordonnées communes disponibles. Les empreintes des textes portent sur la lecture intégrale du navigateur. Seuls les extraits utiles et la projection sont conservés pour cette lecture en ligne. Le second contrôle les deux traces natives et les essais à clic opposé. [Empreintes du build local correspondant à l’arbre publié](dist-verifie.sha256). Le moteur de décision et ses plafonds restent inchangés.
+
+## Reprise du chantier
+
+R04 reste au degré 0. Tester uniquement la paire proposée à la fin du [bilan](BILAN.md) lors d’une future expérience. Aucun changement de politique SIC ni de réserve de transfert.
+
+---
+
+## Journal des vérifications avant publication
+
+Les notes ci-dessous retracent les étapes dans leur ordre de réalisation. Les indications d’attente sont historiques.
 
 ## Avant fusion
 

@@ -58,7 +58,172 @@
         71,
         1,
         70
+      ],
+      [
+        "21:06:33.709",
+        2,
+        111,
+        1,
+        110
+      ],
+      [
+        "21:06:50.545",
+        2,
+        123,
+        1,
+        122
+      ],
+      [
+        "21:06:56.506",
+        2,
+        129,
+        1,
+        129
+      ],
+      [
+        "21:07:09.015",
+        2,
+        145,
+        1,
+        145
+      ],
+      [
+        "21:09:58.961",
+        2,
+        260,
+        1,
+        260
+      ],
+      [
+        "21:13:42.495",
+        2,
+        418,
+        1,
+        417
+      ],
+      [
+        "21:16:23.423",
+        2,
+        494,
+        1,
+        494
       ]
+    ],
+    "end": {
+      "readAt": "2026-12-11T21:16:23.423Z",
+      "status": "V6 stopped: level_active_time_budget. Its acquired evidence is retained for inspection.",
+      "stopCondition": "Active reasoning time limit",
+      "actions": 494,
+      "levelsSolved": 1,
+      "plans": 494,
+      "recoveries": 0,
+      "levels": [
+        {
+          "level": 1,
+          "actions": 34,
+          "status": "Completed",
+          "contradictedPredictions": 2
+        },
+        {
+          "level": 2,
+          "actions": 460,
+          "status": "Stopped",
+          "contradictedPredictions": 46
+        }
+      ]
+    }
+  },
+  "timeline": {
+    "source": "Resolution summary → Full timeline. Lecture des 34 lignes du niveau 1 et des 12 pages du niveau 2, de 35–74 à 475–494, après arrêt. Extraction textuelle des champs affichés. Une seule observation citée explicitement sous la forme Level 1, action … au L2, pour A35.",
+    "actionType": "Click",
+    "rows": 494,
+    "hashConvention": "SHA-256 du JSON compact UTF-8 des lignes ordonnées [numéro,Plan,Why,Check,Observed,Outcome]. Première ligne de texte suivant chaque libellé, préfixe Prewritten explanation conservé, null si absent. Les deux empreintes de préfixe portent seulement sur les paires [Plan,Why].",
+    "fieldsSha256": "1a2ea4d613809f25c253212c40d19651891f7ce09b5147fe48717def8cf8b632",
+    "planWhyA1through25": "9c605b65fa23027b4d8e759e3462fd63058279119c808d94d1eb3e982a1d0de7",
+    "planWhyA35through59": "9c605b65fa23027b4d8e759e3462fd63058279119c808d94d1eb3e982a1d0de7",
+    "pointsFirst25Sha256": "3ad9af8580c412708dbf2be9443ab60abde710db78ba7e6fcbeae7c4e7931d97",
+    "projectionSha256": "7d0f456a72d66174c1fc60c47efd769730e2281b71b9698f028229499defde58",
+    "projection": "Deux caractères par action, 40 actions par chaîne sauf la dernière. Décoder x puis y par indice dans alphabet. Le texte Plan donne le pixel en base 1, enregistré ici en base 0. .. si aucun pixel explicite dans Plan et ?? si ce pixel manque et Why est indisponible. Un plan peut décrire la cible d'une série. Ne pas assimiler automatiquement cette liste aux clics exécutés. Les gestes natifs sont conservés à part.",
+    "alphabet": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_",
+    "points": [
+      "OrHGkGerLrOuhreuHCkCDGoGLuhuDCoCWaFDmDMsfsCaSawslaNj..FE....bsdjmEIsOrHGkGerLrOu",
+      "hreuHCkCDGoGLuhuDCoCWaFDmDMsfsCaSawsla5qQaMnfnWERECQpQ5snaC3F9m9DPqPK0C1K103C2H3",
+      "I3K2M3N3S2a2i2q2P3K5C6K6FEmECJFJIJjJmJpJpXmasaCcpdwpuryrwv....??..??5q..??..wp??",
+      "..??Caw3q3....4s4s4s61F3jLBZDZw3..q3DPDPq3q3F34s4sDZ..??????DZ..??????DZDZ00DZDZ",
+      "??0T0W0b11DZDZ??15AJ..................Ca....Ca??CaCa....CaCa??UY..WSUBWSWSWSWSWS",
+      "WSWS03ws..????CaCa??....??..??????????..??........??????..CaCa........????03....",
+      "....CaCa??..??????......03..Ca0303....Ca0303??..............??ws??........Cg03ws",
+      "............0303AY............0303??..................Lr..........BE....B3......",
+      "....wp0303??..........03CaF3............CT..........I3K0........C4CfUB..........",
+      "EYWS............FC............00BZoZ............ws..I3K0........FGHWUB........He",
+      "WSoZ..............erkGwp..........Hfq2er........I1IakG5qq3wp..........IeHGoZC1..",
+      "......I5IuJE........C1w3wsws..........JtKJK3........wsws??03..........0303Ka....",
+      "..0303??..Casa....KsLALIM1.."
     ]
+  },
+  "observations": [
+    [
+      22,
+      "Première lecture à gauche."
+    ],
+    [
+      25,
+      "Le départage par ordre retient le pixel (48,37) en base 1."
+    ],
+    [
+      31,
+      "Choix droit (38,55) justifié par la taille des formes, 80 contre 68."
+    ],
+    [
+      34,
+      "Choix gauche (19,55). Fin de L1. La règle de victoire demeure ouverte dans Outcome."
+    ],
+    [
+      35,
+      "L1 A34 cité. Un nouveau test compare des carrés répétés."
+    ],
+    [
+      56,
+      "Comparaison par taille, 76 et 62 pixels. Le retour repère 37 pixels contigus et 23 autres régions."
+    ],
+    [
+      58,
+      "L’indice est testé comme une forme de 62 pixels devant une de 58."
+    ],
+    [
+      59,
+      "Le plateau avant décision montre les coins blancs à gauche, le côté droit déjà lu et les réponses fermées. A58 cité. Le contrôle de la commande mise en évidence est marqué Skipped. Clic droit retenu par ordre. Le retour est classé observed public input return."
+    ],
+    [
+      70,
+      "Clic en (13,4) base 1. Le tableau final et les commandes disponibles sont inchangés. A71 reste au L2."
+    ],
+    [
+      112,
+      "Why et Check indisponibles."
+    ],
+    [
+      123,
+      "La même commande produit deux effets selon la préparation. A122, A111 et A56 sont cités."
+    ],
+    [
+      124,
+      "Sur la grille de décision, les deux signes de réponse sont visibles. Le départage retient la commande de vitesse, devant un voyant."
+    ],
+    [
+      131,
+      "L’explication propose de tester une ligne, clic en (7,2) base 1 dans la zone de remise à zéro."
+    ],
+    [
+      494,
+      "Comparaison en attente à l’arrêt. A493, A289, A240, A234, A173 et A56 cités."
+    ]
+  ],
+  "excerptsInDisplayCoordinates": {
+    "A59": "The test order breaks the tie by putting Click at row 37, column 48 first.",
+    "A70": "After the click at row 4, column 13 in this arrangement, the final board and available inputs matched those before the test.",
+    "A123": "The two recorded trials showed different effects for the same command after changing the preparation.",
+    "A124": "Click at row 4, column 59 and Click at row 4, column 53 are tied on the tested criteria. SIC uses the first available choice in its order.",
+    "A494": "The comparison input is still pending."
   }
 }
