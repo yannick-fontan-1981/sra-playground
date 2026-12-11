@@ -2,6 +2,8 @@
 
 **Plan G01–G06 · 11 décembre 2026 · Branche `docs/sic-generalisation-composition-20261209`**
 
+**G01 clos** · [Bilan](G01/README.md) · [20 hypothèses](G01/INDEX.md) · [98 épreuves proposées](G01/epreuves.csv) · [Reprise G02](REPRISE.md)
+
 La question directrice est de savoir si, avant d’exécuter le moteur, on peut prévoir ses réussites, ses échecs et ses incertitudes à partir des raisonnements qu’un jeu exige. Chaque prévision doit préciser **quels faits le SRA saura acquérir, quelle décision ils justifieront et comment l’effet sera utilisé**. Une victoire par raccourci peut contredire notre explication du jeu tout en restant une victoire.
 
 Le fil G porte sur le répertoire des capacités. Les [lots EBG](../sic-explanation-generalisation/REPRISE.md) fournissent des tests d’explication et de causalité. Les résultats du lot 07 restent clos. Son prolongement sur G50T est indépendant. Les [critères expérimentaux EBG](../sic-explanation-generalisation/CHANTIER.md) et [AGENTS.md](../../../AGENTS.md) s’appliquent aux essais pertinents.
