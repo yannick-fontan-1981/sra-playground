@@ -1,3 +1,4 @@
+import { interruptedWalk } from './observed-board-changes.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
@@ -150,6 +151,22 @@ export function observedContactLeg(choice: CapturedChoiceRationale, r: Direction
   const shapes = (rows: NativeRows, box: NativeBox, id: string) => geometricComponents(rows).filter(p => p.area > 1
     && p.bbox[0] >= box[0] && p.bbox[1] >= box[1] && p.bbox[2] <= box[2] && p.bbox[3] <= box[3]
     && symbolicDigest(poseFamilyKey({ ...p, palette_value: p.color })).slice(0, 24) === id);
+  // The departure background can differ from the arrival background. A
+  // unique matching pose in both cells is stronger than a color count.
+  if (leg.walk && !s.role && !leg.stationary && choice.facts.scoring && choice.evidence.includes(String(choice.facts.scoring))) {
+    const old = shapes(before, source, leg.actor), now = shapes(after, target, leg.actor);
+    if (old.length === 1 && now.length === 1 && !b.includes(old[0]!.color) && !c.includes(old[0]!.color)) {
+      const reached = action('move', { subject: controlled, origin: at(s.from), tense: 'past',
+        destination: { preposition: 'to', term: at(s.to) } });
+      if (r.nativeCheck?.matched === false && r.nativeCheck.reason === 'walk_observation_changed')
+        return interruptedWalk(reached, before, after, source, target);
+      if (r.nativeCheck?.matched === true && r.nativeCheck.reason === 'walk_confirmed'
+        && valid(choice.facts.target) && choice.facts.target !== s.to && b.join() !== c.join()
+        && !measureChangedRegions(before, after, [source, target]).totalPixels)
+        return sentences(reached, action('stay', { subject: noun('rest', { of: noun('board') }),
+          state: 'unchanged', tense: 'past' }), action('approach', { object: noun('mark', { location: at(choice.facts.target) }) }));
+    }
+  }
   if (leg.walk && !s.role && r.nativeCheck?.matched === false && r.nativeCheck.reason === 'walk_observation_changed') {
     // A single new pixel of the right colour is evidence to inspect, not
     // an arrival. The object can retain its outline while its centre changes.

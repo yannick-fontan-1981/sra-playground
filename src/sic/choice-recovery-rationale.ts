@@ -23,8 +23,9 @@ function recoveryCause(source: ChoiceRationale): Clause {
     const repair = facts.repair as { priorPushes?: unknown; remainingPushes?: unknown } | undefined;
     const blockedPush = repair && Array.isArray(repair.priorPushes) && repair.priorPushes.length > 0
       && Array.isArray(repair.remainingPushes) && repair.remainingPushes.length === 0;
-    return sentences(...(blockedPush ? [action('leave', { subject: noun('push', { modifier: 'last' }), tense: 'past',
-      object: noun('room', { article: 'no' }), purpose: action('push', { object: noun('piece', { modifier: 'movable' }) }) })] : []),
+    return sentences(...(blockedPush ? [action('find', { subject: such('SIC'), tense: 'past',
+      object: noun('push', { article: 'no', modifier: 'available' }),
+      destination: { preposition: 'for', term: noun('piece', { modifier: 'movable' }) } })] : []),
     action('find', { subject: such('SIC'), object: noun('route', { article: 'a' }),
       negative: true, tense: 'past', destination: { preposition: 'among', term: count('arrangement', Number(facts.configurations)) },
       instrument: noun('rule', { modifier: 'measured', plural: true }) }),

@@ -1,3 +1,4 @@
+import { interruptedWalk } from './observed-board-changes.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
@@ -125,6 +126,12 @@ export function observedContactProgress(choice: CapturedChoiceRationale, r: Dire
       || r.nativeCheck?.matched === true && ['walk_confirmed','approach_pose_confirmed'].includes(reason)
       || failed)) return;
     const arrival = action('reach', { subject: actor, object: at(s.to), tense: 'past' });
+    if (failed && reason === 'walk_observation_changed' && !peer.length) {
+      const reached = action('move', { subject: actor, origin: at(s.from),
+        destination: { preposition: 'to', term: at(s.to) }, tense: 'past' });
+      const stop = interruptedWalk(reached, before, after, source, target, next.role ? 'push' : 'transfer');
+      if (stop) return stop;
+    }
     if (failed) return sentences(arrival, ...peer, action('verify', { object: noun('route'),
       destination: { preposition: 'before', term: noun(next.role ? 'push' : 'transfer') } }));
     if (next.role) {

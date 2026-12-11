@@ -1,4 +1,5 @@
-import type { NativeRows } from '../logos-engine/v6-native-types.ts';
+import { interruptedWalk, localExchange } from './observed-board-changes.ts';
+import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import { readTravelGrid, type ObservedTravel } from './observed-travel-frontier.ts';
 import { choiceRationale, type CapturedChoiceRationale, type ChoiceRationale } from './choice-rationale.ts';
@@ -61,7 +62,7 @@ export function travelReading(q:CapturedChoiceRationale,r:DirectionalReturn,won:
     r.nativeCheck?.family!=='sic_public_input_exploration' || r.fromLevel!==r.toLevel || q.capturedAt.level!==r.fromLevel ||
     r.sequence!==q.capturedAt.sequence+1 || !boards.frames?.length || r.frameCount!==boards.frames.length) return;
   const {travelGrid:g,actor,target,command,walk,landing,reuse}=q.facts as {
-    travelGrid:Grid;actor:string;target:string;command:string;walk?:{command:string;from:number[];to:number[]};landing?:string;reuse?:string};
+    travelGrid:Grid;actor:string;target:string;command:string;walk?:{command:string;from:NativeBox;to:NativeBox};landing?:string;reuse?:string};
   const {before,after,frames}=boards;
   if (!g || !Number.isSafeInteger(g.pitch) || g.pitch<1 || !g.phase?.every(n=>Number.isInteger(n)&&n>=0)
     || !Number.isInteger(g.ink) || !before.length || before.length!==after.length
@@ -89,6 +90,14 @@ export function travelReading(q:CapturedChoiceRationale,r:DirectionalReturn,won:
     return sentences(action('move',{subject:noun('mark',{ink:start[i]}),origin:from,destination:{preposition:'to',term:to},tense:'past'}),
       action('test',{object:noun('control'),destination:{preposition:'with',term:noun('move',{modifier:'next'})}}));
   }
+  if (q.criterion === 'travel.reach_mark_before_contact' && !walk && source !== target && !landing && !reuse
+    && r.nativeCheck.reason === 'observed_public_input_return' && frames.length === 1 && b.pieces.includes(source)
+    && !changed(target)) {
+    const [x, y] = source.split(',').map(Number);
+    const swap = localExchange(before, after, [x!, y!, x! + g.pitch - 1, y! + g.pitch - 1]);
+    if (swap) return sentences(action('stay', { subject: piece, location: from, tense: 'past' }), swap,
+      action('stay', { subject: noun('mark', { location: to }), state: 'unchanged', tense: 'past' }));
+  }
   const left=a.pieces.filter(k=>!b.pieces.includes(k)),entered=b.pieces.filter(k=>!a.pieces.includes(k));
   const arrival=left.length===1&&left[0]===source&&entered.length===1 ? entered[0] :
     a.pieces.length===1&&b.pieces.length===1&&b.pieces[0]===source ? source : undefined;
@@ -97,6 +106,10 @@ export function travelReading(q:CapturedChoiceRationale,r:DirectionalReturn,won:
   const where=cell(g,arrival);
   const result:Clause[]=[arrival===source?action('stay',{subject:piece,location:from,tense:'past'}):
     action('move',{subject:piece,origin:from,destination:{preposition:'to',term:where},tense:'past'})];
+  if (walk && arrival !== source && r.nativeCheck.matched === false && r.nativeCheck.reason === 'walk_observation_changed') {
+    const stopped = interruptedWalk(result[0]!, before, after, walk.from, walk.to);
+    if (stopped) return stopped;
+  }
   if (q.criterion==='travel.unmapped_direction' && arrival!==source) result.push(
     action('use',{object:noun('movement',{article:'this'}),purpose:action('compare',{object:noun('route',{plural:true})})}));
   else if (q.criterion==='travel.switch_on_changed_surface' || reuse) {

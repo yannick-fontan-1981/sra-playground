@@ -341,6 +341,28 @@ function describePublicResponse(response: DirectionalReturn['publicResponse']) {
     transient && patch ? `The change in animation frame ${transient.frame} was temporary. ${patch}` : ''].filter(Boolean).join(' ');
 }
 
+// A translation may account for every changed pixel, leaving no residual sample.
+// Recheck both patches on both public boards. The crop assigns no role to either patch.
+function translatedPatternProof(receipt: DirectionalReturn, before?: NativeRows, after?: NativeRows) {
+  const shift = receipt.translation, width = before?.[0]?.length;
+  if (!shift || !before || !after || !width || before.length !== after.length
+      || receipt.fromLevel !== receipt.toLevel || receipt.restart || receipt.gameOver
+      || before.some(row => row.length !== width) || after.some(row => row.length !== width)) return;
+  const { from, to, sprite, targetBefore } = shift;
+  const fits = (box: NativeBox) => box.every(Number.isInteger)
+    && box[0] >= 0 && box[1] >= 0 && box[2] >= box[0] && box[3] >= box[1]
+    && box[2] < width && box[3] < before.length;
+  if (!fits(from) || !fits(to)) return;
+  const matches = (board: NativeRows, box: NativeBox, patch: NativeRows) =>
+    patch.length === box[3] - box[1] + 1 && patch.every((row, y) => row.length === box[2] - box[0] + 1
+      && row.every((pixel, x) => board[box[1] + y]![box[0] + x] === pixel));
+  if (!matches(before, from, sprite) || !matches(before, to, targetBefore)
+      || !matches(after, to, sprite) || !matches(after, from, targetBefore)
+      || matches(before, to, sprite)) return;
+  const area = encloseReturnRegions(from, [to]);
+  return { label: 'Pattern comparison', before: cropReturn(before, area, 1), after: cropReturn(after, area, 1) };
+}
+
 function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
   before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]) {
   const { nativeCheck: check, explorationTrial: trial, decision } = receipt;
@@ -398,7 +420,8 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     : animation?.[1] && animation[2] ? { label: 'Contact cell', before: animation[1].pixels, after: animation[2].pixels }
     : transient && transientPatch ? { label: 'Observed animation', beforeLabel: 'Before the tested action',
       afterLabel: `Animation frame ${transient.frame} from the tested action`, before: transientPatch.before, after: transientPatch.after }
-      : crop ? { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after } : undefined;
+      : crop ? { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after }
+      : won ? undefined : translatedPatternProof(receipt, before, after);
   const description = pressure?.result ?? explainResult(receipt, won, evidence?.mode === 'measurement');
   return { priority: grade, why, contradicted, measured,
     checked: Boolean(check && (check.matched !== null || checkResult

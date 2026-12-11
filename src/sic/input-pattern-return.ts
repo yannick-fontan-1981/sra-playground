@@ -1,3 +1,4 @@
+import { observedInputChange } from './observed-board-changes.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
@@ -75,6 +76,12 @@ export function observedInputPatternReturn(f: Facts, choice: CapturedChoiceRatio
     || !same(previewChangedRegions(before, after, measured), receipt.changes)) return;
   const click = receipt.clickPosition, target = f.target;
   if (click && (!target || click[0] !== target.box[0] || click[1] < target.box[1] || click[1] > target.box[3])) return;
+  if (!click && !target && !receipt.gameOver && !receipt.restart && f.frames === 1 && f.changedFrames === 1
+    && f.commandsBefore.includes(f.command)) {
+    const observed = observedInputChange(before, after, measured.regions);
+    if (observed) return sentences(observed, action('stay', { subject: count('command', f.commandsAfter.length,
+      f.commandsAfter.length > 1 ? f.commandsAfter.length : undefined, 'available'), state: 'unchanged', tense: 'past' }));
+  }
   const clauses: Clause[] = [];
   let clicked = false;
   for (const region of measured.regions) {
