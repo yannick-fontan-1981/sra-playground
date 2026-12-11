@@ -8,6 +8,7 @@ import unittest
 
 import catalogue as cat
 import inventaire as inv
+import indices
 
 
 class Archives(unittest.TestCase):
@@ -86,6 +87,28 @@ class Archives(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "clic DICO"):
             inv.compare(dict(row, geste=1, niveau=1), op,
                         [[6, {"x": 25, "y": 36}, None, None, None, 1, None, None]])
+
+    def test_explicit_links(self):
+        rows = indices.build()
+        self.assertEqual((cat.HERE / "indices.csv").read_bytes(), inv.table(rows).encode())
+        self.assertEqual(Counter(x["retour_rapporte"] for x in rows),
+                         {"immobile": 9, "marque_couverte": 8,
+                          "deplacement_hors_marque": 1, "non_identifie": 1})
+        self.assertEqual(sum(x["clic_deplace"] is True for x in rows), 5)
+        self.assertEqual(sum(x["commande_test"] == 6 for x in rows), 7)
+
+    def test_unrecognized_result(self):
+        with self.assertRaisesRegex(ValueError, "examiner"):
+            indices.label("The piece was detected.")
+
+    def test_reference_out_of_order(self):
+        sample = {"game": "TEST", "decisionRef": "c", "facts": {
+            "rule": "subject_reaches_visible_indicator", "preview": {
+                "basis": "observed_in_previous_level", "witness": {"before": "a", "after": "b"}}}}
+        refs = {("TEST", key): {"sequence": i, "level": level}
+                for key, i, level in [("a", 1, 1), ("b", 2, 1), ("c", 2, 2)]}
+        with self.assertRaisesRegex(ValueError, "ordre"):
+            indices.link(sample, refs, {})
 
     def test_filters(self):
         self.assertEqual(len(cat.select(self.rows, "P04")), 49)
