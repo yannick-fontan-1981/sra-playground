@@ -1,0 +1,54 @@
+name: SIC G02 R04 public prefix
+on:
+  push:
+    branches: [experiment/sic-g02-r04-public-20261211]
+    paths: ['.github/workflows/sic-g02-r04-prefix.yml']
+permissions:
+  contents: read
+jobs:
+  prefix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e994cf060b278169310ba29eaf09bc03f56056f3
+          path: subject
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /src/logos-engine/
+            /src/sic/
+            /src/runtime/
+            /reference/v6/*/source/agents/yf_arc3_v6/laya_proto/common_frontier_policy.drm.json
+            /reference/v6/*/source/agents/yf_arc3_v6/laya_proto/composition_target_tree.json
+            /reference/v6/*/source/agents/yf_arc3_v6/morphology_policy/strategy.drm
+            /experiments/sic-g02-r04/
+      - uses: actions/checkout@v4
+        with:
+          ref: 6aca6b24da3799845cd74c407d73e5127938f898
+          path: host
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /experiments/sic-p09-compositions/generator.mjs
+            /experiments/sic-p09-compositions/environment.mjs
+            /experiments/sic-p09-compositions/next-failure.mjs
+            /experiments/sic-p09-compositions/codec.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: One prefix only
+        shell: bash
+        run: |
+          set -eo pipefail
+          node subject/experiments/sic-g02-r04/sonde.mjs host | tee prefix.json
+          sha256sum prefix.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-g02-r04-prefix
+          path: prefix.json
+          if-no-files-found: error
