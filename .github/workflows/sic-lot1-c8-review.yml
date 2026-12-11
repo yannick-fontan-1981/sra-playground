@@ -19,6 +19,10 @@ jobs:
         with:
           node-version: 24
       - run: |
+          npm ci --ignore-scripts
+          node scripts/sic-lot1-fourth.mjs --eighth compare "$RUNNER_TEMP/proposals"
+          node "$D/preparer.mjs" "$RUNNER_TEMP/proposals"
           node "$D/rapprochement-plus.mjs"
           node "$D/rapprochement-plus.mjs" --check
-          node --test tests/sic-plan-evidence-reading.test.mjs
+          node --test tests/sic-plan-evidence-reading.test.mjs tests/sic-choice-evidence-reading.test.ts
+          npm run typecheck

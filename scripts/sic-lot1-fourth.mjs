@@ -12,11 +12,12 @@ import {linkedApproach} from '../src/sic/linked-approach.ts';
 import {controlReading} from '../src/sic/control-reading.ts';
 import {residualReading} from '../src/sic/residual-reading.ts';
 const readers=[reactionReading,linkedApproach,controlReading,residualReading];
-const seventh=process.argv[2]==='--seventh';
+const eighth=process.argv[2]==='--eighth';
+const seventh=eighth||process.argv[2]==='--seventh';
 const sixth=seventh||process.argv[2]==='--sixth';
 const fifth=sixth||process.argv[2]==='--fifth';
-const revision=seventh?'seventh':sixth?'sixth':fifth?'fifth':'fourth', parent=seventh?'sixth':sixth?'fifth':fifth?'fourth':'third';
-const base='docs/diagnostics/sic-clarity-lot-1/', dir=base+'campaign-'+(seventh?7:sixth?6:fifth?5:4)+'/';
+const revision=eighth?'eighth':seventh?'seventh':sixth?'sixth':fifth?'fifth':'fourth', parent=eighth?'seventh':seventh?'sixth':sixth?'fifth':fifth?'fourth':'third';
+const base='docs/diagnostics/sic-clarity-lot-1/', dir=base+'campaign-'+(eighth?8:seventh?7:sixth?6:fifth?5:4)+'/';
 const pub='public/sic-lot-1-review/campaign-2/';
 const load=p=>JSON.parse(readFileSync(p));
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -28,8 +29,8 @@ const baseline=load(base+'campaign-2/bilan-21.json').games;
 const decisions=mode==='compare'?{}:load(dir+'decisions.json');
 const fields=['reason','expectation','result'];
 
-const history=load(base+'campaign-'+(seventh?6:sixth?5:fifth?4:3)+'/counts.json');
-const priorSeals=load('src/sic-lot-1-'+(seventh?'sixth-':sixth?'fifth-':fifth?'fourth-':'')+'seals.json');
+const history=load(base+'campaign-'+(eighth?7:seventh?6:sixth?5:fifth?4:3)+'/counts.json');
+const priorSeals=load('src/sic-lot-1-'+(eighth?'seventh-':seventh?'sixth-':sixth?'fifth-':fifth?'fourth-':'')+'seals.json');
 // The v1 serializer writes ordered command records first. Only split between
 // top-level examples and reject any change of format or missing ordinal.
 async function* commands(file,retained) {
@@ -129,7 +130,7 @@ async function run(old) {
   const pass=approved(g), pairs=[];
   const audit={routeVerified:true,sourceDirty:false,sourceSha:v.sourceSha,examples:[]};
   const readExperience=createExperienceReader(),readReturn=createReturnReader();
-  const updates=seventh?(await import('./sic-lot1-seventh-readers.mjs')).createReaders():sixth?(await import('./sic-lot1-sixth-readers.mjs')).createReaders():fifth?(await import('./sic-lot1-fifth-readers.mjs')).createReaders():null;
+  const updates=eighth?(await import('./sic-lot1-eighth-readers.mjs')).createReaders():seventh?(await import('./sic-lot1-seventh-readers.mjs')).createReaders():sixth?(await import('./sic-lot1-sixth-readers.mjs')).createReaders():fifth?(await import('./sic-lot1-fifth-readers.mjs')).createReaders():null;
   const enrich=sixth?(await import('./sic-lot1-recheck.mjs')).createRecheck(g,commands):null;
   if(enrich)patch.recheckSha256=load(base+'campaign-6/recapture.json')[g].sha256;
   const newlyCaptured=new Map();

@@ -16,7 +16,7 @@ Chaque proposition subit neuf altérations indépendantes. Le test change la com
 
 ## Effets sur les autres lots
 
-Les SHA-256 du catalogue, des revalidations et des fichiers communs servant au rendu sont contrôlés dans le registre de cet essai.
+Le contrôle retrouve les **217 revalidations** dans les jetons initiaux, chacune à une seule position. Une concerne un Why de DC22 et 216 concernent des Check d’ETAG. Ces deux jeux restent hors des différences de signatures relevées sur les lots 2 à 5. Lors de la future intégration, conserver aussi le fichier des revalidations et son contrôle de validité, propres au lot 1 à l’ouverture de C8. Les empreintes SHA-256 du catalogue, des revalidations et des fichiers communs servant au rendu figurent dans le registre de cet essai.
 
 Comparaison ciblée des jetons non nuls de `src/sic/exact-field-reviews.json` à l’ouverture de C8. Une position désigne le jeu, le champ et l’indice dans le tableau du champ. Chaque différence est calculée par rapport à la tête de lot 1 de C7. Les différences entre branches préexistent à ce diagnostic.
 

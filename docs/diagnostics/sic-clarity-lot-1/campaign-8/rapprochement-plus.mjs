@@ -21,7 +21,6 @@ const local=name=>new URL(name,import.meta.url);
 const unpack=path=>gunzipSync(readFileSync('public/sic-lot-1-review/campaign-2/'+path+'.json.gz'));
 const domain='isolated-circuit-comparison.v1';
 const why='reason';
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const movement=createMovementReading(),obligation=createObligationReading();
 
 // Reject a second candidate chosen on the basis of a review text. The more
@@ -42,8 +41,8 @@ function derive(input){
   assert.ok(knownEvidence.has(prior)&&choice.evidence.every(k=>knownEvidence.has(k)));
   const rebuilt=pullCircuitChoiceFromFacts(f,choice.evidence);
   for(const key of ['criterion','goal','facts','clause','expected','evidence'])
-    assert.ok(same(choice[key],rebuilt[key]),'inconsistent '+key);
-  assert.ok(same(choiceReasonClause({...rebuilt,continuation}),clause),'different Why');
+    assert.deepEqual(choice[key],rebuilt[key],'inconsistent '+key);
+  assert.deepEqual(choiceReasonClause({...rebuilt,continuation}),clause,'different Why');
   // Do not hand even an empty or guessed return to a producer.
   const sample={choice,command:{id:command},palette,publicBefore:{level:at.level,frame:rows}};
   const {reason}=movement(sample);
@@ -164,7 +163,17 @@ function inspect(raw){
 const file='src/sic/exact-field-reviews.json';
 const catalog=readFileSync(file,'utf8'),current=inspect(catalog);
 const count=inside=>[...current.keys()].filter(k=>games.includes(k.split('.')[0])===inside).length;
-const integrity={slots:current.size,lot1:count(true),outsideLot1:count(false),
+const links=read('src/sic/exact-field-revalidations.json');
+const bound=[...current].filter(([,token])=>Object.hasOwn(links,JSON.parse(token)));
+assert.equal(new Set(bound.map(([,token])=>token)).size,Object.keys(links).length);
+assert.equal(bound.length,Object.keys(links).length);
+const bindings={};
+for(const [key] of bound){
+  const [game,field]=key.split('.');
+  const group=game+'.'+field;
+  bindings[group]=(bindings[group]??0)+1;
+}
+const integrity={bindings,slots:current.size,lot1:count(true),outsideLot1:count(false),
   sha256:Object.fromEntries([file,'src/sic/exact-field-revalidations.json',
     'src/sic/choice-rationale-reviewed.json','src/sic/resolution-explanation-migration.ts',
     'src/sic/resolution-language-en.ts'].map(path=>[path,hash(readFileSync(path))]))};
