@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { createReadStream,readFileSync,readdirSync,writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { resolutionSentence, resultClauses } from '../../../../src/sic/resolution-language-en.ts';
@@ -103,7 +103,8 @@ for(const g of unique) {
   const packet=linked.filter(r=>r.game===g).map(({sequence,field,signature,clauseShape,before,beforeHash,cited,after,afterHash})=>
     ({sequence,field,signature,clauseShape,before,beforeHash,cited,after,afterHash}));
   const bytes=gzipSync(JSON.stringify(packet),{level:9});
+  assert.match(g,/^[A-Z0-9]{4}$/);
+  writeFileSync(join(dirname(output),g+'.json.gz'),bytes);
   console.log('PROOF_DIGEST '+g+' '+hash(bytes));
-
 }
 assert.deepEqual(pending,[]);

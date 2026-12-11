@@ -43,3 +43,7 @@ Les vingt autres jeux ont passé les contrôles complémentaires. À A11 de SS02
 ## Série 8 · matrices des groupes réussis
 
 Après c99fada2b1edcc2a15d8e8f1f27a298b8259088c, les vingt matrices des groupes 1 à 8 ont été reconstruites à partir des ZIP de la source 624869f487da6920fee4a550ab6c0ce8a742c078. Les empreintes de texte et de couleur de Chromium concordent, sans perte. Ces groupes totalisent 8 451 propositions et 1 432 blancs. Groupe 9 LS20 réussi. Après le groupe 0, exiger la reconstruction identique de ces vingt matrices avant la qualification sur dix groupes.
+
+## Série 9 · continuité terminée
+
+Après 8cb365f6d0340ce458d7b11c6f135ef2feaf3a90, continuité [48798461668](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48798461668) réussie sur 624869f487da6920fee4a550ab6c0ce8a742c078. Les 30 tâches et les 28 archives sont vérifiées. Le comptage indépendant des tickets retrouve les mêmes 175 niveaux, 8 551 commandes et 4 945 poursuites sur 27 parcours. Les deux parcours SS08 et SS09 respectent leurs plafonds. La qualification doit livrer les 21 paquets dans l’archive et conserver leurs empreintes par jeu. Vérifier ensuite les positions par rapport à P9 et les couleurs des deux périodes.

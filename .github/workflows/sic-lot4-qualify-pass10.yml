@@ -40,9 +40,11 @@ jobs:
           run-id: ${{ steps.plan.outputs.run }}
           pattern: lot4-*
           path: /tmp/receipts
-      - run: node "$REVIEW/prepare.mjs" /tmp/receipts /tmp/review.jsonl /tmp/candidates.json.gz
+      - run: |
+          mkdir -p /tmp/qualified
+          node "$REVIEW/prepare.mjs" /tmp/receipts /tmp/review.jsonl /tmp/qualified/candidates.json.gz
       - uses: actions/upload-artifact@v4
         with:
           name: lot4-candidates-${{ github.sha }}
-          path: /tmp/candidates.json.gz
+          path: /tmp/qualified/
           retention-days: 30

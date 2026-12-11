@@ -106,6 +106,13 @@ def verify():
     assert wa['perLevel'][-1]['level']==9 and limits['WA30'][8]['maxActiveMs']==51000
     assert set(visit[0] for j in jobs for visit in j['visits'])==set(summary)
     assert read(here/'witness.json')['checked']==1179
+    assert read(here/'witness.json')['sha']==[read(old/'source.json')['sha'],source['sha']]
+    for filename in ['priority','comparisons','visual','transitions']:
+        measurement=read(here/(filename+'.json'))
+        assert measurement.get('source',measurement.get('sourceSha'))==source['sha']
+    assert rules['SS02']['add'][0]==read(here/'priority.json')['SS02']['candidates']
+    assert set(rules['LS19']['add'][0])==set(map(int,read(here/'priority.json')['LS19']['witnesses']))
+    assert sum(sum(len(col) for col in item['add']) for item in rules.values())==sum(totals['proposals'])-10026
     periods=read(old.parent/'pass-8'/'summary.json')
     for phase,slots in [('P1-P7',['historicMissing']),('P8',['lostEdited','lostSame'])]:
         expected={(g,k,n) for g,t in periods.items() for slot in slots
