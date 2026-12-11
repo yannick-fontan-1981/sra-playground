@@ -1,0 +1,23 @@
+# Série A · SS09 · Ce qui permet de recommencer
+
+Le contrôle relit les masques dans les images de décision et de retour. Les indices de cellule dans les données partent de zéro. Le texte affiche les lignes et colonnes à partir de un.
+
+## La case qui change pendant la marche
+
+À A85, A93, A101 et A109, la magenta se trouve en ligne 8, colonne 8. Le reflet projeté depuis (14,7) via (7,7) aboutirait en (7,14). Il réduirait de quatorze cases la distance à la marque inoccupée. Le trajet de sept commandes vient en tête des choix admissibles. Le gain porte sur le reflet éventuel. Down ne réalise que le premier déplacement.
+
+Sur chacun de ces quatre départs, la troisième étape suppose un dessin en (10,7) avec une marque magenta en bas du masque de neuf pixels. Après Down, cette case est déjà uniforme. La case de Left, elle, reste conforme. A86, A94, A102 et A110 atteignent bien (9,7), mais la suite ne peut plus s’appuyer sur le dessin prévu. Le premier garde confirme le geste à A86 et A102. Il contredit le résultat d’ensemble à A94 et A110. Même si les quatre masques locaux ont changé, les deux derniers refus ne s’expliquent pas à eux seuls par ce changement.
+
+À A87, A95 et A103, Up remet une projection proche à portée d’un pas. Le gain attendu n’est plus que de deux cases. À A111, Left prépare un autre test. Au départ suivant, la position initiale et le motif de la troisième case sont revenus. La géométrie du trajet est à nouveau compatible avec l’observation. Le calcul garde les directions mesurées. Il ne garantit pas que le motif persistera.
+
+## Une révision et ses six suites
+
+A315 rattache le changement de plan aux trois observations répétées. A316–321 gardent la preuve des trois observations, condensent le rappel et précisent le déplacement restant. Chaque confirmation du geste précédent est attachée au retour réel. Les références des causes précèdent toute la série.
+
+## Le voisin et le partenaire
+
+A45 et A111, le motif voisin appelle un essai. À A481–485 puis A520–527, le masque magenta permet au contraire de suivre une deuxième pièce. Up à A485 et Right à A527 éloignent l’orange. La question est de savoir si la magenta suit. À A488 et A555, Space doit être testé séparément sur chacune. A528 laisse le suivi incomplet. Une marque de sélection envisagée ne prouve pas l’identité des deux pièces dans l’image d’arrivée.
+
+A529–540, le choix ne reconnaît qu’une pièce. Les hypothèses de Space ou de direction sont conditionnelles. Sur les neuf remplacements d’A532 à A540, le motif nécessaire au test précédent a changé. Par exemple, après A531, les deux pixels magenta en haut de la case (11,5) ont laissé place à un fond uniforme. Le test Space prévu sur ce motif perd son appui. Up avance vers une autre position d’essai. Les allers-retours suivants ne prouvent ni un contact réussi ni l’utilité à long terme de la boucle. On ne peut pas identifier physiquement une pièce partenaire à partir du seul motif.
+
+Les Check de position et de prévision sont comparés séparément. Une arrivée seule ne vaut pas contrôle du reflet. Les Observed gardent les informations sur la direction, la position initiale ou la révision quand les options les perdent. Le simple nombre de pixels modifiés ne suffit pas.

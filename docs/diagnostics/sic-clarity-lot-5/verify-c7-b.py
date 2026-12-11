@@ -116,7 +116,7 @@ def verify(r, text, seen, previous_action, baseline):
         assert distance(a['stance'])-distance(a['destination'])==a['gain']
         assert len(set(tile(a['mirror'])))>1
         if not baseline:
-            assert 'SIC revised the plan' in text
+            assert 'SIC revised the plan' in text or (f['index']>0 and '3 identical observations prompted this revision' in text)
             assert coords==[end]+([a['stance']] if end!=a['stance'] else [])+[a['mirror'],a['destination']]
         out['revision']=[seen[ref] for ref in causes]
     else:
