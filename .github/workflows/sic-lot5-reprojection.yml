@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      RENDER_RUN: '48713947469'
-      RENDERER: 'd6342903714c50439ac2b8b1a3023a28200d9f9b'
-      SOURCE: '2c26eef61de36a482495b4e143317d7f056ac7aa'
+      RENDER_RUN: '48789687992'
+      RENDERER: 'caa746901458923114a0679162905934a94d2b2c'
+      SOURCE: 'c62cab237ad78fff8038e897246c32470c734dab'
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
           import assert from 'node:assert/strict';
           const old=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/native-registry.json'));
           const current=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
-          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-6-signatures.json'));
+          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-7-signatures.json'));
           assert.equal(delta.source,process.env.SOURCE);
           const prior=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/preceding.json')).entries;
           const entries=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/reader-admissions.json')).entries;
@@ -46,6 +46,8 @@ jobs:
           assert.equal(approved.size,delta.changes.length);
           const priorIds=new Set(prior.map(key));
           assert.equal(priorIds.size,prior.length);
+          assert.equal(priorIds.size,2302);
+          assert.ok(delta.changes.every(c=>!['SS01','SS05','SS07'].includes(c.game)));
           const additions=delta.changes.filter(e=>!priorIds.has(key(e)));
           assert.equal(entries.length,prior.length+additions.length);
           const rebound=additions.filter(e=>e.before!==null);
@@ -82,7 +84,7 @@ jobs:
               renewed++;
             }
           }
-          assert.equal(renewed,26);
+          assert.equal(renewed,0);
           console.log('SS07 checks verified',protectedChecks.length,'additional signatures refreshed',renewed);
           for (const {game,action,field,before,signature} of delta.changes) {
             const i=action-1;
@@ -97,7 +99,7 @@ jobs:
           NODE
       - name: Rebuild reviewed signatures from the merged native source
         run: |
-          gh run download 48704951002 --pattern 'verified-*-1' -D before
+          gh run download 48713947469 --pattern 'verified-*-1' -D before
           # The previous audit is read only through its rendered snapshots.
           find before -type f ! -name '*-browser.json' -delete
           for i in $(seq 1 80); do
@@ -117,14 +119,13 @@ jobs:
           D=docs/diagnostics/sic-clarity-lot-5
           mkdir check
           for g in SS06 SS08 SS09; do
-            (cd "native/$g"; zip -q -0 "../../check/$g.zip" fields.json source.sha run.jsonl.audit.jsonl "$g-browser.json")
             (cd native; zip -q -0 "../check/verified-$g.zip" "$g/fields.json" "$g/source.sha" "$g/run.jsonl.audit.jsonl" "$g/$g-browser.json")
           done
-          python "$D/verify-c6-a.py" --rendered check/verified-SS0{6,8,9}.zip --out report/series-a.json
-          python "$D/verify-c5-b.py" check/SS0{6,8,9}.zip --campaign6 --extend --published --out report/series-b-transfers.json
-          python "$D/verify-c6-b.py" check/SS0{6,8,9}.zip --rendered check/verified-SS0{6,8,9}.zip --out report/series-b-approach.json
-          python "$D/verify-c6-c.py" native/LS20,LS19,TR87 before/verified-route-1/LS20,LS19,TR87 native/LS20,LS19,TR87 > report/series-c.jsonl
-          python "$D/verify-c6-d.py" native --rendered native > report/series-d.json
+          python "$D/verify-c7-a.py" --rendered check/verified-SS0{6,8,9}.zip --out report/series-a.json
+          python "$D/verify-c7-b.py" native --rendered native --out report/series-b.json
+          python "$D/verify-c7-c.py" native/LS20,LS19,TR87 before/verified-route-1/LS20,LS19,TR87 native/LS20,LS19,TR87 > report/series-c.json
+          python "$D/verify-c7-d.py" native --rendered native > report/series-d.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RENDER_RUN/jobs?per_page=100" > report/renderer-jobs.json
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -132,4 +133,4 @@ jobs:
           path: report/
           retention-days: 60
 
-# Retain the visible inherited label in the 110 previous Chromium texts.
+# Retain the visible inherited label in the 202 previous Chromium texts.
