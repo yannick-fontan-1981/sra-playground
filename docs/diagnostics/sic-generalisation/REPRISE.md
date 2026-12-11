@@ -16,7 +16,11 @@
 | main | Base initiale `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Tête observée `a892ea9f7bde40ee8f3b8d13615660591a5d0441` à 123 commits d’avance. Aucun changement intégré. |
 | experiment/sic-ebg-production-20261211 | `570782c5565e378f6a0aee64ab37cfde18664612` inchangé. |
 
-Les [16 paires](G03/certificat.json) valident le contraste, les [quatre rivaux](G03/rivaux.json) séparent garantie et devinette et les [six tableaux](G03/tableaux.json) matérialisent une progression humaine. Tous restent publics et exclus de la réserve. Une seule structure de développement. Aucun essai moteur, aucun correctif, aucune livraison.
+Les [16 paires](G03/certificat.json) valident le contraste, les [quatre rivaux](G03/rivaux.json) séparent garantie et devinette et les [six tableaux](G03/tableaux.json) matérialisent une progression humaine. Tous restent publics et exclus de la réserve. Une seule structure de développement. Aucun essai moteur sur le contraste contrôlé, aucun correctif, aucune publication.
+
+### Essai du Playground hors protocole
+
+L’édition humaine ARC-3 avec indices et relectures libres a fait l’objet d’un essai distinct sur la branche `experiment/prismes-sra-playground-20261211` à `fd410e37cb1a95e567e024cf59c1920b224a16d7`. [Trace de 104 clics](https://github.com/yannick-fontan-1981/sra-playground/blob/fd410e37cb1a95e567e024cf59c1920b224a16d7/docs/diagnostics/prismes-playground/trace.json) et [contrôle des deux lecteurs](https://github.com/yannick-fontan-1981/sra-playground/blob/fd410e37cb1a95e567e024cf59c1920b224a16d7/docs/diagnostics/prismes-playground/replay.mjs). Sur le Playground, SIC termine le L1 en 34 clics. Il choisit de changer de lecteur en A59 alors que répéter ouvrirait les réponses au L2. A70 le ramène au L1 par le voyant du niveau. Après un second passage du L1, Solve All s’arrête avec un seul niveau crédité. Aucun constat sur L3 à L6. Le score du jeu humain ne change pas la qualification de R04.
 
 ## Prompt de reprise proposé
 
@@ -37,6 +41,10 @@ Lis AGENTS.md puis docs/diagnostics/sic-generalisation/REPRISE.md,
 README.md, registre.json, G03/README.md et G03/SOURCES.md.
 Réutilise les certificats et les reçus des rivaux. Ne rejoue ni P09
 ni la sonde A1. Aucun verdict SIC ne découle du témoin de Prismes.
+Ne confonds pas le contraste G03 avec le parcours PRSM de l’édition
+humaine dans le Playground. Réutilise le run 48861814609. Voir aussi
+docs/diagnostics/prismes-playground sur la branche expérimentale
+experiment/prismes-sra-playground-20261211.
 
 Reste en G03. Conçois sur une branche neuve un deuxième contraste public
 de développement pour la même question R04. Premier problème à réfuter,

@@ -224,5 +224,38 @@
       "publication": false,
       "prochaineEtape": "G03, proposer un second contraste de développement qui dissocie le branchement et la valeur de la prochaine mesure."
     }
+  ],
+  "observationsHorsProtocole": [
+    {
+      "date": "2026-12-11",
+      "jeu": "PRSM",
+      "edition": "Prismes ARC-3 humaine, six niveaux de développement",
+      "branche": "experiment/prismes-sra-playground-20261211",
+      "source": "fd410e37cb1a95e567e024cf59c1920b224a16d7",
+      "jeuSource": "5fa920c9ec60e446a5e78e0c7768ea0d073ae2ca",
+      "baseMoteur": "a892ea9f7bde40ee8f3b8d13615660591a5d0441",
+      "agent": "SRA Agent / SIC / Solve All",
+      "credit": 1,
+      "niveaux": 6,
+      "niveauCourant": 2,
+      "actions": 104,
+      "retoursAcquis": 104,
+      "premiereValidation": 34,
+      "lectureOpposeeManquee": 59,
+      "selectionTableauPrecedent": 70,
+      "retourAuL2": 104,
+      "limite": "Seule la première partie du L2 est observée. Navigation libre et arrêt sur absence de nouveau crédit. Le protocole G03 conserve ses qualifications antérieures.",
+      "runs": [
+        48860802992,
+        48861814609
+      ],
+      "empreinteTrajectoire": "95a52d39c044bcfb8cbc140dc8f190ca71a774f12a9a96ce582698a537e0917e",
+      "trace": "https://github.com/yannick-fontan-1981/sra-playground/blob/fd410e37cb1a95e567e024cf59c1920b224a16d7/docs/diagnostics/prismes-playground/trace.json",
+      "correctionSic": false,
+      "g04": false,
+      "reserve": false,
+      "integrationMain": false,
+      "publication": false
+    }
   ]
 }
