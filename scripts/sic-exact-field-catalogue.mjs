@@ -169,6 +169,7 @@ export function readFieldReviews() {
   // The first run collects evidence only. No new decisions exist until the independent review.
   if (existsSync(join(three,'series-20-review.json'))) rounds.push('series-20-review.json');
   if (existsSync(join(three,'series-21-review.json'))) rounds.push('series-21-review.json');
+  if (existsSync(join(three,'series-22-review.json'))) rounds.push('series-22-review.json');
   for (const filename of rounds) {
     const positions=join(three,filename);
     const physical=read(positions);

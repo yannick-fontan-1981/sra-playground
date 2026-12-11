@@ -13,7 +13,7 @@ import { resolutionSentence, resultClauses } from '../../../src/sic/resolution-l
 
 const root = process.argv[2], read = path => JSON.parse(readFileSync(join(root,path)));
 const report = read('report.json'), source = report.sourceSha;
-assert.ok(report.verified && ['series-18','series-19','series-20','series-21'].includes(report.series));
+assert.ok(report.verified && ['series-18','series-19','series-20','series-21','series-22'].includes(report.series));
 const series = report.series.slice('series-'.length);
 const revision = Number(series) >= 19;
 assert.deepEqual(report.games.map(g=>g.code),['SS01','SS05']);
@@ -29,7 +29,12 @@ const fields={Why:'reason',Check:'expectation',Observed:'result'}, coverage={};
 // are still checked independently against the frozen physical reference.
 // S20 run 48693735847, artifact 16479487415. The signed candidates
 // are compared to the S20 review, the command timeline to both replays.
-const reference = series === '21' ? {
+// S21 signed decisions (review ZIP) were reconciled against strict artifact 16482769258.
+// Keep their exact wording and anchors. S16 independently pins commands and completions.
+const reference = series === '22' ? {
+  number:21, source:'7fd52f2c6e063591594bdfb0bec5f39f1f8ffee5', approved:{SS01:1139,SS05:988},
+  reviewSha256:'06515c1150c6a119b69c9517455ed8f1cdc247515d975e3402a59cc4d8cbaf2c',
+} : series === '21' ? {
   number:20, source:'215cb2d2278c97b539ae341c3d94620ef0a96b88', approved:{SS01:1028,SS05:845},
   digest:'1d01d24ad2bdee68e68e4213862071e3de53805507c0e12ff81e6d6e5f78482d',
 } : series === '20' ? {
@@ -40,16 +45,19 @@ const reference = series === '21' ? {
   digest:'5618e49218c291bfe28ca5386c7351fb96e03bc99462300e0212615defc1c6d3',
 };
 const previousSource=reference.source, prefix='series-'+reference.number;
-const baseline=revision ? gunzipSync(local(prefix+'-readings.json.gz')) : null;
+if(reference.reviewSha256) assert.equal(hash(local(prefix+'-review.json')),reference.reviewSha256);
+const baseline=revision && !reference.reviewSha256 ? gunzipSync(local(prefix+'-readings.json.gz')) : null;
 if(baseline)assert.equal(hash(baseline),reference.digest);
 const priorReadings=baseline && JSON.parse(baseline);
 const previous=revision ? JSON.parse(local(prefix+'-review.json')).decisions : [];
-const delta={source,previousSource,wordingReference:baseline?prefix:'series-16',games:{}};
+const delta={source,previousSource,wordingReference:revision?prefix:'series-16',games:{}};
 for(const {code:game,actions,verified,comparison} of report.games) {
   const name='series-16-'+game+'-timeline.json.gz', bytes=local(name);
   assert.equal(hash(bytes),manifest.files.find(f=>f.path===name).sha256);
   const {reading:original}=JSON.parse(gunzipSync(bytes));
-  const prior=priorReadings?.[game] ?? original;
+  const prior=reference.reviewSha256 ? previous.filter(r=>r.game===game).map((r,i)=>({
+    ...original[i], action:r.action, level:r.level, proof:r.proof, legacy:r.legacy, candidate:r.text
+  })) : priorReadings?.[game] ?? original;
   assert.equal(prior.length,original.length);
   const approved=new Map(previous.filter(r=>r.game===game).map(r=>[r.action,r]));
   const changes=delta.games[game]={legacy:[],candidate:[],reviewAgain:[],unchangedApprovals:0};
@@ -166,6 +174,8 @@ for(const {code:game,actions,verified,comparison} of report.games) {
       else changes.reviewAgain.push({action:n,label,wordingChanged:earlier.text[label]!==row.text[label],
         legacyChanged:legacyChanged.includes(label),eligible:!!row.signatures[label]});
     }
+    if (series==='22' && process.env.GITHUB_ACTIONS && JSON.parse(local('replay-request.json')).phase==='review')
+      console.log('S22_REVIEW '+JSON.stringify(row));
     decisions.push(row);
   }
   assert.equal(execution.size,0);
@@ -194,6 +204,11 @@ for(const {code:game,actions,verified,comparison} of report.games) {
       missing:absent,lost:absent.filter(id=>!fixed.missing.some(m=>m.id===id))};
   }
   writeFileSync(join(root,game+'-fields.json'),JSON.stringify(decisions));
+  if(series==='22') {
+    assert.deepEqual(coverage[game].series21Panel.lost,[]);
+    console.log('S22_COVER '+JSON.stringify(coverage[game]));
+    console.log('S22_RECEIPT '+JSON.stringify({game,resumes:native.resumes,wallMs:native.wallMs,frames,negativeControls,trace:native.trace}));
+  }
   console.log(game,actions,frames,complete,moments.length,coverage[game].score);
   if(revision) {
     changes.negativeControls=negativeControls;
