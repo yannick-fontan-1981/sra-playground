@@ -37,3 +37,11 @@ La consigne de livraison reçue pendant la campagne remplace l’interdiction in
 Second gel `8cb573a00d84ff78d026c197ac3d396958070533`. Le [rejeu intégral](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48811631160) et le [contrôle des consommateurs](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48811631307) portent désormais sur cette même source. La lecture de référence reste celle de la campagne 8.
 
 Le Site privé avant livraison est la version 382. Son commit `3112a97183db247187a8cf1dbb65662104ef13fd` a exactement le même arbre Git `e5c3ac31afffcd7af8c17c7ba2e74334d80528f8` que le commit GitHub `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. La comparaison avec main inclut donc également les intégrations déjà validées depuis cette version. Le contrôle de publication devra comparer l’arbre entier avant l’envoi.
+
+## Sélection des champs
+
+Les seize jobs du rejeu corrigé ont réussi. Les comparaisons de commandes et d’images couvrent les 7 517 gestes. Les 910 tests principaux et les 216 tests ciblés passent. L'appel de continuité contrôle le corpus protégé de 26 fichiers et 175 entrées.
+
+[Le rapprochement complémentaire](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48814361006) vérifie les 20 candidats retenus de SS06 et SS08, y compris les propositions déjà disponibles en campagne 8, et les 6 signatures de SS06 A24–29. Pour ces six Why, l’approche orange de la ligne 9, colonnes 5 à 10, conserve chaque texte et son décompte. La modification porte uniquement sur la preuve du contrôle futur.
+
+Sur 292 décisions relues, 8 rejoignent la couverture cumulée. Le registre d’activation ajoute 105 champs, améliore 43 textes blancs et renouvelle 99 certificats à texte identique. Les cinq Why réservés de SS09 restent orange. Les candidats à faible valeur explicative, dont les comptages de pixels de LS20, ne sont pas admis. Ces résultats restent à confirmer par la reconstruction et la comparaison Chromium intégrale.
