@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## f5f09302d13af5dfd10bbb264a9ccfc2b50b5cfc
+
+Les 143 budgets et empreintes de campagne F concordent avec les dix reçus P7. Les deux premiers groupes terminés couvrent SS02, CN04 et PORT. A542 restitue le décalage de trois pixels avant les plaques. Les 21 mesures modifiées de CN04 conservent les positions des marqueurs. A39 et A52 restent hérités.
+
+Prochaine action · Contrôler le premier écart des groupes restants, les trois couleurs et les preuves avant d’arrêter la sélection.
+
 ## 377db73cc40d3ef2453fdffbfd3014ff302cc47e
 
 [356 tests et TypeScript](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48709749199) réussis sur 99461b6d. [Dix groupes](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48710004527) et [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48710004354) lancés sur ce gel. La reconstruction des 21 matrices P7 retrouve les 9 762 certificats, avant toute nouvelle sélection. Les scripts de la campagne 8 vérifient la conservation des images et des positions. La qualification reste à exécuter.

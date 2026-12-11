@@ -54,6 +54,18 @@ def verify():
     for key in ('fields','links','images'):
         assert totals[key]==sum(j['links'][key] for j in jobs if j['links'])
     assert totals['examples']==sum(line.startswith('### ') for g in summary for line in (here/'examples'/(g+'.md')).read_text().splitlines())
+    baseline=read(here/'budgets.json')
+    assert {r['game'] for r in baseline}==seen and len(baseline)==len(seen)
+    for record in baseline:
+        assert record['sourceSha']=='4f9d2632957dfafcb9752a870435ca91d6ac4bc4'
+        game=record['game']
+        assert record['trace']==last[game]['trace']
+        for r,t in zip(record['perLevel'],limits[game],strict=True):
+            assert r['level']==t['level'] and v.h(r['budget'])==t['budgetSha256']
+            assert r['budget']['actions']==t['maxActions']
+            assert r['budget']['activeTimeMs']==t['maxActiveMs']
+    assert len({a['digest'] for a in read(here/'artifacts.json')['replays']})==10
+    assert all(j['tests']==[356,356,0] for j in jobs)
     assert len(jobs)==len(read(here/'request.json')['groups'])==10
     assert [j['games'] for j in jobs]==read(here/'request.json')['groups']
     assert len(read(here/'artifacts.json')['replays'])==len(jobs)
