@@ -1,6 +1,8 @@
 # Reprise — SIC explicabilité, lot 3
 ## Série 23 · Qualification stricte en cours
 
+Les huit groupes des 19 jeux complémentaires sont réussis sur la source stricte. Les 117 décisions Chromium couvrent les 19 jeux. La projection de 3 072 gestes retrouve les 588 blancs attendus après les votes, dont 44 nouveaux. Aucun blanc antérieur n’est perdu. Les sept anciens Why de CLRS hors registre et les signatures inactives de SMLP restent orange. Attendre les reçus SS, les deux contrôles d’acteurs et l’agrégation de continuité avant de clore.
+
 Source stricte `045d0fcb40ab6174304b82b8a14b5593e4eb9d51`, runs 48789988311 et 48789988265. LF52 termine L7 en 72 904 ms. Les 43 signatures historiques inactives de SMLP ont les mêmes textes, signatures candidates et couleurs en S22 et S23. Elles restent hors des admissions et sont contrôlées dans [project-23.mjs](project-23.mjs). Les [jugements éditoriaux](series-23-rating-review.json) précèdent le calcul des moyennes.
 
 Les deux runs de revue sont réussis. Le groupe dédié a franchi LF52 L7 en 67 478 ms sur 105 000 et terminé 713 gestes. Les 21 jeux conservent leurs 141 niveaux et 3 909 gestes. Les votes sont conservés dans [votes-23.json](votes-23.json). La [comparaison](series-23-field-comparison.json) est séparée par champ. Les 67 nouveaux votes proposés ne seront comptés qu’après contrôle des signatures et de la couleur effective.

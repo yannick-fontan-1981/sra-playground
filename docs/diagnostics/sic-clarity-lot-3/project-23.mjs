@@ -89,6 +89,18 @@ const installed=Object.values(actual).flatMap(x=>Object.values(x)).reduce((s,n)=
 assert.equal(installed,2806+read(new URL('votes-23.json',import.meta.url)).votes.reduce((s,x)=>s+x.actions.length,0));
 const receipt={source,live:installed,dormant,actual,prior,withdrawn,games,projected:result.totals,uninstalled:result.proof.filter(p=>
  registry[p.game]?.[p.field]?.[p.sequence-1]!==p.signature).map(p=>[p.game,p.sequence,p.field]),rejected:result.rejected};
-assert.deepEqual([...receipt.uninstalled,...result.rejected.map(r=>[r.game,r.sequence,r.field])].sort(),dormant.slice().sort());
+const inactiveRejections=result.rejected.filter(r=>registry[r.game]?.[r.field]?.[r.sequence-1]);
+assert.deepEqual([...receipt.uninstalled,...inactiveRejections.map(r=>[r.game,r.sequence,r.field])].sort(),dormant.slice().sort());
+// A review record alone does not install a signature. Rejected historical
+// alternatives outside the registry must also be unchanged on the S22 panel.
+receipt.unregistered=[];
+for(const r of result.rejected)if(!inactiveRejections.includes(r)){
+  const label={reason:'Why',expectation:'Check',result:'Observed'}[r.field];
+  const panel=dir=>read(globSync(join(dir,'readings-?',r.game,'panel.json'))[0]).fields[r.sequence-1].channels[label];
+  const old=panel(process.argv[3]);
+  assert.ok(old.every(v=>v.status!=='composed_qualified'));
+  assert.deepEqual(panel(root),old);
+  receipt.unregistered.push([r.game,r.sequence,r.field]);
+}
 writeFileSync(join(folder,'verified.json'),JSON.stringify(receipt,null,2)+'\n');
 console.log(JSON.stringify({live:installed,dormant:dormant.length,withdrawn,uninstalled:receipt.uninstalled.length,rejected:receipt.rejected.length}));
