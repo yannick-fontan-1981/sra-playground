@@ -7,7 +7,7 @@
 
 ## Étape suivante
 
-[Contrôle manuel publié](site-manuel.json) réussi. L1 résolu en quatre actions. Voyants testés en L2 sur les six centres, six retours avec zéro pixel modifié. Reste un seul Solve All dans une nouvelle session depuis L1 sur le site publié. Les [traces de qualification](BILAN.md) ci-dessous ne remplacent pas cette mesure.
+[Contrôle manuel publié](site-manuel.json) réussi. L1 résolu en quatre actions. Voyants testés en L2 sur les six centres, six retours avec zéro pixel modifié. [Solve All en ligne](site-sic.json) lancé à 21 h 05 UTC après un incident de rendu écarté. À 21 h 06, A71 est toujours au L2 avec un crédit. Laisser terminer avant le bilan. Les [traces de qualification](BILAN.md) ci-dessous ne remplacent pas cette mesure.
 
 # Prismes et G03 — point de reprise du 11 décembre 2026
 

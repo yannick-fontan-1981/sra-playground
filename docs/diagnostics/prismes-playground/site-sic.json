@@ -1,0 +1,64 @@
+{
+  "version": 385,
+  "source": "a1f943ad21608134999014bb5728e04099567b76",
+  "main": "7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6",
+  "entry": "https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM#playground",
+  "catalogue": "Experimental → PRSM — Prismes",
+  "mode": "SRA Agent Native TS · SIC · Solve All",
+  "budget": {
+    "workers": 1,
+    "actionsPerLevel": 600,
+    "activeMsPerLevel": 360000
+  },
+  "discarded": {
+    "start": "2026-12-11T21:03:58.801Z",
+    "note": "Le processus de rendu Chrome de l'onglet s’est arrêté en L1 avant le relevé final. Dernière observation à 7 actions et zéro crédit. Aucun score ajouté. L'onglet manuel a ensuite été fermé."
+  },
+  "run": {
+    "start": "2026-12-11T21:05:01.225Z",
+    "initial": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "conditions": "Nouvelle page après rechargement complet de l’onglet agent, distinct du manuel. Ready to run from level 1. Un clic Solve All. Aucun geste injecté ni relance entre niveaux.",
+    "columns": [
+      "UTC",
+      "niveau affiché",
+      "actions",
+      "niveaux crédités",
+      "plans terminés"
+    ],
+    "checks": [
+      [
+        "21:05:35.767",
+        2,
+        45,
+        1,
+        45
+      ],
+      [
+        "21:05:44.247",
+        2,
+        55,
+        1,
+        55
+      ],
+      [
+        "21:05:48.476",
+        2,
+        58,
+        1,
+        58
+      ],
+      [
+        "21:06:00.657",
+        2,
+        71,
+        1,
+        70
+      ]
+    ]
+  }
+}
