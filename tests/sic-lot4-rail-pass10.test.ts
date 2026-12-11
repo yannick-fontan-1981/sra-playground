@@ -25,7 +25,7 @@ function read(f: RailChoiceFacts) {
 for (const right of [true, false]) test('Count transfers separately from endpoints and distinguish opposite slot changes, right=' + right, () => {
   const f = scenario(right), check = read(f);
   assert.match(check, right ? /rightward/ : /leftward/);
-  assert.match(check, /1 rail cell.*rear at pixel \(3, 3\).*Expect 4 transfers.*matching slot at pixel \(3, 5\) is filled and the slot at pixel \(5, 1\) is visible/);
+  assert.match(check, /1 rail cell.*rear at pixel \(3, 3\).*Expect 4 transfers.*a transferred load occupies the matching slot at pixel \(3, 5\) and the slot at pixel \(5, 1\) is visible/);
   assert.ok(check.length < 210);
   f.exposedSites = [cell(2, 4)];
   assert.doesNotMatch(read(f), /Expect 4 transfers/);

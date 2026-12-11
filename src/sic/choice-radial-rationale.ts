@@ -128,6 +128,17 @@ export function radialTurnChoiceRationale(facts: RadialTurnChoiceFacts, evidence
       ? action('remain', { subject: count('tile', 1), state: 'unmatched' })
       : action('rank', { subject: noun('scan'), object: thisTile(), state: 'first',
         destination: { preposition: 'among', term: count('tile', facts.unmatchedCells.length, undefined, 'unmatched') } }));
+    // radialAtGeometry enumerates a square in row-major order. Locate the
+    // next discrepancy on this image, never a promise about the next click.
+    const side = Math.sqrt(facts.tileCount), next = facts.unmatchedCells[1];
+    if (facts.turn === null && facts.projected === false && evidence.length && facts.scanOrder === 'rows_then_columns'
+      && Number.isSafeInteger(side) && side > 0 && next !== undefined
+      && facts.grid[0] === facts.selectedCell % side && facts.grid[1] === Math.floor(facts.selectedCell / side)
+      && facts.unmatchedCells.every((index, i) => Number.isSafeInteger(index) && index >= 0 && index < facts.tileCount
+        && (!i || index > facts.unmatchedCells[i - 1]!))) {
+      clauses.push(action('be', { subject: noun('mismatch', { modifier: 'next' }),
+        destination: { preposition: 'at', term: site(next % side + 1, Math.floor(next / side) + 1) } }));
+    }
   }
   return choiceRationale(facts.turn === null ? 'ports.measure_rotation' : 'ports.reuse_rotation',
     sentences(...clauses), { ...facts, clicksToTarget: clicksToTarget(facts) }, evidence,

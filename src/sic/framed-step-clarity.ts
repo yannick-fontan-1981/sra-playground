@@ -1,4 +1,5 @@
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { pairedCrossing } from './slide-pair-return.ts';
 import { measureCoupledPairs } from '../logos-engine/v6-coupled-pair-observation.ts';
 import { fogGlyphOutlineMatches, readFogDisplay, type FogGlyphRoute } from './fog-glyph-route.ts';
 import type { FramedChoiceFacts } from './choice-route-rationales.ts';
@@ -256,13 +257,16 @@ function gauge(rows: NativeRows, layout: Layout, oriented?: number[]) {
 }
 
 export function framedStepFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale,
-  { before,after }: {before: NativeRows; after: NativeRows}): Clause | undefined {
+  { before,after,frames }: {before: NativeRows; after: NativeRows; frames?: readonly NativeRows[]}): Clause | undefined {
   const check = receipt.nativeCheck, proof = check?.observationFacts;
   if (!check || proof?.schema !== 'sic.framed-step.v1' || proof.beforeRef !== choice.capturedAt.observationRef
     || proof.afterRef !== check.observationRef || proof.input !== 'ACTION' + receipt.command
     || proof.input !== choice.facts.input || proof.family !== check.family || check.matched === false) return;
   if (check.family === 'sic_verify_coupled_route') return choice.facts.kind === 'probe'
-    && choice.criterion === 'coupled_clarity.measure_direction' ? pairProbeFinding(choice.facts.previous,before,after) : undefined;
+    && choice.criterion === 'coupled_clarity.measure_direction' ?
+      (frames && frames.length === receipt.frameCount && check.reason === 'compare_both_piece_returns'
+        && choice.evidence.includes(proof.beforeRef) ? pairedCrossing(choice.facts.previous,receipt.command,before,after,frames) : undefined)
+        ?? pairProbeFinding(choice.facts.previous,before,after) : undefined;
   if (check.family !== 'sic_framed_contact' || !choice.criterion.startsWith('frames.') || check.matched !== true) return;
   const f = choice.facts as unknown as FramedChoiceFacts;
   if (f.kind !== 'cycle' && f.kind !== 'fog') return;

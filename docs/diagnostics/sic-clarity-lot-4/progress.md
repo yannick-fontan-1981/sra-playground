@@ -17,3 +17,7 @@ Après fc5a000db25f3146d12e0fb08a3a239c8c00eabe, les Check de sept essais WA30 e
 ## Série 3 · appuis et marques
 
 Après 677b027cfbdada17a30fb0370fcfe11d0762d9b6, SS02 rappelle deux observations distinctes, l’appui formé à A11 et l’entrée de A13. Les 18 choix candidats incluent A83, A129, A390, A392 et A490. Le franchissement complet reste à établir. 52 tests locaux réussis. Sur MIND, le Why qui suit la première soumission cite la prévision seulement quand les lectures concurrentes la dépassent. A13 et A37 sont concernés, A76 ne l’est pas. Onze tests réussis. Suite, comparer les recharges LS19 et vérifier les traces AS66 avant le gel.
+
+## Série 4 · correspondances
+
+Après fec79a41667328cb5a17dff1067e8e645c730cc2, AS66 sépare les pistes continues et le saut du bord. A126 distingue la pièce fixe en (47,39) et les images 8 et 9 de (39,47) à (39,11) avant l’arrêt en (39,15). A127 ne confirme pas le passage. 29 tests réussis. Sur GARE A51, le premier contrôle élargi a révélé que la formulation courte omettait l’identité fonctionnelle de la charge. Le Check la rétablit et 12 tests passent. PIPE compare le premier désaccord au suivant, six tests ciblés réussis. Deux fichiers de tests hors sélection attendent encore l’ancienne énumération des ouvertures, y compris sur la tête de départ. Vérifier les tours de FOGW et les quarts de tour de LS19, puis geler.

@@ -358,7 +358,7 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       destination: { preposition: 'with', term: noun('rear', { location: position(grid, after) }) } }),
     action('expect', { object: count('transfer', trace.length) }),
     check(relate('and',
-      action('be', { subject: receiverAt(grid, filled[0]!), state: 'filled' }),
+      action('occupy', { subject: noun('load', { article: 'a', modifier: 'transferred' }), object: receiverAt(grid, filled[0]!) }),
       action('be', { subject: noun('slot', { location: position(grid, freed) }), state: 'visible' }))))
     : sentences(orientation,
     ...(firstArm ? [check(action('transfer', { subject: noun('transferArm', { location: position(grid, firstArm) }),

@@ -4,6 +4,7 @@ import type { DirectionalReturn } from './directional-return.ts';
 import { choiceRationale, type ChoiceRationale, type CapturedChoiceRationale } from './choice-rationale.ts';
 import { action, check, count, noun, pair, relate, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 import { commandTerm } from './choice-input-rationale.ts';
+import { stationaryPair } from './slide-pair-return.ts';
 import { measureSlideBoundarySample } from './slide-boundary.ts';
 
 type Board = JointSlide['board'];
@@ -187,9 +188,11 @@ export function slideFinding(receipt: DirectionalReturn, choice: CapturedChoiceR
     if (moved && initialTarget && present) {
       const frames = boards.frames;
       if (!frames?.length || (f.frameCount != null && frames.length !== f.frameCount) || frames.some(frame => sample(board, frame, target.at) !== target.ink)) return;
+      const both = !current && q.crossesSeam && from.length === 1 && frames.length === receipt.frameCount
+        ? stationaryPair(boards.before, boards.after, frames, board.pitch, target.ink, pixel(board,target.at)) : undefined;
       reports.push(action('show', { subject: last, object: noun('color', { modifier: 'expected' }), tense: 'past',
         destination: { preposition: 'before', term: commandTerm(String(f.input))! } }),
-        action('remain', { subject: such('it'), state: 'unchanged', tense: 'past',
+        both ?? action('remain', { subject: such('it'), state: 'unchanged', tense: 'past',
           destination: { preposition: 'during', term: noun('animation') } }));
     } else if (!present) {
       if (current && solid(board, boards.before, p.at, p.ink)) reports.push(
