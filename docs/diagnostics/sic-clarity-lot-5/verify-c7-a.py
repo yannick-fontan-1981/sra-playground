@@ -40,6 +40,26 @@ def guard(r, review, args):
     else:
         assert proof['recheckedSupport'] == witness
         review['overlap']['recheckedSupport'] = witness
+    # Review the transfer forecast before the failed check, independently
+    # of recognition. The result must not enter its own Why.
+    if (r['code'],r['sequence'])==('SS06',315) and not args.baseline:
+        f=choice['facts']
+        leg=f['relayStep']
+        later=f['relay']['future']
+        transfer,=leg['transfer']['pieces']
+        assert later['evidence'] in choice['evidence']
+        assert later['evidence'].split(':revision:')[1].split(':')[0]=='20'
+        assert transfer['ink']==f['actor'] and transfer['from']==later['at']==[10,6]
+        assert transfer['to']==later['target']==[15,11] and leg['transfer']['command']==later['command']=='ACTION5'
+        assert leg['remaining']==dict(moves=18,goal=[17,16]) and f['to']==dest
+        assert choice['continuation']['matched'] and choice['continuation']['action']==314
+        why=review['fields']['reason']
+        text=why['options'][0]
+        assert 'Down should move the orange piece to row 11, column 13.' in text
+        assert '18 more moves' in text and 'marked destination at row 17, column 18' in text
+        assert 'Space may transfer it from row 7, column 11 to row 12, column 16.' in text
+        if args.browser or args.rendered:
+            assert why['status']=='composed_qualified' and why['display']==text
     fields = review['fields']['result']
     assert claim not in fields['legacy']
     assert any(claim in s for s in fields['options']) == (not args.baseline)
