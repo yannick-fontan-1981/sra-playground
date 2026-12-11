@@ -144,9 +144,11 @@ function basicCarryChoice(plan: FieldCarryPlan, index: number,
           action('carry', { subject: command, object: such('them'), state: 'together', tense: 'should' }))
         : action('find', { subject: such('SIC'), object: noun('piece', { article: 'no', modifier: 'movable', plural: true }),
             destination: { preposition: 'after', term: noun('action', { modifier: 'earlier', evidenceActionRef: direction.ref }) }, tense: 'past' }),
-        action('find', { subject: such('SIC'), object: noun('route', { article: 'a', of: count('command', localRoute.commands) }),
-          destination: { preposition: 'to', term: noun('exit', { location: at(exit) }) }, tense: 'past' }),
-        action('move', { subject: command, object: actor, destination: { preposition: 'to', term: at(after.actor) }, tense: 'would' }));
+        ...(chain ? [action('reach', { subject: noun('route', { modifier: 'planned' }),
+          object: noun('exit', { location: at(exit) }), destination: { preposition: 'in', term: count('move', localRoute.commands - index) } })]
+          : [action('find', { subject: such('SIC'), object: noun('route', { article: 'a', of: count('command', localRoute.commands) }),
+            destination: { preposition: 'to', term: noun('exit', { location: at(exit) }) }, tense: 'past' }),
+          action('move', { subject: command, object: actor, destination: { preposition: 'to', term: at(after.actor) }, tense: 'would' })]));
       return choiceRationale(fallback.criterion, why,
         { ...fallback.facts, grid, direction, ...(chain ? { radius, witness: memory.witness, chain } : { solo }) },
         evidence, { goal: fallback.goal, expected });
@@ -174,15 +176,21 @@ function basicCarryChoice(plan: FieldCarryPlan, index: number,
       if (closer) {
         why.push(action('use', { object: command, purpose: action('approach', {
           object: target, destination: { preposition: 'through', term: at(after.actor) } }) }));
+      } else if (approach && index > 0) {
+        // The initial choice counts the route. Subsequent steps distinguish
+        // the current landing from the planned reflection point.
+        why.push(action('move', { subject: command, object: outline, tense: 'would',
+          destination: { preposition: 'to', term: at(after.actor) } }));
       } else {
         if (remaining > 1) why.push(action('reach', { subject: noun('route', { modifier: 'planned' }),
           object: target, destination: { preposition: 'in', term: count('move', remaining) } }));
-        why.push(action('move', { subject: command, object: actor, tense: 'would',
+        if (!direct || !bodies.length || remaining === 1) why.push(action('move', { subject: command, object: actor, tense: 'would',
           destination: { preposition: 'to', term: remaining === 1 ? target : at(after.actor) } }));
       }
       if (approach) why.push(action('test', { subject: such('SIC'), object: noun('reflection', { article: 'a' }),
-        tense: 'can', origin: at(plan.target), destination: { preposition: 'toward', term: noun('exit') } }));
-      if (bodies.length) why.push(action('carry', { subject: outline, tense: 'should',
+        tense: 'can', ...(remaining > 1 ? { origin: at(plan.target) } : {}),
+        destination: { preposition: 'toward', term: noun('exit') } }));
+      if (bodies.length) why.push(action('carry', { subject: !closer && direct && remaining > 1 ? command : outline, tense: 'should',
         object: pieces([bodies[0]!.from]), destination: { preposition: 'to', term: at(bodies[0]!.to) } }));
       if (held.length) why.push(action('remain', { subject: noun('mark', { plural: held.length > 1 ? true : undefined,
         location: termList(...held.map(at)) }), tense: 'should', state: 'occupied' }));
@@ -223,9 +231,16 @@ function basicCarryChoice(plan: FieldCarryPlan, index: number,
       action('find', { subject: such('SIC'), tense: 'past', object: noun('route', { article: 'no' }),
         destination: { preposition: 'to', term: noun('exit') } }));
     const goal = action('test', { object: noun('effect', { of: noun('contact') }) });
-    why.push(move, action('bring', { subject: now ? command : noun('route', { modifier: 'planned' }),
-      object: count('piece', 2), tense: now ? 'may' : 'can', destination: { preposition: 'into', term: noun('contact', { article: undefined }) },
-      location: sites }), action('remain', { subject: noun('effect', { of: noun('contact', { article: 'this' }) }), state: 'unknown' }));
+    if (now) {
+      why.push(action('bring', { subject: command, object: count('piece', 2), tense: 'may',
+        destination: { preposition: 'into', term: noun('contact', { article: undefined }) }, location: sites }),
+      action('remain', { subject: noun('effect', { of: noun('contact', { article: 'this' }) }), state: 'unknown' }));
+    } else {
+      why.push(action('use', { object: command, purpose: action('reach', { object: at(after.actor) }) }),
+        action('bring', { subject: noun('plan'), object: count('piece', 2), tense: 'can',
+          destination: { preposition: 'into', term: noun('contact', { article: undefined }) }, location: sites }),
+        action('remain', { subject: noun('effect'), state: 'unknown' }));
+    }
     if (held.length) why.push(keep());
     const expected = now ? sentences(check(landing),
       check(action('change', { subject: noun('piece', { plural: true, location: sites }) })),

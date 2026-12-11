@@ -13,6 +13,7 @@ on:
       - 'docs/diagnostics/sic-clarity-lot-3/verify-18-integration.mjs'
       - 'docs/diagnostics/sic-clarity-lot-3/series-19-review.json'
       - 'docs/diagnostics/sic-clarity-lot-3/series-20-review.json'
+      - 'docs/diagnostics/sic-clarity-lot-3/series-21-review.json'
       - 'docs/diagnostics/sic-clarity-lot-3/audit-18.mjs'
       - 'src/sic/contact-leg.ts'
   workflow_dispatch:
@@ -37,7 +38,7 @@ jobs:
         run: |
           node <<'NODE' >> "$GITHUB_OUTPUT"
           const { series, phase } = require('./docs/diagnostics/sic-clarity-lot-3/replay-request.json');
-          const reviewed = ['series-19', 'series-20'].includes(series);
+          const reviewed = ['series-19', 'series-20', 'series-21'].includes(series);
           if (reviewed) {
             if (!['review', 'strict'].includes(phase)) throw Error('Unrecognized phase');
             if (process.env.GITHUB_EVENT_NAME === 'pull_request' && phase !== 'strict')
@@ -78,6 +79,7 @@ jobs:
           if compgen -G "tests/sic-series20*.test.ts" > /dev/null; then
             node --test tests/sic-series20*.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-20-tests.log"
           fi
+          node --test tests/sic-series21*.test.ts tests/sic-choice-recovery-rationale.test.ts tests/sic-choice-recovery-causality.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-21-tests.log"
           node scripts/validate-sic-clarity-lot-3-admissions.mjs "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.json" |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.log"
       - name: Prepare the game backends
         run: node scripts/prepare-python.mjs
@@ -86,7 +88,7 @@ jobs:
         run: |
           series=$(node -p 'require("./docs/diagnostics/sic-clarity-lot-3/replay-request.json").series')
           args=()
-          if [ "$series" = series-19 ] || [ "$series" = series-20 ]; then
+          if [ "$series" = series-19 ] || [ "$series" = series-20 ] || [ "$series" = series-21 ]; then
             if [ "${{ needs.request.outputs.mode }}" = strict ]; then
               echo "verification=${series#series-}" >> "$GITHUB_OUTPUT"
             fi

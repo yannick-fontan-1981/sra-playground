@@ -3,7 +3,7 @@ import type { FieldCarryPlan } from './observed-field-carry.ts';
 import type { BridgePose } from './field-bridge-route.ts';
 import type { fieldCarryChoice } from './choice-transport-rationales.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, noun, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, noun, pair, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
 
 export type Passage = { at: string; marks: string[]; closed: boolean; occupied: string[] };
 type Grid = { pitch: number; phase: NativePoint };
@@ -86,7 +86,7 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
   const remaining = bridge.commands - index;
   const hold = (keys: string[]) => action('remain', { subject: group('mark', keys), state: 'occupied' });
   const waypoint = details.onSupport ? group('support', [after.actor]) : at(after.actor);
-  const landing = action('reach', { subject: actor, object: waypoint });
+  const landing = action('reach', { subject: held.length || shifts.length > 1 ? noun('outline') : actor, object: waypoint });
   const movements: Clause[] = shifts.map(({ kind, from, to }) => action('move', { subject: group(kind, [from]),
     destination: { preposition: 'to', term: at(to) } }));
   if (!movements.length && before.bodies.length && !probe)
@@ -120,11 +120,21 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
   } else {
     goal = controls.length ? action(bridge.linked ? 'hold' : 'test', { object: group('mark', controls) })
       : action('reach', { object: at(plan.target) });
-    why.push(action('move', { subject: command, tense: 'would', object: actor, destination: {
-      preposition: details.onSupport ? 'onto' : 'to', term: waypoint } }));
+    // Keep exact start/end pairs in Check. Group co-moving objects here
+    // only for a shared, measured translation, never for a reflection.
     const carried = shifts.filter(s => s.kind !== 'support');
-    if (carried.length && carried.every(s => s.kind === carried[0]!.kind))
-      why.push(action('carry', { subject: noun('outline'), tense: 'should', object: group(carried[0]!.kind, carried.map(s => s.from)),
+    const grouped = shifts.length > 1 && carried.length && carried.every(s => s.kind === carried[0]!.kind)
+      && shifts.length === carried.length + Number(!!supportShift);
+    if (!shifts.length || details.onSupport || !grouped && shifts.length > 1)
+      why.push(action('move', { subject: command, tense: 'would', object: noun('outline'), destination: {
+        preposition: details.onSupport ? 'onto' : 'to', term: waypoint } }));
+    if (grouped) {
+      const bundle = supportShift && carried.length > 1 ? count(carried[0]!.kind, carried.length)
+        : group(carried[0]!.kind, carried.map(s => s.from));
+      why.push(action('move', { subject: command, tense: 'should', state: 'together',
+        object: supportShift ? pair(bundle, group('support', [supportShift.from])) : bundle }));
+    } else if (carried.length && carried.every(s => s.kind === carried[0]!.kind))
+      why.push(action('carry', { subject: command, tense: 'should', object: group(carried[0]!.kind, carried.map(s => s.from)),
         destination: { preposition: 'to', term: sites(carried.map(s => s.to)) } }));
     if (supportShift) {
       // projectBridge preserves the order of existing supports. Follow the
@@ -138,7 +148,7 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
           break;
         }
       }
-      why.push(action('move', { subject: group('support', [supportShift.from]), tense: 'should',
+      if (!grouped) why.push(action('move', { subject: command, object: group('support', [supportShift.from]), tense: 'should',
         destination: { preposition: 'to', term: at(supportShift.to) } }));
     }
     if (crossing) {
@@ -153,7 +163,8 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
   }
   if (passage) why.push(relate('while', action('stay', { subject: group('passage', [passage.at]), state: 'open', tense: 'should' }),
     hold(passage.marks)));
-  if (held.length) compare.push(check(hold(held)));
+  if (held.length > 1) compare.push(action('remain', { subject: group('mark', held), state: 'occupied', tense: 'should' }));
+  else if (held.length) compare.push(check(hold(held)));
   const reader = { profile, body, support, mobile, mirror, controls: {}, tried: [] };
   return choiceRationale(criterion, sentences(...why), { ...fallback.facts, grid, reader, direction, supportRef, witness,
     remaining, held, affected, crossing, passage: passage?.marks, shifts }, evidence, { goal, expected: sentences(...compare) });

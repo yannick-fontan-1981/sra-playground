@@ -3,7 +3,7 @@ import { bridgeTerms } from './choice-bridge-carry.ts';
 import { readCarryReturn, type FieldCarryMemory, type FieldCarryPlan } from './observed-field-carry.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, noun, sentences, type Clause } from './reasoning-english.ts';
+import { action, count, noun, sentences, type Clause } from './reasoning-english.ts';
 import { firstSceneChange } from './completion-evidence.ts';
 
 type Path = Pick<FieldCarryPlan, 'target' | 'marks' | 'composition' | 'localRoute' | 'bridge' | 'observe'> & {
@@ -46,7 +46,7 @@ export function carryPathReturn(choice: CapturedChoiceRationale, receipt: Direct
     || !same(start.hazards, read.start.hazards) || !same(step.after.hazards, end.hazards)
     || !same(start.supports, read.start.supports as string[]) || !same(step.after.supports, end.supports as string[])
     || !same(start.supports, step.after.supports))) return;
-  const { actor, group, at } = bridgeTerms(grid);
+  const { actor, group, at, sites } = bridgeTerms(grid);
   const result: Clause[] = [];
   if (start.actor === end.actor) result.push(action('stay', { subject: actor, location: at(end.actor), tense: 'past' }));
   else if (observe) result.push(action('move', { subject: actor, origin: at(start.actor), tense: 'past', destination: { preposition: 'to', term: at(end.actor) } }));
@@ -62,9 +62,35 @@ export function carryPathReturn(choice: CapturedChoiceRationale, receipt: Direct
       destination: { preposition: marks[to] ? 'onto' : 'to', term: marks[to] ? group('mark',[to]) : at(to) } }));
   } else if (lost.length || gained.length) return;
   const held = start.bodies.filter(k => marks[k] && end.bodies.includes(k));
-  if (held.length) result.push(action('remain', { subject: group('mark',held), state: 'occupied', tense: 'past' }));
-  else if (!lost.length && end.bodies.length) result.push(action('stay', { subject: noun('piece', { modifier: 'movable',
-    plural: end.bodies.length > 1 ? true : undefined, ...(end.bodies.length === 1 ? { location: at(end.bodies[0]!) } : {}) }), manner: 'in place', tense: 'past' }));
+  if (held.length && !lost.length) {
+    // Compare occupation at the two endpoints. A stationary holder does
+    // not account for the other movable pieces.
+    result.push(action('stay', { subject: noun('piece', { modifier: 'movable', plural: held.length > 1 ? true : undefined }),
+      destination: { preposition: 'on', term: group('mark',held) }, tense: 'past' }));
+    const others = end.bodies.filter(k => !held.includes(k));
+    if (others.length) result.push(action('stay', { subject: noun('piece', { modifier: 'other',
+      plural: others.length > 1 ? true : undefined }), manner: 'in place', tense: 'past' }));
+  } else if (held.length) result.push(action('remain', { subject: group('mark',held), state: 'occupied', tense: 'past' }));
+  else if (!lost.length && end.bodies.length) {
+    const pair = composition?.target?.length === 2 && end.bodies.length === 2 && !Object.keys(marks).length;
+    result.push(action('stay', { subject: noun('piece', { modifier: 'movable',
+      plural: end.bodies.length > 1 ? true : undefined, ...(end.bodies.length === 1 ? { location: at(end.bodies[0]!) } : {}) }),
+      ...(pair ? { location: sites(end.bodies) } : { manner: 'in place' as const }), tense: 'past' }));
+  }
+  // A stored mark can be hidden by an outline or a moving pattern. Require
+  // every pixel of the exposed tile before calling that mark empty.
+  if (!held.length && !probe && !observe && composition?.at !== index) {
+    const keys = Object.keys(marks);
+    if (keys.length && keys.every(k => {
+      const [x,y] = k.split(',').map(Number) as [number,number];
+      const tile = marks[k]!;
+      return k !== end.actor && !end.bodies.includes(k) && tile.length === grid.pitch ** 2
+        && tile.every((ink,i) => after[y + Math.floor(i / grid.pitch)]?.[x + i % grid.pitch] === ink);
+    })) {
+      const label = keys.length === 1 ? group('mark', keys) : count('mark', keys.length, keys.length, 'tracked');
+      result.push(action('be', { subject: label, state: 'empty', tense: 'past' }));
+    }
+  }
   if (bridge && 'hazards' in start && 'hazards' in step.after) {
     const hazards = step.after.hazards;
     const from = start.hazards.filter(k => !hazards.includes(k)), to = hazards.filter(k => !start.hazards.includes(k));
