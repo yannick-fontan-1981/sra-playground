@@ -8,6 +8,7 @@ type ReplayProjection = {
   preparedLanding?: { pixel: NativePoint; before: number; after: number };
 };
 export interface ReplayChoiceFacts {
+  targetDecision?: import('./recording-targets.ts').TargetDecision;
   kind: 'recorded' | 'legacy'; intention: 'commit' | 'move' | 'probe' | 'replay'; input: string;
   pendingPulse?: { tick: number; ref: string } | null; changed: number; pendingFirst?: NativePoint;
   pulseProbe?: boolean; shiftBlock?: NativePoint;

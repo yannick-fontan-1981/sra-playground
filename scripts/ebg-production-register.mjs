@@ -5,3 +5,7 @@ if (!['candidate','reference','deprived'].includes(mode) || !['coupled','withdra
   throw Error('Unknown EBG experimental cell');
 productionExperiment.mode = mode;
 productionExperiment.fallback = fallback;
+
+const targets = process.env.EBG_TARGETS ?? 'reference';
+if (!['candidate', 'reference', 'deprived'].includes(targets)) throw Error('Unknown target selection cell');
+productionExperiment.targets = targets;

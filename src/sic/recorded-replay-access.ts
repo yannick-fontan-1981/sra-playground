@@ -1,3 +1,5 @@
+import { recordingPriority } from './recording-priority.ts';
+import { eligibleTargets, recordingTargetInputs, type TargetDecision } from './recording-targets.ts';
 import { compiledProduction } from './production-condition.ts';
 import { productionExperiment } from './production-experiment.ts';
 import { temporalPatch } from '../logos-engine/v6-linked-temporal-common.ts';
@@ -30,7 +32,7 @@ export type Recording = { readonly epoch: number; readonly scene: RecordingScene
   readonly lane?: Lane; readonly lanePreparation?: Preparation;
   readonly pendingPulse?: Pulse | null; readonly transferPlan?: TransferPlan;
   readonly lastTransfer?: { readonly entrance: NativePoint; readonly arrival: NativePoint; readonly ref: string } };
-export type RecordingChoice = { readonly recording: Recording; readonly command: NativeCommand; readonly expected: NativePoint;
+export type RecordingChoice = { readonly targets?: TargetDecision; readonly recording: Recording; readonly command: NativeCommand; readonly expected: NativePoint;
   readonly intent: 'move' | 'commit'; readonly destination: NativePoint; readonly entry?: NativePoint };
 
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
@@ -448,6 +450,7 @@ export function chooseRecording(observation: NativeObservation, rows: NativeRows
       intent: 'commit', destination: initial.node.position };
   }
   let recording = initial;
+  let targets: TargetDecision | undefined;
   if (!recording.route.length) {
     const { contactChoice: _previousChoice, ...unplanned } = recording;
     recording = unplanned;
@@ -469,17 +472,32 @@ export function chooseRecording(observation: NativeObservation, rows: NativeRows
     } else {
       const buildingPreparation = !paths.length && !!preparations;
       if (recording.path.length !== 1 && (paths.length || recording.node || !preparation?.event && !buildingPreparation)) return null;
-      const pulseNeeded = preparations ? paths.length > 0 && !paths.some(item => item.pulse) : !paths.length;
-      const exploratoryContact = scene.transfer && pulseNeeded ? { position: scene.transfer.contact, peer_support: [] }
-        : preparation && !preparation.event && paths.length === 0 ? preparation.node : null;
-      const unfinished = buildingPreparation ? preparations.filter(item => !item.event).map(item => item.node) : [];
-      const remaining = paths.length < scene.slots.length - 1
-        ? unfinished.length ? unfinished : exploratoryContact ? [exploratoryContact] : scene.nodes.filter(node =>
-          (!preparation || !same(node.position, preparation.node.position))
-          && !preparations?.some(item => same(node.position, item.node.position))
-          && !recording.lane?.points.some(position => same(position, node.position))
-          && (!recording.lanePreparation || !same(recording.lanePreparation.node.position, node.position))
-          && !paths.some(item => same(item.contact, node.position))) : [];
+      const inputs = recordingTargetInputs(recording);
+      const compiled = inputs?.status === 'ready' && productionExperiment.targets !== 'reference';
+      const applied = compiled && productionExperiment.targets === 'candidate' ? recordingPriority : null;
+      let remaining: readonly Node[];
+      if (compiled) {
+        // The learned order replaces the complete target-set selection in this branch.
+        // Resolve positions only after the role program has returned its set.
+        remaining = eligibleTargets(inputs.targets, applied).map(target =>
+          scene.nodes.find(site => same(site.position, target.position))!);
+      } else {
+        const pulseNeeded = preparations ? paths.length > 0 && !paths.some(item => item.pulse) : !paths.length;
+        const exploratoryContact = scene.transfer && pulseNeeded ? { position: scene.transfer.contact, peer_support: [] }
+          : preparation && !preparation.event && paths.length === 0 ? preparation.node : null;
+        const unfinished = buildingPreparation ? preparations.filter(item => !item.event).map(item => item.node) : [];
+        remaining = paths.length < scene.slots.length - 1
+          ? unfinished.length ? unfinished : exploratoryContact ? [exploratoryContact] : scene.nodes.filter(node =>
+            (!preparation || !same(node.position, preparation.node.position))
+            && !preparations?.some(item => same(node.position, item.node.position))
+            && !recording.lane?.points.some(position => same(position, node.position))
+            && (!recording.lanePreparation || !same(recording.lanePreparation.node.position, node.position))
+            && !paths.some(item => same(item.contact, node.position))) : [];
+      }
+      if (inputs) targets = {
+        origin: inputs.status === 'unknown' ? 'unresolved' : compiled ? 'compiled' : 'specialist',
+        before: observation.observation_ref, inputs, applied, offered: remaining.map(node => node.position),
+      };
       const considered = remaining.map(node => ({ node, route: pathTo(rows, recording, from, node.position) }));
       const contacts = considered.flatMap(({ node, route }) => route?.length ? [{ node, route }] : [])
         .sort((a, b) => a.route.length - b.route.length);
@@ -500,7 +518,7 @@ export function chooseRecording(observation: NativeObservation, rows: NativeRows
     }
   }
   const step = recording.route[0]!;
-  return { recording, command: { action_ref: step.input, data: {} }, expected: step.position, intent: 'move',
+  return { recording, ...(targets ? { targets } : {}), command: { action_ref: step.input, data: {} }, expected: step.position, intent: 'move',
     destination: recording.node?.position ?? recording.scene.goal, ...(step.entry ? { entry: step.entry } : {}) };
 }
 

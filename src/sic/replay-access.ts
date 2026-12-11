@@ -389,6 +389,7 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
           const pulse = link ? recording.paths.find(path => equal(path.contact, link.contact) && path.pulse?.tick === crossingTick)?.pulse : undefined;
           const support = firstRecordedRouteSupport(recording);
           return replayChoiceRationale({ kind: 'recorded', intention: choice.intent, input: choice.command.action_ref,
+            ...(choice.targets ? { targetDecision: choice.targets } : {}),
             pendingPulse: recording.pendingPulse, changed: recording.pending.length, pulseProbe, shiftBlock: measuringShift?.block,
             crossing, crossingTick, crossingDelay: crossingIndex + 1, pulse, entering: !!choice.entry,
             linkedContact: link?.contact ?? transfer?.contact, linkedFrames: transfer?.frames,
