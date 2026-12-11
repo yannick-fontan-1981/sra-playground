@@ -4,7 +4,7 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-const root = 'docs/diagnostics/sic-clarity-lot-4', work = root + (process.argv[4] === '5' ? '/pass-5' : '/pass-4');
+const root = 'docs/diagnostics/sic-clarity-lot-4', work = root + (process.argv[4] === '6' ? '/pass-6' : process.argv[4] === '5' ? '/pass-5' : '/pass-4');
 const { groups, tests, series } = JSON.parse(readFileSync(work+'/request.json'));
 const sample = JSON.parse(readFileSync(work+'/focus.json'));
 const [batch,out] = process.argv.slice(2), games = groups[Number(batch)];
