@@ -171,6 +171,7 @@ export function readFieldReviews() {
   if (existsSync(join(three,'series-21-review.json'))) rounds.push('series-21-review.json');
   if (existsSync(join(three,'series-22-review.json'))) rounds.push('series-22-review.json');
   if (existsSync(join(three,'series-23-review.json'))) rounds.push('series-23-review.json');
+  if (existsSync(join(three,'series-24-review.json'))) rounds.push('series-24-review.json');
   for (const filename of rounds) {
     const positions=join(three,filename);
     const physical=read(positions);
@@ -186,7 +187,7 @@ export function readFieldReviews() {
 
   // Complementary lot-three decisions only grant individually reviewed new fields.
   // A reserve here leaves the existing historical vote in place.
-  for (const panel of ['series-22-panel-review.json','series-23-panel-review.json'].map(name=>join(three,name)))
+  for (const panel of ['series-22-panel-review.json','series-23-panel-review.json','series-24-panel-review.json'].map(name=>join(three,name)))
   if (existsSync(panel)) for (const row of read(panel).decisions) {
     if (!row.approved) continue;
     assert.ok(!['SS01','SS05'].includes(row.game));

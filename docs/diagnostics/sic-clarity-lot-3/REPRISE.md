@@ -1,11 +1,11 @@
 # Reprise — SIC explicabilité, lot 3
-## Série 24 · Reprise en cours
+## Série 24 · Qualification en cours
 
-Départ `45e36e7fcc40d9e3b5325ddc00a6dd606791727a`. GitHub confirme que `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` est déjà inclus. [Référence S23](series-24-baseline.json) reconstruite depuis les neuf archives de lecture vérifiées avant rejeu, dont 16527702807. Conserver 2 873 admissions, 141 niveaux, 3 909 gestes et 2 546 reprises. Les nouvelles formulations restent à examiner séparément pour chaque champ.
+Départ `45e36e7fcc40d9e3b5325ddc00a6dd606791727a` sur `codex/sic-clarity-lot-3`. Main inclus `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. [Référence](series-24-baseline.json) reconstruite avant tout rejeu à partir des lectures S23 vérifiées.
 
-Revue S24 en cours sur `2fdc21f6073d358ff703dfef6d9321f9280b40f3` (48801051353). Demande complémentaire pour les huit groupes séparée, sans changement de source mesurée. Comparer la sélection initiale, les sauts, les relais, les retours immobiles, les plaques et les piles. Les contrôles Chromium incluent toute la séquence SS05 A318–329. Les 204 variantes du registre historique sont intactes. Attendre les lectures natives avant les votes.
+Les [deux revues](series-24-manifest.json) 48801051353 et 48801051508 ont réussi sur `2fdc21f6073d358ff703dfef6d9321f9280b40f3`. Le second run était absent des premières réponses de GitHub. Un [contrôle distinct](series-24-panel-contrast.json) 48801411155 sur `8c939b7281d716776211beef1ae4cdb9f139870b` retrouve exactement les mêmes producteurs, actions, textes et signatures sur les 19 jeux. Ne pas additionner ces gestes aux 3 909.
 
-Le [panel 48801411155](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48801411155) porte sur `8c939b7281d716776211beef1ae4cdb9f139870b`. Les deux arbres mesurés ont la même empreinte `59ea39d8f64bb6d4569eeb0d9c48661e5a1675b623652e2824dfc7eccd0080d6`. Les 310 tests locaux et TypeScript passent. La projection sur les images LF52 S23 distingue 135 appuis maintenus et 26 retraits. Refaire ce contrôle sur les deux exports S24 avant toute conclusion. Les notes restent celles de S23 pendant la revue.
+Les [votes](votes-24.json) proposent 184 ajouts aux 2 873 champs conservés. Huit blancs ont changé de texte. Sur les 225 champs modifiés, 33 restent réservés. Les résultats des [comparaisons](series-24-field-comparison.json) sont à reproduire en phase stricte avant de retenir les notes. Les 310 tests locaux et TypeScript passent. Recontrôler le registre historique, les signatures, les témoins de SS01, les 161 sauts, la continuité, Chromium et la dernière tête de main.
 
 ## Série 23 · Terminée · 21 jeux
 
