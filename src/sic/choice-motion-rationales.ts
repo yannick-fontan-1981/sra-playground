@@ -123,6 +123,11 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
           action('stay', { subject: piece, destination: { preposition: 'outside', term: opening } }))) })
           : action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: noun('position', { of: n('obstacle') }) } });
     }
+    // Multiple edges can point to the same gap. Only a later movement
+    // can distinguish an actual passage from a stopping point.
+    const gapHypothesis = sites < facts.slots
+      ? [action('establish', { subject: noun('border', { modifier: 'matching', plural: true }),
+        object: noun('passage', { article: 'a' }), negative: true })] : [];
     // A complete comparison of four directions supplies the tie-break directly.
     // Keep preparation, replay and tracked-piece explanations on their own paths.
     const cmp = control?.comparison, rival = cmp?.alternative && commandTerm(cmp.alternative);
@@ -142,7 +147,7 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
         action('mark', { subject: n('border', 'paired'), object: c('opening', sites, 'possible') }),
         action('include', { subject: noun('opening', { article: 'these', plural: true }),
           object: termList(...visible.slice(0, 2).map(center)) }),
-        trials, check(action('move', { subject: direction, object: piece,
+        ...gapHypothesis, trials, check(action('move', { subject: direction, object: piece,
           destination: { preposition: 'into', term: opening } })));
     }
     // A two-dimensional opening gives us a centre to inspect, not a proven
@@ -169,7 +174,7 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
         action('include', { subject: noun('opening', { article: 'these', plural: true }),
           object: termList(...visible.slice(0, 3).map(center)) }),
         ...(facts.revised ? [action('repeat', { subject: n('return', 'earlier'), object: n('arrangement', 'known'), tense: 'past' })] : []),
-        reason, check(action('move', { subject: direction, object: piece, destination: { preposition: 'into', term: opening } })));
+        ...gapHypothesis, reason, check(action('move', { subject: direction, object: piece, destination: { preposition: 'into', term: opening } })));
     }
     return choiceRationale('cavity-access.measured-stop-or-contrasting-control.v1', sentences(...why),
       { ...facts, ...(frontier ? { frontier: frontier.facts } : {}) }, [...evidence, ...(frontier?.evidence ?? [])], { expected });

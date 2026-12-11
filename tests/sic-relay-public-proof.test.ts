@@ -265,11 +265,28 @@ test('A later transfer binds the moving body after an intervening contact', () =
   const render = (transfer = laterTransfer, kind = route.kind) => actorChoiceRationale({
     ...route, kind, relayStep:{ ...route.relayStep!, laterTransfer:transfer } }, [beforeRef])!;
   const reason = renderSentence(render().clause);
-  assert.match(reason, /Right should move .*row 1, column 3\. It needs 5 remaining moves.*row 3, column 6\. Space may transfer the piece to row 3, column 5 if it is at row 4, column 3/);
+  assert.match(reason, /Right should move .*row 1, column 3\. It needs 5 moves.*row 3, column 6\. Space may transfer it from row 4, column 3 to row 3, column 5/);
+  const aligned = render({ ...laterTransfer, offset:1, piece:{ ...laterTransfer.piece,from:c } });
+  assert.match(renderSentence(aligned.clause), /column 3, so Space may transfer it to row 3, column 5/);
   assert.equal(renderSentence(render(laterTransfer,'compose_reflection_and_linked_gate_access').clause), reason);
   for (const invalid of [{...laterTransfer, evidence:''}, {...laterTransfer, evidence:afterRef}, {...laterTransfer, offset:7}, {...laterTransfer, offset:0},
     {...laterTransfer, piece:{ ...laterTransfer.piece, ink:2 }}, {...laterTransfer, piece:{ ...laterTransfer.piece, to:alignment }}]) {
     assert.doesNotMatch(renderSentence(render(invalid).clause), /may transfer/);
     assert.equal((render(invalid).facts as unknown as ActorChoiceFacts).relayStep?.laterTransfer, undefined);
   }
+});
+
+test('An approach names the next square and distinguishes a projected landing from contact', () => {
+  const walk: ActorChoiceFacts = { ...facts, kind:'approach_a_visible_transfer_alignment', command:'ACTION4',
+    select:undefined, to:b, reflection:undefined, relay:undefined, planned:2,
+    alignment:{stance:c,mirror:[2,3],destination:[5,3],gain:2} };
+  const why = (f:ActorChoiceFacts) => renderSentence(actorChoiceRationale(f,[beforeRef])!.clause);
+  assert.match(why(walk), /Right should move.*1 command remains.*reflector.*may redirect.*at least 2 cells closer/);
+  assert.match(why({...walk,index:1,from:b,to:c}), /so the reflector.*may redirect it/);
+  const touch: ActorChoiceFacts = {...walk,kind:'test_observed_object_interaction',alignment:undefined,target:c,
+    contact:{at:c,stance:b,rowLength:1,withdrawal:false,unknownCommand:false,observedCapacity:0},
+    next:{actor:8,from:b,contact:c,command:'ACTION2'} };
+  assert.match(why(touch), /SIC can test the response.*with Down/);
+  assert.match(why({...touch,next:undefined,from:b,to:undefined,index:1}), /beside.*Check whether Right moves.*or the piece enters/);
+  assert.doesNotMatch(why({...touch,next:undefined}), /SIC can test/);
 });

@@ -210,7 +210,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step' | 'panel' | 'reading'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
-  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
+  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' | 'at least' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
   | { kind: 'list'; items: readonly Term[] }
   | { kind: 'pair'; left: Term; right: Term };
@@ -226,7 +226,7 @@ type Action = {
   along?: Term;
   purpose?: Clause;
   content?: Clause;
-  destination?: { preposition: 'at' | 'onto' | 'to' | 'from' | 'through' | 'beyond' | 'on' | 'with' | 'after' | 'before' | 'among'
+  destination?: { preposition: 'closer to' | 'at' | 'onto' | 'to' | 'from' | 'through' | 'beyond' | 'on' | 'with' | 'after' | 'before' | 'among'
     | 'by' | 'for' | 'without' | 'every' | 'within' | 'against' | 'under' | 'between' | 'around' | 'into' | 'toward' | 'in' | 'behind' | 'beside' | 'until' | 'during' | 'outside' | 'as'; term: Term };
   tense?: 'past' | 'present' | 'can' | 'may' | 'must' | 'would' | 'should'; negative?: true;
 };
@@ -371,8 +371,9 @@ export function renderClause(clause: Clause, palette: readonly string[] = [], de
   return [actor && renderTerm(actor, palette, describeInk), verb, complement, object && argument(object), state, manner,
     origin && `from ${argument(origin)}`,
     along && `along ${renderTerm(along, palette, describeInk)}`,
+    destination?.preposition === 'closer to' && extent && renderTerm(extent,palette,describeInk),
     strip ?? (destination && `${destination.preposition} ${argument(singleStay && destination.term.kind === 'noun' ? { ...destination.term, plural: undefined } : destination.term)}`),
-    extent && 'over ' + renderTerm(extent, palette, describeInk), location && 'at ' + argument(location), instrument && 'with ' + renderTerm(instrument, palette, describeInk),
+    extent && destination?.preposition !== 'closer to' && 'over ' + renderTerm(extent, palette, describeInk), location && 'at ' + argument(location), instrument && 'with ' + renderTerm(instrument, palette, describeInk),
     content && 'that ' + renderClause(content, palette, describeInk), aim].filter(Boolean).join(' ');
 }
 
@@ -431,7 +432,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
       case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
         && (t.ink === undefined || finite(t.ink))
         && (t.total === undefined || finite(t.total))
-        && (t.quantity === undefined || t.quantity === 'at most' || t.quantity === 'no' && t.count === 0);
+        && (t.quantity === undefined || t.quantity === 'at most' || t.quantity === 'at least' && t.count > 0 || t.quantity === 'no' && t.count === 0);
       case 'such': return ['SIC', 'it', 'them', 'its place', 'the same color', 'level completion'].includes(String(t.value));
       case 'pair': return term(t.left, n + 1) && term(t.right, n + 1);
       case 'list': return Array.isArray(t.items) && t.items.length > 0 && t.items.every(item => term(item, n + 1));

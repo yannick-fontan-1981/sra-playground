@@ -223,6 +223,33 @@ function roleDifference(fc: Pose, proof: NonNullable<ReturnType<typeof measureRe
     : action('confirm', { subject:such('SIC'), object:noun(head, { modifier:'expected', location:point(at) }), negative:true, tense:'past' });
 }
 
+// A covered tile explains a limit of the image, not why the scene check
+// failed. Require the whole former pattern to be overprinted by the body,
+// with no peripheral change or competing forecast for this square.
+function coveredFoothold(fc: Pose, proof: NonNullable<ReturnType<typeof measureRelayReturn>>, boards: Boards) {
+  const mover = proof.positions.find(p => !same(p.from, p.to));
+  const frames = boards.frames;
+  if (!mover || !frames || proof.index !== frames.length - 1 || fc.groups.length !== 4
+    || fc.groups.some(g => g.before.length !== g.after.length
+      || g.before.some((p, i) => !same(p, g.after[i]!))
+      || g.after.filter(p => same(p, mover.to)).length !== (g.kind === 'support' ? 1 : 0))
+    || fc.fields.some(f => !cell(f.at) || same(f.at, mover.to)
+      || f.control && (!cell(f.control) || same(f.control, mover.to)))) return;
+  const { pitch, phase, mask } = proof.grid;
+  const x = phase[0] + pitch * mover.to[0], y = phase[1] + pitch * mover.to[1];
+  const colors = new Set<number>();
+  for (let i = 0; i < pitch * pitch; i++) {
+    const u = x + i % pitch, v = y + Math.floor(i / pitch);
+    const before = boards.before[v]?.[u], after = boards.after[v]?.[u];
+    if (!natural(before) || !natural(after) || frames[proof.index]?.[v]?.[u] !== after
+      || mask.includes(i) !== (before !== after)) return;
+    colors.add(before!);
+  }
+  if (colors.size < 2) return;
+  return action('cover', { subject:noun('piece', { ink:mover.ink }),
+    object:noun('pattern', { of:noun('foothold', { modifier:'expected', location:point(mover.to) }) }) });
+}
+
 // Body locations can be right even when the native scene comparison fails.
 // Without a separate tile witness we cannot attribute a failure to a gate,
 // a partner or a missed landing. Keep only the two measured positions.
@@ -238,10 +265,12 @@ function unmatchedScene(choice: CapturedChoiceRationale, proof: NonNullable<Retu
     || !proof.positions.every(p => fc.actors.some(q => q?.ink === p.ink && cell(q.from) && cell(q.to)
       && same(q.from, p.from) && same(q.to, p.to)))) return;
   const pattern = displacedPattern(fc, proof, boards, reading);
+  const cover = !pattern && !reading && coveredFoothold(fc, proof, boards);
   const positions = action('match', { subject:count('position', 2, 2), object:noun('prediction'), tense:'past' });
   return [
     ...(pattern ? [positions, ...pattern] : [relate('but', positions,
       roleDifference(fc, proof, boards, reading) ?? action('confirm', { subject:such('SIC'), object:noun('board', { modifier:'predicted' }), negative:true, tense:'past' }), 'comma')]),
+    ...(cover ? [cover] : []),
     action('revise', { subject:such('SIC'), object:noun('route'), tense:'must',
       origin:noun('position', { modifier:'observed', plural:true }) })];
 }

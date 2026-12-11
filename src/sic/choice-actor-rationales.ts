@@ -278,12 +278,22 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
         && sameCell(arrival.from,later.piece.from) && sameCell(arrival.to,later.piece.to)))
       && remaining.moves > 0 && remaining.moves < route.remaining && !sameCell(end,remaining.goal)
       && route.goals.some(g => sameCell(g,remaining.goal)) && route.finalActors.some(g => sameCell(g,remaining.goal))) {
-      // Count from the end of the current command, including the transfer.
-      why.push(action('need', { subject:such('it'), object:count('move',remaining.moves,undefined,'remaining'),
-        purpose:action('reach', { object:destination(remaining.goal) }) }));
-      const project = action('transfer', { subject:command(later.command), object:noun('piece'),
+      // The body count includes the transfer, but excludes the current step.
+      // Use "from" only when the launch cell has not already been named.
+      const aligned = later.offset === 1 && sameCell(end, later.piece.from);
+      const project = action('transfer', { subject:command(later.command), object:such('it'),
+        ...(!aligned ? { origin:at(later.piece.from) } : {}),
         destination:{ preposition:'to', term:at(later.piece.to) }, tense:'may' });
-      why.push(relate('if', project, action('be', { subject:such('it'), location:at(later.piece.from) })));
+      const finish = action('need', { subject:such('it'), object:count('move',remaining.moves),
+        purpose:action('reach', { object:destination(remaining.goal) }) });
+      if (aligned) {
+        const now = why.pop()!;
+        why.push(relate('so', now, project, 'comma'), finish);
+      } else if (!facts.index || facts.revision) {
+        why.push(finish, project);
+      } else {
+        why.push(project, finish);
+      }
       return choiceRationale('actors.follow_required_route', sentences(...why),
         { ...facts, relayStep: { ...step, laterTransfer:later } }, evidence);
     }
@@ -464,6 +474,26 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
     const alignment = facts.alignment, reflection = facts.reflection;
     criterion = reflection ? 'actors.test_supported_landing' : 'actors.prepare_transfer_alignment';
     if (reflection?.visible) clauses.push(action('match', { subject: noun('outline', { modifier: 'visible' }), object: noun('landing', { modifier: 'projected', ...(reflection.landings[0] ? { location: at(reflection.landings[0]) } : {}) }) }));
+    if (alignment && facts.kind === 'approach_a_visible_transfer_alignment' && !reflection && !alignment.placement
+        && !facts.revision && !facts.unsupported && !facts.experiment && !facts.battery
+        && facts.select === undefined && end && !sameCell(end,facts.from) && /^ACTION[1-4]$/.test(facts.command)
+        && alignment.gain !== undefined && alignment.gain > 0 && facts.index < facts.planned
+        && sameCell(end,alignment.stance) === (facts.index + 1 === facts.planned)) {
+      const here = sameCell(end,alignment.stance);
+      const walk = action('move', { subject:chosen, object:noun('piece',{ink:facts.actor}),
+        destination:{preposition:'to',term:at(end)},tense:'should' });
+      const aim = action('redirect', { subject:noun('reflector',{location:at(alignment.mirror)}),
+        object:here ? such('it') : noun('piece'),
+        destination:{preposition:'to',term:at(alignment.destination)},tense:'may' });
+      const gain = action('bring', { subject:noun('landing',{article:'this'}), object:noun('piece'),
+        extent:{...count('cell',alignment.gain),quantity:'at least'},
+        destination:{preposition:'closer to',term:noun('destination',{modifier:'marked',article:'a'})},tense:'would' });
+      const left = facts.planned - facts.index - 1;
+      const progress = action('remain', {subject:count('command',left),
+        purpose:action('reach',{object:noun('position',{modifier:'required',location:at(alignment.stance)})})});
+      return choiceRationale(criterion, here ? sentences(relate('so',walk,aim,'comma'),gain)
+        : sentences(walk,progress,aim,gain), {...facts},evidence);
+    }
     if (alignment) {
       clauses.push(action('require', { subject: noun('transfer', { of: noun('landing', { modifier: 'projected', location: at(alignment.destination) }) }),
         object: noun('alignment', { of: pair(actor, noun('reflector', { location: at(alignment.placement ?? alignment.mirror) })), location: at(alignment.stance) }) }));
@@ -484,6 +514,34 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
     const contact = facts.contact, object = noun('object', { location: at(contact.at) });
     criterion = contact.withdrawal ? 'actors.test_withdrawal_contact' : contact.rowLength > contact.observedCapacity && contact.observedCapacity > 0
       ? 'actors.test_capacity_above_observed_bound' : contact.rowLength > 1 ? 'actors.test_joint_contact' : 'actors.test_reachable_object_response';
+    // The visible neighbour is a target for a test. A direction learned
+    // elsewhere cannot establish a push here, even at the contact stance.
+    if (facts.kind === 'test_observed_object_interaction' && contact.rowLength === 1
+        && !contact.exchangeEvidence && !contact.contrastEvidence && !contact.withdrawal && !contact.repeatsPush
+        && facts.target && sameCell(facts.target,contact.at) && !facts.revision && !facts.experiment
+        && !facts.unsupported && facts.select === undefined && /^ACTION[1-5]$/.test(facts.command)
+        && Math.abs(contact.at[0]-contact.stance[0])+Math.abs(contact.at[1]-contact.stance[1]) === 1) {
+      const body = noun('piece',{ink:facts.actor});
+      const target = noun('object',{location:at(contact.at)});
+      if (end && !sameCell(end,facts.from) && facts.index + 1 < facts.planned && facts.next?.actor === facts.actor
+          && sameCell(facts.next.from,end)) {
+        const walk = action('move',{subject:chosen,object:body,destination:{preposition:'to',term:at(end)},tense:'should'});
+        if (sameCell(end,contact.stance) && facts.next.contact && sameCell(facts.next.contact,contact.at)) {
+          return choiceRationale(criterion,sentences(walk,
+            action('test',{subject:such('SIC'),object:noun('response',{of:target}),instrument:command(facts.next.command),tense:'can'})),
+            {...facts},evidence);
+        }
+        if (!sameCell(end,contact.stance)) return choiceRationale(criterion,sentences(walk,
+          action('need',{subject:noun('piece'),object:noun('position',{location:at(contact.stance)}),
+            purpose:action('test',{object:noun('contact',{with:target})})})),{...facts},evidence);
+      }
+      if (!end && sameCell(facts.from,contact.stance) && facts.index + 1 === facts.planned)
+        return choiceRationale(criterion,sentences(
+          action('be',{subject:noun('piece',{ink:facts.actor,location:at(facts.from)}),destination:{preposition:'beside',term:target}}),
+          check(relate('or',action('move',{subject:chosen,object:noun('object')}),
+            action('enter',{subject:noun('piece'),object:noun('square',{location:at(contact.at)})})))),
+          {...facts},evidence);
+    }
     if (contact.exchangeEvidence) clauses.push(action('exchange', { subject: chosen, object: noun('pattern', { modifier: 'remote', plural: true }), tense: 'past' }));
     if (contact.contrastEvidence) clauses.push(action('exchange', { subject: noun('command', { modifier: 'other' }), object: noun('pattern', { modifier: 'remote', plural: true }), tense: 'past' }));
     clauses.push(action('reach', { subject: actor, object, tense: 'can', instrument: noun('direction', { modifier: 'measured' }) }));

@@ -204,9 +204,26 @@ test('an exit route separates the recorded map, next step and projected reserve'
     atlas: { '2,0': 'floor', '4,0': 'exit' }, refs: [ref(3)] };
   const route = { ...step, target: [4, 0], entry: step.to, distance: 3 };
   const plan = fogGlyphChoice(state, route, [ref(3), ref(9)], false);
-  assert.match(renderSentence(plan.clause), /Right should move the piece to pixel \(3, 1\).*remembered map.*3 moves.*5 remaining moves.*Expect 2 remaining moves at the exit/);
+  assert.match(renderSentence(plan.clause), /remembered exit at pixel \(5, 1\).*Right should move the piece to pixel \(3, 1\).*mapped route should use 3 of 5 available moves.*Expect 2 remaining moves at the exit/);
   assert.match(renderSentence(plan.expected!), /4 remaining moves/);
-  assert.doesNotMatch(renderSentence(fogGlyphChoice(state, route, [ref(9)], false).clause), /remembered map/);
+  assert.doesNotMatch(renderSentence(fogGlyphChoice(state, route, [ref(9)], false).clause), /remembered|mapped route/);
   const missing = { ...state, atlas: { '4,0': 'exit' } };
-  assert.doesNotMatch(renderSentence(fogGlyphChoice(missing, route, [ref(3)], false).clause), /remembered map/);
+  assert.doesNotMatch(renderSentence(fogGlyphChoice(missing, route, [ref(3)], false).clause), /remembered|mapped route/);
+});
+
+test('an exit prefix counts only the commands already consumed and requires a witnessed landing', () => {
+  const budget = { end: 'exit', refills: [], nextSteps: 5 };
+  const walk = [{ action: 'ACTION4', step: [4, 2] }, { action: 'ACTION2', step: [4, 4] }];
+  const facts = { kind: 'cycle' as const, purpose: 'exit', input: 'ACTION2', contact: false,
+    known: { shape: true, color: true, rotation: true }, current: [2, 2], target: [6, 8],
+    step: { walk }, model: { layout: { exit: [6, 8], pitch: 2 } }, reserve: 9, distance: 5, index: 1, budget };
+  const text = (plan: Parameters<typeof framedChoiceRationale>[0], refs = [ref(3)]) =>
+    renderSentence(framedChoiceRationale(plan, refs).clause);
+  assert.match(text(facts), /exit at pixel \(7, 9\).*Down should move the piece to pixel \(5, 5\).*4 of 8 available moves if the motif stays unchanged/);
+  assert.match(text({ ...facts, reserve: 5 }), /all 4 available moves/);
+  assert.doesNotMatch(text(facts, []), /Down should/);
+  assert.doesNotMatch(text({ ...facts, target: [0, 0] }), /Down should/);
+  assert.doesNotMatch(text({ ...facts, input: 'ACTION3' }), /should move/);
+  assert.doesNotMatch(text({ ...facts, budget: { ...budget, refills: [{ steps: 3, before: 2, after: 8 }] } }), /Down should/);
+  assert.doesNotMatch(text({ ...facts, step: { walk: [walk[0], { action: 'ACTION2', step: [4, 8] }] } }), /Down should/);
 });

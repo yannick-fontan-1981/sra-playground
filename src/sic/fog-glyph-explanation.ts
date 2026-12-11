@@ -148,6 +148,12 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
     && local.refs?.length && local.refs.every(ref => refs.includes(ref))
     && local.atlas?.[pointKey(target.at)] === 'exit'
     && [step.entry, step.to].every(at => local.atlas[pointKey(at)] && local.atlas[pointKey(at)] !== 'wall');
+  // Only a direct budget with a consistent projected balance can be
+  // compressed. A refill breaks subtraction, even on a familiar route.
+  const direct = mapped && !step.refills?.length && Number.isSafeInteger(units)
+    && Number.isSafeInteger(distance) && distance <= units && units - distance === step.units;
+  if (direct) why[0] = action('match', { subject: motif,
+    object: noun('exit', { modifier: 'remembered', location: pixel(target.at) }) });
   if (contact || finish) {
     why.push(action('bring', { subject: command, object: piece, tense: 'should',
       destination: { preposition: 'to', term: destination },
@@ -168,7 +174,9 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
     object: noun('route', { article: 'a', of: count('move', distance) }), destination: { preposition: 'to', term: destination } })
     : action('require', { subject: noun('route'), object: count('move', distance) });
   const available = action('show', { subject: noun('gauge'), object: count('move', units, undefined, 'remaining') });
-  why.push(relate(distance > units ? 'but' : 'and', cost, available, 'comma'));
+  why.push(direct ? action('use', { subject: noun('route', { modifier: 'mapped' }),
+    object: count('move', distance, units, 'available'), tense: 'should' })
+    : relate(distance > units ? 'but' : 'and', cost, available, 'comma'));
   if (step.refills?.length && (stop !== 'refill' || step.refills.length > 1)) {
     const refills = step.refills.map(point => noun('refill', { location: pixel(point) }));
     // The deficit proves a refill is necessary on this route, not that every stop is essential.

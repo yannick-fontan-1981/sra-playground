@@ -1397,12 +1397,17 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? [travel.target[0], travel.target[1], travel.target[0] + local.travel.grid.pitch - 1,
           travel.target[1] + local.travel.grid.pitch - 1] : undefined;
       const changedByClick = lastChange?.action.startsWith('ACTION6:') ? lastChange : null;
+      // A panel key can omit the rest of the board. Only a full-frame
+      // self-loop documents a click that left the whole arrangement intact.
+      const stationaryClickRefs = recalledDirection && !panelBounds && !changedByClick
+        ? stationaryClicks.slice(-2).map(edge => edge.evidence) : [];
       const priorDirectionEvidence = recalledDirection?.refs[recalledDirection.inputs.indexOf(frontier.action)];
       const proof: [string, ...string[]] = [ref, ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
         ...(support ? [support.mechanism.evidence] : []),
         ...(selectedPeer ? [selectedPeer.evidence] : []),
         ...(recalledDirection && changedByClick ? [changedByClick.evidence] : []),
         ...(recalledDirection?.refs ?? []).filter(item => item !== ref),
+        ...stationaryClickRefs.filter(item => item !== ref),
         ...(selectedJoint?.evidence ?? []).filter(item => item !== ref),
         ...(selectedProjection?.evidence ?? []).filter(item => item !== ref),
         ...(selectedFocus ? stationaryClicks.map(edge => edge.evidence).filter(item => item !== ref) : []),
@@ -1716,7 +1721,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           : contextProbe ? bindPanel(contextProbe.terrain ? 'test_new_terrain_context' : 'measure_direction', { target: contextProbe.terrain,
             actor: contextProbe.actor, source: { contextProbe, terrain, unmeasured, arrival: local.panelArrival } })
           : undefined
-        : recalledDirection ? bindPanel('recheck_prior_level_direction', { previousCommand: changedByClick?.action, source: { recalledDirection, changedByClick } })
+        : recalledDirection ? bindPanel('recheck_prior_level_direction', { previousCommand: changedByClick?.action, source: { recalledDirection, changedByClick, ...(stationaryClickRefs.length === 2 ? { stationaryClickRefs } : {}) } })
         : frontier === directionalProbe && changedByClick ? bindPanel('recheck_direction_after_click', { previousCommand: changedByClick.action, source: { changedByClick } })
         : frontier === panelProbe ? bindPanel(pendingNonPoint ? 'compare_non_point_control' : 'test_panel_control', { target: box ?? undefined,
           source: { pendingNonPoint, panelKeys, attempted: [...attempted] } }) : undefined;

@@ -583,6 +583,33 @@ export interface FramedChoiceFacts {
   tracking?: { role: string; visits: number; candidates: number; lastSeen?: NativePoint }; revealEstimate?: number; band?: boolean;
   rotationContacts?: number; color?: number; targetColor?: number;
 }
+/** A walking prefix is shorter than the plan. Take the command and landing
+ * from this step, but count down from the full, refill-free exit budget. */
+function exitWalkReason(facts: FramedChoiceFacts): Clause | undefined {
+  const { budget, index, reserve, distance, target } = facts;
+  if (facts.kind !== 'cycle' || facts.purpose !== 'exit' || facts.contact || !budget
+    || budget.end !== 'exit' || budget.refills.length || budget.nextSteps !== distance
+    || distance === undefined || reserve === undefined || ![index, distance, reserve].every(Number.isSafeInteger)
+    || index < 0 || index + 1 >= distance || reserve < distance) return;
+  const point = (v: unknown): v is NativePoint => Array.isArray(v) && v.length === 2 && v.every(Number.isSafeInteger);
+  const step = facts.step as { walk?: { action: string; step: unknown }[]; effect?: string | null } | null;
+  const move = step?.walk?.[index];
+  const from = index ? step?.walk?.[index - 1]?.step : facts.current;
+  const layout = (facts.model as { layout?: { exit?: unknown; pitch?: number } } | null)?.layout;
+  const pitch = layout?.pitch;
+  if (step?.effect || !move || move.action !== facts.input || !point(move.step) || !point(from)
+    || !point(target) || !point(layout?.exit) || target[0] !== layout.exit[0] || target[1] !== layout.exit[1]
+    || pitch === undefined || !Number.isSafeInteger(pitch) || pitch <= 0) return;
+  const delta: Record<string, readonly number[]> = { ACTION1: [0, -pitch], ACTION2: [0, pitch], ACTION3: [-pitch, 0], ACTION4: [pitch, 0] };
+  const shift = delta[move.action];
+  if (!shift || move.step[0] - from[0] !== shift[0] || move.step[1] - from[1] !== shift[1]) return;
+  return sentences(
+    action('match', { subject: noun('motif', { modifier: 'displayed' }), object: noun('exit', { location: pixel(target) }) }),
+    action('move', { subject: command(move.action), object: noun('piece'), tense: 'should',
+      destination: { preposition: 'to', term: pixel(move.step) } }),
+    relate('if', action('use', { subject: noun('route'), object: count('move', distance - index, reserve - index, 'available'), tense: 'should' }),
+      action('stay', { subject: noun('motif'), state: 'unchanged' })));
+}
 export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readonly string[]) {
   let clause: Clause, criterion: string;
   const purpose = facts.purpose.replace(/^test_/, '');
@@ -616,6 +643,8 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
     if (facts.rotationContacts !== undefined) clause = relate('and', clause, action('require', { subject: noun('alignment', { modifier: 'modeled' }), object: count('contact', facts.rotationContacts) }));
   } else if (purpose === 'exit') {
     criterion = 'frames.preserve_matching_motif_until_arrival';
+    const walk = evidence.length && exitWalkReason(facts);
+    if (walk) return choiceRationale(criterion, walk, { ...facts }, evidence);
     clause = relate('so', action('match', { subject: noun('motif', { modifier: 'displayed' }), object: noun('exit') }),
       action('preserve', { subject: noun('route', { modifier: 'selected' }), object: noun('motif'), destination: { preposition: 'until', term: noun('arrival') } }));
   } else if (purpose === 'control') {

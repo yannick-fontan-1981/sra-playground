@@ -106,5 +106,6 @@ test('two pairs of matching sides may nominate the same visible opening', () => 
   facts.openings = [[8, 0, 10, 2], [8, 0, 10, 2], [1, 3, 5, 7]];
   const { why } = render(facts);
   assert.match(why, /2 possible openings.*pixel \(10, 2\) and pixel \(4, 6\)/);
+  assert.match(why, /matching borders do not establish a passage/i);
   assert.equal(facts.openings.length, 3);
 });

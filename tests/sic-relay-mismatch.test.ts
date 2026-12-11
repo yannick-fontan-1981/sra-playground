@@ -33,6 +33,11 @@ test('A role comparison requires a changed tile and the native reading of the fi
     assert.ok(result);
     return renderSentence(result);
   }
+  // A missing role reading permits only the visible overlap. It does not
+  // establish a lost foothold or give a cause for the failed board check.
+  assert.match(read(undefined), /did not confirm the predicted board.*covers the pattern of the expected foothold at row 1, column 3/);
+  for (const text of [read(undefined,[]),read(seen),read(undefined,[c],[after,after])])
+    assert.doesNotMatch(text, /covers the pattern/);
   assert.match(read(seen), /Both positions matched.*did not confirm the expected foothold at row 1, column 3.*revise the route/);
   assert.match(read({ ...seen, support:[a] },[]), /identified an unexpected foothold at row 1, column 1/);
   for (const text of [
