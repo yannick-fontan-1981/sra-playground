@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## e0c97021dd0fabcbca847458fc90c253f2dbac7d
+
+[356 tests et TypeScript](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48712053364) réussis sur le dernier code de production. [Parcours et Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48712242669) et [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48712242631) sur e0c97021. Les neuf groupes complets du premier essai restent des comparaisons, exclus de l’agrégat final.
+
+Prochaine action · Sur e0c97021, vérifier le passage de A609 à A613, la réfutation de AS66 A21 et les deux soumissions MIND. Qualifier les 21 jeux sur les seules archives du run 48712242669.
+
 ## 3351226eee267ede6b93a8320fae8c302aff5457
 
 Contrôle local sur les observations de AS66 A21 et 12 tests ciblés réussis. Le retour mesure 210 pixels et réfute l’arrêt projeté en (22,52) après Down. Le témoin de soumission MIND exige la ligne et les indices intacts. [Premier essai](pass-8/first-attempt.json) sur 377db73c, vingt jeux et LS20 terminés. WA30 s’arrête à A609 sur la limite L9. Les 608 couples d’images et la décision suivante concordent avec P7. Nouveau gel de production, parcours et continuité relancés sur la source commune.
