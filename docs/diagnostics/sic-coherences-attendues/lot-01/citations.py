@@ -28,6 +28,18 @@ def control(folder):
     samples = {(s["game"], s["sequence"]): s for g in corpus["games"] for s in g["samples"]}
     by_ref = {(op["game"], op["decisionRef"]): op for op in ops.values()}
     fiches = {f["id"]: f for f in map(json.loads, (HERE / "fiches.jsonl").read_text().splitlines())}
+    # Vérifier le point de départ de BCA-02 sans confondre disponibilité et analyse.
+    plan = HERE.parent / "lot-02" / "ordre-109.csv"
+    with plan.open(encoding="utf-8") as fp:
+        roster = list(csv.DictReader(fp))
+    summaries = {g["code"]: g for g in corpus["games"]}
+    inv.require(len(roster) == len(games) and {r["jeu"] for r in roster} == set(games), "jeux")
+    for r in roster:
+        code = r["jeu"]
+        g = games[code]
+        inv.require([int(r[k]) for k in ("niveaux_F", "gestes_F", "recuperations_F",
+                    "extraits_disponibles")] == [len(g["levels"]), g["actions"], len(g["recoveries"]),
+                    len(summaries[code]["samples"])] and r["origine_extraits"] == proofs[code]["kind"], code)
     result = {}
     with (G01 / "indices.csv").open(encoding="utf-8") as fp:
         for row in csv.DictReader(fp):
@@ -64,6 +76,15 @@ def control(folder):
             print("BCA", key, json.dumps(hits, ensure_ascii=False))
             if "citations" in proof:
                 inv.require(hits == proof["citations"], key)
+    for key in ("R17-D63", "R17-D78"):
+        f = fiches[key]
+        g = f["jeu"]
+        data = (folder / "candidate-f-native-receipts" / (g + ".json")).read_bytes()
+        first = inv.receipt(data, proofs[g], games[g], ops)[0]
+        contrast = f["contraste_F"]
+        inv.require(indices.command(first) == "ACTION6:" + ",".join(map(str, contrast["xy"]))
+                    and first[7] == contrast["famille"] and ops[g, 1]["criterion"] == contrast["critere"]
+                    and ops[g, 1]["locations"]["executed"]["sha256"] == contrast["sha256"], key)
     inv.require(len(result) == 19, "couverture F")
     return result
 

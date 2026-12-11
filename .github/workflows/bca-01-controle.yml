@@ -30,12 +30,23 @@ jobs:
             /docs/diagnostics/sic-choice-rationale-109/candidate-f-official-report.json.gz
             /docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability-corpus.json.gz
             /docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/
+      - name: Extraits PRSM
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 3566c780b87ca124dc45dcc6c3d876d4cff6672d
+          path: prismes
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/diagnostics/prismes-playground/site-sic.json
+            /docs/diagnostics/prismes-playground/sic-integration.json
       - name: Vérifier uniquement les archives et les fiches
         working-directory: docs/diagnostics/sic-coherences-attendues
         run: |
           python3 -B catalogue.py
           python3 -B -m unittest -v test_catalogue
           python3 -B lot-01/citations.py "$GITHUB_WORKSPACE/archives/docs/diagnostics/sic-choice-rationale-109"
+          python3 -B lot-01/prismes.py "$GITHUB_WORKSPACE/prismes/docs/diagnostics/prismes-playground"
           if test -f lot-01/verifier.py; then
             python3 -B lot-01/verifier.py
             cd lot-01

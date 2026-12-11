@@ -210,8 +210,31 @@ def verify(items):
     return Counter((f["portee"], f["relation_observee"]) for f in items)
 
 
+def contrasts(cards):
+    """Recalculer les partitions descriptives du bilan à partir des seuls relevés F."""
+    records = [f for f in cards if f["session"] == "F"]
+    groups = Counter()
+    for f in records:
+        p = f["preuve_F"]
+        w, t = p["temoin"], p["test"]
+        old, new = [tuple(a-b for a, b in zip(v["marque"], v["depart"])) for v in (w, t)]
+        congruent = sorted(map(abs, old)) == sorted(map(abs, new))
+        if congruent:
+            groups["distance", f["relation_observee"]] += 1
+        if congruent and old != new and t["commande"] in {"ACTION1", "ACTION2", "ACTION3", "ACTION4"}:
+            check(w["commande"] == t["commande"], "changement de touche")
+            groups["orientation", f["relation_observee"]] += 1
+        if w["arrivee"] != w["marque"]:
+            groups["boîte sans centrage", "témoin"] += 1
+    check(groups == {("distance", "compatible"): 8, ("distance", "contredite"): 9,
+                     ("orientation", "contredite"): 5, ("boîte sans centrage", "témoin"): 3},
+          "réexaminer les contrastes")
+    return groups
+
+
 if __name__ == "__main__":
     cards = read()
     for (scope, outcome), n in sorted(verify(cards).items()):
         print(scope, outcome, n)
+    print(contrasts(cards))
     print(len(cards), "fiches · contrôle documentaire réussi")
