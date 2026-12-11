@@ -118,5 +118,95 @@
     ],
     "gain": "A1 distingue les 192 modèles compatibles des 288 éliminés malgré un retour visuellement identique. A40 et A85 séparent surface changée et écarts restants. La comparaison reste reproductible après le tampon et les changements de couleur.",
     "limits": "Le sens concret des modèles reste à expliquer à un débutant. Les positions de l’outil sont des secteurs et les rotations aux A16, A95 et A110 restent répétitives. Tous les champs du reçu ont été admis, sans extension automatique à d’autres parcours."
+  },
+  "FITE": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "À A44–46, la pièce atteint la case prévue en cours de mouvement puis la dépasse. Sa position finale explique pourquoi SIC interrompt le plan. A5–6 indique les deux arrivées et la réduction de l’écart.",
+    "limits": "À A17 le retour à un état connu importe encore. Le contact bref à A28 et la fin du compteur dans les animations de victoire demandent leur propre preuve. Les groupes de mouvements à A13 restent denses."
+  },
+  "KEYD": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "Les prises et dépôts se lisent avec le numéro d’emplacement, la case et, si elle est visible, la couleur. À A126, le mouvement et la dépense attendus restent vérifiables malgré l’échec du contrôle de trajet.",
+    "limits": "Les premiers transferts à A5 et A24 manquent encore d’une correspondance sûre des motifs. Quand l’inventaire est masqué, la vérification de SIC ne fournit pas une lecture directe du contenu."
+  },
+  "THER": {
+    "axes": [
+      4,
+      4,
+      3.5,
+      4.5
+    ],
+    "gain": "Le compte rendu situe la zone principale et mesure séparément les changements dans le cadre de la forme cliquée. Le lecteur peut comparer les essais à A10–24 avec les commandes encore disponibles.",
+    "limits": "Les nombres et les coordonnées restent nombreux. Les déplacements apparents ne suffisent pas à expliquer la règle de transformation. À A25 l’effet temporaire avant la victoire reste à isoler."
+  },
+  "ISOS": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "Le retour compare toutes les couleurs et le contour à la projection. Il distingue l’extension vers le haut de la branche latérale et indique combien de pièces manquent encore, notamment à A6 et A28.",
+    "limits": "Les trois premières mesures restent à relier à la largeur et à la base des faces. Les coordonnées de l’aire modifiée et les couleurs peuvent encore alourdir la lecture."
+  },
+  "GORI": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "Les contacts gagnants sont datés dans l’animation. A7 indique la distance minimale observée et A22 distingue une approche d’un contact. A34 et A38 séparent la réaction temporaire du changement qui subsiste.",
+    "limits": "À A13 le nouvel énoncé perd la relation avec l’obstacle. À A21 le suivi est incertain. A43 ne permet pas de déduire la condition de victoire de la seule translation."
+  },
+  "SP80": {
+    "axes": [
+      4.5,
+      4,
+      4.5,
+      4
+    ],
+    "gain": "De A35 à A53, le lecteur suit la sélection, chaque déplacement et la distance restante. À A38 et A50 seule la surbrillance change, ce qui prépare le mouvement suivant.",
+    "limits": "La disposition des barres est contrôlée avant le lancement. Leur position ne prouve pas encore le trajet futur du flux ni son effet à chaque ouverture."
+  },
+  "HOLE": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "Le clic est relié à une zone précise et à la légende stable. A31 rattache le nouvel essai au précédent et vérifie la forme au point annoncé. A67 isole aussi les pixels changés hors de la poche.",
+    "limits": "Les contours qui fusionnent peuvent empêcher de reconstituer toutes les régions à la fin, notamment à A78. Les coordonnées à demi-pixel demandent encore de l’attention."
+  },
+  "SB26": {
+    "axes": [
+      4,
+      4,
+      4.5,
+      4
+    ],
+    "gain": "Les soumissions indiquent l’ordre des couleurs ou les emplacements des séquences liées. La correspondance au moment de l’envoi est distinguée de l’avancement qui suit.",
+    "limits": "Les renvois imbriqués sont encore à développer pour comprendre les correspondances internes sans remonter au geste de sélection."
+  },
+  "KLOT": {
+    "axes": [
+      4.5,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "La même vue vérifie le masque entier dans l’ouverture et le maintien des autres pièces. Le contrôle prend les positions juste avant le dernier geste d’un plan, notamment à A81.",
+    "limits": "Les raisons des déplacements préparatoires peuvent encore répéter le nom de la pièce et la case. L’arrivée visible seule ne justifie pas le choix initial du détour."
   }
 }

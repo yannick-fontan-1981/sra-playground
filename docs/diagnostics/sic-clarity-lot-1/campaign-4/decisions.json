@@ -10,6 +10,26 @@
         "La préparation et la commande encore à mesurer sont nommées séparément. Les régions modifiées ne démontrent pas le mécanisme."
       ],
       [
+        "38,40,59,89",
+        "Le cycle ou la région retrouvée justifie un test inédit. La partie localisée et les autres parties à comparer restent distinctes."
+      ],
+      [
+        "45,51",
+        "La fin de l’approche ne déplace pas encore la pièce visée. La même commande répétée sert ensuite à la tester."
+      ],
+      [
+        "62,65",
+        "Le repère est nouveau dans cette comparaison. Les centres encodés en demi-pixels sont convertis dans le repère du lecteur."
+      ],
+      [
+        "68",
+        "La reproduction de la préparation précède la vérification du déplacement déjà mesuré."
+      ],
+      [
+        "90",
+        "Le contact est une préparation. Le changement de rive dépend encore de la commande suivante."
+      ],
+      [
         "91",
         "La dernière position mesurée, la forme analogue et la rive prédite distinguent une piste de sa réfutation locale."
       ]
@@ -30,6 +50,26 @@
       [
         "32,33,36,39,58,60,61,63,64,71,74",
         "La préparation et la commande encore à mesurer sont nommées séparément. Les régions modifiées ne démontrent pas le mécanisme."
+      ],
+      [
+        "38,40,59,89",
+        "Le cycle ou la région retrouvée justifie un test inédit. La partie localisée et les autres parties à comparer restent distinctes."
+      ],
+      [
+        "45,51",
+        "La fin de l’approche ne déplace pas encore la pièce visée. La même commande répétée sert ensuite à la tester."
+      ],
+      [
+        "62,65",
+        "Le repère est nouveau dans cette comparaison. Les centres encodés en demi-pixels sont convertis dans le repère du lecteur."
+      ],
+      [
+        "67,68",
+        "La reproduction de la préparation précède la vérification du déplacement déjà mesuré."
+      ],
+      [
+        "90",
+        "Le contact est une préparation. Le changement de rive dépend encore de la commande suivante."
       ],
       [
         "91",
@@ -334,6 +374,198 @@
       [
         "22,71,90",
         "Le changement de pigment mesuré est situé sur l’outil. La copie inchangée et les écarts à la référence sont vérifiés indépendamment."
+      ]
+    ]
+  },
+  "FITE": {
+    "result": [
+      [
+        "1-3,7,9,11",
+        "La commande est nommée, chaque vue est inchangée et les mêmes commandes restent disponibles. La conclusion porte sur ce test."
+      ],
+      [
+        "4,10",
+        "Les positions avant et après précisent la translation distincte et les deux mouvements simultanés sans attribuer le contrôle direct."
+      ],
+      [
+        "5-6",
+        "Les deux positions observées confirment les prévisions. La réduction de la distance explique la poursuite."
+      ],
+      [
+        "8,13,15,19,21,23,25",
+        "Les contours uniques sont localisés par couleur et décalage. Le décompte des ouvertures modifiées ne suffit pas à établir un passage."
+      ],
+      [
+        "14,16,20,22,24,26-27,29-31",
+        "Le retour identique est distinct de l’entrée éventuelle dans une ouverture entre les vues."
+      ],
+      [
+        "44-46",
+        "La position attendue est visible avant la fin du mouvement. Le contour observé plus loin sur le plateau final suffit à contredire l’arrêt prévu."
+      ]
+    ]
+  },
+  "KEYD": {
+    "result": [
+      [
+        "1,3",
+        "Le contour unique se retrouve à la distance mesurée. Le pixel modifié hors du trajet reste localisé."
+      ],
+      [
+        "34,40,70,96,122,153",
+        "Une vue intermédiaire retrouve le contour de la pièce en sortie et le changement à son point de départ avant la validation officielle."
+      ],
+      [
+        "43,54,57,62,99,114",
+        "L’objet, sa case et l’emplacement changé sont rapprochés de la vérification du transfert. Les autres emplacements sont comparés séparément."
+      ],
+      [
+        "73,88",
+        "La correspondance du transfert est distinguée de la couleur réellement visible sur le nouveau symbole."
+      ],
+      [
+        "105,118,124,139",
+        "La traversée et le maintien de l’objet sont distingués. Si le symbole est masqué, la conclusion est attribuée au contrôle de traversée."
+      ],
+      [
+        "126,131,134,137,144,147,149,151",
+        "Le déplacement et les deux lectures de jauge sont vérifiés indépendamment du verdict du trajet. Le contenu masqué reste incertain."
+      ],
+      [
+        "127,129,135,143,145",
+        "Le contrôle soutient le dépôt ou la reprise dans l’emplacement indiqué sans prétendre lire le contenu masqué."
+      ]
+    ]
+  },
+  "THER": {
+    "reason": [
+      [
+        "7-9",
+        "Les commandes concurrentes sont nommées. Le même nombre nul de tests explique le recours à leur ordre et le nombre d’essais restants."
+      ]
+    ],
+    "expectation": [
+      [
+        "7-9",
+        "Le lecteur sait comparer mouvement, apparence et commandes, y compris un changement bref après l’appui."
+      ],
+      [
+        "10,17-19",
+        "Le point et la couleur relient le clic à la comparaison locale, aux effets extérieurs et aux commandes disponibles."
+      ]
+    ],
+    "result": [
+      [
+        "1-2,5,7,9",
+        "La région principale est située et ses couleurs mesurées. Les autres régions et les commandes encore disponibles restent comptées sans attribuer de contrôle direct."
+      ],
+      [
+        "3-4",
+        "Le retour intégralement inchangé et les deux correspondances décalées sont distingués. La commande contrôlant directement une forme reste à établir."
+      ],
+      [
+        "10-24",
+        "Le bilan distingue la zone cliquée, la région principale, les changements séparés et les commandes. Une correspondance géométrique conserve son statut de rapprochement."
+      ]
+    ]
+  },
+  "ISOS": {
+    "result": [
+      [
+        "4,8,13,18,25",
+        "L’origine du premier contour est reliée au clic et aux couleurs de la projection complète. Le décompte porte sur le modèle."
+      ],
+      [
+        "5-6,9-11,14-16,19-23,26-32",
+        "L’extension choisie est contrôlée sur la projection colorée entière. Le bilan conserve la zone changée et le nombre de pièces à ajouter."
+      ]
+    ]
+  },
+  "GORI": {
+    "reason": [
+      [
+        "31",
+        "La direction et le clic sont encore sans essai dans cette comparaison. Leur ordre motive le choix et les autres entrées restent comptées."
+      ]
+    ],
+    "expectation": [
+      [
+        "31",
+        "La vérification porte sur les contours et les commandes disponibles après la direction choisie."
+      ]
+    ],
+    "result": [
+      [
+        "2,8,15,18,46",
+        "La trajectoire suivie sans bifurcation atteint les pixels initiaux de la cible dans une vue déterminée. La victoire est indiquée séparément."
+      ],
+      [
+        "7,22",
+        "L’approche vérifiée la plus proche est mesurée entre les pixels de la forme et ceux de la cible initiale. Le contact reste non confirmé."
+      ],
+      [
+        "34,38,42",
+        "La comparaison du cadre cliqué et du plateau final distingue la réaction temporaire des changements persistants."
+      ]
+    ]
+  },
+  "SP80": {
+    "result": [
+      [
+        "35-37,39-49,51-53",
+        "La disposition complète confirme le déplacement, le maintien des autres barres et la distance restante vers la cible calculée."
+      ],
+      [
+        "38,50",
+        "Les deux positions de la surbrillance sont mesurées séparément des positions inchangées des barres. La cible du prochain déplacement est rappelée."
+      ]
+    ]
+  },
+  "HOLE": {
+    "reason": [
+      [
+        "31",
+        "La commande et le marqueur sont rattachés aux observations antérieures, avec le départ actuel et le résultat à tester."
+      ]
+    ],
+    "expectation": [
+      [
+        "31",
+        "Les deux positions et la commande situent le test. Le relevé antérieur ne recense aucun autre exemplaire à suivre."
+      ]
+    ],
+    "result": [
+      [
+        "5,11,21,30,51",
+        "La vue identifiée vérifie la zone, les couleurs de chaque région mesurée et la stabilité de la légende. L’avancement est séparé."
+      ],
+      [
+        "31",
+        "La forme unique atteint le marqueur annoncé et le retour enregistré confirme la position. Aucun autre exemplaire contrôlé n’est supposé."
+      ],
+      [
+        "67",
+        "La couleur de la poche est vérifiée et le même changement est compté hors de sa limite sans réattribuer les identités fusionnées."
+      ]
+    ]
+  },
+  "SB26": {
+    "result": [
+      [
+        "9,24,39",
+        "Le contenu et la référence concordent pour chaque position. L’ordre des couleurs est explicité avant le retour officiel."
+      ],
+      [
+        "54,71,90,107,124",
+        "Le nombre d’emplacements est conservé et les positions des séquences liées sont identifiées séparément de la validation du niveau."
+      ]
+    ]
+  },
+  "KLOT": {
+    "result": [
+      [
+        "14,30,47,63,81,100",
+        "La vue d’arrivée vérifie simultanément la forme entière, la couleur, le nombre de cases et les positions des autres pièces par rapport au geste précédent."
       ]
     ]
   }

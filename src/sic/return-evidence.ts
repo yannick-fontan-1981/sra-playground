@@ -3,7 +3,7 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeRows as Rows, NativePoint as Point } from '../logos-engine/v6-native-types.ts';
 import { describeDisplacement, measureComponentTranslations } from './observed-translation.ts';
-import { units, ensure, ink, key, name, point, prose, type Command } from './intent-language.ts';
+import { natural, units, ensure, ink, key, name, point, prose, type Command } from './intent-language.ts';
 
 export type Reading = {reason?:string; expectation?:string; result?:string};
 export type Sample = {
@@ -90,7 +90,7 @@ async function preview(x:Sample) {
   const a=actors.find(c=>same(centre(c),p.from)), m=markers.find(c=>same(centre(c),p.indicated));
   ensure(a&&m&&actors.length===p.peers.length+1&&p.peers.every(q=>actors.some(c=>same(centre(c),q))));
   const where=p.peers.length?' and whether the other matching shapes stay in place':'';
-  const answer:Reading={expectation:prose('check whether '+name(p.command)+' takes the piece from '+half(p.from)+
+  const answer:Reading={expectation:prose('check whether '+name(p.command).replace(/^Click at /,'clicking at ')+' takes the piece from '+half(p.from)+
     ' onto the marker at '+half(p.indicated)+where)};
   if(x.receipt.nativeCheck.experimentVerdict!=='undecided'||left.length||p.peers.length)return answer;
   const changed=(rows:Rows)=>a.mask.filter(([u,v])=>rows[a.bbox[1]+v]?.[a.bbox[0]+u]!==a.color).length;
@@ -162,6 +162,64 @@ function comparisons(x:Sample,repeat:boolean):Reading {
     'these matches cannot tell us which shape '+cmd+' controls directly');
   return answer;
 }
+type Setup={
+  phase:string;a:string;b:string;offset:number;expected:string;prepEffect:string;
+  cue:{origin:Point;site:Point;newDisplay:boolean;independent:number};moved:number;stationary:number;
+  selected:{at:Point};otherSites:number;selection:{repeatedInput:boolean;withoutMeasuredDirection:boolean};
+  cause:{tag:string;zoneSize:number;cycle?:{word:string[]}};
+  step:{op:string;stage:string;p:Point;c:Point;to:Point;placed:Point;from:Point};
+  guard:{actor:Point;piece:Point};nextTest:Setup['step'];next:Setup['step'];landing:Point;
+  choiceBasis:{criterion:string;facts:{sameShape:boolean;peerAnchor:Point}};
+};
+// These questions refer only to the chosen experiment at issue time.
+export function preparedQuestion(k:string,c:Command,f:Setup):Reading|undefined {
+  const op=key(c),cmd=name(op);
+  if(k==='prepared.measure_untried_mobility'&&f.phase==='testMechanismMobility'){
+    ensure(f.a===op&&f.selection.repeatedInput===false&&f.selection.withoutMeasuredDirection);
+    const cycle=f.cause.tag==='stagnation_repeated_cycle'&&f.cause.cycle?.word;
+    ensure(cycle&&cycle.length||f.cause.tag==='stagnation_same_zone'&&f.cause.zoneSize>0);
+    return {reason:prose(cycle?'the sequence '+cycle.map(name).join(', ')+' brought the piece back to the same arrangement':
+      'the last moves kept the piece in the same region',
+      cmd+' is untested here and has no measured walking direction, so SIC tries it on nearby parts'),
+      expectation:prose('after '+cmd+', compare the part at '+half(point(f.selected.at))+' and the '+
+      units(f.otherSites,'other tracked part')+' with their starting positions')};
+  }
+  if(k==='prepared.compare_visible_indicator'&&f.phase==='unreadIndicator'){
+    const {cue}=f;
+    ensure(f.a===op&&cue.newDisplay&&natural(cue.independent)>0&&!same(cue.origin,cue.site));
+    return {reason:prose('the piece at '+half(point(cue.origin))+' moved before without a marker',
+      'now a marker is visible at '+half(point(cue.site))+', so try '+cmd+' in this new arrangement'),
+      expectation:prose('check whether '+cmd+' takes the piece from '+half(cue.origin)+' to the marker at '+
+        half(cue.site)+' or leaves it somewhere else')};
+  }
+  if(k==='prepared.approach_mechanism_test'&&f.phase==='reconfigureMechanism'){
+    const {step:s,nextTest:t,guard}=f;
+    ensure(s.stage==='move'&&s.op===op&&same(guard.actor,s.p)&&same(guard.piece,s.c)&&same(s.placed,s.c));
+    const test=t.stage==='write'&&same(s.to,t.p)&&same(s.c,t.c)&&!same(t.placed,s.c);
+    return {expectation:prose('check that '+cmd+' takes the controlled piece from '+half(point(s.p))+' to '+
+      half(point(s.to))+' while the other part stays at '+half(point(s.c))),
+      reason:test?prose(cmd+' should finish the approach at '+half(s.to),
+        'from there, a separate '+name(t.op)+' can test whether the part at '+half(s.c)+' moves to '+half(point(t.placed))):undefined};
+  }
+  if(k==='prepared.boundary_interact'&&f.phase==='territorialAccess'){
+    const {step:s,next:t,choiceBasis:b}=f;
+    ensure(s.op===op&&s.stage==='interact'&&t.stage==='land'&&b.criterion==='reachable_marker_analogy'&&b.facts.sameShape);
+    return {reason:prose('a matching marker near '+pixel(b.facts.peerAnchor)+' suggests a way across the walking boundary at '+pixel(s.from),
+      'try '+cmd+' to make contact before testing a landing near '+pixel(f.landing)+' with '+name(t.op)),
+      expectation:prose('watch for contact near '+pixel(s.to)+' and movement of the nearby part',
+        'check whether the region around '+pixel(f.landing)+' becomes reachable')};
+  }
+  if(k==='prepared.comparison_confirmA'&&f.phase==='confirmA'&&op===f.a&&f.prepEffect.startsWith('edit:'))
+    return {expectation:prose('before testing '+name(f.b)+', check that '+cmd+' reproduces the earlier pattern of changes')};
+  if(k==='prepared.comparison_confirmB'&&f.phase==='confirmB'&&op===f.b){
+    const m=/^move:[a-f0-9]{64}\/(-?\d+)\/(-?\d+)$/.exec(f.expected);
+    if(!m)return;
+    const delta=describeDisplacement([Number(m[1]),Number(m[2])]);ensure(delta);
+    return {reason:prose(name(f.a)+' has prepared the board','repeat '+cmd+' to see whether the earlier movement recurs'),
+      expectation:prose('look for the same outline '+delta+' from its position just after '+name(f.a))};
+  }
+}
+
 export async function returnEvidence(x:Sample,repeat=false):Promise<Reading|undefined>{
   try{
     const {criterion:k,facts:f}=x.choice;
@@ -196,7 +254,7 @@ export async function returnEvidence(x:Sample,repeat=false):Promise<Reading|unde
         result:x.receipt.nativeCheck.experimentVerdict==='supported'&&same(x.publicBefore.frame,x.publicAfter.frame)?
           prose('the board settled back to the same image','this repeats the earlier result for '+cmd+' alone and supports using it as the baseline'):undefined};
     }
-    return comparisons(x,repeat);
+    return preparedQuestion(k,x.command,f as unknown as Setup)??comparisons(x,repeat);
   }catch(e){if(e instanceof RangeError||e instanceof TypeError)return;throw e;}
 }
 
