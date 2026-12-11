@@ -20,6 +20,7 @@ jobs:
             docs/diagnostics/sic-clarity-lot-4/pass-4
             docs/diagnostics/sic-clarity-lot-4/pass-5
             src/sic
+            tests
       - name: Rebuild 21 matrices and compare all native and rendered receipts
         run: |
           python3 docs/diagnostics/sic-clarity-lot-4/pass-5/verify.py
