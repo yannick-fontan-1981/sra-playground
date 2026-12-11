@@ -3,7 +3,7 @@
 
 Départ `45e36e7fcc40d9e3b5325ddc00a6dd606791727a`. GitHub confirme que `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` est déjà inclus. [Référence S23](series-24-baseline.json) reconstruite depuis les neuf archives de lecture vérifiées avant rejeu, dont 16527702807. Conserver 2 873 admissions, 141 niveaux, 3 909 gestes et 2 546 reprises. Les nouvelles formulations restent à examiner séparément pour chaque champ.
 
-Revue S24 en cours. Comparer la sélection initiale, les sauts, les relais, les retours immobiles, les plaques et les piles. Les contrôles Chromium incluent toute la séquence SS05 A318–329. Les 204 variantes du registre historique sont intactes. Attendre les lectures natives avant les votes.
+Revue S24 en cours sur `2fdc21f6073d358ff703dfef6d9321f9280b40f3` (48801051353). Demande complémentaire pour les huit groupes séparée, sans changement de source mesurée. Comparer la sélection initiale, les sauts, les relais, les retours immobiles, les plaques et les piles. Les contrôles Chromium incluent toute la séquence SS05 A318–329. Les 204 variantes du registre historique sont intactes. Attendre les lectures natives avant les votes.
 
 ## Série 23 · Terminée · 21 jeux
 
