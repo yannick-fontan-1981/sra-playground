@@ -25,3 +25,9 @@ Cette lecture locale de développement sur la base e9720ad4 ne vaut pas reçu de
 ## Décision après le rejeu complet de GABA
 
 [A346–347 dans le groupe 4](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48676243130/job/149615103675). À A346, Up laisse la pièce en (55, 14). La prévision portait sur un indicateur large de cinq pixels, centré en (55, 9). À A347 un indicateur large d’un pixel au même centre donne une autre association. Le système compare les deux formes encore présentes. L’indicateur n’a pas rétréci. Le témoin d’arrivée antérieure est A242, accessible dès le choix. L’essai de la seconde association est informatif même si le second retour laisse encore la pièce sur place. Le Why d’A347 est proposé. Le Check et l’Observed conservent leurs décisions indépendantes. Deux changements sur l’ensemble du parcours justifient de conserver 4,4/5.
+
+## Décisions sur les reçus définitifs
+
+SS02 conserve à l’identique les 35 Check A6–40. À A9, 10 points de trajet et dix cases à quatre points donnent 50, contre 52. A10 teste le contact. Le même contraste préparation puis contact s’applique à A11–12. A20 et A33 rappellent les deux marques et la sortie. A32 prévoit la suite du déplacement de (36, 39) à (39, 39) puis à la marque (42, 39). A40 teste enfin la progression en maintenant les deux pièces. Ces huit Why sont proposés. Les retours d’A242–243 et A526 doivent encore distinguer mouvement et occupation.
+
+SC25 gagne les deux Why, pas les deux Observed. À A152 un changement de motif ne démontre pas la poussée attendue. À A153 la progression est établie mais l’image du contact manque. SKBN A109 garde le résultat hérité qui précise l’occupation des quatre marques dans l’animation finale.

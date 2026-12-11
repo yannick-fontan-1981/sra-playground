@@ -25,3 +25,5 @@ AS66 et GARE sont rejoués, puis GABA, PIPE et HANO. Les couples de masques d’
 WA30 et SC25 séparent contact et progression. SERI, FOGW, PORT et S5I5 sont vérifiés dans Chromium. La mise à jour des producteurs invalide notamment 344 correspondances supplémentaires sur WA30. Les 24 Why de SERI départagent des clics jamais essayés. Sur PORT, le coût du passage reste distinct des visites restantes. Préparer les certificats sans écrire dans le registre.
 
 LS19 et TICT sont rejoués avec LS20 témoin. Le Check et le retour de A324 comparent le motif à la sortie mémorisée. Les six renvois à A272 sont conservés. CRAF, HPDL et MIND ont également terminé. Dernière étape de lecture, contrôler SS02 et SKBN puis construire le dossier de qualification et la continuité.
+
+Les 21 parcours et LS20 témoin ont réussi. Le total éditorial est de 9 551 propositions. Sur SS02, les 35 Check A6–40 sont intacts. [Détail des 21 notes](pass-5/review.md). Chromium rend 2 505 champs blancs et 9 141 orange. Lancer la qualification en lecture seule, attendre l’agrégat de continuité puis vérifier main.
