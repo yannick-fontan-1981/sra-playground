@@ -1,3 +1,4 @@
+import { passageReturn } from './passage-count-reading.ts';
 import { squareReturn } from './repeated-square-reading.ts';
 import { supportReturn } from './support-transfer-reading.ts';
 import { isolatedReturn } from './isolated-readings.ts';
@@ -37,7 +38,8 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
     || receipt.sequence!==choice.capturedAt.sequence+1 || receipt.fromLevel!==choice.capturedAt.level
     || (!won && receipt.toLevel!==receipt.fromLevel))return;
   const observation=guard.matched===false
-    ? (won ? undefined : observedCarryReset(choice,receipt,boards) ?? observedJointContradiction(choice,receipt,plan,boards))
+    ? (won ? undefined : observedCarryReset(choice,receipt,boards) ?? observedJointContradiction(choice,receipt,plan,boards)
+      ?? passageReturn(choice,receipt,boards))
     : (won ? undefined : observedControlTest(choice,receipt,boards))
     ?? observedPair(choice,receipt,won,boards.frames?.length??0,true)
     ?? observedCarry(choice,receipt,boards,won)
@@ -46,7 +48,8 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
       ?? observedAssignedFit(choice,receipt,boards) ?? observedClippedFit(choice,receipt,boards) ?? observedReceiverSites(choice,receipt,boards)
       ?? probeReturn(choice,receipt,boards) ?? previewReturn(choice,receipt,boards)
       ?? observedTerminalMark(choice,receipt,boards) ?? observedContactLimit(choice,receipt,boards)
-      ?? squareReturn(choice,receipt,boards) ?? supportReturn(choice,receipt,boards) ?? isolatedReturn(choice,receipt,boards));
+      ?? squareReturn(choice,receipt,boards) ?? supportReturn(choice,receipt,boards) ?? passageReturn(choice,receipt,boards)
+      ?? isolatedReturn(choice,receipt,boards));
   if(!observation)return;
   const prefix=receipt.sessionId+':epoch:';
   const before=choice.capturedAt.observationRef, after=guard.observationRef;

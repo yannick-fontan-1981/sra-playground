@@ -1,3 +1,4 @@
+import { passageReading } from './passage-count-reading.ts';
 import { squareReading } from './repeated-square-reading.ts';
 import { supportReading } from './support-transfer-reading.ts';
 import { isolatedReading } from './isolated-readings.ts';
@@ -149,7 +150,7 @@ export function planReading(input: FieldInput): { text: string; signature: strin
     && !choice.expected && Array.isArray(to) ? action('reach',{object:site(to[0]+1,to[1]+1)}) : undefined;
   if (!equal(clause, field === 'reason' ? choiceReasonClause(choice) : choice.expected ?? inherited)) return;
   if (field === 'reason' && choice.goal && equal(explanationClauseShape(choice.clause), explanationClauseShape(choice.goal))) return;
-  let text = squareReading(choice,field,palette) ?? support ?? isolatedReading(choice,field,palette)
+  let text = squareReading(choice,field,palette) ?? support ?? passageReading(choice,field,palette) ?? isolatedReading(choice,field,palette)
     ?? probeReading(choice, field) ?? previewReading(choice, field) ?? actorPrediction(choice, palette, field) ?? conciseChoice(choice, palette, field)
     ?? checkBalanceReading(choice, palette, field) ?? conciseProjection(choice, palette, field)
     ?? (field === 'expectation' ? carryCheck(choice, palette) ?? transitionCheck(choice, palette)

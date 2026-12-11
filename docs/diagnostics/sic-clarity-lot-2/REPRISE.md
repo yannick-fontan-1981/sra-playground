@@ -1,5 +1,7 @@
 # SIC · Lot 2 · Campagne 13 ouverte
 
+Série 1 · [UPST](campaign-13/passage.md). Dix propositions contrôlées, les 197 admissions du jeu restent intactes. Les observations de A26 et A43 servent de témoins. Poursuivre par COLM et BP35.
+
 Départ vérifié `7c44bdf516a9bcf2ede881da4afa28128ef09bbd`. Main inchangé, retard nul. Les trois reçus C12 ont été vérifiés avec les dix archives natives. Les [candidats](campaign-13/checks/c12-candidates.mjs) ont été extraits avant modification des lecteurs, 92 présents et 97 absents. Les [53 gestes décisifs](campaign-12/checks/proofs.json) incluent cinq UPST et deux des trois COLM. Préserver A26 et A43 comme témoins. A27 ouvre le passage sans diminuer le nombre de ressources visibles. Poursuivre par COLM A56–58 et BP35 A311. C12 reste la production qualifiée.
 
 # SIC · Lot 2 · Campagne 12 close
