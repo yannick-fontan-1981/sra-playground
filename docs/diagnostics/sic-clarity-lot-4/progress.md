@@ -25,3 +25,7 @@ Après fec79a41667328cb5a17dff1067e8e645c730cc2, AS66 sépare les pistes continu
 ## Série 5 · temps et rotation
 
 Après 3e49eb1e5b18acce51d7c46af811861f67c63a86, sur LS19, 26 Why raccourcis et neuf retours contrôlés sur les 81 pixels. Les deux stations de A189 restent prévues dans 15 et 22 commandes. Sur FOGW, tester le retour en (47,35) au tour 6 se distingue des exclusions (47,35) au tour 5 et (43,35) au tour 6. Les 489 tests ciblés passent localement. L’exécution simultanée du typage et des tests a épuisé la mémoire locale. Prochain contrôle sur une source commune avec les 143 plafonds originaux, les dix groupes, 620 décisions ciblées et la continuité.
+
+## Gel des parcours
+
+24632338fa17d85365430c0ca173c2aa5951ba10 poussé et vérifié. Typage local ciblé des treize fichiers de production réussi. Lancer les deux workflows sur le commit qui ajoute les demandes de rejeu. Conserver tous les groupes complets de cette source et relancer uniquement les échecs.
