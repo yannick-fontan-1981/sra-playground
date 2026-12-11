@@ -1,3 +1,5 @@
+import { observedMotion } from './observed-motion.ts';
+import { observedCarry } from './observed-carry.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import type { DirectionalReturn } from './directional-return.ts';
@@ -18,7 +20,9 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
     || !guard?.observationRef || plan.family!==guard.family || guard.matched===false
     || receipt.sequence!==choice.capturedAt.sequence+1 || receipt.fromLevel!==choice.capturedAt.level
     || (!won && receipt.toLevel!==receipt.fromLevel))return;
-  const observation=observedPair(choice,receipt,won,boards.frames?.length??0,true);
+  const observation=observedPair(choice,receipt,won,boards.frames?.length??0,true)
+    ?? observedCarry(choice,receipt,boards,won)
+    ?? (won ? undefined : observedMotion(choice,receipt,boards));
   if(!observation)return;
   const prefix=receipt.sessionId+':epoch:';
   const before=choice.capturedAt.observationRef, after=guard.observationRef;

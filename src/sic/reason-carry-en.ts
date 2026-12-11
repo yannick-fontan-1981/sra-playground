@@ -1,6 +1,7 @@
 import { near } from '../logos-engine/v6-object-binding-geometry.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
-import { count, input, renderTerm, termList } from './reasoning-english.ts';
+import type { CarryChoiceFacts } from './choice-navigation-rationales.ts';
+import { count, input, noun, renderTerm, termList } from './reasoning-english.ts';
 
 type Box = readonly [number, number, number, number];
 const box = (v: unknown): v is Box => Array.isArray(v) && v.length === 4 &&
@@ -8,10 +9,57 @@ const box = (v: unknown): v is Box => Array.isArray(v) && v.length === 4 &&
 const direction = (v: unknown): v is string => typeof v === 'string' && /^ACTION[1-4]$/.test(v);
 const key = (ref: string) => input(Number(ref.slice(6)));
 
+// A revised ferry route records the reset separately from the suspected
+// pairings. The first pairing in the clause can refer to an older reset.
+// Never make that pairing the cause of the most recent failure.
+function revisedApproach(choice: CapturedChoiceRationale, palette: readonly string[]): string | undefined {
+  const { facts, clause, capturedAt } = choice;
+  if (!capturedAt || !choice.evidence.includes(capturedAt.observationRef) || clause.kind !== 'sentences'
+    || choice.continuation || facts.phase !== 'move' || !direction(facts.command) || facts.held !== null) return;
+  const guard = facts.guarded as CarryChoiceFacts['guarded'];
+  const display = facts.display as { newPlan?: boolean; cargo?: {ink:number}[]; nextPickup?: number } | undefined;
+  if (guard?.revised !== true || display?.newPlan !== true || guard.next?.role !== 'take'
+    || !Number.isSafeInteger(guard.next.after) || guard.next.after < 1 || guard.next.after >= guard.remaining
+    || !Number.isSafeInteger(guard.remaining) || !Array.isArray(guard.hazards) || !guard.hazards.length
+    || guard.separatedPairs !== guard.hazards.length || guard.protectedPairs !== 0 || !Array.isArray(display.cargo)
+    || !Number.isSafeInteger(display.nextPickup)) return;
+  const parts = clause.clauses.filter(c => c.kind === 'action');
+  const reset = parts.find(c => c.verb === 'precede' && c.subject?.kind === 'reference' && c.subject.unit === 'action'
+    && c.subject.index === capturedAt.sequence && c.object?.kind === 'noun' && c.object.head === 'reset');
+  const goal = parts.find(c => c.verb === 'require' && c.subject?.kind === 'noun' && c.subject.head === 'approach'
+    && c.object?.kind === 'count' && c.object.head === 'move' && c.object.count === guard.next?.after);
+  const pickup = goal?.subject?.kind === 'noun' ? goal.subject.of : undefined;
+  if (!reset?.subject || !goal?.object || pickup?.kind !== 'noun' || pickup.head !== 'object' || pickup.ink === undefined
+    || display.cargo[display.nextPickup!]?.ink !== pickup.ink || !pickup.location
+    || !parts.some(c => c.verb === 'have' && c.object?.kind === 'count' && c.object.head === 'command'
+      && c.object.count === guard.remaining)) return;
+
+  const cargo = display.cargo;
+  const pairs: readonly (readonly number[])[] = guard.hazards;
+  if (!Array.isArray(guard.afterBanks) || pairs.some(p => !Array.isArray(p) || p.length !== 2
+    || !p.every(i => Number.isSafeInteger(i) && (guard.afterBanks[i] === 0 || guard.afterBanks[i] === 1))
+    || guard.afterBanks[p[0]!] === guard.afterBanks[p[1]!])) return;
+  const hub = pairs[0]?.find(i => pairs.every(p => p.includes(i)));
+  if (hub === undefined || !Number.isSafeInteger(hub)) return;
+  const others = pairs.map(p => p.find(i => i !== hub));
+  if (new Set(others).size !== pairs.length || ![hub, ...others].every(i => i !== undefined &&
+    Number.isSafeInteger(i) && Number.isSafeInteger(cargo[i]?.ink) && palette[cargo[i]!.ink])) return;
+  const target = (i: number) => noun('object', {ink: cargo[i]!.ink});
+  const objects = others.map(i => target(i!));
+  const label = renderTerm(key(facts.command), palette);
+  const risks = renderTerm(termList(...objects), palette);
+  return 'The board reset after ' + renderTerm(reset.subject, palette) + '. As a precaution, ' + label + ' should keep '
+    + renderTerm(target(hub), palette) + ' apart from ' + risks + '. '
+    + 'This move starts the approach to ' + renderTerm(pickup, palette) + '. It takes '
+    + renderTerm(goal.object, palette) + ' to get there. The revised plan takes '
+    + renderTerm(count('command', guard.remaining), palette) + '.';
+}
+
 /** The producer saves the sorted alternatives it actually considered. An
  * unmeasured direction is only promising. A measured move has a projected
  * distance, even if a previous interaction has yet to prove attachment. */
 export function carryReason(choice: CapturedChoiceRationale, palette: readonly string[]): string | undefined {
+  if (choice.criterion === 'carry_identity.move.next_obligation') return revisedApproach(choice, palette);
   if (!choice.criterion.startsWith('carry.') || choice.expected || choice.continuation && !choice.continuation.matched) return;
   const { criterion, facts } = choice;
   const { phase, command, actor, object, held, frame, movedTogether, interaction,
