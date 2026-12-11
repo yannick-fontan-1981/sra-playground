@@ -112,7 +112,8 @@ assert.equal(rapid.frames.length,slow.frames.length);
 assert.ok(rapid.frameDurationsMs[0]<slow.frameDurationsMs[0]);
 assert.deepEqual(play(act(3,3)).frame,fast.frame);
 play(probe(0)); play(probe(1)); play(pick(1)); play(pick(0));
-assert.equal(play(act(12,3)).level,1);
+stable(act(12,3));
+assert.equal(g.observe().level,2);
 
 // Independently describe each beveled answer row, including the lower lip.
 // All 4096 positions are checked, both with and without active answers.
@@ -128,8 +129,21 @@ for(let y=0;y<64;y++) for(let x=0;x<64;x++) {
   assert.ok(!region(x,y,first)?.startsWith('choice'));
 }
 assert.equal(clickable,336);
+// The old hit boxes must be inert even after a level has been credited.
+let tested=0;
+function lights(s) {
+  for(const center of [12,20,28,36,44,52]){
+    for(let x=center-3;x<=center+3;x++) for(let y=0;y<=6;y++) {
+      assert.equal(region(x,y,s),null);
+      tested++;
+    }
+    const t=next(s,act(center,3));
+    assert.deepEqual(t,{...s,step:s.step+1});
+  }
+}
 let s=first;
 for(const [reads,answers] of witness){
+  lights(s);
   const retry=s;
   for(const c of reads) s=next(s,probe(+c));
   for(const c of answers) {
@@ -140,6 +154,9 @@ for(const [reads,answers] of witness){
   }
 }
 assert.ok(s.round.won);
+lights(s);
+assert.equal(tested,7*6*49);
+console.log('PRSM_LIGHTS',tested);
 assert.equal(region(5,54,s),'zoom');
 assert.equal(next(s,act(32,53)).level,0);
 console.log({sha256:digest(page),totals,canonicalFrames,receipts,frames,clickable});

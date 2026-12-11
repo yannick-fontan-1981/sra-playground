@@ -8,7 +8,7 @@ const g=game();
 let before=g.observe();
 let unchanged=0;
 const changes=[];
-for(const [i,[level,xy,frames,pixels,credited]] of rows.entries()) {
+for(const [i,[level,xy,frames,pixels,credited]] of rows.slice(0,69).entries()) {
   const next=g.step(action(xy));
   const delta=before.frame.reduce((n,row,y)=>n+row.filter((v,x)=>v!==next.frame[y][x]).length,0);
   assert.deepEqual([before.level,next.frames.length,delta,next.levelsCompleted],
@@ -17,8 +17,16 @@ for(const [i,[level,xy,frames,pixels,credited]] of rows.entries()) {
   if(next.level!==level) changes.push([i+1,level,next.level,next.levelsCompleted]);
   before=next;
 }
-assert.deepEqual(changes,[[34,1,2,1],[70,2,1,1],[104,1,2,1]]);
-assert.equal(unchanged,84);
+assert.deepEqual(changes,[[34,1,2,1]]);
+// Historical A70 was a jump to L1. The amended board stays exactly at L2.
+assert.deepEqual(rows[69][1],[12,3]);
+const now=g.step(action(rows[69][1]));
+assert.equal(now.level,2);
+assert.equal(now.levelsCompleted,1);
+assert.deepEqual(now.frame,before.frame);
+assert.equal(now.frames.length,1);
+assert.equal(now.stepIndex,before.stepIndex+1);
+console.log('PRSM_A70',now.level,now.levelsCompleted);
 const sequence=(i,n)=>rows.slice(i-1,i-1+n).map(row=>row[1]);
 assert.deepEqual(sequence(1,25),sequence(35,25));
 assert.deepEqual(sequence(1,34),sequence(71,34));

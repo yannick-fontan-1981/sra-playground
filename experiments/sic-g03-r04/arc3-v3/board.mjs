@@ -41,8 +41,6 @@ export function region(x,y,s) {
   if (box(3,3,3,3)) return 'reset';
   if (box(60,3,3,3)) return 'speed';
   if (box(...zoomSpot(s.round.won),5,5)) return 'zoom';
-  const n=lampX.findIndex(a=>box(a,3,3,3));
-  if(n>=0 && n<s.cleared && n!==s.level) return 'board'+n;
   if(s.round.won) return key(32,53,8,6) ? 'reset' : null;
   if (box(5,54,4,4)) return s.replay?'replay':null;
   if (box(58,54,4,4)) return 'hint';
@@ -135,7 +133,7 @@ export function raster(s, fx={}) {
   const resting=!fx.busy;
   const stateColor=fx.wrong?8:11;
 
-  // Level lights are also the replay selectors for earlier boards.
+  // Progress lights are passive. They never register a hit.
   mask(3,3,resetIcon,2); mask(60,3,speedIcon,s.fast?11:3);
   rect(10,3,45,1,4);
   lampX.forEach((x,n)=>{

@@ -78,7 +78,6 @@ export function transition(s,a) {
   let t={...s,step:s.step+1};
   if(hit==='reset') t=fresh(done(s)?0:s.level,s.cleared,s.fast,t.step);
   else if(hit==='speed') t.fast=!s.fast;
-  else if(hit?.startsWith('board')) t=fresh(Number(hit.slice(-1)),s.cleared,s.fast,t.step);
   else if(hit==='hint') {
     t.hint=!s.hint;
     if(t.hint) guide(t,emit);

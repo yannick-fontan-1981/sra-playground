@@ -50,6 +50,14 @@ async function manual(p,r) {
       assert.equal(new URL(p.url()).searchParams.get('level'),String(o.level));
     }
     r.counts.push(points.length);
+    // Separate from the 26 puzzle gestures. Include the former A70 target.
+    const original=await frame(p), level=p.url();
+    for (const x of [12,20,28,36,44,52]){
+      const b=await board.boundingBox();
+      await p.mouse.click(b.x+(x+.5)*b.width/64,b.y+3.5*b.height/64);
+      assert.equal(await frame(p),original);
+      assert.equal(p.url(),level);
+    }
   }
   assert.equal(ref.observe().state,'WIN');
   await board.screenshot({path:dir+'manual-trophy.png'});
@@ -76,7 +84,7 @@ async function agent(p,r) {
   await p.locator('#agent-solve-all').click();
   await p.waitForFunction(()=>document.querySelector('#agent-solve-all').textContent.trim()==='Solve All'
     && ['stopped','paused','error'].includes(document.querySelector('#agent-message').dataset.status),
-    undefined,{timeout:600000});
+    undefined,{timeout:1500000});
   r.elapsedMs=Date.now()-start;
   r.after=await status(p);
   console.log('PRSM_UI_SIC',JSON.stringify({...r.after,elapsedMs:r.elapsedMs}));

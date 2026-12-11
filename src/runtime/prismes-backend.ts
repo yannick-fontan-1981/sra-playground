@@ -26,7 +26,7 @@ export function createPrismesBackend(): GameBackend {
         case 'action': {
           if (request.actionId !== 6 || !request.data) throw new RangeError('Prismes requires ACTION6.');
           // The solver sees no actions after WIN. The manual host can still
-          // click the trophy screen to restart or revisit an unlocked board.
+          // click the trophy screen to start another game.
           const result = transition(session, { id: 6, data: request.data });
           session = result.state;
           return result.observation;
