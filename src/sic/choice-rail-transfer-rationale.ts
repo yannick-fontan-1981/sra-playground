@@ -344,7 +344,23 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       : check(action('keep', { subject: noun('load', { article: 'each' }), object: such('its place'),
         destination: { preposition: 'on', term: noun('train', { article: 'its' }) } }));
   const firstArm = prediction.transfers > 0 ? prediction.arms[0] : undefined;
-  const expected = sentences(orientation,
+  // When the shift both fills and uncovers a slot, these two visible
+  // endpoints distinguish the tasks. Count transfers separately from paths.
+  const sameSite = (a: Cell, b: Cell) => a.row === b.row && a.col === b.col;
+  const filled = ends.filter(e => e.fills), exposed = trace.filter(e => e.exposes);
+  const freed = facts.exposedSites?.[0];
+  const contrast = grouped && !paired && !emptied && prediction.disturbed === 0
+    && filled.length === 1 && prediction.filled === 1 && exposed.length === 1 && prediction.exposed === 1
+    && freed && facts.exposedSites?.length === 1 && sameSite(freed, exposed[0]!.source)
+    && !ends.some(e => sameSite(e.destination, freed)) && trace.length === prediction.transfers;
+  const expected = contrast ? sentences(
+    action('verify', { object: noun('shift', { article: 'a', modifier: direction, of: count('railCell', move.travel) }),
+      destination: { preposition: 'with', term: noun('rear', { location: position(grid, after) }) } }),
+    action('expect', { object: count('transfer', trace.length) }),
+    check(relate('and',
+      action('be', { subject: receiverAt(grid, filled[0]!), state: 'filled' }),
+      action('be', { subject: noun('slot', { location: position(grid, freed) }), state: 'visible' }))))
+    : sentences(orientation,
     ...(firstArm ? [check(action('transfer', { subject: noun('transferArm', { location: position(grid, firstArm) }),
       object: noun('load', { article: 'a' }) })),
       ...(prediction.transfers > 1 ? [action('predict', { subject: noun('model'), object: count('transfer', prediction.transfers) })] : [])] : []),

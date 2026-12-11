@@ -168,8 +168,13 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
           action('stay', { subject: piece, destination: { preposition: 'outside', term: opening } })))
           : action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: noun('position', { of: n('obstacle') }) } });
       if (comparison && facts.openings && facts.slots > 1) {
-        expected = sentences(action('compare', {object:noun('opening', {modifier:'candidate', plural:true,
-          location:termList(...facts.openings.map(center))}),destination:{preposition:'during',term:n('animation')}}), expected);
+        // The test already names the candidate opening. Point to the two
+        // centers first, so a crossing is checked before the board settles.
+        const centers = termList(...facts.openings.map(center));
+        const sites = facts.slots === 2 ? centers
+          : noun('opening', { modifier: 'candidate', plural: true, location: centers });
+        expected = sentences(action('compare', { object: sites,
+          destination: { preposition: 'during', term: n('animation') } }), expected);
       }
     }
     return choiceRationale('cavity-access.measured-stop-or-contrasting-control.v1', sentences(...why),

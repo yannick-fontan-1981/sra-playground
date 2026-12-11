@@ -9,3 +9,7 @@ Branche codex/sic-clarity-lot-4. Départ vérifié 9206fa1f20cc7691bc005baadd1a8
 Source a6be06c85be40ba108a79012b4ace676c2a197ef, dix ZIP de 48788076762 contrôlés par SHA-256. Les 10 026 certificats correspondent à l’archive 16525533225 du run 48792545541. Intégrité 48793503628 réussie. 9 942 positions antérieures, 84 ajouts. Les 118 pertes de P8 comprennent 59 Why et 59 Check. Les 1 817 plus anciennes se répartissent en 847 Why, 958 Check et 12 Observed. Deux signatures renouvelées par cohorte en P9, aucune perte nouvelle.
 
 WA30 L9 a épuisé les 51 000 ms à A608, puis a terminé en 41 351 ms avec une marge de 9 649 ms. Maintenir son groupe isolé et son plafond. Revoir d’abord les ouvertures, AS66 A126–127 et GARE A51, puis SS02, LS19 et MIND avant les autres jeux. Aucune installation de signature.
+
+## Série 2 · ouvertures et réceptions
+
+Après fc5a000db25f3146d12e0fb08a3a239c8c00eabe, les Check de sept essais WA30 et de 29 essais AS66 passent de 188 à 162 caractères en conservant les deux centres pendant l’animation et les trois issues. A327 et A338 de WA30 appartiennent à L6. A381 est en L7. Le retrait observé ne donne aucune identité persistante au porteur. Le Check de GARE A51 distingue la réception et la case libérée en 195 caractères contre 434. L’hérité en 159 caractères omet ces deux repères. Dix tests locaux réussis. Suite immédiate, vérifier les acquis de SS02 et la portée des prévisions de MIND.
