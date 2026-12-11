@@ -1,3 +1,5 @@
+import { compiledProduction } from './production-condition.ts';
+import { productionExperiment } from './production-experiment.ts';
 import { temporalPatch } from '../logos-engine/v6-linked-temporal-common.ts';
 import type { NativeBox, NativeCommand, NativeObservation, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
@@ -434,7 +436,12 @@ export function chooseRecording(observation: NativeObservation, rows: NativeRows
   if (initial.stopped) return null;
   const from = recordingActor(observation, initial.scene);
   if (!from || !same(from, initial.path.at(-1)!)) return null;
-  if ((initial.pending.length || initial.pendingPulse) && initial.node) {
+  const admitsProduction = productionExperiment.mode === 'reference'
+    ? !!((initial.pending.length || initial.pendingPulse) && initial.node)
+    : compiledProduction({ bound: initial.node ? 'established' : 'contradicted',
+      sustained: initial.pending.length ? 'established' : 'contradicted',
+      pulse: initial.pendingPulse ? 'established' : 'contradicted' }) === 'established';
+  if (admitsProduction && initial.node) {
     if (initial.preparation && initial.paths.length === 0 && !initial.preparation.event?.retained) return null;
     if (initial.preparations && initial.paths.length === 0 && initial.preparations.some(item => !item.event?.retained)) return null;
     return { recording: initial, command: { action_ref: initial.phase, data: {} }, expected: initial.scene.body.start,

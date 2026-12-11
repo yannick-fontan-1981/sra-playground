@@ -1,3 +1,4 @@
+import { productionExperiment } from '../sic/production-experiment.ts';
 import { officialLossRationale } from '../sic/choice-recovery-rationale.ts';
 /**
  * Native migration runtime for explicitly registered V6 families.
@@ -354,6 +355,7 @@ export interface NativeV6RuntimeConfiguration {
   sicInformation?: 'shadow' | 'active';
   familyAgenda?: FamilyAgendaMode;
   withdrawPrimaryFamily?: boolean;
+  observePrimarySelection?: boolean;
   adaptiveReasoning?: boolean;
   openingCuriosity?: import('../sic/opening-curiosity.ts').OpeningCuriosityMode;
   informationPreference?: import('../sic/information-preference.ts').InformationPreference;
@@ -377,6 +379,8 @@ export class NativeV6Runtime implements NativeV6Backend {
   private readonly sicInformation?: 'shadow' | 'active';
   private readonly familyAgenda?: FamilyAgendaMode;
   private readonly withdrawPrimaryFamily: boolean;
+  private readonly observePrimarySelection: boolean;
+  private primaryExamined = false;
   private withdrawnPrimaryFamily: string | null = null;
   private readonly adaptiveReasoning: boolean;
   private readonly openingCuriosity?: import('../sic/opening-curiosity.ts').OpeningCuriosityMode;
@@ -460,6 +464,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     this.sicInformation = configuration.sicInformation;
     this.familyAgenda = configuration.familyAgenda;
     this.withdrawPrimaryFamily = configuration.withdrawPrimaryFamily === true;
+    this.observePrimarySelection = configuration.observePrimarySelection === true || this.withdrawPrimaryFamily;
     this.adaptiveReasoning = configuration.adaptiveReasoning === true;
     this.openingCuriosity = configuration.openingCuriosity;
     this.informationPreference = configuration.informationPreference;
@@ -679,9 +684,11 @@ export class NativeV6Runtime implements NativeV6Backend {
     if (candidates.length && !inputs.length) { this.stop('observed_fatal_choices_exhausted'); return; }
     const obligations = (await Promise.all(this.families.map(family => family.preservationObligations?.(this.observation!, this.current!.frame_rows) ?? []))).flat();
     let selected = await this.selectAdmittedFamily(execution, inputs);
-    if (this.withdrawPrimaryFamily && !this.withdrawnPrimaryFamily && selected?.proposal.status === 'proposed'
+    if (this.observePrimarySelection && !this.primaryExamined && selected?.proposal.status === 'proposed'
       && selected.family.id !== publicInputExplorationId && selected.family.id !== compositionFamily && selected.family.id !== preparedEffectsId) {
       const family = selected.family.id;
+      this.primaryExamined = true;
+      if (this.withdrawPrimaryFamily) {
       const write: NativeStoreWrite = { id: `family_activation:${family}`, kind: 'family_activation', family, value: { enabled: false } };
       const digest = await this.knowledge!.executionDigest([write]);
       this.check(execution);
@@ -690,6 +697,9 @@ export class NativeV6Runtime implements NativeV6Backend {
       this.withdrawnPrimaryFamily = family;
       this.note({ kind: 'sic_fallback_primary_withdrawn', family, observation_ref: this.observation.observation_ref });
       this.restoreFamilies();
+      } else {
+        this.note({ kind: 'sic_fallback_primary_retained', family, observation_ref: this.observation.observation_ref });
+      }
       selected = await this.selectAdmittedFamily(execution, inputs);
     }
     if (selected && this.caller) {
@@ -896,7 +906,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       const offer = async (index: unknown): Promise<FamilyTrial> => {
       if (typeof index !== 'number' || !Number.isSafeInteger(index) || index < 0 || index >= this.groups.length || !this.planning || !this.current || !this.observation) throw new Error('Invalid native family selection cursor');
       const group = this.groups[index]!;
-      if (group.id === projectedPublicEffectsGroup && this.withdrawPrimaryFamily && !this.withdrawnPrimaryFamily) {
+      if (group.id === projectedPublicEffectsGroup && this.observePrimarySelection && !this.primaryExamined) {
         return { family: group.id, selected: false };
       }
       this.check(this.planning.execution); await this.planning.execution.yieldControl(); this.check(this.planning.execution);
@@ -3014,10 +3024,12 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
     const policy = configuration.observed_composition_services.rooted_line_question;
     const sequence = (configuration.window_constraints as R).labeled_sequence_composition.labeled_sequence_question;
     const now = options.now ?? (() => performance.now());
-    const withdrawPrimaryFamily = recovery.solver === 'sic-fallback';
+    const observePrimarySelection = recovery.solver === 'sic-fallback';
+    const withdrawPrimaryFamily = observePrimarySelection && productionExperiment.fallback !== 'priority-only';
+    const promoteProjections = observePrimarySelection && productionExperiment.fallback !== 'withdraw-only';
     const preferCoverage = recovery.informationPreference?.mode === 'active'
       && ['prefer_a_verified_coverage_experiment', 'compose_a_sustained_crossing', 'bind_earlier_motions_to_registered_subjects'].includes(recovery.informationPreference.strategy);
-    const groups = planningGroupsWithExperiments(standalonePlanningGroups, preferCoverage, withdrawPrimaryFamily);
+    const groups = planningGroupsWithExperiments(standalonePlanningGroups, preferCoverage, promoteProjections);
     const support = loaded.common.ordered_support_transfer;
     const routeIntervention = createSicObservedRouteIntervention();
     const transportContacts = createTransportContactFamilies();
@@ -3043,7 +3055,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
       createSicOrderedReplenishment(), createSicOrderedReplenishment(learnOrderedReplenishmentId, true), createSicVerifyPreviewPlacement(), createSicVerifyPreviewPlacement(learnPreviewPlacementId), createSicSymbolContribution(), createSicVerifyMarkedLattice(), createSicVerifyMarkedLattice(learnMarkedLatticeId),
       createSicQueuedPlacement(), createSicQueuedPlacement(learnQueuedPlacementId), createSicLegendRecolor(), createSicLegendRecolor(matchExampleId), createSicVerifyPatternChoice(), createSicFacetGrowth(), createSicFacetGrowth(learnFacetGrowthId, true), createSicChartRoute(), createSicChartRoute(learnChartRouteId), createSicVerifyReferencePlacement(), createSicVerifyReferencePlacement(learnReferencePlacementId, true), createSicCarryToFrame(), createSicCarryToFrame(learnCarryToFrameId), createSicPortPairing(), createSicPortPairing(learnPortPairingId), createSicFollowStableReference(), createSicVerifySequenceEdits(), createSicDisplayCoupling(), createSicContrastControls(), createSicFieldIsolation(), createSicFieldIsolation(learnFieldIsolationId), createSicDirectionalReception(), createSicDirectionalReception(learnDirectionalReceptionId, true), createSicWindowCoverage(), createSicWindowCoverage(learnWindowCoverageId), createSicVerifyPanelConfiguration(), createSicVerifyCrossingRows(), createSicVerifyCrossingRows(learnCrossingRowsId, true), createSicVerifyTraceCoverage(), createSicRadialConnection(), createSicRadialConnection(learnRadialConnectionId), createSicVerifyCaptureRoute(), createSicVerifyCaptureRoute(learnCaptureRouteId), createSicVerifyBranchAlignment(), createSicVerifyBranchAlignment(learnBranchAlignmentId), createSicVerifyOrderedFeedback(), createSicCatalogueComparison(), createSicCatalogueComparison(revealedExampleId), createSicReceptionAccess(), createSicVerifyMarkerPlacement(), createSicFramedReception(), createSicFramedReception(learnFramedReceptionId), createSicWindowRelation(), createSicWindowRelation(learnWindowRelationId), createSicAnimationContact(), createSicAnimationContact(learnAnimationContactId, true), createSicReflectedPlacement(), createSicReflectedPlacement(coordinateObservedMotionId), createSicMaterialAssembly(), createSicMaterialAssembly(learnMaterialAssemblyId), createSicTranslateCoupledPieces(), createSicVerifyCoupledRoute(), createSicVerifyConnectedRoute(), createSicVerifyConnectedRoute(learnConnectedRouteId), createSicVerifyInventoryTransfer(), createSicVerifyInventoryTransfer(learnInventoryTransferId), createSicVerifyRemoteReplay(), createSicVerifyRemoteReplay(learnRemoteReplayId), createSicVerifyOrientedDelivery(), createSicVerifyOrientedDelivery(learnOrientedDeliveryId), createSicIndicatedJump(), createSicIndicatedJump(learnIndicatedJumpId), createSicHighlightedRoute(), createSicHighlightedRoute(learnHighlightedRouteId), createSicPairedPassage(), createSicPairedPassage(learnPairedPassageId, true), createSicVerifyFrameContact(), createSicVerifyFrameContact(learnFrameAccessId, true), createSicSwitchedSurface(), createSicSwitchedSurface(learnSwitchedSurfaceId, true), createSicVerifyGaugeEffect(), createSicVerifyGaugeEffect(learnGaugeEffectId), createSicCoupledGaugeRoute(), createSicVerifyReactiveMotion(), createSicVerifyReactiveMotion(learnReactiveMotionId), createSicVerifyChannelAccess(), createSicVerifyCompartmentGrowth(), createSicVerifyPointAccess(), createSicMergeForDemand(), createSicVerifyLinkedMotion(), createSicLinkedGroupRoute(), createSicVerifyRemovableSupport(), createSicVerifyRemovableSupport(learnRemovableSupportId), createSicProtectGravityRoute(), createSicGatedCascade(), createSicGatedCascade(learnCascadeId), createSicLayeredFit(), createSicLayeredFit(learnLayeredFitId), createSicLitRoute(), createSicLitRoute(learnLitRouteId), createSicPivotCargo(), createSicPivotCargo(learnPivotCargoId, true), createSicMoveMaskedPieces(), createSicNestedPassage(), createSicNestedPassage(learnNestedPassageId), createSicLinkOpenings(), createSicLinkOpenings(learnLinkOpeningsId), createSicReproduceCue(), createSicReproduceCue(learnAnimatedCueId, true), createSicNavigateRevealedGrid(), createSicArrangeTurnPosts(), createSicArrangeTurnPosts(learnTurnPostsId), createSicCavityAccess(), createSicLearnCorrespondence(), createSicLearnCorrespondence(learnRepeatedCellsId), createSicCompareAvailableControls(), createSicPublicInputExploration(true), createSicRecheckDirectionalControls(), createSicTrialRepeatedLinearControls(), createSicContrastControls(contrastProbeId),
     ],
-      authorityPolicy: loaded.common, familyAgenda: 'active', withdrawPrimaryFamily,
+      authorityPolicy: loaded.common, familyAgenda: 'active', withdrawPrimaryFamily, observePrimarySelection,
       informationPreference: recovery.informationPreference,
       adaptiveReasoning: true, maxPointOccurrences: loaded.common.input_domain.max_point_occurrences,
       ...(options.now ? { now: options.now } : {}) });

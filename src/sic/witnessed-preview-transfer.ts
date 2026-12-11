@@ -1,3 +1,6 @@
+import { availableProductionChange, needsProductionChange, observeProductionContrast,
+  type ProductionContext, type ProductionContrast } from './production-condition.ts';
+import { productionExperiment } from './production-experiment.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -46,6 +49,7 @@ type PredictiveEvidence = {
 };
 export type VisibleGeometry = { from: XY; indicated: XY; before: string; pivots: { role: string; at: XY }[] };
 export type WitnessedBinding = {
+  production?: ProductionContrast;
   producer?: import('./seek-missing-preview.ts').CueProducer;
   displays?: VisibleGeometry[];
   calibration?: PredictiveEvidence;
@@ -74,6 +78,7 @@ export type ReadOffer = {
 import type { TerminalContact } from './terminal-contact.ts';
 import type { SituatedWitness } from './situated-preparation.ts';
 export type PreviewLearning = {
+  productionContext?: ProductionContext;
   cueSearch?: import('./seek-missing-preview.ts').CueSearchMemory;
   recentPreparations?: SituatedWitness[];
   inheritedPreparations?: SituatedWitness[];
@@ -221,7 +226,8 @@ export function observePreviewBindings(
   a: NativeObservation,
   before: VisualLayout,
   after: VisualLayout,
-  command: string
+  command: string,
+  silent?: boolean
 ) {
   if (
     scope(a) !== scope(b) ||
@@ -234,7 +240,7 @@ export function observePreviewBindings(
   if (learned.last === event) return;
   learned.last = event;
   rememberVisibleGeometry(learned, b, before);
-  calibrateVisibleReadings(learned, b, a, before, after, command);
+  calibrateVisibleReadings(learned, b, a, before, after, command, silent);
   for (const [actor, parts] of Object.entries(before)) {
     const motion = moved(parts, after[actor] ?? []);
     if (!motion) continue;
@@ -292,6 +298,9 @@ export function observePreviewBindings(
         indicatorChanged: !member(after[indicator] ?? [], r.at),
         geometry: { pivots: stationaryPivots(actor, indicator, motion.from.at, motion.to.at, before, after, b) },
       };
+      observeProductionContrast(binding.production ??= {},
+        availableProductionChange(learned.productionContext, b.observation_ref),
+        b.observation_ref, a.observation_ref, true, silent, learned.productionContext?.change);
       binding.witnesses.push(witness);
       // Keep a bounded, diverse set. Preserve the first observation from each still represented epoch when possible.
       if (binding.witnesses.length > 12) {
@@ -303,6 +312,11 @@ export function observePreviewBindings(
     }
   }
   rememberVisibleGeometry(learned, a, after);
+  const prior = learned.productionContext;
+  const connected = prior?.through === b.observation_ref;
+  learned.productionContext = { through: a.observation_ref, complete: !!connected && prior.complete,
+    ...((connected && prior.change) || b.frame_hash !== a.frame_hash || silent === false
+      ? { change: connected && prior.change || a.observation_ref } : {}) };
 }
 export function carryPreviewBindings(
   learned: PreviewLearning,
@@ -345,6 +359,7 @@ export function carryPreviewBindings(
 }
 export function acceptPreviewCarry(c: PreviewCarry | null | undefined, o: NativeObservation) {
   const learned = newPreviewLearning();
+  learned.productionContext = { through: o.observation_ref, complete: true };
   if (c && scope(o) === c.scope && o.level_epoch === c.fromEpoch + 1 && o.levels_completed === c.completed) {
     learned.bindings = structuredClone(c.bindings);
     if (c.terminal?.length) learned.terminal = structuredClone(c.terminal);
@@ -433,7 +448,8 @@ function calibrateVisibleReadings(
   a: NativeObservation,
   before: VisualLayout,
   after: VisualLayout,
-  command: string
+  command: string,
+  silent?: boolean
 ) {
   const seen = (learned.calibratedSites ??= {});
   for (const { offer } of visibleReadings(learned, b, before, new Set(b.available_action_refs))) {
@@ -448,6 +464,9 @@ function calibrateVisibleReadings(
     seen[id] = a.revision;
     const hit = measured.status === 'realized';
     if (offer.command === command) {
+      observeProductionContrast(binding.production ??= {},
+        availableProductionChange(learned.productionContext, b.observation_ref),
+        b.observation_ref, a.observation_ref, hit, silent, learned.productionContext?.change);
       if (hit) {
         s.hit++;
         s.lastHit = a.observation_ref;
@@ -657,4 +676,20 @@ export function checkWitnessedPreview(
     }
   }
   return { ...measured, status };
+}
+
+/** Read the need before choosing an experiment. Unknown context retains exploration priority. */
+export function previewProductionNeeds(learned: PreviewLearning | undefined, o: NativeObservation,
+  layout: VisualLayout, available: Set<string>) {
+  if (!learned || productionExperiment.mode !== 'candidate') return [];
+  const state = availableProductionChange(learned.productionContext, o.observation_ref);
+  return visibleReadings(learned, o, layout, available).flatMap(({ offer }) => {
+    const proof = learned.bindings[offer.key]?.production;
+    return offer.basis === 'observed_in_previous_level' && needsProductionChange(proof, state)
+      ? [{ key: offer.key, obligation: 'revalidate_the_inherited_arrival', condition: 'an_observed_change_precedes_the_effect',
+        state, evidence: proof, scope: 'priority_only', release_authority: false,
+        rule: 'production_contrast_moves_revalidation_to_later_priority', unknown: 'the_physical_cause_of_production',
+        satisfaction: 'observe_a_change_or_test_the_unprepared_return_at_the_later_priority',
+        observation_ref: o.observation_ref, level_epoch: o.level_epoch, frame_hash: o.frame_hash }] : [];
+  });
 }

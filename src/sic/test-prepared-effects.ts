@@ -11,7 +11,7 @@ import { sicObservedTransportDeadlock } from '../logos-engine/v6-native-types.ts
 import {rememberRelayControl} from './relay-control.ts';
 import { contactCellBox, proposeRelayContact, observeStrandedTransport, newContactMemory, proposeFrontierContact, recordFrontierContact, inheritFrontierContacts, observeRegionArrival, observeContactDisplacement } from './contact-frontier.ts';
 import { continuePreparedControlGroup, coveragePlanGroup, evidencedPlanGroup, recurrentExperimentGroup, transferredPreviewGroup, hasExperimentOpportunity, isUnwitnessedDirectionalPreparation, mayPursueWitnessedEffect, requiresPreviewRevalidation, witnessedObjective } from './experiment-arbitration.ts';
-import {acceptPreviewCarry,carryPreviewBindings,compareUnobservedPreview,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,observeWinningPreviewReaction,showRefutedPreview,visualLayout} from './witnessed-preview-transfer.ts';
+import {previewProductionNeeds,acceptPreviewCarry,carryPreviewBindings,compareUnobservedPreview,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,observeWinningPreviewReaction,showRefutedPreview,visualLayout} from './witnessed-preview-transfer.ts';
 import {repeatedFrameCommand} from './inverse-frame-experiment.ts';
 import {offerCursorTrial,newCursorMemory,measuredReturnSelection} from './marked-cursor-selection.ts';
 import {observeLandmarks,observeLandmarkAccess,proposeLandmark,refreshedSelection} from './paired-landmark-placement.ts';
@@ -706,6 +706,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
     next: NativeRows,
     x?: Experiment,
     observeContactReturn?: (result: string) => void,
+    publicFrames?: readonly NativeRows[],
   ) {
     workingMemory();
     enter(b);
@@ -768,7 +769,10 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       if(comparePreparations && /^ACTION[5-7]$/.test(key))
         retainSituatedOperations(learning,observedSituatedOperations(learning,b,a,before,after,key));
       if(learning.terminal?.length)observeContactDisplacement(m.contactFrontier??=newContactMemory(),learning,b,a,before,after,key);
-      observePreviewBindings(learning,b,a,before,after,key);
+      const silent = publicFrames === undefined ? undefined : b.frame_hash === a.frame_hash
+        && publicFrames.every(frame => frame.length === rows.length
+          && frame.every((line, y) => line.length === rows[y]!.length && line.every((value, x) => value === rows[y]![x])));
+      observePreviewBindings(learning,b,a,before,after,key,silent);
       if(comparePreparations){
         if(prepareArrival && b.available_action_refs.includes('ACTION6')){
           m.landmarkMemory=observeLandmarks(m.landmarkMemory,before,after,b.observation_ref);
@@ -805,8 +809,10 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
     if(x?.cooperative&&result)return {...result,result:a.levels_completed>b.levels_completed?'transport_official':transportResult??'transport_unresolved'};
     return result;
   }
+  let productionRefusal: ReturnType<typeof previewProductionNeeds>[number] | undefined;
   return {
     id: preparedEffectsId,
+    currentProposalRefusal: o => productionRefusal?.observation_ref === o.observation_ref ? productionRefusal : null,
     propose: () => null,
     proposeInSubquestion(_group, entry, observation, rows, inputs, remaining, execution) {
       return this.proposeInGroup!(entry, observation, rows, inputs, remaining, execution);
@@ -876,6 +882,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       for (const op of o.available_action_refs)
         if (op !== 'ACTION6' && !available.some((c) => c.action_ref === op))
           available.push({ action_ref: op, data: {} });
+      const productionNeeds = previewProductionNeeds(m.previewLearning,o,visualLayout(o,rows),
+        new Set(available.map(observedCommandKey)));
       const experiment:Experiment|null = continuation ?? (contactProject ? {phase:'investigateContactFrontier',origin:-1,a:contactProject.step.op,b:contactProject.step.op,refs:[],rule:contactProject.project.purpose,contactProject} : cooperative ? {phase:'composeObservedTransport',origin:-1,a:cooperative.command,b:cooperative.command,
         refs:[],rule:cooperative.purpose,cooperative} : landmark ? {phase:'testLandmarkPlacement',origin:-1,a:landmark.command,b:landmark.command,refs:[],
         rule:landmark.joint?'prepare_every_indicated_arrival_before_the_common_operation':landmark.partnerTest?'retry_a_blocked_movement_after_changing_the_partner_placement':'compare_two_arrivals_with_a_preserved_first_contact',landmark,...(cursor?{cursorTrial:cursor}:{})} : cursor ? {
@@ -886,7 +894,9 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
           'a_distinctive_colored_mark_on_a_homologous_piece_may_identify_the_controlled_cursor',refs:[],cursorTrial:cursor,
       } : relative ? {phase:'useRelativePlacement',origin:-1,a:relative.op,b:relative.op,rule:'open_a_route_by_changing_a_relative_placement',refs:[],relative} : selectExperiment(workingMemory(),o,available,group===exhaustedGroup,rows,localOpportunity,configurationOpportunity));
       if(!landmark&&!cursor&&group===recurrentExperimentGroup&&!hasExperimentOpportunity(m)&&!experiment?.localCapacity&&!experiment?.configurationTrial)return null;
-      if (group === evidencedPlanGroup && revalidatePreview !== requiresPreviewRevalidation(experiment)) return null;
+      const productionNeed = productionNeeds.find(need => need.key === experiment?.witnessedPreview?.key);
+      if (revalidatePreview && productionNeed) productionRefusal = productionNeed;
+      if (group === evidencedPlanGroup && revalidatePreview !== (requiresPreviewRevalidation(experiment) && !productionNeed)) return null;
       if (!experiment || (!contactProject && !cooperative && !landmark && !cursor && group === evidencedPlanGroup && !witnessedObjective(experiment))) return null;
       const { a, b, phase } = experiment;
       const key=experimentCommand(experiment);
@@ -1165,14 +1175,14 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         reason: won ? 'official_boundary' : 'measure_prepared_return',
       };
     },
-    observePublicOutcome(b, a, c, r, n) {
-      acquire(b, a, c, r, n);
+    observePublicOutcome(b, a, c, r, n, frames) {
+      acquire(b, a, c, r, n, undefined, undefined, frames);
     },
     record(b, a, c, r, n, p, index, frames) {
       const trial=p.walkingSeries||p.spatialSeries?preparedExperimentAt(p.experiment,index,b):p.experiment;
       const configurationReview = reviewConfigurationTrial(trial.configurationTrial, m.configurations, b, a, r, n, frames);
       let contactOutcome: string | undefined;
-      const outcome = acquire(b, a, c, r, n, trial, result => { contactOutcome = result; });
+      const outcome = acquire(b, a, c, r, n, trial, result => { contactOutcome = result; }, frames);
       const proof = m.contactFrontier?.deadlock;
       const localFinding = outcome && trial.localCapacity && a.level_epoch === b.level_epoch
         && a.state === b.state && a.levels_completed === b.levels_completed ? localComparisonFindings[outcome.result] : undefined;
