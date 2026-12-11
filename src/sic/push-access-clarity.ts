@@ -86,9 +86,21 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
           destination: destination(future.landing), instrument: keyTerm(push) }) });
     } else why.push(action('use', { subject: noun('plan'), object: keyTerm(push), purpose: shift }));
   } else if (contact) {
-    const target = contact.foothold ? noun('foothold', { article: 'a', location: at(contact.landing) })
+    const proof = plan.supportProof;
+    if (contact.foothold && proof?.ref && proof.crossingRef && proof.ref !== proof.crossingRef
+      && base.evidence.includes(proof.ref) && base.evidence.includes(proof.crossingRef)
+      && field.water?.includes(contact.landing) && base.facts.newSupport === contact.landing) supportProof = proof;
+    // The block conceals a support already recorded under it. Distinguish the
+    // square the actor can enter now from the water one step farther ahead.
+    const extend = supportProof && contact.size === 1 && before.supports.includes(contact.first)
+      && field.water.includes(contact.first);
+    const target = extend ? noun('foothold', { modifier: 'next', location: at(contact.landing) })
+      : contact.foothold ? noun('foothold', { article: 'a', location: at(contact.landing) })
       : field.marks.includes(contact.landing) ? plate(contact.landing) : undefined;
-    const push = contact.size === 1
+    const push = extend
+      ? action('push', { subject: keyTerm(step), object: block(contact.first), tense: 'can',
+          purpose: action('clear', { object: noun('foothold'), destination: { preposition: 'for', term: actor } }) })
+      : contact.size === 1
       ? action('push', { subject: keyTerm(step), object: block(contact.first), destination: destination(contact.landing), tense: 'can' })
       : action('push', { subject: keyTerm(step), object: count('block', contact.size), manner: 'one cell',
           purpose: action('clear', { object: noun('square', { location: at(contact.first) }),
@@ -98,11 +110,7 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
         destination:{preposition:'without',term:noun('push',{article:'a'})}}));
     why.push(push);
     if (contact.foothold) {
-      const proof = plan.supportProof;
-      if (proof?.ref && proof.crossingRef && proof.ref !== proof.crossingRef
-        && base.evidence.includes(proof.ref) && base.evidence.includes(proof.crossingRef)
-        && field.water?.includes(contact.landing) && base.facts.newSupport === contact.landing) {
-        supportProof = proof;
+      if (supportProof) {
         // Entering a compatible support is evidence for this use, not
         // proof that the actor will traverse the entire stretch of water.
         why.push(relate('and',

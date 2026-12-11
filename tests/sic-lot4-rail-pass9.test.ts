@@ -70,3 +70,14 @@ test('Equal counts justify the shorter shift but do not imply equal receiver loc
   f.alternatives[0]!.filled = 0;
   assert.doesNotMatch(describe(f).why, /Both alignments project|requires 1 cell/);
 });
+
+test('A relay that will immediately refill its source introduces the supply before the later delivery', () => {
+  const f = base();
+  const next = f.continuation!.nextTransfers!;
+  next.push(change(3, 4, 'b'));
+  const result = describe(f);
+  assert.match(result.why, /This shift should bring a load from pixel \(4, 3\) to pixel \(4, 7\)\. 1 move after this shift.*from pixel \(4, 7\) to the matching slot at pixel \(4, 9\)/);
+  assert.doesNotMatch(result.check, /matching slot|\(4, 9\)/);
+  next[1]!.destination.col++;
+  assert.match(describe(f).why, /matching slot.*This shift should bring/);
+});

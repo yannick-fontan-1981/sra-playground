@@ -3,3 +3,5 @@
 Départ vérifié `2a48128bbb93514f5ae3f764011e2ce7cce23d77`. Main `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Intégration commune `68e774ac756073ea03e71441072f0e1adb42fbdd` inchangée depuis le contrôle P10. Les quatre runs P10 sont verts. Reprise sur les dix groupes de 48798461780, dont le second essai du groupe 0. Archive 16532145784 de qualification. Conserver 10 026 positions et 39 ajouts. Examiner séparément 118 et 1 817 pertes. Aucun changement des admissions.
 
 Prochaine étape · contrôler les textes de WA30, AS66, SS02, LS19, GARE et PIPE avant de geler la source. [Bilan précédent](pass-10/README.md).
+
+- Après `b762723a604d910b614666399a9e8ce344e16742` · SS02 A85 et A131 distinguent l’appui libéré et le prochain. GARE A33 annonce les deux arrivées dans l’ordre. À A51 le trajet individuel reste à prouver. Tests ajoutés, validation en attente.

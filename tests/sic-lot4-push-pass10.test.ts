@@ -41,3 +41,27 @@ test('The past landing explains the forecast but does not certify the present pu
     }
   }
 });
+
+test('Entering the support under a block differs from extending the route onto water', () => {
+  for (const vertical of [false, true]) {
+    const plan = support(vertical, 1);
+    const first = plan.start.bodies[0]!;
+    plan.start.supports.push(first);
+    plan.steps[0]!.after.supports.push(first);
+    plan.field.water.push(first);
+    const read = () => explainPushAccessStep(plan, 0).choice;
+    const choice = read();
+    assert.ok(isReasoningClause(choice.clause));
+    assert.match(renderSentence(choice.clause), /can push the block at pixel .* to clear the foothold for the controlled piece.*can form the next foothold at pixel/);
+    assert.match(renderSentence(choice.expected!), /reaches pixel .*forms a foothold at pixel/);
+    plan.field.water.pop();
+    assert.doesNotMatch(renderSentence(read().clause), /next foothold/);
+    plan.field.water.push(first);
+    plan.start.supports.pop();
+    plan.steps[0]!.after.supports.pop();
+    assert.doesNotMatch(renderSentence(read().clause), /next foothold/);
+    plan.start.supports.push(first);
+    plan.steps[0]!.after.supports.push(first);
+    assert.doesNotMatch(renderSentence(explainPushAccessStep({ ...plan, supportProof: undefined }, 0).choice.clause), /next foothold/);
+  }
+});

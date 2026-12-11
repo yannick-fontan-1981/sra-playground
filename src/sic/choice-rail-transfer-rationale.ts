@@ -199,10 +199,15 @@ function cascadePurpose(facts: RailChoiceFacts, trace: RailTransferEffect[], shi
     && p.at(-1)!.destination.col === goal.source.col);
   if (feeds.length !== 1 || feeds[0]![0]!.load !== goal.load) return;
   const origin = feeds[0]![0]!.source;
-  return sentences(shift, reason, ...transferClauses(grid, [goal], horizon),
-    action('bring', { subject: horizon === 1 ? noun('shift', { article: 'this' }) : noun('move', { modifier: 'next' }),
-      tense: 'should', object: noun('load', { article: 'a' }), origin: position(grid, origin),
-      destination: { preposition: 'to', term: position(grid, goal.source) } }));
+  const supply = action('bring', { subject: horizon === 1 ? noun('shift', { article: 'this' }) : noun('move', { modifier: 'next' }),
+    tense: 'should', object: noun('load', { article: 'a' }), origin: position(grid, origin),
+    destination: { preposition: 'to', term: position(grid, goal.source) } });
+  const delivery = transferClauses(grid, [goal], horizon);
+  // When another load will take this bay as soon as it feeds the slot,
+  // introduce the bay first. Only the next shift can deliver to the slot.
+  if (horizon === 1 && slotAndRefill(grid, next) && sameTransfer(next[0]!, goal))
+    return sentences(shift, reason, supply, ...delivery);
+  return sentences(shift, reason, ...delivery, supply);
 }
 
 /** The selector passes its exact ranking and retained route. No outcome or
