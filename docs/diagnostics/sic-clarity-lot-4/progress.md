@@ -29,3 +29,7 @@ Après 3e49eb1e5b18acce51d7c46af811861f67c63a86, sur LS19, 26 Why raccourcis et 
 ## Gel des parcours
 
 24632338fa17d85365430c0ca173c2aa5951ba10 poussé et vérifié. Typage local ciblé des treize fichiers de production réussi. Lancer les deux workflows sur le commit qui ajoute les demandes de rejeu. Conserver tous les groupes complets de cette source et relancer uniquement les échecs.
+
+## Série 6 · contrôle des pièces justificatives
+
+Source commune 624869f487da6920fee4a550ab6c0ce8a742c078 vérifiée. [Parcours et Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48798461780) et [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48798461668) en cours. Les contrôles de réception de P10 séparent les cohortes de pertes par position exacte. Leur répétition sur les archives P9 retrouve le témoin LS20 et les 27 parcours de continuité. Pour WA30 le plateau après A327 sert de point de départ. A328 est le premier déplacement et A338 le contact. La trace reste continue dans L6 uniquement. Suite, vérifier les dix ZIP sur la source figée et comparer les trois champs.
