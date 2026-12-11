@@ -1,3 +1,4 @@
+import { transferResultText } from './transfer-probe-reading.ts';
 import { pairResultText } from './gravity-pair-reading.ts';
 import { passageResultText } from './passage-count-reading.ts';
 import { squareResultText } from './repeated-square-reading.ts';
@@ -18,6 +19,7 @@ export function resolutionSentence(clause: Clause | undefined, palette: readonly
     const measured = squareResultText(choice,clause,palette) ?? supportResultText(choice,clause,palette)
       ?? passageResultText(choice,clause,palette)
       ?? pairResultText(choice,clause,palette)
+      ?? transferResultText(choice,clause,palette)
       ?? isolatedResultText(choice,clause,palette);
     if (measured) return measured;
   }

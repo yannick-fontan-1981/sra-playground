@@ -1,3 +1,4 @@
+import { transferReturn } from './transfer-probe-reading.ts';
 import { pairReturn } from './gravity-pair-reading.ts';
 import { passageReturn } from './passage-count-reading.ts';
 import { squareReturn } from './repeated-square-reading.ts';
@@ -40,6 +41,7 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
     || (!won && receipt.toLevel!==receipt.fromLevel))return;
   const observation=guard.matched===false
     ? (won ? undefined : observedCarryReset(choice,receipt,boards) ?? observedJointContradiction(choice,receipt,plan,boards)
+      ?? transferReturn(choice,receipt,boards)
       ?? passageReturn(choice,receipt,boards))
     : (won ? undefined : observedControlTest(choice,receipt,boards))
     ?? observedPair(choice,receipt,won,boards.frames?.length??0,true)
@@ -51,6 +53,7 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
       ?? observedTerminalMark(choice,receipt,boards) ?? observedContactLimit(choice,receipt,boards)
       ?? squareReturn(choice,receipt,boards) ?? supportReturn(choice,receipt,boards) ?? passageReturn(choice,receipt,boards)
       ?? pairReturn(choice,receipt,boards)
+      ?? transferReturn(choice,receipt,boards)
       ?? isolatedReturn(choice,receipt,boards));
   if(!observation)return;
   const prefix=receipt.sessionId+':epoch:';

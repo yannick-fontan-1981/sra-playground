@@ -1,5 +1,7 @@
 # SIC · Lot 2 · Campagne 13 ouverte
 
+Série 3 · [Neuf SS07 et quatre CWSE](campaign-13/transfer-probe.md). Vingt-six propositions vérifiées. Les treize Check et les cinq contradictions globales sont conservés.
+
 Série 2 · [COLM A56–58 et BP35 A311](campaign-13/gravity-pair.md). Huit propositions de plan vérifiées, les quatre retours restent inchangés.
 
 Série 1 · [UPST](campaign-13/passage.md). Dix propositions contrôlées, les 197 admissions du jeu restent intactes. Les observations de A26 et A43 servent de témoins. Poursuivre par COLM et BP35.

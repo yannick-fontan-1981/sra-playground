@@ -1,3 +1,4 @@
+import { transferReading } from './transfer-probe-reading.ts';
 import { pairReading } from './gravity-pair-reading.ts';
 import { passageReading } from './passage-count-reading.ts';
 import { squareReading } from './repeated-square-reading.ts';
@@ -155,7 +156,8 @@ export function planReading(input: FieldInput): { text: string; signature: strin
     ?? probeReading(choice, field) ?? previewReading(choice, field) ?? actorPrediction(choice, palette, field) ?? conciseChoice(choice, palette, field)
     ?? checkBalanceReading(choice, palette, field) ?? conciseProjection(choice, palette, field)
     ?? (field === 'expectation' ? carryCheck(choice, palette) ?? transitionCheck(choice, palette)
-      : carryReason(choice, palette) ?? transitionReason(choice, palette));
+      : carryReason(choice, palette) ?? transitionReason(choice, palette))
+    ?? transferReading(choice,field,palette);
   let path;
   if (!text && field === 'expectation' && projectedPaths) {
     text = transitionCheck(choice, palette, projectedPaths);
