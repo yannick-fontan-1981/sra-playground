@@ -65,6 +65,21 @@ jobs:
           set -o pipefail
           node scripts/verify-sic-integration-retained.mjs | tee /tmp/retained/decisions.json
           node docs/diagnostics/sic-clarity-lot-2/campaign-13/supplement/retention.mjs | tee /tmp/retained/campaign-13.json
+      - name: Verify and retain the static build of the combined source
+        run: |
+          git diff --exit-code --stat
+          mkdir -p /tmp/bundle
+          git rev-parse HEAD > /tmp/bundle/source.sha
+          git rev-parse HEAD^{tree} > /tmp/bundle/tree.sha
+          sha256sum src/sic/{exact-field-reviews,choice-rationale-reviewed}.json scripts/sic-choice-rationale-reviewed.json > /tmp/bundle/indices.sha256
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > /tmp/bundle/files.sha256
+          tar cf /tmp/bundle/dist.tar dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot2-combined-site-${{ github.sha }}
+          path: /tmp/bundle/
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:

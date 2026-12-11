@@ -58,9 +58,51 @@ export interface LatticeChoiceFacts {
   candidates?: readonly { point: NativePoint; distance: number }[]; distanceBefore?: number; distanceAfter?: number;
   markerChoice?: { moves: number; retained: boolean; tie: boolean }; movesCompleted?: number;
   followsMobile?: boolean; sample?: { point: NativePoint; moves: number }; cycle?: { positions: NativePoint[]; phase: number } | null;
-  timing?: { turns: number; fixedTurns?: number }; window?: boolean; history?: NativePoint[];
+  timing?: { turns: number; fixedTurns?: number; next?: NativePoint; markerNext?: NativePoint }; window?: boolean; history?: NativePoint[];
   filled?: number; slots?: number; tried?: readonly string[];
 }
+// A cursor step, a press and a sample give different evidence. A later
+// rendezvous site is never the forecast for the very next marker position.
+function latticeCheck(f: LatticeChoiceFacts): Clause | undefined {
+  const valid = (p: NativePoint | undefined) => p?.length === 2 && p.every(v => Number.isSafeInteger(v) && v >= 0);
+  if (f.phase === 'legacy' || !valid(f.at) || !valid(f.target) || (f.landing && !valid(f.landing))) return;
+  const cursor = noun('cursor'), counter = noun('counter');
+  const marker = noun('marker', { modifier: 'moving' });
+  const hold = action('stay', { subject: cursor, location: cell(f.at) });
+  const unchanged = action('remain', { subject: counter, state: 'unchanged' });
+  const slot = action('fill', { subject: noun('slot', { article: 'a', of: counter }) });
+  const follow = f.timing?.next ?? f.timing?.markerNext;
+  const contact = f.at.every((v,i) => v === f.target[i]);
+  if (f.prepared && !f.landing && contact)
+    return check(relate('while', slot, action('remain', { subject: noun('contact', { location: cell(f.at) }), state: 'active' })));
+  if (f.landing || f.timing && f.timing.turns > 0 || f.targetKind === 'observe') {
+    const step = f.landing ? action('move', { subject: cursor, origin: cell(f.at),
+      destination: { preposition: 'to', term: cell(f.landing) } }) : hold;
+    const checks: Clause[] = [check(f.phase === 'field' ? relate('while', step, unchanged) : step)];
+    if (follow && valid(follow) && f.cycle && f.cycle.positions.length && Number.isSafeInteger(f.cycle.phase)
+      && f.cycle.phase >= 0 && f.cycle.phase < f.cycle.positions.length
+      && follow.every((v,i) => v === f.cycle!.positions[(f.cycle!.phase+1) % f.cycle!.positions.length]?.[i])) {
+      checks.push(check(action('appear', { subject: marker, location: cell(follow) })));
+    } else if (f.sample || f.phase === 'rendezvous' || f.followsMobile) {
+      const last = f.history?.at(-1);
+      const next = noun('position', { modifier: 'next', of: marker });
+      checks.push(last && valid(last) ? action('compare', { object: next,
+        instrument: noun('position', { modifier: 'earlier', location: cell(last) }) })
+        : action('record', { object: next }));
+    }
+    return sentences(...checks);
+  }
+  if (!contact) return;
+  if (f.targetKind === 'mode') return check(relate('while',
+    action('change', { subject: noun('marker', { modifier: 'visible', plural: true }) }), hold));
+  if (f.targetKind === 'calibration') return sentences(
+    check(action('change', { subject: noun('control', { plural: true }), destination: { preposition: 'after',
+      term: noun('press', { location: cell(f.at) }) } })),
+    check(relate('and', action('remain', { subject: noun('marker', { plural: true }), state: 'unchanged' }), unchanged)));
+  return sentences(check(hold), check(relate('or',
+    action('appear', { subject: noun('indicator', { article: 'a', of: noun('preparation', { article: undefined }) }) }), slot)));
+}
+
 export function latticeChoiceRationale(facts: LatticeChoiceFacts, evidence: readonly string[]) {
   let clause: Clause, criterion: string;
   if (facts.prepared) {
@@ -109,7 +151,8 @@ export function latticeChoiceRationale(facts: LatticeChoiceFacts, evidence: read
     if (facts.markerChoice?.tie) clause = relate('and', clause, action('rank', { subject: noun('mark', { modifier: 'selected' }), state: 'first',
       destination: { preposition: 'among', term: noun('route', { modifier: 'equal', plural: true }) }, instrument: noun('order', { of: pair(noun('row'), noun('column')) }) }));
   }
-  return choiceRationale(criterion, clause, { ...facts }, evidence);
+  const expected = evidence.length && evidence.every(Boolean) ? latticeCheck(facts) : undefined;
+  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected });
 }
 
 export interface ReflectionChoiceFacts {

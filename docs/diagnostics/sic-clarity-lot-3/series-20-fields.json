@@ -1,0 +1,1768 @@
+{
+  "source": "e3ba159b0f7015716c4137648b4fe6d58c064bbd",
+  "games": {
+    "SS01": {
+      "all": {
+        "actions": [
+          1,
+          444
+        ],
+        "before": {
+          "Why": {
+            "composed": 444,
+            "inherited": 444,
+            "whites": 223,
+            "orange": 221,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 156,
+            "words": 20015,
+            "pixelLead": 0,
+            "signed": 413
+          },
+          "Check": {
+            "composed": 418,
+            "inherited": 444,
+            "whites": 353,
+            "orange": 91,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 1,
+            "words": 9539,
+            "pixelLead": 0,
+            "signed": 387
+          },
+          "Observed": {
+            "composed": 444,
+            "inherited": 444,
+            "whites": 134,
+            "orange": 310,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 1,
+            "words": 5430,
+            "pixelLead": 199,
+            "signed": 413
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 444,
+            "inherited": 444,
+            "whites": 337,
+            "orange": 107,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 38,
+            "words": 16189,
+            "pixelLead": 0,
+            "signed": 413
+          },
+          "Check": {
+            "composed": 444,
+            "inherited": 444,
+            "whites": 379,
+            "orange": 65,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 1,
+            "words": 10066,
+            "pixelLead": 0,
+            "signed": 413
+          },
+          "Observed": {
+            "composed": 444,
+            "inherited": 444,
+            "whites": 312,
+            "orange": 132,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 5,
+            "words": 9849,
+            "pixelLead": 29,
+            "signed": 413
+          }
+        },
+        "byField": {
+          "Why": {
+            "revised": 163,
+            "added": 114,
+            "renewed": 12
+          },
+          "Check": {
+            "revised": 26,
+            "added": 26,
+            "renewed": 133
+          },
+          "Observed": {
+            "revised": 239,
+            "added": 178,
+            "renewed": 0
+          }
+        }
+      },
+      "levels": {
+        "1": {
+          "actions": [
+            1,
+            36
+          ],
+          "before": {
+            "Why": {
+              "composed": 36,
+              "inherited": 36,
+              "whites": 11,
+              "orange": 25,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1046,
+              "pixelLead": 0,
+              "signed": 35
+            },
+            "Check": {
+              "composed": 35,
+              "inherited": 36,
+              "whites": 26,
+              "orange": 10,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 656,
+              "pixelLead": 0,
+              "signed": 34
+            },
+            "Observed": {
+              "composed": 36,
+              "inherited": 36,
+              "whites": 1,
+              "orange": 35,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 238,
+              "pixelLead": 19,
+              "signed": 35
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 36,
+              "inherited": 36,
+              "whites": 12,
+              "orange": 24,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1055,
+              "pixelLead": 0,
+              "signed": 35
+            },
+            "Check": {
+              "composed": 36,
+              "inherited": 36,
+              "whites": 27,
+              "orange": 9,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 677,
+              "pixelLead": 0,
+              "signed": 35
+            },
+            "Observed": {
+              "composed": 36,
+              "inherited": 36,
+              "whites": 2,
+              "orange": 34,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 692,
+              "pixelLead": 5,
+              "signed": 35
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 1,
+              "added": 1,
+              "renewed": 9
+            },
+            "Check": {
+              "revised": 1,
+              "added": 1,
+              "renewed": 24
+            },
+            "Observed": {
+              "revised": 27,
+              "added": 1,
+              "renewed": 0
+            }
+          }
+        },
+        "2": {
+          "actions": [
+            37,
+            68
+          ],
+          "before": {
+            "Why": {
+              "composed": 32,
+              "inherited": 32,
+              "whites": 20,
+              "orange": 12,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 22,
+              "words": 1819,
+              "pixelLead": 0,
+              "signed": 31
+            },
+            "Check": {
+              "composed": 23,
+              "inherited": 32,
+              "whites": 22,
+              "orange": 10,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 517,
+              "pixelLead": 0,
+              "signed": 22
+            },
+            "Observed": {
+              "composed": 32,
+              "inherited": 32,
+              "whites": 4,
+              "orange": 28,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 477,
+              "pixelLead": 12,
+              "signed": 31
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 32,
+              "inherited": 32,
+              "whites": 29,
+              "orange": 3,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 13,
+              "words": 1418,
+              "pixelLead": 0,
+              "signed": 31
+            },
+            "Check": {
+              "composed": 32,
+              "inherited": 32,
+              "whites": 31,
+              "orange": 1,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 706,
+              "pixelLead": 0,
+              "signed": 31
+            },
+            "Observed": {
+              "composed": 32,
+              "inherited": 32,
+              "whites": 13,
+              "orange": 19,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 4,
+              "words": 756,
+              "pixelLead": 10,
+              "signed": 31
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 9,
+              "added": 9,
+              "renewed": 0
+            },
+            "Check": {
+              "revised": 9,
+              "added": 9,
+              "renewed": 0
+            },
+            "Observed": {
+              "revised": 9,
+              "added": 9,
+              "renewed": 0
+            }
+          }
+        },
+        "3": {
+          "actions": [
+            69,
+            110
+          ],
+          "before": {
+            "Why": {
+              "composed": 42,
+              "inherited": 42,
+              "whites": 18,
+              "orange": 24,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 23,
+              "words": 2516,
+              "pixelLead": 0,
+              "signed": 41
+            },
+            "Check": {
+              "composed": 42,
+              "inherited": 42,
+              "whites": 40,
+              "orange": 2,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 1,
+              "words": 971,
+              "pixelLead": 0,
+              "signed": 41
+            },
+            "Observed": {
+              "composed": 42,
+              "inherited": 42,
+              "whites": 11,
+              "orange": 31,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 379,
+              "pixelLead": 28,
+              "signed": 41
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 42,
+              "inherited": 42,
+              "whites": 37,
+              "orange": 5,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 1,
+              "words": 1448,
+              "pixelLead": 0,
+              "signed": 41
+            },
+            "Check": {
+              "composed": 42,
+              "inherited": 42,
+              "whites": 40,
+              "orange": 2,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 1,
+              "words": 971,
+              "pixelLead": 0,
+              "signed": 41
+            },
+            "Observed": {
+              "composed": 42,
+              "inherited": 42,
+              "whites": 34,
+              "orange": 8,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 870,
+              "pixelLead": 1,
+              "signed": 41
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 22,
+              "added": 19,
+              "renewed": 0
+            },
+            "Check": {
+              "revised": 0,
+              "added": 0,
+              "renewed": 22
+            },
+            "Observed": {
+              "revised": 27,
+              "added": 23,
+              "renewed": 0
+            }
+          }
+        },
+        "4": {
+          "actions": [
+            111,
+            189
+          ],
+          "before": {
+            "Why": {
+              "composed": 79,
+              "inherited": 79,
+              "whites": 59,
+              "orange": 20,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 14,
+              "words": 3219,
+              "pixelLead": 0,
+              "signed": 71
+            },
+            "Check": {
+              "composed": 78,
+              "inherited": 79,
+              "whites": 70,
+              "orange": 9,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1897,
+              "pixelLead": 0,
+              "signed": 70
+            },
+            "Observed": {
+              "composed": 79,
+              "inherited": 79,
+              "whites": 39,
+              "orange": 40,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1296,
+              "pixelLead": 23,
+              "signed": 71
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 79,
+              "inherited": 79,
+              "whites": 66,
+              "orange": 13,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 5,
+              "words": 3061,
+              "pixelLead": 0,
+              "signed": 71
+            },
+            "Check": {
+              "composed": 79,
+              "inherited": 79,
+              "whites": 71,
+              "orange": 8,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1916,
+              "pixelLead": 0,
+              "signed": 71
+            },
+            "Observed": {
+              "composed": 79,
+              "inherited": 79,
+              "whites": 66,
+              "orange": 13,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1774,
+              "pixelLead": 1,
+              "signed": 71
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 12,
+              "added": 7,
+              "renewed": 0
+            },
+            "Check": {
+              "revised": 1,
+              "added": 1,
+              "renewed": 11
+            },
+            "Observed": {
+              "revised": 30,
+              "added": 27,
+              "renewed": 0
+            }
+          }
+        },
+        "5": {
+          "actions": [
+            190,
+            250
+          ],
+          "before": {
+            "Why": {
+              "composed": 61,
+              "inherited": 61,
+              "whites": 26,
+              "orange": 35,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 13,
+              "words": 2336,
+              "pixelLead": 0,
+              "signed": 60
+            },
+            "Check": {
+              "composed": 49,
+              "inherited": 61,
+              "whites": 43,
+              "orange": 18,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1044,
+              "pixelLead": 0,
+              "signed": 48
+            },
+            "Observed": {
+              "composed": 61,
+              "inherited": 61,
+              "whites": 15,
+              "orange": 46,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 591,
+              "pixelLead": 34,
+              "signed": 60
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 61,
+              "inherited": 61,
+              "whites": 35,
+              "orange": 26,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 8,
+              "words": 2117,
+              "pixelLead": 0,
+              "signed": 60
+            },
+            "Check": {
+              "composed": 61,
+              "inherited": 61,
+              "whites": 55,
+              "orange": 6,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1254,
+              "pixelLead": 0,
+              "signed": 60
+            },
+            "Observed": {
+              "composed": 61,
+              "inherited": 61,
+              "whites": 35,
+              "orange": 26,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1136,
+              "pixelLead": 8,
+              "signed": 60
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 24,
+              "added": 9,
+              "renewed": 3
+            },
+            "Check": {
+              "revised": 12,
+              "added": 12,
+              "renewed": 15
+            },
+            "Observed": {
+              "revised": 33,
+              "added": 20,
+              "renewed": 0
+            }
+          }
+        },
+        "6": {
+          "actions": [
+            251,
+            366
+          ],
+          "before": {
+            "Why": {
+              "composed": 116,
+              "inherited": 116,
+              "whites": 53,
+              "orange": 63,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 51,
+              "words": 5634,
+              "pixelLead": 0,
+              "signed": 105
+            },
+            "Check": {
+              "composed": 115,
+              "inherited": 116,
+              "whites": 104,
+              "orange": 12,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 2563,
+              "pixelLead": 0,
+              "signed": 104
+            },
+            "Observed": {
+              "composed": 116,
+              "inherited": 116,
+              "whites": 33,
+              "orange": 83,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1273,
+              "pixelLead": 53,
+              "signed": 105
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 116,
+              "inherited": 116,
+              "whites": 92,
+              "orange": 24,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 2,
+              "words": 4091,
+              "pixelLead": 0,
+              "signed": 105
+            },
+            "Check": {
+              "composed": 116,
+              "inherited": 116,
+              "whites": 105,
+              "orange": 11,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 2582,
+              "pixelLead": 0,
+              "signed": 105
+            },
+            "Observed": {
+              "composed": 116,
+              "inherited": 116,
+              "whites": 96,
+              "orange": 20,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 2488,
+              "pixelLead": 3,
+              "signed": 105
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 59,
+              "added": 39,
+              "renewed": 0
+            },
+            "Check": {
+              "revised": 1,
+              "added": 1,
+              "renewed": 50
+            },
+            "Observed": {
+              "revised": 74,
+              "added": 63,
+              "renewed": 0
+            }
+          }
+        },
+        "7": {
+          "actions": [
+            367,
+            403
+          ],
+          "before": {
+            "Why": {
+              "composed": 37,
+              "inherited": 37,
+              "whites": 29,
+              "orange": 8,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 6,
+              "words": 1456,
+              "pixelLead": 0,
+              "signed": 33
+            },
+            "Check": {
+              "composed": 37,
+              "inherited": 37,
+              "whites": 33,
+              "orange": 4,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 877,
+              "pixelLead": 0,
+              "signed": 33
+            },
+            "Observed": {
+              "composed": 37,
+              "inherited": 37,
+              "whites": 24,
+              "orange": 13,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 731,
+              "pixelLead": 5,
+              "signed": 33
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 37,
+              "inherited": 37,
+              "whites": 31,
+              "orange": 6,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 4,
+              "words": 1404,
+              "pixelLead": 0,
+              "signed": 33
+            },
+            "Check": {
+              "composed": 37,
+              "inherited": 37,
+              "whites": 33,
+              "orange": 4,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 877,
+              "pixelLead": 0,
+              "signed": 33
+            },
+            "Observed": {
+              "composed": 37,
+              "inherited": 37,
+              "whites": 30,
+              "orange": 7,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 808,
+              "pixelLead": 1,
+              "signed": 33
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 3,
+              "added": 2,
+              "renewed": 0
+            },
+            "Check": {
+              "revised": 0,
+              "added": 0,
+              "renewed": 3
+            },
+            "Observed": {
+              "revised": 6,
+              "added": 6,
+              "renewed": 0
+            }
+          }
+        },
+        "8": {
+          "actions": [
+            404,
+            444
+          ],
+          "before": {
+            "Why": {
+              "composed": 41,
+              "inherited": 41,
+              "whites": 7,
+              "orange": 34,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 27,
+              "words": 1989,
+              "pixelLead": 0,
+              "signed": 37
+            },
+            "Check": {
+              "composed": 39,
+              "inherited": 41,
+              "whites": 15,
+              "orange": 26,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1014,
+              "pixelLead": 0,
+              "signed": 35
+            },
+            "Observed": {
+              "composed": 41,
+              "inherited": 41,
+              "whites": 7,
+              "orange": 34,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 1,
+              "words": 445,
+              "pixelLead": 25,
+              "signed": 37
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 41,
+              "inherited": 41,
+              "whites": 35,
+              "orange": 6,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 5,
+              "words": 1595,
+              "pixelLead": 0,
+              "signed": 37
+            },
+            "Check": {
+              "composed": 41,
+              "inherited": 41,
+              "whites": 17,
+              "orange": 24,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1083,
+              "pixelLead": 0,
+              "signed": 37
+            },
+            "Observed": {
+              "composed": 41,
+              "inherited": 41,
+              "whites": 36,
+              "orange": 5,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 1,
+              "words": 1325,
+              "pixelLead": 0,
+              "signed": 37
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 33,
+              "added": 28,
+              "renewed": 0
+            },
+            "Check": {
+              "revised": 2,
+              "added": 2,
+              "renewed": 8
+            },
+            "Observed": {
+              "revised": 33,
+              "added": 29,
+              "renewed": 0
+            }
+          }
+        }
+      },
+      "pixelLeadsRemaining": [
+        4,
+        5,
+        6,
+        7,
+        13,
+        42,
+        43,
+        44,
+        49,
+        57,
+        58,
+        59,
+        60,
+        66,
+        67,
+        108,
+        188,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        215,
+        248,
+        270,
+        299,
+        364,
+        399
+      ],
+      "decisions": {
+        "19": 565,
+        "renewed": 145,
+        "selection": 3,
+        "alignment": 27,
+        "push_stance": 45,
+        "push_position": 27,
+        "push_ready": 38,
+        "transfer_stance": 51,
+        "transfer_ready": 18,
+        "vacated_cell": 11,
+        "transfer_position": 33,
+        "changed_contact": 1,
+        "support-test": 2,
+        "direction": 2,
+        "next-square": 11,
+        "route-step": 5,
+        "pattern_exchange": 4,
+        "partial_outline": 1,
+        "fixed_peer": 28,
+        "push_chain": 6,
+        "relay": 5
+      }
+    },
+    "SS05": {
+      "all": {
+        "actions": [
+          1,
+          393
+        ],
+        "before": {
+          "Why": {
+            "composed": 393,
+            "inherited": 393,
+            "whites": 129,
+            "orange": 264,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 103,
+            "words": 14770,
+            "pixelLead": 0,
+            "signed": 393
+          },
+          "Check": {
+            "composed": 361,
+            "inherited": 393,
+            "whites": 358,
+            "orange": 35,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 17,
+            "words": 11732,
+            "pixelLead": 0,
+            "signed": 361
+          },
+          "Observed": {
+            "composed": 393,
+            "inherited": 393,
+            "whites": 139,
+            "orange": 254,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 35,
+            "words": 7456,
+            "pixelLead": 106,
+            "signed": 393
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 393,
+            "inherited": 393,
+            "whites": 229,
+            "orange": 164,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 104,
+            "words": 14753,
+            "pixelLead": 0,
+            "signed": 393
+          },
+          "Check": {
+            "composed": 393,
+            "inherited": 393,
+            "whites": 388,
+            "orange": 5,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 17,
+            "words": 12736,
+            "pixelLead": 0,
+            "signed": 393
+          },
+          "Observed": {
+            "composed": 393,
+            "inherited": 393,
+            "whites": 228,
+            "orange": 165,
+            "identicalToLegacy": 0,
+            "longerThan45Words": 30,
+            "words": 10262,
+            "pixelLead": 0,
+            "signed": 393
+          }
+        },
+        "byField": {
+          "Why": {
+            "revised": 176,
+            "added": 100,
+            "renewed": 100
+          },
+          "Check": {
+            "revised": 34,
+            "added": 30,
+            "renewed": 284
+          },
+          "Observed": {
+            "revised": 241,
+            "added": 89,
+            "renewed": 125
+          }
+        }
+      },
+      "levels": {
+        "1": {
+          "actions": [
+            1,
+            36
+          ],
+          "before": {
+            "Why": {
+              "composed": 36,
+              "inherited": 36,
+              "whites": 22,
+              "orange": 14,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 12,
+              "words": 1354,
+              "pixelLead": 0,
+              "signed": 36
+            },
+            "Check": {
+              "composed": 24,
+              "inherited": 36,
+              "whites": 24,
+              "orange": 12,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 703,
+              "pixelLead": 0,
+              "signed": 24
+            },
+            "Observed": {
+              "composed": 36,
+              "inherited": 36,
+              "whites": 12,
+              "orange": 24,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 514,
+              "pixelLead": 11,
+              "signed": 36
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 36,
+              "inherited": 36,
+              "whites": 26,
+              "orange": 10,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 12,
+              "words": 1441,
+              "pixelLead": 0,
+              "signed": 36
+            },
+            "Check": {
+              "composed": 36,
+              "inherited": 36,
+              "whites": 36,
+              "orange": 0,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1120,
+              "pixelLead": 0,
+              "signed": 36
+            },
+            "Observed": {
+              "composed": 36,
+              "inherited": 36,
+              "whites": 20,
+              "orange": 16,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 868,
+              "pixelLead": 0,
+              "signed": 36
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 12,
+              "added": 4,
+              "renewed": 20
+            },
+            "Check": {
+              "revised": 12,
+              "added": 12,
+              "renewed": 22
+            },
+            "Observed": {
+              "revised": 22,
+              "added": 8,
+              "renewed": 11
+            }
+          }
+        },
+        "2": {
+          "actions": [
+            37,
+            101
+          ],
+          "before": {
+            "Why": {
+              "composed": 65,
+              "inherited": 65,
+              "whites": 64,
+              "orange": 1,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 18,
+              "words": 2422,
+              "pixelLead": 0,
+              "signed": 65
+            },
+            "Check": {
+              "composed": 65,
+              "inherited": 65,
+              "whites": 65,
+              "orange": 0,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 1,
+              "words": 2388,
+              "pixelLead": 0,
+              "signed": 65
+            },
+            "Observed": {
+              "composed": 65,
+              "inherited": 65,
+              "whites": 64,
+              "orange": 1,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 24,
+              "words": 2556,
+              "pixelLead": 0,
+              "signed": 65
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 65,
+              "inherited": 65,
+              "whites": 64,
+              "orange": 1,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 18,
+              "words": 2422,
+              "pixelLead": 0,
+              "signed": 65
+            },
+            "Check": {
+              "composed": 65,
+              "inherited": 65,
+              "whites": 65,
+              "orange": 0,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 1,
+              "words": 2388,
+              "pixelLead": 0,
+              "signed": 65
+            },
+            "Observed": {
+              "composed": 65,
+              "inherited": 65,
+              "whites": 64,
+              "orange": 1,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 24,
+              "words": 2556,
+              "pixelLead": 0,
+              "signed": 65
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 0,
+              "added": 0,
+              "renewed": 63
+            },
+            "Check": {
+              "revised": 0,
+              "added": 0,
+              "renewed": 64
+            },
+            "Observed": {
+              "revised": 0,
+              "added": 0,
+              "renewed": 63
+            }
+          }
+        },
+        "3": {
+          "actions": [
+            102,
+            152
+          ],
+          "before": {
+            "Why": {
+              "composed": 51,
+              "inherited": 51,
+              "whites": 14,
+              "orange": 37,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 35,
+              "words": 2247,
+              "pixelLead": 0,
+              "signed": 51
+            },
+            "Check": {
+              "composed": 51,
+              "inherited": 51,
+              "whites": 51,
+              "orange": 0,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1153,
+              "pixelLead": 0,
+              "signed": 51
+            },
+            "Observed": {
+              "composed": 51,
+              "inherited": 51,
+              "whites": 24,
+              "orange": 27,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 1,
+              "words": 795,
+              "pixelLead": 11,
+              "signed": 51
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 51,
+              "inherited": 51,
+              "whites": 14,
+              "orange": 37,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 35,
+              "words": 2247,
+              "pixelLead": 0,
+              "signed": 51
+            },
+            "Check": {
+              "composed": 51,
+              "inherited": 51,
+              "whites": 51,
+              "orange": 0,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1153,
+              "pixelLead": 0,
+              "signed": 51
+            },
+            "Observed": {
+              "composed": 51,
+              "inherited": 51,
+              "whites": 28,
+              "orange": 23,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 1,
+              "words": 1041,
+              "pixelLead": 0,
+              "signed": 51
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 0,
+              "added": 0,
+              "renewed": 13
+            },
+            "Check": {
+              "revised": 0,
+              "added": 0,
+              "renewed": 50
+            },
+            "Observed": {
+              "revised": 26,
+              "added": 4,
+              "renewed": 23
+            }
+          }
+        },
+        "4": {
+          "actions": [
+            153,
+            239
+          ],
+          "before": {
+            "Why": {
+              "composed": 87,
+              "inherited": 87,
+              "whites": 0,
+              "orange": 87,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 2755,
+              "pixelLead": 0,
+              "signed": 87
+            },
+            "Check": {
+              "composed": 77,
+              "inherited": 87,
+              "whites": 77,
+              "orange": 10,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 2364,
+              "pixelLead": 0,
+              "signed": 77
+            },
+            "Observed": {
+              "composed": 87,
+              "inherited": 87,
+              "whites": 0,
+              "orange": 87,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 710,
+              "pixelLead": 30,
+              "signed": 87
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 87,
+              "inherited": 87,
+              "whites": 87,
+              "orange": 0,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 2488,
+              "pixelLead": 0,
+              "signed": 87
+            },
+            "Check": {
+              "composed": 87,
+              "inherited": 87,
+              "whites": 87,
+              "orange": 0,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 2623,
+              "pixelLead": 0,
+              "signed": 87
+            },
+            "Observed": {
+              "composed": 87,
+              "inherited": 87,
+              "whites": 60,
+              "orange": 27,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1851,
+              "pixelLead": 0,
+              "signed": 87
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 87,
+              "added": 87,
+              "renewed": 0
+            },
+            "Check": {
+              "revised": 10,
+              "added": 10,
+              "renewed": 77
+            },
+            "Observed": {
+              "revised": 86,
+              "added": 60,
+              "renewed": 0
+            }
+          }
+        },
+        "5": {
+          "actions": [
+            240,
+            270
+          ],
+          "before": {
+            "Why": {
+              "composed": 31,
+              "inherited": 31,
+              "whites": 0,
+              "orange": 31,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 929,
+              "pixelLead": 0,
+              "signed": 31
+            },
+            "Check": {
+              "composed": 28,
+              "inherited": 31,
+              "whites": 28,
+              "orange": 3,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 874,
+              "pixelLead": 0,
+              "signed": 28
+            },
+            "Observed": {
+              "composed": 31,
+              "inherited": 31,
+              "whites": 0,
+              "orange": 31,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 174,
+              "pixelLead": 20,
+              "signed": 31
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 31,
+              "inherited": 31,
+              "whites": 2,
+              "orange": 29,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 1014,
+              "pixelLead": 0,
+              "signed": 31
+            },
+            "Check": {
+              "composed": 31,
+              "inherited": 31,
+              "whites": 30,
+              "orange": 1,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 967,
+              "pixelLead": 0,
+              "signed": 31
+            },
+            "Observed": {
+              "composed": 31,
+              "inherited": 31,
+              "whites": 4,
+              "orange": 27,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 676,
+              "pixelLead": 0,
+              "signed": 31
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 31,
+              "added": 2,
+              "renewed": 0
+            },
+            "Check": {
+              "revised": 3,
+              "added": 2,
+              "renewed": 28
+            },
+            "Observed": {
+              "revised": 30,
+              "added": 4,
+              "renewed": 0
+            }
+          }
+        },
+        "6": {
+          "actions": [
+            271,
+            296
+          ],
+          "before": {
+            "Why": {
+              "composed": 26,
+              "inherited": 26,
+              "whites": 0,
+              "orange": 26,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 750,
+              "pixelLead": 0,
+              "signed": 26
+            },
+            "Check": {
+              "composed": 19,
+              "inherited": 26,
+              "whites": 19,
+              "orange": 7,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 581,
+              "pixelLead": 0,
+              "signed": 19
+            },
+            "Observed": {
+              "composed": 26,
+              "inherited": 26,
+              "whites": 0,
+              "orange": 26,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 119,
+              "pixelLead": 20,
+              "signed": 26
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 26,
+              "inherited": 26,
+              "whites": 6,
+              "orange": 20,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 815,
+              "pixelLead": 0,
+              "signed": 26
+            },
+            "Check": {
+              "composed": 26,
+              "inherited": 26,
+              "whites": 23,
+              "orange": 3,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 794,
+              "pixelLead": 0,
+              "signed": 26
+            },
+            "Observed": {
+              "composed": 26,
+              "inherited": 26,
+              "whites": 7,
+              "orange": 19,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 0,
+              "words": 553,
+              "pixelLead": 0,
+              "signed": 26
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 26,
+              "added": 6,
+              "renewed": 0
+            },
+            "Check": {
+              "revised": 7,
+              "added": 4,
+              "renewed": 19
+            },
+            "Observed": {
+              "revised": 25,
+              "added": 7,
+              "renewed": 0
+            }
+          }
+        },
+        "7": {
+          "actions": [
+            297,
+            355
+          ],
+          "before": {
+            "Why": {
+              "composed": 59,
+              "inherited": 59,
+              "whites": 10,
+              "orange": 49,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 23,
+              "words": 2725,
+              "pixelLead": 0,
+              "signed": 59
+            },
+            "Check": {
+              "composed": 59,
+              "inherited": 59,
+              "whites": 57,
+              "orange": 2,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 7,
+              "words": 2227,
+              "pixelLead": 0,
+              "signed": 59
+            },
+            "Observed": {
+              "composed": 59,
+              "inherited": 59,
+              "whites": 19,
+              "orange": 40,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 3,
+              "words": 1476,
+              "pixelLead": 9,
+              "signed": 59
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 59,
+              "inherited": 59,
+              "whites": 11,
+              "orange": 48,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 24,
+              "words": 2738,
+              "pixelLead": 0,
+              "signed": 59
+            },
+            "Check": {
+              "composed": 59,
+              "inherited": 59,
+              "whites": 59,
+              "orange": 0,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 7,
+              "words": 2249,
+              "pixelLead": 0,
+              "signed": 59
+            },
+            "Observed": {
+              "composed": 59,
+              "inherited": 59,
+              "whites": 24,
+              "orange": 35,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 3,
+              "words": 1630,
+              "pixelLead": 0,
+              "signed": 59
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 20,
+              "added": 1,
+              "renewed": 0
+            },
+            "Check": {
+              "revised": 2,
+              "added": 2,
+              "renewed": 18
+            },
+            "Observed": {
+              "revised": 33,
+              "added": 5,
+              "renewed": 16
+            }
+          }
+        },
+        "8": {
+          "actions": [
+            356,
+            393
+          ],
+          "before": {
+            "Why": {
+              "composed": 38,
+              "inherited": 38,
+              "whites": 19,
+              "orange": 19,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 15,
+              "words": 1588,
+              "pixelLead": 0,
+              "signed": 38
+            },
+            "Check": {
+              "composed": 38,
+              "inherited": 38,
+              "whites": 37,
+              "orange": 1,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 9,
+              "words": 1442,
+              "pixelLead": 0,
+              "signed": 38
+            },
+            "Observed": {
+              "composed": 38,
+              "inherited": 38,
+              "whites": 20,
+              "orange": 18,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 7,
+              "words": 1112,
+              "pixelLead": 5,
+              "signed": 38
+            }
+          },
+          "after": {
+            "Why": {
+              "composed": 38,
+              "inherited": 38,
+              "whites": 19,
+              "orange": 19,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 15,
+              "words": 1588,
+              "pixelLead": 0,
+              "signed": 38
+            },
+            "Check": {
+              "composed": 38,
+              "inherited": 38,
+              "whites": 37,
+              "orange": 1,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 9,
+              "words": 1442,
+              "pixelLead": 0,
+              "signed": 38
+            },
+            "Observed": {
+              "composed": 38,
+              "inherited": 38,
+              "whites": 21,
+              "orange": 17,
+              "identicalToLegacy": 0,
+              "longerThan45Words": 2,
+              "words": 1087,
+              "pixelLead": 0,
+              "signed": 38
+            }
+          },
+          "byField": {
+            "Why": {
+              "revised": 0,
+              "added": 0,
+              "renewed": 4
+            },
+            "Check": {
+              "revised": 0,
+              "added": 0,
+              "renewed": 6
+            },
+            "Observed": {
+              "revised": 19,
+              "added": 1,
+              "renewed": 12
+            }
+          }
+        }
+      },
+      "pixelLeadsRemaining": [],
+      "decisions": {
+        "19": 117,
+        "renewed": 509,
+        "gate-change": 9,
+        "test-distance": 4,
+        "held-and-fixed": 11,
+        "safe-distance": 2,
+        "direction-measured": 3,
+        "support-test": 1,
+        "support-appeared": 1,
+        "pattern-shift": 4,
+        "access-search": 77,
+        "fixed-pattern": 58,
+        "passage-test": 1,
+        "placement-test": 3,
+        "held-exit": 16,
+        "exit-release": 2,
+        "fixed-outline": 3,
+        "paired-positions": 12,
+        "held-reflection": 4,
+        "unreached-mark": 2,
+        "pending-probe": 2,
+        "joint-projection": 1,
+        "pattern-and-marks": 2,
+        "missing-pattern": 1
+      }
+    }
+  }
+}

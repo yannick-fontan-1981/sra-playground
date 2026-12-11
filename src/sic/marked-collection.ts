@@ -1,3 +1,4 @@
+import { measureMarkedReturn } from './marked-collection-return.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { programWorld } from '../logos-engine/v6-program-composition-access.ts';
@@ -12,7 +13,7 @@ import { chooseObservedProgram, chooseRespondentProgram, learnObservedProgram, l
   type ProgramChoice, type ProgramEdit, type ProgramWitness, type RetainedProgram } from './observed-program-continuation.ts';
 import type { ProgramBody, RespondentContext, ScheduledProgramStep } from './respondent-program-planner.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
-import { collectionEditRationale } from './choice-program-rationales.ts';
+import { markedEditChoice, markedProgramChoice } from './choice-marked-collection-step.ts';
 
 export const markedCollectionId = 'sic_marked_collection';
 export const markedCollectionStrategies = {
@@ -300,7 +301,7 @@ async function programProposal(observation: NativeObservation, rows: NativeRows,
   return { status: 'proposed', kind: markedCollectionId, actions, strategy: choice.kind, expected: null, needId: need.id, followUp: choice,
     steps: [{ action: choice.action, expected_after: choice.respondents ?? choice.respondentProbe?.origin ?? null,
       resolutionExplanation: { why: choice.region ? editReason(choice, witness) : executeReason(choice), expected: programEffect(choice, false), evidence,
-        choice: choiceRationale,
+        choice: markedProgramChoice(choice, choiceRationale),
         ...(alternatives.length ? { alternatives } : {}) },
       ...(pointBinding ? { point_binding: pointBinding } : {}) }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -378,10 +379,11 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
         steps: [{ action: command, expected_after: null, ...(pointBinding ? { point_binding: pointBinding } : {}),
           resolutionExplanation: { why, expected: expected ? `Check that the edited sequence contains ${layerCount(expected.length)} in the predicted colors.`
             : 'Watch whether the edited elements act in sequence and whether the game confirms progress.', evidence,
-            choice: collectionEditRationale({ strategy, layers: scene.members.map(part => part.color),
+            choice: markedEditChoice({ strategy, layers: scene.members.map(part => part.color),
               markedMember: member?.color, markedContribution: contribution?.color,
               markedMembers: scene.marked_members.length, markedControls: scene.marked_controls.length,
-              command: command.action_ref, runControls: nonPoint.length, confirmedEdit: local.edit ?? undefined }, evidence) } }],
+              command: command.action_ref, runControls: nonPoint.length, confirmedEdit: local.edit ?? undefined }, evidence,
+            command, edited?.bbox, contribution?.bbox, expected) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Find what changing the marked collection does', mode: 'exploration',
           situation: label, agenda: entries, evidence, members: scene.members.map(part => part.bbox), addressedRegion: edited?.bbox ?? null },
@@ -413,6 +415,11 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
     },
     record(before, after, command, first, second, proposal, _index, frames) {
       const local = state.epoch === before.level_epoch ? state : empty(before.level_epoch);
+      const measured = (proofIndex?: number) => {
+        if (!proposal.followUp || !local.program) return {};
+        const facts = measureMarkedReturn(proposal.followUp, local.program, before, after, first, second, frames, proofIndex);
+        return facts ? { resolutionObservation: facts } : {};
+      };
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
         if (proposal.strategy === 'run_edited_collection') {
           for (const sample of local.samples ?? []) {
@@ -434,7 +441,7 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
             if (returned) return { events: [], resolutionCompletion: returned.proof, reviewEvidence: returned.observed };
           } else if (choice) {
             const proof = programReturns(first, frames, local.program, choice);
-            if (proof) return { events: [], resolutionCompletion: proof,
+            if (proof) return { events: [], ...measured(proof.frameIndex), resolutionCompletion: proof,
               reviewEvidence: programEffect(choice, true, proof.frameIndex == null ? undefined : frames[proof.frameIndex], local.program, first) };
           }
         }
@@ -455,7 +462,7 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
             { label: 'Clicked control', box: choice.region },
             ...(choice.actor ? [{ label: 'Controlled stack on the editing square', box: choice.actor }] : [])];
           const proof = observedTrackedRegions(frames, second, focus);
-          return { events: [], ...(proof ? { resolutionAnimation: proof } : {}) };
+          return { events: [], ...measured(), ...(proof ? { resolutionAnimation: proof } : {}) };
         }
         if (respondents && choice.respondentProbe && choice.actor) {
           const { origin, next } = choice.respondentProbe;
@@ -469,9 +476,9 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
         }
         if (matched && choice.respondents?.length) {
           const proof = programReturns(first, frames ?? [], local.program, choice);
-          if (proof) return { events: [], resolutionAnimation: proof };
+          if (proof) return { events: [], ...measured(), resolutionAnimation: proof };
         }
-        return { events: [] };
+        return { events: [], ...(matched ? measured() : {}) };
       }
       const confirmed = proposal.expected !== null && matchesCollectionEdit(second, proposal.expected);
       const samples = confirmed && (local.samples?.length ?? 0) < 2 ? [

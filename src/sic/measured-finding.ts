@@ -4,6 +4,9 @@ import { linkedFinish } from './linked-finish.ts';
 import { symbolRowFinding } from './symbol-row-return.ts';
 import { measureLineReturn, composeLineReturn } from './repeated-line-return.ts';
 import type { RepeatedLinearChoiceFacts } from './choice-repeated-linear-rationale.ts';
+import { observedLinkedSupport } from './linked-support-return.ts';
+import { observedCarrierReturn } from './carrier-return.ts';
+import { coupledProbeReturn } from './coupled-probe-return.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { NativeResolution } from './native-resolution.ts';
 import type { DirectionalReturn } from './directional-return.ts';
@@ -77,9 +80,9 @@ function inRange(data: RecordValue, receipt: DirectionalReturn, won: boolean, bo
 export function measuredFinding(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean, boards?: Boards): Clause | undefined {
   const check = receipt.nativeCheck, facts = check?.observationFacts;
   const choice = plan?.resolutionEvidence?.choice;
-  if (!plan || !choice || !check || !facts || !receipt.sessionId || receipt.restart || receipt.gameOver
+  if (!plan || !choice || !check || !receipt.sessionId || receipt.restart || receipt.gameOver
     || plan.family !== check.family || (receipt.decision && receipt.decision.family !== check.family)
-    || (facts.family !== undefined && facts.family !== check.family)) return;
+    || (facts?.family !== undefined && facts.family !== check.family)) return;
   const { capturedAt } = choice;
   const before = capturedAt?.observationRef, after = check.observationRef;
   if (!before || !after || capturedAt.sequence !== receipt.sequence - 1 || capturedAt.level !== receipt.fromLevel
@@ -91,6 +94,21 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
   if (!previous || !next || Number(previous[1]) + 1 !== Number(next[1])
     || (check.boardFingerprint && check.boardFingerprint !== next[2])) return;
   try {
+    if (!won && boards && check.family === 'sic_verify_coupled_route') {
+      const probe = coupledProbeReturn(choice, receipt, boards);
+      if (probe && isReasoningClause(probe)) return probe;
+    }
+    if (check.family === 'sic_link_openings') {
+      const observed = observedLinkedSupport(choice, receipt, won, boards);
+      if (observed && isReasoningClause(observed)) return observed;
+    }
+    // Carriers record their geometry with the choice and the visible
+    // result in the two boards, without a separate observationFacts packet.
+    if (check.family === 'sic_transport_and_reduce_visible_population') {
+      const result = observedCarrierReturn(choice, receipt, won, boards);
+      return result && isReasoningClause(result) ? result : undefined;
+    }
+    if (!facts) return;
     if (check.family === 'sic_defend_or_complete_observed_line' && facts.schema==='sic.drop-turn.v1')
       return observedDrop(facts,choice,after,won);
     if (!won && check.family === 'sic_protect_gravity_route' && facts.schema === 'sic.aligned-fall.v1')

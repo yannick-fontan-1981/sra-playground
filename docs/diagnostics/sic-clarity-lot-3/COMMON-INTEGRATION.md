@@ -196,6 +196,90 @@ Les lectures sont liées à [26a616e9](series-04b-verification.json) et [804e4ed
 
 Le [rapport du prototype](ss01-source-review.json) donne le blob de départ du producteur partagé et l’empreinte du patch. L’application à blanc, TypeScript et 83 tests ont réussi dans un arbre isolé. Pour le rapprochement des lots, vérifier `git apply --check docs/diagnostics/sic-clarity-lot-3/ss01-prepared-physical-step.patch` sur la base commune. Seul un rejeu de la source intégrée permettra de juger ses nouvelles formulations. La série 05 a utilisé le producteur partagé inchangé.
 
+## Retours à préserver après 05d et 06c
+
+- [SMLP A42–43](smlp-native-review-7bd42b.json). Le passage en (35,49) s’ouvre et celui en (41,31) se ferme. Le même clic inverse les deux. Avant le clic, les deux effets constituent une prévision. Lors de la décision suivante, la référence du retour doit justifier les deux. Contrôler un retour où seule la première porte a changé.
+- [SS05 A139](ss05-native-review-8618ee.json). La différence de 81 pixels ne décrit ni le contact ni la disparition. Tester deux motifs qui se touchent puis restent distincts.
+- [STCK A9–10 et A50–52](stck-native-review-7aa72b.json). Avant la transition de plateau, contrôler les emplacements du porteur et de la voisine dans la même image. Le [contrôle des images](verify-stck-frames.mjs) distingue le compte initial de A41, la superposition des motifs, les 17 couches détectables avant A50 et les 16 au retour.
+
+## Série 07 · source e88dfd2b
+
+Les propositions de la [série 07](series-07-verification.json) ne modifient pas les admissions. Voici les points à reprendre sur la base commune.
+
+- **SYME et DNOI.** Le [prototype isolé](syme-field-repair.patch) distingue le premier choix d’une série et les preuves de couleur disponibles pour chaque clic. Vérifier sur [SYME A26, A31 et A71](syme-native-review-e88dfd.json) qu’une couleur établie pour la première étape ne soit pas attribuée aux autres. Conserver en A27 la source restée intacte et distinguer, en A78, la correspondance des trois sources et l’effet encore inconnu sur le vert. Appliquer le patch sur une branche d’essai commune, rejouer les deux jeux depuis L1 et contrôler les préfixes avant d’envisager une admission.
+- **TN36 A50 et A98.** Les deux formulations confondent le changement de contour bleu autour du bouton et le mouvement de la pièce. À A98, distinguer la colonne 36 du témoin du niveau précédent de la colonne 16 du geste courant. Vérifier les deux boutons, le contour et la pièce séparément. Pour [A138](tn36-native-review-e88dfd.json), mesurer l’arrivée à l’image 7 avant de citer le score.
+- **WEAV.** [Les images des trois fins de colonne et du niveau 3](weav-centers-e88dfd.json.gz) montrent que les neuf centres peuvent correspondre tant que le jeu reste ouvert. A16, A19, A23 et A75 l’illustrent. A27 et A79 confirment aussi le gain de niveau. À A199, distinguer l’arrivée de la colonne, la teinte du centre, les seize correspondances simultanées et le score officiel.
+
+## WEAV · série 08 après la PR #319
+
+Au contrôle de main `8ba33093`, le composeur du choix `choice-crossing-step.ts` du lot est absent. Pour le rapprochement, conserver les changements de main sur les autres producteurs et réintégrer le choix de la ligne avec sa preuve de sélection de `46096e1e`. Dans le registre des constats physiques de main, brancher le lecteur et le composeur de `sic.crossing-return.v1` sur les familles concernées en conservant les deux références et la vérification de l’image terminale. Ne pas remplacer le fichier partagé de main par celui du lot. Vérifier dans le viewer les paires A16–17, A19–20, A23–24, A75–76 et les fins A27, A79 et A199. Le clic peut recouvrir une couleur qui était conforme juste avant.
+
+## TN36 · préparations et bordures
+
+Les trois producteurs partagés de sélection ont les mêmes blobs sur main `8ba33093` et le lot avant 09. La mesure des contours demande deux anneaux disjoints entourant chacun un symbole. Le retour vérifie séparément leur permutation de couleurs et les deux intérieurs. Une pièce pleine ne suffit pas. La démonstration peut faire bouger un autre sujet. Conserver ce cas lors de la reprise SS01. Pour les programmes, reporter le producteur de 07 avec les ajouts de 09. Raccorder les mesures `sic.program-return.v1` sans écraser le routage des observations de main. Les commandes et leurs critères de sélection restent inchangés.
+
+## SYME et DNOI · écart de la PR #319
+
+Le producteur de départ est identique (blob `10c4cfbd`). Le composeur spatial de main tient déjà compte des coordonnées humaines de DNOI. La variante du lot conserve ces repères, les preuves propres à chaque couleur et les contrôles de la zone extérieure. À la reprise, conserver les autres travaux du composeur de main et contrôler dans le viewer les coordonnées affichées à partir de 1. Ainsi, les points bruts (16,30) et (44,26) de SYME A27 se lisent (17,31) et (45,27). DNOI reste un témoin extérieur aux 21 jeux et aux sommes éditoriales.
+
+## Retours et cibles · préparation 11
+
+Le producteur des essais préparés reçoit les corrections du contour (09) et de la marche de deux pièces (11). Conserver les deux témoins. L’ancienne erreur de test du contact final est reproductible sur le texte de main et sur le lot avant 11. L’assertion actualisée vérifie le dernier pas projeté et l’absence de confirmation physique du contact. Le texte en production n’a pas changé.
+
+Pour POLA, autoriser les sens de rotation dans le type de l’adverbe de manière. Le lecteur de retour refuse le passage de plusieurs pièces sur la même cible, l’occupation interrompue et la validation sans image probante. Dans STCK, le retrait de la dernière couche et le retour de la pile contrôlée peuvent relever de deux images distinctes. Porter les mesures des deux familles dans le routage des observations de main, en conservant les preuves du choix initial et des retours de la commande courante.
+
+## 10 décembre · Sources 09 et 10
+
+Les deux formes de continuité ont des implications différentes pour le texte. Sur TN36 A124 et A132 la pièce reste sur le relais, le programme reste disponible et le trajet suivant commence à cet endroit. Sur SYME A27, A31, A71 et sur dix continuations de DNOI, les preuves qui justifiaient le plan sont figées à sa création. Le joueur vient de voir un retour intermédiaire de plus. Dater le décompte avant le premier geste du plan, conserver l’identité du clic de chaque preuve et différencier une prévision d’un changement vérifié. Le témoin couvre 59 gestes, sans décision d’admission pour l’autre lot. Voir les [mesures physiques](verify-repairs-10.py) et [les 16 Why retenus en orange](series-10-SYME-review.json).
+
+Les deux contrôles de sélection de TN36 montrent les deux symboles immobiles et les contours inversés. Une projection commune de déplacement ne doit pas identifier le composant mobile d’après la seule couleur du contour. Les essais A50 et A98 gardent leur Why en orange. Les preuves de contrôle et de retour sont séparées dans [la revue TN36](series-09-TN36-review.json).
+
+## Série 12 · Clics, teintes et preuves physiques
+
+Les noms de teintes claires sont précisés uniquement si le terme demande de distinguer la nuance visible. La palette numérique, les rôles et les noms des clauses antérieures restent intacts. Une animation passagère interdit le résumé de clic sans effet visible. Pour un contact, attester séparément la position des deux motifs puis les images de disparition. Pour les combinaisons, compter les centres visibles et la surface dans le cadre de réception séparément. La présence de couleurs autour d’un récepteur ne permet pas de localiser les pièces superposées. Contrôler ces cas sur les producteurs des autres lots avant toute reprise commune.
+
+## Série 11 · Mesures qui ne sont pas interchangeables
+
+Les observations doivent distinguer les pixels hors silhouettes et les pixels hors cases (SS01 A444), une occupation fugitive et un maintien sur plusieurs images (POLA A38 et A40), les couches encore visibles et les couches réellement retirées (STCK A50). Les preuves de chaque retour sont indexées dans [le manifeste 11](series-11-manifest.json). Le passage au départ après A279 est une récupération comptabilisée. Aucun de ces constats ne doit apparaître dans le choix antérieur.
+
+## Série 13 · Portée temporelle et consigne mesurée
+
+Le complément temporel du composeur borne les essais cités par une continuation à ceux connus avant le plan. La clause conserve le même jeu de preuves indépendantes et l’identité de la couleur. Le nouveau repère de commutateur est numéroté à partir de 1 depuis le haut de la colonne contrôlée. Son numéro et son activation voulue viennent du même mot mesuré que le trajet. La grammaire de l’état inactif exige de confronter les deux images pour affirmer un changement. Le témoin DNOI reste exclu des propositions du lot.
+
+## Revues 12 et 13
+
+Le repère temporel résout les 16 réserves de la première revue de SYME. Refaire le contrôle des 392 images avec le script de réparation et l’argument 13. Les comptes sont bornés au début du plan dans les 32 continuations des deux jeux. Les seules preuves indépendantes demeurent celles dont le retour est déjà établi au moment du choix. Pour les essais de clic, la même exigence d’explication locale ou distante vaut pour toutes les teintes. La revue [SMLP 12](series-12-SMLP-review.json) maintient en orange 18 Why de plus pour ce motif. Les revues demeurent des propositions sans effet sur le registre global.
+
+## Série 14 · Projections et retours
+
+Un état prédit sur le plateau stabilisé laisse ouverte l’occupation intermédiaire. Le choix peut citer un franchissement prévu à partir de deux positions sur le même axe. L’Observed ne peut lui attribuer une durée qu’après lecture des images. Un saut de deux cases invalide l’hypothèse de vacance continue. Préserver le témoin négatif de POLA A23. Pour les clics de comparaison, indiquer ce qui peut répondre sous le clic et ce qui peut changer ailleurs, indépendamment du départage par la taille ou l’ordre de test.
+
+## Série 15 · Effet immédiat d’une combinaison
+
+Un choix de rapprochement n’établit pas que la fusion sera terminée au prochain clic. Les contrôles de préparation, de fusion, de conservation des motifs et d’entrée dans une boîte de réception restent distincts. Le motif rose supplémentaire d’A97 est recherché sur toutes les images par son empreinte et sa position, indépendamment du contrôle des deux motifs sélectionnés.
+
+## 14 · Limites de la comparaison par champ
+
+Les réglages de SMLP perdent le nombre de pauses même quand le motif du clic précédent est devenu plus clair. Le lecteur ne devrait pas avoir à recomposer ce nombre en remontant la chronologie. Pour les objets qui changent de place, le repère qui reste occupé peut avoir changé d’occupant, comme en POLA A38. Préciser la provenance de la nouvelle pièce si l’identité est confirmée. Une mention du retour doit être datée à la première image qui la prouve.
+
+Les nombres d’actions relues et de moments décisifs doivent rester séparés. Le [recalcul](decisive-coverage.json) traite les premières variantes, bornes des niveaux, reprises et contradictions sur le rejeu entier. Il ne donne aucun droit d’admission.
+
+## 15 · L’état initial détermine le verbe
+
+Le [rejeu SU15](series-15-SU15-review.json) montre un carré déjà entièrement à l’intérieur de sa zone avant A107. Une attente d’entrée demande de vérifier l’état de départ. Une couverture partielle demande de préciser quelle partie reste dehors. Si deux objets de même couleur peuvent se déplacer, une référence au seul mobile ne permet pas de les distinguer. Le repère doit venir de l’objet choisi avant le geste.
+
+## 16 · Attentes avant le mouvement et pluriel anglais
+
+Le contrôle d’un déplacement vers une position de contact exige une preuve de contact déjà disponible. La destination du marcheur, celle de l’objet poussé et la case de la pièce qui reste immobile sont des repères distincts. Une sélection échange la marque et laisse les deux pièces en place. Le transport par la commande de transfert laisse l’acteur sur place.
+
+Le raccord de `choice-prepared-rationale.ts` est limité à deux appels de `preparedContactCheck` et un import. Il demande un précédent dans les preuves et écarte les expériences `test_contact`. Les deux états archivés de SC25 A152 restent hors du cas. La non-régression de CASC A67–68 repose sur le contrat de `shortest_contact` et un contre-exemple synthétique. Rapprocher ces appels avec les lots 4 et 5 et relire les reçus courants de CASC avant admission commune. Conserver les raccords existants de chaque branche.
+
+Pour le transport de SS05, l’identité des pièces vient de leur trajet. Deux pièces peuvent avancer en chaîne et n’occuper qu’une seule nouvelle case au total. Pour les instructions de TN36, compter les commutateurs depuis le haut de la colonne. La démonstration doit préserver la pièce principale. Ajouter au dictionnaire commun le pluriel irrégulier `switches` pour `switch`, notamment pour TN36 A128 et A129. Cette correction ne qualifie pas le motif du choix. Les ajouts propres à la grammaire des autres lots restent à conserver.
+
+### Résultats du gel a6e4699b
+
+Le [rapprochement 16](review-progress.json) confirme la stabilité des champs Observed et des parcours. Le pluriel anglais de TN36 a été corrigé sur deux Why qui restent incomplets. Sur SS01, conserver les réserves de A376 et des 23 marches ambiguës, dont A435–437. Les A438–440 situent indépendamment l’objet, la pièce qui le pousse et la pièce qui reste en arrière. Les 975 décisions et le reset sont distincts. Le run 48617406350 ne couvre pas les scénarios de CASC et de SC25 des autres lots. Sur les versions déjà intégrées, rapprocher le lexique et les deux points d’appel avec les producteurs existants avant le contrôle commun.
+
 ## Série 17 · Contrôles partagés
 
 Le [dossier de comparaison](series-17.md) distingue une mesure de silhouette et le contrôle de la marche. Un écart entre centres peut rester dans la case. Une sélection exige deux marques échangées sans translation. Une poussée exige la forme aux deux destinations et une troisième pièce immobile. La paire de SS05 est suivie à chaque image, même quand un mobile prend la place de l’autre. Le résultat du contact est disponible à A139. Seule la décision suivante dispose de la route de treize commandes.

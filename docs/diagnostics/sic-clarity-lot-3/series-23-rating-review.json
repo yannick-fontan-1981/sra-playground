@@ -1,0 +1,464 @@
+{
+  "AMZE": {
+    "axes": [
+      3.8,
+      4.5,
+      3,
+      4.3
+    ],
+    "before": {
+      "axes": [
+        3.8,
+        4.5,
+        3,
+        4.3,
+        5.0
+      ],
+      "mean": 4.12,
+      "published": 4.1
+    },
+    "action": 29,
+    "plus": "Deux trajets de six et dix sauts sont comparés.",
+    "limite": "Le retour compte des pixels sans nommer la flèche qui reçoit le contour."
+  },
+  "CAVA": {
+    "axes": [
+      3.5,
+      3.9,
+      3.2,
+      3.3
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        3.9,
+        3.2,
+        3.3,
+        5.0
+      ],
+      "mean": 3.78,
+      "published": 3.8
+    },
+    "action": 2,
+    "plus": "La future case éclairée du trajet est située.",
+    "limite": "A72 accumule des hypothèses que le retour en pixels ne départage pas."
+  },
+  "CLRS": {
+    "axes": [
+      3.5,
+      3,
+      3,
+      4
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        3,
+        3,
+        4,
+        5.0
+      ],
+      "mean": 3.7,
+      "published": 3.7
+    },
+    "action": 84,
+    "plus": "Right poursuit le trajet des deux pièces rouges. Le contrôle donne les deux positions successives de la marque de sélection.",
+    "limite": "Le retour candidat annonce la réussite du niveau sans mentionner la correspondance de toutes les couleurs, que précisait l’hérité."
+  },
+  "DAME": {
+    "axes": [
+      3.1,
+      4,
+      3.1,
+      3.4
+    ],
+    "before": {
+      "axes": [
+        3.1,
+        4,
+        3.1,
+        3.4,
+        5.0
+      ],
+      "mean": 3.72,
+      "published": 3.7
+    },
+    "action": 57,
+    "plus": "Le Check distingue la case d’arrivée et la pièce franchie.",
+    "limite": "Le parcours entier conserve des retours peu explicatifs."
+  },
+  "ELAS": {
+    "axes": [
+      3,
+      3.8,
+      2.8,
+      3.2
+    ],
+    "before": {
+      "axes": [
+        3,
+        3.8,
+        2.8,
+        3.2,
+        5.0
+      ],
+      "mean": 3.56,
+      "published": 3.6
+    },
+    "action": 6,
+    "plus": "La couleur attendue sous la pièce déplacée est nommée.",
+    "limite": "Les références changent parfois malgré le bon déplacement et les retours restent génériques."
+  },
+  "KA59": {
+    "axes": [
+      3,
+      3.6,
+      2.9,
+      3.2
+    ],
+    "before": {
+      "axes": [
+        3,
+        3.6,
+        2.9,
+        3.2,
+        4.84375
+      ],
+      "mean": 3.50875,
+      "published": 3.5
+    },
+    "action": 3,
+    "plus": "La sélection est localisée au départ et à l’arrivée, en conservant l’immobilité.",
+    "limite": "Le candidat Check de A1 reste absent, avec 31 moments décisifs complets sur 32. Les mouvements des deux participants restent difficiles à suivre dans les retours."
+  },
+  "LF52": {
+    "axes": [
+      3.2,
+      3.6,
+      2.8,
+      3.1
+    ],
+    "before": {
+      "axes": [
+        3.1,
+        3.5,
+        2.6,
+        2.9,
+        5.0
+      ],
+      "mean": 3.4200000000000004,
+      "published": 3.4
+    },
+    "action": 156,
+    "plus": "Le second contour occupe la case libérée, ce qui contredit la prévision d’immobilité. Le plan suivant anticipe les deux mouvements. A23 montre la sélection et son point d’arrivée possible.",
+    "limite": "Le saut reste à démontrer. La majorité des explications de déplacement n’exposent pas le lien avec le prochain choix de pièce."
+  },
+  "LIFE": {
+    "axes": [
+      3.2,
+      3.7,
+      3,
+      3.1
+    ],
+    "before": {
+      "axes": [
+        3.2,
+        3.7,
+        3,
+        3.1,
+        5.0
+      ],
+      "mean": 3.6,
+      "published": 3.6
+    },
+    "action": 38,
+    "plus": "Le contrôle localise les marques à transférer et le cadre d’arrivée.",
+    "limite": "Les comptages de pixels limitent la lecture de plusieurs effets."
+  },
+  "LKEY": {
+    "axes": [
+      3.3,
+      3.7,
+      2.9,
+      3.2
+    ],
+    "before": {
+      "axes": [
+        3.3,
+        3.7,
+        2.9,
+        3.2,
+        5.0
+      ],
+      "mean": 3.62,
+      "published": 3.6
+    },
+    "action": 38,
+    "plus": "Les hauteurs initiales ordonnées distinguent hauteur et permutation.",
+    "limite": "La description de certains résultats reste à interpréter."
+  },
+  "LP85": {
+    "axes": [
+      3.5,
+      4,
+      3.2,
+      3.4
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        4,
+        3.2,
+        3.4,
+        5.0
+      ],
+      "mean": 3.8200000000000003,
+      "published": 3.8
+    },
+    "action": 185,
+    "plus": "Le candidat explique pourquoi les deux commandes mesurées permettent de viser trois marques en cinq clics, même avec zéro correspondance immédiate.",
+    "limite": "Le retour compte 28 pixels. Il perd le changement du bleu au jaune et les sept emplacements que précisait l’hérité."
+  },
+  "POLA": {
+    "axes": [
+      3.6,
+      4,
+      3.7,
+      4
+    ],
+    "before": {
+      "axes": [
+        3.6,
+        4,
+        3.7,
+        4,
+        5.0
+      ],
+      "mean": 4.0600000000000005,
+      "published": 4.1
+    },
+    "action": 27,
+    "plus": "Le Check oppose les deux sens de rotation au même emplacement.",
+    "limite": "Le texte hérité distingue les cases attendues pour chaque sens. Les 50 pixels du retour candidat ne disent pas que le quart de tour observé est antihoraire."
+  },
+  "PRTL": {
+    "axes": [
+      3.0,
+      3.6,
+      2.6,
+      2.9
+    ],
+    "before": {
+      "axes": [
+        2.7,
+        3.4,
+        2.1,
+        2.8,
+        4.5
+      ],
+      "mean": 3.1,
+      "published": 3.1
+    },
+    "action": 103,
+    "plus": "Les explications suivent la charge, l’appui conservé et le passage attendu. La pose du second objet appelle trois vérifications.",
+    "limite": "Les approches répètent le but et des constats de pixels omettent ce qui a bougé. L’hérité décrit souvent mieux la fin de la traversée."
+  },
+  "SIGN": {
+    "axes": [
+      3.5,
+      3.7,
+      3.4,
+      3.2
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        3.7,
+        3.4,
+        3.2,
+        5.0
+      ],
+      "mean": 3.7600000000000002,
+      "published": 3.8
+    },
+    "action": 116,
+    "plus": "Le curseur et la position initiale de la marque mobile sont séparés.",
+    "limite": "Des retours en pixels et plusieurs enchaînements restent peu lisibles."
+  },
+  "SMLP": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "before": {
+      "axes": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5.0
+      ],
+      "mean": 4.4,
+      "published": 4.4
+    },
+    "action": 59,
+    "plus": "Les huit modèles prévoient une arrivée des cinq pièces au temps 24. Les images 72 et 73 montrent les cinq couleurs à proximité puis leur disparition.",
+    "limite": "Le voisinage du récepteur est visible. L’instant exact du contact simultané reste une prédiction."
+  },
+  "SS01": {
+    "axes": [
+      4.6,
+      4.5,
+      4.6,
+      4.6
+    ],
+    "before": {
+      "axes": [
+        4.4,
+        4.5,
+        4.5,
+        4.5,
+        5.0
+      ],
+      "mean": 4.58,
+      "published": 4.6
+    },
+    "action": 440,
+    "plus": "Le relais distingue la poussée, la case utilisable et le transfert à préparer. Les retours immobiles sont vérifiables sur les deux images.",
+    "limite": "Onze Why dépassent 45 mots. A69 énumère encore les commandes. À A440, le lecteur doit rapprocher le Why du Check pour identifier la case libérée. La paire d’images identiques ne démontre aucun contact."
+  },
+  "SS05": {
+    "axes": [
+      4.6,
+      4.6,
+      4.6,
+      4.6
+    ],
+    "before": {
+      "axes": [
+        4.5,
+        4.6,
+        4.5,
+        4.6,
+        5.0
+      ],
+      "mean": 4.64,
+      "published": 4.6
+    },
+    "action": 360,
+    "plus": "La raison indique quelle marque pourrait ouvrir quel passage. Le contrôle suit chaque déplacement et regroupe les marques maintenues.",
+    "limite": "A383 et A388 gardent des contrôles longs. A384 cite un objectif plus lointain que celui de l’hérité. L’emplacement de chaque marque maintenue ne figure plus dans quatre Check."
+  },
+  "STCK": {
+    "axes": [
+      3.5,
+      4.0,
+      3.2,
+      3.6
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        3.9,
+        3.1,
+        3.6,
+        3.6666666666666665
+      ],
+      "mean": 3.5533333333333332,
+      "published": 3.6
+    },
+    "action": 16,
+    "plus": "Le Check confronte le résultat du programme aux positions et aux couches attendues, en distinguant le contact encore inconnu.",
+    "limite": "Plusieurs retours restent des décomptes de pixels. Le gain de couverture ne rend pas les enchaînements explicites à lui seul."
+  },
+  "SU15": {
+    "axes": [
+      3.2,
+      3.5,
+      2.9,
+      3
+    ],
+    "before": {
+      "axes": [
+        3.2,
+        3.5,
+        2.9,
+        3,
+        5.0
+      ],
+      "mean": 3.5200000000000005,
+      "published": 3.5
+    },
+    "action": 62,
+    "plus": "Les marges du clic prévu et du choix alternatif sont présentées comme des projections.",
+    "limite": "Le Check et les comptages de pixels ne suffisent pas à expliquer certains détours."
+  },
+  "SYME": {
+    "axes": [
+      4.2,
+      4.7,
+      4.3,
+      4.8
+    ],
+    "before": {
+      "axes": [
+        4.2,
+        4.7,
+        4.3,
+        4.8,
+        5.0
+      ],
+      "mean": 4.6,
+      "published": 4.6
+    },
+    "action": 78,
+    "plus": "Trois modèles prédisent le bleu à la place du vert. L’image 2 confirme ce changement et la stabilité du reste du motif.",
+    "limite": "Les trois pixels modifiés hors du motif sont comptés sans en expliquer la fonction."
+  },
+  "TN36": {
+    "axes": [
+      3.6,
+      4.1,
+      3.5,
+      3.9
+    ],
+    "before": {
+      "axes": [
+        3.6,
+        4.1,
+        3.5,
+        3.9,
+        5.0
+      ],
+      "mean": 4.0200000000000005,
+      "published": 4.0
+    },
+    "action": 97,
+    "plus": "La destination immédiate est distinguée du trajet.",
+    "limite": "Certains Check perdent le chemin que précisait l’hérité."
+  },
+  "WEAV": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "before": {
+      "axes": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5.0
+      ],
+      "mean": 4.4,
+      "published": 4.4
+    },
+    "action": 199,
+    "plus": "Une mesure antérieure de Down puis Right justifie le choix du vert de la colonne. Les seize centres coïncident avec la référence dans une même image.",
+    "limite": "Le maintien de la couleur d’une colonne à un autre croisement appuie la prévision sans garantir le même effet partout."
+  }
+}

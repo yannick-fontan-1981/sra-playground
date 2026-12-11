@@ -69,7 +69,7 @@ export function codeProgramRationale(facts: CodeProgramFacts, evidence: readonly
       clauses.push(action('match', { subject: noun('setting', { modifier: facts.projected ? 'projected' : 'visible', plural: true }), object: sequence() }));
     }
     clauses.push(action('predict', { subject: noun('effect', { modifier: 'measured', plural: true }),
-      object: noun('route', { of: destination }) }));
+      object: noun('arrival'), destination: { preposition: 'at', term: destination } }));
     if (facts.routeSelection) clauses.push(action('minimize', { subject: sequence(),
       object: facts.routeSelection.kind === 'fewest_runs_then_edits'
         ? pair(noun('count', { of: noun('run', { modifier: 'remaining', plural: true }) }), noun('count', { of: noun('edit', { plural: true }) }))
@@ -79,6 +79,24 @@ export function codeProgramRationale(facts: CodeProgramFacts, evidence: readonly
       object: pair(noun('size', { of: destination }), pair(noun('orientation', { of: destination }), noun('color', { ink: facts.goalPose.hue }))) }));
     if (facts.hazard) clauses.push(action('avoid', { subject: noun('route', { modifier: 'projected' }),
       object: noun('cell', { modifier: 'blocked', plural: true }), destination: { preposition: 'at', term: count('stage', facts.hazard.steps.length, undefined, 'measured') } }));
+  }
+  // Partial measurements justify a comparison, never a fabricated list of landings.
+  const bound = evidence.length && evidence.every(Boolean) && facts.columns > 0 && facts.program.length === facts.columns;
+  const end = facts.restart ?? facts.target;
+  if (bound && facts.phase === 'measure' && facts.unknown.length) {
+    const expected = relate('when', action('compare', { object: pair(noun('position'), noun('appearance')),
+      destination: { preposition: 'with', term: noun('frame', { modifier: 'earlier' }) } }),
+      action('change', { subject: noun('column', { modifier: 'highlighted' }) }));
+    return choiceRationale(criterion, sentences(...clauses), { ...facts }, evidence, { expected });
+  }
+  if (bound && facts.phase === 'run' && end?.length === 2 && end.every(v => Number.isSafeInteger(v) && v >= 0)
+    && !facts.unknown.length && facts.wanted?.length === facts.columns && facts.wanted.every((word,i) => word === facts.program[i])) {
+    const piece = noun('piece'), location = site(end[0]! + 1, end[1]! + 1);
+    const expected = sentences(action('follow', { object: piece, destination: { preposition: 'during', term: noun('animation') } }),
+      check(relate('and', action('reach', { subject: piece, object: noun('cell', { location }) }),
+        facts.restart ? action('stay', { subject: noun('program'), state: 'unchanged' })
+          : action('advance', { subject: noun('game') }))));
+    return choiceRationale(criterion, sentences(...clauses), { ...facts }, evidence, { expected });
   }
   return choiceRationale(criterion, sentences(...clauses), { ...facts }, evidence);
 }
@@ -261,6 +279,26 @@ export function composedProgramRationale(facts: ComposedProgramFacts, evidence: 
     if (failed) clauses.push(action('find', { subject: noun('search'), object: noun('reduction', { modifier: 'complete' }), negative: true, tense: 'past',
       destination: { preposition: 'for', term: count('option', failed, undefined, 'other') } }));
     if (facts.cost.deadlineReached) clauses.push(action('reach', { subject: noun('search'), object: noun('limit'), tense: 'past' }));
+  }
+  if (!facts.edit && evidence.length && evidence.every(Boolean) && facts.word.length) {
+    const stack = noun('stack', { modifier: 'controlled' });
+    const follow = action('follow', { object: noun('stack', { modifier: 'other', plural: true }),
+      destination: { preposition: 'during', term: noun('animation') } });
+    let expected: Clause | undefined;
+    if (criterion === 'program.run_return_probe') expected = sentences(follow,
+      check(action('return', { subject: stack, destination: { preposition: 'to', term: noun('position', { modifier: 'initial' }) } })));
+    if (criterion === 'program.test_unfamiliar_contact' && facts.contact?.destination.length === 2
+      && facts.contact.destination.every(v => Number.isFinite(v) && v >= 0)) {
+      const neighbor = noun('stack', { modifier: 'neighboring' });
+      const tile = noun('tile', { modifier: 'unmeasured', location: pixel(facts.contact.destination) });
+      expected = sentences(action('follow', { object: neighbor, destination: { preposition: 'during', term: noun('animation') } }),
+        check(action('move', { subject: { kind: 'such', value: 'it' }, destination: { preposition: 'toward', term: tile } })));
+    }
+    if (criterion === 'program.run_supported_respondent_forecast' && facts.remainingLayers?.length
+      && facts.remainingLayers.every(n => Number.isSafeInteger(n) && n >= 0))
+      expected = sentences(follow, check(action('remain', { subject: count('layer', facts.remainingLayers.reduce((a,b) => a+b, 0)),
+        destination: { preposition: 'after', term: noun('run') } })));
+    if (expected) return choiceRationale(criterion, sentences(...clauses), { ...facts }, evidence, { expected });
   }
   return choiceRationale(criterion, sentences(...clauses), { ...facts }, evidence);
 }

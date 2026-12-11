@@ -1,11 +1,16 @@
 import { trackedCheck } from './tracked-configuration.ts';
-import { contactLeg } from './contact-leg.ts';
-import { cursorMarkTest, approachPush, relayFinish } from './choice-prepared-physical-step.ts';
+import { relaySelection } from './relay-selection.ts';
+import { contactProgress } from './contact-progress.ts';
+import { terminalTest, transferContact } from './transfer-contact.ts';
+import { contactPlacement } from './contact-placement.ts';
+import { contactLeg, scoredApproach } from './contact-leg.ts';
+import { cursorMarkTest, accessTrial, approachPush, relayFinish } from './choice-prepared-physical-step.ts';
+import { previewOutline } from './preview-outline.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import { preparedContactCheck } from './choice-contact-step-check.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
-import { action, check, color, compareTerms, count, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, color, compareTerms, count, noun, pair, reference, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 import type { Experiment } from './preparation-experiments.ts';
 import type { ConfigurationMemory } from './configuration-trials.ts';
 const point = (p: readonly number[]) => site(p[0]! / 2 + 1, p[1]! / 2 + 1, 'pixel');
@@ -26,6 +31,24 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   if (preview) {
     const destination = point(preview.indicated), command = commandTerm(preview.command) ?? second;
     if (!command) return;
+    const outline = !offset && rows && evidence.includes(preview.before) && previewOutline(preview, rows);
+    const earlier = commandTerm(preview.witness.command);
+    if (outline && earlier && preview.command === b && evidence.includes(preview.witness.before)
+      && evidence.includes(preview.witness.after)) {
+      const actor = noun('outline', { ink: outline.ink, location: point(preview.from) });
+      const target = noun('button', { location: destination });
+      const test = check(action('move', { subject: actor, destination: { preposition: 'to', term: target } }));
+      return emit('recheck_witnessed_preview', sentences(
+        action('move', { subject: earlier, object: noun('outline'), tense: 'past',
+          destination: { preposition: 'in', term: reference('level', preview.witness.epoch) } }),
+        relate('so', action('mark', { subject: noun('indicator', { modifier: 'matching' }), object: target }),
+          action('test', { object: noun('selection', { of: noun('button', { article: 'this' }) }),
+            instrument: noun('click', { article: 'a' }) }), 'comma')),
+        { preview: { basis: preview.basis, from: preview.from, indicated: preview.indicated, command: preview.command,
+          peers: preview.peers, witness: preview.witness, outline } }, test, evidence,
+        check(relate('while', action('move', { subject: actor, destination: { preposition: 'to', term: target } }),
+          action('stay', { subject: noun('symbol', { plural: true, of: noun('button', { modifier: 'both' }) }), manner: 'in place' }))));
+    }
     return emit('recheck_witnessed_preview', sentences(
       action('predict', { subject: noun('indicator', { modifier: 'matching' }), object: noun('arrival', { article: 'a' }), tense: 'past',
         ...(preview.basis === 'observed_in_previous_level' ? { destination: { preposition: 'in' as const, term: noun('level', { article: 'a', modifier: 'earlier' }) } } : {}) }),
@@ -61,10 +84,23 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     if (relay) return emit('relay_finish', relay.why, { ...facts, scoring: null, relay: relay.proof },
       relay.goal, [...refs, contact.relay!.witness], relay.expected);
     const goal = check(action('reach', { subject: noun('actor'), object: target }));
+    const selection = relaySelection(contact,index,refs);
+    if (selection) return emit(step.passenger ? "prepare_boundary_support" : "test_aligned_transfer", selection.why,
+      { ...facts, relaySelection: selection.proof }, goal, refs, selection.expected);
     const contactCheck = preparedContactCheck(facts, refs);
     const leg = contactLeg(contact, index, rows, contactCheck);
     if (leg) return emit(step.role ? 'prepare_object_displacement' : 'reach_contact_stance',
-      leg.why, { ...facts, leg: leg.proof }, goal, refs, leg.expected);
+      leg.why, { ...facts, leg: leg.proof }, goal,
+      !contact.relay && contact.scoringObservationRef ? [...refs, contact.scoringObservationRef] : refs, leg.expected);
+    const approach = scoredApproach(contact, index, contactCheck);
+    if (approach) return emit(next ? 'reach_contact_stance' : 'reuse_witnessed_access', approach.why,
+      { ...facts, leg: approach.proof }, goal, [...refs, contact.scoringObservationRef!], approach.expected);
+    const placement = contactPlacement(contact, index, refs, contactCheck);
+    if (placement) return emit(step.boundary ? 'prepare_boundary_support' : 'prepare_object_displacement',
+      placement.why, { ...facts, placement: placement.proof }, goal, refs, placement.expected);
+    const progress = contactProgress(contact, index, contactCheck);
+    if (progress && step.role) return emit('prepare_object_displacement', progress.why,
+      { ...facts, progress: progress.proof }, goal, refs, progress.expected);
     const prerequisite = (bound: typeof premise, boundary: boolean) => bound?.connectsRegions || boundary
       ? relate('so', action('divide', { subject: noun('gap'), object: count('region', 2) }),
         action('form', { subject: noun('object', { modifier: 'placed' }), object: noun('foothold'), tense: 'may' }))
@@ -94,9 +130,15 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
             object: count('push', step.passenger.pushes.length, undefined, 'reachable') })] : [])] : []),
         check(action('move', { subject: noun(step.passenger ? 'transfer' : 'contact'), object: noun('object'), destination: { preposition: 'to', term: atCell(step.placed, contact.width) } })),
         ...comparison), facts, goal, refs, contactCheck);
+    const transferStep = transferContact(contact, index);
+    if (transferStep) return emit(step.op === contact.transform ? 'test_aligned_transfer' : 'reuse_witnessed_access',
+      transferStep.why, { ...facts, transfer: transferStep.proof }, goal,
+      contact.relay ? [...refs, contact.relay.witness] : refs, transferStep.expected);
     if (step.op === contact.transform) return emit('test_aligned_transfer',
       relate('so', action('predict', { subject: noun('alignment', { modifier: 'current' }), object: landing }),
         action('require', { subject: noun('transfer'), object: noun('test', { article: 'a' }), purpose: action('verify', { object: noun('arrival') }) })), facts, goal, refs);
+    if (progress) return emit('reach_contact_stance', progress.why,
+      { ...facts, progress: progress.proof }, goal, refs, progress.expected);
     if (next) return emit('reach_contact_stance', sentences(
       next.role && !next.passenger ? action('require', { subject: noun('push', { modifier: 'planned' }), object: noun('actor'),
         destination: { preposition: 'behind', term: noun('object', { modifier: 'movable' }) } })
@@ -132,6 +174,9 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
       decisionEvidence: plan.decisionEvidence ?? [],
       guard, previousReturn: previous };
     const refs = [...evidence, ...(plan.witnessRefs ?? []), ...(plan.decisionEvidence ?? []), ...(guard ? [guard.observation] : []), ...(previous ? [previous.observation] : [])];
+    const trial = accessTrial(mechanism, index);
+    if (trial) return emit(trial.criterion, trial.why, facts, check(action('reach', {
+      subject: noun('piece', { modifier: 'controlled' }), object: point(step.to) })), refs, trial.expected);
     const approach = approachPush(mechanism, index);
     if (approach) return emit('approach_mechanism_test', approach.why, { ...facts, approach: approach.proof },
       approach.goal, refs, approach.expected);
@@ -262,6 +307,8 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     const witness = terminal.witness, control = commandTerm(terminal.op) ?? noun('command');
     const unknown = 'basis' in witness && witness.basis !== 'positioned_preparation';
     const positioned = 'basis' in witness && witness.basis === 'positioned_preparation';
+    const test = !offset && terminal.op === a && terminalTest(terminal, evidence);
+    if (test) return emit('test_terminal_contact', test.why, { terminal }, test.goal, evidence, test.expected);
     return emit(unknown ? 'probe_distinctive_contact' : positioned ? 'recheck_positioned_effect' : 'test_terminal_contact', sentences(
       unknown ? action('have', { subject: noun('mark', { modifier: 'distinctive', location: point(terminal.goal) }), object: noun('effect', { modifier: 'unmeasured' }) })
       : positioned ? action('produce', { subject: control, object: noun('effect', { modifier: 'measured' }), tense: 'past',

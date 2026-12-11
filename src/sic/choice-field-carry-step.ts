@@ -1,3 +1,5 @@
+import { carryPath } from './choice-carry-path.ts';
+import { bridgeChoice, type Passage } from './choice-bridge-carry.ts';
 import type { FieldCarryPlan } from './observed-field-carry.ts';
 import { fieldCarryChoice } from './choice-transport-rationales.ts';
 import { commandTerm } from './choice-input-rationale.ts';
@@ -7,7 +9,38 @@ import { choiceRationale } from './choice-rationale.ts';
 // Planner keys locate the top-left pixels of tiles. Capture the measured grid
 // before converting those positions to the same cells as the board description.
 export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
-  details: Parameters<typeof fieldCarryChoice>[2], exit: string | undefined, pitch: number) {
+  details: Parameters<typeof fieldCarryChoice>[2], exit: string | undefined, pitch: number, gates: readonly Passage[] = []) {
+  const base = basicCarryChoice(plan, index, details, exit, pitch, gates);
+  const choice = carryPath(plan, index, base, pitch, exit) ?? base;
+  const prior = plan.steps[index - 1];
+  if (!prior || !choice.expected || !choice.facts.grid) return choice;
+  // Prior projections become facts only after a successful native check
+  // and a fresh guard at selection time. Retain the kind of change here.
+  const start = plan.steps[index - 2]?.after ?? plan.start;
+  const end = prior.after;
+  const shifted = (a: unknown, b: unknown) => Array.isArray(a) && Array.isArray(b)
+    && a.every(k => typeof k === 'string') && b.every(k => typeof k === 'string')
+    && a.length === b.length && a.some(k => !b.includes(k));
+  const held = Object.keys(plan.marks).filter(k => start.bodies.includes(k) && end.bodies.includes(k));
+  // A stationary pattern can also hold a mark. A count restricted to
+  // bodies would then disagree with the preceding observation. The
+  // comparison still warrants continuing from the measured positions.
+  const patternOnMark = (state: typeof start) => 'hazards' in state && Array.isArray(state.hazards)
+    && state.hazards.some(key => typeof key === 'string' && Object.hasOwn(plan.marks, key));
+  const mirror = plan.memory.mirror;
+  const reflected = mirror && prior.action.action_ref === mirror.action && plan.evidence.includes(mirror.ref);
+  const previousCarry = reflected && start.actor !== end.actor ? 'paired_landing'
+    : 'supports' in start && 'supports' in end && shifted(start.supports, end.supports) ? 'support'
+    : shifted(start.bodies, end.bodies) ? 'positions'
+    : 'hazards' in start && 'hazards' in end && shifted(start.hazards, end.hazards) ? 'positions'
+    : patternOnMark(start) || patternOnMark(end) ? 'positions'
+    : held.length ? 'held'
+    : prior.action.action_ref === plan.steps[index]!.action.action_ref ? 'repeat' : 'landing';
+  return { ...choice, facts: { ...choice.facts, previousCarry, previousHolds: held.length } };
+}
+
+function basicCarryChoice(plan: FieldCarryPlan, index: number,
+  details: Parameters<typeof fieldCarryChoice>[2], exit: string | undefined, pitch: number, gates: readonly Passage[]) {
   const fallback = fieldCarryChoice(plan, index, details, exit);
   const { memory, evidence, composition, bridge, localRoute } = plan;
   const { phase, radius } = memory.profile;
@@ -28,6 +61,10 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
   const pieces = (cells: readonly string[]) => noun('piece', { plural: cells.length > 1 ? true : undefined,
     location: termList(...cells.map(at)) });
   const direction = memory.controls[input.action_ref];
+  if (bridge) {
+    const crossing = bridgeChoice(plan, index, details, fallback, command, grid, gates);
+    if (crossing) return crossing;
+  }
   if (plan.observe) {
     if (direction || index || memory.tried.includes(input.action_ref) || !before.bodies.length
       || before.actor !== after.actor) return fallback;
@@ -39,6 +76,25 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
       check(action('move', { subject: noun('outline', { location: at(before.actor) }) })),
       action('compare', { object: noun('position', { plural: true, of: pieces(before.bodies) }),
         destination: { preposition: 'after', term: command }, instrument: noun('position', { article: 'their', plural: true, modifier: 'current' }) })) });
+  }
+  // This test is only proposed when the unique preview agrees with the
+  // reflected landing. It is still an experiment, not a measured command.
+  if (fallback.criterion === 'carry.test_matching_reflection' && plan.reflectionTrial) {
+    if (index || plan.steps.length !== 1 || direction || memory.mirror || !memory.witness
+      || !evidence.includes(memory.witness) || !exit || after.actor !== plan.target || before.actor === after.actor
+      || before.bodies.length !== after.bodies.length || before.bodies.some((b, i) => after.bodies[i] !== b)
+      || before.bodies.includes(after.actor) || bridge || localRoute || composition) return fallback;
+    const actor = noun('piece', { with: outline });
+    const landing = noun('landing', { modifier: 'projected', location: at(plan.target) });
+    const goal = action('test', { object: noun('reflection'), origin: at(before.actor),
+      destination: { preposition: 'toward', term: noun('exit') } });
+    const why = sentences(action('match', { subject: noun('mark', { modifier: 'visible' }), object: landing }),
+      action('use', { object: command, purpose: goal }));
+    const reach = action('appear', { subject: actor, location: at(after.actor) });
+    const expected = check(before.bodies.length ? relate('while', reach, action('stay', {
+      subject: pieces(before.bodies), manner: 'in place' })) : reach);
+    return choiceRationale(fallback.criterion, why, { ...fallback.facts, grid, witness: memory.witness },
+      evidence, { goal, expected });
   }
   // The expected return depends on this step, not on whether the route
   // already demonstrates access to a linked crossing. Keep its own proof below.
@@ -113,12 +169,58 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
           action('carry', { subject: command, object: such('them'), state: 'together', tense: 'should' }))
         : action('find', { subject: such('SIC'), object: noun('piece', { article: 'no', modifier: 'movable', plural: true }),
             destination: { preposition: 'after', term: noun('action', { modifier: 'earlier', evidenceActionRef: direction.ref }) }, tense: 'past' }),
-        action('find', { subject: such('SIC'), object: noun('route', { article: 'a', of: count('command', localRoute.commands) }),
-          destination: { preposition: 'to', term: noun('exit', { location: at(exit) }) }, tense: 'past' }),
-        action('move', { subject: command, object: actor, destination: { preposition: 'to', term: at(after.actor) }, tense: 'would' }));
+        ...(chain ? [action('reach', { subject: noun('route', { modifier: 'planned' }),
+          object: noun('exit', { location: at(exit) }), destination: { preposition: 'in', term: count('move', localRoute.commands - index) } })]
+          : [action('find', { subject: such('SIC'), object: noun('route', { article: 'a', of: count('command', localRoute.commands) }),
+            destination: { preposition: 'to', term: noun('exit', { location: at(exit) }) }, tense: 'past' }),
+          action('move', { subject: command, object: actor, destination: { preposition: 'to', term: at(after.actor) }, tense: 'would' })]));
       return choiceRationale(fallback.criterion, why,
         { ...fallback.facts, grid, direction, ...(chain ? { radius, witness: memory.witness, chain } : { solo }) },
         evidence, { goal: fallback.goal, expected });
+    }
+    // The solver can stop its local search at a takeoff square. Its path
+    // length excludes the untested command, and may exceed the issued prefix.
+    const approach = localRoute?.purpose === 'reach_reflection' && plan.target !== exit;
+    const direct = localRoute?.purpose === 'reach_exit' && plan.target === exit;
+    if (localRoute && (approach || direct) && !bridge && !composition && !plan.reflectiveRoute
+      && Number.isSafeInteger(localRoute.commands) && localRoute.commands >= plan.steps.length
+      && (plan.steps.at(-1)?.after.actor === plan.target) === (localRoute.commands === plan.steps.length)
+      && !plan.steps.slice(0, -1).some(s => s.after.actor === plan.target)
+      && before.actor !== plan.target && bodies.length <= 1) {
+      const remaining = localRoute.commands - index;
+      const target = approach ? at(plan.target) : noun('exit', { location: at(exit) });
+      const goal = action('reach', { object: target });
+      const held = Object.keys(plan.marks).filter(mark => before.bodies.includes(mark) && after.bodies.includes(mark));
+      const why: Clause[] = [];
+      // Only shorten a repeated direction inside the prefix when it
+      // actually reduces distance. A detour is not progress in a straight line.
+      const [x,y] = point(plan.target);
+      const distance = (cell: string) => Math.abs(point(cell)[0]-x) + Math.abs(point(cell)[1]-y);
+      const closer = direct && index > 0 && index + 1 < plan.steps.length && !held.length
+        && plan.steps[index-1]!.action.action_ref === input.action_ref && distance(after.actor) < distance(before.actor);
+      if (closer) {
+        why.push(action('use', { object: command, purpose: action('approach', {
+          object: target, destination: { preposition: 'through', term: at(after.actor) } }) }));
+      } else if (approach && index > 0) {
+        // The initial choice counts the route. Subsequent steps distinguish
+        // the current landing from the planned reflection point.
+        why.push(action('move', { subject: command, object: outline, tense: 'would',
+          destination: { preposition: 'to', term: at(after.actor) } }));
+      } else {
+        if (remaining > 1) why.push(action('reach', { subject: noun('route', { modifier: 'planned' }),
+          object: target, destination: { preposition: 'in', term: count('move', remaining) } }));
+        if (!direct || !bodies.length || remaining === 1) why.push(action('move', { subject: command, object: actor, tense: 'would',
+          destination: { preposition: 'to', term: remaining === 1 ? target : at(after.actor) } }));
+      }
+      if (approach) why.push(action('test', { subject: such('SIC'), object: noun('reflection', { article: 'a' }),
+        tense: 'can', ...(remaining > 1 ? { origin: at(plan.target) } : {}),
+        destination: { preposition: 'toward', term: noun('exit') } }));
+      if (bodies.length) why.push(action('carry', { subject: !closer && direct && remaining > 1 ? command : outline, tense: 'should',
+        object: pieces([bodies[0]!.from]), destination: { preposition: 'to', term: at(bodies[0]!.to) } }));
+      if (held.length) why.push(action('remain', { subject: noun('mark', { plural: held.length > 1 ? true : undefined,
+        location: termList(...held.map(at)) }), tense: 'should', state: 'occupied' }));
+      return choiceRationale(fallback.criterion, sentences(...why), { ...fallback.facts, grid, direction, remaining, held,
+        ...(bodies.length ? { witness: memory.witness } : {}) }, evidence, { goal, expected });
     }
     return choiceRationale(fallback.criterion, fallback.clause,
       { ...fallback.facts, grid, direction, ...(bodies.length ? { witness: memory.witness } : {}) },
@@ -150,13 +252,38 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
       || now !== (search.commands === index + 1) || now && ![a, b].every(p => after.bodies.includes(p))) return fallback;
     const sites = pair(at(a), at(b));
     const why: Clause[] = [];
-    if (composition.searches?.some(s => s.kind === 'exit' && !s.found)) why.push(
+    // Approaching a contact site can increase the separation between the
+    // two pieces. Distinguish that alignment from closing the gap.
+    const shift = moved.length === 1 ? moved[0] : undefined;
+    const partner = before.bodies.find(k => shift && k !== shift.from && after.bodies.includes(k));
+    const gap = (k: string, other: string) => point(k).reduce((n,v,i) => n + Math.abs(v-point(other)[i]!), 0);
+    const near = (k: string) => Math.min(gap(k,a), gap(k,b));
+    const closer = shift && partner && gap(shift.to, partner) < gap(shift.from, partner);
+    const approach = !now && shift && partner && before.bodies.length === 2
+      && memory.witness && evidence.includes(memory.witness)
+      && point(shift.from).every((v,i) => Math.abs(v - point(before.actor)[i]!) <= radius * pitch)
+      && (closer || near(shift.to) < near(shift.from)) && gap(shift.to, partner) > pitch;
+    if ((!index || !approach) && composition.searches?.some(s => s.kind === 'exit' && !s.found)) why.push(
       action('find', { subject: such('SIC'), tense: 'past', object: noun('route', { article: 'no' }),
         destination: { preposition: 'to', term: noun('exit') } }));
     const goal = action('test', { object: noun('effect', { of: noun('contact') }) });
-    why.push(move, action('bring', { subject: now ? command : noun('route', { modifier: 'planned' }),
-      object: count('piece', 2), tense: now ? 'may' : 'can', destination: { preposition: 'into', term: noun('contact', { article: undefined }) },
-      location: sites }), action('remain', { subject: noun('effect', { of: noun('contact', { article: 'this' }) }), state: 'unknown' }));
+    if (now) {
+      why.push(action('bring', { subject: command, object: count('piece', 2), tense: 'may',
+        destination: { preposition: 'into', term: noun('contact', { article: undefined }) }, location: sites }),
+      action('remain', { subject: noun('effect', { of: noun('contact', { article: 'this' }) }), state: 'unknown' }));
+    } else if (approach && shift) {
+      why.push(action('carry', { subject: command, tense: 'should', object: pieces([shift.from]),
+        destination: { preposition: 'toward', term: closer ? noun('piece', { modifier: 'other' })
+          : noun('site', { modifier: 'planned', plural: true }) } }),
+      action('prepare', { subject: noun('move', { article: 'this' }), object: noun('contact', { article: undefined,
+        location: sites }) }),
+      action('remain', { subject: noun('effect', { of: noun('contact') }), state: 'unknown' }));
+    } else {
+      why.push(action('use', { object: command, purpose: action('reach', { object: at(after.actor) }) }),
+        action('bring', { subject: noun('plan'), object: count('piece', 2), tense: 'can',
+          destination: { preposition: 'into', term: noun('contact', { article: undefined }) }, location: sites }),
+        action('remain', { subject: noun('effect'), state: 'unknown' }));
+    }
     if (held.length) why.push(keep());
     const expected = now ? sentences(check(landing),
       check(action('change', { subject: noun('piece', { plural: true, location: sites }) })),
@@ -187,8 +314,8 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
     const destination = noun('exit', { location: at(exit) });
     const goal = action('reach', { object: destination });
     const remaining = bridge.commands - index;
-    const why = sentences(action('allow', { subject: noun('crossing', { modifier: 'measured' }),
-      object: noun('access', { article: undefined }), destination: { preposition: 'to', term: destination } }),
+    const why = sentences(action('lead', { subject: noun('crossing', { modifier: 'measured' }),
+      destination: { preposition: 'to', term: destination } }),
     action('remain', { subject: count('command', remaining, bridge.commands) }), move, keep());
     const expected = after.actor !== exit ? verifyMove : check(relate('and', action('reach', { subject: outline, object: destination }),
       action('record', { subject: noun('game'), object: such('level completion') })));

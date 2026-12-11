@@ -1,0 +1,580 @@
+{
+  "source": "8bbf37e60bc959c34d9433043b51d4a667c27c72",
+  "run": 48658732686,
+  "job": 149561575067,
+  "artifact": 16462736649,
+  "sha256": "c530cd07c8d03e7793d73c05107d477206f06e7dd4e95e15738339c9be387dd1",
+  "jobSeconds": 503.503,
+  "tests": {
+    "physical": 44,
+    "producer": 130,
+    "series18": 5
+  },
+  "replay": [
+    {
+      "code": "SS01",
+      "startedAt": "2026-12-10T22:20:53.304Z",
+      "finishedAt": "2026-12-10T22:22:53.803Z",
+      "verified": true,
+      "counts": [
+        36,
+        32,
+        42,
+        79,
+        61,
+        116,
+        37,
+        41
+      ],
+      "actions": 444,
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+        "actualTrace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "recoveries": {
+        "reset": 1,
+        "undo": 0
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 36,
+          "scoredMs": 8073,
+          "budget": {
+            "actions": 44,
+            "activeTimeMs": 73000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS01; level=1; commands=36; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 32,
+          "scoredMs": 5208,
+          "budget": {
+            "actions": 39,
+            "activeTimeMs": 65000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS01; level=2; commands=32; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 42,
+          "scoredMs": 8754,
+          "budget": {
+            "actions": 51,
+            "activeTimeMs": 86000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS01; level=3; commands=42; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 79,
+          "scoredMs": 14296,
+          "budget": {
+            "actions": 95,
+            "activeTimeMs": 160000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS01; level=4; commands=79; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 61,
+          "scoredMs": 21334,
+          "budget": {
+            "actions": 75,
+            "activeTimeMs": 126000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS01; level=5; commands=62; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 116,
+          "scoredMs": 33809,
+          "budget": {
+            "actions": 140,
+            "activeTimeMs": 235000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS01; level=6; commands=116; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 7,
+          "actions": 37,
+          "scoredMs": 8650,
+          "budget": {
+            "actions": 45,
+            "activeTimeMs": 75000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS01; level=7; commands=37; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 8,
+          "actions": 41,
+          "scoredMs": 8640,
+          "budget": {
+            "actions": 50,
+            "activeTimeMs": 84000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS01; level=8; commands=41; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        }
+      ]
+    },
+    {
+      "code": "SS05",
+      "startedAt": "2026-12-10T22:22:53.804Z",
+      "finishedAt": "2026-12-10T22:23:47.984Z",
+      "verified": true,
+      "counts": [
+        36,
+        65,
+        51,
+        87,
+        31,
+        26,
+        59,
+        38
+      ],
+      "actions": 393,
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+        "actualTrace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 36,
+          "scoredMs": 5455,
+          "budget": {
+            "actions": 44,
+            "activeTimeMs": 73000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS05; level=1; commands=36; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 65,
+          "scoredMs": 5261,
+          "budget": {
+            "actions": 78,
+            "activeTimeMs": 132000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS05; level=2; commands=65; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 51,
+          "scoredMs": 3867,
+          "budget": {
+            "actions": 62,
+            "activeTimeMs": 104000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS05; level=3; commands=51; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 87,
+          "scoredMs": 7177,
+          "budget": {
+            "actions": 105,
+            "activeTimeMs": 177000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS05; level=4; commands=87; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 31,
+          "scoredMs": 2228,
+          "budget": {
+            "actions": 38,
+            "activeTimeMs": 63000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS05; level=5; commands=31; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 26,
+          "scoredMs": 2011,
+          "budget": {
+            "actions": 32,
+            "activeTimeMs": 53000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS05; level=6; commands=26; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 7,
+          "actions": 59,
+          "scoredMs": 8618,
+          "budget": {
+            "actions": 71,
+            "activeTimeMs": 120000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS05; level=7; commands=59; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        },
+        {
+          "level": 8,
+          "actions": 38,
+          "scoredMs": 6241,
+          "budget": {
+            "actions": 46,
+            "activeTimeMs": 77000,
+            "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS05; level=8; commands=38; no measured time",
+            "timeBasis": "estimated_from_actions"
+          }
+        }
+      ]
+    }
+  ],
+  "registry": "c7be3d43938261c2a710ffb01630730098cff727fb027cb2f16b7f7b06af1a99",
+  "viewer": {
+    "fields": 81,
+    "images": 80,
+    "links": 181,
+    "colors": {
+      "prewritten": 15,
+      "composed_qualified": 66
+    },
+    "errors": [],
+    "verified": true
+  },
+  "samples": [
+    {
+      "game": "SS01",
+      "action": 37,
+      "images": 3,
+      "links": 4,
+      "fields": {
+        "reason": "prewritten",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 41,
+      "images": 3,
+      "links": 10,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 56,
+      "images": 3,
+      "links": 13,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 365,
+      "images": 3,
+      "links": 4,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "prewritten"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 366,
+      "images": 2,
+      "links": 6,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "prewritten"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 367,
+      "images": 3,
+      "links": 4,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 375,
+      "images": 3,
+      "links": 6,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "prewritten"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 376,
+      "images": 3,
+      "links": 5,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 377,
+      "images": 3,
+      "links": 5,
+      "fields": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 386,
+      "images": 3,
+      "links": 7,
+      "fields": {
+        "reason": "prewritten",
+        "expectation": "composed_qualified",
+        "result": "prewritten"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 434,
+      "images": 3,
+      "links": 2,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 438,
+      "images": 3,
+      "links": 4,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 439,
+      "images": 3,
+      "links": 4,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 440,
+      "images": 3,
+      "links": 4,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 19,
+      "images": 3,
+      "links": 5,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "prewritten"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 30,
+      "images": 3,
+      "links": 7,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 31,
+      "images": 3,
+      "links": 7,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 32,
+      "images": 3,
+      "links": 5,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 33,
+      "images": 3,
+      "links": 6,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 35,
+      "images": 3,
+      "links": 8,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "prewritten"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 36,
+      "images": 3,
+      "links": 8,
+      "fields": {
+        "reason": "prewritten",
+        "expectation": "composed_qualified",
+        "result": "prewritten"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 90,
+      "images": 3,
+      "links": 9,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 139,
+      "images": 3,
+      "links": 10,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 140,
+      "images": 3,
+      "links": 8,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 141,
+      "images": 3,
+      "links": 10,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 151,
+      "images": 3,
+      "links": 10,
+      "fields": {
+        "reason": "composed_qualified",
+        "expectation": "composed_qualified",
+        "result": "composed_qualified"
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 152,
+      "images": 3,
+      "links": 10,
+      "fields": {
+        "reason": "prewritten",
+        "expectation": "composed_qualified",
+        "result": "prewritten"
+      }
+    }
+  ]
+}

@@ -206,7 +206,8 @@ for(const [name,x] of Object.entries({'verdicts.json':approvals,'quality-c13.jso
   save(name,x);
   if(!draft)assert.equal(sha(x),sha(read(local(name))),name);
 }
-if(!draft)assert.equal(account.registry,hash(readFileSync('src/sic/exact-field-reviews.json')));
+import { frozenThirteenth } from './import-reviews.mjs';
+if(!draft)assert.deepEqual(registry,frozenThirteenth(read('src/sic/exact-field-reviews.json')));
 save('ratings-c13.json',quality);
 save('field-review-viewer.json',receipt);
 save('field-reviews.json',registry);

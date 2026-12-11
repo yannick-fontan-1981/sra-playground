@@ -1,3 +1,4 @@
+import { measuredFinding } from './measured-finding.ts';
 import type { NativeResolution } from './native-resolution.ts';
 import { readPreparedReturn } from './prepared-return.ts';
 import { trackedResult, type Configuration } from './tracked-configuration.ts';
@@ -209,5 +210,12 @@ export function patternFinding(r: DirectionalReturn, plan: NativeResolution | nu
   }
   const f = choice.facts as unknown as CoupledClarityFacts;
   if (!f.sites || f.input !== 'ACTION'+r.command || !(r.command >= 1 && r.command <= 4)) return;
+  // On the first comparison a separate translation can be mistaken for
+  // motion of the pair. Later comparisons retain their two-member account.
+  if (f.kind === 'probe' && r.translation && f.sites.unit === 'pixel'
+    && Array.isArray(f.samples) && f.samples.length === 0) {
+    const translated = measuredFinding(r, plan, won, boards);
+    if (translated) return translated;
+  }
   return f.kind === 'pressure' ? pressureResult(r,f,boards) : pairedResult(r,f,boards);
 }

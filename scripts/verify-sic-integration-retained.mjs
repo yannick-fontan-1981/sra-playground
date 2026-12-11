@@ -216,6 +216,53 @@ const thirteenth = {
   'src/sic/resolution-language-en.ts': ['0450f84df83e7854907c22f989db9e2f58c1da38ced2862e576310c9c4feb478',
     'e5c75a27b7ea6cc0a583c07987e83130f9f2312f66b423de47bf22c00baf3b78'],
 };
+// Lot 3 and lot 2 branched independently. Pin each complete catalogue before
+// combining their producers. Both must still reconstruct the same original.
+// The pairs below are lot 2 (5b234eae872c) and lot 3 (9bed9402ea6f).
+const parentCatalogues = {
+  'ft09': ['dc2b63c98849fffbe003f0ff283ff167e4079f3b63f411fc3d3d0a9bef894848',
+    '74042546e4c9aa45ea7ed3b56f1a9d3fb021563c99b3285c15a75d91b778499b'],
+  'spor': ['8d7d213f08353e256802346fefeae07393db64757cef12b3ab0cbffbd3ea9497',
+    '9355c64568201790b4e896aeba6dfddda47b627376e6dd66428cb4ec684fd505'],
+  'esct': ['5e94c3f77b928e2f392846f8cb125b9d0d72bb8f0681da8d0ce9fc0b1a1f30e7',
+    '757677a0d7cf2824e987d222f848a857b14ae2e201d63c6f93ae27fef82a1af2'],
+  'recovery': ['d75f2a12fccaf1b4dc0e1f278a7d9e65f632be36c2c392432f689ad6e879db5e',
+    'fc4b41a61bc38462209ac162121b8e2c02d7e44c5daf216f4bdacfe1cde75fcf'],
+};
+const lotThree = {
+  'src/sic/choice-rationale.ts': ['a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db',
+    'b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293'],
+  'src/sic/resolution-summary.ts': ['0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda',
+    '9d5bcf60551a9ffa5635d530dd56b34273201c6e1e8249694ae961f2c8369269'],
+  'src/sic/prepared-return.ts': ['f5b53901b070ab9a1b0afeccd0647e4beafb5ab44b207b2365621e4bc260dda1',
+    'aea7094d65a4161db61135b57bc12aa3bf5e30dbc433d3ad5160f6c1c07e7866'],
+  'src/sic/choice-input-rationale.ts': ['fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca',
+    'cf670c5be2588a3cb0752d6b2be1bde1fd2fce663b8381175151d357bef2f9e7'],
+  'src/sic/public-input-exploration.ts': ['768357ef18c9fbb0822242d87cebca1eaddaffda3211ff6f3b196cf0763c48e6',
+    '202e85aa095ba15024ec94d9bf4f70c21a2ef0fa5dc34a0a0eee7db7967ae1bb'],
+  'src/sic/input-return.ts': ['1068c2a6b93d5a49ae782ebef78d62dc005ab2ccdba3d0543779d35a500442aa',
+    '47b64eb47f70c2ead71b43c57302329138cdff5dedd99efb009ea957f0f07efe'],
+  'src/sic/test-prepared-effects.ts': ['47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d',
+    '56e25cb1208cc2f146351117ebcbaed804a912b79567271f04abd11dcff901f2'],
+  'src/sic/choice-prepared-rationale.ts': ['c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890',
+    '2f6865cedfd1f5c2fbe656b46bd87bbb344d539cb050594b4356c72939124c77'],
+  'src/sic/reasoning-english.ts': ['d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7',
+    '4d221b39a8ef123d0fcce3113e8990287c5c5dbe73b7ef3369c73b4b93767a41'],
+  'src/sic/resolution-reasoning.ts': ['759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f',
+    'aab6563ab7634799735bfabb23debb94a41e9cc1a7124a1c2a81a342b6dc1a60'],
+};
+// Only producers changed on both branches have a join fingerprint.
+const combined = {
+  'src/sic/choice-rationale.ts': '6bbf178e26669b0b0b636a1de4a3adf465713948f4e5c0c341cc210787d01846',
+  'src/sic/resolution-summary.ts': 'ccc94b29080a804c6cdcc537b54f1bf9baf9a10008e6986f0afc464fc1889fc5',
+  'src/sic/choice-input-rationale.ts': '6eacbacf98de19a11a256fd223ca7983d6a19cd676d15de7e48bd15a791f0aa0',
+  'src/sic/public-input-exploration.ts': 'a0619bf93bcfccb944f9212967ed5aafb1db69dd2da1956f227735b23fc7c26e',
+  'src/sic/test-prepared-effects.ts': '56e25cb1208cc2f146351117ebcbaed804a912b79567271f04abd11dcff901f2',
+  'src/sic/choice-prepared-rationale.ts': '4a3675af611a670853c8ac9dd7bb7a23d0672f433de0a14d5587a148b8d4b303',
+  'src/sic/reasoning-english.ts': '22118e660e841f0965faa42653fad77457165ccef9cdfd39483907e5f2385a6a',
+  'src/sic/resolution-reasoning.ts': '81ab15756812e8dc8ac07a7771727b0d0ad6d729e0eef6752bf6b1aacb84a72f',
+};
+const checkedLotThree = new Set(), checkedCombined = new Set();
 const checkedThirteenth = new Set();
 const checkedTwelfth = new Set();
 const checkedEleventh = new Set();
@@ -226,7 +273,7 @@ const checkedFourth = new Set();
 const refresh = process.argv.includes('--refresh'), updates = new Map();
 for (const [key, original] of Object.entries(originals)) {
   const name = directory + 'review-' + key + '.json', raw = bytes(name).toString();
-  let previous = raw, current = raw;
+  let previous = raw, current = raw, parentTwo = raw, parentThree = raw;
   for (const source of JSON.parse(raw).sourceFingerprints) {
     const pair = replacements[source.path], update = fourth[source.path];
     const actual = digest(bytes(source.path));
@@ -234,9 +281,10 @@ for (const [key, original] of Object.entries(originals)) {
     const latest = seventh[source.path];
     const prior = update?.[1] ?? pair?.[1];
     if (latest && prior) assert.equal(latest[0], prior, source.path + ' pre-C7 producer');
-    const initial = pair?.[0] ?? update?.[0] ?? latest?.[0] ?? eighth[source.path]?.[0] ?? source.sha256;
+    const branch = lotThree[source.path];
+    const initial = pair?.[0] ?? update?.[0] ?? latest?.[0] ?? eighth[source.path]?.[0] ?? branch?.[0] ?? source.sha256;
     const currentPair = eighth[source.path];
-    const preEighth = latest?.[1] ?? prior ?? currentPair?.[0] ?? source.sha256;
+    const preEighth = latest?.[1] ?? prior ?? currentPair?.[0] ?? initial;
     if (currentPair) {
       assert.equal(currentPair[0], preEighth, source.path + ' pre-C8 producer');
       checkedEighth.add(source.path);
@@ -261,17 +309,34 @@ for (const [key, original] of Object.entries(originals)) {
       assert.equal(reading[0], preThirteenth, source.path + ' pre-C13 producer');
       checkedThirteenth.add(source.path);
     }
-    const expected = reading?.[1] ?? preThirteenth;
+    const onTwo = reading?.[1] ?? preThirteenth, onThree = branch?.[1] ?? initial;
+    let expected = onTwo;
+    if (branch) {
+      assert.equal(branch[0], initial, source.path + ' common producer');
+      checkedLotThree.add(source.path);
+      expected = onThree;
+      if (onTwo !== initial) {
+        expected = combined[source.path];
+        assert.ok(expected, source.path + ' combined producer required');
+        checkedCombined.add(source.path);
+      }
+    }
+    const recorded = refresh ? initial : expected;
+    parentTwo = parentTwo.replace(recorded, onTwo);
+    parentThree = parentThree.replace(recorded, onThree);
     if (latest) checkedSeventh.add(source.path);
     assert.equal(actual, expected, source.path + ' current producer');
-    assert.equal(source.sha256, refresh ? initial : expected, name + ' source fingerprint');
+    assert.equal(source.sha256, recorded, name + ' source fingerprint');
     if (update) checkedFourth.add(source.path);
     previous = previous.replace(expected, initial);
     current = current.replace(initial, expected);
   }
   assert.equal(digest(previous), original, name + ' historical catalogue');
+  assert.deepEqual([digest(parentTwo), digest(parentThree)], parentCatalogues[key], name + ' both parent catalogues');
   updates.set(name, current);
 }
+assert.equal(checkedLotThree.size, Object.keys(lotThree).length, 'Every lot 3 source must be accounted for');
+assert.equal(checkedCombined.size, Object.keys(combined).length, 'Every combined source must be accounted for');
 assert.equal(checkedThirteenth.size, Object.keys(thirteenth).length, 'Every C13 source must be accounted for');
 assert.equal(checkedTwelfth.size, Object.keys(twelfth).length, 'Every C12 source must be accounted for');
 assert.equal(checkedEleventh.size, Object.keys(eleventh).length, 'Every C11 source must be accounted for');

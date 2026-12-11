@@ -1,0 +1,2399 @@
+{
+  "schema": "sic.lot3.series24-results.v1",
+  "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+  "sourceTreeFingerprint": "61fa8ac6214feb59911a13e4363374c32ba7e7b8490b6b91207f4ad606f2ef82",
+  "runs": [
+    "48805376535",
+    "48805376543"
+  ],
+  "games": [
+    {
+      "game": "AMZE",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 34,
+      "levels": 6,
+      "trace": "cca080cbe2380941325904a54e94477be6ed4de604e461c99d255538276cd159",
+      "resumes": 27,
+      "counts": {
+        "Why": {
+          "before": 34,
+          "white": 34,
+          "orange": 0
+        },
+        "Check": {
+          "before": 6,
+          "white": 6,
+          "orange": 28
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 34
+        }
+      },
+      "white": 40,
+      "orange": 62,
+      "whitePercent": 39.21568627450981,
+      "orangePercent": 60.78431372549019,
+      "before": {
+        "axes": [
+          3.8,
+          4.5,
+          3,
+          4.3,
+          5.0
+        ],
+        "mean": 4.12,
+        "published": 4.1
+      },
+      "axes": [
+        3.8,
+        4.5,
+        3,
+        4.3,
+        5.0
+      ],
+      "mean": 4.12,
+      "published": 4.1,
+      "coverage": {
+        "complete": 12,
+        "total": 12
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 29,
+        "level": 6,
+        "proof": {
+          "file": "AMZE/native.jsonl.audit.jsonl",
+          "byteOffset": 6923838,
+          "bytes": 299036,
+          "summarySha256": "af3516e263df08c01dd8d74d0c5f0a5d0a1807a01ee7a2460caaffc700a8cdfe",
+          "beforeSha256": "af5c6bb954d30de11ffa4383d8969714102baefcc12900ce9a95b5877109d8b8",
+          "afterSha256": "400da5dc769bb4164f9fa55ffed6a16e549fae2cc2d55b5a644bc914f794bc51",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The current arrow points left to this marked landing. Its arrow points right toward row 28, column 44. The visible arrows suggest a route to the exit in 6 jumps, including this jump.",
+          "Check": "Check whether the outline moves to row 28, column 20 and leaves the selected arrow pointing right.",
+          "Observed": "The arrow landed at row 28, column 20 as expected. It now points right, which determines the next landings SIC can test."
+        },
+        "candidate": {
+          "Why": "The current arrow at pixel (28, 28) points toward the highlighted landing at pixel (20, 28) directly to the left of the current arrow. The arrow at pixel (20, 28) points toward the next landing at pixel (44, 28) directly to the right of this arrow. The visible arrows suggest the route of 6 jumps to the exit at pixel (52, 12). The route at pixel (20, 28) requires 6 jumps while the route at pixel (12, 28) requires 10 jumps.",
+          "Check": "Check whether the selection outline appears around the arrow at pixel (20, 28). Check whether the arrow at pixel (20, 28) keeps the rightward heading.",
+          "Observed": "184 pixels changed. The return supported the prediction after Click."
+        }
+      },
+      "plus": "Deux trajets de six et dix sauts sont comparés.",
+      "limitation": "Le retour compte des pixels sans nommer la flèche qui reçoit le contour.",
+      "wording": {
+        "Why": {
+          "present": 34,
+          "over45Words": 28
+        },
+        "Check": {
+          "present": 34,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 34,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "CAVA",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 83,
+      "levels": 6,
+      "trace": "187b30b40a315747fbaa5fd9ea2dc4d346e831d15b5d2a8fa7fa0e3a70be8955",
+      "resumes": 77,
+      "counts": {
+        "Why": {
+          "before": 0,
+          "white": 0,
+          "orange": 83
+        },
+        "Check": {
+          "before": 11,
+          "white": 11,
+          "orange": 72
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 83
+        }
+      },
+      "white": 11,
+      "orange": 238,
+      "whitePercent": 4.417670682730924,
+      "orangePercent": 95.58232931726907,
+      "before": {
+        "axes": [
+          3.5,
+          3.9,
+          3.2,
+          3.3,
+          5.0
+        ],
+        "mean": 3.78,
+        "published": 3.8
+      },
+      "axes": [
+        3.5,
+        3.9,
+        3.2,
+        3.3,
+        5.0
+      ],
+      "mean": 3.78,
+      "published": 3.8,
+      "coverage": {
+        "complete": 27,
+        "total": 27
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 2,
+        "level": 1,
+        "proof": {
+          "file": "CAVA/native.jsonl.audit.jsonl",
+          "byteOffset": 145523,
+          "bytes": 233185,
+          "summarySha256": "085046b0061cb61a8c48580ee8c6e529b76616661f7dca96d8786d0e3e941d51",
+          "beforeSha256": "3d2c7026503124e9716a81a6d7ccf68482ccbb314f6d807ffed59d25e5376e4e",
+          "afterSha256": "b6cb05de881b482f05347201333bbe196008a0d14140e6e41a5883b4ebced941",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The measured jump connects to this square. It keeps a shortest projected route to the exit with 5 jumps left after landing.",
+          "Check": "The piece should appear at (28, 50). Check the next highlights from that position.",
+          "Observed": "The piece landed at (28, 50). The board shows 2 highlighted landings from there."
+        },
+        "candidate": {
+          "Why": "The selected landing minimizes the distance of the exit among 2 reachable landings over 6 jumps.",
+          "Check": "Check whether the piece reaches pixel (29, 51). Check whether a highlight appears at pixel (36, 37).",
+          "Observed": "152 pixels changed. The return supported the prediction after Click."
+        }
+      },
+      "plus": "La future case éclairée du trajet est située.",
+      "limitation": "A72 accumule des hypothèses que le retour en pixels ne départage pas.",
+      "wording": {
+        "Why": {
+          "present": 83,
+          "over45Words": 34
+        },
+        "Check": {
+          "present": 83,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 83,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "CLRS",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 84,
+      "levels": 6,
+      "trace": "4aed1452c9c8ed2fa5d672736b94ccffb12119ad625fb66cfe31d25692ad00ea",
+      "resumes": 83,
+      "counts": {
+        "Why": {
+          "before": 72,
+          "white": 72,
+          "orange": 12
+        },
+        "Check": {
+          "before": 72,
+          "white": 72,
+          "orange": 12
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 84
+        }
+      },
+      "white": 144,
+      "orange": 108,
+      "whitePercent": 57.142857142857146,
+      "orangePercent": 42.857142857142854,
+      "before": {
+        "axes": [
+          3.5,
+          3,
+          3,
+          4,
+          5.0
+        ],
+        "mean": 3.7,
+        "published": 3.7
+      },
+      "axes": [
+        3.5,
+        3,
+        3,
+        4,
+        5.0
+      ],
+      "mean": 3.7,
+      "published": 3.7,
+      "coverage": {
+        "complete": 26,
+        "total": 26
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 84,
+        "level": 6,
+        "proof": {
+          "file": "CLRS/native.jsonl.audit.jsonl",
+          "byteOffset": 25065642,
+          "bytes": 524060,
+          "summarySha256": "6058f50077505f5900b331b4524cf4940b952fc9d8de29a1140071e2f2352324",
+          "beforeSha256": "b45f5a150a68123c377e40b5b0211cc4a539592109f6656175d03ddd2baeba2b",
+          "afterSha256": "285c4c0cbdb98175312fa92a9232f219f55c68d75c86eb740bc6d56cd19f465d",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "Right is the next step of the measured route that places both red pieces over their shared part of the reference.",
+          "Check": "Check whether the layer follows the predicted transform and whether the overlap colors agree with the reference.",
+          "Observed": "The winning animation shows the assembled colors matching the reference in every cell. The game recorded another completed level."
+        },
+        "candidate": {
+          "Why": "Use Right to continue the measured route for the selected red piece. 1 compatible model supports the projected fit. The projected combination of both red pieces matches 29 required pixels on the canvas. The initial plan minimized the cost among the compatible placements and it required 9 commands. The initial cost included 1 selection. 1 transform remains in the current route. The plan uses the final layer to match the combined colors to the reference. The plan preserves 2 fitted layers.",
+          "Check": "Check whether the selected red piece follows the predicted transform. Check whether the selection mark moves from pixel (25, 11) to pixel (30, 11). Check whether the combined colors at the canvas match the reference. Check whether 2 fitted layers stay in place.",
+          "Observed": "SIC completed level 6."
+        }
+      },
+      "plus": "Right poursuit le trajet des deux pièces rouges. Le contrôle donne les deux positions successives de la marque de sélection.",
+      "limitation": "Le retour candidat annonce la réussite du niveau sans mentionner la correspondance de toutes les couleurs, que précisait l’hérité.",
+      "wording": {
+        "Why": {
+          "present": 84,
+          "over45Words": 54
+        },
+        "Check": {
+          "present": 84,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 84,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "DAME",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 65,
+      "levels": 6,
+      "trace": "d256314cd4cc2950e999bc9204ea6e35e5eacca329b6f80e70ed069c3cad3156",
+      "resumes": 48,
+      "counts": {
+        "Why": {
+          "before": 3,
+          "white": 3,
+          "orange": 62
+        },
+        "Check": {
+          "before": 11,
+          "white": 11,
+          "orange": 54
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 65
+        }
+      },
+      "white": 14,
+      "orange": 181,
+      "whitePercent": 7.17948717948718,
+      "orangePercent": 92.82051282051282,
+      "before": {
+        "axes": [
+          3.1,
+          4,
+          3.1,
+          3.4,
+          5.0
+        ],
+        "mean": 3.72,
+        "published": 3.7
+      },
+      "axes": [
+        3.1,
+        4,
+        3.1,
+        3.4,
+        5.0
+      ],
+      "mean": 3.72,
+      "published": 3.7,
+      "coverage": {
+        "complete": 25,
+        "total": 25
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 57,
+        "level": 6,
+        "proof": {
+          "file": "DAME/native.jsonl.audit.jsonl",
+          "byteOffset": 15384727,
+          "bytes": 319054,
+          "summarySha256": "5ea9279c6f3fdc39e7ae02f03e19a4454464da28acd6bc331de005de003cc850",
+          "beforeSha256": "492b973e1bb7dc7d2466bbc4ed62b185c4ca1377108fd3ac0058c0eec4a58f8e",
+          "afterSha256": "1697d5c9d5b2847ba42ce03e8a75d3274233b5115035ca335dfbe9ce28837a6f",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The offered square at board position (28, 30) has a mark paired with the one at board position (42, 44). Test whether this capture can leave the piece at that exit.",
+          "Check": "Check that the piece appears at board position (42, 44) and that a piece crossed during the capture disappears.",
+          "Observed": "The selected piece reached board position (42, 44). The crossed piece at board position (35, 23) disappeared. The capture removed the intermediate piece and the selected piece appeared at the paired exit."
+        },
+        "candidate": {
+          "Why": "The mark at row 3, column 3 matches the mark at row 5, column 5 so check whether the highlighted landing at row 3, column 3 may transfer the piece at row 1, column 5 to row 5, column 5.",
+          "Check": "Check whether the piece at row 1, column 5 reaches row 5, column 5 and the piece at row 2, column 4 disappears.",
+          "Observed": "144 pixels changed. The return supported the prediction after Click."
+        }
+      },
+      "plus": "Le Check distingue la case d’arrivée et la pièce franchie.",
+      "limitation": "Le parcours entier conserve des retours peu explicatifs.",
+      "wording": {
+        "Why": {
+          "present": 65,
+          "over45Words": 61
+        },
+        "Check": {
+          "present": 65,
+          "over45Words": 4
+        },
+        "Observed": {
+          "present": 65,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "ELAS",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 268,
+      "levels": 6,
+      "trace": "60f1961c0557e740671c286ea1fac6f4c1ffb8f48e41cdaa71d9737fd0303782",
+      "resumes": 243,
+      "counts": {
+        "Why": {
+          "before": 1,
+          "white": 1,
+          "orange": 267
+        },
+        "Check": {
+          "before": 17,
+          "white": 17,
+          "orange": 251
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 268
+        }
+      },
+      "white": 18,
+      "orange": 786,
+      "whitePercent": 2.2388059701492535,
+      "orangePercent": 97.76119402985074,
+      "before": {
+        "axes": [
+          3,
+          3.8,
+          2.8,
+          3.2,
+          5.0
+        ],
+        "mean": 3.56,
+        "published": 3.6
+      },
+      "axes": [
+        3,
+        3.8,
+        2.8,
+        3.2,
+        5.0
+      ],
+      "mean": 3.56,
+      "published": 3.6,
+      "coverage": {
+        "complete": 31,
+        "total": 31
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 6,
+        "level": 2,
+        "proof": {
+          "file": "ELAS/native.jsonl.audit.jsonl",
+          "byteOffset": 2780234,
+          "bytes": 389451,
+          "summarySha256": "2138832bbe26949a7b2a24f6928696c96ce442139748de04ea2208a8706301d2",
+          "beforeSha256": "8d3b8ee405555a9ef556bf46b7cc180707a2db7172e1c44420e377e72fbae649",
+          "afterSha256": "2f5fe78682846e503bc22c8024550b077d1ece91110be28d37a758d7f6190ac0",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "At 3×, the small reference fits this area of the larger grid. The current model gives a route of 4 commands. Test whether this direction moves the top piece from row 3, column 3 to row 3, column 4. If the piece arrives, the cell will have the requested color.",
+          "Check": "The piece should appear at row 3, column 4. Check row 3, column 3 to see the piece predicted underneath.",
+          "Observed": "The selected piece moved from row 3, column 3 to row 3, column 4. SIC read a different pattern in the reference after this move. SIC stops this sequence to remeasure the arrangement."
+        },
+        "candidate": {
+          "Why": "The selected piece fits the modeled support at pixel (24, 13) so check whether the unmeasured command may transfer the top piece to pixel (24, 13). The scaled reference fits the measured grid. The search finds 1 complete route over 4 commands.",
+          "Check": "Check whether the yellow piece at row 3, column 3 reaches row 3, column 4. Check whether a blue piece appears at row 3, column 3.",
+          "Observed": "162 pixels changed. The return contradicted the prediction after Right."
+        }
+      },
+      "plus": "La couleur attendue sous la pièce déplacée est nommée.",
+      "limitation": "Les références changent parfois malgré le bon déplacement et les retours restent génériques.",
+      "wording": {
+        "Why": {
+          "present": 268,
+          "over45Words": 231
+        },
+        "Check": {
+          "present": 268,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 268,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "KA59",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 311,
+      "levels": 7,
+      "trace": "bbe0c97e3aa2f1df0a8f12dea8dd970fcd84b0559b8ee275df8f53a9c58c5c70",
+      "resumes": 190,
+      "counts": {
+        "Why": {
+          "before": 2,
+          "white": 2,
+          "orange": 309
+        },
+        "Check": {
+          "before": 41,
+          "white": 42,
+          "orange": 269
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 311
+        }
+      },
+      "white": 44,
+      "orange": 889,
+      "whitePercent": 4.715969989281886,
+      "orangePercent": 95.28403001071811,
+      "before": {
+        "axes": [
+          3,
+          3.6,
+          2.9,
+          3.2,
+          4.84375
+        ],
+        "mean": 3.50875,
+        "published": 3.5
+      },
+      "axes": [
+        3,
+        3.6,
+        2.9,
+        3.2,
+        5.0
+      ],
+      "mean": 3.54,
+      "published": 3.5,
+      "coverage": {
+        "complete": 32,
+        "total": 32
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 1,
+        "level": 1,
+        "proof": {
+          "file": "KA59/native.jsonl.audit.jsonl",
+          "byteOffset": 0,
+          "bytes": 77533,
+          "summarySha256": "ee26eb8b3ebfcd43e0ad53816bdef2aeeed8c164325be7891605f0266876e63d",
+          "beforeSha256": "22649189092c93a7925c38557af8afdd2e8bf9e802665fc8f68079de374f7635",
+          "afterSha256": "1ef5e907d3d340d3f3a377e99d6ab1ae4775b408413fb19c4e04bdad5d0908b8",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "Select the piece at (27, 30). The selected route needs this piece to take the next step to (30, 30).",
+          "Check": "Check whether its center mark changes to show selection while both pieces stay in place.",
+          "Observed": "The selection mark changed while both pieces stayed in place."
+        },
+        "candidate": {
+          "Why": "The next leg requires the movement of the unselected piece so the selection may transfer the directional controls to the unselected piece.",
+          "Check": "Check whether the central mark at pixel (29, 32) changes while both pieces stay in place.",
+          "Observed": "3 pixels changed. The return supported the prediction after Click."
+        }
+      },
+      "plus": "Le Check indique le centre cliqué et l’immobilité des deux pièces. Les 32 moments sont complets.",
+      "limitation": "Le retour de ce clic compte trois pixels sans dire ce qu’est devenue la marque. Le Why reste abstrait.",
+      "wording": {
+        "Why": {
+          "present": 311,
+          "over45Words": 60
+        },
+        "Check": {
+          "present": 311,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 311,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "LF52",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 713,
+      "levels": 10,
+      "trace": "d19704a5589bbb009ece09a686749e27eecc63e027cbe3061566c6c34c779e5a",
+      "resumes": 535,
+      "counts": {
+        "Why": {
+          "before": 9,
+          "white": 9,
+          "orange": 704
+        },
+        "Check": {
+          "before": 46,
+          "white": 46,
+          "orange": 667
+        },
+        "Observed": {
+          "before": 3,
+          "white": 138,
+          "orange": 575
+        }
+      },
+      "white": 193,
+      "orange": 1946,
+      "whitePercent": 9.022907900888265,
+      "orangePercent": 90.97709209911173,
+      "before": {
+        "axes": [
+          3.2,
+          3.6,
+          2.8,
+          3.1,
+          5.0
+        ],
+        "mean": 3.54,
+        "published": 3.5
+      },
+      "axes": [
+        3.3,
+        3.7,
+        2.9,
+        3.3,
+        5.0
+      ],
+      "mean": 3.6399999999999997,
+      "published": 3.6,
+      "coverage": {
+        "complete": 72,
+        "total": 72
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 158,
+        "level": 5,
+        "proof": {
+          "file": "LF52/native.jsonl.audit.jsonl",
+          "byteOffset": 66928169,
+          "bytes": 469029,
+          "summarySha256": "06f62e524c4fd6fc5de6e3125a70873bb86180e68b583e01a3bdfb04e440a517",
+          "beforeSha256": "76dba4637b59de9920fa3aa3f519955106ca5fc989675639bf16f9bb8ef36993",
+          "afterSha256": "78505139b5aea17e421cf570b0488cd1add65f878f69116d866d1a07379b6701",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The support at row 27, column 21 gives the piece a way to jump from row 27, column 15 to row 27, column 27. This landing is the starting point for the next planned jump to row 27, column 39.",
+          "Check": "Look for the jumping piece at row 27, column 27 and check that the piece or support at row 27, column 21 remains in place.",
+          "Observed": "The piece reached row 27, column 27. The intermediate piece or support stayed in place."
+        },
+        "candidate": {
+          "Why": "The observed arrangement supports the next step and the intermediate piece supports the jump at row 5, column 3 and the modeled jump can preserve the intermediate support.",
+          "Check": "Check whether the selected piece moves from pixel (15, 27) to pixel (27, 27). Check whether the intermediate support stays at pixel (21, 27).",
+          "Observed": "The selected piece moved from pixel (15, 27) to pixel (27, 27). The intermediate support stayed at pixel (21, 27)."
+        }
+      },
+      "plus": "A155 contredit la prévision, A156 confirme la révision et A157 prépare le saut. A158 montre le départ, l’arrivée et la conservation de l’appui.",
+      "limitation": "Les 26 retraits localisés omettent le décompte global que conserve l’hérité. Les mouvements de rails restent souvent génériques.",
+      "wording": {
+        "Why": {
+          "present": 713,
+          "over45Words": 18
+        },
+        "Check": {
+          "present": 713,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 713,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "LIFE",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 139,
+      "levels": 6,
+      "trace": "f6d4ec9344d935799f55cf0744e3bed192b78145afe8b6847aaac6b4eb7db477",
+      "resumes": 138,
+      "counts": {
+        "Why": {
+          "before": 19,
+          "white": 19,
+          "orange": 120
+        },
+        "Check": {
+          "before": 18,
+          "white": 18,
+          "orange": 121
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 139
+        }
+      },
+      "white": 37,
+      "orange": 380,
+      "whitePercent": 8.872901678657074,
+      "orangePercent": 91.12709832134293,
+      "before": {
+        "axes": [
+          3.2,
+          3.7,
+          3,
+          3.1,
+          5.0
+        ],
+        "mean": 3.6,
+        "published": 3.6
+      },
+      "axes": [
+        3.2,
+        3.7,
+        3,
+        3.1,
+        5.0
+      ],
+      "mean": 3.6,
+      "published": 3.6,
+      "coverage": {
+        "complete": 27,
+        "total": 27
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 38,
+        "level": 3,
+        "proof": {
+          "file": "LIFE/native.jsonl.audit.jsonl",
+          "byteOffset": 10818066,
+          "bytes": 373565,
+          "summarySha256": "a0db72244d4938bc9275faa33f36b1f5a920396098005d21a857f67976d3bf8b",
+          "beforeSha256": "ce2abd6e8158c37d2ce2e9cc6f10dc86fa1f74849bfdbcff0a9e1d0263829aec",
+          "afterSha256": "746f93f80e7a112743d54c6002f51d08a75fba1703eb33ede58a2d8a582efc02",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "An earlier delivery linked this arrangement of internal marks to this type of frame. The candidate frame is at row 8, column 40.",
+          "Check": "Check whether the piece’s marks leave its original position and appear inside the selected frame.",
+          "Observed": "The piece’s internal marks appear inside the targeted frame and disappear from their original position. Previously filled frames stay the same. SIC records this pairing for later pieces with the same marks."
+        },
+        "candidate": {
+          "Why": "The earlier delivery connected the internal mark and the matching frame.",
+          "Check": "Check whether the internal marks leave pixel (52, 22) and appear in the frame at pixel (40, 8).",
+          "Observed": "74 pixels changed. The return supported the prediction after Click."
+        }
+      },
+      "plus": "Le contrôle localise les marques à transférer et le cadre d’arrivée.",
+      "limitation": "Les comptages de pixels limitent la lecture de plusieurs effets.",
+      "wording": {
+        "Why": {
+          "present": 139,
+          "over45Words": 53
+        },
+        "Check": {
+          "present": 139,
+          "over45Words": 31
+        },
+        "Observed": {
+          "present": 139,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "LKEY",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 119,
+      "levels": 6,
+      "trace": "3f50d25d81af73c6f4f1c523f037de1cac53f3974558751f7182e87b071c300c",
+      "resumes": 40,
+      "counts": {
+        "Why": {
+          "before": 13,
+          "white": 13,
+          "orange": 106
+        },
+        "Check": {
+          "before": 19,
+          "white": 19,
+          "orange": 100
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 119
+        }
+      },
+      "white": 32,
+      "orange": 325,
+      "whitePercent": 8.96358543417367,
+      "orangePercent": 91.03641456582633,
+      "before": {
+        "axes": [
+          3.3,
+          3.7,
+          2.9,
+          3.2,
+          5.0
+        ],
+        "mean": 3.62,
+        "published": 3.6
+      },
+      "axes": [
+        3.3,
+        3.7,
+        2.9,
+        3.2,
+        5.0
+      ],
+      "mean": 3.62,
+      "published": 3.6,
+      "coverage": {
+        "complete": 37,
+        "total": 37
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 38,
+        "level": 4,
+        "proof": {
+          "file": "LKEY/native.jsonl.audit.jsonl",
+          "byteOffset": 8730615,
+          "bytes": 282273,
+          "summarySha256": "191ed351e66e6c6661c2ed9d8be05262c6601346ed854227252ecc290a823f5e",
+          "beforeSha256": "e625e771aeaef8809ab3cd94d0d2798055b21f4ed783ac0992206a21d9d541fb",
+          "afterSha256": "71c358fb6507ba156d236e144b6dcc2020a5deb891742f851313e016815576ff",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "Test whether the tool reorders the teeth while preserving their heights. The held profile currently has heights 1, 1, 2, 4.",
+          "Check": "Compare the returned tooth heights with their previous positions to distinguish a change in height from a change in order.",
+          "Observed": "The held profile changed from 1, 1, 2, 4 to 4, 2, 1, 1."
+        },
+        "candidate": {
+          "Why": "The selected profile differs from the open receiver and the test can distinguish the order and the initial order.",
+          "Check": "Compare the returned heights with the initial heights of 1 pixel, 1 pixel, 2 pixels, and 4 pixels to distinguish the change of the heights from the change of the order.",
+          "Observed": "16 pixels changed. The return supported the prediction after Left."
+        }
+      },
+      "plus": "Les hauteurs initiales ordonnées distinguent hauteur et permutation.",
+      "limitation": "La description de certains résultats reste à interpréter.",
+      "wording": {
+        "Why": {
+          "present": 119,
+          "over45Words": 4
+        },
+        "Check": {
+          "present": 119,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 119,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "LP85",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 189,
+      "levels": 8,
+      "trace": "81489e6173ef277917d6facc42d8a08a11c33db880ce90638d47a7fb04e1469b",
+      "resumes": 108,
+      "counts": {
+        "Why": {
+          "before": 20,
+          "white": 20,
+          "orange": 169
+        },
+        "Check": {
+          "before": 23,
+          "white": 23,
+          "orange": 166
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 189
+        }
+      },
+      "white": 43,
+      "orange": 524,
+      "whitePercent": 7.583774250440917,
+      "orangePercent": 92.41622574955909,
+      "before": {
+        "axes": [
+          3.5,
+          4,
+          3.2,
+          3.4,
+          5.0
+        ],
+        "mean": 3.8200000000000003,
+        "published": 3.8
+      },
+      "axes": [
+        3.5,
+        4,
+        3.2,
+        3.4,
+        5.0
+      ],
+      "mean": 3.8200000000000003,
+      "published": 3.8,
+      "coverage": {
+        "complete": 34,
+        "total": 34
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 185,
+        "level": 8,
+        "proof": {
+          "file": "LP85/native.jsonl.audit.jsonl",
+          "byteOffset": 43378438,
+          "bytes": 246373,
+          "summarySha256": "50caf945800b49ebf6fddd66fbb1914496eb8adb84480f50e61e81aad89b1ac4",
+          "beforeSha256": "ab024409b6a7db61554bb70333c329ede02cec15557cfd3e44dce067d4a3e2dd",
+          "afterSha256": "5c86661b812e1bc57f975590f1f91150bde6f24faae21034995625781f3b2d38",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The shortest route using measured controls is projected to match the yellow mark at row 51, column 24 in 5 clicks, counting this one. This click brings yellow from row 21, column 12 to row 18, column 9.",
+          "Check": "Check for yellow at row 18, column 9. SIC expects 0 of 3 target colors in place after this click.",
+          "Observed": "The slot at row 18, column 9 changed from blue to yellow. The marked slots show 0 of 3 target colors, as before. Colors changed at 7 slots as projected."
+        },
+        "candidate": {
+          "Why": "The new route uses the measured controls at pixel (50, 30) and pixel (50, 35). The shortest route with the measured controls can match all 3 marks in 5 clicks. The search found this opening first among 3 tied openings. This click may move yellow from pixel (13, 22) to pixel (10, 19). Yellow may reach the mark at pixel (25, 52) in 5 clicks.",
+          "Check": "Check whether the slot at pixel (10, 19) contains yellow. SIC expects 0 matches among 3 marked slots.",
+          "Observed": "28 pixels changed. The return supported the prediction after Click."
+        }
+      },
+      "plus": "Le candidat explique pourquoi les deux commandes mesurées permettent de viser trois marques en cinq clics, même avec zéro correspondance immédiate.",
+      "limitation": "Le retour compte 28 pixels. Il perd le changement du bleu au jaune et les sept emplacements que précisait l’hérité.",
+      "wording": {
+        "Why": {
+          "present": 189,
+          "over45Words": 123
+        },
+        "Check": {
+          "present": 189,
+          "over45Words": 46
+        },
+        "Observed": {
+          "present": 189,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "POLA",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 40,
+      "levels": 6,
+      "trace": "3e6790dc0350e699729577d778dc31011e019d86014f086f9b67bc47b429e472",
+      "resumes": 38,
+      "counts": {
+        "Why": {
+          "before": 4,
+          "white": 4,
+          "orange": 36
+        },
+        "Check": {
+          "before": 4,
+          "white": 4,
+          "orange": 36
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 40
+        }
+      },
+      "white": 8,
+      "orange": 112,
+      "whitePercent": 6.666666666666667,
+      "orangePercent": 93.33333333333333,
+      "before": {
+        "axes": [
+          3.6,
+          4,
+          3.7,
+          4,
+          5.0
+        ],
+        "mean": 4.0600000000000005,
+        "published": 4.1
+      },
+      "axes": [
+        3.6,
+        4,
+        3.7,
+        4,
+        5.0
+      ],
+      "mean": 4.0600000000000005,
+      "published": 4.1,
+      "coverage": {
+        "complete": 22,
+        "total": 22
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 27,
+        "level": 6,
+        "proof": {
+          "file": "POLA/native.jsonl.audit.jsonl",
+          "byteOffset": 5849520,
+          "bytes": 349358,
+          "summarySha256": "f9040037a6adb7bb528626c57cfe68ff601384541801bd0e6637a5d8f5be9212",
+          "beforeSha256": "5db7e437262366522b924ca3dd91bc32a2b286022c4440e8ea58a9d4cff248d4",
+          "afterSha256": "2a8db474a7751d2ac71e6bd448cc7fd66a5ac69f7b9e3c27e6d7a3968019b1df",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The search has yet to find a route with the measured turns. Try a control whose turn direction is still unknown. Compare the possible quarter-turns of the piece at row 2, column 5 and the position each predicts.",
+          "Check": "Counterclockwise prediction. A piece occupies a new cell at row 2, column 2. Clockwise prediction. Pieces occupy 2 new cells. The marked cell stays empty.",
+          "Observed": "The returned face orientations identify a quarter-turn counterclockwise. A piece occupies a new cell at row 2, column 2."
+        },
+        "candidate": {
+          "Why": "The search did not find the measured route so the test can distinguish the unmeasured rotations and the next return can compare the projected positions.",
+          "Check": "Check whether the piece at row 2, column 5 rotates clockwise or the piece at row 2, column 5 rotates counterclockwise.",
+          "Observed": "50 pixels changed. The return supported the prediction after Left."
+        }
+      },
+      "plus": "Le Check oppose les deux sens de rotation au même emplacement.",
+      "limitation": "Le texte hérité distingue les cases attendues pour chaque sens. Les 50 pixels du retour candidat ne disent pas que le quart de tour observé est antihoraire.",
+      "wording": {
+        "Why": {
+          "present": 40,
+          "over45Words": 6
+        },
+        "Check": {
+          "present": 40,
+          "over45Words": 20
+        },
+        "Observed": {
+          "present": 40,
+          "over45Words": 3
+        }
+      }
+    },
+    {
+      "game": "PRTL",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 108,
+      "levels": 6,
+      "trace": "471de06c8cf7d194607e2215f6fa4cd79a875489175e2b2da61dfbd439d0bf55",
+      "resumes": 107,
+      "counts": {
+        "Why": {
+          "before": 24,
+          "white": 24,
+          "orange": 84
+        },
+        "Check": {
+          "before": 39,
+          "white": 39,
+          "orange": 69
+        },
+        "Observed": {
+          "before": 0,
+          "white": 6,
+          "orange": 102
+        }
+      },
+      "white": 69,
+      "orange": 255,
+      "whitePercent": 21.296296296296298,
+      "orangePercent": 78.70370370370371,
+      "before": {
+        "axes": [
+          3.0,
+          3.6,
+          2.6,
+          2.9,
+          5.0
+        ],
+        "mean": 3.4200000000000004,
+        "published": 3.4
+      },
+      "axes": [
+        3.1,
+        3.8,
+        2.8,
+        3.1,
+        5.0
+      ],
+      "mean": 3.56,
+      "published": 3.6,
+      "coverage": {
+        "complete": 58,
+        "total": 58
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 103,
+        "level": 6,
+        "proof": {
+          "file": "PRTL/native.jsonl.audit.jsonl",
+          "byteOffset": 31321928,
+          "bytes": 317829,
+          "summarySha256": "a86ef43b53ff8c83715570b60d98b265b8bafedee53293d90de6366998acd40a",
+          "beforeSha256": "4903bdb40af1e3709400273178b908e075ec894e6bc14929dbfaed16b7e1e00b",
+          "afterSha256": "b0a1b4669a6e9b26ddb36ab677de4dce25a3d2f4b50f16ba8c615b06d5f6577d",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "Leave the load at row 55, column 39 to keep this support occupied while the moving piece continues. Check which supports and passage remain available.",
+          "Check": "If the load stays on the plate, both plates should be occupied. Check whether that opens the exit passage.",
+          "Observed": "The load now rests on the plate at row 55, column 39. 2 of 2 required plates are occupied. The exit passage is open."
+        },
+        "candidate": {
+          "Why": "Release the held load to keep the plate at pixel (39, 55) occupied when the moving piece leaves.",
+          "Check": "Check whether the load occupies the plate at pixel (39, 55). Check whether the passage at pixel (56, 52) is open. Check whether the plate at pixel (49, 55) stays occupied.",
+          "Observed": "The load occupied the plate at pixel (39, 55). The plate at pixel (49, 55) stayed occupied. Both required plates were occupied. The passage at pixel (56, 52) stayed open."
+        }
+      },
+      "plus": "A85 conserve une seule plaque et un passage fermé. À A102, le passage est ouvert avant la dépose de A103. A104–106 suivent les deux appuis pendant la marche.",
+      "limitation": "A84 se répète. Les transitions A90 et A92 restent génériques. À A107, le personnage masque le passage.",
+      "wording": {
+        "Why": {
+          "present": 108,
+          "over45Words": 33
+        },
+        "Check": {
+          "present": 108,
+          "over45Words": 14
+        },
+        "Observed": {
+          "present": 108,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "SIGN",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 271,
+      "levels": 6,
+      "trace": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7",
+      "resumes": 153,
+      "counts": {
+        "Why": {
+          "before": 18,
+          "white": 18,
+          "orange": 253
+        },
+        "Check": {
+          "before": 32,
+          "white": 32,
+          "orange": 239
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 271
+        }
+      },
+      "white": 50,
+      "orange": 763,
+      "whitePercent": 6.150061500615006,
+      "orangePercent": 93.84993849938499,
+      "before": {
+        "axes": [
+          3.5,
+          3.7,
+          3.4,
+          3.2,
+          5.0
+        ],
+        "mean": 3.7600000000000002,
+        "published": 3.8
+      },
+      "axes": [
+        3.5,
+        3.7,
+        3.4,
+        3.2,
+        5.0
+      ],
+      "mean": 3.7600000000000002,
+      "published": 3.8,
+      "coverage": {
+        "complete": 26,
+        "total": 26
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 116,
+        "level": 4,
+        "proof": {
+          "file": "SIGN/native.jsonl.audit.jsonl",
+          "byteOffset": 27039695,
+          "bytes": 296989,
+          "summarySha256": "04963dab66b918e4f28c01ea4d40d96b30af0dd47550fdfa507dd51f49fcb5b3",
+          "beforeSha256": "af889d9872a5510e485423126577a1d9756d9538a137c141c019607fa27322e4",
+          "afterSha256": "91dacb7818a2651a5fdb56a86f0ffd1cb0771e3ec2b7aaff8bfbf94a66ecc814",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The fixed marker at board position (16, 16) is an available test. Check what contact does before looking for another marker.",
+          "Check": "Check the cursor at board position (11, 16). Track the next position of the moving marker.",
+          "Observed": "The cursor reached board position (11, 16) and the counter stayed the same. The moving marker is now at board position (26, 26)."
+        },
+        "candidate": {
+          "Why": "The selected mark minimizes the length of the route among the reachable tests so check whether the contact may fill the empty slot.",
+          "Check": "Check whether the cursor moves from row 12, column 12 to row 17, column 12. Compare the next position of the moving marker with the earlier position at row 27, column 27.",
+          "Observed": "2 pixels changed. The return supported the prediction after Down."
+        }
+      },
+      "plus": "Le curseur et la position initiale de la marque mobile sont séparés.",
+      "limitation": "Des retours en pixels et plusieurs enchaînements restent peu lisibles.",
+      "wording": {
+        "Why": {
+          "present": 271,
+          "over45Words": 89
+        },
+        "Check": {
+          "present": 271,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 271,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "SMLP",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 59,
+      "levels": 6,
+      "trace": "33d7136b5bea083f7c96ea319990fa6a64258eb902eaf9b583cc658a47719d24",
+      "resumes": 58,
+      "counts": {
+        "Why": {
+          "before": 9,
+          "white": 9,
+          "orange": 50
+        },
+        "Check": {
+          "before": 10,
+          "white": 10,
+          "orange": 49
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 59
+        }
+      },
+      "white": 19,
+      "orange": 158,
+      "whitePercent": 10.734463276836157,
+      "orangePercent": 89.26553672316385,
+      "before": {
+        "axes": [
+          4,
+          4.5,
+          4,
+          4.5,
+          5.0
+        ],
+        "mean": 4.4,
+        "published": 4.4
+      },
+      "axes": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5.0
+      ],
+      "mean": 4.4,
+      "published": 4.4,
+      "coverage": {
+        "complete": 27,
+        "total": 27
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 59,
+        "level": 6,
+        "proof": {
+          "file": "SMLP/native.jsonl.audit.jsonl",
+          "byteOffset": 28822977,
+          "bytes": 950462,
+          "summarySha256": "c34beded5c2ba7b7e8bc9e6c00efe28a9fab4acdd401ae289237576418f351b6",
+          "beforeSha256": "83af36eea3b5f805eef93681f0cdf20fef956d2967f88feabe7dba8c9d4dfd7c",
+          "afterSha256": "90625ea827df883cf95ba03c98c909f8850efc87ed620e9f955006a47179f00e",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "8 of 8 route orders compatible with the animation predict a shared arrival with the current controls. The projected arrival is at motion step 24 after launch, including measured stops and periodic admission.",
+          "Check": "Track when each piece reaches the receiver’s approach in the animation and whether the game advances.",
+          "Observed": "The last approach frame shows the colors of all 5 moving pieces within one grid step of the receiver. The next image clears those colors around the receiver. The game recorded another completed level."
+        },
+        "candidate": {
+          "Why": "All 8 compatible models predict that all 5 pieces reach the receiver at pixel (32, 10) together at step 24. The predicted motion includes measured pauses and periodic openings. Use this launch to test the prediction without additional changes.",
+          "Check": "Compare the frames of the animation when each piece reaches a cell beside the receiver at pixel (32, 10). Check whether the motion at step 24 brings all 5 pieces together at the receiver. Check whether the game advances.",
+          "Observed": "Frame 72 showed cyan, orange, lavender, light blue, and peach together within a grid step of the receiver at pixel (32, 10). All 5 colors disappeared from this region in frame 73. SIC completed level 6."
+        }
+      },
+      "plus": "Les huit modèles prévoient une arrivée des cinq pièces au temps 24. Les images 72 et 73 montrent les cinq couleurs à proximité puis leur disparition.",
+      "limitation": "Le voisinage du récepteur est visible. L’instant exact du contact simultané reste une prédiction.",
+      "wording": {
+        "Why": {
+          "present": 59,
+          "over45Words": 47
+        },
+        "Check": {
+          "present": 59,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 59,
+          "over45Words": 2
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 444,
+      "levels": 8,
+      "trace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+      "resumes": 200,
+      "counts": {
+        "Why": {
+          "before": 382,
+          "white": 383,
+          "orange": 61
+        },
+        "Check": {
+          "before": 439,
+          "white": 440,
+          "orange": 4
+        },
+        "Observed": {
+          "before": 389,
+          "white": 393,
+          "orange": 51
+        }
+      },
+      "white": 1216,
+      "orange": 116,
+      "whitePercent": 91.29129129129129,
+      "orangePercent": 8.70870870870871,
+      "before": {
+        "axes": [
+          4.6,
+          4.5,
+          4.6,
+          4.6,
+          5.0
+        ],
+        "mean": 4.659999999999999,
+        "published": 4.7
+      },
+      "axes": [
+        4.7,
+        4.6,
+        4.7,
+        4.6,
+        5.0
+      ],
+      "mean": 4.720000000000001,
+      "published": 4.7,
+      "coverage": {
+        "complete": 101,
+        "total": 101
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 69,
+        "level": 3,
+        "proof": {
+          "file": "SS01/native.jsonl.audit.jsonl",
+          "byteOffset": 33177464,
+          "bytes": 1055149,
+          "summarySha256": "49e7c5873cdac56c0ff61d79a9344a968a273c692f71cdf07cf960a4653f3aeb",
+          "beforeSha256": "f862f47d750a38a7744ee52a96af746be9a2e1d12d74a8d0677f1093eb9ab11f",
+          "afterSha256": "859124372be2a3e1ba329d454bce8a325a0e1e91de53c228d98ddd8fe2f6f724",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The two pieces at column 27, row 21 and column 21, row 39 have the same appearance. SIC tests the remaining directions in order (Up, Down, Left, Right) to see how each moves the pair.",
+          "Check": "Check whether each piece moves, how far it moves and whether it follows the other in the same direction.",
+          "Observed": "The piece at column 27, row 21 stayed in place. The piece at column 21, row 39 stayed in place."
+        },
+        "candidate": {
+          "Why": "The first piece at pixel (27, 21) and the second piece at pixel (21, 39) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+          "Check": "Check whether the first piece at pixel (27, 21) moves. Check whether the second piece at pixel (21, 39) moves. Measure the displacement of each piece. Compare the directions.",
+          "Observed": "The piece at pixel (27, 21) and the piece at pixel (21, 39) stayed in place. A separate pattern moved from pixel (27, 39) to pixel (27, 36)."
+        }
+      },
+      "plus": "Le test Up distingue deux pièces fixes d’un motif mobile. A434 garde le partenaire en attente et A440 précise comment la case libérée prépare le transfert.",
+      "limitation": "Les trois images fixes ne prouvent aucun contact. A434 et A440 restent longs. Dix Why dépassent 45 mots.",
+      "wording": {
+        "Why": {
+          "present": 444,
+          "over45Words": 10
+        },
+        "Check": {
+          "present": 444,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 444,
+          "over45Words": 10
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 393,
+      "levels": 8,
+      "trace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+      "resumes": 41,
+      "counts": {
+        "Why": {
+          "before": 333,
+          "white": 344,
+          "orange": 49
+        },
+        "Check": {
+          "before": 392,
+          "white": 392,
+          "orange": 1
+        },
+        "Observed": {
+          "before": 350,
+          "white": 363,
+          "orange": 30
+        }
+      },
+      "white": 1099,
+      "orange": 80,
+      "whitePercent": 93.21458863443597,
+      "orangePercent": 6.785411365564038,
+      "before": {
+        "axes": [
+          4.6,
+          4.6,
+          4.6,
+          4.6,
+          5.0
+        ],
+        "mean": 4.68,
+        "published": 4.7
+      },
+      "axes": [
+        4.6,
+        4.7,
+        4.7,
+        4.6,
+        5.0
+      ],
+      "mean": 4.720000000000001,
+      "published": 4.7,
+      "coverage": {
+        "complete": 87,
+        "total": 87
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 327,
+        "level": 7,
+        "proof": {
+          "file": "SS05/native.jsonl.audit.jsonl",
+          "byteOffset": 118376289,
+          "bytes": 401019,
+          "summarySha256": "279249774062599bdae5b17475a9eeee9cc06d5b7c7e98c3c84eeb5a904148b6",
+          "beforeSha256": "5d5ac262bcb8eb569a47a2acc97b3f16de7049ecb2d9248186c4da143f17b520",
+          "afterSha256": "428223548166d85e15ca76253c2abea17cac2d3568390f2860e570d98430c158",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The outline is projected to carry a piece onto the control at row 9, column 11 so it keeps the mark occupied.",
+          "Check": "Check the outlined piece at row 7, column 12 and the moved piece at row 9, column 11.",
+          "Observed": "The outlined piece reached row 7, column 12. A movable piece left row 8, column 11 and appeared at row 9, column 11. The return shows the marks at row 4, column 11 and row 9, column 11 occupied."
+        },
+        "candidate": {
+          "Why": "The positions matched the plan after action 326. Down should carry the piece at row 8, column 11 onto the mark at row 9, column 11. The next move would release this mark. The passage at row 15, column 7 may open when all 3 selected marks are occupied.",
+          "Check": "Check whether the outline reaches row 7, column 12 while the piece at row 8, column 11 moves to row 9, column 11. Check whether the mark at row 4, column 11 remains occupied.",
+          "Observed": "The piece with the outline reached row 7, column 12. The piece at row 8, column 11 moved to row 9, column 11. The mark at row 9, column 11 is occupied. The mark at row 4, column 11 remained occupied."
+        }
+      },
+      "plus": "A319 et A327 annoncent une occupation temporaire. A328 en vérifie la fin. A384 sépare la marque atteinte de la condition d’ouverture.",
+      "limitation": "A320 explique peu la libération. A329 reste dense. A384 regroupe deux marques maintenues. A383 et A388 ont encore 260 et 282 caractères.",
+      "wording": {
+        "Why": {
+          "present": 393,
+          "over45Words": 17
+        },
+        "Check": {
+          "present": 393,
+          "over45Words": 13
+        },
+        "Observed": {
+          "present": 393,
+          "over45Words": 32
+        }
+      }
+    },
+    {
+      "game": "STCK",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 52,
+      "levels": 6,
+      "trace": "0bd97295549c6521a5970dbc1d6122867f9f05b210abe05d4fb3487e4c64761e",
+      "resumes": 51,
+      "counts": {
+        "Why": {
+          "before": 0,
+          "white": 0,
+          "orange": 52
+        },
+        "Check": {
+          "before": 8,
+          "white": 15,
+          "orange": 37
+        },
+        "Observed": {
+          "before": 0,
+          "white": 5,
+          "orange": 47
+        }
+      },
+      "white": 20,
+      "orange": 136,
+      "whitePercent": 12.820512820512821,
+      "orangePercent": 87.17948717948718,
+      "before": {
+        "axes": [
+          3.5,
+          4.0,
+          3.2,
+          3.6,
+          5.0
+        ],
+        "mean": 3.8600000000000003,
+        "published": 3.9
+      },
+      "axes": [
+        3.6,
+        4.1,
+        3.3,
+        3.8,
+        5.0
+      ],
+      "mean": 3.96,
+      "published": 4.0,
+      "coverage": {
+        "complete": 30,
+        "total": 30
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 16,
+        "level": 3,
+        "proof": {
+          "file": "STCK/native.jsonl.audit.jsonl",
+          "byteOffset": 3794727,
+          "bytes": 488472,
+          "summarySha256": "98e9cfb5611e56a77d8461962c6abd61b1185ebd3aab5f3bab11db5475948f91",
+          "beforeSha256": "e686cb3b10281158dfa9156789b8c3c05a63d7b906188c505a132a7e8045ba9e",
+          "afterSha256": "4d62e90767073df52a753ab5a28e7e07b926273865ce26812d35ed4a60f103a8",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The sequence matches the planned instructions. Its projected run accounts for the observed responses of the other stacks.",
+          "Check": "Look for the controlled stack at its projected stop and one of the projected arrangements of the other stacks.",
+          "Observed": "The controlled stack reached its projected stop at row 34, column 31. Observed 2 layers at row 18, column 31 and 3 layers at row 22, column 55."
+        },
+        "candidate": {
+          "Why": "The visible sequence matches the planned sequence. The observed responses support 1 remaining forecast.",
+          "Check": "Check whether the controlled stack stops at pixel (31, 34). Check whether 2 layers remain at pixel (31, 18). Check whether 3 layers remain at pixel (55, 22).",
+          "Observed": "Frame 32 showed the controlled stack at pixel (31, 34). 2 layers remained at pixel (31, 18). 3 layers remained at pixel (55, 22)."
+        }
+      },
+      "plus": "L’image 32 montre la pile contrôlée et les deux autres piles de deux et trois couches. À A26, cinq couches deviennent trois. Les sept contrôles situent la couche ou sa couleur.",
+      "limitation": "A28 et A38 ne conservent pas tout le bilan visuel. A39 et les retours de plusieurs éditions restent génériques.",
+      "wording": {
+        "Why": {
+          "present": 52,
+          "over45Words": 16
+        },
+        "Check": {
+          "present": 52,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 52,
+          "over45Words": 3
+        }
+      }
+    },
+    {
+      "game": "SU15",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 122,
+      "levels": 9,
+      "trace": "15d4a8112cb0740d8c577a67880b25e4573119ebfd868b79578bf0ce77ba1a86",
+      "resumes": 121,
+      "counts": {
+        "Why": {
+          "before": 0,
+          "white": 0,
+          "orange": 122
+        },
+        "Check": {
+          "before": 0,
+          "white": 0,
+          "orange": 122
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 122
+        }
+      },
+      "white": 0,
+      "orange": 366,
+      "whitePercent": 0.0,
+      "orangePercent": 100.0,
+      "before": {
+        "axes": [
+          3.2,
+          3.5,
+          2.9,
+          3,
+          5.0
+        ],
+        "mean": 3.5200000000000005,
+        "published": 3.5
+      },
+      "axes": [
+        3.2,
+        3.5,
+        2.9,
+        3,
+        5.0
+      ],
+      "mean": 3.5200000000000005,
+      "published": 3.5,
+      "coverage": {
+        "complete": 50,
+        "total": 50
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 62,
+        "level": 5,
+        "proof": {
+          "file": "SU15/native.jsonl.audit.jsonl",
+          "byteOffset": 19961472,
+          "bytes": 383547,
+          "summarySha256": "3574496b753fbfeacc90d5d82963907694662f810027d8088c7ab4dd20666f00",
+          "beforeSha256": "1d54b44d6cc5612cccd8030414b084c54d9ee00ca18ef0f65790c0a50a7ae3e0",
+          "afterSha256": "95d2339897bb9f4160a8bb0e2b92a19af6538bda899877223fc1b90e9983277e",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "A moving piece is approaching material needed for the yellow 4 × 4 square. Click away from the material to draw the moving piece aside. This click projects 1.9 pixels of clearance between the moving pieces and the material needed for the requests.",
+          "Check": "The moving piece should leave more room while the material stays in place.",
+          "Observed": "The mobile moved away and the material stayed in place."
+        },
+        "candidate": {
+          "Why": "The remaining request requires 3 reserved pieces. The planned click would leave a gap of 1.6 pixels between the moving pieces and the reserved material. This click should increase the clearance to 1.9 pixels.",
+          "Check": "Check whether the moving piece is farther from the squares while all 7 squares stay in place.",
+          "Observed": "34 pixels changed. The return supported the prediction after Click."
+        }
+      },
+      "plus": "Les marges du clic prévu et du choix alternatif sont présentées comme des projections.",
+      "limitation": "Le Check et les comptages de pixels ne suffisent pas à expliquer certains détours.",
+      "wording": {
+        "Why": {
+          "present": 122,
+          "over45Words": 19
+        },
+        "Check": {
+          "present": 122,
+          "over45Words": 11
+        },
+        "Observed": {
+          "present": 122,
+          "over45Words": 7
+        }
+      }
+    },
+    {
+      "game": "SYME",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 78,
+      "levels": 6,
+      "trace": "fa06e863b485f5697beb26da591eadedc4886cfb9ee6215532b6a3fcdf35c45a",
+      "resumes": 55,
+      "counts": {
+        "Why": {
+          "before": 0,
+          "white": 0,
+          "orange": 78
+        },
+        "Check": {
+          "before": 0,
+          "white": 0,
+          "orange": 78
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 78
+        }
+      },
+      "white": 0,
+      "orange": 234,
+      "whitePercent": 0.0,
+      "orangePercent": 100.0,
+      "before": {
+        "axes": [
+          4.2,
+          4.7,
+          4.3,
+          4.8,
+          5.0
+        ],
+        "mean": 4.6,
+        "published": 4.6
+      },
+      "axes": [
+        4.2,
+        4.7,
+        4.3,
+        4.8,
+        5.0
+      ],
+      "mean": 4.6,
+      "published": 4.6,
+      "coverage": {
+        "complete": 29,
+        "total": 29
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 78,
+        "level": 6,
+        "proof": {
+          "file": "SYME/native.jsonl.audit.jsonl",
+          "byteOffset": 18764211,
+          "bytes": 352711,
+          "summarySha256": "89b75a789a030eb94944464951c4a37cfe92f43685f47f5f2defd44192975f0d",
+          "beforeSha256": "e3e932af8511167bacd51fbf02e5d9b8457d9d6a253249bae33acc798ef232d3",
+          "afterSha256": "64006b2280c29da64400fde5b2dd9b40c262372c0c53719d927358e3a09a5b18",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The supported patterns agree that the cell at (52, 34) should be blue. The corresponding cells include (8, 22) and (52, 22), which have that color. This click tests whether the cell can change in place.",
+          "Check": "Check that the cell changes from green to blue and the rest of the pattern stays unchanged.",
+          "Observed": "The selected cell changed to the value predicted by the pattern. The other cells in the field stayed unchanged. The game recorded another completed level."
+        },
+        "candidate": {
+          "Why": "The corresponding cells at pixel (9, 23), pixel (53, 23), and pixel (9, 35) are blue. 3 retained models predict blue for the green cell at pixel (53, 35). 6 earlier clicks produced no blue cells from green cells. This click tests the predicted change in place.",
+          "Check": "Check whether the cell at pixel (53, 35) changes in place from green to blue and the rest of the pattern stays unchanged.",
+          "Observed": "Frame 2 confirmed that the cell at pixel (53, 35) changed from green to blue. The rest of the pattern stayed unchanged. 3 pixels changed outside the pattern. SIC completed level 6."
+        }
+      },
+      "plus": "Trois modèles prédisent le bleu à la place du vert. L’image 2 confirme ce changement et la stabilité du reste du motif.",
+      "limitation": "Les trois pixels modifiés hors du motif sont comptés sans en expliquer la fonction.",
+      "wording": {
+        "Why": {
+          "present": 78,
+          "over45Words": 70
+        },
+        "Check": {
+          "present": 78,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 78,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "TN36",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 138,
+      "levels": 7,
+      "trace": "24bdab1f44a5b22adf32d0a61510d9dac3e5da707ce389aa04989c77db885e57",
+      "resumes": 45,
+      "counts": {
+        "Why": {
+          "before": 0,
+          "white": 0,
+          "orange": 138
+        },
+        "Check": {
+          "before": 0,
+          "white": 0,
+          "orange": 138
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 138
+        }
+      },
+      "white": 0,
+      "orange": 414,
+      "whitePercent": 0.0,
+      "orangePercent": 100.0,
+      "before": {
+        "axes": [
+          3.6,
+          4.1,
+          3.5,
+          3.9,
+          5.0
+        ],
+        "mean": 4.0200000000000005,
+        "published": 4.0
+      },
+      "axes": [
+        3.6,
+        4.1,
+        3.5,
+        3.9,
+        5.0
+      ],
+      "mean": 4.0200000000000005,
+      "published": 4.0,
+      "coverage": {
+        "complete": 53,
+        "total": 53
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 97,
+        "level": 6,
+        "proof": {
+          "file": "TN36/native.jsonl.audit.jsonl",
+          "byteOffset": 30323481,
+          "bytes": 442156,
+          "summarySha256": "fc5cf55c395f777af126dd07173710cbd5f66d01e0512761980fc637afe0158d",
+          "beforeSha256": "95e40e0ff09b12999e5906f943046d8165d1debc5101c1832aa343ebf054d234",
+          "afterSha256": "56022a8bc00c8ec130c4c34c88b15db460d07f94cdf965b5eac2f7d18111469c",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "The switches now match the selected route. SIC runs it because the measured instructions predict a path to the visible target.",
+          "Check": "The piece should move 1 cell left 2 times, then move 1 cell up 3 times, then move 1 cell left. Check that it reaches the visible target and the game records completion.",
+          "Observed": "The animation shows the moving piece at the program’s target square. The game recorded another completed level."
+        },
+        "candidate": {
+          "Why": "The return of action 96 supported the prediction. The projected settings match the selected sequence. The measured effects predict the arrival at the destination at row 2, column 2. The selected sequence minimizes the count of the edits among the modeled routes.",
+          "Check": "Follow the piece during the animation. Check whether the piece reaches the cell at row 2, column 2 and the game advances.",
+          "Observed": "SIC completed level 6."
+        }
+      },
+      "plus": "La destination immédiate est distinguée du trajet.",
+      "limitation": "Certains Check perdent le chemin que précisait l’hérité.",
+      "wording": {
+        "Why": {
+          "present": 138,
+          "over45Words": 87
+        },
+        "Check": {
+          "present": 138,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 138,
+          "over45Words": 0
+        }
+      }
+    },
+    {
+      "game": "WEAV",
+      "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+      "actions": 199,
+      "levels": 6,
+      "trace": "edfe272676670067ceab7237f32bad22a26aa779a47be0b2e6733c650682595f",
+      "resumes": 188,
+      "counts": {
+        "Why": {
+          "before": 0,
+          "white": 0,
+          "orange": 199
+        },
+        "Check": {
+          "before": 0,
+          "white": 0,
+          "orange": 199
+        },
+        "Observed": {
+          "before": 0,
+          "white": 0,
+          "orange": 199
+        }
+      },
+      "white": 0,
+      "orange": 597,
+      "whitePercent": 0.0,
+      "orangePercent": 100.0,
+      "before": {
+        "axes": [
+          4,
+          4.5,
+          4,
+          4.5,
+          5.0
+        ],
+        "mean": 4.4,
+        "published": 4.4
+      },
+      "axes": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5.0
+      ],
+      "mean": 4.4,
+      "published": 4.4,
+      "coverage": {
+        "complete": 38,
+        "total": 38
+      },
+      "checks": {
+        "completed": true,
+        "actions": true,
+        "counts": true,
+        "trajectory": true,
+        "recoveries": true,
+        "budgets": true,
+        "withinBudgets": true,
+        "source": true,
+        "timeline": true
+      },
+      "evidence": {
+        "action": 199,
+        "level": 6,
+        "proof": {
+          "file": "WEAV/native.jsonl.audit.jsonl",
+          "byteOffset": 54553229,
+          "bytes": 377772,
+          "summarySha256": "38f38aad1e8ad25de20161eebcfe491dc344a470e10b6702731cd8e35238ccd0",
+          "beforeSha256": "582d7da1a74c9689fe1ca39f53a5a0f91da18f32de59fc4d8d7f4451a99a782b",
+          "afterSha256": "2456d46ecdde5958e4252eb7d957aa0cb44576a6531e74e0686a673fc0f2636e",
+          "sourceSha": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c"
+        },
+        "legacy": {
+          "Why": "This command pair was measured at a crossing before. Using it here is projected to keep the color from column 4, which matches the reference at row 4, column 4.",
+          "Check": "Check that column 4 reaches the crossing at row 4, column 4. If it reaches the square, compare the color there with its reference.",
+          "Observed": "The finished grid shows all 16 square centers matching the corresponding reference colors in the same animation frame. The game recorded another completed level."
+        },
+        "candidate": {
+          "Why": "Down brought the cyan row to row 4, column 4. Right preserved the color of the column after Down at an earlier crossing. The reference requires green from the column. Use Right to complete the green column.",
+          "Check": "Check whether the column reaches row 4, column 4. Check whether the center shows green if the column reaches the crossing. Check whether all 16 centers match the reference in the same frame.",
+          "Observed": "The crossing at row 4, column 4 showed green from the column. All 16 centers matched the reference in frame 1. SIC completed level 6."
+        }
+      },
+      "plus": "Une mesure antérieure de Down puis Right justifie le choix du vert de la colonne. Les seize centres coïncident avec la référence dans une même image.",
+      "limitation": "Le maintien de la couleur d’une colonne à un autre croisement appuie la prévision sans garantir le même effet partout.",
+      "wording": {
+        "Why": {
+          "present": 199,
+          "over45Words": 2
+        },
+        "Check": {
+          "present": 199,
+          "over45Words": 0
+        },
+        "Observed": {
+          "present": 199,
+          "over45Words": 0
+        }
+      }
+    }
+  ],
+  "browsers": [
+    {
+      "fields": 972,
+      "images": 965,
+      "links": 2526,
+      "colors": {
+        "composed_qualified": 892,
+        "prewritten": 80
+      }
+    },
+    {
+      "fields": 39,
+      "images": 39,
+      "links": 186,
+      "colors": {
+        "composed_qualified": 13,
+        "prewritten": 26
+      }
+    },
+    {
+      "fields": 12,
+      "images": 12,
+      "links": 16,
+      "colors": {
+        "prewritten": 8,
+        "composed_qualified": 4
+      }
+    },
+    {
+      "fields": 15,
+      "images": 15,
+      "links": 29,
+      "colors": {
+        "prewritten": 13,
+        "composed_qualified": 2
+      }
+    },
+    {
+      "fields": 18,
+      "images": 18,
+      "links": 29,
+      "colors": {
+        "prewritten": 17,
+        "composed_qualified": 1
+      }
+    },
+    {
+      "fields": 18,
+      "images": 18,
+      "links": 27,
+      "colors": {
+        "prewritten": 14,
+        "composed_qualified": 4
+      }
+    },
+    {
+      "fields": 249,
+      "images": 249,
+      "links": 466,
+      "colors": {
+        "prewritten": 187,
+        "composed_qualified": 62
+      }
+    },
+    {
+      "fields": 18,
+      "images": 18,
+      "links": 38,
+      "colors": {
+        "prewritten": 11,
+        "composed_qualified": 7
+      }
+    },
+    {
+      "fields": 18,
+      "images": 18,
+      "links": 40,
+      "colors": {
+        "prewritten": 14,
+        "composed_qualified": 4
+      }
+    }
+  ],
+  "totals": {
+    "games": 21,
+    "levels": 141,
+    "actions": 3909,
+    "fields": 11727,
+    "white": 3057,
+    "orange": 8670,
+    "whiteBefore": 2873
+  },
+  "execution": {
+    "timings": [
+      {
+        "game": "SS01",
+        "startedAt": "2026-12-11T14:46:23.378Z",
+        "finishedAt": "2026-12-11T14:48:26.525Z",
+        "wallMs": 116200
+      },
+      {
+        "game": "SS05",
+        "startedAt": "2026-12-11T14:48:26.526Z",
+        "finishedAt": "2026-12-11T14:49:22.142Z",
+        "wallMs": 48697
+      },
+      {
+        "game": "LF52",
+        "startedAt": "2026-12-11T14:45:19.313Z",
+        "finishedAt": "2026-12-11T14:55:57.591Z",
+        "wallMs": 615188
+      },
+      {
+        "game": "KA59",
+        "startedAt": "2026-12-11T14:44:25.153Z",
+        "finishedAt": "2026-12-11T14:46:34.201Z",
+        "wallMs": 113470
+      },
+      {
+        "game": "ELAS",
+        "startedAt": "2026-12-11T14:45:15.853Z",
+        "finishedAt": "2026-12-11T14:47:08.706Z",
+        "wallMs": 100456
+      },
+      {
+        "game": "SYME",
+        "startedAt": "2026-12-11T14:47:08.706Z",
+        "finishedAt": "2026-12-11T14:47:38.351Z",
+        "wallMs": 22308
+      },
+      {
+        "game": "SIGN",
+        "startedAt": "2026-12-11T14:44:42.986Z",
+        "finishedAt": "2026-12-11T14:45:49.782Z",
+        "wallMs": 58839
+      },
+      {
+        "game": "TN36",
+        "startedAt": "2026-12-11T14:45:49.783Z",
+        "finishedAt": "2026-12-11T14:46:27.899Z",
+        "wallMs": 30269
+      },
+      {
+        "game": "POLA",
+        "startedAt": "2026-12-11T14:46:27.900Z",
+        "finishedAt": "2026-12-11T14:46:44.354Z",
+        "wallMs": 10379
+      },
+      {
+        "game": "WEAV",
+        "startedAt": "2026-12-11T14:44:32.119Z",
+        "finishedAt": "2026-12-11T14:45:50.122Z",
+        "wallMs": 69734
+      },
+      {
+        "game": "LKEY",
+        "startedAt": "2026-12-11T14:45:50.123Z",
+        "finishedAt": "2026-12-11T14:46:31.941Z",
+        "wallMs": 34821
+      },
+      {
+        "game": "AMZE",
+        "startedAt": "2026-12-11T14:46:31.942Z",
+        "finishedAt": "2026-12-11T14:46:48.246Z",
+        "wallMs": 10232
+      },
+      {
+        "game": "PRTL",
+        "startedAt": "2026-12-11T14:44:15.556Z",
+        "finishedAt": "2026-12-11T14:45:17.320Z",
+        "wallMs": 51764
+      },
+      {
+        "game": "CAVA",
+        "startedAt": "2026-12-11T14:45:17.320Z",
+        "finishedAt": "2026-12-11T14:46:05.297Z",
+        "wallMs": 37878
+      },
+      {
+        "game": "STCK",
+        "startedAt": "2026-12-11T14:46:05.297Z",
+        "finishedAt": "2026-12-11T14:46:39.897Z",
+        "wallMs": 25288
+      },
+      {
+        "game": "LIFE",
+        "startedAt": "2026-12-11T14:44:22.546Z",
+        "finishedAt": "2026-12-11T14:45:29.048Z",
+        "wallMs": 56876
+      },
+      {
+        "game": "LP85",
+        "startedAt": "2026-12-11T14:45:29.049Z",
+        "finishedAt": "2026-12-11T14:46:22.584Z",
+        "wallMs": 44478
+      },
+      {
+        "game": "CLRS",
+        "startedAt": "2026-12-11T14:46:22.585Z",
+        "finishedAt": "2026-12-11T14:46:59.732Z",
+        "wallMs": 28853
+      },
+      {
+        "game": "SMLP",
+        "startedAt": "2026-12-11T14:44:20.429Z",
+        "finishedAt": "2026-12-11T14:45:07.707Z",
+        "wallMs": 40681
+      },
+      {
+        "game": "SU15",
+        "startedAt": "2026-12-11T14:45:07.708Z",
+        "finishedAt": "2026-12-11T14:45:48.113Z",
+        "wallMs": 33330
+      },
+      {
+        "game": "DAME",
+        "startedAt": "2026-12-11T14:45:48.114Z",
+        "finishedAt": "2026-12-11T14:46:08.093Z",
+        "wallMs": 14313
+      }
+    ],
+    "peakConcurrentGames": 8,
+    "nativeWallMs": 1564054,
+    "replaySpanMs": 702035.0000858307
+  }
+}

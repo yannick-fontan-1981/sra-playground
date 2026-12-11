@@ -1,5 +1,5 @@
 import type { NativeCommand, NativePoint } from '../logos-engine/v6-native-types.ts';
-import { coupledPiecesKey, type CoupledPiece } from './coupled-piece-settling.ts';
+import { coupledPiecesKey, settleCoupledPieces, type CoupledPiece } from './coupled-piece-settling.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, input, noun, pair, relate, sentences, site, such, termList, type Term } from './reasoning-english.ts';
 
@@ -118,4 +118,84 @@ export function projectedPoleChoice(f: ContinuationFacts, evidence: readonly str
   return choiceRationale(selecting ? 'poles.prepare_marked_arrival.v1' : 'poles.project_marked_arrival.v1', why,
     { basis: 'continuation', selecting, probe: false, focus: step.focus, pieces, expected: step.expected, turns, remaining: f.remaining,
       goal, arrangement, grid: f.grid, command: step.action, projectedTurn: turn, peers, delta }, evidence, { expected, goal: arrival });
+}
+
+type NetworkProjection = {
+  basis: 'continuation' | 'direct' | 'measurement' | 'approach';
+  length?: number; alternatives: number; arrangement?: string;
+  layout: { grid: { x: number; y: number; pitch: number; width: number; height: number };
+    goal: NativePoint; floor: string[] };
+  turns: [string, number][]; pieces: CoupledPiece[]; step: NetworkStep; remaining: number;
+};
+
+/** A settled prediction says nothing about how long the mark stays empty.
+ * Keep the endpoints separate from any later animation witnesses. */
+export function networkEndpointChoice(f: NetworkProjection, evidence: readonly string[]) {
+  const { step, basis, pieces, turns, remaining, layout: { goal, grid, floor } } = f;
+  const { focus, action: command, expected } = step;
+  const valid = (p: NativePoint) => point(p) && p[0] < grid.width && p[1] < grid.height && floor.includes(p.join(','));
+  const aligned = (a: NativePoint, b: NativePoint) => a[0] === b[0] || a[1] === b[1];
+  if (new Set(evidence.filter(Boolean)).size < 2 || ![grid.width, grid.height, grid.pitch].every(n => Number.isSafeInteger(n) && n > 0)
+    || step.probe || !valid(goal) || !valid(focus)
+    || !Number.isSafeInteger(remaining) || remaining < 1 || pieces.length < 3 || pieces.length > 6
+    || pieces.length !== expected.length || pieces.some(p => !valid(p.point) || same(p.point, goal)
+      || !Number.isInteger(p.direction) || p.direction < 0 || p.direction > 3)
+    || new Set(pieces.map(p => p.point.join(','))).size !== pieces.length) return;
+  const direct = basis === 'direct', continuing = basis === 'continuation';
+  if (direct ? !Number.isSafeInteger(f.length) || f.length! < 1 || f.length! > remaining
+    : !continuing || f.arrangement !== coupledPiecesKey(pieces)) return;
+  const actor = pieces.find(p => same(p.point, focus));
+  const selecting = command.action_ref === 'ACTION6';
+  if (!actor || actor.selected === selecting || pieces.filter(p => p.selected).length > 1) return;
+  const target = noun('cell', { modifier: 'marked', location: at(goal) });
+  const current = noun('piece', { location: at(focus), ...(!selecting ? { modifier: 'selected' as const } : {}) });
+  const why = [direct ? action('find', { subject: noun('search'), object: noun('route', { article: 'a',
+    with: count('command', f.length!) }), tense: 'past', destination: { preposition: 'to', term: target } })
+    : action('match', { subject: noun('arrangement', { modifier: 'visible' }), object: noun('prediction', { modifier: 'earlier' }) })];
+  const facts = { basis, selecting, probe: false, focus, length: f.length, alternatives: f.alternatives,
+    remaining, pieces, expected, turns, goal, command, grid, arrangement: f.arrangement };
+  const purpose = action('occupy', { subject: noun('piece', { article: 'a' }), object: target });
+  if (selecting) {
+    if ((direct && f.length! < 2) || remaining < 2 || command.data.x !== grid.x + focus[0] * grid.pitch
+      || command.data.y !== grid.y + focus[1] * grid.pitch
+      || coupledPiecesKey(expected) !== coupledPiecesKey(pieces.map(p => ({ ...p, selected: p === actor })))) return;
+    why.push(action('select', { object: current, purpose: action('prepare', { object: noun('turn', { of: noun('face', { article: 'its', modifier: 'marked', plural: true }) }) }) }));
+    return choiceRationale('poles.select_for_turn.v1', sentences(...why), facts, evidence,
+      { goal: purpose, expected: selectionCheck(current, 'all') });
+  }
+  const known = turns.filter(([id]) => id === command.action_ref), delta = known[0]?.[1];
+  if (known.length !== 1 || (delta !== 1 && delta !== -1) || !/^ACTION[1-4]$/.test(command.action_ref)) return;
+  const turned = pieces.map(p => p === actor ? { ...p, direction: (p.direction + delta + 4) % 4 } : p);
+  const settled = settleCoupledPieces(turned, new Set(floor), grid.width, grid.height);
+  if (!settled || coupledPiecesKey(settled) !== coupledPiecesKey(expected)) return;
+  const occupied = settled.some(p => same(p.point, goal));
+  if (direct && (f.length === 1) !== occupied) return;
+  const rotation = action('rotate', { subject: current, manner: delta === 1 ? 'clockwise' : 'counterclockwise',
+    destination: { preposition: 'by', term: quarter } });
+  why.push(action('rotate', { subject: input(Number(command.action_ref.slice(6))), object: current,
+    manner: rotation.manner, destination: rotation.destination, tense: 'should' }));
+  const shifted = settled.flatMap((p,i) => same(p.point, pieces[i]!.point) ? [] : [{ from: pieces[i]!, to: p.point }]);
+  const newCells = settled.filter(p => !pieces.some(q => same(q.point, p.point))).map(p => p.point);
+  const crossing = shifted.filter(({from, to}) => aligned(from.point, goal) && aligned(to, goal)
+    && [0,1].some(k => (from.point[k]! - goal[k]!) * (to[k]! - goal[k]!) < 0));
+  const checks = [check(rotation), check(action('keep', { subject: noun('piece', { modifier: 'other', plural: true }),
+    object: noun('orientation', { article: 'their', plural: true }) }))];
+  if (crossing.length === 1) {
+    const { from, to } = crossing[0]!;
+    why.push(action('cross', { subject: from.selected ? noun('piece', { modifier: 'selected' })
+      : noun('piece', { modifier: 'unselected', location: at(from.point) }),
+      object: target, tense: 'should', destination: { preposition: 'before', term: noun('stop', { article: 'its', modifier: 'projected', location: at(to) }) } }));
+  } else {
+    why.push(action('change', { subject: noun('turn', { article: 'this' }), object: noun('connection', {
+      of: noun('piece', { plural: true }) }), tense: 'can' }));
+  }
+  if (newCells.length) checks.push(check(action('occupy', { subject: noun('piece', { plural: true }),
+    object: count('cell', newCells.length, undefined, 'new'), location: termList(...newCells.map(p => at(p))),
+    destination: { preposition: 'on', term: noun('board', { modifier: 'settled' }) } })));
+  else checks.push(check(action('be', { subject: noun('cell', { plural: true, modifier: 'occupied' }), state: 'unchanged',
+    destination: { preposition: 'on', term: noun('board', { modifier: 'settled' }) } })));
+  checks.push(check(action('be', { subject: target, state: occupied ? 'occupied' : 'empty',
+    destination: { preposition: 'after', term: noun('motion') } })));
+  return choiceRationale('poles.check_settled_turn.v1', sentences(...why), { ...facts, delta, shifted, newCells, crossing, occupied },
+    evidence, { goal: purpose, expected: sentences(...checks) });
 }

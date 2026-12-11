@@ -28,9 +28,14 @@ function read(bytes){
   return changes;
 }
 
-// Only for the closed historical snapshot. Never invert a joint registry.
+import { exactParentRegistries } from '../../../../scripts/sic-exact-parent-registry.mjs';
+export function frozenThirteenth(installed) {
+  if (hash(JSON.stringify(installed)+'\n') === 'b8b658e4589453e9ff9391fde246149d60c93fdbcecb387cef4ed9819963ab40') return installed;
+  return exactParentRegistries(installed).lot2;
+}
+// Project only the authenticated lot 2 parent before rolling back a campaign.
 export function twelfthRegistry(installed){
-  const previous=structuredClone(installed);
+  const previous=structuredClone(frozenThirteenth(installed));
   const changes=read(readFileSync(file));
   for(const {game,sequence,channel,signature,previous:old} of changes){
     const tokens=previous[game][channel];

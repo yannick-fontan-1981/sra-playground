@@ -1,0 +1,598 @@
+{
+  "schema": "sic.clarity-series-verification.v1",
+  "lot": 3,
+  "series": "05c",
+  "sourceSha": "538305d500f6e0f4f757068039165e404a072e50",
+  "runId": 48573726440,
+  "artifactId": 16419392112,
+  "artifactSha256": "2d9ee4941b5a91baf9a65f2e9731e66d105250ff3422ace3d0bc7b45e4feccc1",
+  "status": "Vérification des propositions éditoriales, sans modification du registre commun.",
+  "legend": "Chaque clé de proposedSha256 désigne un champ proposé. Sa valeur est le SHA-256 du texte anglais composé exact en UTF-8. Les champs absents de cet objet restent hérités. Les preuves sont relatives au dossier du lot. Chaque paquet conserve les deux textes et les ancrages du journal natif.",
+  "checks": [
+    "Identité du run, de la source, du jeu, du niveau et du geste.",
+    "Empreintes des paquets, des observations et du résumé, correspondance avec les tranches originales et la chronologie.",
+    "Les champs ont été recomposés et rattachés à la phrase héritée de la même action, avec ses images, les faits conservés et les verdicts éditoriaux. Le SHA du texte ne vaut pas admission.",
+    "Chaque chemin de preuve a été résolu sur le paquet de sa décision ou une décision antérieure du même jeu."
+  ],
+  "totals": {
+    "actions": 59,
+    "fields": 177,
+    "proposed": {
+      "Why": 28,
+      "Check": 56,
+      "Observed": 0
+    },
+    "totalProposed": 84,
+    "keepPrewritten": 93
+  },
+  "games": {
+    "SMLP": {
+      "actions": 59,
+      "fields": 177,
+      "proposed": {
+        "Why": 28,
+        "Check": 56,
+        "Observed": 0
+      },
+      "totalProposed": 84,
+      "keepPrewritten": 93,
+      "report": "smlp-native-review-538305.json",
+      "reportSha256": "11484acba54baa4801bf6e3765e8d7088be8ae8ba996b2669b05943a196bbc4c"
+    }
+  },
+  "actions": [
+    {
+      "game": "SMLP",
+      "level": 1,
+      "action": 1,
+      "proposedSha256": {
+        "Check": "f7579011d0710a6c2f47ed82bf867eecfaf88368f8cda0e0f9df14c624f2b309"
+      },
+      "proof": "evidence-538305/SMLP/action-1.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 1,
+      "action": 2,
+      "proposedSha256": {
+        "Check": "200f411f0c9deb54fe1ecac1f89939ca1d261bd422d9641500809402dbd5bd4c"
+      },
+      "proof": "evidence-538305/SMLP/action-2.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 1,
+      "action": 3,
+      "proposedSha256": {
+        "Why": "9f8facab66f8786eb45392c5a579c10bb8f713c854b9cff1f61a125cb9d20cc1",
+        "Check": "f7579011d0710a6c2f47ed82bf867eecfaf88368f8cda0e0f9df14c624f2b309"
+      },
+      "proof": "evidence-538305/SMLP/action-3.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 4,
+      "proposedSha256": {
+        "Why": "af43bcb2b936ee73133aca7ad1085b38f0025bddf32a5766065b57b702a11039",
+        "Check": "049f7fabbf114a4b2fde21a7ad63c92a4ab81857a8c31753f7cf4f470aa1a545"
+      },
+      "proof": "evidence-538305/SMLP/action-4.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 5,
+      "proposedSha256": {
+        "Why": "4942c943c144a82d14322aed82b0e4dfb39ef1017e35f5e1eea3570439673d15",
+        "Check": "dc4d47d1b34150ae812c78e008d559120a14c656f70b89be00e749f7a6f8e798"
+      },
+      "proof": "evidence-538305/SMLP/action-5.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 6,
+      "proposedSha256": {
+        "Why": "2c9cf236764e305fda6288f7cd35de31af48a31e72918d5b45df420223cde061",
+        "Check": "76cd257db8e2064ee09c62ca847e51793f01e896bc89a58f367b556627dfba4e"
+      },
+      "proof": "evidence-538305/SMLP/action-6.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 7,
+      "proposedSha256": {
+        "Why": "e6b5e1a0b281924909f10efa68170e78f0dd0d9045601efe0ed28d36a739c9d6",
+        "Check": "3f55ade41795a2741533b6ea877498d649277ef8f35a14f50666802838354744"
+      },
+      "proof": "evidence-538305/SMLP/action-7.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 8,
+      "proposedSha256": {
+        "Why": "8d2181cb8903f9daf2f923dc7737132b87f9d2f2ceafc28358c1882008eaca2a",
+        "Check": "698f39170c5ab3b85d2e9dea7e35d47ca126f1cc84bbf79588d5448a6911070d"
+      },
+      "proof": "evidence-538305/SMLP/action-8.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 9,
+      "proposedSha256": {
+        "Why": "b7571c8b7155274df16dc40d1278244d9f6aaa44880bbcbf3272b0b6163c51ce",
+        "Check": "e6bbb4d093a2ee74ef533bb4d50833fc0c6341847a8e3634375302ce6b87531c"
+      },
+      "proof": "evidence-538305/SMLP/action-9.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 10,
+      "proposedSha256": {
+        "Why": "5049040c52fa80c01dab4f711d8f7ae7fd6839ee3c23d382b699064d92e400b4",
+        "Check": "fb4c01c52672d11e44adab2d3eb13fdd2be692515d521176cf77a51410eef854"
+      },
+      "proof": "evidence-538305/SMLP/action-10.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 11,
+      "proposedSha256": {
+        "Check": "e0f46c4dcbf4ad11860722518165eb705fe34d5da4637fa10d3cd3866fe9274a"
+      },
+      "proof": "evidence-538305/SMLP/action-11.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 12,
+      "proposedSha256": {},
+      "proof": "evidence-538305/SMLP/action-12.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 13,
+      "proposedSha256": {
+        "Why": "5a6ea3f2d3cbd8bb6d553808c6343a4ded0a0d510c4da350dd63f14cc1474bb6",
+        "Check": "e3e11ab9e2a8be5e7711e03e045809b1531b92271e7e01d790db0a3b6ee1e274"
+      },
+      "proof": "evidence-538305/SMLP/action-13.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 14,
+      "proposedSha256": {
+        "Why": "66925ba2e91b41e9f0e7d7daf2011cead23579ea43c14a056eb26998821713dd",
+        "Check": "ae1c8aaa6df2f5a943595b936d3aa22bde1903eb9ac1883026b5a554585e4b88"
+      },
+      "proof": "evidence-538305/SMLP/action-14.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 15,
+      "proposedSha256": {
+        "Why": "34f071148e5b65b342e89a41b3a6be7aad96013d3c12faae98a8c03764b6c5d1",
+        "Check": "c2c8fda4c31a4bcc8f3e9a4b83ce155a7087764a5074c0e56cf58958c33d5a41"
+      },
+      "proof": "evidence-538305/SMLP/action-15.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 16,
+      "proposedSha256": {
+        "Check": "d246439c169bbbbdbde0ee90fab0485045ad32a2eb97ce0318f166b9b829d78a"
+      },
+      "proof": "evidence-538305/SMLP/action-16.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 17,
+      "proposedSha256": {},
+      "proof": "evidence-538305/SMLP/action-17.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 18,
+      "proposedSha256": {
+        "Check": "504b5c3894f9b8a8052f3302709974a62d6a2209942cb832b38c312484da1548"
+      },
+      "proof": "evidence-538305/SMLP/action-18.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 19,
+      "proposedSha256": {},
+      "proof": "evidence-538305/SMLP/action-19.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 20,
+      "proposedSha256": {
+        "Why": "3662c3419c795cb9f49d867a6438da7683ec1fe71254503cd5532d24fee4c9c5",
+        "Check": "93f357b6a3c5e39a65ff26f3df37fd8652c0ba03492d318466b425d01b08fac9"
+      },
+      "proof": "evidence-538305/SMLP/action-20.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 21,
+      "proposedSha256": {
+        "Why": "73886096703def053bf0da9d85082d4c279c79b5b910d12f191d5f30bcab155c",
+        "Check": "abe6e0e297aa117c47b4c099eb7f1d6c7b2347c64367c183efec61b48166af4a"
+      },
+      "proof": "evidence-538305/SMLP/action-21.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 22,
+      "proposedSha256": {
+        "Why": "f59ba393e7f1449566d71fcc5ccf9a198237ad8fd376649d524a643b3fd8be94",
+        "Check": "66a08d0517e6f765610c7e563049635d88824d3be79a18e7c33c8d4ea4c222cb"
+      },
+      "proof": "evidence-538305/SMLP/action-22.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 23,
+      "proposedSha256": {
+        "Why": "62e400da6cd87823fb6d4706df2ba8ca81634b70be1e89738c05c503f48f132c",
+        "Check": "06c4f10eb9367844c9fd2b457a1011aa229f4f5c39afd8ea3394adb69000e637"
+      },
+      "proof": "evidence-538305/SMLP/action-23.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 24,
+      "proposedSha256": {
+        "Why": "708a4ae8766c4fe868e4cfb2720e5dee36ed4d7c70d0c639413241a50f93557e",
+        "Check": "c092458f3af1298d298586d7fc7b0358e304774e53a26fc5198cf2b3f51d6850"
+      },
+      "proof": "evidence-538305/SMLP/action-24.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 25,
+      "proposedSha256": {
+        "Why": "d8d6802888481438799189f589233ca73ce7f0446c2eba73d27aae56aa745fb6",
+        "Check": "305a38d2f723203cb8e5243f96271c591d922bf971d5448ad61dd9e8ef4ee272"
+      },
+      "proof": "evidence-538305/SMLP/action-25.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 26,
+      "proposedSha256": {
+        "Why": "9fe0c8f25c47df74cae861890f36f57b18d0c44f591cf0ee75380b0d871e95cf",
+        "Check": "38503eb70265181d9fd03ba87ebdc92a97ca130f36a035868cfe81e234da44fa"
+      },
+      "proof": "evidence-538305/SMLP/action-26.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 27,
+      "proposedSha256": {
+        "Why": "fdce4da6cb7e148b8039b187fd5ac061ff1e42eec87268ae61f32ef48405726e",
+        "Check": "ecf009ff0b52e030cc775b10f1d2d37ae63fa9b37268c2f585a6edacf413a9b8"
+      },
+      "proof": "evidence-538305/SMLP/action-27.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 28,
+      "proposedSha256": {
+        "Why": "a6ec050d4fa501779b5708fa58059ec3f12aac61eb81ed7e075100d621bb72fd",
+        "Check": "6920c1167c07dc8ca94092a1a03a3614f5d2f67b122e697cfb2e62a3a5013cbc"
+      },
+      "proof": "evidence-538305/SMLP/action-28.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 29,
+      "proposedSha256": {
+        "Check": "1adb06efc7f3382827fc2e49b5e960d27e817ae356985ba141af032d941163b7"
+      },
+      "proof": "evidence-538305/SMLP/action-29.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 30,
+      "proposedSha256": {
+        "Check": "312c9d6c20ba2ecebade1fb6a2a69b06e815acb3cbb0036dc54873e5e23be553"
+      },
+      "proof": "evidence-538305/SMLP/action-30.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 2,
+      "action": 31,
+      "proposedSha256": {
+        "Check": "049f7fabbf114a4b2fde21a7ad63c92a4ab81857a8c31753f7cf4f470aa1a545"
+      },
+      "proof": "evidence-538305/SMLP/action-31.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 3,
+      "action": 32,
+      "proposedSha256": {
+        "Why": "65436f27d609f7838c7cf333a47656a180164a98911e25653bbe4014a867be0c",
+        "Check": "34e4681f1879cbca83ab0c209a745ff98f66e1923382fc7b44b3e951b1b754b7"
+      },
+      "proof": "evidence-538305/SMLP/action-32.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 3,
+      "action": 33,
+      "proposedSha256": {
+        "Check": "d4478796e732c71f61cd113f0b209941a2fe11d9173e31b201fe0d308f4cacfc"
+      },
+      "proof": "evidence-538305/SMLP/action-33.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 3,
+      "action": 34,
+      "proposedSha256": {
+        "Check": "8fcafa5bfbbe2beca47ee884c136569b12f4c84ebec7303ad5607f2dcfe3b1d1"
+      },
+      "proof": "evidence-538305/SMLP/action-34.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 3,
+      "action": 35,
+      "proposedSha256": {
+        "Check": "659d94e3faf5c7261038b7b92c18a97ffbaca37c012ad3ce850b770c9c823db7"
+      },
+      "proof": "evidence-538305/SMLP/action-35.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 3,
+      "action": 36,
+      "proposedSha256": {
+        "Check": "8b6fed16e90bb15d8a570d3196d4308161ee5e504f574f9db4281348ee1d3d57"
+      },
+      "proof": "evidence-538305/SMLP/action-36.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 3,
+      "action": 37,
+      "proposedSha256": {
+        "Why": "df7569d336fc801f7408c229c0865b01d5a5c3723b7b8c63855229f029a72a0c",
+        "Check": "69ffaa1e8e3f19146568019bd1ec4e2d5cb07ad793281ca5452353296e751926"
+      },
+      "proof": "evidence-538305/SMLP/action-37.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 4,
+      "action": 38,
+      "proposedSha256": {
+        "Why": "e26d8e1f8ad25333f2fef45af2d9ff7e721abb542276b114551411a4c69ede28",
+        "Check": "1893e7fab54f8b7701c6abd568c4ab6c237fb3a9c9c38e4ee653d3a8893d8aaf"
+      },
+      "proof": "evidence-538305/SMLP/action-38.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 4,
+      "action": 39,
+      "proposedSha256": {
+        "Check": "ec1e6215c0a292ad9878428f7ccc88ddf63810675e288bb1d8a9de2cd2521a74"
+      },
+      "proof": "evidence-538305/SMLP/action-39.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 4,
+      "action": 40,
+      "proposedSha256": {
+        "Check": "9debe91f94a9416e06eac8ea8bf4c698e40ca3209a2c95fa6267fc43d0a8629f"
+      },
+      "proof": "evidence-538305/SMLP/action-40.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 4,
+      "action": 41,
+      "proposedSha256": {
+        "Check": "2a089fc8560c8115442fe9e633b985617568f168dc20198a6774f1976ab4a2e4"
+      },
+      "proof": "evidence-538305/SMLP/action-41.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 4,
+      "action": 42,
+      "proposedSha256": {
+        "Check": "7be37c7c67f80e33dd70bccea16c79f6e103f35fd71dfefe516db2bc9c9dc416"
+      },
+      "proof": "evidence-538305/SMLP/action-42.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 4,
+      "action": 43,
+      "proposedSha256": {
+        "Check": "fd77d06c1ed1e40213000561baae85f33944c07e087c1fee0a56ba5b33c7f37a"
+      },
+      "proof": "evidence-538305/SMLP/action-43.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 4,
+      "action": 44,
+      "proposedSha256": {
+        "Why": "b2a455b5f512bfa0ca76df91b582e305aeb52c3a801e7b66e152e8dffd9973ae",
+        "Check": "6c846b8fb4dc214d75b5f87b6f7b75062b0eb9cc3772ebe1ed4f78b44a639741"
+      },
+      "proof": "evidence-538305/SMLP/action-44.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 5,
+      "action": 45,
+      "proposedSha256": {
+        "Why": "7d39e95773abdffa4548fe335a8fa0d652dd5d5eb007ee5fadbe77d6100d8589",
+        "Check": "39e75a056c3dab177a8fc8980d8a302841d488f649b685c25375800749a4b9b4"
+      },
+      "proof": "evidence-538305/SMLP/action-45.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 5,
+      "action": 46,
+      "proposedSha256": {
+        "Check": "215275bee7e55a86605b0af3fcc5dfc6d2bef535e53c0a5fde2d542841ba9a6a"
+      },
+      "proof": "evidence-538305/SMLP/action-46.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 5,
+      "action": 47,
+      "proposedSha256": {
+        "Check": "0b15924c260cfd47481298553cf9922b52069c3e8b22ea31cc325fcc0f1061d6"
+      },
+      "proof": "evidence-538305/SMLP/action-47.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 5,
+      "action": 48,
+      "proposedSha256": {
+        "Check": "a2d3d06d753e3c3103b6e458a307b2e4215a81afc6fb57a4edd32650e0acf669"
+      },
+      "proof": "evidence-538305/SMLP/action-48.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 5,
+      "action": 49,
+      "proposedSha256": {
+        "Check": "b6099adbca740ffd5f7ed774328f66c3fd47a6670561ee6b8223aab15e14566d"
+      },
+      "proof": "evidence-538305/SMLP/action-49.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 5,
+      "action": 50,
+      "proposedSha256": {
+        "Why": "4e68160125b6fe13f60d785be8f33dbdd192985805d857b81aed650cc9db90d8",
+        "Check": "33f99f42af646ec2453a62835c216f87cca7794fcccc4b55c6819d5992f9d37f"
+      },
+      "proof": "evidence-538305/SMLP/action-50.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 6,
+      "action": 51,
+      "proposedSha256": {
+        "Why": "ac42520bbf108c77498effdb3c505734d77335a8ef1e44b2c4273e75aaf4f8ae",
+        "Check": "9b1268ccd8a1cff715f538ef54fe01044f7404f6ebe3bb19b1d008bef41e21a2"
+      },
+      "proof": "evidence-538305/SMLP/action-51.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 6,
+      "action": 52,
+      "proposedSha256": {
+        "Check": "13ba7df08c659f571dadd123c1a49e264a30d4568d24568715cb735f1daead34"
+      },
+      "proof": "evidence-538305/SMLP/action-52.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 6,
+      "action": 53,
+      "proposedSha256": {
+        "Check": "a76c03f7684db72fba33ac62b3feb9bd3d2b020e5333891cea2ed973b6c0a383"
+      },
+      "proof": "evidence-538305/SMLP/action-53.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 6,
+      "action": 54,
+      "proposedSha256": {
+        "Check": "4b168c4a199a4c0240824e485cefbec763b27f9312f58c0c6ae67f3934d28811"
+      },
+      "proof": "evidence-538305/SMLP/action-54.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 6,
+      "action": 55,
+      "proposedSha256": {
+        "Check": "0e9c4932379974850f9a05a16f9dbd53f3ad717b572d423d53921fe0a5b34f43"
+      },
+      "proof": "evidence-538305/SMLP/action-55.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 6,
+      "action": 56,
+      "proposedSha256": {
+        "Check": "9f2b7a810133cba6fabd1d2a14a80908780615537f44c88caf3a79ad1a948a63"
+      },
+      "proof": "evidence-538305/SMLP/action-56.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 6,
+      "action": 57,
+      "proposedSha256": {
+        "Check": "ddd4d46b4ceb044a111f3ebcf4a3d4b0ca373ad793b0388f51966704eb51a055"
+      },
+      "proof": "evidence-538305/SMLP/action-57.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 6,
+      "action": 58,
+      "proposedSha256": {
+        "Check": "5a068bc3f58bca9e9f37b04a22792f325796c8504a3c99d2a61ed0b6ee724fb9"
+      },
+      "proof": "evidence-538305/SMLP/action-58.json.gz"
+    },
+    {
+      "game": "SMLP",
+      "level": 6,
+      "action": 59,
+      "proposedSha256": {
+        "Why": "eb526603995e353c96d193690c10c6c764fdb3a9a70875ddb7bcd0740e5a7772",
+        "Check": "988a96cd02d158c9b0e565bb694252a9ae393823d221b1b8e00652fdee157969"
+      },
+      "proof": "evidence-538305/SMLP/action-59.json.gz"
+    }
+  ]
+}

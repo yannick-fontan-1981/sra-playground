@@ -1,0 +1,521 @@
+{
+  "schema": "sic.lot3.series23-manifest.v1",
+  "branch": "codex/sic-clarity-lot-3",
+  "resumedHead": "d90c0070fbdb11ccd77b2f83d10480498b1c036e",
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "previousSource": "78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95",
+  "reference": "series-22-manifest.json",
+  "strictSource": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+  "review": {
+    "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+    "targetedRun": 48787528624,
+    "panelRun": 48787528593,
+    "status": "verified",
+    "artifacts": [
+      {
+        "id": 16525311112,
+        "run": 48787528593,
+        "group": "proofs-0",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 49331787,
+        "sha256": "6f1d792a1c9b2ff5e0372af7e55db844d6d2c03b9e12321b53d1ad0657af5a99"
+      },
+      {
+        "id": 16524682387,
+        "run": 48787528593,
+        "group": "proofs-1",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 19557769,
+        "sha256": "ba6ce517fcda962b07e5b000817f950a199bc796dd2f9ee217667a1fdbadec7f"
+      },
+      {
+        "id": 16523733645,
+        "run": 48787528593,
+        "group": "proofs-2",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 20403426,
+        "sha256": "dd34dd657d63a02819542a646f2fc5b1a6d1ab2640139295cf433510f2abc089"
+      },
+      {
+        "id": 16522833836,
+        "run": 48787528593,
+        "group": "proofs-3",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 24678641,
+        "sha256": "0a76bfc05560a866bb38af5b0c9f244745d2e26ab8b4cdd44060c7a42c3960b3"
+      },
+      {
+        "id": 16522634933,
+        "run": 48787528593,
+        "group": "proofs-4",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 20085384,
+        "sha256": "5d2f786688b3d9af6a85780ec45344b1bb267529ecda0a699f1ab7bbdbf18d2f"
+      },
+      {
+        "id": 16524008610,
+        "run": 48787528593,
+        "group": "proofs-5",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 22760448,
+        "sha256": "16b1733d29eb9f35eaa33b8dbb858bef8fad4b857dea38cef7db49032c70e450"
+      },
+      {
+        "id": 16522704617,
+        "run": 48787528593,
+        "group": "proofs-6",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 24356813,
+        "sha256": "f44324829ca1b2da3eeb33c224ac8f77e767788088a2343a5824939ef79a7185"
+      },
+      {
+        "id": 16524616849,
+        "run": 48787528593,
+        "group": "proofs-7",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 15818818,
+        "sha256": "0dd7adf082209f30fc2290b64236dc97811fb670aca200c9f5cbd8af7ff77d8e"
+      },
+      {
+        "id": 16525031464,
+        "run": 48787528593,
+        "group": "readings-0",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 310555,
+        "sha256": "53ffbf8dec2db44b3dccb82976db652d6aacffa47d9ac4970bc581bf59e9a9e4"
+      },
+      {
+        "id": 16523388981,
+        "run": 48787528593,
+        "group": "readings-1",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 137275,
+        "sha256": "7aef899507c2255d80689428c2b7f4e2ba9e621edf2fcf951425a33f92c66495"
+      },
+      {
+        "id": 16523798684,
+        "run": 48787528593,
+        "group": "readings-2",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 154113,
+        "sha256": "380390956fe583f9d731c79ce1bd888576303218291b3e7d58f45edfbfad551c"
+      },
+      {
+        "id": 16523123628,
+        "run": 48787528593,
+        "group": "readings-3",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 202078,
+        "sha256": "fe73e80c6b7d6bf9f7d897b175a7d38af522c45f95f9ec21ad06faf02f590dd6"
+      },
+      {
+        "id": 16522764784,
+        "run": 48787528593,
+        "group": "readings-4",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 153998,
+        "sha256": "f0812fc7d9efb328d04b6861adc4aa69cafceded85fda95c4bd5f3ef30db391b"
+      },
+      {
+        "id": 16523898738,
+        "run": 48787528593,
+        "group": "readings-5",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 131918,
+        "sha256": "30a911130092cd1005d82f9ffbb7aa15371a822add836f4820cbbd6987657330"
+      },
+      {
+        "id": 16524637223,
+        "run": 48787528593,
+        "group": "readings-6",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 180303,
+        "sha256": "afba40251d0bd891eaf02c8436390b5f19b2b98e146553368ba01b4932b6bf25"
+      },
+      {
+        "id": 16524731508,
+        "run": 48787528593,
+        "group": "readings-7",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 128637,
+        "sha256": "5733aabbc480a42c40aba892bc5fd68bc0dd10b193dd4a72be2fd1cf920f3ef0"
+      },
+      {
+        "id": 16524805588,
+        "run": 48787528624,
+        "group": "ss",
+        "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+        "bytes": 54317349,
+        "sha256": "dbf1f5fe9b44f75697be23f3b1e5b53475a135faa06b224148ee275391d8d221"
+      }
+    ]
+  },
+  "strict": {
+    "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+    "targetedRun": 48789988311,
+    "panelRun": 48789988265,
+    "status": "verified",
+    "artifacts": [
+      {
+        "id": 16524812667,
+        "run": 48789988311,
+        "group": "observed-actor-SS08",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 8830,
+        "sha256": "1a5ebb30d27a8abe58d4d4bd890852c195dfe3ca294de4c18e2cbf89c7464a01"
+      },
+      {
+        "id": 16525851850,
+        "run": 48789988311,
+        "group": "observed-actor-SS09",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 10562,
+        "sha256": "76db0e9f2d42b60aa2ef21984462f346e1f5ce864e9beaf42192b23ed9803d21"
+      },
+      {
+        "id": 16526377401,
+        "run": 48789988265,
+        "group": "proofs-0",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 49317859,
+        "sha256": "83c466fb36452a98407debc8e9008813ebc2811d913674b546b749e57ee959ab"
+      },
+      {
+        "id": 16525602886,
+        "run": 48789988265,
+        "group": "proofs-1",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 19561862,
+        "sha256": "d7e0cb1175afc6dbf4a517db294ad9417df63e92b15448b3242a16496515a093"
+      },
+      {
+        "id": 16524529185,
+        "run": 48789988265,
+        "group": "proofs-2",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 20406161,
+        "sha256": "b4367235e3e7b132d1e3ad39501f97ef6dceae0f8d7c7bb17e7230f83f3724cb"
+      },
+      {
+        "id": 16526080551,
+        "run": 48789988265,
+        "group": "proofs-3",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 24682630,
+        "sha256": "dcc93430c2a5620d44d55a8ecd797b3950a2e072efcfb109cf556a15f5eff4ed"
+      },
+      {
+        "id": 16525264192,
+        "run": 48789988265,
+        "group": "proofs-4",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 20088428,
+        "sha256": "4cfda7af7134e517fae42e55d28e9f8c1f67c7beb6f19f0b6a9706d25c691b2b"
+      },
+      {
+        "id": 16526751102,
+        "run": 48789988265,
+        "group": "proofs-5",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 22906882,
+        "sha256": "22967667666f68668c6f5f754f5f0a1ce7e3e8bdf15347993ec017acc1653b32"
+      },
+      {
+        "id": 16526144282,
+        "run": 48789988265,
+        "group": "proofs-6",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 24360872,
+        "sha256": "30e3fff63ca0dedaee6a38f1e01c3ec551b3d4bbcc9467d58759aeb2b5eb6a91"
+      },
+      {
+        "id": 16526147559,
+        "run": 48789988265,
+        "group": "proofs-7",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 15815434,
+        "sha256": "1a7fa3f8885fffa08d0692bd9f545844f9393e616b560a402dd4f032f99c17fd"
+      },
+      {
+        "id": 16525542352,
+        "run": 48789988265,
+        "group": "readings-0",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 310692,
+        "sha256": "583add0685295e36572bd4fa47ce69e0c241b8291c8a1da2ef9cff9a5bb6894c"
+      },
+      {
+        "id": 16525482923,
+        "run": 48789988265,
+        "group": "readings-1",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 137346,
+        "sha256": "9e500690d15d99bb9c0dd656ba7434c132d45e6b4bd7e10edb0e591c8da67f6b"
+      },
+      {
+        "id": 16525946041,
+        "run": 48789988265,
+        "group": "readings-2",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 154259,
+        "sha256": "bc52f2ae07c10ea1f9ae2ed2320daddfa4463be883078af0f653da3340589467"
+      },
+      {
+        "id": 16526195506,
+        "run": 48789988265,
+        "group": "readings-3",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 202273,
+        "sha256": "51d31a290584b0ae91f6e260ad23035af54f938f89690662c4a13f91ba70c34f"
+      },
+      {
+        "id": 16524994539,
+        "run": 48789988265,
+        "group": "readings-4",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 154197,
+        "sha256": "6d0cb4c9e200126c831d3ac456a68577cd83b456f2bc8887797786a8a3868979"
+      },
+      {
+        "id": 16526800985,
+        "run": 48789988265,
+        "group": "readings-5",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 132955,
+        "sha256": "96b7492bffed82b062ead79978ebab9420dd19bfc9f9c4f495e91ccbf365592e"
+      },
+      {
+        "id": 16526218144,
+        "run": 48789988265,
+        "group": "readings-6",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 180546,
+        "sha256": "2998725e02f830915be31340357b9db023fafcf9884db5f1d502239c6b95e9c7"
+      },
+      {
+        "id": 16525526566,
+        "run": 48789988265,
+        "group": "readings-7",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 128827,
+        "sha256": "c696de0126624d874539c5fb006df5f2ec5b93f1e23f42ee5416de8e0e361d77"
+      },
+      {
+        "id": 16526152627,
+        "run": 48789988311,
+        "group": "sic-continuity-actor-composition",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 18647,
+        "sha256": "fae7c501013837fed7b69ad100969a19285e78987d309652025e542e3f208035"
+      },
+      {
+        "id": 16526383847,
+        "run": 48789988311,
+        "group": "sic-continuity-cargo-transport",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 22783,
+        "sha256": "5357174cb39b67c7ac4272788cfe1265ab8d6a50a795206e43ec26c6e43d557d"
+      },
+      {
+        "id": 16527075667,
+        "run": 48789988311,
+        "group": "sic-continuity-carrier-preparation",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 79133,
+        "sha256": "dc7a79044e933fc0a42bd2744e74444c70f9323fdd3de6d3fe008ded96643657"
+      },
+      {
+        "id": 16525987218,
+        "run": 48789988311,
+        "group": "sic-continuity-crossing-rows",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 34358,
+        "sha256": "492818a32f78c5572f0580318dfd2987bf961693908706a63f902d1ee7153cc7"
+      },
+      {
+        "id": 16526153090,
+        "run": 48789988311,
+        "group": "sic-continuity-destination-set",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 23041,
+        "sha256": "0cb1d0c1c4e8b671a664b40ed3f3058784575afb130d08390efe3ecf46427c6d"
+      },
+      {
+        "id": 16525902681,
+        "run": 48789988311,
+        "group": "sic-continuity-grid-navigation",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 14972,
+        "sha256": "afcc92a038f3ab5b6c30773c939bf7f7b59fef020293f4eee2ec314888b08e72"
+      },
+      {
+        "id": 16525178934,
+        "run": 48789988311,
+        "group": "sic-continuity-guarded-passengers",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 21267,
+        "sha256": "79c4e73aba671028c41106a97376b0f5baf06b646b7031fdbe7ac507607f2e6a"
+      },
+      {
+        "id": 16525103037,
+        "run": 48789988311,
+        "group": "sic-continuity-l-axe-violet",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 16285,
+        "sha256": "25ce2d1a86974070c1183315867bf7a086b7021e5502f8b17a6a77b8f2b68e19"
+      },
+      {
+        "id": 16524499664,
+        "run": 48789988311,
+        "group": "sic-continuity-la-force-rouge",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 16504,
+        "sha256": "00dd9a65c24998fcdb2d7f6ccd0789ef72e091c984438c9910f6ab5e0e95a65e"
+      },
+      {
+        "id": 16526077803,
+        "run": 48789988311,
+        "group": "sic-continuity-la-ruse-verte",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 14721,
+        "sha256": "742a97bf7fb4c29811dd64ec874bfc2af90c61e166935fab1de6f182505e5818"
+      },
+      {
+        "id": 16525751907,
+        "run": 48789988311,
+        "group": "sic-continuity-local-carry",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 12102,
+        "sha256": "3ec0774dc26404ae361e7da544504c7382d4a751b58ce91c0bf3b0b87b4ffb16"
+      },
+      {
+        "id": 16525597642,
+        "run": 48789988311,
+        "group": "sic-continuity-marked-field",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 15142,
+        "sha256": "3e4fbe6dde56a186e31091687ff5a9241c99d3933e8899533b9d7d13ec9b654f"
+      },
+      {
+        "id": 16526283721,
+        "run": 48789988311,
+        "group": "sic-continuity-matching-edges",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 17262,
+        "sha256": "d63516463055d49ee0511c8a1cca9147ea1447d56ea84ce356cf8fa31b6f23b3"
+      },
+      {
+        "id": 16526251328,
+        "run": 48789988311,
+        "group": "sic-continuity-mirror-isles",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 26360,
+        "sha256": "77b11b9388275ccd19a05f01994d5fc572ad00a8ee18f0fa8a7a292a3811e0c6"
+      },
+      {
+        "id": 16525743440,
+        "run": 48789988311,
+        "group": "sic-continuity-native-sources",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 2498,
+        "sha256": "7aa2e6e111e73d7f66e46cfac393797521a8b15291e3db3ad0cd6e82826241ce"
+      },
+      {
+        "id": 16526831122,
+        "run": 48789988311,
+        "group": "sic-continuity-observed-openings",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 15413,
+        "sha256": "290f56458bbe95d2bd74e287f8afda1d4bdb001aa90c6c9f83d6bfe73558ea43"
+      },
+      {
+        "id": 16526011640,
+        "run": 48789988311,
+        "group": "sic-continuity-oriented-delivery",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 40408,
+        "sha256": "1f58377ec84181ff56bfd765889fe1a376cd0836cc48e303b933fd18d7cf9e68"
+      },
+      {
+        "id": 16526373555,
+        "run": 48789988311,
+        "group": "sic-continuity-passage-walking",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 14794,
+        "sha256": "32bad2359bfe50cf619c6f528f12da8c46e8cbf36aeae0c0398347a8d699aa1b"
+      },
+      {
+        "id": 16525103492,
+        "run": 48789988311,
+        "group": "sic-continuity-population-preparation",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 22762,
+        "sha256": "3fe7f23274387e919d8ea0ff904923c225bef8efcd8ce45d15c7f819bc3fa3e5"
+      },
+      {
+        "id": 16525113104,
+        "run": 48789988311,
+        "group": "sic-continuity-pressure-transfer",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 14091,
+        "sha256": "23cc35610f5e27ed196b391c19593891690c1b024b5e9ffc3a25bfac41a5bfce"
+      },
+      {
+        "id": 16525522953,
+        "run": 48789988311,
+        "group": "sic-continuity-profile-preparation",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 9419,
+        "sha256": "22207e4f0ac816d41c92c72a7a206a5f9e01d39ec900313d2b29eb9dbfced16a"
+      },
+      {
+        "id": 16526562555,
+        "run": 48789988311,
+        "group": "sic-continuity-public-panel",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 149561,
+        "sha256": "ef5f5d0cb1c0cca27803ed1b9d5527e650b3572517296d3539e07b85934b70bc"
+      },
+      {
+        "id": 16526501444,
+        "run": 48789988311,
+        "group": "sic-continuity-queue-receipts",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 10463,
+        "sha256": "137d733d5eaf414fcaf08005ab27d4e1a621dd9b4365be456e2ce79cfa8c53d4"
+      },
+      {
+        "id": 16526986299,
+        "run": 48789988311,
+        "group": "sic-continuity-support-selection",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 33371,
+        "sha256": "36f0d618fa7db980933162d94a2950e3383e53e7d454ab0075c02f00dd686e70"
+      },
+      {
+        "id": 16525319007,
+        "run": 48789988311,
+        "group": "sic-continuity-surface-routes",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 145335,
+        "sha256": "2fad342d249aef8a3514060de10180557195cfe2cf7c9e8808245c1a85cbd02a"
+      },
+      {
+        "id": 16526578660,
+        "run": 48789988311,
+        "group": "sic-continuity-workshop-phase",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 25290,
+        "sha256": "8f6a8c8a77e13243adc4b485fa14edd26253c9465e76686a2f0ab9d53e83a171"
+      },
+      {
+        "id": 16527702807,
+        "run": 48789988311,
+        "group": "ss",
+        "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+        "bytes": 87308608,
+        "sha256": "f4a58447941bd98aa0cf6c20ffd190d795b8b6a8c9a56c3e76ca33e13f2c7ada"
+      }
+    ]
+  }
+}

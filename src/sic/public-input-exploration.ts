@@ -1,3 +1,4 @@
+import { markApproach, travelTrial } from './mark-approach.ts';
 import { panelChoice, type PanelChoiceFacts } from './choice-panel-rationales.ts';
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import { action as reasonAction, compareTerms, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
@@ -1558,6 +1559,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         const reachesMark = walkingMark && walkingMark[0] === landing[0] && walkingMark[1] === landing[1];
         return { action: step.command, expected_after: step.to, ...(travelExplanation && local.travel ? {
           resolutionExplanation: { why: travelExplanation.why,
+            choice: markApproach(travelExplanation.choice, local.travel.grid, step, walkingMark, index) ?? travelExplanation.choice,
             expected: `Check whether the piece reaches ${travelSquare(local.travel.grid, landing)}. ${reachesMark
               ? 'If contact changes the board, check whether it opens access or advances the level.'
               : 'The walk assumes that the rest of the board stays the same.'}`,
@@ -1581,7 +1583,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
       const comparisonChoice = inputChoice && (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier' || selected.id === 'test_repeated_marker' || selected.id === 'test_repeated_target')
-        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof) : undefined;
+        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof, observation.palette, rows) : undefined;
       const inputExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
@@ -1758,7 +1760,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           : probeExplanation ? { ...probeExplanation, evidence: proof }
             : travelExplanation ? { ...travelExplanation, evidence: proof, ...(revisedWalk ? { revision: revisedWalk } : {}) }
               : placementExplanation ?? comparisonExplanation ?? repeatedProbeExplanation ?? exchangeExplanation);
-      const nativeChoice = panelSourceChoice ?? selectedCoverage?.choice ?? travelExplanation?.choice ?? selectedFallback?.choice ?? comparisonChoice;
+      const nativeChoice = panelSourceChoice ?? selectedCoverage?.choice ?? (local.travel ? travelTrial(travelExplanation?.choice, local.travel.grid, local.travel.moves) : travelExplanation?.choice) ?? selectedFallback?.choice ?? comparisonChoice;
       const explainedSteps = steps?.map(step => {
         const choice = step.resolutionExplanation && 'choice' in step.resolutionExplanation ? step.resolutionExplanation.choice ?? nativeChoice : nativeChoice;
         return { ...step, resolutionExplanation: { ...step.resolutionExplanation, ...(coverageExplanation ?? {}), ...(choice ? { choice } : {}) } };
@@ -2359,7 +2361,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const earlierCompletion = witness ?? survival ?? relation ?? exchangeCompletion;
       const receiver = !earlierCompletion && !fallbackCompletion && fallback && scored && command.action_ref === 'ACTION5'
         && before.available_action_refs.includes('ACTION6') && frames.length >= 3 ? configuredScene(rows) : null;
-      const evidence = earlierCompletion ?? (receiver ? observeReceiverApproach(receiver, rows, frames) : undefined);
+      const evidence = earlierCompletion ?? (receiver ? observeReceiverApproach(receiver, rows, frames, { before, after }) : undefined);
       const walked = !evidence && !fallbackCompletion && scored
         ? observeWinningMarkedWalk(proposal, state.travel, index, before, after, rows, afterRows, frames)
           ?? (state.panelWalker ? observeWinningPanelWalk(proposal, state.panelWalker, index, before, after, rows, afterRows, frames) : undefined)

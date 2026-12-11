@@ -1,0 +1,54 @@
+diff --git a/src/sic/choice-code-route-step.ts b/src/sic/choice-code-route-step.ts
+--- a/src/sic/choice-code-route-step.ts
++++ b/src/sic/choice-code-route-step.ts
+@@ -174,10 +174,13 @@
+     || !natural(scene.size) || !scene.size || !scene.allowed.some(cell => same(cell, start.at))) return;
+   const runs = route.remainingRuns;
+   if (restart ? !point(restart) || same(restart, target) || same(restart, start.at)
+-    || !scene.restarts?.some(at => same(at, restart)) || !hazard || route.kind !== 'fewest_runs_then_edits'
++    || !scene.restarts?.some(at => same(at, restart)) || (!hazard && f.phase !== 'run') || route.kind !== 'fewest_runs_then_edits'
+     || !runs || !natural(runs) || runs < 2 : route.kind !== 'fewest_edits') return;
+   const pauses = wait && wanted.includes(wait.word) ? wait : undefined;
+-  if (!pauses && !restart && !(hazard && f.phase === 'edit')) return;
++  // Plain runs also have a verifiable forecast when every word has an
++  // observed unit motion. The walk below rejects unknown or blocked steps.
++  const plainRun = f.phase === 'run' && !hazard;
++  if (!pauses && !restart && !plainRun && !(hazard && f.phase === 'edit')) return;
+   if (pauses && (!pauses.ref || !evidence.includes(pauses.ref) || effects.some(e => e.word === pauses.word))) return;
+   // Timing labels start at one, while the solver indexes columns from zero.
+   const blocked = hazard?.steps.map(s => s.instruction).sort((a, b) => a - b) ?? [];
+diff --git a/tests/sic-choice-code-route-step.test.ts b/tests/sic-choice-code-route-step.test.ts
+--- a/tests/sic-choice-code-route-step.test.ts
++++ b/tests/sic-choice-code-route-step.test.ts
+@@ -135,3 +135,31 @@
+   base({ ...adjust, remainingEdits: 2 }, editContext);
+   base({ ...adjust, nextOn: false }, editContext);
+ });
++
++test('a straight launch needs measured motions but no pause or blocking band', () => {
++  const direct: CodeProgramFacts = { ...run, hazard: undefined, target: [0, 4],
++    program: ['2', '2', '2', '2'], wanted: ['2', '2', '2', '2'] };
++  const ctx: Context = { ...launch, wait: undefined, scene: { ...scene, goal: [0, 4],
++    allowed: [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4]] } };
++  const [why, check] = read(codeRouteStepChoice(direct, evidence, ctx));
++  assert.match(check, /4 downward steps.*target at row 19, column 12.*level completion/);
++  assert.doesNotMatch(why + check, /pause|blocked|band|marked tile/);
++  base(direct, ctx, evidence.filter(r => r !== ref(1)));
++  base(direct, { ...ctx, scene: { ...ctx.scene, allowed: ctx.scene.allowed.filter(p => p[1] !== 2) } });
++  base({ ...direct, program: ['2', '2', '1', '2'] }, ctx);
++  base({ ...direct, effects: [{ ...direct.effects![0]!, turn: 1 }] }, ctx);
++});
++
++test('a route may end at a measured relay even without a hazard', () => {
++  const relay: CodeProgramFacts = { ...run, hazard: undefined, target: [2, 4], restart: [1, 3],
++    program: ['2', '1', '2', '2'], wanted: ['2', '1', '2', '2'],
++    routeSelection: { kind: 'fewest_runs_then_edits', edits: 2, remainingRuns: 2 } };
++  const ctx: Context = { ...launch, wait: undefined, scene: { ...scene, goal: [2, 4], restarts: [[1, 3]],
++    allowed: [...scene.allowed, [1, 3]] } };
++  const [why, check] = read(codeRouteStepChoice(relay, evidence, ctx));
++  assert.match(why, /2 runs.*marked tile at row 16, column 15.*next run/);
++  assert.match(check, /a downward step, a rightward step, and 2 downward steps.*marked tile.*program stays unchanged/);
++  assert.doesNotMatch(why + check, /level completion|blocked|band/);
++  base(relay, { ...ctx, scene: { ...ctx.scene, restarts: [] } });
++  base({ ...relay, routeSelection: { ...relay.routeSelection!, remainingRuns: 1 } }, ctx);
++});

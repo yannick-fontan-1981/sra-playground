@@ -1,0 +1,663 @@
+{
+  "schema": "sic.lot3.series22-execution.v1",
+  "source": "78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95",
+  "validator": "b9a276aac2aa6e1a1d994b8f630beb51b88bb9ad",
+  "qualification": {
+    "startedAt": "2026-12-11T04:59:21Z",
+    "finishedAt": "2026-12-11T05:55:03Z",
+    "wallSeconds": 3342,
+    "scope": "First strict CI job start through the end of the retained Chromium check. Includes the diagnostic correction interval."
+  },
+  "mainReplaySteps": {
+    "sumSeconds": 1741,
+    "peak": 9,
+    "spanSeconds": 486
+  },
+  "continuity": {
+    "cohorts": {
+      "sumSeconds": 2766,
+      "peak": 8,
+      "spanSeconds": 840
+    },
+    "withActors": {
+      "sumSeconds": 3143,
+      "peak": 10,
+      "spanSeconds": 840
+    }
+  },
+  "allReplaySteps": {
+    "sumSeconds": 4884,
+    "peak": 18,
+    "spanSeconds": 846
+  },
+  "steps": [
+    {
+      "scope": "strict",
+      "job": "Lot 3 producer tests and chronological evidence",
+      "name": "Replay from L1 with the requested reference limits",
+      "startedAt": "2026-12-11T05:01:18Z",
+      "finishedAt": "2026-12-11T05:05:22Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Complete actor campaign / SS09",
+      "name": "Verify all eight official levels in one SIC session",
+      "startedAt": "2026-12-11T05:00:47Z",
+      "finishedAt": "2026-12-11T05:04:54Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Complete actor campaign / SS08",
+      "name": "Verify all eight official levels in one SIC session",
+      "startedAt": "2026-12-11T05:00:36Z",
+      "finishedAt": "2026-12-11T05:02:46Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / actor-composition",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:00:43Z",
+      "finishedAt": "2026-12-11T05:02:54Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / la-force-rouge",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:00:28Z",
+      "finishedAt": "2026-12-11T05:02:18Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / queue-receipts",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:03:49Z",
+      "finishedAt": "2026-12-11T05:04:17Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / profile-preparation",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:03:26Z",
+      "finishedAt": "2026-12-11T05:04:05Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / marked-field",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:02:42Z",
+      "finishedAt": "2026-12-11T05:04:10Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / population-preparation",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:05:21Z",
+      "finishedAt": "2026-12-11T05:06:03Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / observed-openings",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:04:00Z",
+      "finishedAt": "2026-12-11T05:04:55Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / oriented-delivery",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:00:44Z",
+      "finishedAt": "2026-12-11T05:04:37Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / destination-set",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:00:26Z",
+      "finishedAt": "2026-12-11T05:02:31Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / cargo-transport",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:03:14Z",
+      "finishedAt": "2026-12-11T05:04:59Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / l-axe-violet",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:00:35Z",
+      "finishedAt": "2026-12-11T05:01:45Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / local-carry",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:00:27Z",
+      "finishedAt": "2026-12-11T05:01:13Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / mirror-isles",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:00:25Z",
+      "finishedAt": "2026-12-11T05:02:12Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / passage-walking",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:05:31Z",
+      "finishedAt": "2026-12-11T05:06:13Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / la-ruse-verte",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:00:25Z",
+      "finishedAt": "2026-12-11T05:01:35Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / pressure-transfer",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:05:34Z",
+      "finishedAt": "2026-12-11T05:06:41Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / matching-edges",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:05:41Z",
+      "finishedAt": "2026-12-11T05:06:07Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / workshop-phase",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:05:17Z",
+      "finishedAt": "2026-12-11T05:07:34Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / guarded-passengers",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:06:06Z",
+      "finishedAt": "2026-12-11T05:06:57Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / crossing-rows",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:06:07Z",
+      "finishedAt": "2026-12-11T05:07:19Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / support-selection",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:07:16Z",
+      "finishedAt": "2026-12-11T05:08:43Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / public-panel",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:05:50Z",
+      "finishedAt": "2026-12-11T05:12:54Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / carrier-preparation",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:06:57Z",
+      "finishedAt": "2026-12-11T05:14:25Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / surface-routes",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:07:14Z",
+      "finishedAt": "2026-12-11T05:08:22Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / native-sources",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:08:06Z",
+      "finishedAt": "2026-12-11T05:08:15Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "strict",
+      "job": "continuity / Continuity / grid-navigation",
+      "name": "Replay one complete cohort from level one",
+      "startedAt": "2026-12-11T05:08:00Z",
+      "finishedAt": "2026-12-11T05:09:26Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "panel",
+      "job": "Panel 1",
+      "name": "Replay the assigned games in order",
+      "startedAt": "2026-12-11T05:00:40Z",
+      "finishedAt": "2026-12-11T05:02:23Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "panel",
+      "job": "Panel 5",
+      "name": "Replay the assigned games in order",
+      "startedAt": "2026-12-11T05:00:27Z",
+      "finishedAt": "2026-12-11T05:03:00Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "panel",
+      "job": "Panel 0",
+      "name": "Replay the assigned games in order",
+      "startedAt": "2026-12-11T05:00:19Z",
+      "finishedAt": "2026-12-11T05:08:25Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "panel",
+      "job": "Panel 2",
+      "name": "Replay the assigned games in order",
+      "startedAt": "2026-12-11T05:00:25Z",
+      "finishedAt": "2026-12-11T05:02:44Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "panel",
+      "job": "Panel 6",
+      "name": "Replay the assigned games in order",
+      "startedAt": "2026-12-11T05:00:38Z",
+      "finishedAt": "2026-12-11T05:02:59Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "panel",
+      "job": "Panel 7",
+      "name": "Replay the assigned games in order",
+      "startedAt": "2026-12-11T05:00:27Z",
+      "finishedAt": "2026-12-11T05:03:16Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "panel",
+      "job": "Panel 4",
+      "name": "Replay the assigned games in order",
+      "startedAt": "2026-12-11T05:00:26Z",
+      "finishedAt": "2026-12-11T05:02:45Z",
+      "conclusion": "success"
+    },
+    {
+      "scope": "panel",
+      "job": "Panel 3",
+      "name": "Replay the assigned games in order",
+      "startedAt": "2026-12-11T05:00:34Z",
+      "finishedAt": "2026-12-11T05:03:21Z",
+      "conclusion": "success"
+    }
+  ],
+  "jobs": [
+    {
+      "run": 48717283885,
+      "id": 149754832025,
+      "name": "request",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:21Z",
+      "finishedAt": "2026-12-11T04:59:26Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754874698,
+      "name": "Lot 3 producer tests and chronological evidence",
+      "conclusion": "failure",
+      "startedAt": "2026-12-11T04:59:28Z",
+      "finishedAt": "2026-12-11T05:05:55Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875093,
+      "name": "continuity / Complete actor campaign / SS09",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:29Z",
+      "finishedAt": "2026-12-11T05:04:59Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875103,
+      "name": "continuity / TypeScript and continuity contracts",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:29Z",
+      "finishedAt": "2026-12-11T05:05:09Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875178,
+      "name": "continuity / Complete actor campaign / SS08",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:29Z",
+      "finishedAt": "2026-12-11T05:02:50Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875462,
+      "name": "continuity / Continuity / actor-composition",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:28Z",
+      "finishedAt": "2026-12-11T05:02:57Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875479,
+      "name": "continuity / Continuity / la-force-rouge",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:29Z",
+      "finishedAt": "2026-12-11T05:02:21Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875480,
+      "name": "continuity / Continuity / queue-receipts",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:02:24Z",
+      "finishedAt": "2026-12-11T05:04:21Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875503,
+      "name": "continuity / Continuity / profile-preparation",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:02:19Z",
+      "finishedAt": "2026-12-11T05:04:09Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875519,
+      "name": "continuity / Continuity / marked-field",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:01:42Z",
+      "finishedAt": "2026-12-11T05:04:13Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875522,
+      "name": "continuity / Continuity / population-preparation",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:03:00Z",
+      "finishedAt": "2026-12-11T05:06:08Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875532,
+      "name": "continuity / Continuity / observed-openings",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:02:36Z",
+      "finishedAt": "2026-12-11T05:04:59Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875558,
+      "name": "continuity / Continuity / oriented-delivery",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:29Z",
+      "finishedAt": "2026-12-11T05:04:42Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875565,
+      "name": "continuity / Continuity / destination-set",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:29Z",
+      "finishedAt": "2026-12-11T05:02:33Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875568,
+      "name": "continuity / Continuity / cargo-transport",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:01:52Z",
+      "finishedAt": "2026-12-11T05:05:04Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875570,
+      "name": "continuity / Continuity / l-axe-violet",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:29Z",
+      "finishedAt": "2026-12-11T05:01:50Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875578,
+      "name": "continuity / Continuity / local-carry",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:29Z",
+      "finishedAt": "2026-12-11T05:01:16Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875611,
+      "name": "continuity / Continuity / mirror-isles",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:28Z",
+      "finishedAt": "2026-12-11T05:02:15Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875612,
+      "name": "continuity / Continuity / passage-walking",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:04:13Z",
+      "finishedAt": "2026-12-11T05:06:17Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875635,
+      "name": "continuity / Continuity / la-ruse-verte",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:29Z",
+      "finishedAt": "2026-12-11T05:01:39Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875644,
+      "name": "continuity / Continuity / pressure-transfer",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:01:19Z",
+      "finishedAt": "2026-12-11T05:06:45Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875645,
+      "name": "continuity / Continuity / matching-edges",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:04:25Z",
+      "finishedAt": "2026-12-11T05:06:12Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754875669,
+      "name": "continuity / Continuity / workshop-phase",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:04:16Z",
+      "finishedAt": "2026-12-11T05:07:38Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754876868,
+      "name": "continuity / Continuity / guarded-passengers",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:05:02Z",
+      "finishedAt": "2026-12-11T05:07:00Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754876874,
+      "name": "continuity / Continuity / crossing-rows",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:05:07Z",
+      "finishedAt": "2026-12-11T05:07:21Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754876982,
+      "name": "continuity / Continuity / support-selection",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:06:15Z",
+      "finishedAt": "2026-12-11T05:08:47Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754876994,
+      "name": "continuity / Continuity / public-panel",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:04:46Z",
+      "finishedAt": "2026-12-11T05:12:59Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754877076,
+      "name": "continuity / Continuity / carrier-preparation",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:06:10Z",
+      "finishedAt": "2026-12-11T05:14:28Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754877088,
+      "name": "continuity / Continuity / surface-routes",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:06:20Z",
+      "finishedAt": "2026-12-11T05:08:25Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754877158,
+      "name": "continuity / Continuity / native-sources",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:07:03Z",
+      "finishedAt": "2026-12-11T05:08:18Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149754877232,
+      "name": "continuity / Continuity / grid-navigation",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:06:47Z",
+      "finishedAt": "2026-12-11T05:09:29Z"
+    },
+    {
+      "run": 48717283885,
+      "id": 149761041676,
+      "name": "continuity / Executed series and final reconciliation",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:14:33Z",
+      "finishedAt": "2026-12-11T05:15:54Z"
+    },
+    {
+      "run": 48717283891,
+      "id": 149754831279,
+      "name": "Panel 1",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:22Z",
+      "finishedAt": "2026-12-11T05:03:05Z"
+    },
+    {
+      "run": 48717283891,
+      "id": 149754831649,
+      "name": "Panel 5",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:22Z",
+      "finishedAt": "2026-12-11T05:03:59Z"
+    },
+    {
+      "run": 48717283891,
+      "id": 149754831661,
+      "name": "Panel 0",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:22Z",
+      "finishedAt": "2026-12-11T05:09:47Z"
+    },
+    {
+      "run": 48717283891,
+      "id": 149754831682,
+      "name": "Panel 2",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:21Z",
+      "finishedAt": "2026-12-11T05:03:39Z"
+    },
+    {
+      "run": 48717283891,
+      "id": 149754831736,
+      "name": "Panel 6",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:23Z",
+      "finishedAt": "2026-12-11T05:04:07Z"
+    },
+    {
+      "run": 48717283891,
+      "id": 149754831746,
+      "name": "Panel 7",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:22Z",
+      "finishedAt": "2026-12-11T05:04:16Z"
+    },
+    {
+      "run": 48717283891,
+      "id": 149754831766,
+      "name": "Panel 4",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:22Z",
+      "finishedAt": "2026-12-11T05:03:26Z"
+    },
+    {
+      "run": 48717283891,
+      "id": 149754831813,
+      "name": "Panel 3",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T04:59:22Z",
+      "finishedAt": "2026-12-11T05:04:14Z"
+    },
+    {
+      "run": 48719564472,
+      "id": 149762348554,
+      "name": "retained-viewer",
+      "conclusion": "success",
+      "startedAt": "2026-12-11T05:17:35Z",
+      "finishedAt": "2026-12-11T05:55:08Z"
+    }
+  ],
+  "timeUnits": "seconds",
+  "timestamps": "UTC"
+}

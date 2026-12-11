@@ -15,15 +15,15 @@
     },
     {
       "path": "src/sic/choice-rationale.ts",
-      "sha256": "aef92e408405bc0bd32c68b09c7e386975440e217e1e093b20aa013430a1c1a3"
+      "sha256": "6bbf178e26669b0b0b636a1de4a3adf465713948f4e5c0c341cc210787d01846"
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "0911c1730cef44bb5ca0430d87f1b165d62434ee69d501cb2d95f5088cf03206"
+      "sha256": "22118e660e841f0965faa42653fad77457165ccef9cdfd39483907e5f2385a6a"
     },
     {
       "path": "src/sic/resolution-reasoning.ts",
-      "sha256": "80588b4a83167c381cd824581d163cfc148966b8c626f408174b6f4858afe9e1"
+      "sha256": "81ab15756812e8dc8ac07a7771727b0d0ad6d729e0eef6752bf6b1aacb84a72f"
     },
     {
       "path": "src/sic/resolution-language-en.ts",
@@ -39,15 +39,15 @@
     },
     {
       "path": "src/sic/prepared-return.ts",
-      "sha256": "f5b53901b070ab9a1b0afeccd0647e4beafb5ab44b207b2365621e4bc260dda1"
+      "sha256": "aea7094d65a4161db61135b57bc12aa3bf5e30dbc433d3ad5160f6c1c07e7866"
     },
     {
       "path": "src/sic/choice-input-rationale.ts",
-      "sha256": "4cb68e1e5b2a33211603a425f71f1ce2b399a84f5830021de3a60530343463b6"
+      "sha256": "6eacbacf98de19a11a256fd223ca7983d6a19cd676d15de7e48bd15a791f0aa0"
     },
     {
       "path": "src/sic/choice-prepared-rationale.ts",
-      "sha256": "472c3ae169570bf5befd7c5e9da01d0b35b73f7f4b72d8a4f8935637a303b1df"
+      "sha256": "4a3675af611a670853c8ac9dd7bb7a23d0672f433de0a14d5587a148b8d4b303"
     },
     {
       "path": "src/sic/configuration-trial-explanation.ts",
@@ -55,15 +55,15 @@
     },
     {
       "path": "src/sic/test-prepared-effects.ts",
-      "sha256": "d0338660b922df8e4e3ebabb92fafaa298b14643e50427c95a5498ef24848ce5"
+      "sha256": "56e25cb1208cc2f146351117ebcbaed804a912b79567271f04abd11dcff901f2"
     },
     {
       "path": "src/sic/public-input-exploration.ts",
-      "sha256": "4ec18e210797fd3c47a22468aa13204ed54764b3c78a2794ba7f3975f3db0a5f"
+      "sha256": "a0619bf93bcfccb944f9212967ed5aafb1db69dd2da1956f227735b23fc7c26e"
     },
     {
       "path": "src/sic/input-return.ts",
-      "sha256": "1068c2a6b93d5a49ae782ebef78d62dc005ab2ccdba3d0543779d35a500442aa"
+      "sha256": "47b64eb47f70c2ead71b43c57302329138cdff5dedd99efb009ea957f0f07efe"
     },
     {
       "path": "src/logos-engine/v6-native-runtime.ts",
