@@ -20,13 +20,22 @@ Le [barème](../sic-choice-rationale-109/explainability-rubric.md) donne le mêm
 | [PRTL](prtl-native-review-ff9333.json) | `ff9333` | A8–25 | 3,0 | 4,0 | 2,0 | 3,0 | 5,0 | **3,4** |
 | [SIGN](sign-native-review-804e4e.json) | `804e4e` | 29 gestes | 3,5 | 3,5 | 3,0 | 3,0 | 3,4 | **3,3** |
 | [SMLP](series-14-SMLP-review.json) | `1249f740` | 59 gestes, 27/27 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
-| [SS01](series-18.md) | `2868b7ed` | 444 gestes, 62/88 moments | 3,4 | 3,8 | 3,0 | 3,9 | 3,5 | **3,5** |
-| [SS05](series-18.md) | `2868b7ed` | 393 gestes, 26/36 moments | 3,6 | 3,8 | 3,2 | 3,8 | 3,6 | **3,6** |
+| [SS01](series-19.md) | `b40332f1` | 444 gestes, 91/100 moments | 3,7 | 4,0 | 3,5 | 4,0 | 4,6 | **4,0** |
+| [SS05](series-19.md) | `b40332f1` | 393 gestes, 50/57 moments | 3,6 | 4,0 | 3,6 | 4,0 | 4,4 | **3,9** |
 | [STCK](series-11-STCK-review.json) | `0d2bc0fc` | 52 gestes, 20/30 moments | 3,5 | 4,0 | 3,0 | 3,5 | 3,3 | **3,5** |
 | [SU15](series-15-SU15-review.json) | `e8319a47` | 122 gestes, 49/49 moments | 3,0 | 3,3 | 2,7 | 3,0 | 5,0 | **3,4** |
 | [SYME](series-13-SYME-review.json) | `e3ecfceb` | 78 gestes, 29/29 moments | 4,2 | 4,7 | 4,3 | 4,8 | 5,0 | **4,6** |
 | [TN36](series-16-TN36-review.json) | `a6e4699b` | 138 gestes, 45/53 moments | 3,5 | 4,1 | 3,3 | 3,9 | 4,2 | **3,8** |
 | [WEAV](series-08-WEAV-review.json) | `6b8cfd8d` | 50 gestes, 38/38 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
+
+## Série 19
+
+La [lecture des deux parcours](series-19.md) donne les raisons de chaque note, la [comparaison par niveau](series-19-fields.json) et les [décisions sur les 2 511 champs](series-19-review.json). Les 891 admissions précédentes sont conservées. Les quatre premiers axes reposent sur une lecture éditoriale des candidats, indépendamment des couleurs. La [couverture](series-19-coverage.json) est calculée sur la sélection courante. Sur les mêmes moments que la série 18, elle progresse aussi de 62 à 81 sur 88 et de 26 à 29 sur 36, sans perte.
+
+| Jeu | Note sur 5 | Why blancs | Check blancs | Observed blancs | Blancs avant → après | Orange avant → après |
+|---|---:|---:|---:|---:|---:|---:|
+| SS01 | 3,5 → 4,0 | 223 | 353 | 134 | 400 (30,0 %) → 710 (53,3 %) | 932 (70,0 %) → 622 (46,7 %) |
+| SS05 | 3,6 → 3,9 | 129 | 358 | 139 | 491 (41,6 %) → 626 (53,1 %) | 688 (58,4 %) → 553 (46,9 %) |
 
 ## Série 18
 

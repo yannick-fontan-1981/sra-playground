@@ -165,7 +165,7 @@ export function readFieldReviews() {
 
   // Reviewed independently on the two full public trajectories. Apply last
   // so an explicit reserve also retires any earlier vote on that field.
-  for (const filename of ['series-17-review.json','series-18-review.json']) {
+  for (const filename of ['series-17-review.json','series-18-review.json','series-19-review.json']) {
     const positions=join(three,filename);
     const physical=read(positions);
     for(const r of physical.decisions) {

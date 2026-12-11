@@ -1,10 +1,8 @@
 # Reprise — SIC explicabilité, lot 3
 
-## Série 19 · En cours · SS01 et SS05
+## Série 19 · Revue terminée, contrôle final en cours · SS01 et SS05
 
-Point de départ `a3adb7ff`, main `1e48ce6c` déjà ancêtre. L’[archive de référence](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48658732686/artifacts/16462736649) de `8bbf37e6` correspond au SHA-256 publié `c530cd07c8d03e7793d73c05107d477206f06e7dd4e95e15738339c9be387dd1`. Préserver les 400 + 491 admissions, les commandes et les images des 16 niveaux.
-
-SS01 A374–377. L’échange précède une marche interrompue. A375 laisse un seul pixel de la couleur de la pièce dans la case attendue. La silhouette complète réapparaît à A376. À A377 la case de destination change de motif. Son rôle pour le transfert reste à vérifier. Pour SS05, comparer les deux types de repères et les appuis avant de qualifier les ouvertures et les 73 contrôles absents de L7–L8. Corrections des appuis `6d9e16d3`, des transferts et retours partiels `280cd116`. Premier [rejeu réussi](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48675689261) sur `950e8026`, artefact `16468423498`. 837 gestes identiques. Les 73 contrôles ciblés ont un candidat. La lecture a relevé des décomptes trop répétitifs, la destination des appuis laissée implicite et des entrées sur une case préparée sans témoin historique distinct. Affiner ces explications, refaire le contrôle intégral, décider séparément les admissions, puis synchroniser et contrôler en phase `strict`.
+Branche `codex/sic-clarity-lot-3`. Base `a3adb7ff`. Corrections `6d9e16d3`, `280cd116` et `950e8026`. [Première passe](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48675689261), puis [rejeu intégral](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48677156228) sur `b40332f1`, artefact `16470279669`. 16 niveaux et 837 gestes identiques, [1 336 admissions](series-19.md) dont les 891 précédentes. [Notes](SCORES.md) SS01 4,0 et SS05 3,9. Synchroniser le dernier main vers le lot, contrôler le registre, Chromium et la continuité sur le SHA combiné. Aucune fusion vers main ni publication.
 
 ## Série 18 · Terminée · SS01 et SS05
 
