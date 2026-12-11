@@ -40,12 +40,14 @@ import { connectedMaterialChoice } from '../src/sic/choice-connected-material-ra
 import { resolutionSentence, resultClauses } from '../src/sic/resolution-language-en.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const requestPath = process.env.SERIES ? 'docs/diagnostics/sic-clarity-lot-1/campaign-2/series.json'
+const requestPath = process.env.SIC_RECAPTURE === '1' ? 'docs/diagnostics/sic-clarity-lot-1/campaign-6/replay-request.json'
+  : process.env.SERIES ? 'docs/diagnostics/sic-clarity-lot-1/campaign-2/series.json'
   : 'docs/diagnostics/sic-clarity-lot-1/replay-request.json';
 const baselineDirectory = 'docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts';
 const allowed = new Set(['KLOT','GORI','REGN','CD82','DC22','ETAG','EVAS','FITE','FUIT','G50T','GIGO','HOLE','ISOS','KEYD','SB26','SP80','SS03','SS04','SWCH','THER','TU93']);
 const channels = ['reason', 'expectation', 'result'];
-const sourcePaths = ['src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pieces-rationale.ts',
+const sourcePaths = ['src/sic/recheck-directional-controls.ts', 'src/sic/choice-input-rationale.ts', 'src/sic/observed-command-frontier.ts',
+  'src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pieces-rationale.ts',
   'src/sic/animation-contact.ts', 'src/sic/choice-animation-contact-rationale.ts',
   'src/sic/surface-copy.ts', 'src/sic/choice-surface-copy-rationale.ts',
   'src/sic/switched-surface.ts', 'src/sic/observed-surfaces.ts', 'src/sic/choice-route-rationales.ts',

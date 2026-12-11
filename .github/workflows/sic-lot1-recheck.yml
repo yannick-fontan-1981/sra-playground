@@ -1,0 +1,46 @@
+name: SIC lot 1 directional recheck
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-6/replay-request.json]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SIC_RECAPTURE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Freeze commands, limits and source for this runner
+        run: |
+          out="$RUNNER_TEMP/lot1"
+          mkdir -p "$out"
+          npm ci > "$out/npm.log" 2>&1
+          node scripts/prepare-python.mjs > "$out/assets.log" 2>&1
+          node scripts/sic-clarity-lot-1-evidence.mjs prepare "$out/manifest.json"
+          node scripts/sic-clarity-lot-1-evidence.mjs verify-code "$out/manifest.json" "$out/tests"
+          jq -e 'all(.results[]; .exitCode == 0)' "$out/tests/code-validation.json"
+          tail -10 "$out/tests/targeted-tests.log"
+          git ls-tree HEAD src
+      - name: Serial replay with one worker and chronological comparison
+        run: |
+          out="$RUNNER_TEMP/lot1"
+          node scripts/sic-clarity-lot-1-evidence.mjs replay "$out/manifest.json" "$out/native" > "$out/replay.log" 2>&1 || { tail -35 "$out/replay.log" | cut -c1-400; tail -12 "$out/native/native.log" | cut -c1-400; exit 1; }
+          jq -e '.verified and .game == "REGN" and .sourceSha == env.GITHUB_SHA' "$out/native/REGN-route-comparison.json"
+          sha256sum "$out/native/REGN-source-proof.json.gz"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot1-recheck-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lot1/
+          if-no-files-found: error
+          retention-days: 90
