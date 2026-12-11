@@ -1,0 +1,53 @@
+name: EBG 07 G50T off-score continuations
+on:
+  push:
+    branches: [experiment/sic-ebg-production-20261211]
+    paths: [.github/workflows/sic-ebg-priority.yml]
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    name: ${{ matrix.mode }} ${{ matrix.solver }}
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {mode: candidate, solver: sic}
+          - {mode: candidate, solver: sic-fallback}
+          - {mode: reference, solver: sic}
+          - {mode: reference, solver: sic-fallback}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ef6c966b9a31c51ee584a4434f9ef315be6c76f5
+          sparse-checkout: |
+            package.json
+            src
+            scripts
+            public/python
+            reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6
+            docs/architecture/sic-replay-reference-levels-20261126.json
+            docs/architecture/sic-v8-level6-campaign-7bb9f152.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pydantic==2.13.4
+      - name: Native continuation from L1 on the frozen source
+        run: |
+          set -eo pipefail
+          mkdir -p "$RUNNER_TEMP/receipts"
+          # Only the walk frozen at 1105385b on the documentation branch.
+          echo '{"before":155,"commands":[2,4,4]}' > "$RUNNER_TEMP/walk.json"
+          node --max-old-space-size=2100 scripts/ebg07/cell.mjs "$RUNNER_TEMP/walk.json" "$RUNNER_TEMP/receipts" ${{ matrix.mode }} ${{ matrix.solver }} | tee "$RUNNER_TEMP/receipts/progress.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ebg07-${{ matrix.mode }}-${{ matrix.solver }}
+          path: ${{ runner.temp }}/receipts
+          retention-days: 30
