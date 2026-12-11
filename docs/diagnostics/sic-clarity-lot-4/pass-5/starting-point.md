@@ -18,4 +18,4 @@ Le lot part de `511876cc726bd03807c99f30cf3fd466e884e31b`. Après tous les rejeu
 
 Commencer par AS66 L1 A1–4. Retrouver la pièce qui répond, son point de départ et son arrêt sans inférer de trajet à partir du nombre de pixels. Reprendre ensuite AS66 A91, A95, A99, A103, A110, A126–127 et A147–153 comme contre-épreuves. Pour ouvrir ces comparaisons, exécuter `python3 docs/diagnostics/sic-clarity-lot-4/pass-4/verify.py AS66 1 2 3 4 91 127 153`. Puis distinguer visuellement les deux associations essayées à GABA A346–347 et raccourcir les exclusions de ZIPP A69. Pour une reprise d’intégration, commencer au contraire par les 237 champs de WA30 et les 200 de ZIPP dans [recheck.json](../pass-4/recheck.json).
 
-[Passage précédent](pass-3/README.md) · [Intégration de la PR #320](pass-3/merged/README.md)
+[Passage précédent](../pass-3/README.md) · [Intégration de la PR #320](../pass-3/merged/README.md)

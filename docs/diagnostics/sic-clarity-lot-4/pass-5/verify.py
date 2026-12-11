@@ -146,6 +146,11 @@ def verify():
     assert protected['run']==source['continuity'] and protected['contracts']['counts']==[872,872,0]
     sync=read(here/'sync.json')
     assert sync['source']==source['sha'] and sync['behind']==0
+    import re
+    for path in here.glob('*.md'):
+        for target in re.findall(r'\]\(([^ ()]+)\)',path.read_text()):
+            if not target.startswith(('https:', '#')):
+                assert (here/target.split('#')[0]).exists(),(path.name,target)
     print('Verified 21 games and LS20, 11,646 fields, 629 historical changes and 27 protected paths.')
 
 if __name__=='__main__':

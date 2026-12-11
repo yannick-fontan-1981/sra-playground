@@ -1,6 +1,6 @@
 # SIC · lot 4 · campagne 5 en cours
 
-[Point de départ](pass-5/starting-point.md) · [Revue précédente](pass-4/review.md)
+[Point de départ](./starting-point.md) · [Revue précédente](../pass-4/review.md)
 
 GitHub confirme 680e12b8bd7ae9f01057701201ded572c361b705, 64 commits devant main 1e48ce6c03513fe87ef14be3f751fe5031a7fd01, zéro derrière. Aucun changement du registre commun.
 
@@ -26,6 +26,6 @@ WA30 et SC25 séparent contact et progression. SERI, FOGW, PORT et S5I5 sont vé
 
 LS19 et TICT sont rejoués avec LS20 témoin. Le Check et le retour de A324 comparent le motif à la sortie mémorisée. Les six renvois à A272 sont conservés. CRAF, HPDL et MIND ont également terminé. Dernière étape de lecture, contrôler SS02 et SKBN puis construire le dossier de qualification et la continuité.
 
-Les 21 parcours et LS20 témoin ont réussi. Le total éditorial est de 9 551 propositions. Sur SS02, les 35 Check A6–40 sont intacts. [Détail des 21 notes](pass-5/review.md). Chromium rend 2 505 champs blancs et 9 141 orange. Lancer la qualification en lecture seule, attendre l’agrégat de continuité puis vérifier main.
+Les 21 parcours et LS20 témoin ont réussi. Le total éditorial est de 9 551 propositions. Sur SS02, les 35 Check A6–40 sont intacts. [Détail des 21 notes](./review.md). Chromium rend 2 505 champs blancs et 9 141 orange. Lancer la qualification en lecture seule, attendre l’agrégat de continuité puis vérifier main.
 
 La [qualification 48678889610](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48678889610) a associé les 9 551 propositions aux retours et clauses du gel, dont les 629 pertes historiques. Les certificats sont archivés et le registre demeure intact. Prochaine vérification, les 175 niveaux protégés puis la comparaison distante.

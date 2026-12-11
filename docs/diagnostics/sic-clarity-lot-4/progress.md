@@ -10,7 +10,7 @@ Les [9 551 certificats](https://github.com/yannick-fontan-1981/sra-playground/ac
 
 ## Synchronisation finale
 
-GitHub confirme main 1e48ce6c03513fe87ef14be3f751fe5031a7fd01 et le lot 6ea3ca59bda16e160827a6671e507b083c570cb0, 78 commits devant, zéro derrière, avant la remise documentaire. La remise ajoute un commit de vérification. Le [contrôle du dernier commit](https://github.com/yannick-fontan-1981/sra-playground/actions/workflows/sic-lot4-verify-pass5.yml?query=branch%3Acodex%2Fsic-clarity-lot-4) expose son SHA dans le résumé. Aucun changement de production depuis le gel, aucune fusion vers main et aucune publication.
+GitHub confirme main 1e48ce6c03513fe87ef14be3f751fe5031a7fd01 et le lot [47986f307c7a1f6b99f56b64b40c1e292e0066c4](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48680474862), 79 commits devant, zéro derrière, après validation de la remise. Un dernier commit répare les liens relatifs des archives et automatise leur contrôle. Le [contrôle du dernier commit](https://github.com/yannick-fontan-1981/sra-playground/actions/workflows/sic-lot4-verify-pass5.yml?query=branch%3Acodex%2Fsic-clarity-lot-4) expose son SHA dans le résumé. Aucun changement de production depuis le gel, aucune fusion vers main et aucune publication.
 
 ## Sixième campagne
 
