@@ -6,4 +6,6 @@ C10 `2a34ae3d8807745c662b56210017210ca002c83f`, [8 jobs réussis](https://github
 
 [Mesure de main](main-1e48ce6c.json) sur les timelines conservées, mêmes palettes, clauses et preuves. 268 Why, 650 Check et 11 Observed blancs, 10 732 orange, 0 absent. La branche donne 269, 866 et 11 avec les 217 revalidations. Ces mesures ne sont pas un rejeu en direct.
 
-[PR 321](https://github.com/yannick-fontan-1981/sra-playground/pull/321) ouverte. Mesure poussée à aebb1862. Pilote en cours. Les contrôles produisent le registre temporaire par `node scripts/sign-sic-lot1-ordinary.mjs --write`. Vérifier les six champs, les quatre images et les liens DC22 A195–196. Figer les certificats dans Git avant toute fusion. Pas de publication à cette étape.
+[PR 321](https://github.com/yannick-fontan-1981/sra-playground/pull/321) ouverte. Mesure poussée à aebb1862. [Pilote](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48814954993) à da304c67. 262 tests, 26 fichiers de continuité et rapprochement des traces réussis. Première compilation sur les preuves conservées, 6 029 composés potentiels et 5 632 replis. Attendre le verdict de Chromium. Publication en attente.
+
+Exécuter `node scripts/audit-sic-lot1-circuit.mjs /tmp/circuit.json` puis `CIRCUITS=/tmp/circuit.json node scripts/sign-sic-lot1-ordinary.mjs --write` sur cette révision de mesure. Figer les seules variantes confirmées avant le contrôle final.

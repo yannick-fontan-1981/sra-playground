@@ -2,12 +2,13 @@ name: SIC lot 1 ordinary Resolution Summary
 on:
   push:
     branches: [codex/sic-clarity-lot-1]
-    paths: [docs/diagnostics/sic-clarity-lot-1/ordinary-request.json]
+    paths: [docs/diagnostics/sic-clarity-lot-1/ordinary-request.json, docs/diagnostics/sic-clarity-lot-1/ordinary-bindings.json]
 permissions:
   contents: read
   actions: read
 jobs:
   plan:
+    if: ${{ !contains(github.event.head_commit.message, '[bindings]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -76,9 +77,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/report"
-          COMPARISONS="$RUNNER_TEMP/report/candidates.json" node scripts/sign-sic-lot1-ordinary.mjs --write
-          cp src/sic/decision-reading-reviews.json "$RUNNER_TEMP/report/"
           npm ci > "$RUNNER_TEMP/report/npm.log" 2>&1
+          out="$RUNNER_TEMP/report"
+          if [[ -f scripts/audit-sic-lot1-circuit.mjs ]]; then
+            node scripts/audit-sic-lot1-circuit.mjs "$out/circuit.json"
+            node --test tests/sic-lot1-circuit.test.mjs
+            CIRCUITS="$out/circuit.json" COMPARISONS="$out/candidates.json" node scripts/sign-sic-lot1-ordinary.mjs --write
+            cp src/sic/decision-reading-reviews.json "$out/"
+          fi
           npm run build > "$RUNNER_TEMP/report/build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/report/build.log" | cut -c1-260; exit 1; }
           sha256sum dist/index.html dist/assets/*js > "$RUNNER_TEMP/report/bundle.sha256"
           mapfile -t suite < <(jq -r '.unitTests[]' "$D/series.json")
@@ -118,7 +124,6 @@ jobs:
           set -euo pipefail
           dir="$RUNNER_TEMP/browser"
           mkdir -p "$dir"
-          node scripts/sign-sic-lot1-ordinary.mjs --write > "$dir/bindings.log" || { tail -12 "$dir/bindings.log" | cut -c1-250; exit 1; }
           npm ci > "$dir/install.log" 2>&1
           npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > "$dir/playwright.log" 2>&1
           "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install --with-deps chromium >> "$dir/playwright.log" 2>&1

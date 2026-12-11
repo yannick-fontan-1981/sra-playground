@@ -1,3 +1,4 @@
+import { circuitReading } from './circuit-reading.ts';
 import { sha256Bytes, symbolicDigest } from '../logos-engine/v6-hash.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import { captureChoiceRationale, type CapturedChoiceRationale } from './choice-rationale.ts';
@@ -22,7 +23,7 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 // No return, verdict or later action can enter either intent channel.
 function intention(choice: CapturedChoiceRationale, command: Command, before: NativeRows) {
-  return gripReading(choice, command, before) ?? remoteIntent(choice, command, { frame: before });
+  return gripReading(choice, command, before) ?? circuitReading(choice, command, before) ?? remoteIntent(choice, command, { frame: before });
 }
 
 /** Collect clauses while the uncropped public observations are still available.
@@ -49,7 +50,7 @@ export function captureReading(choice: CapturedChoiceRationale | undefined, rece
     if (grip) comparison = { before, after };
     fields.result = grip ?? observedRelations(choice, command,
       { frame: before, frames: [], level: at.level, levelsCompleted: boundary.completed, state: boundary.fromState },
-      { frame: after, frames, level: at.level, levelsCompleted: boundary.total, state: boundary.state }, receipt, false);
+      { frame: after, frames, level: at.level, levelsCompleted: boundary.total, state: boundary.state }, receipt, false) ?? circuitReading(choice, command, before, after)?.result;
   }
   if (fields.reason || fields.expectation || fields.result) return { command, fields, ...(comparison && { comparison }) };
 }
