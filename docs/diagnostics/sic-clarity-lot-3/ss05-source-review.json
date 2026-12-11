@@ -1,0 +1,462 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "06",
+  "game": "SS05",
+  "branch": "codex/sic-clarity-lot-3",
+  "reviewDate": "2026-12-10",
+  "basis": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "sampleSha256": "1d0b24fbc77465b8d2cdd9a95d2021aae9c6f250d7ef86fb25370c8188ba7628",
+    "receiptActions": 393,
+    "receiptByLevel": [
+      36,
+      65,
+      51,
+      87,
+      31,
+      26,
+      59,
+      38
+    ],
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "sourceProof": {
+      "game": "SS05",
+      "kind": "github_actions_native_replay",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "runId": 48395000648,
+      "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SS05.json",
+      "receiptSha256": "8838ce482a43fb47046923406488eb32039bc33b4480c7af02c4cf38ce975202",
+      "receiptBytes": 69485,
+      "sourceDirty": false,
+      "checkoutDirty": true,
+      "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+      "archive": {
+        "sha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+        "bytes": 66976044,
+        "id": 16332986790,
+        "name": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+      },
+      "member": "candidate.jsonl",
+      "memberDigest": {
+        "sha256": "bd8dce5da1ae01c3a11dcd469c13a48682b811b88ad1e5828856210a9a15ce11",
+        "bytes": 216286
+      },
+      "index": {
+        "path": "by-game/SS05.jsonl.gz",
+        "rows": 393,
+        "sha256": "3efdb894ce7261ea51f2f6ff4578fbd34512026d65716274d8f16b92c9564469",
+        "bytes": 252882
+      },
+      "artifact": {
+        "sha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+        "bytes": 66976044,
+        "id": 16332986790,
+        "name": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+      },
+      "receiptMember": "candidate.jsonl"
+    },
+    "inputsSha256": {
+      "docs/diagnostics/sic-clarity-lot-3/series-06-prereview.json": "0c8cee824f9b2bc9119b2d661709dea06080f02c1805016bb71582ba007103ef",
+      "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SS05.json": "8838ce482a43fb47046923406488eb32039bc33b4480c7af02c4cf38ce975202",
+      "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz": "9c4f8fcab5295608d511f1acb2233a584293095ef639f0c5f943b49c279468d2",
+      "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz": "066278e058e138fc6d30edb50d847480a5a423c63ebbf888e7e6c91133513b91"
+    }
+  },
+  "scope": "Relecture du reçu natif F, des cinq échantillons dynamiques et des neuf comparaisons de champs de la série 06. Les deux échantillons complémentaires A2 et A356 servent uniquement à suivre les faits. Aucune nouvelle note, activation ou conclusion sur un retour de la nouvelle version avant son rejeu.",
+  "verifiedComparisons": [
+    {
+      "id": "SS05:L1:action:1",
+      "level": 1,
+      "globalSequence": 1,
+      "localSequence": 1,
+      "command": {
+        "id": 1
+      },
+      "criterion": "carry.measure_direction_with_outline",
+      "legacyText": {
+        "reason": "This input has no measured direction for the piece with the visible outline. The outline gives SIC a reference for tracking what the command moves.",
+        "expectation": "Compare the position of the outlined piece and the nearby movable pieces with the position before the command.",
+        "result": "This input moved the outline and the controlled piece to row 12, column 5. A matching magenta shape appears 3 pixels up from its previous position. Whether this command directly controls the shape remains open."
+      },
+      "composedText": {
+        "reason": "The direction of Up requires the measurement. The outline identifies the tracked piece.",
+        "expectation": null,
+        "result": "A pattern moved from pixel (15, 39) to pixel (15, 36)."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4b530cd04298862a",
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 189350722,
+          "bytes": 87782,
+          "sha256": "d8d17237abbcefc7839cf90b4b7714316d24e7eeb9d45fab3cf2a78fcadc3e75"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 378130862,
+          "bytes": 63248,
+          "sha256": "0d06269b2b774add06d8ef8086f3da001c43f6923fb63f63e1f8d6f2f38464e1"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4b530cd04298862a",
+        "sourceChoiceSha256": "ae0d128e6d3ab54bea61be1ae4053e69db2c09b1e7379038b9563d3d8565a8ac",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4b530cd04298862a"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4b530cd04298862a"
+        ],
+        "beforeSha256": "62c84dd11abf4ddfa3e0ff588783fd906feb978f4c14c02b821e8f5e258adced",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 378194110,
+          "bytes": 11961,
+          "sha256": "056a838d2a2e63a7b53f987ef424c82d7895839e6247388f477ecd191a97e7d0"
+        }
+      },
+      "review": {
+        "reason": {
+          "finding": "The composed Why preserves the unmeasured direction and outline as a tracking cue. The phrase 'direction of Up requires the measurement' is less natural than the inherited purpose. No new channel admission is made.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "expectation": {
+          "finding": "No composed Check. Preserve the requested comparison of the outlined actor and nearby movable pieces.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "result": {
+          "finding": "The pixel displacement omits the identity of the outlined actor, the matching magenta shape and the explicit uncertainty about direct control. Those are useful legacy distinctions, not justified by a generic pattern displacement alone.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        }
+      },
+      "factPaths": [
+        "facts.observe",
+        "facts.before.actor",
+        "facts.step.action",
+        "facts.target"
+      ],
+      "nextAction": "Inspect the acquired before/after pair for actor identity and the separate matching pattern; preserve measured displacement without upgrading it to a direct-control claim."
+    },
+    {
+      "id": "SS05:L3:action:103",
+      "level": 3,
+      "globalSequence": 103,
+      "localSequence": 2,
+      "command": {
+        "id": 1
+      },
+      "criterion": "carry.prepare_joint_contact",
+      "legacyText": {
+        "reason": "The route goes through row 11, column 8 to bring the two pieces into contact at row 7, column 15 and row 7, column 16.",
+        "expectation": "Check that the outlined piece reaches row 11, column 8 and the movable pieces keep their positions.",
+        "result": "The outlined piece reached row 11, column 8. The movable pieces kept their positions."
+      },
+      "composedText": {
+        "reason": "The return of action 102 supported the prediction. The search did not find the route to the exit. The initial arrangement does not have the contact of 2 pieces. The projected route can form the contact of 2 pieces. The effect of the contact requires the measurement.",
+        "expectation": null,
+        "result": "A pattern moved from pixel (24, 36) to pixel (24, 33). The return supported the prediction after Up."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:0cededb8c9905c51",
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 219090754,
+          "bytes": 371711,
+          "sha256": "328ddf5e81891f3d568d3012d9d2eb4557df0ef3272693b3d2048cb5a75c3dfd"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 406721805,
+          "bytes": 258147,
+          "sha256": "952a2edf2b0c00c8ee899709aca6f28bfd65fd1c4cc8e2f85e29c46abc61b57d"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:0cededb8c9905c51",
+        "sourceChoiceSha256": "bf0f6a6da7735b2c08f1f329730405bd8917dae7e677745473f65d154c88bdf2",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:102:frame:bcc85ed983fd11eb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:91:frame:f81409a29146100c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:90:frame:aa57556c1f24f781",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:101:frame:75794c172020f0e1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:89:frame:006b9c2dbe215491",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0cc7625d2b5899e5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:10149467d4bb9f31",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:33:frame:b942f433fa90fe47",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:0cededb8c9905c51"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:102:frame:bcc85ed983fd11eb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:91:frame:f81409a29146100c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:90:frame:aa57556c1f24f781",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:101:frame:75794c172020f0e1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:89:frame:006b9c2dbe215491",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0cc7625d2b5899e5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:10149467d4bb9f31",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:33:frame:b942f433fa90fe47",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:0cededb8c9905c51"
+        ],
+        "beforeSha256": "a7f49bccc9b43222e568f633763c1d2a9956082d7bb92ca0c571e347f48dd88f",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 406979952,
+          "bytes": 105412,
+          "sha256": "b57b3e4242cb7bfaa4d2022dd93ab6fbbdaf17c85d9c3935b5d7d424a5ffbb3b"
+        }
+      },
+      "review": {
+        "reason": {
+          "finding": "The failed exit search and unmeasured joint-contact purpose are valuable additions, but the composed Why omits the current waypoint and both contact sites that the inherited text names. A novice cannot locate the pair or relate this Up to the contact plan.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "expectation": {
+          "finding": "No composed Check. Preserve actor destination and unchanged movable-piece positions as separate observations.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "result": {
+          "finding": "The pattern displacement and generic supported label lose the outlined actor's identity and the unchanged peers.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        }
+      },
+      "factPaths": [
+        "facts.index",
+        "facts.before",
+        "facts.step.after",
+        "facts.composition.searches",
+        "facts.composition.target"
+      ],
+      "nextAction": "Read actions 102 through the actual contact return in order. Bind the current actor waypoint and the two planned contact sites to the retained composition, while keeping its effect unmeasured."
+    },
+    {
+      "id": "SS05:L8:action:393",
+      "level": 8,
+      "globalSequence": 393,
+      "localSequence": 38,
+      "command": {
+        "id": 3
+      },
+      "criterion": "carry.reuse_feasible_carry_route",
+      "legacyText": {
+        "reason": "The measured crossing makes the exit reachable from the outlined piece’s current position.",
+        "expectation": "Check that the outlined piece reaches the exit at row 19, column 11 and that the game records completion.",
+        "result": "The winning animation shows the controlled piece reach the identified exit square. The game recorded another completed level."
+      },
+      "composedText": {
+        "reason": "The return of action 392 supported the prediction. The measured model found the route of 5 commands to the destination at pixel (33, 57). The projected movement preserves 2 held controls.",
+        "expectation": null,
+        "result": "SIC completed level 8."
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:393:frame:8f4b4876046ca92b",
+      "sourceProof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 324036413,
+          "bytes": 354507,
+          "sha256": "4281c5cbd9de5c6507ddfa596eceefbcc09c6fe7b4bab6b038fb3cefa51d9b09"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 513135467,
+          "bytes": 254735,
+          "sha256": "953839fffcb43d995b7e36b163c801c3cbc32a9b8c4e581d44cb1acfc706d6a5"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:393:frame:8f4b4876046ca92b",
+        "sourceChoiceSha256": "571d9c771fb924bee92bdb3d878867cfb48acb57736de530b2a4249885637367",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:389:frame:d9ca9dd6fdb5df8d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:382:frame:33e4f6dc1ee6dac8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:388:frame:61bfeae7c0ec50da",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:383:frame:de8dc3ba1a1ce2f7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0cc7625d2b5899e5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:376:frame:2e172a31da8f9364",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:377:frame:c45262a3bcbc8315",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:231:frame:8d57a9b0a8925184",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:245:frame:ae7d6c91ee0be288",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:108:frame:b96e7f3fd32e891c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:393:frame:8f4b4876046ca92b"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:389:frame:d9ca9dd6fdb5df8d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:382:frame:33e4f6dc1ee6dac8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:388:frame:61bfeae7c0ec50da",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:383:frame:de8dc3ba1a1ce2f7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0cc7625d2b5899e5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:376:frame:2e172a31da8f9364",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:377:frame:c45262a3bcbc8315",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:231:frame:8d57a9b0a8925184",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:245:frame:ae7d6c91ee0be288",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:108:frame:b96e7f3fd32e891c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:393:frame:8f4b4876046ca92b"
+        ],
+        "beforeSha256": "c583ba9a6cc84eb994a79e69794e36a50b86bd145df3d79fb0046b29b20ac74b",
+        "publicCommandSha256": "a22883e93273fa52419f3f34bb7e1125f2cd14a1f32561e419adc15324916c4b",
+        "acquired": {
+          "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 513390202,
+          "bytes": 119279,
+          "sha256": "ba3625d4d9d3be7a56e49e1b2483701fb1b8ab5fdfebf5051d50357e4a43758f"
+        }
+      },
+      "review": {
+        "reason": {
+          "finding": "The 5-command count is the retained bridge plan total at zero-based index 4, so only the present command remains. The text does not label that distinction. Two held controls are retained, but the text does not locate them. Do not infer five future commands.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "expectation": {
+          "finding": "No composed Check. Preserve the identified exit landing and the independent official-completion check.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        },
+        "result": {
+          "finding": "Official completion is true in the native receipt, but the candidate omits the physical exit arrival retained by the legacy result.",
+          "verdict": "no_new_admission",
+          "retainLegacyOrange": true
+        }
+      },
+      "factPaths": [
+        "facts.index",
+        "facts.bridge.commands",
+        "facts.before.actor",
+        "facts.step.after.actor",
+        "facts.exit",
+        "facts.marks",
+        "facts.before.bodies",
+        "facts.step.after.bodies"
+      ],
+      "nextAction": "Read the full retained bridge sequence ending at action 393 and its completion frame. Distinguish total, remaining including this command, held controls, and physical arrival."
+    }
+  ],
+  "sourceFiles": {
+    "src/sic/observed-field-carry.ts": "7ee46bcafae1006323d5c24b98cf64c6cbc4ac2fab75d6b2d59396d505e38f3b",
+    "src/sic/choice-field-carry-step.ts": "6af2855492844eef56f647aa76e269616162c86a0c23921a4d87844f41b9483a",
+    "tests/sic-choice-field-carry-step.test.ts": "11ebf5cafd961a2dfaf19434030c0b62091d6977229e38e331fd7f991806e475"
+  },
+  "newAdmissions": 0,
+  "decisions": [
+    {
+      "actions": [
+        1,
+        2
+      ],
+      "why": "Up n’a pas encore de mesure au départ. Garder le repère du contour et les voisins. La commande suivante ne cite le mouvement antérieur que si le témoin de transport et la direction désignent ce retour.",
+      "check": "Comparer les déplacements du contour et des deux pièces sans attribuer la commande à une pièce avant observation. À A2, différencier la case du contour de celle de la pièce transportée.",
+      "observed": "La translation du motif seule ne prouve pas le contrôle direct. Maintenir la réserve de l’hérité."
+    },
+    {
+      "actions": [
+        102,
+        103,
+        139
+      ],
+      "why": "A103 est le deuxième geste du préfixe. La première recherche n’a pas trouvé de sortie et la recherche de contact a projeté 38 commandes. Les deux sites en ligne 7, colonnes 15 et 16, sont distincts de la prochaine position du contour en ligne 11, colonne 8.",
+      "check": "Ne tester le contact qu’au pas indiqué par la recherche et avec les deux pièces sur les sites projetés. Dans les préfixes, distinguer les mouvements de la simple conservation de position.",
+      "observed": "La recherche fournit une hypothèse de contact. Retrouver le véritable consommateur et inspecter les deux sites et le plateau au retour."
+    },
+    {
+      "actions": [
+        356,
+        389,
+        393
+      ],
+      "why": "Pour la traversée, distinguer le contrôle à occuper du prochain emplacement de la pièce. Recompter les commandes restantes sur le chemin complet vers la sortie et calculer les marques tenues sur la même case avant et après.",
+      "check": "À A393, vérifier la sortie ligne 19, colonne 11 puis la fin officielle. Les premiers pas ne doivent pas annoncer de victoire.",
+      "observed": "Vérifier le déplacement physique jusqu’à la sortie sur l’animation avant de lire la fin officielle. Garder le détail hérité si le composé ne rapporte que le score."
+    }
+  ],
+  "implementation": "Le producteur dédié conserve la phase et le pas de la grille pour convertir les positions de tuiles en cases, les références de direction, le témoin de transport et les marques conservées. Le choix des mouvements, la grammaire et les modules partagés restent inchangés. Les contrôles de validité retombent sur la branche antérieure.",
+  "tests": {
+    "files": [
+      "tests/sic-choice-field-carry-step.test.ts",
+      "tests/sic-choice-transport-rationales.test.ts"
+    ],
+    "passed": 43,
+    "isolatedTests": 5,
+    "typecheck": "TypeScript strict ciblé",
+    "scope": "Cas synthétiques inspirés des faits F, références de décision simulées. Test des sites identiques, d’une grille décalée, d’un témoin absent, de la portée et du décompte incohérent. Aucun rejeu de jeu dans ces tests."
+  },
+  "nextReview": [
+    1,
+    2,
+    3,
+    4,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    356,
+    357,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393
+  ]
+}

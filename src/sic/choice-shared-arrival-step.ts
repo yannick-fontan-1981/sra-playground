@@ -1,7 +1,7 @@
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { sharedArrivalChoice } from './choice-visual-rationales.ts';
-import { action, check, count, noun, pair, reference, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, reference, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 
 type Facts = Parameters<typeof sharedArrivalChoice>[0];
 type Scene = {
@@ -36,7 +36,7 @@ function opening(f: Facts, scene: Scene, evidence: readonly string[]) {
   if (scene.launchRef || scene.editRef || f.ready || f.edits || f.observed.length || f.ticks.length
     || f.baselineMatching !== null || f.orders !== null || f.launchTie || scene.delays.length || scene.clocks.length) return;
   const actors = scene.actors.length === 2 ? termList(...scene.actors.map(([ink, x, y]) =>
-    noun('piece', { ink, location: at([x, y]) }))) : pieces(scene);
+    noun('piece', { distinguishTint: true, ink, location: at([x, y]) }))) : pieces(scene);
   const why: Clause[] = [action('share', { subject: actors, object: receiver(scene) })];
   if (!f.timed && f.lengths[0] !== f.lengths[1]) why.push(action('differ', {
     subject: noun('route', { article: 'their', plural: true }), destination: { preposition: 'in', term: noun('length', { article: undefined }) } }));
@@ -95,9 +95,98 @@ function projected(f: Facts, scene: Scene, evidence: readonly string[]) {
   return choiceRationale('shared-arrival.test-timing', sentences(...why, goal), { ...f, scene }, evidence, { goal, expected: launchCheck(scene, step) });
 }
 
-/** Only refine a launch or a two-route edit with its cited pre-command facts.
- * Gate edits and projections with several possible dates retain the earlier certificate. */
-export function sharedArrivalStepChoice(f: Facts, evidence: readonly string[], scene: Scene) {
+type Gate = { point: NativePoint; open: boolean };
+export type TimingProof = {
+  start: Scene['actors'];
+  receiver: NativePoint;
+  orderCount: number;
+  gates: readonly Gate[];
+  plan: readonly { point: NativePoint; toggles: readonly NativePoint[] }[];
+  options: readonly { first: string; edits: number; matches: number }[];
+  previous?: { ref: string; changes: readonly Gate[] };
+};
+const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
+const passage = (point: NativePoint) => noun('passage', { location: at(point) });
+
+// Scope an edit to the scene measured on launch. A prior change must come
+// from the immediately preceding return, never from the current forecast.
+function timedChoice(f: Facts, scene: Scene, evidence: readonly string[], proof: TimingProof) {
+  const { edit, editRef, launchRef } = scene, { plan, gates, options, previous } = proof;
+  const { orders, matchingOrders: matches, baselineMatching: baseline } = f;
+  const [step] = f.ticks;
+  if (!launchRef || !f.timed || f.ready || !orders || !natural(orders) || proof.orderCount !== orders
+    || !matches || !natural(matches) || matches > orders || baseline == null || !natural(baseline)
+    || f.ticks.length !== 1 || !step || !natural(step) || !same(proof.receiver, scene.receiver)
+    || JSON.stringify(proof.start) !== JSON.stringify(scene.actors) || plan.length !== f.edits
+    || f.observed.length !== scene.actors.length || !f.observed.some(t => t !== null)
+    || f.observed.some(t => t !== null && !natural(t)) || !scene.delays.every(natural)
+    || scene.clocks.some(cycle => !cycle.includes(true) || !cycle.includes(false))
+    || (editRef ?? launchRef) !== evidence[0] || !!previous !== !!editRef
+    || !gates.length || new Set(gates.map(g => String(g.point))).size !== gates.length
+    || gates.some(g => !validPoint(g.point) || typeof g.open !== 'boolean')
+    || options.some(o => !natural(o.matches) || !natural(o.edits) || !o.edits || o.matches > matches
+      || o.matches === matches && o.edits < f.edits || !gates.some(g => String(g.point) === o.first))) return;
+  const why: Clause[] = [];
+  if (previous) {
+    if (previous.ref !== editRef || !previous.changes.length || previous.changes.some(change =>
+      !gates.some(g => same(g.point, change.point) && g.open === change.open))) return;
+    if (previous.changes.length > 2 || new Set(previous.changes.map(c => String(c.point))).size !== previous.changes.length) return;
+    const observed = (g: Gate, first: boolean) => action(g.open ? 'open' : 'close', {
+      subject: first ? noun('click', { modifier: 'earlier', evidenceActionRef: previous.ref }) : undefined,
+      object: passage(g.point), tense: 'past' });
+    const [a, b] = previous.changes;
+    why.push(b ? relate('and', observed(a!, true), observed(b, false)) : observed(a!, true));
+  }
+  const models = count('model', matches, orders, 'compatible');
+  const motion: Term[] = [];
+  if (scene.delays.some(delay => delay > 0)) motion.push(noun('pause', { article: undefined, modifier: 'measured', plural: true }));
+  if (scene.clocks.length) motion.push(noun('opening', { article: undefined, modifier: 'periodic', plural: true }));
+  if (edit) {
+    if (f.launchTie || baseline !== 0 || !plan.length || !same(plan[0]!.point, edit)
+      || !options.some(o => o.first === String(edit) && o.edits === plan.length && o.matches === matches)
+      || plan.some(e => !e.toggles.some(p => same(p, e.point)) || e.toggles.some(p => !gates.some(g => same(g.point, p))))
+      || new Set(plan.map(e => String(e.point))).size !== plan.length) return;
+    why.push(action('predict', { subject: noun('model', { article: 'no', modifier: 'compatible' }),
+      object: noun('arrival', { article: 'a', modifier: 'shared' }), instrument: noun('setting', { modifier: 'current', plural: true }) }));
+  } else if (!previous || plan.length || matches >= orders || !f.launchTie || baseline !== matches
+    || !options.some(o => o.matches === matches)) return;
+  why.push(action('predict', { subject: models, object: noun('arrival', { article: 'a', modifier: 'shared', location: reference('step', step) }),
+    ...(edit ? { destination: { preposition: 'after' as const, term: count('change', plan.length) } }
+      : { instrument: noun('setting', { modifier: 'current', plural: true }) }) }));
+  if (motion.length && (!previous || !edit)) why.push(action('include', { subject: noun('motion', { modifier: 'predicted' }), object: termList(...motion) }));
+  if (!edit) {
+    const goal = action('use', { object: input(5), purpose: action('test', { object: noun('prediction'),
+      destination: { preposition: 'without', term: noun('change', { article: undefined, modifier: 'additional', plural: true }) } }) });
+    why.push(action('give', { subject: noun('setting', { article: undefined, modifier: 'other', plural: true }), object: noun('support', { modifier: 'same' }) }));
+    return choiceRationale('shared-arrival.test-tied-timing', sentences(...why, goal), { ...f, scene, proof },
+      evidence, { goal, expected: launchCheck(scene, step) });
+  }
+  const toggles = plan[0]!.toggles;
+  if (toggles.length > 2 || new Set(toggles.map(String)).size !== toggles.length) return;
+  const projected = [edit, ...toggles.filter(p => !same(p, edit))].map(p => gates.find(g => same(g.point, p))!);
+  const effect = (g: Gate) => action(g.open ? 'close' : 'open', { subject: passage(g.point) });
+  const [first, second] = projected;
+  const change = second ? relate('and', effect(first!), effect(second)) : effect(first!);
+  const others = options.filter(o => o.first !== String(edit));
+  const tie = others.filter(o => o.matches === matches);
+  if (tie.length === 1 && tie[0]!.edits > plan.length) {
+    why.push(action('need', { subject: noun('plan', { article: 'a', modifier: 'tied' }),
+      object: count('change', tie[0]!.edits), destination: { preposition: 'for', term: noun('support', { modifier: 'same' }) } }));
+  } else if (!previous) {
+    why.push(action('find', { subject: noun('search'), object: noun('support', { modifier: 'most' }), tense: 'past',
+      instrument: noun('change', { plural: true, modifier: 'fewest' }) }));
+  }
+  const goal = action(first!.open ? 'close' : 'open', { object: passage(edit),
+    purpose: action('synchronize', { object: pieces(scene), location: receiver(scene) }) });
+  why.push(goal);
+  if (second) why.push(action(second.open ? 'close' : 'open', {
+    subject: noun('click', { modifier: 'same' }), tense: 'would', object: passage(second.point) }));
+  const expected = check(relate('while', change, action('stay', { subject: pieces(scene),
+    location: termList(...scene.actors.map(([, x, y]) => at([x, y]))) })));
+  return choiceRationale('shared-arrival.prepare-timing', sentences(...why), { ...f, scene, proof }, evidence, { goal, expected });
+}
+
+export function sharedArrivalStepChoice(f: Facts, evidence: readonly string[], scene: Scene, proof?: TimingProof) {
   const { actors, receiver, edit, launchRef, editRef } = scene;
   if (evidence.length && evidence.every(Boolean) && validPoint(receiver) && f.edited === !!edit
     && (f.timed ? actors.length >= 3 && !f.lengths.length : actors.length === 2 && f.lengths.length === 2
@@ -107,7 +196,8 @@ export function sharedArrivalStepChoice(f: Facts, evidence: readonly string[], s
     && new Set([...actors.map(([, x, y]) => [x, y].join(',')), receiver.join(',')]).size === actors.length + 1
     && (!editRef || evidence.includes(editRef))) {
     const step = !edit && f.matchingOrders === null && !f.ready ? opening(f, scene, evidence)
-      : launchRef && evidence.includes(launchRef) && (!f.timed ? route(f, scene, evidence) : !edit && projected(f, scene, evidence));
+      : launchRef && evidence.includes(launchRef) && (!f.timed ? route(f, scene, evidence) : proof && (edit || !f.ready)
+        ? timedChoice(f, scene, evidence, proof) : !edit && projected(f, scene, evidence));
     if (step) return step;
   }
   return sharedArrivalChoice(f, evidence);

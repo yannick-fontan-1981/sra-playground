@@ -165,15 +165,36 @@ export function readFieldReviews() {
 
   // Reviewed independently on the two full public trajectories. Apply last
   // so an explicit reserve also retires any earlier vote on that field.
-  const positions=join(three,'series-17-review.json');
-  const physical=read(positions);
-  for(const r of physical.decisions) {
-    assert.ok(['SS01','SS05'].includes(r.game));
-    for(const key of names) {
-      const channel=display[key];
-      put(3,positions,r.game,r,physical.source,key,r.approved.includes(channel),r.legacy[channel],r.text[channel],
-        {digest:r.sha256[channel],cited:r.links});
+  const rounds = ['series-17-review.json','series-18-review.json','series-19-review.json'];
+  // The first run collects evidence only. No new decisions exist until the independent review.
+  if (existsSync(join(three,'series-20-review.json'))) rounds.push('series-20-review.json');
+  if (existsSync(join(three,'series-21-review.json'))) rounds.push('series-21-review.json');
+  if (existsSync(join(three,'series-22-review.json'))) rounds.push('series-22-review.json');
+  if (existsSync(join(three,'series-23-review.json'))) rounds.push('series-23-review.json');
+  if (existsSync(join(three,'series-24-review.json'))) rounds.push('series-24-review.json');
+  for (const filename of rounds) {
+    const positions=join(three,filename);
+    const physical=read(positions);
+    for(const r of physical.decisions) {
+      assert.ok(['SS01','SS05'].includes(r.game));
+      for(const key of names) {
+        const channel=display[key];
+        put(3,positions,r.game,r,physical.source,key,r.approved.includes(channel),r.legacy[channel],r.text[channel],
+          {digest:r.sha256[channel],cited:r.links});
+      }
     }
+  }
+
+  // Complementary lot-three decisions only grant individually reviewed new fields.
+  // A reserve here leaves the existing historical vote in place.
+  for (const panel of ['series-22-panel-review.json','series-23-panel-review.json','series-24-panel-review.json'].map(name=>join(three,name)))
+  if (existsSync(panel)) for (const row of read(panel).decisions) {
+    if (!row.approved) continue;
+    assert.ok(!['SS01','SS05'].includes(row.game));
+    const key = names.find(k=>display[k]===row.channel);
+    assert.ok(key);
+    put(3,panel,row.game,row,row.source,key,true,row.legacy,row.text,
+      {digest:hash(row.text)});
   }
 
   // Same independent decisions as sic-clarity-lot-4/check-review.py.

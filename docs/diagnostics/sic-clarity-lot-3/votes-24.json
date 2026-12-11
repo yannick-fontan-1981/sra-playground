@@ -1,0 +1,373 @@
+{
+  "source": "2fdc21f6073d358ff703dfef6d9321f9280b40f3",
+  "run": 48801051353,
+  "panelSource": "2fdc21f6073d358ff703dfef6d9321f9280b40f3",
+  "panelRun": 48801051508,
+  "sourceTreeFingerprint": "59ea39d8f64bb6d4569eeb0d9c48661e5a1675b623652e2824dfc7eccd0080d6",
+  "rechecked": {
+    "SS01": {
+      "Why": [
+        434,
+        440
+      ]
+    },
+    "SS05": {
+      "Why": [
+        314
+      ],
+      "Check": [
+        383,
+        384,
+        388
+      ],
+      "Observed": [
+        328,
+        381
+      ]
+    }
+  },
+  "renewals": {
+    "SS01": {
+      "Why": "A434 explique le maintien du partenaire et prépare la poussée. A440 relie la case libérée à la destination du porteur et au transfert conditionnel."
+    },
+    "SS05": {
+      "Why": "L’alignement de la pièce et la progression simultanée du support sont localisés avant la traversée.",
+      "Check": "Les couples de coordonnées restent ordonnés et complets. Les marques tenues et l’alternative d’ouverture à A388 sont conservées dans des phrases plus courtes.",
+      "Observed": "La marque qui change est séparée des marques toujours tenues. Les deux déplacements restent lisibles."
+    }
+  },
+  "reserves": {
+    "SS05": {
+      "Why": "A320 ne justifie pas assez la libération. A329 demande de suivre cinq positions et la condition commune en une lecture.",
+      "Observed": "A320 perd le bilan des trois marques. A384 regroupe les marques maintenues et ne situe plus la précédente en ligne 15, colonne 7."
+    },
+    "PRTL": {
+      "Observed": "La double répétition du déplacement et du port de charge à A84 reste lourde, sans changement de passage."
+    },
+    "STCK": {
+      "Observed": "A28 perd la précision sur le champ visible. A38 omet la disparition à la position antérieure."
+    },
+    "LF52": {
+      "Observed": "Le retrait est visible, mais l’hérité indique aussi la diminution du nombre de pièces."
+    }
+  },
+  "votes": [
+    {
+      "game": "SS01",
+      "channel": "Why",
+      "actions": [
+        69
+      ],
+      "reason": "Le premier essai Up départage le mouvement commun de deux pièces de même aspect. La liste des autres directions reste secondaire."
+    },
+    {
+      "game": "SS01",
+      "channel": "Check",
+      "actions": [
+        69
+      ],
+      "reason": "Chacune des deux positions est vérifiable avant de comparer les directions et les distances."
+    },
+    {
+      "game": "SS01",
+      "channel": "Observed",
+      "actions": [
+        69
+      ],
+      "reason": "Les deux pièces sont restées fixes. Les images isolent le déplacement distinct du motif de (27,39) à (27,36)."
+    },
+    {
+      "game": "SS01",
+      "channel": "Observed",
+      "actions": [
+        191,
+        269,
+        298
+      ],
+      "reason": "Le plateau et les commandes sont inchangés. Le niveau ne progresse pas et le contact projeté reste explicitement sans confirmation."
+    },
+    {
+      "game": "SS05",
+      "channel": "Why",
+      "actions": [
+        318,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326
+      ],
+      "reason": "La direction et les deux pièces sont reliées à un alignement ou à une marque précise. L’ouverture reste conditionnelle."
+    },
+    {
+      "game": "SS05",
+      "channel": "Why",
+      "actions": [
+        319,
+        327
+      ],
+      "reason": "La pièce atteint la marque pour un seul temps du plan. La prévision annonce sa libération au geste suivant."
+    },
+    {
+      "game": "SS05",
+      "channel": "Why",
+      "actions": [
+        328
+      ],
+      "reason": "La marque est libérée pendant le déplacement mesuré du support, dont la prochaine place est vérifiable."
+    },
+    {
+      "game": "SS05",
+      "channel": "Why",
+      "actions": [
+        384
+      ],
+      "reason": "La prise locale en ligne 12 est distinguée de la condition en ligne 19 qui permettrait de franchir le passage en ligne 18."
+    },
+    {
+      "game": "SS05",
+      "channel": "Observed",
+      "actions": [
+        314,
+        315,
+        316,
+        317
+      ],
+      "reason": "Origine et arrivée du support, position du contour et maintien des trois marques libres sont explicites."
+    },
+    {
+      "game": "SS05",
+      "channel": "Observed",
+      "actions": [
+        318,
+        319,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327
+      ],
+      "reason": "Les positions ordonnées identifient les déplacements que le décompte des cases ne permettait pas de suivre. Les prises nouvelles et la marque maintenue sont distinguées."
+    },
+    {
+      "game": "KA59",
+      "channel": "Check",
+      "actions": [
+        1
+      ],
+      "reason": "Le clic et le centre géométrique coïncident au pixel (29, 32). Le contrôle conserve les deux pièces immobiles et ne suppose pas de sélection antérieure."
+    },
+    {
+      "game": "PRTL",
+      "channel": "Observed",
+      "actions": [
+        85
+      ],
+      "reason": "Une charge sur la première des deux plaques. Les coordonnées de la plaque et du passage fermé sont vérifiables ensemble."
+    },
+    {
+      "game": "PRTL",
+      "channel": "Observed",
+      "actions": [
+        102,
+        103
+      ],
+      "reason": "La première plaque est toujours occupée. Le seuil change avant la dépose de la seconde charge, puis reste ouvert. Le constat distingue précisément les deux instants."
+    },
+    {
+      "game": "PRTL",
+      "channel": "Observed",
+      "actions": [
+        104,
+        105,
+        106
+      ],
+      "reason": "Le déplacement est vérifié avec les deux plaques encore occupées et le passage encore visible au même endroit."
+    },
+    {
+      "game": "STCK",
+      "channel": "Check",
+      "actions": [
+        30,
+        31,
+        32
+      ],
+      "reason": "La couche bleue doit rester visible lors du premier essai. Les deux insertions connues précisent la couleur de la première instruction et conservent la position de la pile."
+    },
+    {
+      "game": "STCK",
+      "channel": "Check",
+      "actions": [
+        35,
+        41
+      ],
+      "reason": "La disparition de la dernière couche est localisée sur le panneau vide."
+    },
+    {
+      "game": "STCK",
+      "channel": "Check",
+      "actions": [
+        36,
+        42
+      ],
+      "reason": "Vérifier séparément la couleur de l’instruction rétablie et la réapparition de la pile à sa base."
+    },
+    {
+      "game": "STCK",
+      "channel": "Observed",
+      "actions": [
+        16,
+        17,
+        18,
+        26,
+        27
+      ],
+      "reason": "Le numéro de l’image relie les positions effectivement lues à toutes les piles présentes et à leurs nombres de couches. A26 distingue la réduction du déplacement."
+    },
+    {
+      "game": "LF52",
+      "channel": "Observed",
+      "actions": [
+        101,
+        103,
+        113,
+        115,
+        117,
+        119,
+        121,
+        134,
+        138,
+        144,
+        146,
+        158,
+        160,
+        203,
+        213,
+        215,
+        222,
+        229,
+        231,
+        241,
+        243,
+        245,
+        249,
+        251,
+        253,
+        255,
+        261,
+        263,
+        265,
+        269,
+        280,
+        288,
+        300,
+        302,
+        304,
+        306,
+        308,
+        310,
+        312,
+        314,
+        320,
+        328,
+        334,
+        336,
+        347,
+        357,
+        367,
+        378,
+        380,
+        382,
+        384,
+        399,
+        401,
+        403,
+        416,
+        426,
+        441,
+        443,
+        447,
+        449,
+        451,
+        453,
+        461,
+        463,
+        465,
+        475,
+        495,
+        499,
+        501,
+        503,
+        505,
+        507,
+        509,
+        511,
+        513,
+        515,
+        529,
+        531,
+        533,
+        535,
+        537,
+        543,
+        545,
+        547,
+        549,
+        556,
+        558,
+        560,
+        562,
+        564,
+        566,
+        568,
+        570,
+        572,
+        574,
+        576,
+        580,
+        598,
+        600,
+        602,
+        605,
+        608,
+        611,
+        614,
+        617,
+        620,
+        622,
+        624,
+        626,
+        628,
+        630,
+        632,
+        634,
+        636,
+        638,
+        640,
+        642,
+        644,
+        647,
+        649,
+        651,
+        653,
+        655,
+        657,
+        659,
+        682,
+        688,
+        690,
+        699,
+        701,
+        703,
+        705,
+        707,
+        709,
+        711
+      ],
+      "reason": "Le départ et l’arrivée de la pièce et la position de l’appui sont lisibles simultanément. Les deux empreintes de l’appui sont égales et la forme change de place. Chaque adresse a été contrôlée séparément."
+    }
+  ]
+}

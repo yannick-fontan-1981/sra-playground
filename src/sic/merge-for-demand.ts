@@ -1,4 +1,5 @@
-import { mergeDemandChoice } from './choice-motion-rationales.ts';
+import { materialStepChoice } from './choice-material-step.ts';
+import { checkedMaterialChoice } from './choice-material-check.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeBox, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -854,7 +855,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         resolutionExplanation: { evidence, ...(delivery ?? { why, expected: picked.intent === 'advance'
           ? 'Look for the mobile to advance while the square stays in place.'
           : 'Check whether the square and the mobile get close enough for the square to change color or size.' }),
-          choice: mergeDemandChoice({ variant: 'contact', intent: picked.intent, criterion: String(picked.choiceFacts?.criterion ?? ''),
+          choice: checkedMaterialChoice({ variant: 'contact', intent: picked.intent, criterion: String(picked.choiceFacts?.criterion ?? ''),
             recipeKnown: local.contacts > 0, recipeInduced: false, matchingDemand: delivering, compatibleInputs: false,
             gap: distance(local.world.square.at, local.world.mobile.at), reach: local.scene.radius.lower,
             beforeClearance: null, projectedClearance: null, reserved: 0, excluded: picked.intent === 'advance' ? 2 : 0,
@@ -928,7 +929,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
       binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
       steps: [{ action, point_binding: pointBinding, expected_after: null,
         resolutionExplanation: { ...(jointExplanation ? { ...jointExplanation, evidence } : { why, expected }),
-          choice: mergeDemandChoice({ variant: choice.joint ? 'joint' : 'mixed', intent: choice.intent,
+          choice: checkedMaterialChoice({ variant: choice.joint ? 'joint' : 'mixed', intent: choice.intent,
             criterion: String(choice.choiceFacts?.criterion ?? ''), recipeKnown: !!choice.choiceFacts?.recipe,
             recipeInduced: choice.intent === 'produce_square' && !choice.choiceFacts?.recipe,
             matchingDemand: delivering, compatibleInputs: choice.focus.length === 2,
@@ -941,7 +942,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
             selectedCost: typeof choice.choiceFacts?.score === 'number' ? choice.choiceFacts.score
               : typeof choice.choiceFacts?.distance === 'number' ? choice.choiceFacts.distance : null, alternateCost: null,
             before: choice.joint?.pieces ?? choice.focus, projected: choice.joint?.anchors ?? null,
-            selection: choice.choiceFacts ?? null, recipe: choice.choiceFacts?.recipe ?? null,
+            selection: { ...choice.choiceFacts, point: choice.point, target: choice.target }, recipe: choice.choiceFacts?.recipe ?? null,
             demand: plan.local.layout }, evidence) } }],
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
         edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -1029,7 +1030,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, point_binding: witness, expected_after: prediction,
           resolutionExplanation: { ...explainMaterialClick(choice, memory, observation.palette ?? []),
-            choice: mergeDemandChoice({ variant: choice.intent === 'divert' ? 'protect' : scene.requirements ? 'split' : 'single',
+            choice: materialStepChoice({ variant: choice.intent === 'divert' ? 'protect' : scene.requirements ? 'split' : 'single',
               intent: choice.intent, criterion: String(choice.selection?.facts?.criterion ?? ''), recipeKnown: !!choice.expected,
               recipeInduced: false, matchingDemand: matches(choice.member, demand),
               compatibleInputs: !!choice.partner && matches(choice.member, choice.partner),
@@ -1042,7 +1043,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
               requested: scene.requirements?.length ?? 1, available: stock.filter(item => matches(item, demand)).length,
               affected: choice.partner ? 2 : 1, totalPieces: stock.length, completeIn: null, selectedCost: null, alternateCost: null,
               before: stock, projected: choice.projected ?? prediction, selection: choice.selection?.facts ?? null,
-              recipe: choice.expected, demand }, evidence) } }],
+              recipe: choice.expected, demand }, evidence, { point: choice.point, first: choice.member, second: choice.partner, receiver: receptor }) } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
           edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
         sicSituationCard: { strategy, need: 'Make the displayed product and bring it to the receiver', situation, evidence, agenda: [],

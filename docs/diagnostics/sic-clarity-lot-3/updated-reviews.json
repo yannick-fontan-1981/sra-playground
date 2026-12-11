@@ -1,0 +1,83 @@
+[
+  {
+    "series": "08",
+    "source": "6b8cfd8de97ed6bc915bfbee2abf28d6ba040cfb",
+    "manifestSha256": "330c721b8598269d8c42e28e6706d77461211263ec59e316d1fd383a3cec6b8b",
+    "reviewSha256": {
+      "WEAV": "0e049e5e707d89fe006da06aec5764de05b47d948e0e642bcca9039a044cf72e"
+    }
+  },
+  {
+    "series": "09",
+    "source": "41d013f31d7f76489e1ef789cfe2f21c13f6f9bd",
+    "manifestSha256": "e22f0c7a825ef5d06c04234e554291a74ed9132a4acde07d9b10526f9f05a9f9",
+    "reviewSha256": {
+      "TN36": "f317c0773650193b28712fd25f97aa4dae3ae293e3ac5a5c293f308d123b4a77"
+    }
+  },
+  {
+    "series": "10",
+    "source": "4f083bebf9cd5ca9c73bbb77d1394151b0fa826d",
+    "manifestSha256": "396823744c808156d4153531952ef9011ed883c667c6d7def1d3fd1b67719c79",
+    "reviewSha256": {
+      "SYME": "5b1224c0452ebd66215745bf9b00423386099a729e2a4ffabcec0276aa686cc6"
+    }
+  },
+  {
+    "series": "11",
+    "source": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7",
+    "manifestSha256": "0d6eed41cf5f2f65c3e899a28fd05e9cba3f5311df5236792a492933d7473b28",
+    "reviewSha256": {
+      "STCK": "32ebda94c32804a30075b9eae33f60d4c7c76c170f98db7b9a79fed4cba24b78",
+      "POLA": "0e6b79405948181555b0779c4c2df4ea4f4985c9d6f3a4121fb8d5bc3c2e8e28",
+      "SS01": "520aa62d85e2650f5b1806b95fde5dd054de0ec46f6f0244e2d08af9153fb09f"
+    }
+  },
+  {
+    "series": "12",
+    "source": "004bbcd68f1dcdadb6d32a19713e1028d70c7b19",
+    "manifestSha256": "d10a2258e039e6b60df1f1d70402e06d977bb24f24734c3fc4bf65edabdc5afb",
+    "reviewSha256": {
+      "SU15": "9c0342c3cf0c446a779132ebf5470b5fc43ec07a7b633fea62c5b54cd4a9c375",
+      "SS05": "86f72da8e28cf47cde8cb8d9cf045cad3b7460ec63d827983d281986eccf1b8c",
+      "SMLP": "b587be65d3a10e754da27c021d212eb1abd32284892747fb5e0e2ae9367787ea"
+    }
+  },
+  {
+    "series": "13",
+    "source": "e3ecfceb95a5eed06def446f3023a67901b7178a",
+    "manifestSha256": "c0f0d2201c57b6a61f930b87211c6d73470fcb42bd47b21459815f8375add430",
+    "reviewSha256": {
+      "TN36": "0bee42123d2da067a230f48ef54040bd2c1d1f289272b53adfa52ecbb04a3b76",
+      "SYME": "a77151fd607d9be7e9727c8468c4d381a16e46ca216f35895cb485d57dead5d0"
+    }
+  },
+  {
+    "series": "14",
+    "source": "1249f74029d292a097deafbcc928b8224fb77ed6",
+    "manifestSha256": "9c7d59c4ec3d710c39e87e66c7358f24dcb73336daf66c46dbe174a25e3ad1f2",
+    "reviewSha256": {
+      "SS01": "630d8050195e727be6084f719a61b0653231de51d5ebb3f840afd6f0d5da8f13",
+      "SMLP": "599d70ccec7b3da16420af4d4d6c335e758f56bb7b4a37ef9fd817b6c03990ad",
+      "POLA": "8694acb411a19734ed8d6cdd7fcf77c0cebe8fa98c8eb8a1e394d060823ac69c"
+    }
+  },
+  {
+    "series": "15",
+    "source": "e8319a47af07d6eb563c94bac40d1a223e365f38",
+    "manifestSha256": "ff203946d2b3354876444e489810fc25a331bd6b80e253630f3089ba47da12c4",
+    "reviewSha256": {
+      "SU15": "182cc4fc9770d846a171f7fc7de6fd64416661716a561960954a853430ac7a05"
+    }
+  },
+  {
+    "series": "16",
+    "source": "a6e4699b0bd7ed13505ced1e79e56fa6dedc643a",
+    "manifestSha256": "c4bb431a95e6475ef0c60c5993f7fe8cff2d4c4e28491f14a7e582f5607c2fc5",
+    "reviewSha256": {
+      "SS05": "45cc4b4f29182ced5e0f935c4f3a9e96698b41869208e2666507ca988dc45af4",
+      "SS01": "5782e66e63ab1ab5c2ca7e3c7cf23738927f8194b1816d7712fe4d9f7fed7b33",
+      "TN36": "970e3006f66647a49b0a1c178b7175df23dab54608896b2b06615b98316de2c5"
+    }
+  }
+]

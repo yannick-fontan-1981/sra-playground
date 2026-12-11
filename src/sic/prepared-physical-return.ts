@@ -1,3 +1,9 @@
+import { observedAccessTest } from './observed-access-test.ts';
+import { relaySelectionReturn } from './relay-selection.ts';
+import { commandTerm } from './choice-input-rationale.ts';
+import { observedContactProgress } from './contact-progress.ts';
+import { observedTransferContact } from './transfer-contact.ts';
+import { observedPlacement } from './contact-placement.ts';
 import { observedContactLeg } from './contact-leg.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -73,6 +79,12 @@ function approachReturn(choice: CapturedChoiceRationale, r: DirectionalReturn, {
   if (!same(to, step.to)) clauses.push(action('be', { subject: noun('center', { modifier: 'measured' }), tense: 'past',
     destination: { preposition: 'within', term: noun('cell', { modifier: 'planned', location: pixel(step.to) }) } }));
   clauses.push(action('stay', { subject: noun('piece', { modifier: 'movable' }), location: pixel(step.c), tense: 'past' }));
+  if (proof.alignment && proof.steps > 0 && point(proof.read.p) && commandTerm(proof.read.op)) {
+    if (proof.steps === 1 && cellMatches(to,proof.read.p,proof.pitch))
+      clauses.push(action('test',{ object:commandTerm(proof.read.op)!, origin:pixel(to) }));
+    else if (proof.steps > 1) clauses.push(action('remain',{subject:count('move',proof.steps-1),
+      destination:{preposition:'before',term:noun('test',{of:commandTerm(proof.read.op)!})}}));
+  }
   return sentences(...clauses);
 }
 
@@ -170,7 +182,7 @@ export function preparedPhysicalReturn(receipt: DirectionalReturn, choice: Captu
   boards?: Boards): Clause | undefined {
   const { nativeCheck, sessionId, fromLevel } = receipt, { observationRef, sequence, level } = choice.capturedAt;
   const after = nativeCheck?.observationRef;
-  if (!boards || !choice.expected || choice.facts.offset !== choice.capturedAt.stepIndex || !['prepared.reach_contact_stance', 'prepared.prepare_object_displacement', 'prepared.cursor_select', 'prepared.relay_finish', 'prepared.approach_mechanism_test'].includes(choice.criterion)
+  if (!boards || !choice.expected || choice.facts.offset !== choice.capturedAt.stepIndex || !['prepared.test_terminal_contact', 'prepared.read_prepared_access', 'prepared.use_confirmed_access', 'prepared.change_stalled_access', 'prepared.test_aligned_transfer', 'prepared.reuse_witnessed_access', 'prepared.reach_contact_stance', 'prepared.prepare_object_displacement', 'prepared.prepare_boundary_support', 'prepared.cursor_select', 'prepared.relay_finish', 'prepared.approach_mechanism_test'].includes(choice.criterion)
     || nativeCheck?.family !== 'sic_test_prepared_effects' || !after || !sessionId || receipt.restart || receipt.gameOver
     || fromLevel !== receipt.toLevel || fromLevel !== level || sequence + 1 !== receipt.sequence || !boards.before[0]?.length
     || boards.before.length !== boards.after.length || boards.before.some((row, y) => row.length !== boards.before[0]!.length
@@ -179,7 +191,24 @@ export function preparedPhysicalReturn(receipt: DirectionalReturn, choice: Captu
   const pre = /:revision:(\d+):frame:[a-f0-9]+$/.exec(observationRef), post = /:revision:(\d+):frame:([a-f0-9]+)$/.exec(after);
   if (!observationRef.startsWith(prefix) || !after.startsWith(prefix) || !pre || !post
     || Number(post[1]) !== Number(pre[1]) + 1 || nativeCheck.boardFingerprint && nativeCheck.boardFingerprint !== post[2]) return;
-  if (choice.criterion === 'prepared.reach_contact_stance' || choice.criterion === 'prepared.prepare_object_displacement')
+  if (['prepared.test_terminal_contact', 'prepared.read_prepared_access', 'prepared.use_confirmed_access', 'prepared.change_stalled_access'].includes(choice.criterion))
+    return !won && boards.frames?.length && receipt.frameCount === boards.frames.length && identical(boards.after, boards.frames.at(-1)!)
+      ? observedAccessTest(choice, receipt, boards.before, boards.after) : undefined;
+  if (choice.facts.relaySelection) return won ? undefined : relaySelectionReturn(choice,receipt,boards);
+  if (choice.criterion === 'prepared.test_aligned_transfer' || choice.criterion === 'prepared.reuse_witnessed_access' && choice.facts.transfer)
+    return !won && receipt.frameCount === boards.frames?.length && boards.frames?.length && identical(boards.after, boards.frames.at(-1)!)
+      ? observedTransferContact(choice, receipt, boards.before, boards.after) : undefined;
+  if (!won && (choice.criterion === 'prepared.reach_contact_stance' || choice.criterion === 'prepared.prepare_object_displacement')) {
+    if (choice.facts.placement) return observedPlacement(choice, receipt, boards) ?? observedContactProgress(choice, receipt, boards);
+    if (receipt.frameCount === 1 && boards.frames?.length === 1 && identical(boards.after, boards.frames[0]!)) {
+      const leg = observedContactLeg(choice, receipt, boards.before, boards.after);
+      if (leg) return leg;
+    }
+    return observedContactProgress(choice, receipt, boards);
+  }
+  if (choice.criterion === 'prepared.prepare_boundary_support')
+    return won ? undefined : observedPlacement(choice, receipt, boards);
+  if (choice.criterion === 'prepared.reuse_witnessed_access')
     return !won && receipt.frameCount === 1 && boards.frames?.length === 1 && identical(boards.after, boards.frames[0]!)
       ? observedContactLeg(choice, receipt, boards.before, boards.after) : undefined;
   if (choice.criterion === 'prepared.approach_mechanism_test') return won ? undefined : approachReturn(choice, receipt, boards);

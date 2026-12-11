@@ -1,9 +1,10 @@
-import { projectedPoleChoice } from './choice-pole-orientation-clarity.ts';
+import { projectedPoleChoice, networkEndpointChoice } from './choice-pole-orientation-clarity.ts';
 import { polePairRationale, coupledNetworkRationale, type CoupledNetworkFacts } from './choice-structure-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedPoleAdjustment, readPoleTurnReturn, type PoleTurnEvidence } from './pole-turn-return.ts';
+import { observedCompletionFrame, firstSceneChange } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { coupledPiecesKey, settleCoupledPieces, type CoupledPiece as Piece } from './coupled-piece-settling.ts';
 import { planCoupledApproach } from './coupled-approach.ts';
@@ -195,6 +196,42 @@ function pairExplanation(local: Local, evidence: string[]) {
   };
 }
 
+// Read this command's entire public return. A transient occupation cannot
+// be inferred from the settled board, or sustained contact from a score.
+function poleTurnObservation(proposal: Proposal, before: NativeObservation, after: NativeObservation,
+  first: NativeRows, second: NativeRows, frames: readonly NativeRows[]) {
+  if (!isNetworkProposal(proposal) || proposal.step.probe
+    || !frames.length || firstSceneChange(first, frames) !== -1) return {};
+  const { network: { layout }, step } = proposal;
+  const complete = after.levels_completed > before.levels_completed;
+  if (!complete && (before.level_epoch !== after.level_epoch || before.state !== after.state)) return {};
+  const scenes: Piece[][] = [];
+  const goalPresent = (rows: NativeRows) => tiles(rows, layout.grid).some(tile => samePoint(tile.point, layout.goal)
+    && uniform(tile.edges) && marker(tile) === layout.goalMark);
+  if (!goalPresent(first)) return {};
+  for (const frame of frames) {
+    if (!goalPresent(frame) && !observedGoalContact(frame, layout)) return {};
+    scenes.push(readPieces(frame, layout));
+  }
+  const frameIndex = scenes.findIndex(scene => scene.some(p => samePoint(p.point, layout.goal)));
+  if (complete ? frameIndex < 0 : !goalPresent(second)) return {};
+  if (before.level_epoch === after.level_epoch
+    && coupledPiecesKey(readPieces(second, layout)) !== coupledPiecesKey(scenes.at(-1)!)) return {};
+  const facts: PoleTurnEvidence = {
+    schema: 'sic.pole-turn-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+    goal: layout.goal, focus: step.focus, before: readPieces(first, layout), frames: scenes, expected: step.expected,
+    ...(complete ? { completion: { level: before.level_epoch, frameIndex } } : {}),
+  };
+  const selecting = step.action.action_ref === 'ACTION6';
+  if (!complete && frameIndex < 0) {
+    const adjustment = { ...facts, selecting, schema: 'sic.pole-adjustment.v1' };
+    return observedPoleAdjustment(adjustment, facts.beforeRef, facts.afterRef, frames.length, selecting)
+      ? { resolutionObservation: adjustment } : {};
+  }
+  if (selecting) return {};
+  return readPoleTurnReturn(facts, facts.beforeRef, facts.afterRef) ? { resolutionObservation: facts } : {};
+}
+
 function selectNetworkPiece(pieces: Piece[], grid: Grid, focus: NativePoint): Step {
   return { action: { action_ref: 'ACTION6', data: { x: grid.x + focus[0] * grid.pitch, y: grid.y + focus[1] * grid.pitch } },
     focus, expected: pieces.map(piece => ({ ...piece, selected: samePoint(focus, piece.point) })) };
@@ -336,6 +373,8 @@ async function proposeCoupledNetwork(
   const explanation = {
     choice: (routeBasis === 'continuation' ? projectedPoleChoice({ pieces, step, next: follow[0],
       arrangement: network.continuation?.arrangement, goal: layout.goal, grid: layout.grid, turns, remaining }, evidence) : undefined)
+      ?? networkEndpointChoice({ basis: routeBasis, pieces, step, arrangement: network.continuation?.arrangement, layout, turns, remaining,
+        length: direct?.length, alternatives: direct?.otherFirstSteps.length ?? 0 }, evidence)
       ?? coupledNetworkRationale({ basis: routeBasis, selecting, probe: !!step.probe, focus, length: direct?.length,
         alternatives: direct?.otherFirstSteps.length ?? 0, remaining, pieces, expected, turns, projections: step.probe }, evidence),
     why: `${routeReason} ${selecting ? `Select the piece at ${cell(focus)} so its marked faces can be turned.`
@@ -460,9 +499,10 @@ export function createSicObservedPolePair(): NativeFamily<Proposal> {
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'current_coupled_pair_bound' : 'coupled_pair_context_changed' };
     },
-    after(proposal, _index, before, after, first, second) {
+    after(proposal, _index, before, after, first, second, frames = []) {
       if (after.levels_completed > before.levels_completed) {
-        return { matched: true, seal_prefix: true, reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
+        return { matched: true, seal_prefix: true, reason: 'official_boundary',
+          ...poleTurnObservation(proposal, before, after, first, second, frames), sic_need: { id: proposal.needId, status: 'satisfied' } };
       }
       const contradicted = { matched: false, seal_prefix: true, reason: 'orientation_or_motion_prediction_contradicted',
         observed: 'The selection, orientation or settled positions differ from the forecast. SIC discards this continuation.' };
@@ -470,6 +510,7 @@ export function createSicObservedPolePair(): NativeFamily<Proposal> {
         const { step, network: { layout } } = proposal, result = readNetworkReturn(step, second, layout);
         if (!result.matched) return contradicted;
         return { matched: true, seal_prefix: true, reason: step.probe ? 'coupled_rotation_measured' : 'expected_orientation_and_motion_confirmed',
+          ...poleTurnObservation(proposal, before, after, first, second, frames),
           observed: describeNetworkReturn(step, first, layout, result) };
       }
       if (!witness || !confirmPairReturn(proposal, second, witness.turns)) return contradicted;

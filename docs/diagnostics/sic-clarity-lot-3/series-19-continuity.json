@@ -1,0 +1,804 @@
+{
+  "source": "d57682d259227060037e239373a2441ba6444737",
+  "run": 48680611424,
+  "coverage": "Les 26 cohortes et deux campagnes complémentaires ont été rejouées sur GitHub. Les temps viennent des étapes de rejeu et des 30 tâches de continuité, à la seconde près. Le temps mural part du début de la première tâche et inclut la réconciliation finale. Les 28 archives ont également été contrôlées localement.",
+  "wallSecondsThroughLastReplay": 919,
+  "wallSecondsThroughReconciliation": 995,
+  "cohorts": {
+    "jobs": 26,
+    "peak": 7,
+    "replaySeconds": 2856
+  },
+  "includingSupplements": {
+    "jobs": 28,
+    "peak": 9,
+    "replaySeconds": 3248
+  },
+  "jobs": [
+    {
+      "job": 149634119029,
+      "name": "continuity / TypeScript and continuity contracts",
+      "started": "2026-12-11T00:27:44Z",
+      "ended": "2026-12-11T00:33:57Z"
+    },
+    {
+      "job": 149634119092,
+      "name": "continuity / Complete actor campaign / SS08",
+      "started": "2026-12-11T00:27:44Z",
+      "ended": "2026-12-11T00:31:11Z",
+      "replayStart": "2026-12-11T00:29:05Z",
+      "replayEnd": "2026-12-11T00:31:07Z"
+    },
+    {
+      "job": 149634119125,
+      "name": "continuity / Complete actor campaign / SS09",
+      "started": "2026-12-11T00:27:44Z",
+      "ended": "2026-12-11T00:33:37Z",
+      "replayStart": "2026-12-11T00:29:02Z",
+      "replayEnd": "2026-12-11T00:33:32Z"
+    },
+    {
+      "job": 149634119446,
+      "name": "continuity / Continuity / la-ruse-verte",
+      "started": "2026-12-11T00:27:44Z",
+      "ended": "2026-12-11T00:31:06Z",
+      "replayStart": "2026-12-11T00:29:42Z",
+      "replayEnd": "2026-12-11T00:31:00Z"
+    },
+    {
+      "job": 149634119491,
+      "name": "continuity / Continuity / profile-preparation",
+      "started": "2026-12-11T00:31:15Z",
+      "ended": "2026-12-11T00:33:47Z",
+      "replayStart": "2026-12-11T00:32:52Z",
+      "replayEnd": "2026-12-11T00:33:42Z"
+    },
+    {
+      "job": 149634119511,
+      "name": "continuity / Continuity / l-axe-violet",
+      "started": "2026-12-11T00:27:44Z",
+      "ended": "2026-12-11T00:30:42Z",
+      "replayStart": "2026-12-11T00:29:05Z",
+      "replayEnd": "2026-12-11T00:30:39Z"
+    },
+    {
+      "job": 149634119516,
+      "name": "continuity / Continuity / pressure-transfer",
+      "started": "2026-12-11T00:29:43Z",
+      "ended": "2026-12-11T00:32:37Z",
+      "replayStart": "2026-12-11T00:31:13Z",
+      "replayEnd": "2026-12-11T00:32:32Z"
+    },
+    {
+      "job": 149634119524,
+      "name": "continuity / Continuity / destination-set",
+      "started": "2026-12-11T00:27:44Z",
+      "ended": "2026-12-11T00:31:14Z",
+      "replayStart": "2026-12-11T00:29:01Z",
+      "replayEnd": "2026-12-11T00:31:09Z"
+    },
+    {
+      "job": 149634119555,
+      "name": "continuity / Continuity / passage-walking",
+      "started": "2026-12-11T00:32:39Z",
+      "ended": "2026-12-11T00:34:11Z",
+      "replayStart": "2026-12-11T00:33:38Z",
+      "replayEnd": "2026-12-11T00:34:09Z"
+    },
+    {
+      "job": 149634119558,
+      "name": "continuity / Continuity / la-force-rouge",
+      "started": "2026-12-11T00:27:44Z",
+      "ended": "2026-12-11T00:31:51Z",
+      "replayStart": "2026-12-11T00:29:30Z",
+      "replayEnd": "2026-12-11T00:31:47Z"
+    },
+    {
+      "job": 149634119562,
+      "name": "continuity / Continuity / local-carry",
+      "started": "2026-12-11T00:27:44Z",
+      "ended": "2026-12-11T00:29:40Z",
+      "replayStart": "2026-12-11T00:28:50Z",
+      "replayEnd": "2026-12-11T00:29:37Z"
+    },
+    {
+      "job": 149634119564,
+      "name": "continuity / Continuity / oriented-delivery",
+      "started": "2026-12-11T00:27:43Z",
+      "ended": "2026-12-11T00:33:34Z",
+      "replayStart": "2026-12-11T00:28:49Z",
+      "replayEnd": "2026-12-11T00:33:31Z"
+    },
+    {
+      "job": 149634119567,
+      "name": "continuity / Continuity / observed-openings",
+      "started": "2026-12-11T00:31:47Z",
+      "ended": "2026-12-11T00:33:28Z",
+      "replayStart": "2026-12-11T00:32:36Z",
+      "replayEnd": "2026-12-11T00:33:25Z"
+    },
+    {
+      "job": 149634119580,
+      "name": "continuity / Continuity / population-preparation",
+      "started": "2026-12-11T00:31:54Z",
+      "ended": "2026-12-11T00:33:36Z",
+      "replayStart": "2026-12-11T00:32:53Z",
+      "replayEnd": "2026-12-11T00:33:34Z"
+    },
+    {
+      "job": 149634119601,
+      "name": "continuity / Continuity / actor-composition",
+      "started": "2026-12-11T00:27:44Z",
+      "ended": "2026-12-11T00:31:12Z",
+      "replayStart": "2026-12-11T00:28:48Z",
+      "replayEnd": "2026-12-11T00:31:09Z"
+    },
+    {
+      "job": 149634119607,
+      "name": "continuity / Continuity / marked-field",
+      "started": "2026-12-11T00:30:45Z",
+      "ended": "2026-12-11T00:33:32Z",
+      "replayStart": "2026-12-11T00:32:05Z",
+      "replayEnd": "2026-12-11T00:33:27Z"
+    },
+    {
+      "job": 149634119639,
+      "name": "continuity / Continuity / workshop-phase",
+      "started": "2026-12-11T00:32:58Z",
+      "ended": "2026-12-11T00:36:37Z",
+      "replayStart": "2026-12-11T00:34:16Z",
+      "replayEnd": "2026-12-11T00:36:32Z"
+    },
+    {
+      "job": 149634119725,
+      "name": "continuity / Continuity / cargo-transport",
+      "started": "2026-12-11T00:31:09Z",
+      "ended": "2026-12-11T00:33:53Z",
+      "replayStart": "2026-12-11T00:32:23Z",
+      "replayEnd": "2026-12-11T00:33:49Z"
+    },
+    {
+      "job": 149634119756,
+      "name": "continuity / Continuity / queue-receipts",
+      "started": "2026-12-11T00:31:17Z",
+      "ended": "2026-12-11T00:32:54Z",
+      "replayStart": "2026-12-11T00:32:24Z",
+      "replayEnd": "2026-12-11T00:32:52Z"
+    },
+    {
+      "job": 149634119855,
+      "name": "continuity / Continuity / matching-edges",
+      "started": "2026-12-11T00:33:32Z",
+      "ended": "2026-12-11T00:35:33Z",
+      "replayStart": "2026-12-11T00:35:02Z",
+      "replayEnd": "2026-12-11T00:35:28Z"
+    },
+    {
+      "job": 149634119962,
+      "name": "continuity / Continuity / mirror-isles",
+      "started": "2026-12-11T00:27:44Z",
+      "ended": "2026-12-11T00:31:44Z",
+      "replayStart": "2026-12-11T00:29:09Z",
+      "replayEnd": "2026-12-11T00:31:39Z"
+    },
+    {
+      "job": 149634121583,
+      "name": "continuity / Continuity / public-panel",
+      "started": "2026-12-11T00:33:35Z",
+      "ended": "2026-12-11T00:40:46Z",
+      "replayStart": "2026-12-11T00:34:58Z",
+      "replayEnd": "2026-12-11T00:40:41Z"
+    },
+    {
+      "job": 149634121880,
+      "name": "continuity / Continuity / crossing-rows",
+      "started": "2026-12-11T00:33:40Z",
+      "ended": "2026-12-11T00:36:20Z",
+      "replayStart": "2026-12-11T00:35:04Z",
+      "replayEnd": "2026-12-11T00:36:15Z"
+    },
+    {
+      "job": 149634121914,
+      "name": "continuity / Continuity / guarded-passengers",
+      "started": "2026-12-11T00:33:37Z",
+      "ended": "2026-12-11T00:37:10Z",
+      "replayStart": "2026-12-11T00:35:58Z",
+      "replayEnd": "2026-12-11T00:37:06Z"
+    },
+    {
+      "job": 149634121950,
+      "name": "continuity / Continuity / support-selection",
+      "started": "2026-12-11T00:33:56Z",
+      "ended": "2026-12-11T00:36:44Z",
+      "replayStart": "2026-12-11T00:35:01Z",
+      "replayEnd": "2026-12-11T00:36:41Z"
+    },
+    {
+      "job": 149634122091,
+      "name": "continuity / Continuity / grid-navigation",
+      "started": "2026-12-11T00:35:36Z",
+      "ended": "2026-12-11T00:37:52Z",
+      "replayStart": "2026-12-11T00:36:41Z",
+      "replayEnd": "2026-12-11T00:37:48Z"
+    },
+    {
+      "job": 149634122118,
+      "name": "continuity / Continuity / carrier-preparation",
+      "started": "2026-12-11T00:33:49Z",
+      "ended": "2026-12-11T00:43:05Z",
+      "replayStart": "2026-12-11T00:35:02Z",
+      "replayEnd": "2026-12-11T00:43:02Z"
+    },
+    {
+      "job": 149634122123,
+      "name": "continuity / Continuity / native-sources",
+      "started": "2026-12-11T00:36:23Z",
+      "ended": "2026-12-11T00:37:48Z",
+      "replayStart": "2026-12-11T00:37:35Z",
+      "replayEnd": "2026-12-11T00:37:44Z"
+    },
+    {
+      "job": 149634122153,
+      "name": "continuity / Continuity / surface-routes",
+      "started": "2026-12-11T00:34:14Z",
+      "ended": "2026-12-11T00:36:46Z",
+      "replayStart": "2026-12-11T00:35:47Z",
+      "replayEnd": "2026-12-11T00:36:40Z"
+    },
+    {
+      "job": 149641951476,
+      "name": "continuity / Executed series and final reconciliation",
+      "started": "2026-12-11T00:43:08Z",
+      "ended": "2026-12-11T00:44:18Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16473925745,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-matching-edges",
+      "digest": "sha256:e838bdcdff48ddc349ce1b059efdd1d108646e73c1ff63a04e99d7de74d745e6"
+    },
+    {
+      "id": 16473795276,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-crossing-rows",
+      "digest": "sha256:8206c1cd52097d4db9cfca42658a75275d959f41bacb9f23474acc0cff852648"
+    },
+    {
+      "id": 16473620428,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-workshop-phase",
+      "digest": "sha256:2ecffc43e33a1396c0c628d57fea8727e2701da1a2c6b0bdf346f74953107c4d"
+    },
+    {
+      "id": 16473575565,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-pressure-transfer",
+      "digest": "sha256:a5ad87d0a5c9c2dd1849a19529ec89f8a41750d9d19812d2af621b6406f997e8"
+    },
+    {
+      "id": 16473547966,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-carrier-preparation",
+      "digest": "sha256:f104201997a8e294ffea531d31bb0968e74b38dab9d7dac306aea6775fdc7563"
+    },
+    {
+      "id": 16473460420,
+      "name": "observed-actor-d57682d259227060037e239373a2441ba6444737-SS09",
+      "digest": "sha256:016bd2f9385b5ca53d520dcfddf0acd17e7a8e72d28bee5d03b1011054e50610"
+    },
+    {
+      "id": 16473460154,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-la-force-rouge",
+      "digest": "sha256:78a96688799e9b95542384bfc8e777c148a776fee16076c08de08836219c3e77"
+    },
+    {
+      "id": 16473445969,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-profile-preparation",
+      "digest": "sha256:29ac3e0c059abfa51144482bc31c770feca0f1580c339f0a4d6fbf24f25455e8"
+    },
+    {
+      "id": 16473390101,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-destination-set",
+      "digest": "sha256:fcf771efd59c81500491285fa979de5a2b98cfd8bc376c3531ad5460a9d8270f"
+    },
+    {
+      "id": 16473231987,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-surface-routes",
+      "digest": "sha256:645e3265ac058ff88c3e31beffb1e637421e3205bac919859049605abde7f130"
+    },
+    {
+      "id": 16473187884,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-grid-navigation",
+      "digest": "sha256:60279fd2b81b9e0a8f573aef1403978fba86801c6a8d5c16f8e40d9f05bfb9c9"
+    },
+    {
+      "id": 16473087929,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-guarded-passengers",
+      "digest": "sha256:085205e7501c095b2b2a12f40a91e4c6b553f0146bfe356829885e761d467b62"
+    },
+    {
+      "id": 16472932260,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-oriented-delivery",
+      "digest": "sha256:bb0159bb881788480e982f8d8685e651b2f825ba417cbd9609904c3c753f667f"
+    },
+    {
+      "id": 16472920617,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-passage-walking",
+      "digest": "sha256:939836dcffe878b3ef9f88ab1d59c4dc49db7031056ade1352cc02a44e6ca066"
+    },
+    {
+      "id": 16472905988,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-cargo-transport",
+      "digest": "sha256:3ab27491ec8df6533f4433f66d7d93b9819a5956cefb27a7db22ef589c518979"
+    },
+    {
+      "id": 16472896543,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-public-panel",
+      "digest": "sha256:896d8b6e7e921e5756a66ca5434d2544c23e62fed22e5bd07a9699891946c739"
+    },
+    {
+      "id": 16472856749,
+      "name": "observed-actor-d57682d259227060037e239373a2441ba6444737-SS08",
+      "digest": "sha256:b4b227a1769f97e4d02ec6b8b36dcf957084662b90b440999d8566819289e42e"
+    },
+    {
+      "id": 16472801169,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-native-sources",
+      "digest": "sha256:5cd7af5e46aff852a4adee866445ba2a62f18801832b2759b6c4fd464b66d734"
+    },
+    {
+      "id": 16472740752,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-mirror-isles",
+      "digest": "sha256:484a655409f7fcf6e3f800a123d4183e05d1a82bc8c0a84f4eab401c13d04a3d"
+    },
+    {
+      "id": 16472697013,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-actor-composition",
+      "digest": "sha256:dab69f4117506897e21d127ff0b1c0573e5c07f31580fe6e5b83a4776d41c418"
+    },
+    {
+      "id": 16472570660,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-local-carry",
+      "digest": "sha256:36d4d544bb15754859d65e5aaa5f3426cbfbc78c97dbfba5ecce9a283dcde7b7"
+    },
+    {
+      "id": 16472541766,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-support-selection",
+      "digest": "sha256:8e6d30b4ca7386648831e87fba4c89023de956f7973464839ad1a967e7a27de8"
+    },
+    {
+      "id": 16472515890,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-marked-field",
+      "digest": "sha256:84e1da03f4474b9c7a60d8b0b75a3c7cb23c2aa78e3dc8641ede5986da2aa376"
+    },
+    {
+      "id": 16472431303,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-l-axe-violet",
+      "digest": "sha256:3431fd68c75079e1a4ce53dfaa42fad4413a0b2b60a533be1894585b62f1b038"
+    },
+    {
+      "id": 16471573377,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-population-preparation",
+      "digest": "sha256:9e8d23894817c71838e7863dbb240da893894d80f93fc60904f92520b81818d3"
+    },
+    {
+      "id": 16470959717,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-observed-openings",
+      "digest": "sha256:4f09df135d7a683d3f4780fcc22deee20c2775d1396663f1b10f0e50251b1b02"
+    },
+    {
+      "id": 16470709941,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-queue-receipts",
+      "digest": "sha256:b6f301cd51f808d7ce4bc369e0b92513d7ffbd79649426ede1887ce7fd91b51e"
+    },
+    {
+      "id": 16470709711,
+      "name": "sic-continuity-d57682d259227060037e239373a2441ba6444737-la-ruse-verte",
+      "digest": "sha256:bdc451bf3ffdce3c2083ca0d2686d5692d95ffec4e188962932e799b6da98ade"
+    }
+  ],
+  "protected": {
+    "games": 27,
+    "levels": 175,
+    "actions": 8551,
+    "continued": 4945,
+    "series": 866
+  },
+  "runs": {
+    "AR25": {
+      "commands": [
+        17
+      ],
+      "continued": 12,
+      "series": 2
+    },
+    "CGWL": {
+      "commands": [
+        15,
+        16,
+        15,
+        18,
+        61,
+        42
+      ],
+      "continued": 45,
+      "series": 16
+    },
+    "COLM": {
+      "commands": [
+        17,
+        17,
+        20,
+        23,
+        10,
+        16
+      ],
+      "continued": 57,
+      "series": 29
+    },
+    "DC22": {
+      "commands": [
+        22,
+        44,
+        45,
+        76,
+        185,
+        258
+      ],
+      "continued": 131,
+      "series": 49
+    },
+    "ESCT": {
+      "commands": [
+        16,
+        17,
+        21,
+        22,
+        17,
+        25
+      ],
+      "continued": 9,
+      "series": 3
+    },
+    "ETAG": {
+      "commands": [
+        7,
+        35,
+        40,
+        46,
+        66,
+        80
+      ],
+      "continued": 223,
+      "series": 37
+    },
+    "GABA": {
+      "commands": [
+        47,
+        37,
+        67,
+        88,
+        106,
+        102
+      ],
+      "continued": 408,
+      "series": 32
+    },
+    "GRAV": {
+      "commands": [
+        11,
+        32,
+        6,
+        8,
+        13,
+        10
+      ],
+      "continued": 15,
+      "series": 2
+    },
+    "HANO": {
+      "commands": [
+        6
+      ],
+      "continued": 3,
+      "series": 3
+    },
+    "LF52": {
+      "commands": [
+        8,
+        40,
+        46,
+        54,
+        99,
+        91,
+        148,
+        68,
+        112,
+        47
+      ],
+      "continued": 177,
+      "series": 36
+    },
+    "LKEY": {
+      "commands": [
+        8,
+        8,
+        20,
+        29,
+        24,
+        30
+      ],
+      "continued": 78,
+      "series": 12
+    },
+    "LS20": {
+      "commands": [
+        15,
+        45,
+        41,
+        43,
+        48,
+        94,
+        107
+      ],
+      "continued": 127,
+      "series": 31
+    },
+    "PORT": {
+      "commands": [
+        16,
+        18,
+        26,
+        19,
+        19,
+        18
+      ],
+      "continued": 65,
+      "series": 19
+    },
+    "SIGN": {
+      "commands": [
+        15,
+        44,
+        56,
+        22,
+        53,
+        81
+      ],
+      "continued": 117,
+      "series": 39
+    },
+    "SK48": {
+      "commands": [
+        19,
+        39,
+        33,
+        33,
+        33,
+        69,
+        80,
+        42
+      ],
+      "continued": 297,
+      "series": 27
+    },
+    "SNAR": {
+      "commands": [
+        16,
+        24,
+        23,
+        36,
+        35,
+        29
+      ],
+      "continued": 42,
+      "series": 16
+    },
+    "SS01": {
+      "commands": [
+        36,
+        32,
+        42,
+        79,
+        61,
+        116,
+        37,
+        41
+      ],
+      "continued": 243,
+      "series": 48
+    },
+    "SS02": {
+      "commands": [
+        40,
+        27,
+        39,
+        80,
+        126,
+        96,
+        54,
+        84
+      ],
+      "continued": 439,
+      "series": 90
+    },
+    "SS03": {
+      "commands": [
+        47,
+        27,
+        63,
+        40,
+        38,
+        56,
+        60,
+        160
+      ],
+      "continued": 424,
+      "series": 44
+    },
+    "SS04": {
+      "commands": [
+        51,
+        54,
+        14,
+        47,
+        79,
+        35,
+        82,
+        81
+      ],
+      "continued": 374,
+      "series": 32
+    },
+    "SS05": {
+      "commands": [
+        36,
+        65,
+        51,
+        87,
+        31,
+        26,
+        59,
+        38
+      ],
+      "continued": 351,
+      "series": 33
+    },
+    "SS06": {
+      "commands": [
+        36,
+        41,
+        89,
+        37,
+        45,
+        33,
+        63,
+        61
+      ],
+      "continued": 287,
+      "series": 55
+    },
+    "SS07": {
+      "commands": [
+        54,
+        59,
+        28,
+        73,
+        69,
+        45,
+        87,
+        134
+      ],
+      "continued": 437,
+      "series": 71
+    },
+    "SS10": {
+      "commands": [
+        73,
+        114,
+        62,
+        40,
+        18
+      ],
+      "continued": 192,
+      "series": 42
+    },
+    "VOIS": {
+      "commands": [
+        14,
+        18,
+        34,
+        23,
+        36,
+        71
+      ],
+      "continued": 130,
+      "series": 37
+    },
+    "WA30": {
+      "commands": [
+        26,
+        59,
+        76,
+        48,
+        113,
+        48,
+        42,
+        135,
+        66
+      ],
+      "continued": 252,
+      "series": 55
+    },
+    "WEAV": {
+      "commands": [
+        27,
+        28,
+        24,
+        40,
+        40,
+        40
+      ],
+      "continued": 10,
+      "series": 6
+    }
+  },
+  "additional": {
+    "SS08": {
+      "actions": 463,
+      "levels": 8
+    },
+    "SS09": {
+      "actions": 739,
+      "levels": 8
+    }
+  },
+  "physical": {
+    "SS01": [
+      "",
+      "mirror 7-8, position 9-12, mirror 21-24, position 25-29",
+      "crate 16-17, position 31-33, crate 36-37",
+      "mirror 19-21, position 22-25, crate 30-32, crate 41-42, crate 45-46, mirror 65-68, position 69-70, position 73-76",
+      "mirror 43-44, crate 55-56",
+      "crate 9-10, position 13-17, crate 38-39, position 42-46, position 58-61, position 70-75, position 77-80, mirror 84-88, mirror 97-101, position 102-103, position 105-112",
+      "position 19-20, crate 28-29",
+      "crate 5-9, position 23-29, mirror 35-37"
+    ],
+    "SS05": [
+      "carry the same weight 2-3",
+      "approach then carry 4-5, carry the same weight 5-6, approach then carry 7-8, carry the same weight 8-9, carry the same weight 9-10, carry the same weight 10-11, carry the same weight 11-12, carry the same weight 12-13, approach then carry 14-15, carry the same weight 15-16, carry the same weight 17-18, approach then carry 20-21, carry the same weight 21-22, approach then carry 36-37, carry the same weight 37-38, carry the same weight 38-39, carry the same weight 39-40, approach then carry 41-42, approach then carry 47-48, carry the same weight 49-50, carry the same weight 50-51, carry the same weight 51-52, approach then carry 53-54",
+      "compose the two moving objects 37-38",
+      "place the moving object on the control and open access 77-78",
+      "reflect the preserved movable weight 4-5, reflect to another route 13-14, reflect to another route 21-22",
+      "separate the weight from the controller through reflection 4-5, reflect through the activated gate 24-24",
+      "slide the same floating support 9-10, slide the same floating support 10-11, slide the same floating support 11-12, slide the same floating support 12-13, slide the same floating support 13-14, cross to another bank using the support 16-17, slide the same floating support 18-19, slide the same floating support 19-20, slide the same floating support 20-21, slide the same floating support 32-33, slide the same floating support 35-36, slide the same floating support 43-44, slide the same floating support 44-45, slide the same floating support 45-46, slide the same floating support 46-47, slide the same floating support 47-48, slide the same floating support 48-49, slide the same floating support 49-50, slide the same floating support 51-52, cross to another bank using the support 54-55, slide the same floating support 56-57",
+      "reflect onto a supported landing 21-21, reflect onto a supported landing 35-35"
+    ]
+  },
+  "physicalCounts": {
+    "SS01": {
+      "mirror": 8,
+      "position": 15,
+      "crate": 10
+    },
+    "SS05": {
+      "carry the same weight": 16,
+      "approach then carry": 8,
+      "compose the two moving objects": 1,
+      "place the moving object on the control and open access": 1,
+      "reflect the preserved movable weight": 1,
+      "reflect to another route": 2,
+      "separate the weight from the controller through reflection": 1,
+      "reflect through the activated gate": 1,
+      "slide the same floating support": 19,
+      "cross to another bank using the support": 2,
+      "reflect onto a supported landing": 2
+    }
+  },
+  "differencesVs18": [],
+  "changedSupplement": false,
+  "verification": {
+    "github": "success",
+    "local": "npm run test:sic-continuity -- <26 fichiers .jsonl du même run>",
+    "localExit": 0,
+    "verifiedArchiveDigests": 28,
+    "verifiedCohortManifests": 26
+  }
+}

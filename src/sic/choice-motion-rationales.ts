@@ -290,6 +290,32 @@ export function mergeDemandChoice(facts: {
   const demand = facts.demand && typeof facts.demand === 'object' ? facts.demand as Readonly<Record<string, unknown>> : {};
   const recipeMatchesDemand = typeof recipe.output === 'number' && typeof recipe.outputSide === 'number'
     && recipe.output === demand.color && recipe.outputSide === demand.side;
+  if (facts.variant === 'protect' && facts.intent === 'divert' && facts.criterion === 'maximum_clearance'
+    && facts.beforeClearance !== null && facts.projectedClearance !== null
+    && Number.isFinite(facts.beforeClearance) && Number.isFinite(facts.projectedClearance)
+    && facts.projectedClearance > Math.max(0, facts.beforeClearance)) {
+    // With several moving pieces the baseline is the *planned* click, not a measurement.
+    // With one piece it is the current distance. Never rank by the rounded figures.
+    const reserved = facts.reserved > 0;
+    const between = pair(noun('piece', { modifier: 'moving', ...(reserved ? { plural: true } : {}) }),
+      n('material', reserved ? 'reserved' : 'required'));
+    const from = Number(facts.beforeClearance.toFixed(1)), to = Number(facts.projectedClearance.toFixed(1));
+    const showValues = from < to && to > 0 && (from > 0 || facts.beforeClearance <= 0);
+    const click = noun('click', { article: 'this' });
+    const why = list(
+      reserved && action('require', { subject: n('request', 'remaining'), object: c('piece', facts.reserved, 'reserved') }),
+      showValues && reserved && action('leave', { subject: n('click', 'planned'), tense: 'would',
+        object: from <= 0 ? noun('clearance', { article: 'no' }) : noun('gap', { article: 'a', of: c('pixel', from) }),
+        destination: { preposition: 'between', term: between } }),
+      !showValues && action('increase', { subject: click, tense: 'should', object: n('gap'),
+        destination: { preposition: 'between', term: between } }),
+      showValues && !reserved && action('pull', { subject: click, tense: 'should', object: n('piece', 'moving'),
+        manner: 'away', origin: n('material', 'required') }),
+      showValues && action('increase', { subject: reserved ? click : n('clearance'), tense: 'should',
+        ...(reserved ? { object: n('clearance') } : { origin: c('pixel', from) }),
+        destination: { preposition: 'to', term: c('pixel', to) } }));
+    return choiceRationale('merge-for-demand.material-compatibility-and-preservation.v1', why, facts, evidence);
+  }
   let cause: Clause;
   if (facts.variant === 'protect') cause = list(
     facts.reserved > 0 && action('require', { subject: n('request', 'remaining'), object: c('piece', facts.reserved, 'reserved') }),

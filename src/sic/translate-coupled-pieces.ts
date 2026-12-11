@@ -1,3 +1,5 @@
+import { contactExpectation } from './choice-contact-expectation.ts';
+import { choiceRationale } from './choice-rationale.ts';
 import { contactChoiceRationale, type ContactChoiceFacts } from './choice-route-rationales.ts';
 import { contactDetourChoiceRationale, type ContactDetour } from './choice-contact-detour-rationale.ts';
 import { periodicRelayChoiceRationale, periodicRelayDependency, type PeriodicRelayChoiceFacts } from './periodic-relay-dependency.ts';
@@ -28,7 +30,11 @@ const directions = [['ACTION1', 0, -1], ['ACTION2', 0, 1], ['ACTION3', -1, 0], [
 function contactChoiceMetadata(facts: PeriodicRelayChoiceFacts, evidence: readonly string[]) {
   const choice = periodicRelayChoiceRationale(facts, evidence)
     ?? contactDetourChoiceRationale(facts, evidence) ?? contactChoiceRationale(facts, evidence);
-  return choice ? { choice } : {};
+  if (!choice || choice.expected) return choice ? { choice } : {};
+  const expected = contactExpectation(facts, evidence);
+  // Use the normal serializer to omit optional fields in grammar terms.
+  return { choice: expected ? choiceRationale(choice.criterion, choice.clause, choice.facts, choice.evidence,
+    { expected, ...(choice.goal ? { goal: choice.goal } : {}) }) : choice };
 }
 
 type Model = {

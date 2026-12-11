@@ -1,9 +1,11 @@
+import { carryPathReturn } from './carry-path-return.ts';
+import { observedBridge } from './bridge-carry-return.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { FieldCarryPlan } from './observed-field-carry.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import { firstSceneChange } from './completion-evidence.ts';
-import { action, noun, pair, reference, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, noun, pair, reference, sentences, site, termList, type Clause } from './reasoning-english.ts';
 
 type Boards = { before: NativeRows; after: NativeRows; frames?: readonly NativeRows[] };
 type CarryFacts = {
@@ -21,6 +23,17 @@ const same = (a: NativeRows, b: NativeRows) => a.length === b.length && a.every(
  * the approach or their disappearance from the tested cells. */
 export function observedCarryContact(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean,
   boards?: Boards): Clause | undefined {
+  return observedCarryDetail(choice,receipt,won,boards)
+    ?? (!won && boards && choice.criterion.startsWith('carry.') && choice.facts.pathReader
+      ? carryPathReturn(choice,receipt,boards) : undefined);
+}
+
+function observedCarryDetail(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean,
+  boards?: Boards): Clause | undefined {
+  if (choice.criterion.startsWith('carry.') && choice.facts.reader && !won && boards)
+    return observedBridge(choice, receipt, boards);
+  if (choice.criterion === 'carry.test_matching_reflection' && !won && boards)
+    return observedExchange(choice, receipt, boards);
   if (choice.criterion === 'carry.reuse_feasible_carry_route' && !won && boards)
     return observedCarryLeg(choice, receipt, boards);
   const touch = choice.criterion === 'carry.test_joint_effect';
@@ -118,10 +131,14 @@ export function observedCarryContact(choice: CapturedChoiceRationale, receipt: D
 // Compare each moving tile at every substep, including the shared cell.
 // A set difference hides the second move in a pair of adjacent pieces.
 function observedCarryLeg(choice: CapturedChoiceRationale, r: DirectionalReturn, boards: Boards) {
-  const { chain, solo, witness, index, grid, before: start, step, direction } = choice.facts as unknown as
-    CarryFacts & { chain?: true; solo?: true; witness?: string };
+  const { chain, solo, witness, index, grid, before: start, step, direction, localRoute, target, exit, remaining, marks } = choice.facts as unknown as
+    CarryFacts & Pick<FieldCarryPlan, 'localRoute' | 'target' | 'marks'> &
+    { chain?: true; solo?: true; witness?: string; exit?: string; remaining?: number };
+  const local = !chain && !solo && !!localRoute && !!exit && !!target && !!marks
+    && (localRoute.purpose === 'reach_reflection' && target !== exit || localRoute.purpose === 'reach_exit' && target === exit)
+    && Number.isSafeInteger(localRoute.commands) && localRoute.commands > index && remaining === localRoute.commands - index;
   const { before, after, frames } = boards, at = choice.capturedAt, native = r.nativeCheck;
-  if (!chain && !solo || chain && solo || !choice.expected || !direction?.ref || !choice.evidence.includes(direction.ref)
+  if (!local && !chain && !solo || chain && solo || !choice.expected || !direction?.ref || !choice.evidence.includes(direction.ref)
     || !native?.matched || native.family !== 'sic_public_input_exploration' || native.reason !== 'local_carry_witnessed'
     || r.gameOver || r.restart || r.fromLevel !== at.level || r.toLevel !== at.level || !r.sessionId
     || r.sequence !== at.sequence + 1 || index !== at.stepIndex || step?.action?.action_ref !== 'ACTION' + r.command
@@ -161,5 +178,57 @@ function observedCarryLeg(choice: CapturedChoiceRationale, r: DirectionalReturn,
       origin: cell(from), destination: { preposition: 'to', term: cell(to) }, tense: 'past' }));
   }
   if (chain && (shifts.length !== 2 || !shifts.some(([, to]) => shifts.some(([from]) => from === to)))) return;
+  if (local) {
+    // Every fixed pattern passed the same per-frame check as the moving
+    // pieces. Preserve occupied marks rather than inferring a gate effect.
+    if (!valid(target) || end.actor === exit || (target === end.actor) !== (remaining === 1)
+      || shifts.length && (!witness || !choice.evidence.includes(witness))) return;
+    const fixed = start.bodies.filter((from, i) => from === end.bodies[i]);
+    const occupied = fixed.filter(from => Object.hasOwn(marks, from));
+    const other = fixed.filter(from => !occupied.includes(from));
+    if (other.length) moves.push(action('stay', { subject: noun('piece', { modifier: 'movable',
+      plural: other.length > 1 ? true : undefined, location: termList(...other.map(cell)) }), manner: 'in place', tense: 'past' }));
+    if (occupied.length) moves.push(action('stay', { subject: noun('piece', { modifier: 'movable',
+      plural: occupied.length > 1 ? true : undefined }), destination: { preposition: 'on', term: noun('mark', {
+        plural: occupied.length > 1 ? true : undefined, location: termList(...occupied.map(cell)) }) }, tense: 'past' }));
+  }
   return sentences(...moves);
+}
+
+// A projected landing does not establish arrival. Check both ends of the
+// exchange and the occupied mark throughout the public animation.
+function observedExchange(choice: CapturedChoiceRationale, receipt: DirectionalReturn, boards: Boards) {
+  const { before: start, step, grid, index, witness, marks, target, reflectionTrial } = choice.facts as unknown as
+    CarryFacts & { witness: string; marks: Record<string, unknown>; target: string; reflectionTrial: boolean };
+  const { before, after, frames } = boards, pre = choice.capturedAt, check = receipt.nativeCheck;
+  if (!choice.expected || !reflectionTrial || !grid || !start || !step?.after || !witness || !choice.evidence.includes(witness)
+    || index !== 0 || pre.stepIndex !== index || receipt.fromLevel !== pre.level || receipt.toLevel !== pre.level
+    || receipt.restart || receipt.gameOver || receipt.sequence !== pre.sequence + 1 || !receipt.sessionId
+    || step.action.action_ref !== 'ACTION' + receipt.command || step.after.actor !== target
+    || check?.family !== 'sic_public_input_exploration' || !check.matched || check.reason !== 'local_carry_witnessed'
+    || !frames?.length || frames.length !== receipt.frameCount || !same(after, frames.at(-1)!)
+    || firstSceneChange(before, frames) >= 0 || start.bodies.length !== 1 || step.after.bodies.length !== 1) return;
+  const id = receipt.sessionId + ':epoch:' + pre.level + ':revision:';
+  const rev = /:revision:(\d+):frame:[0-9a-f]{16}$/.exec(pre.observationRef);
+  if (!rev || !pre.observationRef.startsWith(id) || !check.boardFingerprint
+    || check.observationRef !== id + (Number(rev[1]) + 1) + ':frame:' + check.boardFingerprint) return;
+  const fixed = start.bodies[0]!, { pitch, phase } = grid;
+  const keys = [start.actor, target, fixed];
+  if (!marks?.[fixed] || step.after.bodies[0] !== fixed || new Set(keys).size !== keys.length || !natural(pitch) || !pitch
+    || !phase?.every(v => natural(v) && v < pitch) || !keys.every(k => /^\d+,\d+$/.test(k) && point(k).every((v,i) =>
+      natural(v) && v % pitch === phase[i] && v + pitch <= (i ? before.length : before[0]!.length)))) return;
+  const tile = (rows: NativeRows, key: string) => {
+    const [x,y] = point(key);
+    return rows.slice(y,y+pitch).flatMap(row => row.slice(x,x+pitch));
+  };
+  const pattern = tile(before,start.actor), mark = tile(before,target), body = tile(before,fixed);
+  if (new Set(pattern).size < 2 || new Set(mark).size < 2 || new Set(body).size < 2
+    || pattern.join() === mark.join() || pattern.join() !== tile(after,target).join()
+    || mark.join() !== tile(after,start.actor).join() || !frames.every(f => tile(f,fixed).join() === body.join())) return;
+  const at = (k: string) => site(1+(point(k)[0]-phase[0])/pitch,1+(point(k)[1]-phase[1])/pitch);
+  return sentences(action('move', { subject: noun('piece', { with: noun('outline') }), tense: 'past',
+    origin: at(start.actor), destination: { preposition: 'to', term: at(target) } }),
+    action('appear', { subject: noun('mark', { modifier: 'matching' }), location: at(start.actor), tense: 'past' }),
+    action('stay', { subject: noun('piece', { modifier: 'movable' }), tense: 'past',
+      destination: { preposition: 'on', term: noun('mark', { location: at(fixed) }) } }));
 }
