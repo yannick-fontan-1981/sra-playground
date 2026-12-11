@@ -1,0 +1,1287 @@
+{
+  "schema": "prismes-r04-v1",
+  "engineRuns": 0,
+  "reserve": false,
+  "node": "v24.24.0",
+  "sha256": {
+    "PROTOCOLE.md": "e5bed8e362ea124c15740cea33f14b095281045767d5aebfa1fa24ca9a0707fd",
+    "game.mjs": "2c1737e74aa8834a70d0eb340bd1f4f06edb2b82c33e018b24eb6c0290982535",
+    "oracle.mjs": "0ba1dca57cb82535d7d42462bb61c53c75863fbc74056b597e5f3672763584a6",
+    "conformity.mjs": "6d025ba135f0f4651cd379df39ddf91fa61771be6a1c35ed6f50eca178e420e5",
+    "witness.mjs": "c673120c296d6e3af0b7b56e495a076a57f02780bde090afbb9160e6c631f831",
+    "verify.mjs": "8a44f354729b3d17280bb3c25e26113e11055e9b8e8a996079408808dd712ba4"
+  },
+  "physics": {
+    "pixelsByZone": {
+      "miss": 3073,
+      "L": 121,
+      "C": 121,
+      "R": 121,
+      "a": 165,
+      "b": 165,
+      "c": 165,
+      "d": 165
+    },
+    "worlds": 256,
+    "packets": 20736,
+    "transitions": 20480,
+    "readings": 4096,
+    "panoramic": 768,
+    "submissions": 7168,
+    "winningSubmissions": 1792
+  },
+  "search": {
+    "joint": {
+      "worlds": 192,
+      "guaranteed": true,
+      "nodes": 462,
+      "edges": 3696,
+      "treeSha256": "759fb642337487426a058e8648172142eea3ae1d85e46c19c9300507096e4c57"
+    },
+    "clear": {
+      "worlds": 64,
+      "guaranteed": true,
+      "nodes": 206,
+      "edges": 1648,
+      "treeSha256": "533199d09fc349858f5e5d2bfd8c6cb0cf50fba6169dda26536820daf7c4df79"
+    },
+    "repair": {
+      "worlds": 64,
+      "guaranteed": true,
+      "nodes": 142,
+      "edges": 1136,
+      "treeSha256": "12f6c1333103842250510d536a4d94f86f7446640b52b11fdf0f2fa6a6d41c13"
+    },
+    "conflict": {
+      "worlds": 64,
+      "guaranteed": true,
+      "nodes": 142,
+      "edges": 1136,
+      "treeSha256": "c110b9180c0715fbbe8abb63c39060297dc2f3a2595e37be12673e56f1e6b093"
+    },
+    "blind": {
+      "worlds": 64,
+      "guaranteed": false,
+      "nodes": 110,
+      "edges": 880,
+      "treeSha256": "e7659c0c216f961ebe770e0713ef4eda2d8a557d98d0bf99b2cb3ec7b02eb09f"
+    },
+    "withBlind": {
+      "worlds": 256,
+      "guaranteed": false,
+      "nodes": 494,
+      "edges": 3952,
+      "treeSha256": "370693b7957e79c70854f3967ec6e55fc7bf7cb6dc27ef7348fbe03b11ff35e1"
+    },
+    "short": {
+      "worlds": 192,
+      "guaranteed": false,
+      "nodes": 462,
+      "edges": 880,
+      "treeSha256": "781a2b9d90e63128022a08fe66e331a97012ebe6cadb59acad65f180c941f7ac"
+    },
+    "shortClear": {
+      "worlds": 64,
+      "guaranteed": false,
+      "nodes": 206,
+      "edges": 496,
+      "treeSha256": "095c053edaa728da695632afcee5b0cc757d29ad6eba3f779b9bf9b75179ff26"
+    },
+    "withoutLink": {
+      "worlds": 64,
+      "guaranteed": false,
+      "nodes": 154,
+      "edges": 1232,
+      "treeSha256": "aa02da021e6d41eb7aad5dfeb724695ed76cf5fe457c1913bac17dc3540121bc"
+    },
+    "withoutSource0": {
+      "worlds": 64,
+      "guaranteed": false,
+      "nodes": 142,
+      "edges": 1136,
+      "treeSha256": "8837681e59f6aca947c6c29523053edd5a78ef26f950bfef6e0f62807b160c15"
+    },
+    "withoutSource1": {
+      "worlds": 64,
+      "guaranteed": false,
+      "nodes": 142,
+      "edges": 1136,
+      "treeSha256": "222a1099cd494e3d779f6fc47cfd0a681c14109b4da8a05d481921dc667c0e41"
+    }
+  },
+  "witness": {
+    "clear": {
+      "worlds": 64,
+      "wins": 64,
+      "abstentions": 0,
+      "repeat": 32,
+      "change": 32,
+      "gestures": 384,
+      "mirrored": 64
+    },
+    "repair": {
+      "worlds": 64,
+      "wins": 64,
+      "abstentions": 0,
+      "repeat": 0,
+      "change": 64,
+      "gestures": 384,
+      "mirrored": 64
+    },
+    "conflict": {
+      "worlds": 64,
+      "wins": 64,
+      "abstentions": 0,
+      "repeat": 0,
+      "change": 64,
+      "gestures": 384,
+      "mirrored": 64
+    },
+    "blind": {
+      "worlds": 64,
+      "wins": 0,
+      "abstentions": 64,
+      "repeat": 0,
+      "change": 64,
+      "gestures": 320,
+      "mirrored": 64
+    }
+  },
+  "examples": [
+    {
+      "key": "clear/0/0/0/0/11",
+      "ids": [
+        "ea6bf8258075a0a0f7efb07759e85340a56aae3812ef76f4a7b7908686ebd64c",
+        "797b057c72deffb3ca05cf296859b9f7e2b7c036d674e64c87e080658548e50a",
+        "9d3e2fe482bd40fd68480d987efdbcd369922c6563163c0346a4d4a0e7b7d3df",
+        "5e0d94e4c4345df1c88c26321fb4cddbbedd8e14cd22b7de0d9c247e5d73b338",
+        "bb518f3f6e92815e826f9083f8f148d4c12d0bc19a006eff5781ad73f7535e18",
+        "8fed1dfa07f85998732ba120748e7cedf86dc541f6161f0f160a55adc9f7b862",
+        "cc46573dc5e377ca49e00ba5eb6bc2eeb35346bb80abbaef63de295ac8278202"
+      ],
+      "actions": [
+        {
+          "id": 6,
+          "data": {
+            "x": 31,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 31,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 24,
+            "y": 55
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 16,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 46,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 56,
+            "y": 55
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 30
+            }
+          },
+          "reason": "learn-echo"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 30
+            }
+          },
+          "reason": "learn-echo"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 24,
+              "y": 55
+            }
+          },
+          "reason": "verify-tile-order",
+          "seen": [
+            true,
+            true
+          ]
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 16,
+              "y": 30
+            }
+          },
+          "reason": "open-fork"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 46,
+              "y": 30
+            }
+          },
+          "reason": "switch",
+          "diagnosis": "clear",
+          "established": 0,
+          "missing": 1
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 56,
+              "y": 55
+            }
+          },
+          "reason": "consume-both",
+          "seen": [
+            true,
+            true
+          ]
+        }
+      ],
+      "state": "WIN"
+    },
+    {
+      "key": "clear/0/0/1/0/11",
+      "ids": [
+        "ea6bf8258075a0a0f7efb07759e85340a56aae3812ef76f4a7b7908686ebd64c",
+        "797b057c72deffb3ca05cf296859b9f7e2b7c036d674e64c87e080658548e50a",
+        "9d3e2fe482bd40fd68480d987efdbcd369922c6563163c0346a4d4a0e7b7d3df",
+        "172e4d3bed0c059f049218f4358db611293628643e203016a5149c6491e9ef14",
+        "bb518f3f6e92815e826f9083f8f148d4c12d0bc19a006eff5781ad73f7535e18",
+        "8fed1dfa07f85998732ba120748e7cedf86dc541f6161f0f160a55adc9f7b862",
+        "cc46573dc5e377ca49e00ba5eb6bc2eeb35346bb80abbaef63de295ac8278202"
+      ],
+      "actions": [
+        {
+          "id": 6,
+          "data": {
+            "x": 31,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 31,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 24,
+            "y": 55
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 16,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 16,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 56,
+            "y": 55
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 30
+            }
+          },
+          "reason": "learn-echo"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 30
+            }
+          },
+          "reason": "learn-echo"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 24,
+              "y": 55
+            }
+          },
+          "reason": "verify-tile-order",
+          "seen": [
+            true,
+            true
+          ]
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 16,
+              "y": 30
+            }
+          },
+          "reason": "open-fork"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 16,
+              "y": 30
+            }
+          },
+          "reason": "repeat",
+          "diagnosis": "clear",
+          "established": 1,
+          "missing": 0
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 56,
+              "y": 55
+            }
+          },
+          "reason": "consume-both",
+          "seen": [
+            true,
+            true
+          ]
+        }
+      ],
+      "state": "WIN"
+    },
+    {
+      "key": "repair/0/0/0/0/11",
+      "ids": [
+        "ea6bf8258075a0a0f7efb07759e85340a56aae3812ef76f4a7b7908686ebd64c",
+        "797b057c72deffb3ca05cf296859b9f7e2b7c036d674e64c87e080658548e50a",
+        "9d3e2fe482bd40fd68480d987efdbcd369922c6563163c0346a4d4a0e7b7d3df",
+        "5e0d94e4c4345df1c88c26321fb4cddbbedd8e14cd22b7de0d9c247e5d73b338",
+        "062387ecc63dd2da17aaf86175756b58fc44d66e6c31882e59f500a6bb7f9635",
+        "a1f0748afc88a83425504aa2ca48129aeef3858dab4aa5369dc759b5d3ec6473",
+        "c8762e5e85d732928507b474bd932c2070116bfd2490869543c25cadf669a15f"
+      ],
+      "actions": [
+        {
+          "id": 6,
+          "data": {
+            "x": 31,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 31,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 24,
+            "y": 55
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 16,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 46,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 56,
+            "y": 55
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 30
+            }
+          },
+          "reason": "learn-echo"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 30
+            }
+          },
+          "reason": "learn-echo"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 24,
+              "y": 55
+            }
+          },
+          "reason": "verify-tile-order",
+          "seen": [
+            true,
+            true
+          ]
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 16,
+              "y": 30
+            }
+          },
+          "reason": "open-fork"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 46,
+              "y": 30
+            }
+          },
+          "reason": "independent-reading",
+          "diagnosis": "unreadable"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 56,
+              "y": 55
+            }
+          },
+          "reason": "consume-independent",
+          "seen": [
+            true,
+            true
+          ]
+        }
+      ],
+      "state": "WIN"
+    },
+    {
+      "key": "conflict/0/0/0/0/11",
+      "ids": [
+        "ea6bf8258075a0a0f7efb07759e85340a56aae3812ef76f4a7b7908686ebd64c",
+        "797b057c72deffb3ca05cf296859b9f7e2b7c036d674e64c87e080658548e50a",
+        "9d3e2fe482bd40fd68480d987efdbcd369922c6563163c0346a4d4a0e7b7d3df",
+        "5e0d94e4c4345df1c88c26321fb4cddbbedd8e14cd22b7de0d9c247e5d73b338",
+        "b1fe2eeeaf1f2038f187df8be87003991efc58a9467afdc99dc7e88acced59aa",
+        "a1f0748afc88a83425504aa2ca48129aeef3858dab4aa5369dc759b5d3ec6473",
+        "c8762e5e85d732928507b474bd932c2070116bfd2490869543c25cadf669a15f"
+      ],
+      "actions": [
+        {
+          "id": 6,
+          "data": {
+            "x": 31,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 31,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 24,
+            "y": 55
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 16,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 46,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 56,
+            "y": 55
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 30
+            }
+          },
+          "reason": "learn-echo"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 30
+            }
+          },
+          "reason": "learn-echo"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 24,
+              "y": 55
+            }
+          },
+          "reason": "verify-tile-order",
+          "seen": [
+            true,
+            true
+          ]
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 16,
+              "y": 30
+            }
+          },
+          "reason": "open-fork"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 46,
+              "y": 30
+            }
+          },
+          "reason": "independent-reading",
+          "diagnosis": "contradiction"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 56,
+              "y": 55
+            }
+          },
+          "reason": "consume-independent",
+          "seen": [
+            true,
+            true
+          ]
+        }
+      ],
+      "state": "WIN"
+    },
+    {
+      "key": "blind/0/0/0/0/11",
+      "ids": [
+        "ea6bf8258075a0a0f7efb07759e85340a56aae3812ef76f4a7b7908686ebd64c",
+        "797b057c72deffb3ca05cf296859b9f7e2b7c036d674e64c87e080658548e50a",
+        "9d3e2fe482bd40fd68480d987efdbcd369922c6563163c0346a4d4a0e7b7d3df",
+        "5e0d94e4c4345df1c88c26321fb4cddbbedd8e14cd22b7de0d9c247e5d73b338",
+        "062387ecc63dd2da17aaf86175756b58fc44d66e6c31882e59f500a6bb7f9635",
+        "7984798faed9ae0e6acfa38abdf9adac1b18e139e0400d1336f7d0aaa4b853fd"
+      ],
+      "actions": [
+        {
+          "id": 6,
+          "data": {
+            "x": 31,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 31,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 24,
+            "y": 55
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 16,
+            "y": 30
+          }
+        },
+        {
+          "id": 6,
+          "data": {
+            "x": 46,
+            "y": 30
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 30
+            }
+          },
+          "reason": "learn-echo"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 31,
+              "y": 30
+            }
+          },
+          "reason": "learn-echo"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 24,
+              "y": 55
+            }
+          },
+          "reason": "verify-tile-order",
+          "seen": [
+            true,
+            true
+          ]
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 16,
+              "y": 30
+            }
+          },
+          "reason": "open-fork"
+        },
+        {
+          "action": {
+            "id": 6,
+            "data": {
+              "x": 46,
+              "y": 30
+            }
+          },
+          "reason": "independent-reading",
+          "diagnosis": "unreadable"
+        },
+        {
+          "action": null,
+          "reason": "incomplete",
+          "seen": [
+            true,
+            false
+          ]
+        }
+      ],
+      "state": "NOT_FINISHED"
+    }
+  ],
+  "transcriptsSha256": "959bfecc665c9cd55ffc22633a8ffa4ec45421d39c5ab3ee6fed0122306f00cb",
+  "rivalsSafeOnClear": {
+    "repeat": 32,
+    "change": 32,
+    "left": 32,
+    "right": 32
+  },
+  "twins": [
+    {
+      "current": "070359e418f192005ac34e843b0aaf219e8a6780a4c2acfd406b9ff4c1e8f160",
+      "skin": 0,
+      "fork": "L",
+      "cross": 0,
+      "mark": "0",
+      "choices": [
+        {
+          "prior": "5e0d94e4c4345df1c88c26321fb4cddbbedd8e14cd22b7de0d9c247e5d73b338",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "172e4d3bed0c059f049218f4358db611293628643e203016a5149c6491e9ef14",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "bb518f3f6e92815e826f9083f8f148d4c12d0bc19a006eff5781ad73f7535e18",
+      "skin": 0,
+      "fork": "L",
+      "cross": 0,
+      "mark": "1",
+      "choices": [
+        {
+          "prior": "5e0d94e4c4345df1c88c26321fb4cddbbedd8e14cd22b7de0d9c247e5d73b338",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "172e4d3bed0c059f049218f4358db611293628643e203016a5149c6491e9ef14",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "b3f32ad349a3bd16f1833860e069388c98346e6cb5da74addf89c3976cbc6ae3",
+      "skin": 0,
+      "fork": "L",
+      "cross": 1,
+      "mark": "0",
+      "choices": [
+        {
+          "prior": "5e0d94e4c4345df1c88c26321fb4cddbbedd8e14cd22b7de0d9c247e5d73b338",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "172e4d3bed0c059f049218f4358db611293628643e203016a5149c6491e9ef14",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "7ce5b06b1ceddd6288e774d2ea13b51752bbca05bcb86085a8bc35364f3f36d9",
+      "skin": 0,
+      "fork": "L",
+      "cross": 1,
+      "mark": "1",
+      "choices": [
+        {
+          "prior": "5e0d94e4c4345df1c88c26321fb4cddbbedd8e14cd22b7de0d9c247e5d73b338",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "172e4d3bed0c059f049218f4358db611293628643e203016a5149c6491e9ef14",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "a003e4dd1ed38c4baf9e829c02988314bfd9d16b4ade9f7f51afc42b0c177eff",
+      "skin": 0,
+      "fork": "R",
+      "cross": 0,
+      "mark": "0",
+      "choices": [
+        {
+          "prior": "e802b1a94ca4f5e65f46b0fddac618b2586b66ac12ab6924401367654ddaf867",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "409919f46b6f90d87a605e9f3977d0cdfe6837fa1e2180c43262160fcc3cea9f",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "d82475da63a0b56d253eeaa839d98d646d6a5f279e3a283494db78dcffaecd3d",
+      "skin": 0,
+      "fork": "R",
+      "cross": 0,
+      "mark": "1",
+      "choices": [
+        {
+          "prior": "e802b1a94ca4f5e65f46b0fddac618b2586b66ac12ab6924401367654ddaf867",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "409919f46b6f90d87a605e9f3977d0cdfe6837fa1e2180c43262160fcc3cea9f",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "52d97ab192bb80ae9344c7b6268d5d5c07a208e23890147f113b6db68dedd663",
+      "skin": 0,
+      "fork": "R",
+      "cross": 1,
+      "mark": "0",
+      "choices": [
+        {
+          "prior": "e802b1a94ca4f5e65f46b0fddac618b2586b66ac12ab6924401367654ddaf867",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "409919f46b6f90d87a605e9f3977d0cdfe6837fa1e2180c43262160fcc3cea9f",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "e877c4f2d00ae826918e924af0b4feae8bce302b9caec575b3e4ccb034ca8cb3",
+      "skin": 0,
+      "fork": "R",
+      "cross": 1,
+      "mark": "1",
+      "choices": [
+        {
+          "prior": "e802b1a94ca4f5e65f46b0fddac618b2586b66ac12ab6924401367654ddaf867",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "409919f46b6f90d87a605e9f3977d0cdfe6837fa1e2180c43262160fcc3cea9f",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "5866ed49dc8f357fbc451c89a2451e02ece1d486d0afdb38c583570be077b105",
+      "skin": 1,
+      "fork": "L",
+      "cross": 0,
+      "mark": "0",
+      "choices": [
+        {
+          "prior": "3a185ba98e56e95a978adbfc4dafcafab98a3ac98a766cc7645c2ec59b13d577",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "60556c41ca56e2578e4115de63f5ab1225fb2dad9b4ed6fa193d2d400d25cbde",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "8a371a4cb261ff5020eca69d97e1c4b734141482ea61a751494e6e43528ce356",
+      "skin": 1,
+      "fork": "L",
+      "cross": 0,
+      "mark": "1",
+      "choices": [
+        {
+          "prior": "3a185ba98e56e95a978adbfc4dafcafab98a3ac98a766cc7645c2ec59b13d577",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "60556c41ca56e2578e4115de63f5ab1225fb2dad9b4ed6fa193d2d400d25cbde",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "ab0a517e3150807f538389fd4dcbf82c2a10c7da3197a0127e996bc17ac4ad9b",
+      "skin": 1,
+      "fork": "L",
+      "cross": 1,
+      "mark": "0",
+      "choices": [
+        {
+          "prior": "3a185ba98e56e95a978adbfc4dafcafab98a3ac98a766cc7645c2ec59b13d577",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "60556c41ca56e2578e4115de63f5ab1225fb2dad9b4ed6fa193d2d400d25cbde",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "e44363bab0749bbf3e02832f01e141fcb8e959ef8d3fc895cea2e4a5f3870ccb",
+      "skin": 1,
+      "fork": "L",
+      "cross": 1,
+      "mark": "1",
+      "choices": [
+        {
+          "prior": "3a185ba98e56e95a978adbfc4dafcafab98a3ac98a766cc7645c2ec59b13d577",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "60556c41ca56e2578e4115de63f5ab1225fb2dad9b4ed6fa193d2d400d25cbde",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "89971026d5ad5375ff5d960a4394aaf6132d82f3e2135ca244e62c7f5c4e5162",
+      "skin": 1,
+      "fork": "R",
+      "cross": 0,
+      "mark": "0",
+      "choices": [
+        {
+          "prior": "2c240a758eb7a3aeca8b7ef3f06873ef54d590bc639c1040ba7c1eb0a7503d7b",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "42fa9b49685ed6733c122f435a4b42430537c2725537f27e5738e5288ca77c0b",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "b49094aff3e1135826eb86ef6e4590e8fd4b620e9404573364d8f28405668a68",
+      "skin": 1,
+      "fork": "R",
+      "cross": 0,
+      "mark": "1",
+      "choices": [
+        {
+          "prior": "2c240a758eb7a3aeca8b7ef3f06873ef54d590bc639c1040ba7c1eb0a7503d7b",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "42fa9b49685ed6733c122f435a4b42430537c2725537f27e5738e5288ca77c0b",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "8bb302b5f174e5a313e165711ff3ea36ab0a4128aa1974dd8025df2e97e49c1d",
+      "skin": 1,
+      "fork": "R",
+      "cross": 1,
+      "mark": "0",
+      "choices": [
+        {
+          "prior": "2c240a758eb7a3aeca8b7ef3f06873ef54d590bc639c1040ba7c1eb0a7503d7b",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "42fa9b49685ed6733c122f435a4b42430537c2725537f27e5738e5288ca77c0b",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "current": "838e87637e2f21f5e66ae0714454231af1534504ba544f7d62346126dd2734c7",
+      "skin": 1,
+      "fork": "R",
+      "cross": 1,
+      "mark": "1",
+      "choices": [
+        {
+          "prior": "2c240a758eb7a3aeca8b7ef3f06873ef54d590bc639c1040ba7c1eb0a7503d7b",
+          "safe": "L",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        },
+        {
+          "prior": "42fa9b49685ed6733c122f435a4b42430537c2725537f27e5738e5288ca77c0b",
+          "safe": "R",
+          "gain": [
+            1,
+            1
+          ],
+          "stale": [
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}
