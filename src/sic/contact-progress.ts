@@ -86,7 +86,7 @@ export function contactProgress(c: FrontierContact, index: number, expected?: Cl
     return { proof, expected, why: sentences(
       action('use', { object: cmd, purpose: action(s.to === next.from ? 'reach' : 'approach', { object: position }) }),
       action('transfer', { subject: transfer, object: actor, tense: 'may', destination: { preposition: 'to', term: at(next.to) } }),
-      action('lead', { subject: noun('route', { modifier: 'planned' }), origin: at(next.to),
+      action('lead', { subject: noun('route', { modifier: 'planned' }),
         destination: { preposition: 'to', term: mark } })) };
   }
   const why = s.to === next.from

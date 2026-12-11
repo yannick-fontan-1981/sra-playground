@@ -45,11 +45,11 @@ export function travelQuestion(q:ChoiceRationale, grid:Grid, moves?:ObservedTrav
   if (key===actor) return;
   const test = noun('cell',{location:to});
   const why:Clause[] = [action('use',{object:op,purpose:action(key===target?'reach':'approach',{object:test})}),
-    action('be',{subject:test,object:count('cell',active.near),destination:{preposition:'from',term:mark}})];
+    action('be',{subject:noun('cell',{article:'this'}),object:count('cell',active.near),destination:{preposition:'from',term:mark}})];
   if (active.switchBonus) why.push(action('enable',{subject:noun('landing',{modifier:'projected'}),
     object:noun('test',{article:'a',of:noun('control')})}));
   if (runner && active.score < runner.score) why.push(
-    action('rank',{subject:noun('route',{with:count('point',active.score)}),state:'first',
+    action('rank',{subject:noun('route',{with:count('point',active.score)}),
       destination:{preposition:'before',term:noun('route',{with:count('point',runner.score),location:cell(grid,runner.cell)})}}));
   if (runner && active.score===runner.score) why.push(action('resolve',{subject:noun('order',{modifier:'search'}),object:noun('tie')}));
   return emit(sentences(...why),check(action('move',{subject:piece,origin:from,destination:{preposition:'to',

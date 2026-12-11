@@ -142,7 +142,7 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
     if (mover && toTest.includes(after.actor)) why.push(action('reach', { subject: noun('outline'),
       object: group('mark', [after.actor]), tense: 'may' }));
     const required = controls.filter(k => held.includes(k));
-    const use = action('use', { object: noun('placement', { article: 'this' }), purpose: goal });
+    const use = crowded ? goal : action('use', { object: noun('placement', { article: 'this' }), purpose: goal });
     why.push(required.length ? relate('while', mover && toTest.includes(after.actor) ? goal : use, hold(required)) : use);
     compare.push(check(relate('or', action('open', { subject: affected.length ? group('passage', affected) : noun('passage', { article: 'a' }) }),
       action('appear', { subject: noun('support', { article: 'a', modifier: 'new' }) }))));
@@ -185,18 +185,37 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
         destination: { preposition: 'to', term: at(supportShift.to) } }));
     }
     if (crossing) {
-      why.push(action('need', { subject: actor, object: noun('support', { article: 'this' }),
+      why.push(action('need', { subject: crowded ? noun('outline') : actor, object: noun('support', { article: 'this' }),
         location: at(crossing.at), purpose: action('cross', { object: noun('gap') }) }));
     } else if (!bridge.linked && controls.length === 1 && toTest.length === 1 && !shifts.length && bridge.probeAt !== undefined
       && bridge.probeAt > index && plan.steps[bridge.probeAt]?.after.actor === controls[0]) {
       why.push(action('remain', { subject: count('move', remaining), purpose: action('reach', { object: group('mark',toTest) }) }));
       why.push(action('appear', { subject: noun('crossing', { article: 'a', modifier: 'new' }), tense: 'may' }));
       compare.push(check(action('remain', { subject: group('mark',toTest), state: 'empty' })));
+    } else if (affected.length && controls.length && !passage) {
+      // The linked gates are closed in the current frame. Occupying a
+      // control tests the association. It does not prove the gate opens.
+      const marksToTest = controls.length === 1 ? group('mark', controls)
+        : count('mark', controls.length, controls.length, 'selected');
+      why.push(relate('when', action('open', { subject: group('passage', affected), tense: 'may' }),
+        action('be', { subject: marksToTest, state: 'occupied' })));
+    } else if (passage && controls.length) {
+      why.push(action('prepare', { object: noun('test', { of: group('mark', controls) }) }));
+    } else if (!access && !controls.length && bridge.key === 'cross_on_support' && (supportShift || details.onSupport)) {
+      // The plan names the far side. In the absence of a projected landing
+      // on this specific support, avoid identifying it as the crossing.
+      why.push(action('lead', { subject: noun('crossing', { modifier: 'planned' }),
+        destination: { preposition: 'to', term: at(plan.target) } }));
     } else if (!access) why.push(action('remain', { subject: count('command', remaining), purpose: goal }));
   }
   if (passage) why.push(relate('while', action('stay', { subject: group('passage', [passage.at]), state: 'open', tense: 'should' }),
     hold(passage.marks)));
-  if (held.length > 1) compare.push(action('remain', { subject: group('mark', held), state: 'occupied', tense: 'should' }));
+  // In a dense access test, keep all ordered movements and only group
+  // the stationary checks if they cover the entire initially occupied set.
+  const allHeld = crowded && affected.length && held.length > 1
+    && Object.keys(marks).every(k => !occupants(before).includes(k) || held.includes(k));
+  if (held.length > 1) compare.push(action('remain', { subject: allHeld
+    ? count('mark', held.length, held.length, 'held') : group('mark', held), state: 'occupied', tense: 'should' }));
   else if (held.length) compare.push(check(hold(held)));
   const reader = { profile, body, support, mobile, mirror, controls: {}, tried: [] };
   return choiceRationale(criterion, sentences(...why), { ...fallback.facts, grid, reader, direction, supportRef, witness,

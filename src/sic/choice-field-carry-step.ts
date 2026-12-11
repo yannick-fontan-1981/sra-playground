@@ -314,8 +314,8 @@ function basicCarryChoice(plan: FieldCarryPlan, index: number,
     const destination = noun('exit', { location: at(exit) });
     const goal = action('reach', { object: destination });
     const remaining = bridge.commands - index;
-    const why = sentences(action('allow', { subject: noun('crossing', { modifier: 'measured' }),
-      object: noun('access', { article: undefined }), destination: { preposition: 'to', term: destination } }),
+    const why = sentences(action('lead', { subject: noun('crossing', { modifier: 'measured' }),
+      destination: { preposition: 'to', term: destination } }),
     action('remain', { subject: count('command', remaining, bridge.commands) }), move, keep());
     const expected = after.actor !== exit ? verifyMove : check(relate('and', action('reach', { subject: outline, object: destination }),
       action('record', { subject: noun('game'), object: such('level completion') })));

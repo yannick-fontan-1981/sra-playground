@@ -34,8 +34,6 @@ export function scoredApproach(c: FrontierContact, index: number, expected: Clau
   if (!command) return;
   const at = (n: number) => site(n % width + 1, Math.floor(n / width) + 1);
   const mark = noun('mark', { location: at(project.site) });
-  const motion = action('move', { subject: command, object: controlled, tense: 'can',
-    destination: { preposition: 'to', term: at(s.to) } });
   const proof = { source: contactCellBox(c, s.from), target: contactCellBox(c, s.to), actor: c.actor, walk: true };
   const j = project.steps.findIndex((leg, k) => k > index && (leg.role || leg.op === c.transform));
   if (j < 0) {
@@ -55,11 +53,14 @@ export function scoredApproach(c: FrontierContact, index: number, expected: Clau
     || s.from === project.site || (s.to === push.from) !== (j === index + 1)) return;
   const object = noun('object', { location: at(push.to) });
   return { proof: { ...proof, stationary: contactCellBox(c, push.to), objectCell: push.to, objectRole: push.role },
-    why: sentences(...(!index ? [precedent()] : []), ...(push.from === s.to ? [] : [motion]),
+    // The walk and the future push have different destinations. Keep the
+    // first one explicit even when the route starts next to the stance.
+    why: sentences(...(!index ? [precedent()] : []), ...(push.from === s.to ? [] : [
+      action('use', { object: command, purpose: action('reach', { object: at(s.to) }) })]),
       push.from === s.to ? action('use', { object: command, purpose: action('reach', {
         object: noun('position', { location: at(push.from) }), purpose: action('push', { object,
           destination: { preposition: 'to', term: at(push.placed) } }) }) })
-        : action('need', { subject: noun('push', { modifier: 'next' }), object: controlled, location: at(push.from),
+        : action('prepare', { object: noun('push'), origin: at(push.from),
           purpose: action('move', { object, destination: { preposition: 'to', term: at(push.placed) } }) })),
     expected: check(relate('while', action('move', { subject: command, object: controlled, origin: at(s.from),
       destination: { preposition: 'to', term: at(s.to) } }), action('stay', { subject: noun('object'), location: at(push.to) }))) };
@@ -87,8 +88,8 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
     return { proof: { ...proof, single: ink },
       why: sentences(...(c.role && c.scoringObservationRef ? [precedent()] : []),
         action('show', { subject: noun('board'), object: { ...count('pixel', 1), ink }, location: at(from) }),
-        action('require', { subject: noun('push', { modifier: 'next' }), object: controlled, location: at(to),
-          purpose: action('move', { object: noun('object', { location: at(next.to) }), destination: { preposition: 'to', term: at(next.placed) } }) })),
+        action('use', { object: cmd, purpose: action('reach', { object: at(to),
+          purpose: action('push', { object: noun('object', { location: at(next.to) }), destination: { preposition: 'to', term: at(next.placed) } }) }) })),
       expected: check(relate('while', action('reveal', { subject: cmd, object: noun('outline', { modifier: 'complete', of: controlled }), location: at(to) }),
         action('stay', { subject: noun('object'), location: at(next.to) }))) };
   }
@@ -99,8 +100,9 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
     const push = c.project.steps.slice(index + 1).find(v => v.role);
     if (!push || !valid(push.placed)) return;
     return { proof, expected, why: sentences(
-      action('stay', { subject: parked, manner: 'in place', tense: 'must', purpose: action('prepare', {
-        object: noun('transfer'), destination: { preposition: 'to', term: at(remote) } }) }),
+      action('keep', { object: parked, manner: 'in place',
+        destination: { preposition: 'for', term: noun('transfer') } }),
+      action('be', { subject: noun('target'), object: at(remote) }),
       action('select', { object: noun('piece', { location: at(to) }), purpose: action('reach', { object: at(push.from) }) }),
       action('push', { subject: noun('piece', { article: 'this' }), tense: 'can', object: noun('object'),
         origin: at(push.to), destination: { preposition: 'to', term: at(push.placed) } })) };
@@ -114,14 +116,12 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
     || transfer.peerFrom !== landing || transfer.peerTo !== remote)) return;
   const purpose = again ? action('prepare', { object: noun('push', { modifier: 'next' }),
     destination: { preposition: 'to', term: at(next.placed!) } })
-    : action('reach', { object: noun('position', { location: at(next.to) }),
+    : action('reach', { object: at(next.to),
       purpose: action('transfer', { object: parked, destination: { preposition: 'to', term: at(remote) } }) });
   return { proof: { ...proof, fixed: contactCellBox(c, landing), destination: contactCellBox(c, dest) },
     expected, why: sentences(
-      action('push', { subject: cmd, tense: 'can', object: noun('object'), origin: at(to), destination: { preposition: 'to', term: at(dest) } }),
-      action('free', { subject: noun('push', { article: 'this' }), object: at(to),
-        destination: { preposition: 'for', term: noun('piece', { modifier: 'controlled', location: at(from) }) } }),
-      action('use', { object: noun('cell', { article: 'this' }), purpose })) };
+      action('push', { object: noun('object'), origin: at(to), destination: { preposition: 'to', term: at(dest) }, instrument: cmd }),
+      action('use', { object: noun('opening', { article: 'this' }), purpose })) };
 }
 
 type Proof = { source: NativeBox; target: NativeBox; actor: string; single?: number; walk?: boolean; stationary?: NativeBox; objectCell?: number; objectRole?: string; fixed?: NativeBox; destination?: NativeBox };

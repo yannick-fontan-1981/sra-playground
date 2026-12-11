@@ -152,7 +152,7 @@ export function relayFinish(contact: FrontierContact, index: number) {
       || i > 0 && (v.from !== tail[i - 1]!.to || v.peerFrom !== remote || v.op === run.transfer || v.to === v.from);
   })) return;
   const why = transfer
-    ? sentences(action('be', { subject: noun('mark', { modifier: 'remote', location: cell(remote) }),
+    ? sentences(action('be', { subject: noun('mark', { modifier: 'remote' }),
         destination: { preposition: 'outside', term: noun('region', { modifier: 'current' }) } }),
       action('use', { object: cmd, purpose: action('transfer', { object: peer, origin: cell(landing),
       destination: { preposition: 'to', term: noun('mark', { modifier: 'remote', location: cell(remote) }) } }) }),
@@ -195,7 +195,7 @@ export function accessTrial(t: MechanismTrial, index: number) {
       destination: { preposition: 'to', term: center(s.placed) } });
     const reason = same(s.placed, p.placed)
       ? action('prepare', { subject: noun('push', { article: 'this' }), object: noun('test', { of: transfer }) })
-      : action('require', { subject: noun('test', { of: transfer }), object: target, location: center(p.placed) });
+      : action('require', { subject: noun('test', { of: transfer }), object: noun('piece', { article: 'this' }), location: center(p.placed) });
     return { criterion:'change_stalled_access', expected:check(relate('and',push,reached)),
       why:sentences(action('push', { object:target, origin:center(s.c), destination:{preposition:'to', term:center(s.placed)}, instrument:command }),
         reason, action('reach', { subject: noun('route', { modifier: 'projected' }),

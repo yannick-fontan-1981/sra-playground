@@ -87,10 +87,24 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
     const destination = access ? group('mark',[target]) : noun('exit', { location: at(exit) });
     goal = access ? action('carry', { object: noun('piece', { article: 'a' }), destination: { preposition: 'onto', term: destination } })
       : action('reach', { object: destination });
-    const soloAccess = access && index > 0 && !shift && !held.length && before.bodies.length === 1 && !last;
+    const soloAccess = access && !reflected && !shift && !held.length && before.bodies.length === 1 && !last;
+    // A failed exit search followed by an access route explains why a
+    // carry can lead away from its mark. The opening is still a hypothesis.
+    const accessTest = access && composition.searches?.some(s => s.kind === 'exit' && !s.found)
+      && composition.opens?.length && !reflected;
+    const need = action('require', { subject: group('passage',gates), tense: 'may',
+      object: noun('piece', { article: 'a' }), destination: { preposition: 'on', term: destination } });
+    const holdsRoute = towardsExit && !shift && !reflected && held.length && !last;
     if (access && shift) {
       why.push(action('carry', { subject: op, object: group('piece',[shift.from]), tense: 'can',
         destination: { preposition: shift.to === target ? 'onto' : 'to', term: shift.to === target ? destination : at(shift.to) } }));
+    } else if (holdsRoute) {
+      const distance = (k: string) => point(k).reduce((d,v,i) => d + Math.abs(v - point(target)[i]!), 0);
+      if (distance(after.actor) < distance(before.actor))
+        why.push(action('use', { object: op, purpose: action('approach', { object: destination,
+          destination: { preposition: 'through', term: at(after.actor) } }) }));
+      else why.push(move, action('lead', { subject: noun('route', { modifier: 'planned' }),
+        destination: { preposition: 'to', term: destination } }));
     } else if (!last && !soloAccess) why.push(index && !shift && !held.length
       ? action('use', { object: op, purpose: action('reach', { object: at(after.actor) }) }) : move);
     if (access && composition.at === index) {
@@ -127,7 +141,7 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
           why.push(relate('while', reposition, stable));
         }
         why.push(action('be', { subject: noun('target'), object: destination }));
-      } else if (access && index && shift && shift.to !== target) {
+      } else if (access && (index || accessTest) && shift && shift.to !== target) {
         // Progress in the plan need not reduce the physical distance. Only
         // name a new alignment or a shorter distance when the geometry agrees.
         const [x,y] = point(target);
@@ -139,8 +153,8 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
         else if (distance(shift.to) < distance(shift.from))
           why.push(action('reduce', { subject: noun('move', { article: 'this' }), object: noun('distance'), tense: 'would',
             destination: { preposition: 'to', term: destination } }));
-        else why.push(action('remain', { subject: count('command',search.commands-index), purpose: goal }));
-      } else why.push(action('remain', { subject: count('command',search.commands-index), purpose: goal }));
+        else why.push(accessTest ? need : action('remain', { subject: count('command',search.commands-index), purpose: goal }));
+      } else if (!holdsRoute) why.push(action('remain', { subject: count('command',search.commands-index), purpose: goal }));
       if (held.length) why.push(action('remain', { subject: group('mark',held), state: 'occupied', tense: 'should' }));
     }
   } else if (plan.reflectiveRoute && !localRoute && !bridge && !composition && exit && target === exit) {
