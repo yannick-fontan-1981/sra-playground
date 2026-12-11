@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      RENDER_RUN: '48704951002'
-      RENDERER: 'efcb1f70a8038538a37431366cdfdd780eac309f'
-      SOURCE: '817d3b1ba8c21b86c501dad71ad486b0b0e6d5db'
+      RENDER_RUN: '48713947469'
+      RENDERER: 'd6342903714c50439ac2b8b1a3023a28200d9f9b'
+      SOURCE: '2c26eef61de36a482495b4e143317d7f056ac7aa'
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
           import assert from 'node:assert/strict';
           const old=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/native-registry.json'));
           const current=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
-          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-5-signatures.json'));
+          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-6-signatures.json'));
           assert.equal(delta.source,process.env.SOURCE);
           const prior=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/preceding.json')).entries;
           const entries=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/reader-admissions.json')).entries;
@@ -97,7 +97,7 @@ jobs:
           NODE
       - name: Rebuild reviewed signatures from the merged native source
         run: |
-          gh run download 48692911994 --pattern 'verified-*-1' -D before
+          gh run download 48704951002 --pattern 'verified-*-1' -D before
           # The previous audit is read only through its rendered snapshots.
           find before -type f ! -name '*-browser.json' -delete
           for i in $(seq 1 80); do
