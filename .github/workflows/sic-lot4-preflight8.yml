@@ -2,7 +2,7 @@ name: SIC lot 4 · audit P7 and test the next series
 on:
   push:
     branches: [codex/sic-clarity-lot-4]
-    paths: ['docs/diagnostics/sic-clarity-lot-4/pass-8/preflight.py','docs/diagnostics/sic-clarity-lot-4/pass-8/tests.json']
+    paths: ['docs/diagnostics/sic-clarity-lot-4/pass-8/preflight.py']
 permissions:
   contents: read
   actions: read

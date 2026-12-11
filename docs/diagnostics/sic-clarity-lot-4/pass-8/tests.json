@@ -103,6 +103,8 @@
     "tests/sic-lot4-slide-eight.test.ts",
     "tests/sic-lot4-effects-pass8.test.ts",
     "tests/sic-lot4-port-reveal-pass8.test.ts",
-    "tests/sic-lot4-transport-pass8.test.ts"
+    "tests/sic-lot4-transport-pass8.test.ts",
+    "tests/sic-lot4-patterns-pass8.test.ts",
+    "tests/sic-lot4-timed-refutation.test.ts"
   ]
 }

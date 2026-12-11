@@ -17,6 +17,7 @@ jobs:
           node-version: 24
       - run: npm ci && node scripts/prepare-python.mjs
       - run: |
+          node --test tests/sic-lot4-{patterns-pass8,timed-refutation}.test.ts
           npm run typecheck &
           typecheck=$!
           node --test $(node -p "require('./docs/diagnostics/sic-clarity-lot-4/pass-8/tests.json').tests.join(' ')") > /tmp/test-output 2>&1 || { tail -120 /tmp/test-output; wait "$typecheck"; exit 1; }

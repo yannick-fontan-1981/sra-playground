@@ -1,3 +1,4 @@
+import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { transportStepReturn } from './transport-step-return.ts';
 import { observedCarryContact } from './carry-contact-return.ts';
 import { preparedPhysicalReturn } from './prepared-physical-return.ts';
@@ -351,6 +352,52 @@ function observedFieldReturn(plan: NativeResolution | null, receipt: Directional
     ...(completion ? [completedLevel(receipt.fromLevel)] : []));
 }
 
+// The native verdict concerns the joint forecast. The changed region alone
+// cannot distinguish an incorrect stop from a different obstacle phase.
+export function timedSlideRefutation(receipt: DirectionalReturn, choice: NonNullable<Evidence['choice']>,
+  before: NativeRows, after: NativeRows): Clause | undefined {
+  const check = receipt.nativeCheck, at = choice.capturedAt;
+  if (choice.criterion !== 'cavity-access.measured-stop-or-contrasting-control.v1'
+    || choice.facts.strategy !== 'follow_timed_slide' || choice.facts.command !== 'ACTION'+receipt.command
+    || check?.family !== 'sic_cavity_access' || check.reason !== 'slide_projection_refuted' || check.matched !== false
+    || (check.experimentVerdict != null && check.experimentVerdict !== 'refuted')
+    || !check.observationRef || !at || !choice.evidence.includes(at.observationRef)
+    || at.level !== receipt.fromLevel || receipt.toLevel !== at.level || at.sequence !== receipt.sequence - 1
+    || !at.observationRef.startsWith(receipt.sessionId+':epoch:'+at.level+':revision:')
+    || !check.observationRef.startsWith(receipt.sessionId+':epoch:'+at.level+':revision:')
+    || receipt.translation || receipt.restart || receipt.gameOver || receipt.publicResponse?.transient
+    || !before[0]?.length || before.length !== after.length
+    || ![...before,...after].every(row=>row.length===before[0]!.length)) return;
+  const rev = /:revision:(\d+):frame:[\da-f]+$/;
+  const from = rev.exec(at.observationRef), to = rev.exec(check.observationRef);
+  if (!from || !to || Number(from[1])+1 !== Number(to[1])) return;
+  const expected = choice.expected;
+  if (expected?.kind !== 'sentences') return;
+  const [stop, obstacle] = expected.clauses;
+  if (stop?.kind !== 'test' || stop.prediction.kind !== 'action' || stop.prediction.verb !== 'stop'
+      || stop.prediction.destination?.preposition !== 'at' || obstacle?.kind !== 'action' || obstacle.verb !== 'compare'
+      || obstacle.object?.kind !== 'noun' || obstacle.object.head !== 'position' || obstacle.object.modifier !== 'next'
+      || obstacle.object.of?.kind !== 'noun' || obstacle.object.of.head !== 'obstacle') return;
+  const target = stop.prediction.destination.term;
+  if (target.kind !== 'site' || target.unit !== 'pixel' || !Number.isSafeInteger(target.row)
+    || !Number.isSafeInteger(target.column) || after[target.row-1]?.[target.column-1] === undefined) return;
+  const origin = (choice.facts.temporal as {stop?:unknown} | null)?.stop;
+  const box = (choice.facts.tracked as {box?:unknown} | null)?.box;
+  if (!Array.isArray(origin) || origin.length !== 2 || !origin.every(Number.isSafeInteger)
+      || !Array.isArray(box) || box.length !== 4 || !box.every(Number.isSafeInteger)
+      || target.column !== origin[0] + Math.floor((box[2]-box[0])/2) + 1
+      || target.row !== origin[1] + Math.floor((box[3]-box[1])/2) + 1) return;
+  const measured = measureChangedRegions(before,after), first = measured.regions[0];
+  const sample = receipt.changes?.samples[0];
+  if (!first || !sample || first.pixels !== sample.pixels || first.box.some((n,i)=>n!==sample.box[i])
+    || measured.totalPixels !== receipt.changes?.totalPixels || measured.regions.length !== receipt.changes?.regionCount) return;
+  const patch = changedRegionFinding(receipt.changes);
+  if (!patch) return;
+  return sentences(patch, action('contradict', {subject:noun('return'),tense:'past',
+    object:noun('forecast',{modifier:'combined',of:pair(noun('stop',{location:target}),obstacle.object)}),
+    destination:{preposition:'after',term:input(receipt.command)}}));
+}
+
 export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
   boards?: { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] }): ResolutionReasoning | undefined {
   const legacy = projectLegacyResolutionReasoning(receipt, plan, won, boards);
@@ -369,7 +416,9 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     ?? (!won && boards ? directProbeFinding(choice,receipt,boards) : undefined);
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const measured = transportStepReturn(choice, receipt, won, boards) ?? preparedPhysicalReturn(receipt, choice, won, boards)
-    ?? observedCarryContact(choice, receipt, won, boards) ?? measuredFinding(receipt, plan, won, boards);
+    ?? observedCarryContact(choice, receipt, won, boards) ?? measuredFinding(receipt, plan, won, boards)
+    ?? (!won && boards && plan?.family === 'sic_cavity_access'
+      ? timedSlideRefutation(receipt, choice, boards.before, boards.after) : undefined);
   const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? (prepared.schema === 'sic.preview-return.v1' && !!choice.facts.selector && measured || composePreparedReturn(prepared, won ? undefined : receipt))
     : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {

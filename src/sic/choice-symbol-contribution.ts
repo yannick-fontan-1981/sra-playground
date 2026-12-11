@@ -116,10 +116,12 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
     // demands with enough output, without pre-assigning stock locations.
     if (out && out.value===consumer.value && evidence.includes(out.observationRef) &&
         row.right_values.filter(ink=>ink===out.value).length >= 1+consumer.required-consumer.alternativeCopies) {
-      later.push(action('supply',{subject:noun('recipe',{modifier:'visible'}),tense:'can',
+      const applying = facts.instruction === 'apply_indicated_transformation';
+      const productCount = row.right_values.filter(ink => ink === out.value).length;
+      later.push(action('supply',{subject:applying ? quantities(Array(productCount).fill(out.value)) : noun('recipe',{modifier:'visible'}),tense:'can',
         object:pair(noun('request',{modifier:'open'}),noun('recipe',{article:'a',modifier:'later'}))}));
     }
-    later.push(action('need', { subject: noun('recipe', { article: 'a', modifier: 'later' }),
+    if (facts.instruction !== 'apply_indicated_transformation' || later.length < 2) later.push(action('need', { subject: noun('recipe', { article: 'a', modifier: 'later' }),
       object: quantities(consumer.recipe.left_values), purpose: action('produce', { object: quantities(consumer.recipe.right_values) }) }));
   }
   const slot = noun('slot', { of: noun('operand'), location: target });

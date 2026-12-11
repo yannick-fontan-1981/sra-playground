@@ -42,7 +42,7 @@ function purpose(facts: CueChoiceFacts): Clause {
 }
 function samePattern(facts: CueChoiceFacts): Clause[] {
   const cell = panelCell(facts);
-  const selected = facts.landmarks.sample && facts.landmarks.cell ? noun('square',{article:'this'}) : cell;
+  const selected = facts.landmarks.cell ? noun('square',{article:'this'}) : cell;
   return [facts.landmarks.sample
     ? action('use', { subject: such('SIC'), object: noun('mark', { of: noun('example', { modifier: 'small' }), location: at(facts.landmarks.sample) }),
       purpose: action('select', { object: cell }) })
@@ -87,6 +87,13 @@ export function cuePreparationChoice(facts: CueChoiceFacts, evidence: readonly s
     expected.push(check(action('show', { subject: placed('panel', p.panel), object: count('mark', facts.requiredMarks, undefined, 'matching') })),
       check(action('stay', { subject: piece, manner: 'in place' })));
   } else if (facts.kind === 'copy' || facts.kind === 'reproduce' || finalCell) {
+    // Count only retained marks from the current pattern. The demonstration
+    // shows the target and does not itself count as a retained mark.
+    const copied = facts.requiredMarks - facts.remainingMarks;
+    if (Number.isSafeInteger(facts.requiredMarks) && Number.isSafeInteger(facts.remainingMarks)
+      && facts.remainingMarks > 0 && copied > 0 && p.cell && !facts.visible && facts.kind === 'reproduce') {
+      why.push(action('show', { subject: placed('panel', p.panel), object: count('mark', copied, facts.requiredMarks, 'matching') }));
+    }
     why.push(...samePattern(facts));
     if (finalCell) why.push(action('complete', { subject: noun('click', p.sample && p.cell ? { article: 'this' } : { location: p.cell ? at(p.cell) : undefined }), object: noun('pattern', { of: count('mark', facts.requiredMarks) }), purpose: purpose(facts) }));
     else why.push(action('repeat', { subject: such('SIC'), object: noun('pattern'), purpose: purpose(facts) }));

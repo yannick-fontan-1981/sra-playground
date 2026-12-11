@@ -56,6 +56,17 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
       : action('complete', { subject: command, object: noun('level', { modifier: 'earlier' }), tense: 'past',
         destination: { preposition: 'with', term: noun('trial', { modifier: 'earlier' }) } })
       : action('test', { subject: command, object: noun('submission'), tense: 'can' }));
+    // A bound applies to the full retained trial only. A previous successful
+    // submission establishes the command but says nothing about this bound.
+    const bound = facts.worstResidual;
+    if (complete && facts.active && facts.trial?.length === facts.slots &&
+      facts.trial.every((ink,i) => ink === facts.prefix[i]) &&
+      facts.candidates !== null && Number.isSafeInteger(facts.candidates) && facts.candidates > 1 &&
+      bound !== undefined && Number.isSafeInteger(bound) && bound >= 0 && bound < facts.candidates) {
+      clauses.push(action('remain', { subject: count('answer', facts.candidates, undefined, 'possible') }),
+        relate('if', action('predict', { subject: noun('model'), object: { ...count('answer', bound, undefined, 'remaining'), quantity: 'at most' } }),
+          action('contradict', { subject: noun('feedback', { modifier: 'positional' }), object: noun('trial', { modifier: 'complete' }) })));
+    }
     checks.push(check(relate('or', action('complete', { subject: noun('submission'), object: noun('level') }),
       action('return', { subject: noun('game'), object: noun('row', { article: 'a', of: count('mark', facts.slots, undefined, 'positional') }),
         destination: { preposition: 'for', term: noun('comparison', { modifier: 'next' }) } }))));
