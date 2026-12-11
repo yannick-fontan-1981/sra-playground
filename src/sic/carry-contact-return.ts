@@ -1,3 +1,4 @@
+import { carryPathReturn } from './carry-path-return.ts';
 import { observedBridge } from './bridge-carry-return.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { FieldCarryPlan } from './observed-field-carry.ts';
@@ -21,6 +22,13 @@ const same = (a: NativeRows, b: NativeRows) => a.length === b.length && a.every(
  * Locate the two matching patterns in the animation before describing either
  * the approach or their disappearance from the tested cells. */
 export function observedCarryContact(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean,
+  boards?: Boards): Clause | undefined {
+  return observedCarryDetail(choice,receipt,won,boards)
+    ?? (!won && boards && choice.criterion.startsWith('carry.') && choice.facts.pathReader
+      ? carryPathReturn(choice,receipt,boards) : undefined);
+}
+
+function observedCarryDetail(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean,
   boards?: Boards): Clause | undefined {
   if (choice.criterion.startsWith('carry.') && choice.facts.reader && !won && boards)
     return observedBridge(choice, receipt, boards);

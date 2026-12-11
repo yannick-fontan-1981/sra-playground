@@ -56,6 +56,22 @@ export function approachPush(t: MechanismTrial, index: number) {
   const tied = s.compared.filter(v => v.rank === s.rank);
   const turns = rest.findIndex(v => v.stage !== 'move'), push = rest[turns];
   const read = rest.find(v => v.stage === 'read'), command = commandTerm(step.op);
+  // A walk after the last push sets up a read, not another displacement.
+  if (push?.stage === 'read' && push === read && turns > 0 && tied[0]?.key === p.key
+    && command && commandTerm(read.op) && read.op === cause.op && p.launch && same(read.p, p.launch)
+    && same(read.c, p.placed) && same(read.to, p.arrival) && !same(read.to, read.p)
+    && rest.slice(0, turns).every((v,i) => same(v.to, rest[i+1]!.p) && !same(v.p,v.to)
+      && same(v.placed,read.c) && same(v.c,read.c))) {
+    const launch = noun('position', { location: center(read.p) });
+    const op = commandTerm(read.op)!;
+    const why = sentences(action('use', { object:command, purpose:action(turns === 1 ? 'reach' : 'approach', { object:launch }) }),
+      action('transfer',{ subject:op, object:actor, origin:center(read.p), tense:'may',
+        destination:{preposition:'to',term:center(read.to)} }));
+    return {why, proof:{steps:turns,selected:p.key,read,actor:p.p,part:p.c,pitch:p.pitch,alignment:true},
+      goal:action('reach',{object:launch}), expected:check(relate('while',
+        action('reach',{subject:actor,object:noun('cell',{location:center(step.to)})}),
+        action('stay',{subject:noun('piece',{modifier:'movable'}),location:center(step.c)})))};
+  }
   if (tied[0]?.key !== p.key || !command || !commandTerm(cause.op) || !push || push.stage !== 'write' || !read || read.op !== cause.op
     || !same(read.c, p.placed) || !same(read.to, p.arrival) || !same(push.c, step.c) || same(push.c, push.placed)
     || rest.slice(0, rest.indexOf(read)).some((v, i) => !same(v.to, rest[i + 1]!.p) || same(v.to, v.p)

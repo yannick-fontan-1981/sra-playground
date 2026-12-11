@@ -1,3 +1,5 @@
+import { commandTerm } from './choice-input-rationale.ts';
+import { observedContactProgress } from './contact-progress.ts';
 import { observedTransferContact } from './transfer-contact.ts';
 import { observedPlacement } from './contact-placement.ts';
 import { observedContactLeg } from './contact-leg.ts';
@@ -75,6 +77,12 @@ function approachReturn(choice: CapturedChoiceRationale, r: DirectionalReturn, {
   if (!same(to, step.to)) clauses.push(action('be', { subject: noun('center', { modifier: 'measured' }), tense: 'past',
     destination: { preposition: 'within', term: noun('cell', { modifier: 'planned', location: pixel(step.to) }) } }));
   clauses.push(action('stay', { subject: noun('piece', { modifier: 'movable' }), location: pixel(step.c), tense: 'past' }));
+  if (proof.alignment && proof.steps > 0 && point(proof.read.p) && commandTerm(proof.read.op)) {
+    if (proof.steps === 1 && cellMatches(to,proof.read.p,proof.pitch))
+      clauses.push(action('test',{ object:commandTerm(proof.read.op)!, origin:pixel(to) }));
+    else if (proof.steps > 1) clauses.push(action('remain',{subject:count('move',proof.steps-1),
+      destination:{preposition:'before',term:noun('test',{of:commandTerm(proof.read.op)!})}}));
+  }
   return sentences(...clauses);
 }
 
@@ -184,9 +192,17 @@ export function preparedPhysicalReturn(receipt: DirectionalReturn, choice: Captu
   if (choice.criterion === 'prepared.test_aligned_transfer' || choice.criterion === 'prepared.reuse_witnessed_access' && choice.facts.transfer)
     return !won && receipt.frameCount === boards.frames?.length && boards.frames?.length && identical(boards.after, boards.frames.at(-1)!)
       ? observedTransferContact(choice, receipt, boards.before, boards.after) : undefined;
-  if (choice.criterion === 'prepared.prepare_boundary_support' || choice.criterion === 'prepared.prepare_object_displacement' && choice.facts.placement)
+  if (!won && (choice.criterion === 'prepared.reach_contact_stance' || choice.criterion === 'prepared.prepare_object_displacement')) {
+    if (choice.facts.placement) return observedPlacement(choice, receipt, boards) ?? observedContactProgress(choice, receipt, boards);
+    if (receipt.frameCount === 1 && boards.frames?.length === 1 && identical(boards.after, boards.frames[0]!)) {
+      const leg = observedContactLeg(choice, receipt, boards.before, boards.after);
+      if (leg) return leg;
+    }
+    return observedContactProgress(choice, receipt, boards);
+  }
+  if (choice.criterion === 'prepared.prepare_boundary_support')
     return won ? undefined : observedPlacement(choice, receipt, boards);
-  if (choice.criterion === 'prepared.reuse_witnessed_access' || choice.criterion === 'prepared.reach_contact_stance' || choice.criterion === 'prepared.prepare_object_displacement')
+  if (choice.criterion === 'prepared.reuse_witnessed_access')
     return !won && receipt.frameCount === 1 && boards.frames?.length === 1 && identical(boards.after, boards.frames[0]!)
       ? observedContactLeg(choice, receipt, boards.before, boards.after) : undefined;
   if (choice.criterion === 'prepared.approach_mechanism_test') return won ? undefined : approachReturn(choice, receipt, boards);

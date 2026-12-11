@@ -1,3 +1,4 @@
+import { contactProgress } from './contact-progress.ts';
 import { terminalTest, transferContact } from './transfer-contact.ts';
 import { contactPlacement } from './contact-placement.ts';
 import { contactLeg, scoredApproach } from './contact-leg.ts';
@@ -92,6 +93,9 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     const placement = contactPlacement(contact, index, refs, contactCheck);
     if (placement) return emit(step.boundary ? 'prepare_boundary_support' : 'prepare_object_displacement',
       placement.why, { ...facts, placement: placement.proof }, goal, refs, placement.expected);
+    const progress = contactProgress(contact, index, contactCheck);
+    if (progress && step.role) return emit('prepare_object_displacement', progress.why,
+      { ...facts, progress: progress.proof }, goal, refs, progress.expected);
     const prerequisite = (bound: typeof premise, boundary: boolean) => bound?.connectsRegions || boundary
       ? relate('so', action('divide', { subject: noun('gap'), object: count('region', 2) }),
         action('form', { subject: noun('object', { modifier: 'placed' }), object: noun('foothold'), tense: 'may' }))
@@ -128,6 +132,8 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     if (step.op === contact.transform) return emit('test_aligned_transfer',
       relate('so', action('predict', { subject: noun('alignment', { modifier: 'current' }), object: landing }),
         action('require', { subject: noun('transfer'), object: noun('test', { article: 'a' }), purpose: action('verify', { object: noun('arrival') }) })), facts, goal, refs);
+    if (progress) return emit('reach_contact_stance', progress.why,
+      { ...facts, progress: progress.proof }, goal, refs, progress.expected);
     if (next) return emit('reach_contact_stance', sentences(
       next.role && !next.passenger ? action('require', { subject: noun('push', { modifier: 'planned' }), object: noun('actor'),
         destination: { preposition: 'behind', term: noun('object', { modifier: 'movable' }) } })

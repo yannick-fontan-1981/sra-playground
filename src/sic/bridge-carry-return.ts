@@ -4,7 +4,7 @@ import { readBridgeFrame, type FieldCarryMemory, type FieldCarryPlan } from './o
 import { bridgeTerms } from './choice-bridge-carry.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, noun, sentences, type Clause } from './reasoning-english.ts';
+import { action, count, noun, sentences, type Clause } from './reasoning-english.ts';
 import { firstSceneChange } from './completion-evidence.ts';
 
 type Facts = {
@@ -86,6 +86,13 @@ export function observedBridge(choice: CapturedChoiceRationale, receipt: Directi
       else if (k === 'bodies' && start.bodies.length && !support.length)
         result.push(action('stay', { subject: noun('piece', { modifier: 'movable', plural: start.bodies.length > 1 ? true : undefined }), manner: 'in place', tense: 'past' }));
     }
+  }
+  if (choice.criterion === 'carry.prepare_unmeasured_crossing_control' && bridge.controls?.length === 1
+    && bridge.probeAt !== undefined && bridge.probeAt > index && !occupants(end).includes(bridge.controls[0]!)
+    && !occupants(start).includes(bridge.controls[0]!) && same(start.bodies,end.bodies)
+    && same(start.supports,end.supports) && same(start.hazards,end.hazards)) {
+    result.push(action('remain', { subject: count('move', bridge.probeAt - index),
+      purpose: action('test', { object: group('mark', [bridge.controls[0]!]) }) }));
   }
   if (held.length) result.push(stayed(held));
   return sentences(...result);

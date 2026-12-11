@@ -106,6 +106,8 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
     else if (toTest.includes(after.actor)) why.push(action('move', { subject: command, tense: 'can', object: actor,
       destination: { preposition: 'onto', term: group('mark', [after.actor]) } }));
     else return;
+    if (mover && toTest.includes(after.actor)) why.push(action('reach', { subject: actor,
+      object: group('mark', [after.actor]), tense: 'may' }));
     const required = controls.filter(k => held.includes(k));
     const use = action('use', { object: noun('placement', { article: 'this' }), purpose: goal });
     why.push(required.length ? relate('while', use, hold(required)) : use);
@@ -142,6 +144,11 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
     if (crossing) {
       why.push(action('need', { subject: actor, object: noun('support', { article: 'this' }),
         location: at(crossing.at), purpose: action('cross', { object: noun('gap') }) }));
+    } else if (!bridge.linked && controls.length === 1 && toTest.length === 1 && !shifts.length && bridge.probeAt !== undefined
+      && bridge.probeAt > index && plan.steps[bridge.probeAt]?.after.actor === controls[0]) {
+      why.push(action('remain', { subject: count('move', remaining), purpose: action('reach', { object: group('mark',toTest) }) }));
+      why.push(action('appear', { subject: noun('crossing', { article: 'a', modifier: 'new' }), tense: 'may' }));
+      compare.push(check(action('remain', { subject: group('mark',toTest), state: 'empty' })));
     } else why.push(action('remain', { subject: count('command', remaining), purpose: goal }));
   }
   if (passage) why.push(relate('while', action('stay', { subject: group('passage', [passage.at]), state: 'open', tense: 'should' }),

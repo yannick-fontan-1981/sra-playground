@@ -12,7 +12,7 @@ import { action, check, count, noun, relate, sentences, site, such, type Clause 
 const actor = noun('piece', { modifier: 'controlled' });
 const valid = (i: unknown): i is number => typeof i === 'number' && Number.isSafeInteger(i) && i >= 0;
 type Placement = { source: NativeBox; object: NativeBox; destination: NativeBox; actor: string;
-  goal?: 'alignment' | 'arrival' | 'entry' | 'support' };
+  goal?: 'alignment' | 'arrival' | 'entry' | 'support' | 'possible' };
 
 // A surface can be needed for a future transfer without connecting two regions.
 // An object pushed onto it need not retain its original outline.
@@ -46,9 +46,12 @@ export function contactPlacement(c: FrontierContact, index: number, refs: readon
     else if (land && pre?.observation && refs.includes(land.witness) && land.arrival === dest && pre?.enables.includes('transport_arrival')) proof.goal = 'arrival';
     else if (pre?.enables.includes('subject_entry') && (pre.observation || plannedEntry)) proof.goal = 'entry';
     else if (p.connectsRegions && project.purpose === 'test_support') proof.goal = 'support';
+    else if (pre?.enables.includes('subject_entry') && !pre.observation && !plannedEntry) proof.goal = 'possible';
     else return;
     const cell = noun('cell', { location: at(dest) });
-    const need = proof.goal === 'alignment'
+    const need = proof.goal === 'possible'
+      ? action('form', {subject: noun('placement',{article:'this'}), object:noun('support',{location:at(dest)}), tense:'may'})
+      : proof.goal === 'alignment'
       ? action('need', { subject: noun('plan'), object: noun('support'), location: at(dest),
         purpose: action('align', { object: noun('transfer'), destination: { preposition: 'with', term: noun('landing', { location: at(land!.arrival) }) } }) })
       : proof.goal === 'arrival'

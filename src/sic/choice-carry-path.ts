@@ -50,8 +50,7 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
   const why: Clause[] = [];
   let goal = base.goal;
   const gates = composition?.opens ?? [];
-  const checks: Clause[] = [check(action('reach', { subject: actor, object: last ? groupExit() : at(after.actor) }))];
-  function groupExit() { return noun('exit', { location: at(after.actor) }); }
+  const checks: Clause[] = [check(action('reach', { subject: actor, object: last ? noun('exit', { location: at(after.actor) }) : at(after.actor) }))];
   if (shift) checks.push(check(action('reach', { subject: group('piece',[shift.from]),
     object: placement ? group('mark',[shift.to]) : at(shift.to) })));
   if (held.length) checks.push(check(action('remain', { subject: group('mark',held), state: 'occupied' })));
@@ -62,8 +61,9 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
     if (separate) {
       if (held.some(k => point(k).every((v,i) => Math.abs(v - point(target)[i]!) <= radius * pitch))) return;
       goal = action('test', { object: noun('direction', { article: 'a', modifier: 'new' }) });
-      why.push(move, action('keep', { object: group('piece',held), destination: { preposition: 'on', term: group('mark',held) } }),
-        action('use', { object: at(target), purpose: goal }));
+      why.push(move, relate('while', action('test', { subject: such('SIC'), object: noun('direction', { article: 'a', modifier: 'new' }),
+        origin: at(target), tense: 'can' }), action('stay', { subject: group('piece',held),
+          destination: { preposition: 'outside', term: noun('outline') } })));
     } else {
       goal = action('test', { object: noun('effect', { of: group('mark',[target]) }) });
       why.push(action('use', { object: op, purpose: action(probe ? 'reach' : 'approach', { object: group('mark',[target]),
@@ -79,11 +79,12 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
       || access && (composition.target.some(k => k !== target) || !gates.length)
       || towardsExit && last !== (index + 1 === search.commands)) return;
     const destination = access ? group('mark',[target]) : noun('exit', { location: at(exit) });
-    goal = action(access ? 'occupy' : 'reach', { object: destination });
+    goal = access ? action('carry', { object: noun('piece', { article: 'a' }), destination: { preposition: 'onto', term: destination } })
+      : action('reach', { object: destination });
     if (access && shift) {
       why.push(action('carry', { subject: op, object: group('piece',[shift.from]), tense: 'can',
         destination: { preposition: shift.to === target ? 'onto' : 'to', term: shift.to === target ? destination : at(shift.to) } }));
-    } else why.push(move);
+    } else if (!last) why.push(move);
     if (access && composition.at === index) {
       if (shift?.to !== target) return;
       const opening = action('open', { subject: group('passage',gates) });
@@ -91,17 +92,17 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
         destination: { preposition: 'through', term: group('passage',gates) } }));
       checks.push(check(opening));
     } else if (last) {
-      why.push(action('reach', { subject: actor, object: destination, tense: 'can' }));
+      why.push(action('move', { subject: op, object: actor, destination: { preposition: 'to', term: destination }, tense: 'can' }));
       if (shift && marks[shift.from]) why.push(action('leave', { subject: group('piece',[shift.from]),
-        object: group('mark',[shift.from]), tense: 'may' }));
+        object: noun('mark'), tense: 'may' }));
     } else {
       why.push(action('remain', { subject: count('command',search.commands-index), purpose: goal }));
       if (held.length) why.push(action('remain', { subject: group('mark',held), state: 'occupied', tense: 'should' }));
     }
-  } else if (plan.reflectiveRoute && !bridge && !composition && exit && target === exit) {
+  } else if (plan.reflectiveRoute && !localRoute && !bridge && !composition && exit && target === exit) {
     goal = action('reach', { object: noun('exit', { location: at(exit) }) });
     if (reflected && before.actor !== after.actor) {
-      why.push(action('use', { object: noun('reflection', { modifier: 'measured' }),
+      why.push(action('use', { object: op,
         purpose: action('reach', { object: noun('landing', { modifier: 'paired', location: at(after.actor) }) }) }));
       if (!shift && before.bodies.length) checks.push(check(action('stay', { subject: group('piece',before.bodies), manner: 'in place' })));
     } else if (before.actor !== after.actor) why.push(move);
@@ -109,7 +110,14 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
       destination: { preposition: placement ? 'onto' : 'to', term: placement ? group('mark',[shift.to]) : at(shift.to) } }));
     if (placement) checks.push(check(action('open', { subject: noun('passage', { article: 'a' }) })));
     if (held.length) why.push(action('remain', { subject: group('mark',held), state: 'occupied', tense: 'should' }));
-    else if (!shift) why.push(action('use', { object: noun('route', { article: 'this' }), purpose: goal }));
+    else if (reflected && before.actor !== after.actor) why.push(action('match', { subject: noun('landing', { article: 'this' }),
+      object: noun('reflection', { modifier: 'measured' }) }));
+    else if (!shift && !last) why.push(action('lead', { subject: noun('route', { modifier: 'planned' }),
+      destination: { preposition: 'to', term: noun('exit', { location: at(exit) }) } }));
+  } else if (bridge && !bridge.linked && base.expected && base.criterion === 'carry.reuse_feasible_carry_route'
+    && bridge.commands > index && bridge.commands >= plan.steps.length) {
+    goal = action('reach', { object: target === exit ? noun('exit', { location: at(target) }) : at(target) });
+    why.push(move, action('remain', { subject: count('move',bridge.commands - index), purpose: goal }));
   } else if (base.expected && (plan.observe || localRoute || bridge || search?.kind === 'interaction' && composition?.at !== index)) {
     return enrich();
   } else return;
