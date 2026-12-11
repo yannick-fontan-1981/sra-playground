@@ -3,3 +3,4 @@
 Branche codex/sic-clarity-lot-4, départ fa8709a3 sur main 1e48ce6c, 81 commits devant et aucun derrière. [Remise précédente](pass-6/history.md). Les propositions et les couleurs restent celles de la cinquième campagne jusqu’aux contrôles du gel.
 
 - [AS66](pass-6/controle.md) · 13 tests locaux. Distinguer le suivi des silhouettes et l’identité contrôlée. Vérifier les 53 comparaisons d’ouvertures au rejeu.
+- [WA30 et GARE](pass-6/transport.md) · 109 tests. Comparer les échéances et les charges au gel.

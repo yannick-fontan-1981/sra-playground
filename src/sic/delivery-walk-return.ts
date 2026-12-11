@@ -37,10 +37,13 @@ export function measureDeliveryWalk(beforeRef: string, afterRef: string,
       if (!sites.some(s => same(p,s))) extra.push(compare(p));
     }
   }
-  if (!parts.length && !extra.length && !carried(actual)) return;
+  // A bare approach certifies only the observed pose. Require agreement
+  // with both forecast components and no load at either endpoint.
+  const approach = !parts.length && !extra.length && !carried(actual);
+  if (approach && (carried(old) || !same(pose(forecast),pose(actual)))) return;
   const occupied = (s: Scene) => targets.filter(p => shell(s,p) !== null);
   return { family, schema, beforeRef, afterRef, start: pose(old), end: pose(actual),
-    parts, extra, targets, occupiedBefore: occupied(old), occupiedAfter: occupied(actual) };
+    ...(approach ? { approach: true as const } : {}), parts, extra, targets, occupiedBefore: occupied(old), occupiedAfter: occupied(actual) };
 }
 
 const border = (color: number) => noun('border', { article: 'a', ink: color });
@@ -98,7 +101,11 @@ export function deliveryWalkFinding(receipt: DirectionalReturn, choice: Captured
     result.push(action('move', { subject: noun('piece', { modifier: 'held' }), origin: at(f.start.cargo),
       destination: { preposition: 'to', term: at(f.end.cargo) }, instrument: carrier, tense: 'past' }),
       action('keep', { subject: noun('piece'), object: noun('offset', { article: 'its' }), tense: 'past' }));
-  } else if (!all.length) return;
+  } else if (!all.length) {
+    if (!f.approach || !c.matched || !same(f.start.face, f.end.face)) return;
+    result[0] = describeMotion(carrier, f.start.pose, f.end.pose);
+    result.push(action('keep', { subject: noun('carrier'), object: direction(f.end.face), tense: 'past' }));
+  }
   result.push(...changed.map(reportPart), ...all.filter(r => r.expected === r.observed).map(reportPart));
   if (f.occupiedBefore.length !== f.occupiedAfter.length) {
     const coverage = (n: number) => count('receiver', n, f.targets.length);
@@ -153,12 +160,22 @@ function contactResult(receipt:DirectionalReturn, choice:CapturedChoiceRationale
         const peer=q.rendezvous as {carrier:NativePoint;contact:NativePoint;part:NativePoint};
         if (c.reason!=='observed_carrier_rendezvous_turn' || !same(peer.carrier,from.point)
           || !same(peer.contact,forward(old)) || !same(peer.contact,q.goal) || !point(peer.part)
-          || !same(old.pose,actual.pose) || !same(old.face,actual.face) || !same(old.boxes,actual.boxes)
-          || shell(old,peer.part)===null) return;
+          || !same(old.pose,actual.pose) || !same(old.face,actual.face)
+          || shell(old,peer.part)===null || shell(actual,peer.part)===null) return;
+        // A changed outline may leave every occupied site intact. Compare
+        // positions independently of the appearance of the deposited piece.
+        const prior = Object.keys(old.boxes), next = Object.keys(actual.boxes);
+        if (prior.length !== next.length || !prior.every(key => Object.hasOwn(actual.boxes,key))) return;
         clauses.push(action('stay',{subject:noun('piece',{modifier:'tracked',plural:true}),manner:'in place',tense:'past'}));
+        const before = shell(old,peer.part)!, after = shell(actual,peer.part)!;
+        if (!ink(before) || !ink(after)) return;
+        if (before!==after) clauses.push(action('change',{subject:noun('border',{of:noun('piece',{location:at(peer.part)})}),
+          origin:color(before),destination:{preposition:'to',term:color(after)},tense:'past'}));
         clauses.push(describeMotion(other,from.point,end.point));
         if (same(peer.contact,end.point) && end.inset) clauses.push(action('test',{subject:such('SIC'),tense:'can',
           object:noun('contact',{location:at(peer.contact)})}));
+        else if (!same(peer.contact,end.point)) clauses.push(action('remain',{
+          subject:noun('contact',{location:at(peer.contact)}),state:'unconfirmed',tense:'past'}));
       } else {
         const timed=(q.interceptApproach as {forecastTurns?:number}).forecastTurns===choice.capturedAt.stepIndex+1;
         if (timed!==!!r.due || r.due && !same(r.due,q.goal)) return;

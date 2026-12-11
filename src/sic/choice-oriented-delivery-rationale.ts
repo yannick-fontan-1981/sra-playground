@@ -72,6 +72,13 @@ function revisionClauses(f:DeliveryChoiceFacts,evidence:readonly string[]):Claus
     article:border===null?'no':'a',location:at(cell),...(border===null?{}:{with:noun('border',{ink:border})})});
   // Link each expectation directly to its witnessed contradiction. Only the
   // actual side of the comparison cites the return.
+  // For two discrepant sites keep the paired forecasts and paired
+  // observations in the same order. No identity across sites is inferred.
+  if (expected.length===2) {
+    const pairAt = (items:readonly PartRevision[]) => pair(observedPart(...items[0]!),observedPart(...items[1]!));
+    return [relate('but',action('expect',{subject:noun('route',{modifier:'earlier'}),object:pairAt(expected),tense:'past'}),
+      action('show',{subject:returned,object:pairAt(actual),tense:'past'}),'comma')];
+  }
   return expected.map(([cell,border],i)=>relate('but',
     action('expect',{subject:noun('route',{modifier:'earlier'}),object:observedPart(cell,border),tense:'past'}),
     action('show',{subject:returned,object:observedPart(cell,actual[i]![1]),tense:'past'}),'comma'));
@@ -91,7 +98,7 @@ function attachmentApproach(f:DeliveryChoiceFacts,position:Cell,part:Cell):Claus
         destination:{preposition:'in',term:count('move',f.route.remaining)},
         purpose:action('prepare',{object:noun('test',{of:noun('attachment',{of:piece})})})}));
   }
-  return action('approach',{subject:carrier,object:target('position',position),
+  return action('approach',{subject:carrier,object:at(position),
     purpose:action('align',{object:noun('orientation'),destination:{preposition:'toward',term:piece},
       purpose:action('prepare',{object:test})})});
 }
@@ -254,10 +261,10 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
       if(f.intent==='attach') clauses.push(action('test',{subject:chosen,object:noun('attachment',{of:part}),purpose:action('deliver',{object:part,destination:{preposition:'to',term:target('receiver',route.receiver)}})}));
       else if(f.held) clauses.push(action('carry',{subject:noun('carrier',{modifier:'controlled',location:at(f.pose)}),object:part,destination:{preposition:'to',term:target('receiver',route.receiver)},tense:'should'}));
       else clauses.push(action('deliver',{object:part,destination:{preposition:'to',term:target('receiver',route.receiver)}}));
-      clauses.push(action('require',{subject:noun('route',{modifier:'selected'}),object:count('command',route.actions-f.index,undefined,'remaining')}));
+      clauses.push(action('have',{subject:noun('route',{article:'this'}),object:count('command',route.actions-f.index,undefined,'remaining')}));
       if(f.index===0) {
         clauses.push(route.count>1
-          ? action('need',{subject:noun('route',{article:'this'}),object:noun('command',{modifier:'fewest',plural:true}),
+          ? action('need',{subject:such('it'),object:noun('command',{modifier:'fewest',plural:true}),
             destination:{preposition:'among',term:count('route',route.count,undefined,'complete')}})
           : action('find',{subject:noun('model'),object:count('route',route.count,undefined,'complete'),tense:'past'}));
         // Only compare the complete shortlist for the same load. This
@@ -300,7 +307,7 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     else if(f.intent==='attach') {
       if(same([f.pose[0]+f.face[0],f.pose[1]+f.face[1]],route.part))
         clauses.push(inFrontOf(part,controlled(f)));
-      clauses.push(action('test',{subject:chosen,object:noun('attachment',{of:part}),purpose:action('carry',{object:part,destination:{preposition:'to',term:landing}})}));
+      clauses.push(action('test',{subject:chosen,object:noun('attachment',{of:part}),purpose:action('carry',{object:noun('piece'),destination:{preposition:'to',term:landing}})}));
     }
     else if(f.held) {
       clauses.push(action('carry',{subject:controlled(f),object:part,destination:{preposition:'to',term:landing},tense:'should'}));
@@ -308,7 +315,7 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
         destination:{preposition:'for',term:pair(noun('carrier',{modifier:'controlled'}),part)}}));
     } else {
       clauses.push(attachmentApproach(f,route.contact,route.part));
-      clauses.push(action('be',{subject:noun('destination',{modifier:'planned'}),object:landing}));
+      clauses.push(action('reach',{subject:noun('piece'),object:landing,tense:'should'}));
     }
     if(route.handoff) clauses.push(action('allow',{subject:noun('placement',route.receivingContact?{location:at(route.landing)}:{article:'this'}),object:noun('carrier',{modifier:'other'}),
       // This is the receiving contact selected by the sector route, not an

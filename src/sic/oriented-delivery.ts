@@ -1845,8 +1845,11 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           if (family === verifyOrientedDeliveryId && firstScene && actual && !walk.withdrawnContact
             && (!difference || difference.kind === 'unaccounted_parts')) {
             const checked = proposal.peerGuard?.protectedCells ?? [];
-            resolutionObservation = measureDeliveryWalk(before.observation_ref, after.observation_ref,
-              firstScene, walk.after, actual, local.geometry.targets,
+            // A route snapshot is a forecast. Read the carrier again on the
+            // public board before describing its displacement on this step.
+            const measured = old ?? orientedCouplingScene(first, local.geometry, local.color) as Scene | null;
+            if (measured) resolutionObservation = measureDeliveryWalk(before.observation_ref, after.observation_ref,
+              measured, walk.after, actual, local.geometry.targets,
               checked.some(p => Object.hasOwn(walk.after.boxes, key(p))) ? checked : [], difference?.expected);
           }
           if (matched && actual && proposal.sectorWalk && local.interference) {

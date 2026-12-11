@@ -67,10 +67,19 @@ function transferPaths(trace: readonly RailTransferEffect[]) {
 }
 
 function transferClauses(grid: Grid, trace: readonly RailTransferEffect[], timing?: 'next' | number): Clause[] {
-  return transferPaths(trace).map(path => {
+  const paths = transferPaths(trace);
+  // A pair of independent transfers happens on the very same shift.
+  // Give it one deadline without merging origins, arms or destinations.
+  if (timing === 'next' && paths.length===2 && paths.every(path => path.length===1 && !path[0]!.exposes)) {
+    const [first, second] = trace;
+    return [relate('when', relate('and', transferProjection(grid,first!), transferProjection(grid,second!), 'comma'),
+      action('be', { subject: noun('move', { modifier: 'next' }), state: 'complete' }))];
+  }
+  return paths.map(path => {
     const first = path[0]!, last = path.at(-1)!;
     const clause = path.length === 1 ? transferProjection(grid, last) : action('reach', {
-      subject: noun('load', { location: position(grid, first.source) }), object: receiverAt(grid, last), tense: 'should',
+      subject: noun('load', { location: position(grid, first.source) }),
+      object: last.fills ? receiverAt(grid, last) : position(grid,last.destination), tense: 'should',
       destination: { preposition: 'through', term: noun('transferArm', { plural: true,
         location: termList(...path.map(effect => position(grid, effect.arm))) }) },
     });
@@ -184,7 +193,14 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
         purpose: action('bring', { object: noun('load', { location: position(grid, pickup.destination) }),
           destination: { preposition: 'to', term: position(grid, drops![0]!.source) } }) })
         : movement(grid, continuation.nextBefore, continuation.nextAfter, next));
-      routeClauses.push(...transferClauses(grid, continuation.nextTransfers ?? [], 'next'));
+      const drop = pickup && drops?.[0];
+      // The aligned source has just been named. Only a proven bay
+      // correspondence licenses 'the same load' on the following shift.
+      if (drop && !drop.fills && !drop.exposes) routeClauses.push(action('move',{
+        subject:noun('transferArm',{location:position(grid,drop.arm)}),tense:'should',
+        object:noun('load',{modifier:'same'}),destination:{preposition:'to',term:receiverAt(grid,drop)},
+      }));
+      else routeClauses.push(...transferClauses(grid, continuation.nextTransfers ?? [], 'next'));
     } else if (continuation.nextTransfers?.length === 1) {
       const pickup = continuation.nextTransfers[0]!;
       routeClauses.push(action('bring', { subject: noun('move', { modifier: 'next' }), object: noun('load'),
@@ -224,7 +240,9 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       routeClauses.push(...transferClauses(grid, [continuation.terminalEffect], continuation.moves.length));
     }
   }
-  const why = sentences(selectedBecause, shift,
+  // The selected rail and landing are the immediate purpose. Keep
+  // the earlier confirmation attached, then explain the projected chain.
+  const why = sentences(...(facts.selection==='retained' && trace.length>1 ? [shift,selectedBecause] : [selectedBecause,shift]),
     ...(trace.length > 1 && trace.length !== transferPaths(trace).length ? [action('predict', { subject: noun('model'), object: count('transfer', prediction.transfers),
       destination: { preposition: 'after', term: noun('shift', { modifier: 'current' }) } })] : []),
     ...transferClauses(grid, trace),
