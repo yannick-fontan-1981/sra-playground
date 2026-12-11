@@ -80,6 +80,8 @@ jobs:
           node "$D/../campaign-4/verifier-notes.mjs"
           node scripts/sic-lot1-fifth.mjs verify "$RUNNER_TEMP/report/fifth"
           node "$D/../campaign-5/verifier-notes.mjs"
+          node "$D/../campaign-5/verifier-decisions.mjs" "$RUNNER_TEMP/report/fifth"
+          node "$D/../campaign-5/resume-ordinaire.mjs"
       - name: Recheck protected continuity against the original tickets
         if: always() && !cancelled()
         env:

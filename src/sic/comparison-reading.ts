@@ -203,7 +203,21 @@ function token(x:Sample,f:SlotTransferFacts){
   ensure(typeof color==='number'&&x.command.id===6&&x.command.data?.x!=null&&x.command.data.y!=null);
   const {x:u,y:v}=x.command.data;
   ensure(u>=s[0]&&u<=s[2]&&v>=s[1]&&v<=s[3]);
-  return {expectation:prose('look for the selection border on the '+ink(color,x.palette)+' token at '+at([u,v]),
+  const ref=f.referenceBoxes?.[j],before=x.publicBefore.frame;
+  const target=at([Math.floor((b[0]+b[2])/2),Math.floor((b[1]+b[3])/2)]);
+  const label=ink(color,x.palette);
+  let reason:string|undefined;
+  if(ref&&f.contents.indexOf(null)===j&&before[v]?.[u]===color){
+    const [l,t,r,d]=ref;
+    let border=l>=0&&t>=0&&r>l+1&&d>t+1&&r<(before[0]?.length??0)&&d<before.length;
+    for(let y=t;border&&y<=d;y++)for(let x=l;x<=r;x++){
+      if((x===l||x===r||y===t||y===d)!==(before[y]?.[x]===color)){border=false;break;}
+    }
+    if(border)reason=prose('slot '+(j+1)+' at '+target+' is the first empty slot',
+      'the reference square at '+at([l,t])+' has '+(/^[aeiou]/i.test(label)?'an ':'a ')+label+' border',
+      'select the token at '+at([u,v])+', the only available match');
+  }
+  return {reason,expectation:prose('look for the selection border on the '+ink(color,x.palette)+' token at '+at([u,v]),
     'all '+units(f.contents.length,'slot')+' should stay unchanged, including slot '+(j+1)+', still empty at '+at([Math.floor((b[0]+b[2])/2),Math.floor((b[1]+b[3])/2)]))};
 }
 type Copy={workBox:Box;referenceBox:Box;goal:number[];beforeMismatch:number;afterMismatch:number;command:{action_ref:string};agreed:boolean;models:number};

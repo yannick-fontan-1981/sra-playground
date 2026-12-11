@@ -186,7 +186,7 @@
       4.5,
       4.5
     ],
-    "gain": "À A14, le résultat de A13 localise la pièce et justifie le dernier mouvement. Le contrôle distingue l’ajustement entier, les pièces stables et la fin officielle. Même amélioration aux cinq autres fins.",
+    "gain": "À A14 et aux cinq autres derniers gestes, la position confirmée au retour précédent explique pourquoi le mouvement proposé peut suffire. Le contrôle signé de la forme entière et des autres pièces reste en place.",
     "limits": "A8–9 puis A51–55 exigent encore de suivre plusieurs cases destinées à être libérées. Les chemins concurrents ne sont pas toujours comparés."
   },
   "SP80": {
@@ -206,7 +206,7 @@
       4.5,
       4
     ],
-    "gain": "Les 41 sélections simples proposent un contrôle en deux endroits. La bordure change et la case de destination reste vide. À A1 et A14, la distinction prépare directement le dépôt suivant.",
+    "gain": "À A1 et A14, on peut comparer directement la bordure du carré de référence et le jeton à choisir. Sur 31 sélections la première case vide, le cadre et l’unique jeton disponible sont situés avant le clic.",
     "limits": "La concurrence entre jetons semblables et le détail des séquences liées à A44 et A74 restent moins explicites. Les contrôles de série se répètent lorsque la rangée est longue."
   }
 }

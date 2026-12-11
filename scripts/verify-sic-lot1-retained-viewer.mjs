@@ -341,6 +341,7 @@ try {
       const nativePanel = await page.locator('#lot-panel').isVisible();
       const nearRecovery = data.actions.some(row => row.recoveries?.length
         && row.level === action.level && sequence >= row.sequence - 1 && sequence <= row.sequence + 2);
+      if(request.campaign===5)assert.equal(nativePanel,true,game+' '+sequence+' ordinary summary unavailable');
       if (nearRecovery) assert.equal(nativePanel, true, 'Normal summary must be accessible on both sides of a recovery');
       if (action.recoveries?.length) {
         const rendered = await page.locator('[data-sic-resolution-action]').evaluateAll(rows => rows.map(row => ({

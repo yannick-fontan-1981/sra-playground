@@ -21,9 +21,9 @@
     "orange": 0,
     "triplets": 100,
     "newFields": 0,
-    "revised": 12,
-    "withheld": 0,
-    "comparisonDigest": "3a131e5f2a67ed6e244f2260a728ef35b949b2c98a5792a82cb38912a6d6e40a"
+    "revised": 6,
+    "withheld": 6,
+    "comparisonDigest": "074c7b3e554714cacaa7108ecae0a276aa87ba721c718226b07c59809c2cc1f9"
   },
   {
     "game": "GORI",
@@ -281,9 +281,9 @@
     "orange": 0,
     "triplets": 70,
     "newFields": 9,
-    "revised": 2,
-    "withheld": 14,
-    "comparisonDigest": "ca688e26d64c8693a2d2d3c050a07f0eea8e986d3cfddb9fd0342f03884ab58b"
+    "revised": 0,
+    "withheld": 16,
+    "comparisonDigest": "34c49f23ef117da043e6e5ccca8781d8a17c5b8f3185f5a3268c643e6e448222"
   },
   {
     "game": "HOLE",
@@ -385,9 +385,9 @@
     "orange": 0,
     "triplets": 124,
     "newFields": 0,
-    "revised": 41,
-    "withheld": 0,
-    "comparisonDigest": "ab79bb6386e19c839db9b0b7ed3784ae1f06350a70ae5c296c5148aff1329d8a"
+    "revised": 31,
+    "withheld": 41,
+    "comparisonDigest": "a4bcede0d4dc08b260edb70a57ccff9460396515160421ceb42dfec7cc7e16e9"
   },
   {
     "game": "SP80",

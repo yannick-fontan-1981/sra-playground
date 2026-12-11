@@ -320,6 +320,7 @@
         4,
         6,
         25,
+        26,
         27,
         28,
         69
@@ -334,7 +335,7 @@
       "gain": "Après l’essai de sélection à A16, le lecteur sait quel mouvement vérifier. A52 relie le déplacement des deux salles au dégagement de la suivante. Les six fins montrent où suivre la ligne.",
       "limits": "À A27–28, il reste difficile de visualiser toutes les salles imbriquées dans le paragraphe de préparation. Le choix de l’ordre des déplacements reste peu comparé.",
       "fifth": 4.5,
-      "anchorDigest": "9b1afa46042060b4ca16ff68c8d9119684ff376740d845c69c75ddb36949302f"
+      "anchorDigest": "5e76004724c757bac75180bb8428420a9021d1a4e3a65d62ba250c96e3ab3696"
     },
     {
       "game": "EVAS",
@@ -372,9 +373,15 @@
       "fourth": 4.3,
       "anchorActions": [
         1,
+        14,
         44,
+        55,
         58,
         74,
+        76,
+        108,
+        110,
+        112,
         123
       ],
       "scores": [
@@ -384,10 +391,10 @@
         4,
         5
       ],
-      "gain": "Les 41 sélections simples proposent un contrôle en deux endroits. La bordure change et la case de destination reste vide. À A1 et A14, la distinction prépare directement le dépôt suivant.",
+      "gain": "À A1 et A14, on peut comparer directement la bordure du carré de référence et le jeton à choisir. Sur 31 sélections la première case vide, le cadre et l’unique jeton disponible sont situés avant le clic.",
       "limits": "La concurrence entre jetons semblables et le détail des séquences liées à A44 et A74 restent moins explicites. Les contrôles de série se répètent lorsque la rangée est longue.",
       "fifth": 4.4,
-      "anchorDigest": "cd6ab3a664d10ec26b39d43a5d52353e0617bf24c8cf56366fc3d82f3df207ef"
+      "anchorDigest": "4c3913a15be013a28c00292107ce816086315aea51a03884004d1a1ec6e23088"
     },
     {
       "game": "TU93",
@@ -650,9 +657,14 @@
         8,
         9,
         14,
+        30,
+        47,
         51,
         55,
-        68
+        63,
+        68,
+        81,
+        100
       ],
       "scores": [
         4.5,
@@ -661,10 +673,10 @@
         4.5,
         5
       ],
-      "gain": "À A14, le résultat de A13 localise la pièce et justifie le dernier mouvement. Le contrôle distingue l’ajustement entier, les pièces stables et la fin officielle. Même amélioration aux cinq autres fins.",
+      "gain": "À A14 et aux cinq autres derniers gestes, la position confirmée au retour précédent explique pourquoi le mouvement proposé peut suffire. Le contrôle signé de la forme entière et des autres pièces reste en place.",
       "limits": "A8–9 puis A51–55 exigent encore de suivre plusieurs cases destinées à être libérées. Les chemins concurrents ne sont pas toujours comparés.",
       "fifth": 4.6,
-      "anchorDigest": "d1f0818c42919d92627a06b3ccb224976d33f48f1b4930c3efe861c1d3038d63"
+      "anchorDigest": "40d4d79373a920eefb781faf6fe2d79b73d95557795d68277e941f8328337446"
     },
     {
       "game": "SP80",

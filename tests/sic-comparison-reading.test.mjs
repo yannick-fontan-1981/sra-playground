@@ -99,3 +99,16 @@ test('missing evidence suppresses even a geometrically plausible result',()=>{
   const x=patch(); x.choice.evidence=[];
   assert.deepEqual(read(x),{});
 });
+test('The reference border, the available colour and the first empty slot must agree',()=>{
+  for(const [color,l,t] of [[3,6,1],[4,9,3]]){
+    const x=slot(),f=x.choice.facts,b=x.publicBefore.frame;
+    f.referenceBoxes=[[l,t,l+3,t+3],[1,7,4,10]];
+    f.targets[0]=color;b[2][2]=color;
+    for(let j=t;j<=t+3;j++)for(let i=l;i<=l+3;i++)if(j===t||j===t+3||i===l||i===l+3)b[j][i]=color;
+    assert.match(read(x).reason,/reference square.*border.*only available match/);
+    b[t+1][l]=0;
+    assert.equal(read(x).reason,undefined);
+    b[t+1][l]=color;b[2][2]=0;
+    assert.equal(read(x).reason,undefined);
+  }
+});
