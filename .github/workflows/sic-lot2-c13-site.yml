@@ -1,42 +1,116 @@
-name: SIC lot 2 · C13 production bundle
+name: SIC lot 2 · C13 combined release verification
 on:
   push:
     branches: [codex/sic-clarity-lot-2]
     paths: [.github/workflows/sic-lot2-c13-site.yml]
 permissions:
   contents: read
+  actions: read
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 86ccbcaecc033e0f0b6e39c5392a7e007c2fc254
-          persist-credentials: false
+          fetch-depth: 5
+          sparse-checkout: |
+            .github
+            src
+            scripts
+            docs/diagnostics/sic-clarity-lot-2
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-      - name: Build the qualified source and check the working tree
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16529724470'
+          run-id: 48798820631
+          github-token: ${{ github.token }}
+          path: /tmp/old
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16530020918'
+          run-id: 48798820631
+          github-token: ${{ github.token }}
+          path: /tmp/oldcontact
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16529286668'
+          run-id: 48798820623
+          github-token: ${{ github.token }}
+          path: /tmp/oldkeep
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16539490157'
+          run-id: 48811220422
+          github-token: ${{ github.token }}
+          path: /tmp/current
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16536437542'
+          run-id: 48811220422
+          github-token: ${{ github.token }}
+          path: /tmp/contact
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16536573052'
+          run-id: 48811219843
+          github-token: ${{ github.token }}
+          path: /tmp/keep
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16537243852'
+          run-id: 48813934830
+          github-token: ${{ github.token }}
+          path: /tmp/bundle
+          merge-multiple: true
+      - name: Compare the release with C12 on the production tree
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '86ccbcaecc033e0f0b6e39c5392a7e007c2fc254'
-          npm ci
-          npm run build > /tmp/build.log 2>&1 || { tail -c 1400 /tmp/build.log; exit 1; }
-          git diff --exit-code --stat
-          test -s dist/index.html
-          mkdir /tmp/bundle
-          git rev-parse HEAD > /tmp/bundle/source.sha
-          git rev-parse HEAD^{tree} > /tmp/bundle/tree.sha
-          sha256sum src/sic/{exact-field-reviews,choice-rationale-reviewed}.json scripts/sic-choice-rationale-reviewed.json > /tmp/bundle/indices.sha256
-          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > /tmp/bundle/files.sha256
-          cp /tmp/build.log /tmp/bundle/build.log
-          tar cf /tmp/bundle/dist.tar dist
-          cat /tmp/bundle/indices.sha256
+          D=docs/diagnostics/sic-clarity-lot-2/campaign-13/checks
+          mkdir /tmp/results
+          test "$(cat /tmp/bundle/source.sha)" = "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254"
+          test "$(cat /tmp/bundle/tree.sha)" = "$(git rev-parse 86ccbcaecc033e0f0b6e39c5392a7e007c2fc254^{tree})"
+          git restore --source=86ccbcaecc033e0f0b6e39c5392a7e007c2fc254 --worktree --staged -- .github/workflows
+          git diff --exit-code --stat 86ccbcaecc033e0f0b6e39c5392a7e007c2fc254 -- .github src scripts public content
+          sha256sum -c /tmp/bundle/indices.sha256
+          tar xf /tmp/bundle/dist.tar
+          sha256sum --quiet -c /tmp/bundle/files.sha256
+          wc -l /tmp/bundle/files.sha256
+          python "$D"/reconcile.py /tmp/old /tmp/oldcontact /tmp/oldkeep /tmp/current /tmp/contact /tmp/keep >/tmp/results/summary.json
+          python "$D"/notes.py /tmp/current >/tmp/results/notes.json
+          python "$D"/reading.py /tmp/current /tmp/results > /tmp/results/LECTURE.md
+          node "$D"/c12-candidates.mjs /tmp/old/reviews-c12.json.gz
+          sha256sum /tmp/results/*
+      - name: Check all five working branches against main
+        run: |
+          set -euo pipefail
+          D=docs/diagnostics/sic-clarity-lot-2/campaign-13/checks
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="$(git config --get http.https://github.com/.extraheader)"
+          python "$D"/compare.py --cache /tmp/refs --refresh --require-final --output /tmp/results/overlap.json
+      - name: Retain the public review tables
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          for p in sorted(pathlib.Path('/tmp/results').glob('*')):
+              if not p.stat().st_size:continue
+              s=json.dumps(p.read_text())
+              for i in range(0,len(s),3000):
+                  print('C13FILE',p.name,i,s[i:i+3000])
+          PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: lot2-c13-built-86ccbcaecc033e0f0b6e39c5392a7e007c2fc254
-          path: /tmp/bundle/
-          if-no-files-found: error
-          retention-days: 14
+          name: lot2-reconciliation-86ccbcaecc033e0f0b6e39c5392a7e007c2fc254
+          path: /tmp/results/
+          retention-days: 30
