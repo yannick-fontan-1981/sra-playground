@@ -1,0 +1,5471 @@
+{
+  "code": "G50T",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "855fe290bf8f7c000dcba203c6aec99269c18381f41f0b5f317b794e3a97ee9a",
+  "frozenSourceTreeFingerprint": "855fe290bf8f7c000dcba203c6aec99269c18381f41f0b5f317b794e3a97ee9a",
+  "instrumentationSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+  "startLevel": 1,
+  "target": 7,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 157737,
+  "rationaleAudit": {
+    "actions": 301,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 301,
+    "qualified": 0,
+    "gaps": 301,
+    "operations": 301,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 301,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 27,
+        "timeline": 27,
+        "completedAt": 27
+      },
+      {
+        "level": 2,
+        "actions": 32,
+        "timeline": 32,
+        "completedAt": 59
+      },
+      {
+        "level": 3,
+        "actions": 65,
+        "timeline": 65,
+        "completedAt": 124
+      },
+      {
+        "level": 4,
+        "actions": 32,
+        "timeline": 32,
+        "completedAt": 156
+      },
+      {
+        "level": 5,
+        "actions": 51,
+        "timeline": 51,
+        "completedAt": 207
+      },
+      {
+        "level": 6,
+        "actions": 50,
+        "timeline": 50,
+        "completedAt": 257
+      },
+      {
+        "level": 7,
+        "actions": 44,
+        "timeline": 44,
+        "completedAt": 301
+      }
+    ]
+  },
+  "eventTrace": "e9a606e9e75001c9bd25793436c602304575980e79b0d6f8f2a233fde0dd2945",
+  "auditMs": 2716,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 297,
+  "gaps": {
+    "continued": {
+      "count": 3,
+      "median": 32
+    },
+    "boundary": {
+      "count": 297,
+      "median": 515
+    }
+  },
+  "series": [
+    2,
+    2,
+    2
+  ],
+  "pathKinds": [
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    }
+  ],
+  "effects": [
+    [
+      1,
+      null,
+      0,
+      null,
+      1,
+      0,
+      "P05",
+      "sic_verify_remote_replay",
+      "Test a nearby object with a visible link to a distant obstruction",
+      1
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        14,
+        8,
+        63,
+        63
+      ],
+      7,
+      0,
+      "P05",
+      "sic_verify_remote_replay",
+      "Test a nearby object with a visible link to a distant obstruction",
+      1
+    ],
+    [
+      1,
+      null,
+      48,
+      [
+        14,
+        8,
+        18,
+        18
+      ],
+      7,
+      0,
+      "P05",
+      "sic_verify_remote_replay",
+      "Test a nearby object with a visible link to a distant obstruction",
+      2
+    ],
+    [
+      3,
+      null,
+      1,
+      [
+        62,
+        63,
+        62,
+        63
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_remote_replay",
+      "Test a nearby object with a visible link to a distant obstruction",
+      3
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        14,
+        8,
+        24,
+        12
+      ],
+      7,
+      0,
+      "P05",
+      "sic_verify_remote_replay",
+      "Test a nearby object with a visible link to a distant obstruction",
+      4
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        20,
+        8,
+        61,
+        63
+      ],
+      7,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Test a nearby object with a visible link to a distant obstruction",
+      5
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        26,
+        8,
+        36,
+        12
+      ],
+      7,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Test a nearby object with a visible link to a distant obstruction",
+      6
+    ],
+    [
+      4,
+      null,
+      106,
+      [
+        14,
+        8,
+        60,
+        63
+      ],
+      13,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Test a nearby object with a visible link to a distant obstruction",
+      6
+    ],
+    [
+      3,
+      null,
+      105,
+      [
+        14,
+        8,
+        42,
+        43
+      ],
+      7,
+      0,
+      "P05",
+      "sic_verify_remote_replay",
+      "Leave the object to see whether the distant obstruction returns",
+      6
+    ],
+    [
+      4,
+      null,
+      106,
+      [
+        14,
+        8,
+        59,
+        63
+      ],
+      13,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Return to the object to verify that its distant effect repeats",
+      6
+    ],
+    [
+      5,
+      null,
+      128,
+      [
+        1,
+        1,
+        42,
+        43
+      ],
+      40,
+      0,
+      "P05",
+      "sic_verify_remote_replay",
+      "Test the remaining control while the distant passage is open",
+      6
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        14,
+        8,
+        58,
+        63
+      ],
+      9,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      2,
+      null,
+      72,
+      [
+        14,
+        8,
+        18,
+        24
+      ],
+      9,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      2,
+      null,
+      97,
+      [
+        14,
+        8,
+        57,
+        63
+      ],
+      9,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        14,
+        8,
+        30,
+        36
+      ],
+      9,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      1,
+      null,
+      97,
+      [
+        14,
+        8,
+        56,
+        63
+      ],
+      9,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Make a reversible move and check whether the other piece continues replaying",
+      6
+    ],
+    [
+      2,
+      null,
+      153,
+      [
+        14,
+        8,
+        42,
+        43
+      ],
+      15,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      1,
+      null,
+      154,
+      [
+        14,
+        8,
+        55,
+        63
+      ],
+      9,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Make a reversible move and check whether the other piece continues replaying",
+      6
+    ],
+    [
+      2,
+      null,
+      153,
+      [
+        14,
+        8,
+        42,
+        43
+      ],
+      15,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        14,
+        32,
+        54,
+        63
+      ],
+      7,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        14,
+        38,
+        18,
+        48
+      ],
+      7,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        14,
+        44,
+        53,
+        63
+      ],
+      7,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        14,
+        50,
+        24,
+        54
+      ],
+      7,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        20,
+        50,
+        52,
+        63
+      ],
+      7,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        26,
+        50,
+        36,
+        54
+      ],
+      7,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        32,
+        50,
+        51,
+        63
+      ],
+      7,
+      0,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      4,
+      null,
+      1172,
+      [
+        1,
+        1,
+        63,
+        63
+      ],
+      9,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Use the candidate replay to reach the open-rim destination",
+      6
+    ],
+    [
+      5,
+      null,
+      0,
+      null,
+      1,
+      1,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      49,
+      [
+        44,
+        26,
+        63,
+        63
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      3,
+      null,
+      105,
+      [
+        37,
+        26,
+        48,
+        54
+      ],
+      13,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      5,
+      null,
+      129,
+      [
+        1,
+        1,
+        62,
+        63
+      ],
+      15,
+      1,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the measured route that opened the passage",
+      9
+    ],
+    [
+      2,
+      null,
+      72,
+      [
+        44,
+        26,
+        54,
+        36
+      ],
+      9,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      2,
+      null,
+      154,
+      [
+        37,
+        26,
+        61,
+        63
+      ],
+      15,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        50,
+        38,
+        54,
+        48
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        50,
+        44,
+        60,
+        63
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        44,
+        50,
+        54,
+        54
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      3,
+      null,
+      49,
+      [
+        38,
+        50,
+        59,
+        63
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        32,
+        50,
+        42,
+        54
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      3,
+      null,
+      49,
+      [
+        26,
+        50,
+        58,
+        63
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      1,
+      null,
+      48,
+      [
+        26,
+        44,
+        30,
+        54
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      1,
+      null,
+      49,
+      [
+        26,
+        38,
+        57,
+        63
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        20,
+        38,
+        30,
+        42
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      3,
+      null,
+      106,
+      [
+        13,
+        20,
+        56,
+        63
+      ],
+      13,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      5,
+      null,
+      209,
+      [
+        5,
+        1,
+        54,
+        54
+      ],
+      55,
+      1,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the measured route that opened the passage",
+      10
+    ],
+    [
+      1,
+      null,
+      97,
+      [
+        44,
+        20,
+        55,
+        63
+      ],
+      10,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      10
+    ],
+    [
+      1,
+      null,
+      201,
+      [
+        37,
+        14,
+        54,
+        54
+      ],
+      16,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      10
+    ],
+    [
+      1,
+      null,
+      97,
+      [
+        50,
+        8,
+        54,
+        63
+      ],
+      10,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      10
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        44,
+        8,
+        54,
+        54
+      ],
+      10,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      10
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        38,
+        8,
+        54,
+        63
+      ],
+      10,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      10
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        32,
+        8,
+        48,
+        54
+      ],
+      10,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      11
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        26,
+        8,
+        52,
+        63
+      ],
+      10,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        20,
+        8,
+        36,
+        54
+      ],
+      10,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        14,
+        8,
+        51,
+        63
+      ],
+      10,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        8,
+        8,
+        30,
+        48
+      ],
+      10,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      2,
+      null,
+      97,
+      [
+        8,
+        8,
+        50,
+        63
+      ],
+      10,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      2,
+      null,
+      153,
+      [
+        8,
+        14,
+        24,
+        42
+      ],
+      16,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        8,
+        20,
+        49,
+        63
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        14,
+        20,
+        24,
+        24
+      ],
+      7,
+      1,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      11
+    ],
+    [
+      4,
+      null,
+      927,
+      [
+        1,
+        1,
+        63,
+        63
+      ],
+      9,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      11
+    ],
+    [
+      5,
+      null,
+      0,
+      null,
+      1,
+      2,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      1,
+      null,
+      49,
+      [
+        8,
+        14,
+        63,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to the solid obstruction and measure what it changes",
+      8
+    ],
+    [
+      1,
+      null,
+      48,
+      [
+        8,
+        8,
+        12,
+        18
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to the solid obstruction and measure what it changes",
+      6
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        8,
+        8,
+        62,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to the solid obstruction and measure what it changes",
+      7
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        14,
+        8,
+        24,
+        12
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to the solid obstruction and measure what it changes",
+      7
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        20,
+        8,
+        61,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to the solid obstruction and measure what it changes",
+      8
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        26,
+        8,
+        36,
+        12
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to the solid obstruction and measure what it changes",
+      8
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        32,
+        8,
+        60,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to the solid obstruction and measure what it changes",
+      8
+    ],
+    [
+      2,
+      null,
+      109,
+      [
+        32,
+        14,
+        54,
+        25
+      ],
+      13,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to the solid obstruction and measure what it changes",
+      7
+    ],
+    [
+      2,
+      null,
+      50,
+      [
+        32,
+        20,
+        59,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Leave the shifted obstruction behind and reach a contact to hold",
+      8
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        32,
+        26,
+        36,
+        36
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Leave the shifted obstruction behind and reach a contact to hold",
+      8
+    ],
+    [
+      4,
+      null,
+      106,
+      [
+        32,
+        32,
+        58,
+        63
+      ],
+      13,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Leave the shifted obstruction behind and reach a contact to hold",
+      8
+    ],
+    [
+      5,
+      null,
+      188,
+      [
+        1,
+        1,
+        54,
+        54
+      ],
+      55,
+      2,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the shift along the route and the contact held at the end",
+      8
+    ],
+    [
+      1,
+      null,
+      49,
+      [
+        8,
+        14,
+        57,
+        63
+      ],
+      9,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      1,
+      null,
+      48,
+      [
+        8,
+        8,
+        12,
+        18
+      ],
+      9,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      7
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        8,
+        8,
+        56,
+        63
+      ],
+      9,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        14,
+        8,
+        24,
+        12
+      ],
+      9,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        20,
+        8,
+        55,
+        63
+      ],
+      9,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        26,
+        8,
+        36,
+        12
+      ],
+      9,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      4,
+      null,
+      73,
+      [
+        32,
+        8,
+        54,
+        63
+      ],
+      9,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      4,
+      null,
+      157,
+      [
+        32,
+        8,
+        54,
+        25
+      ],
+      15,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      4,
+      null,
+      98,
+      [
+        32,
+        8,
+        54,
+        63
+      ],
+      9,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      12
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        32,
+        8,
+        54,
+        36
+      ],
+      9,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      12
+    ],
+    [
+      2,
+      null,
+      154,
+      [
+        32,
+        14,
+        54,
+        63
+      ],
+      15,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        50,
+        20,
+        54,
+        30
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        50,
+        26,
+        54,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        50,
+        32,
+        54,
+        42
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        50,
+        38,
+        54,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        50,
+        44,
+        54,
+        54
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      12
+    ],
+    [
+      3,
+      null,
+      49,
+      [
+        44,
+        50,
+        54,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      12
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        38,
+        50,
+        48,
+        54
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      3,
+      null,
+      49,
+      [
+        32,
+        50,
+        48,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        26,
+        50,
+        36,
+        54
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      3,
+      null,
+      106,
+      [
+        19,
+        32,
+        47,
+        63
+      ],
+      13,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      5,
+      null,
+      269,
+      [
+        5,
+        1,
+        54,
+        54
+      ],
+      95,
+      2,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the measured route that opened the passage",
+      11
+    ],
+    [
+      1,
+      null,
+      49,
+      [
+        8,
+        14,
+        46,
+        63
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      1,
+      null,
+      48,
+      [
+        8,
+        8,
+        12,
+        18
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      11
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        8,
+        8,
+        45,
+        63
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      11
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        14,
+        8,
+        24,
+        12
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      10
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        20,
+        8,
+        44,
+        63
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      10
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        26,
+        8,
+        36,
+        12
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      11
+    ],
+    [
+      4,
+      null,
+      73,
+      [
+        32,
+        8,
+        43,
+        63
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      4,
+      null,
+      157,
+      [
+        32,
+        8,
+        54,
+        25
+      ],
+      16,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      4,
+      null,
+      98,
+      [
+        32,
+        8,
+        54,
+        63
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        32,
+        8,
+        54,
+        36
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      2,
+      null,
+      154,
+      [
+        32,
+        14,
+        54,
+        63
+      ],
+      16,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        50,
+        20,
+        54,
+        30
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        40,
+        26,
+        54,
+        63
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        50,
+        32,
+        54,
+        42
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        39,
+        38,
+        54,
+        63
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        50,
+        44,
+        54,
+        54
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      3,
+      null,
+      49,
+      [
+        38,
+        50,
+        54,
+        63
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        38,
+        50,
+        48,
+        54
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      3,
+      null,
+      49,
+      [
+        32,
+        50,
+        42,
+        63
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        26,
+        50,
+        36,
+        54
+      ],
+      10,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      3,
+      null,
+      106,
+      [
+        19,
+        32,
+        36,
+        63
+      ],
+      16,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        14,
+        50,
+        24,
+        54
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      3,
+      null,
+      49,
+      [
+        8,
+        50,
+        35,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      1,
+      null,
+      48,
+      [
+        8,
+        44,
+        12,
+        54
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      1,
+      null,
+      49,
+      [
+        8,
+        38,
+        34,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      1,
+      null,
+      48,
+      [
+        8,
+        32,
+        12,
+        42
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        8,
+        32,
+        33,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        14,
+        32,
+        24,
+        36
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      1,
+      null,
+      49,
+      [
+        20,
+        26,
+        32,
+        63
+      ],
+      7,
+      2,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      1,
+      null,
+      1200,
+      [
+        1,
+        1,
+        63,
+        63
+      ],
+      9,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      5,
+      null,
+      0,
+      null,
+      1,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        26,
+        8,
+        63,
+        63
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        26,
+        14,
+        30,
+        24
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      7
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        26,
+        20,
+        62,
+        63
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      7
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        32,
+        20,
+        42,
+        24
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      7
+    ],
+    [
+      1,
+      null,
+      49,
+      [
+        38,
+        14,
+        61,
+        63
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      7
+    ],
+    [
+      1,
+      null,
+      48,
+      [
+        38,
+        8,
+        42,
+        18
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      7
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        38,
+        8,
+        60,
+        63
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      7
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        44,
+        8,
+        54,
+        12
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      7
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        50,
+        8,
+        59,
+        63
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        50,
+        14,
+        54,
+        24
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      7
+    ],
+    [
+      2,
+      null,
+      50,
+      [
+        50,
+        20,
+        58,
+        63
+      ],
+      27,
+      3,
+      "P05",
+      "sic_verify_remote_replay",
+      "Reach the linked contact and check whether it sends a pulse between the frames",
+      7
+    ],
+    [
+      5,
+      null,
+      72,
+      [
+        1,
+        1,
+        54,
+        30
+      ],
+      49,
+      3,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the timed pulse for the next crossing",
+      7
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        26,
+        8,
+        57,
+        63
+      ],
+      9,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        26,
+        14,
+        30,
+        24
+      ],
+      9,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        26,
+        20,
+        56,
+        63
+      ],
+      9,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      2,
+      null,
+      129,
+      [
+        8,
+        20,
+        42,
+        31
+      ],
+      15,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      5,
+      null,
+      153,
+      [
+        5,
+        1,
+        55,
+        63
+      ],
+      23,
+      3,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the measured route that opened the passage",
+      8
+    ],
+    [
+      3,
+      null,
+      72,
+      [
+        20,
+        8,
+        30,
+        18
+      ],
+      10,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      9
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        14,
+        8,
+        54,
+        63
+      ],
+      10,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      9
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        8,
+        8,
+        36,
+        24
+      ],
+      10,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      9
+    ],
+    [
+      2,
+      null,
+      178,
+      [
+        8,
+        8,
+        53,
+        63
+      ],
+      16,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      9
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        8,
+        14,
+        42,
+        24
+      ],
+      9,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      10
+    ],
+    [
+      2,
+      null,
+      97,
+      [
+        8,
+        8,
+        52,
+        63
+      ],
+      9,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      11
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        8,
+        8,
+        48,
+        36
+      ],
+      9,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      2,
+      null,
+      97,
+      [
+        8,
+        8,
+        54,
+        63
+      ],
+      9,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      4,
+      null,
+      96,
+      [
+        8,
+        8,
+        54,
+        42
+      ],
+      9,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        14,
+        14,
+        54,
+        63
+      ],
+      9,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        20,
+        20,
+        54,
+        54
+      ],
+      29,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Step into the linked frame on the tick of the recorded activation",
+      12
+    ],
+    [
+      3,
+      null,
+      49,
+      [
+        20,
+        50,
+        49,
+        63
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        14,
+        50,
+        24,
+        54
+      ],
+      7,
+      3,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      11
+    ],
+    [
+      3,
+      null,
+      2070,
+      [
+        1,
+        0,
+        63,
+        63
+      ],
+      9,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      11
+    ],
+    [
+      5,
+      null,
+      0,
+      null,
+      1,
+      4,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      1,
+      null,
+      109,
+      [
+        2,
+        7,
+        24,
+        18
+      ],
+      13,
+      4,
+      "P05",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to an obstruction and measure the shift",
+      8
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        2,
+        8,
+        6,
+        18
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to an obstruction and measure the shift",
+      7
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        2,
+        14,
+        62,
+        63
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to an obstruction and measure the shift",
+      6
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        2,
+        20,
+        12,
+        24
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to an obstruction and measure the shift",
+      7
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        8,
+        20,
+        61,
+        63
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to an obstruction and measure the shift",
+      6
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        14,
+        20,
+        24,
+        24
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to an obstruction and measure the shift",
+      6
+    ],
+    [
+      2,
+      null,
+      110,
+      [
+        20,
+        20,
+        60,
+        63
+      ],
+      13,
+      4,
+      "P05",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to an obstruction and measure the shift",
+      7
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        20,
+        26,
+        24,
+        36
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      2,
+      null,
+      106,
+      [
+        19,
+        32,
+        59,
+        63
+      ],
+      13,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      5,
+      null,
+      248,
+      [
+        1,
+        1,
+        42,
+        60
+      ],
+      51,
+      4,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the shifts and the contact held at the end",
+      8
+    ],
+    [
+      2,
+      null,
+      134,
+      [
+        2,
+        7,
+        58,
+        63
+      ],
+      15,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        2,
+        8,
+        12,
+        24
+      ],
+      9,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        2,
+        14,
+        57,
+        63
+      ],
+      9,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      4,
+      null,
+      96,
+      [
+        2,
+        20,
+        24,
+        24
+      ],
+      9,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      1,
+      null,
+      97,
+      [
+        8,
+        14,
+        56,
+        63
+      ],
+      9,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      1,
+      null,
+      96,
+      [
+        14,
+        8,
+        24,
+        24
+      ],
+      9,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      4,
+      null,
+      158,
+      [
+        20,
+        8,
+        55,
+        63
+      ],
+      15,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        20,
+        8,
+        36,
+        36
+      ],
+      9,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      12
+    ],
+    [
+      4,
+      null,
+      154,
+      [
+        19,
+        8,
+        54,
+        63
+      ],
+      15,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      12
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        38,
+        8,
+        42,
+        18
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      12
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        38,
+        14,
+        53,
+        63
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        38,
+        20,
+        42,
+        30
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      4,
+      null,
+      49,
+      [
+        38,
+        26,
+        52,
+        63
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      12
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        44,
+        26,
+        54,
+        30
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      12
+    ],
+    [
+      4,
+      null,
+      50,
+      [
+        50,
+        26,
+        60,
+        63
+      ],
+      27,
+      4,
+      "P05",
+      "sic_verify_remote_replay",
+      "Reach the linked contact and check whether it sends a pulse between the frames",
+      12
+    ],
+    [
+      5,
+      null,
+      273,
+      [
+        2,
+        1,
+        60,
+        60
+      ],
+      73,
+      4,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the timed pulse for the next crossing",
+      12
+    ],
+    [
+      2,
+      null,
+      134,
+      [
+        2,
+        7,
+        50,
+        63
+      ],
+      16,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        2,
+        8,
+        12,
+        24
+      ],
+      10,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        2,
+        14,
+        49,
+        63
+      ],
+      10,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      4,
+      null,
+      96,
+      [
+        2,
+        20,
+        24,
+        24
+      ],
+      10,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      1,
+      null,
+      97,
+      [
+        8,
+        14,
+        48,
+        63
+      ],
+      10,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      1,
+      null,
+      96,
+      [
+        14,
+        8,
+        24,
+        24
+      ],
+      10,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      12
+    ],
+    [
+      4,
+      null,
+      158,
+      [
+        20,
+        8,
+        47,
+        63
+      ],
+      16,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        20,
+        8,
+        36,
+        36
+      ],
+      10,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      4,
+      null,
+      154,
+      [
+        19,
+        8,
+        46,
+        63
+      ],
+      16,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        38,
+        8,
+        42,
+        18
+      ],
+      10,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        38,
+        14,
+        45,
+        63
+      ],
+      10,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        38,
+        20,
+        42,
+        30
+      ],
+      10,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      13
+    ],
+    [
+      2,
+      null,
+      73,
+      [
+        38,
+        26,
+        48,
+        63
+      ],
+      10,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        38,
+        26,
+        54,
+        42
+      ],
+      10,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      4,
+      null,
+      98,
+      [
+        38,
+        26,
+        60,
+        63
+      ],
+      30,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Step into the linked frame on the tick of the recorded activation",
+      14
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        38,
+        50,
+        48,
+        54
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      15
+    ],
+    [
+      2,
+      null,
+      49,
+      [
+        38,
+        50,
+        42,
+        63
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        32,
+        56,
+        42,
+        60
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      3,
+      null,
+      49,
+      [
+        26,
+        56,
+        41,
+        63
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        20,
+        56,
+        30,
+        60
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      3,
+      null,
+      49,
+      [
+        14,
+        56,
+        40,
+        63
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        8,
+        56,
+        18,
+        60
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      1,
+      null,
+      49,
+      [
+        8,
+        50,
+        39,
+        63
+      ],
+      7,
+      4,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      1,
+      null,
+      1762,
+      [
+        1,
+        1,
+        62,
+        63
+      ],
+      9,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the receiver while the recorded contacts keep the passages open",
+      14
+    ],
+    [
+      5,
+      null,
+      0,
+      null,
+      1,
+      5,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        50,
+        14,
+        60,
+        36
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        44,
+        8,
+        60,
+        36
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      1,
+      null,
+      154,
+      [
+        43,
+        8,
+        62,
+        63
+      ],
+      13,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      5,
+      null,
+      176,
+      [
+        1,
+        1,
+        60,
+        36
+      ],
+      19,
+      5,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the measured route that opened the passage",
+      8
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        50,
+        14,
+        61,
+        63
+      ],
+      9,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        44,
+        8,
+        60,
+        36
+      ],
+      9,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      1,
+      null,
+      154,
+      [
+        43,
+        8,
+        60,
+        63
+      ],
+      15,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        38,
+        8,
+        54,
+        30
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      3,
+      null,
+      154,
+      [
+        31,
+        8,
+        59,
+        63
+      ],
+      13,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      5,
+      null,
+      257,
+      [
+        5,
+        1,
+        60,
+        36
+      ],
+      27,
+      5,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the measured route that opened the passage",
+      9
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        50,
+        14,
+        60,
+        63
+      ],
+      10,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        44,
+        8,
+        60,
+        36
+      ],
+      10,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      10
+    ],
+    [
+      2,
+      null,
+      178,
+      [
+        43,
+        8,
+        60,
+        63
+      ],
+      16,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      120,
+      [
+        38,
+        8,
+        54,
+        42
+      ],
+      10,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      202,
+      [
+        31,
+        8,
+        56,
+        63
+      ],
+      16,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      10
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        26,
+        8,
+        42,
+        42
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        20,
+        8,
+        55,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      1,
+      null,
+      157,
+      [
+        19,
+        8,
+        30,
+        42
+      ],
+      13,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      1,
+      null,
+      98,
+      [
+        14,
+        8,
+        54,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        8,
+        8,
+        24,
+        30
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      3,
+      null,
+      158,
+      [
+        1,
+        8,
+        53,
+        63
+      ],
+      13,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        2,
+        8,
+        12,
+        30
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      2,
+      null,
+      97,
+      [
+        2,
+        8,
+        52,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      2,
+      null,
+      157,
+      [
+        2,
+        8,
+        25,
+        42
+      ],
+      13,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      2,
+      null,
+      98,
+      [
+        2,
+        8,
+        51,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        2,
+        8,
+        36,
+        54
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      2,
+      null,
+      97,
+      [
+        2,
+        8,
+        50,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      4,
+      null,
+      96,
+      [
+        2,
+        8,
+        48,
+        60
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        8,
+        8,
+        54,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      1,
+      null,
+      157,
+      [
+        14,
+        8,
+        60,
+        60
+      ],
+      13,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      2,
+      null,
+      98,
+      [
+        14,
+        8,
+        60,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        8,
+        14,
+        60,
+        60
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        2,
+        14,
+        60,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      10
+    ],
+    [
+      1,
+      null,
+      96,
+      [
+        2,
+        8,
+        60,
+        60
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      10
+    ],
+    [
+      1,
+      null,
+      97,
+      [
+        2,
+        8,
+        60,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      10
+    ],
+    [
+      1,
+      null,
+      96,
+      [
+        2,
+        8,
+        54,
+        48
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      1,
+      null,
+      97,
+      [
+        2,
+        8,
+        48,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      1,
+      null,
+      96,
+      [
+        2,
+        8,
+        42,
+        36
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        2,
+        8,
+        44,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      4,
+      null,
+      157,
+      [
+        8,
+        8,
+        30,
+        30
+      ],
+      13,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      4,
+      null,
+      98,
+      [
+        14,
+        8,
+        43,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        8,
+        8,
+        24,
+        36
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      2,
+      null,
+      158,
+      [
+        1,
+        8,
+        42,
+        63
+      ],
+      13,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        2,
+        8,
+        30,
+        42
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        8,
+        8,
+        41,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      2,
+      null,
+      157,
+      [
+        14,
+        8,
+        36,
+        48
+      ],
+      13,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      2,
+      null,
+      98,
+      [
+        20,
+        8,
+        40,
+        63
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      4,
+      null,
+      96,
+      [
+        26,
+        8,
+        42,
+        54
+      ],
+      7,
+      5,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      4,
+      null,
+      1985,
+      [
+        1,
+        1,
+        62,
+        63
+      ],
+      9,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      5,
+      null,
+      0,
+      null,
+      1,
+      6,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        14,
+        26,
+        30,
+        60
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to an obstruction and measure the shift",
+      9
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        8,
+        32,
+        30,
+        60
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to an obstruction and measure the shift",
+      8
+    ],
+    [
+      3,
+      null,
+      158,
+      [
+        2,
+        37,
+        62,
+        63
+      ],
+      13,
+      6,
+      "P05",
+      "sic_verify_remote_replay",
+      "Reach the contact linked to an obstruction and measure the shift",
+      8
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        2,
+        38,
+        30,
+        60
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Leave the shifted obstruction behind and reach a contact to hold",
+      7
+    ],
+    [
+      1,
+      null,
+      97,
+      [
+        2,
+        32,
+        61,
+        63
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Leave the shifted obstruction behind and reach a contact to hold",
+      7
+    ],
+    [
+      1,
+      null,
+      96,
+      [
+        2,
+        26,
+        30,
+        48
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Leave the shifted obstruction behind and reach a contact to hold",
+      6
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        2,
+        26,
+        60,
+        63
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Leave the shifted obstruction behind and reach a contact to hold",
+      6
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        2,
+        14,
+        24,
+        36
+      ],
+      27,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Enter the linked frame while the other piece is expected to activate it",
+      6
+    ],
+    [
+      1,
+      null,
+      98,
+      [
+        2,
+        8,
+        59,
+        63
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Leave the shifted obstruction behind and reach a contact to hold",
+      7
+    ],
+    [
+      1,
+      null,
+      153,
+      [
+        2,
+        1,
+        36,
+        42
+      ],
+      13,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Leave the shifted obstruction behind and reach a contact to hold",
+      7
+    ],
+    [
+      5,
+      null,
+      213,
+      [
+        1,
+        1,
+        58,
+        63
+      ],
+      52,
+      6,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the shift along the route and the contact held at the end",
+      8
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        14,
+        26,
+        30,
+        60
+      ],
+      9,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      2,
+      null,
+      97,
+      [
+        8,
+        32,
+        57,
+        63
+      ],
+      9,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      4,
+      null,
+      181,
+      [
+        2,
+        37,
+        36,
+        60
+      ],
+      15,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      4,
+      null,
+      146,
+      [
+        2,
+        38,
+        56,
+        63
+      ],
+      9,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      1,
+      null,
+      144,
+      [
+        2,
+        32,
+        42,
+        54
+      ],
+      9,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      8
+    ],
+    [
+      1,
+      null,
+      145,
+      [
+        2,
+        26,
+        55,
+        63
+      ],
+      9,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      9
+    ],
+    [
+      1,
+      null,
+      144,
+      [
+        2,
+        20,
+        42,
+        42
+      ],
+      9,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      1,
+      null,
+      146,
+      [
+        2,
+        14,
+        54,
+        63
+      ],
+      29,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      3,
+      null,
+      145,
+      [
+        2,
+        8,
+        42,
+        36
+      ],
+      9,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      1,
+      null,
+      202,
+      [
+        2,
+        1,
+        53,
+        63
+      ],
+      15,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      1,
+      null,
+      96,
+      [
+        2,
+        2,
+        36,
+        48
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      4,
+      null,
+      97,
+      [
+        2,
+        2,
+        52,
+        63
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      11
+    ],
+    [
+      4,
+      null,
+      96,
+      [
+        2,
+        2,
+        48,
+        60
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Reach another contact while checking the replayed paths",
+      10
+    ],
+    [
+      4,
+      null,
+      98,
+      [
+        2,
+        2,
+        54,
+        63
+      ],
+      27,
+      6,
+      "P05",
+      "sic_verify_remote_replay",
+      "Reach the linked contact and check whether it sends a pulse between the frames",
+      10
+    ],
+    [
+      5,
+      null,
+      261,
+      [
+        2,
+        1,
+        54,
+        60
+      ],
+      66,
+      6,
+      "P02",
+      "sic_verify_remote_replay",
+      "Record the timed pulse for the next crossing",
+      10
+    ],
+    [
+      2,
+      null,
+      97,
+      [
+        14,
+        26,
+        50,
+        63
+      ],
+      10,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      2,
+      null,
+      96,
+      [
+        8,
+        32,
+        30,
+        60
+      ],
+      10,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      10
+    ],
+    [
+      4,
+      null,
+      182,
+      [
+        2,
+        37,
+        49,
+        63
+      ],
+      16,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      4,
+      null,
+      145,
+      [
+        2,
+        38,
+        42,
+        60
+      ],
+      10,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      1,
+      null,
+      145,
+      [
+        2,
+        32,
+        48,
+        63
+      ],
+      10,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      1,
+      null,
+      144,
+      [
+        2,
+        26,
+        42,
+        48
+      ],
+      10,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      11
+    ],
+    [
+      1,
+      null,
+      145,
+      [
+        2,
+        20,
+        47,
+        63
+      ],
+      10,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      1,
+      null,
+      145,
+      [
+        2,
+        14,
+        42,
+        36
+      ],
+      30,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      4,
+      null,
+      170,
+      [
+        2,
+        8,
+        48,
+        63
+      ],
+      10,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      13
+    ],
+    [
+      4,
+      null,
+      249,
+      [
+        2,
+        1,
+        54,
+        42
+      ],
+      16,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      13
+    ],
+    [
+      2,
+      null,
+      145,
+      [
+        2,
+        2,
+        54,
+        63
+      ],
+      10,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      13
+    ],
+    [
+      2,
+      null,
+      144,
+      [
+        2,
+        2,
+        54,
+        54
+      ],
+      10,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      2,
+      null,
+      145,
+      [
+        2,
+        2,
+        54,
+        63
+      ],
+      10,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      2,
+      null,
+      145,
+      [
+        2,
+        2,
+        54,
+        60
+      ],
+      30,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Step into the linked frame on the tick of the recorded activation",
+      12
+    ],
+    [
+      3,
+      null,
+      97,
+      [
+        8,
+        50,
+        54,
+        63
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      13
+    ],
+    [
+      3,
+      null,
+      96,
+      [
+        14,
+        50,
+        48,
+        60
+      ],
+      7,
+      6,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      12
+    ],
+    [
+      3,
+      null,
+      98,
+      [
+        14,
+        50,
+        42,
+        63
+      ],
+      8,
+      7,
+      "P07",
+      "sic_verify_remote_replay",
+      "Cross while the other piece is expected to hold the passage open",
+      13
+    ]
+  ],
+  "decisions": {
+    "P05": 13,
+    "P07": 270,
+    "witnessedPreview": 6,
+    "P02": 12
+  },
+  "usage": {
+    "sic_verify_remote_replay": 295,
+    "sic_test_prepared_effects": 6
+  },
+  "actions": 301,
+  "levels": 7,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 301,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 9534,
+      "budget": {
+        "actions": 33,
+        "activeTimeMs": 28000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 27,
+      "ms": 10335,
+      "gameMs": 385,
+      "costs": {
+        "init": {
+          "ms": 694,
+          "count": 1
+        },
+        "advance": {
+          "ms": 3872,
+          "count": 27
+        },
+        "resume": {
+          "ms": 4784,
+          "count": 23
+        }
+      },
+      "graph": "6adcf91d579bb2fc47454dd0df6bcd0fe40fe4e7f5f6e949018a61050d77b4ee",
+      "deltas": 5791,
+      "acquiredRecords": 27,
+      "nodes": 685,
+      "traceEvents": 128,
+      "prefixHash": "39d192be6d253d0c6bf1dc86b618dcd286f068fed5f926d6f6e45a3b9ef2d05b",
+      "scoredMs": 10211,
+      "settlementMs": 123
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 12949,
+      "budget": {
+        "actions": 38,
+        "activeTimeMs": 36000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 32,
+      "ms": 14088,
+      "gameMs": 510,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 5787,
+          "count": 32
+        },
+        "resume": {
+          "ms": 6964,
+          "count": 32
+        }
+      },
+      "graph": "c0d6a44cc74854cf455970eb2fc55b8d249b3ea8de2468a0de36f2cbbd910556",
+      "deltas": 13007,
+      "acquiredRecords": 59,
+      "nodes": 1086,
+      "traceEvents": 128,
+      "prefixHash": "8afc6730d4fccdce365a3570d12368ff1a522386cafc3744a9ba0b6b752edc7f",
+      "scoredMs": 13725,
+      "settlementMs": 364
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 29944,
+      "budget": {
+        "actions": 77,
+        "activeTimeMs": 83000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 65,
+      "ms": 32310,
+      "gameMs": 1098,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 13729,
+          "count": 65
+        },
+        "resume": {
+          "ms": 15712,
+          "count": 65
+        }
+      },
+      "graph": "e54a61623882e38ffa9a9d54517a9795e972e3a786d40317874b390c9768d90f",
+      "deltas": 27714,
+      "acquiredRecords": 124,
+      "nodes": 1949,
+      "traceEvents": 128,
+      "prefixHash": "ba9832a00b6176e340dca60fc4721c8915d750445abea8194030b5cf64e211b6",
+      "scoredMs": 32102,
+      "settlementMs": 209
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 14556,
+      "budget": {
+        "actions": 38,
+        "activeTimeMs": 41000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 32,
+      "ms": 15697,
+      "gameMs": 512,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 6595,
+          "count": 32
+        },
+        "resume": {
+          "ms": 7745,
+          "count": 32
+        }
+      },
+      "graph": "62afc787ae4d05860b99ba62495f291bc7ba5728b85205373b656ed08167ac9f",
+      "deltas": 34929,
+      "acquiredRecords": 156,
+      "nodes": 2349,
+      "traceEvents": 128,
+      "prefixHash": "7110f6c63a6fbd56307976047fcb408a3c44aca76f25e42902524dde9fba6884",
+      "scoredMs": 15540,
+      "settlementMs": 157
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 26827,
+      "budget": {
+        "actions": 60,
+        "activeTimeMs": 73000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 51,
+      "ms": 28942,
+      "gameMs": 919,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 12497,
+          "count": 51
+        },
+        "resume": {
+          "ms": 13971,
+          "count": 51
+        }
+      },
+      "graph": "9e294905ac62e1476f30415a19c2bb611dc4d5e7cdb1e03c0af8af0255c84d0e",
+      "deltas": 46584,
+      "acquiredRecords": 207,
+      "nodes": 3142,
+      "traceEvents": 128,
+      "prefixHash": "be976a649bea94a406bca2742e4e3fac5967f8b0a2cd9612de8dcf6c851dc95e",
+      "scoredMs": 28693,
+      "settlementMs": 249
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 27735,
+      "budget": {
+        "actions": 59,
+        "activeTimeMs": 47000,
+        "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 6, synchroniser les enregistrements avec un porteur autonome",
+        "timeBasis": "measured"
+      },
+      "actions": 50,
+      "ms": 29488,
+      "gameMs": 756,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 13423,
+          "count": 50
+        },
+        "resume": {
+          "ms": 14016,
+          "count": 50
+        }
+      },
+      "graph": "e7b1050b0762a5ed49ef1f77aee84e52aaa5345aa178d29a1694e239f67b7c09",
+      "deltas": 57920,
+      "acquiredRecords": 257,
+      "nodes": 3829,
+      "traceEvents": 128,
+      "prefixHash": "641c615c440e021854be0ea448c3f5d15362b590189c7870a280c8fb10d5b8b7",
+      "scoredMs": 29242,
+      "settlementMs": 246
+    },
+    {
+      "level": 7,
+      "won": true,
+      "activeMs": 24451,
+      "budget": {
+        "actions": 52,
+        "activeTimeMs": 46000,
+        "source": "docs/architecture/sic-v8-validation.md :: G50T niveau 7, synchroniser deux transferts distincts",
+        "timeBasis": "measured"
+      },
+      "actions": 44,
+      "ms": 26307,
+      "gameMs": 919,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 11344,
+          "count": 44
+        },
+        "resume": {
+          "ms": 12671,
+          "count": 44
+        }
+      },
+      "graph": "b66d653811dba6496af6cf859e35e5353a9b71c4a4905fccff553d44b5471389",
+      "deltas": 67915,
+      "acquiredRecords": 301,
+      "nodes": 4453,
+      "traceEvents": 128,
+      "prefixHash": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "scoredMs": 26067,
+      "settlementMs": 240
+    }
+  ],
+  "trace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

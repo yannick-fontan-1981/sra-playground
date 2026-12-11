@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "EVAS",
+  "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+  "reviewSha256": "a9858f35ac0a2ae28de53ff942e180814eaae151adfa9605a83aded1d3549c2f",
+  "proofSha256": "ce3c76c161cbc4a81fa19d895bb131d2eb885197a5504f8d612c9cd4de629d65",
+  "counts": {
+    "reason": {
+      "approved": 16,
+      "rejected": 70,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 19,
+      "rejected": 67,
+      "pending": 0
+    },
+    "result": {
+      "approved": 0,
+      "rejected": 86,
+      "pending": 0
+    }
+  },
+  "fields": 258,
+  "nativeReplay": false
+}

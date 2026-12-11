@@ -1,0 +1,152 @@
+{
+  "KLOT": {
+    "reason": [
+      [
+        "51,66",
+        "The next piece needs the occupied cell. Separate selection from movement and count only moves toward the opening."
+      ]
+    ]
+  },
+  "REGN": {
+    "reason": [
+      [
+        "26,29,34,37",
+        "The earlier offset is independent of the projected centre. An outline left behind and a changed marker cannot prove arrival after tracking stops."
+      ]
+    ],
+    "result": [
+      [
+        "50,55",
+        "The earlier offset is independent of the projected centre. An outline left behind and a changed marker cannot prove arrival after tracking stops."
+      ]
+    ]
+  },
+  "DC22": {
+    "result": [
+      [
+        "388,389,390",
+        "Compare the measured horizontal offset to the edge of the openings. A displacement alone does not demonstrate control."
+      ]
+    ]
+  },
+  "ETAG": {
+    "reason": [
+      [
+        "129,197,198,199,200,203,204,205,206,207",
+        "The known support and the only reachable untested opening explain the preference. The entry cell distinguishes the approach from the test."
+      ]
+    ]
+  },
+  "EVAS": {
+    "reason": [
+      [
+        "9,10,11,12,13,14,15,16,17,22,23,26,27,28,29,30,31,32,33,38,39,40,41,42,45,46,47,48,49,50,52,53,54,55,56,57,58,59,65,66,67,70,71,72,75,76,77,78,79,80,81,82",
+        "Keep the length of the time series, the wait site and its purpose. A break invalidates continuation of the count, while prior exposure observations can still inform the next stop."
+      ]
+    ],
+    "result": [
+      [
+        "9,10,11,12,13,14,15,16,22,26,27,28,29,30,31,32,38,39,40,41,45,46,47,48,49,52,53,54,55,56,57,58,65,66,70,71,72,75,76,77,78,79,80,81",
+        "Keep the length of the time series, the wait site and its purpose. A break invalidates continuation of the count, while prior exposure observations can still inform the next stop."
+      ]
+    ]
+  },
+  "FITE": {
+    "expectation": [
+      [
+        "14,15,16,17,18",
+        "Locate the aligned gaps along both axes so a transit can be distinguished from a stop."
+      ]
+    ]
+  },
+  "FUIT": {
+    "reason": [
+      [
+        "2,15,22,29,38,41",
+        "Separate the correct prediction for the moving piece from the missed target prediction. State the revised response and the conditional contact on the projected route."
+      ]
+    ]
+  },
+  "G50T": {
+    "expectation": [
+      [
+        "138,213",
+        "The recording and the controlled piece are forecast at the same point. One outline would not distinguish them. Keep the contact position and remaining cost."
+      ]
+    ]
+  },
+  "GIGO": {
+    "reason": [
+      [
+        "27,28,38,39,46,52,54,55",
+        "Track the entire moving group. Distinguish this step from the final alignment and test clearance across the whole overlap."
+      ]
+    ],
+    "result": [
+      [
+        "52",
+        "Track the entire moving group. Distinguish this step from the final alignment and test clearance across the whole overlap."
+      ]
+    ]
+  },
+  "HOLE": {
+    "reason": [
+      [
+        "31",
+        "The click addresses a pixel above the centre between rows. The matching outline verifies this arrival. A simultaneous colour change is evidence for this return only."
+      ]
+    ],
+    "result": [
+      [
+        "31,78",
+        "The click addresses a pixel above the centre between rows. The matching outline verifies this arrival. A simultaneous colour change is evidence for this return only."
+      ]
+    ]
+  },
+  "ISOS": {
+    "reason": [
+      [
+        "6,10,21,29",
+        "The last extension rose. The next part of the reference justifies trying a different face without assuming the effect."
+      ]
+    ]
+  },
+  "KEYD": {
+    "reason": [
+      [
+        "43,57,60,62,73,88,99,105,114,117,118",
+        "Distinguish the slot transfer from later use. The unspent reserve, next milestone and projected slot contents make the next test explicit."
+      ]
+    ],
+    "expectation": [
+      [
+        "43,57,62,73,88,99,114",
+        "Distinguish the slot transfer from later use. The unspent reserve, next milestone and projected slot contents make the next test explicit."
+      ]
+    ]
+  },
+  "SS03": {
+    "expectation": [
+      [
+        "170",
+        "The approach must end at the press position while the occupied control remains covered."
+      ]
+    ]
+  },
+  "SS04": {
+    "reason": [
+      [
+        "106,107,109,125,127,129",
+        "The earlier outline covered the marker off centre. Test coverage again without requiring the centres to coincide."
+      ]
+    ]
+  },
+  "THER": {
+    "result": [
+      [
+        "12,13,15,16,18,19,21,22,24",
+        "Compare the count for each change of colour inside the target with the previous trial, and report changes elsewhere separately."
+      ]
+    ]
+  }
+}

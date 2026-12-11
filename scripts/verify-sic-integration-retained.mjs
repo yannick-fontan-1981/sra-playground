@@ -148,26 +148,26 @@ const originals = {
   recovery: '8371e5d31c16cf5d9fc65895a3c871009833835b76e16410a382be40fdc9829b',
 };
 const replacements = {
+  'src/sic/choice-input-rationale.ts': ['fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca',
+    'b6494dfe32da095dd6c48ade11e10b46cd83602713b47beb24d770b95aad4450'],
+  'src/sic/choice-prepared-rationale.ts': ['c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890',
+    '78c0d16b1d07d6a33871b44fccdc55203878be7e2837784d45e99c354085c284'],
   'src/sic/choice-rationale.ts': ['a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db',
     'b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293'],
-  'src/sic/resolution-summary.ts': ['0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda',
-    '9d5bcf60551a9ffa5635d530dd56b34273201c6e1e8249694ae961f2c8369269'],
-  'src/sic/prepared-return.ts': ['f5b53901b070ab9a1b0afeccd0647e4beafb5ab44b207b2365621e4bc260dda1',
-    'aea7094d65a4161db61135b57bc12aa3bf5e30dbc433d3ad5160f6c1c07e7866'],
-  'src/sic/choice-input-rationale.ts': ['fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca',
-    'cf670c5be2588a3cb0752d6b2be1bde1fd2fce663b8381175151d357bef2f9e7'],
-  'src/sic/public-input-exploration.ts': ['768357ef18c9fbb0822242d87cebca1eaddaffda3211ff6f3b196cf0763c48e6',
-    '202e85aa095ba15024ec94d9bf4f70c21a2ef0fa5dc34a0a0eee7db7967ae1bb'],
   'src/sic/input-return.ts': ['1068c2a6b93d5a49ae782ebef78d62dc005ab2ccdba3d0543779d35a500442aa',
     '47b64eb47f70c2ead71b43c57302329138cdff5dedd99efb009ea957f0f07efe'],
+  'src/sic/prepared-return.ts': ['f5b53901b070ab9a1b0afeccd0647e4beafb5ab44b207b2365621e4bc260dda1',
+    'aea7094d65a4161db61135b57bc12aa3bf5e30dbc433d3ad5160f6c1c07e7866'],
+  'src/sic/public-input-exploration.ts': ['768357ef18c9fbb0822242d87cebca1eaddaffda3211ff6f3b196cf0763c48e6',
+    '202e85aa095ba15024ec94d9bf4f70c21a2ef0fa5dc34a0a0eee7db7967ae1bb'],
+  'src/sic/reasoning-english.ts': ['d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7',
+    '5136b5f24f56d0fcd083c9ee87b75c49f7777c836da610c572ee1848e5600c62'],
+  'src/sic/resolution-reasoning.ts': ['759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f',
+    'dcd1a6894d12972c22b52f1df8d402a94944ba405fc93abecd64a7b3d4ffcf1c'],
+  'src/sic/resolution-summary.ts': ['0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda',
+    'eac55b3ab3347d24d3277bf6cd31998fb4960ab6488ebe722ff4cac0f083ee49'],
   'src/sic/test-prepared-effects.ts': ['47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d',
     '56e25cb1208cc2f146351117ebcbaed804a912b79567271f04abd11dcff901f2'],
-  'src/sic/choice-prepared-rationale.ts': ['c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890',
-    '2f6865cedfd1f5c2fbe656b46bd87bbb344d539cb050594b4356c72939124c77'],
-  'src/sic/reasoning-english.ts': ['d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7',
-    '4d221b39a8ef123d0fcce3113e8990287c5c5dbe73b7ef3369c73b4b93767a41'],
-  'src/sic/resolution-reasoning.ts': ['759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f',
-    'aab6563ab7634799735bfabb23debb94a41e9cc1a7124a1c2a81a342b6dc1a60'],
 };
 const refresh = process.argv.includes('--refresh'), updates = new Map();
 for (const [key, original] of Object.entries(originals)) {
@@ -179,8 +179,8 @@ for (const [key, original] of Object.entries(originals)) {
     const [from, to] = pair;
     assert.equal(actual, to, source.path);
     assert.equal(source.sha256, refresh ? from : to, name);
-    previous = previous.replace(to, from);
-    current = current.replace(from, to);
+    previous = previous.replace(source.sha256, from);
+    current = current.replace(source.sha256, to);
   }
   assert.equal(digest(previous), original, name + ' historical catalogue');
   updates.set(name, current);

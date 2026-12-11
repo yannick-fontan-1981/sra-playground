@@ -1,3 +1,4 @@
+import { captureReading, type DecisionReading } from './decision-reading.ts';
 import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicObservedControlRecovery, sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
@@ -27,6 +28,7 @@ export interface ResolutionRecoveryEvent {
 }
 
 export interface ResolutionStep {
+  readonly reading?: DecisionReading;
   readonly choice?: ResolutionEvidence['choice'];
   readonly reasoning?: ResolutionReasoning;
   readonly boardFinding?: Clause;
@@ -121,6 +123,7 @@ type Landmark = { readonly priority: number; readonly step: ResolutionStep; read
 type Recovery = { readonly text: string; readonly clause: Clause; readonly events: NonNullable<ResolutionStep['recoveryEvents']> };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
   stopEvidenceAction?: number; stopCode?: string;
+  lastReceipt?: { readonly returnedRef: string; readonly decisionRef: string };
   entryBoard?: NativeRows; entryAction?: number; lastDecisionBoard?: NativeRows; lastDecisionAction?: number;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, Recovery>;
   readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof']; supportingObservationRef?: string }>; };
@@ -396,7 +399,8 @@ export function recropDifference(receipt: DirectionalReturn, reasoning: Resoluti
 }
 
 function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
-  before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]) {
+  before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[],
+  previous?: { readonly board: NativeRows; readonly returnedRef: string; readonly decisionRef: string }) {
   const { nativeCheck: check, explorationTrial: trial, decision } = receipt;
   const transfer = plan?.orderedTransfer;
   const result = check?.reason, lastStep = trial && receipt.explorationStep === trial.steps.length - 1;
@@ -407,7 +411,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const checkResult = recordedExplorationOutcome(result);
   const contradicted = check?.experimentVerdict === 'refuted' || check?.matched === false && check.experimentVerdict !== 'undecided';
   const evidence = plan?.resolutionEvidence;
-  const reasoning = projectResolutionReasoning(receipt, plan, won, before && after ? { before, after, frames } : undefined);
+  const reasoning = projectResolutionReasoning(receipt, plan, won, before && after ? { before, after, frames, previous } : undefined);
   const boardFinding = observedBoardClause(receipt, won);
   const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
     : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
@@ -603,7 +607,7 @@ export class ResolutionHistory {
   private readonly returnedObservations = new Map<string, { readonly level: number; readonly action: number }>();
   private readonly decisionObservations = new Map<string, { readonly level: number; readonly beforeAction: number }>();
 
-  observe(action: PublicAction): void {
+  observe(action: PublicAction, before?: NativeRows): void {
     if (action.sessionId !== this.session) {
       this.session = action.sessionId;
       this.lastAction = 0;
@@ -615,6 +619,12 @@ export class ResolutionHistory {
     this.lastAction = action.sequence;
     const level: MutableLevel = this.levels.get(action.level) ?? { actions: 0, decisions: 0, reasons: 0, checks: 0, contradictions: 0,
       actionsByNumber: new Map(), recoveries: new Map(), recordedEffects: new Map() };
+    // Reset can arrive before the deferred projection of the first return.
+    // Keep one independent reference per level, before any recovery is possible.
+    if (level.actions === 0 && before?.length) {
+      level.entryBoard = structuredClone(before);
+      level.entryAction = action.sequence;
+    }
     level.actions++;
     level.stop = undefined;
     level.stopCode = undefined;
@@ -663,6 +673,8 @@ export class ResolutionHistory {
     const level = this.levels.get(receipt.fromLevel);
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
+    const previous = level.lastDecisionBoard && level.lastReceipt && level.lastDecisionAction === receipt.sequence - 1
+      && !level.recoveries.has(receipt.sequence - 1) ? { board: level.lastDecisionBoard, ...level.lastReceipt } : undefined;
     if (before?.length) {
       if (!level.entryBoard) { level.entryBoard = structuredClone(before); level.entryAction = receipt.sequence; }
       level.lastDecisionBoard = structuredClone(before); level.lastDecisionAction = receipt.sequence;
@@ -671,9 +683,11 @@ export class ResolutionHistory {
     if (observationRef?.startsWith(`${receipt.sessionId}:epoch:`)) {
       this.returnedObservations.set(observationRef, { level: receipt.fromLevel, action: receipt.sequence });
     }
-    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence, before, after, frames);
+    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence, before, after, frames, previous);
     const evidence = plan?.resolutionEvidence;
     const choiceRef = evidence?.choice?.capturedAt.observationRef;
+    level.lastReceipt = choiceRef && observationRef && before?.length
+      ? { decisionRef: choiceRef, returnedRef: observationRef } : undefined;
     if (choiceRef) this.decisionObservations.set(choiceRef, { level: receipt.fromLevel, beforeAction: receipt.sequence });
     const focus = evidence?.boardFocus;
     const decisionFocus = focus?.length ? focus : evidence?.choice && before?.length && before[0]?.length
@@ -702,7 +716,8 @@ export class ResolutionHistory {
     const unchangedClick = fingerprint && family && receipt.command === 6 && receipt.clickPosition
         && receipt.publicResponse?.commandsUnchanged && !step.returnedToStart && !step.completed
       ? { family, fingerprint, position: receipt.clickPosition.join(',') } : undefined;
-    level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(decisionBoard ? { decisionBoard } : {}),
+    const reading = captureReading(step.choice, receipt, before, after, frames);
+    level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(reading && { reading }), ...(decisionBoard ? { decisionBoard } : {}),
       ...(controlSprites ? { controlSprites } : {}) },
       captured: true, measured, decided, returnIdentity, unchangedClick });
   }

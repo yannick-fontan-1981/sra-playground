@@ -1,0 +1,134 @@
+{
+  "KEYD": {
+    "reason": [
+      [
+        "54",
+        "La place unique et la prochaine prise expliquent le dépôt inconnu comme essai, avec maintien conditionnel de la disponibilité de l'objet."
+      ],
+      [
+        "58",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ],
+      [
+        "59",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ],
+      [
+        "60",
+        "La traversée projetée est reliée conditionnellement à la place requise pour l'objet dont le dépôt a été observé."
+      ],
+      [
+        "61",
+        "La place libre résulte de la traversée précédente vérifiée; l'objet déposé et le retour pour le reprendre sont nommés."
+      ],
+      [
+        "62",
+        "La reprise réemploie le dépôt antérieur et une ouverture postérieure à ce dépôt; elle ne devient pas une règle de consommation."
+      ],
+      [
+        "63",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ],
+      [
+        "64",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ],
+      [
+        "65",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ],
+      [
+        "100",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ],
+      [
+        "101",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ],
+      [
+        "102",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ],
+      [
+        "103",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ],
+      [
+        "104",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ],
+      [
+        "115",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ],
+      [
+        "116",
+        "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+      ]
+    ]
+  },
+  "EVAS": {
+    "reason": [
+      [
+        "50",
+        "La rupture du comptage ne supprime pas l’historique des sites exposés ; les deux routes unlit sont comparées à cinq et six pas avant le clic."
+      ]
+    ]
+  },
+  "FITE": {
+    "expectation": [
+      [
+        "18",
+        "Les deux axes des huit ouvertures ont déjà été montrés pour les quatre directions ; conserver ici colonnes et trois issues suffit sans répéter la liste entière."
+      ]
+    ]
+  },
+  "THER": {
+    "result": [
+      [
+        "12",
+        "La comparaison indépendante des coordonnées relatives et des transitions de couleur montre le même motif, au-delà du seul total ; sa portée causale demeure limitée."
+      ],
+      [
+        "13",
+        "La comparaison indépendante des coordonnées relatives et des transitions de couleur montre le même motif, au-delà du seul total ; sa portée causale demeure limitée."
+      ],
+      [
+        "15",
+        "La comparaison indépendante des coordonnées relatives et des transitions de couleur montre le même motif, au-delà du seul total ; sa portée causale demeure limitée."
+      ],
+      [
+        "16",
+        "La comparaison indépendante des coordonnées relatives et des transitions de couleur montre le même motif, au-delà du seul total ; sa portée causale demeure limitée."
+      ],
+      [
+        "18",
+        "La comparaison indépendante des coordonnées relatives et des transitions de couleur montre le même motif, au-delà du seul total ; sa portée causale demeure limitée."
+      ],
+      [
+        "19",
+        "La comparaison indépendante des coordonnées relatives et des transitions de couleur montre le même motif, au-delà du seul total ; sa portée causale demeure limitée."
+      ],
+      [
+        "21",
+        "La comparaison indépendante des coordonnées relatives et des transitions de couleur montre le même motif, au-delà du seul total ; sa portée causale demeure limitée."
+      ],
+      [
+        "22",
+        "La comparaison indépendante des coordonnées relatives et des transitions de couleur montre le même motif, au-delà du seul total ; sa portée causale demeure limitée."
+      ],
+      [
+        "24",
+        "La comparaison indépendante des coordonnées relatives et des transitions de couleur montre le même motif, au-delà du seul total ; sa portée causale demeure limitée."
+      ]
+    ]
+  },
+  "SS04": {
+    "expectation": [
+      [
+        "239",
+        "Name the common axis once and preserve every linked opening and the stationary movable piece."
+      ]
+    ]
+  }
+}

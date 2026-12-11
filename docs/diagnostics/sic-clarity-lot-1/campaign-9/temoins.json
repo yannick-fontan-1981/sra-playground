@@ -1,0 +1,105 @@
+[
+  {
+    "game": "DC22",
+    "anchors": [
+      194,
+      195,
+      196,
+      373,
+      374,
+      375,
+      376,
+      377,
+      378,
+      379,
+      380,
+      381,
+      382,
+      383,
+      384,
+      460,
+      461,
+      462
+    ],
+    "fields": 54,
+    "changed": [],
+    "fullFieldSha256": [
+      "f86c340d4b9932da40c3bf72aac218a3cf10d820386a5e446cba4252740798d2",
+      "f86c340d4b9932da40c3bf72aac218a3cf10d820386a5e446cba4252740798d2"
+    ]
+  },
+  {
+    "game": "G50T",
+    "anchors": [
+      280
+    ],
+    "fields": 3,
+    "changed": [],
+    "fullFieldSha256": [
+      "af00cc78119db2053a8457e5bef7cf75f72fa9b8008d2cde963c282d83b3e193",
+      "af00cc78119db2053a8457e5bef7cf75f72fa9b8008d2cde963c282d83b3e193"
+    ]
+  },
+  {
+    "game": "GORI",
+    "anchors": [
+      13
+    ],
+    "fields": 3,
+    "changed": [],
+    "fullFieldSha256": [
+      "8ade7c2c08ef1ed614e8492ce4c943a6b0e033d79fd90fc1f0db1729ae097289",
+      "8ade7c2c08ef1ed614e8492ce4c943a6b0e033d79fd90fc1f0db1729ae097289"
+    ]
+  },
+  {
+    "game": "KLOT",
+    "anchors": [
+      14
+    ],
+    "fields": 3,
+    "changed": [],
+    "fullFieldSha256": [
+      "7ef6db9b137db6425a956721b701524ced651f704a7dc485caabb2726225ca72",
+      "7ef6db9b137db6425a956721b701524ced651f704a7dc485caabb2726225ca72"
+    ]
+  },
+  {
+    "game": "REGN",
+    "anchors": [
+      31
+    ],
+    "fields": 3,
+    "changed": [],
+    "fullFieldSha256": [
+      "0a04137bf71d89648c590549a03a16633cb66247b21d9594fadfba5cbf291f82",
+      "0a04137bf71d89648c590549a03a16633cb66247b21d9594fadfba5cbf291f82"
+    ]
+  },
+  {
+    "game": "SS03",
+    "anchors": [
+      65,
+      66
+    ],
+    "fields": 6,
+    "changed": [],
+    "fullFieldSha256": [
+      "8032d19cae83163bed135ab90366235a6428ae95b55bbfd37469058e2356849c",
+      "8032d19cae83163bed135ab90366235a6428ae95b55bbfd37469058e2356849c"
+    ]
+  },
+  {
+    "game": "SS04",
+    "anchors": [
+      130,
+      131
+    ],
+    "fields": 9,
+    "changed": [],
+    "fullFieldSha256": [
+      "73f520131368c997a2d90bb23ab348b97cd3729c6eea19de63692e6a315dbb7d",
+      "73f520131368c997a2d90bb23ab348b97cd3729c6eea19de63692e6a315dbb7d"
+    ]
+  }
+]

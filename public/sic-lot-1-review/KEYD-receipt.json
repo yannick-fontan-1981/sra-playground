@@ -1,0 +1,2976 @@
+{
+  "code": "KEYD",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "ea16adb0b411848c34942e94eca31154b77bc37cd9291fac8c28aeba908224f4",
+  "frozenSourceTreeFingerprint": "ea16adb0b411848c34942e94eca31154b77bc37cd9291fac8c28aeba908224f4",
+  "instrumentationSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 72850,
+  "rationaleAudit": {
+    "actions": 153,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 153,
+    "qualified": 0,
+    "gaps": 153,
+    "operations": 153,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 153,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 34,
+        "timeline": 34,
+        "completedAt": 34
+      },
+      {
+        "level": 2,
+        "actions": 6,
+        "timeline": 6,
+        "completedAt": 40
+      },
+      {
+        "level": 3,
+        "actions": 30,
+        "timeline": 30,
+        "completedAt": 70
+      },
+      {
+        "level": 4,
+        "actions": 26,
+        "timeline": 26,
+        "completedAt": 96
+      },
+      {
+        "level": 5,
+        "actions": 26,
+        "timeline": 26,
+        "completedAt": 122
+      },
+      {
+        "level": 6,
+        "actions": 31,
+        "timeline": 31,
+        "completedAt": 153
+      }
+    ]
+  },
+  "eventTrace": "b8b1e835b077884aab82d69b7f13ba251364e4f2d91c92e64e7bb71deece2c3c",
+  "auditMs": 1380,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 135,
+  "gaps": {
+    "continued": {
+      "count": 17,
+      "median": 25
+    },
+    "boundary": {
+      "count": 135,
+      "median": 486
+    }
+  },
+  "series": [
+    2,
+    10,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "pathKinds": [
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 10,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    }
+  ],
+  "effects": [
+    [
+      4,
+      null,
+      19,
+      [
+        10,
+        7,
+        36,
+        62
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_inventory_transfer",
+      "Approach the object whose shape matches a blocked passage",
+      1
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        15,
+        7,
+        35,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the object whose shape matches a blocked passage",
+      1
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        20,
+        7,
+        34,
+        62
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_inventory_transfer",
+      "Approach the object whose shape matches a blocked passage",
+      2
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        20,
+        12,
+        33,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the object whose shape matches a blocked passage",
+      3
+    ],
+    [
+      5,
+      null,
+      16,
+      [
+        19,
+        16,
+        47,
+        62
+      ],
+      3,
+      0,
+      "P05",
+      "sic_verify_inventory_transfer",
+      "Test whether the nearby object transfers into the display",
+      4
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        20,
+        12,
+        31,
+        62
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_inventory_transfer",
+      "Use the displayed object to test the matching passage",
+      5
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        20,
+        7,
+        30,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the displayed object to test the matching passage",
+      6
+    ],
+    [
+      4,
+      null,
+      40,
+      [
+        20,
+        6,
+        47,
+        62
+      ],
+      3,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the displayed object to test the matching passage",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        25,
+        7,
+        32,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach an object that may replenish the declining reserve",
+      6
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        27,
+        7,
+        32,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach an object that may replenish the declining reserve",
+      6
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        26,
+        12,
+        32,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach an object that may replenish the declining reserve",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        25,
+        17,
+        37,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach an object that may replenish the declining reserve",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        24,
+        17,
+        42,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach an object that may replenish the declining reserve",
+      6
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        23,
+        17,
+        42,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach an object that may replenish the declining reserve",
+      6
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        22,
+        22,
+        42,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach an object that may replenish the declining reserve",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        21,
+        27,
+        42,
+        62
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_inventory_transfer",
+      "Approach an object that may replenish the declining reserve",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        20,
+        27,
+        37,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach an object that may replenish the declining reserve",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        19,
+        27,
+        32,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach an object that may replenish the declining reserve",
+      6
+    ],
+    [
+      3,
+      null,
+      39,
+      [
+        19,
+        26,
+        35,
+        62
+      ],
+      3,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach an object that may replenish the declining reserve",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        20,
+        27,
+        35,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Test the observed transfer command on another object",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        25,
+        27,
+        34,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Test the observed transfer command on another object",
+      6
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        30,
+        27,
+        33,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Test the observed transfer command on another object",
+      6
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        30,
+        32,
+        32,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Test the observed transfer command on another object",
+      6
+    ],
+    [
+      5,
+      null,
+      20,
+      [
+        29,
+        36,
+        47,
+        62
+      ],
+      3,
+      0,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Test the observed transfer command on another object",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        30,
+        32,
+        32,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the distinct marked destination",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        29,
+        27,
+        32,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the distinct marked destination",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        28,
+        27,
+        37,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the distinct marked destination",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        27,
+        27,
+        42,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the distinct marked destination",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        26,
+        22,
+        42,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the distinct marked destination",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        25,
+        17,
+        42,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the distinct marked destination",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        24,
+        12,
+        42,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the distinct marked destination",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        23,
+        7,
+        42,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the distinct marked destination",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        22,
+        7,
+        47,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the distinct marked destination",
+      6
+    ],
+    [
+      4,
+      null,
+      1948,
+      [
+        1,
+        1,
+        58,
+        62
+      ],
+      3,
+      1,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Approach the distinct marked destination",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        24,
+        37,
+        32,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Match the last confirmed object shape to the passage while the display is masked",
+      3
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        23,
+        32,
+        32,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Match the last confirmed object shape to the passage while the display is masked",
+      4
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        22,
+        32,
+        37,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Match the last confirmed object shape to the passage while the display is masked",
+      5
+    ],
+    [
+      4,
+      null,
+      37,
+      [
+        21,
+        31,
+        46,
+        62
+      ],
+      3,
+      1,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Match the last confirmed object shape to the passage while the display is masked",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        20,
+        32,
+        47,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Follow the route opened by the confirmed use of the object",
+      6
+    ],
+    [
+      4,
+      null,
+      1516,
+      [
+        3,
+        1,
+        58,
+        62
+      ],
+      3,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Follow the route opened by the confirmed use of the object",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        10,
+        42,
+        29,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      3
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        10,
+        37,
+        28,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      4
+    ],
+    [
+      5,
+      null,
+      16,
+      [
+        9,
+        36,
+        47,
+        62
+      ],
+      3,
+      2,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      5
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        10,
+        37,
+        26,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        15,
+        37,
+        25,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        20,
+        37,
+        27,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        23,
+        37,
+        32,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        22,
+        32,
+        32,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        21,
+        27,
+        32,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        20,
+        27,
+        37,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      4,
+      null,
+      39,
+      [
+        20,
+        26,
+        43,
+        62
+      ],
+      3,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        35,
+        27,
+        42,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Leave the carried object here to free the slot for the first passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        30,
+        27,
+        37,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Leave the carried object here to free the slot for the first passage",
+      6
+    ],
+    [
+      5,
+      null,
+      16,
+      [
+        29,
+        26,
+        47,
+        62
+      ],
+      3,
+      2,
+      "P05",
+      "sic_verify_inventory_transfer",
+      "Leave the carried object here to free the slot for the first passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        25,
+        27,
+        33,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        20,
+        27,
+        32,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      5,
+      null,
+      18,
+      [
+        19,
+        26,
+        47,
+        62
+      ],
+      3,
+      2,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        20,
+        27,
+        30,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        25,
+        27,
+        32,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      38,
+      [
+        28,
+        21,
+        47,
+        62
+      ],
+      3,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        27,
+        22,
+        32,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      5,
+      null,
+      16,
+      [
+        26,
+        26,
+        47,
+        62
+      ],
+      3,
+      2,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        25,
+        22,
+        32,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        24,
+        17,
+        32,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        23,
+        12,
+        32,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      40,
+      [
+        22,
+        6,
+        47,
+        62
+      ],
+      3,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        21,
+        7,
+        37,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reach the exit through the opened route",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        20,
+        7,
+        42,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reach the exit through the opened route",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        19,
+        7,
+        47,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reach the exit through the opened route",
+      6
+    ],
+    [
+      4,
+      null,
+      574,
+      [
+        5,
+        6,
+        53,
+        62
+      ],
+      3,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reach the exit through the opened route",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        29,
+        42,
+        52,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      3
+    ],
+    [
+      1,
+      null,
+      16,
+      [
+        28,
+        37,
+        52,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      4
+    ],
+    [
+      5,
+      null,
+      18,
+      [
+        27,
+        36,
+        53,
+        62
+      ],
+      3,
+      3,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      5
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        26,
+        37,
+        52,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        25,
+        37,
+        47,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        24,
+        37,
+        42,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        23,
+        37,
+        37,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        22,
+        32,
+        32,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      38,
+      [
+        21,
+        26,
+        47,
+        62
+      ],
+      3,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        20,
+        27,
+        32,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      3,
+      null,
+      37,
+      [
+        19,
+        26,
+        34,
+        62
+      ],
+      3,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        20,
+        27,
+        34,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        25,
+        27,
+        33,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        30,
+        22,
+        32,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        30,
+        17,
+        32,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        30,
+        17,
+        37,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      4,
+      null,
+      15,
+      [
+        29,
+        17,
+        42,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      5,
+      null,
+      20,
+      [
+        28,
+        16,
+        47,
+        62
+      ],
+      3,
+      3,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        27,
+        17,
+        42,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        26,
+        17,
+        37,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        25,
+        12,
+        32,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        24,
+        7,
+        32,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        23,
+        7,
+        32,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        20,
+        7,
+        27,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      40,
+      [
+        14,
+        6,
+        47,
+        62
+      ],
+      3,
+      3,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      807,
+      [
+        7,
+        6,
+        54,
+        62
+      ],
+      3,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reach the exit through the opened route",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        10,
+        42,
+        30,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      3
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        10,
+        37,
+        29,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      4
+    ],
+    [
+      5,
+      null,
+      30,
+      [
+        9,
+        36,
+        47,
+        62
+      ],
+      3,
+      4,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      5
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        10,
+        37,
+        27,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        15,
+        37,
+        26,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        20,
+        37,
+        27,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        24,
+        37,
+        32,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        23,
+        32,
+        32,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      28,
+      [
+        22,
+        26,
+        33,
+        62
+      ],
+      3,
+      4,
+      "P05",
+      "sic_verify_inventory_transfer",
+      "Test whether the object stays in the inventory after crossing",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        21,
+        27,
+        37,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      4,
+      null,
+      35,
+      [
+        21,
+        26,
+        43,
+        62
+      ],
+      3,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        33,
+        27,
+        42,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        30,
+        27,
+        37,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        30,
+        22,
+        32,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        30,
+        17,
+        32,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        25,
+        17,
+        32,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        20,
+        17,
+        28,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      5,
+      null,
+      20,
+      [
+        19,
+        16,
+        54,
+        62
+      ],
+      3,
+      4,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        20,
+        17,
+        27,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        25,
+        17,
+        32,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      40,
+      [
+        24,
+        11,
+        54,
+        62
+      ],
+      3,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      28,
+      [
+        23,
+        6,
+        33,
+        62
+      ],
+      3,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reuse the object that stayed in the inventory after the previous crossing",
+      7
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        22,
+        7,
+        37,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reach the exit through the opened route",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        21,
+        7,
+        42,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reach the exit through the opened route",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        20,
+        7,
+        47,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reach the exit through the opened route",
+      6
+    ],
+    [
+      4,
+      null,
+      722,
+      [
+        9,
+        6,
+        54,
+        62
+      ],
+      3,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reach the exit through the opened route",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        30,
+        42,
+        36,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      3
+    ],
+    [
+      1,
+      null,
+      28,
+      [
+        29,
+        36,
+        35,
+        62
+      ],
+      3,
+      5,
+      "P05",
+      "sic_verify_inventory_transfer",
+      "Test whether the object stays in the inventory after crossing",
+      4
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        30,
+        32,
+        34,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Leave the carried object here to free the slot for the first passage",
+      5
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        30,
+        27,
+        33,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Leave the carried object here to free the slot for the first passage",
+      5
+    ],
+    [
+      5,
+      null,
+      30,
+      [
+        29,
+        26,
+        47,
+        62
+      ],
+      3,
+      5,
+      "P05",
+      "sic_verify_inventory_transfer",
+      "Leave the carried object here to free the slot for the first passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        25,
+        27,
+        32,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      5,
+      null,
+      17,
+      [
+        24,
+        26,
+        46,
+        62
+      ],
+      3,
+      5,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        25,
+        27,
+        32,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        28,
+        22,
+        32,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      37,
+      [
+        27,
+        16,
+        46,
+        62
+      ],
+      3,
+      5,
+      "P05",
+      "sic_verify_inventory_transfer",
+      "Test whether the object stays in the inventory after crossing",
+      6
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        26,
+        17,
+        32,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        25,
+        22,
+        32,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      5,
+      null,
+      30,
+      [
+        24,
+        26,
+        47,
+        62
+      ],
+      3,
+      5,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        23,
+        22,
+        32,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        22,
+        17,
+        32,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        21,
+        12,
+        32,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      1,
+      null,
+      28,
+      [
+        20,
+        6,
+        33,
+        62
+      ],
+      3,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reuse the object that stayed in the inventory after the previous crossing",
+      7
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        19,
+        7,
+        37,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      4,
+      null,
+      35,
+      [
+        19,
+        6,
+        43,
+        62
+      ],
+      3,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Replenish the reserve before the remaining transfers",
+      6
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        31,
+        7,
+        47,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Leave the carried object here to free the slot for the first passage",
+      6
+    ],
+    [
+      5,
+      null,
+      30,
+      [
+        30,
+        6,
+        48,
+        62
+      ],
+      3,
+      5,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Leave the carried object here to free the slot for the first passage",
+      6
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        29,
+        7,
+        52,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      5,
+      null,
+      16,
+      [
+        28,
+        6,
+        53,
+        62
+      ],
+      3,
+      5,
+      "P02",
+      "sic_verify_inventory_transfer",
+      "Collect the object needed for the remaining route",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        27,
+        7,
+        52,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        26,
+        7,
+        47,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        25,
+        7,
+        42,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        24,
+        7,
+        37,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        23,
+        7,
+        32,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        20,
+        7,
+        27,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      38,
+      [
+        14,
+        6,
+        46,
+        62
+      ],
+      3,
+      5,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Use the object whose shape matches the blocked passage",
+      6
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        10,
+        7,
+        20,
+        62
+      ],
+      2,
+      6,
+      "P07",
+      "sic_verify_inventory_transfer",
+      "Reach the exit through the opened route",
+      6
+    ]
+  ],
+  "decisions": {
+    "P05": 10,
+    "P07": 131,
+    "P02": 12
+  },
+  "usage": {
+    "sic_verify_inventory_transfer": 153
+  },
+  "actions": 153,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 153,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 11610,
+      "budget": {
+        "actions": 41,
+        "activeTimeMs": 27000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 34,
+      "ms": 12479,
+      "gameMs": 142,
+      "costs": {
+        "init": {
+          "ms": 999,
+          "count": 1
+        },
+        "advance": {
+          "ms": 6973,
+          "count": 34
+        },
+        "resume": {
+          "ms": 3728,
+          "count": 23
+        }
+      },
+      "graph": "f5e91158b254407f035ab6469cf4da6c90a7a6a572ea03c6d42a2a98aa01c70d",
+      "deltas": 5881,
+      "acquiredRecords": 34,
+      "nodes": 773,
+      "traceEvents": 128,
+      "prefixHash": "6ee4ae61454cadfc972c34a77b81f66985e06bdb52ffe00d9dc045b0351059bb",
+      "scoredMs": 11236,
+      "settlementMs": 1243
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 2986,
+      "budget": {
+        "actions": 11,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 6,
+      "ms": 3165,
+      "gameMs": 27,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1785,
+          "count": 6
+        },
+        "resume": {
+          "ms": 1229,
+          "count": 6
+        }
+      },
+      "graph": "5a6b8b1666246a4c5dee390d7c0faed236dce24bc931a4bb4821a308f0097898",
+      "deltas": 7250,
+      "acquiredRecords": 40,
+      "nodes": 864,
+      "traceEvents": 128,
+      "prefixHash": "49731e0d72035fd9ce7d00035b39c1a3d7ae7cfa90e1b0398c8efebf2b96acff",
+      "scoredMs": 2930,
+      "settlementMs": 235
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 13816,
+      "budget": {
+        "actions": 36,
+        "activeTimeMs": 23000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 30,
+      "ms": 14480,
+      "gameMs": 130,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 9655,
+          "count": 30
+        },
+        "resume": {
+          "ms": 4174,
+          "count": 30
+        }
+      },
+      "graph": "95d7df0578577ad8ed87501729712cf36ffd79376b5e223cbafa8bd787c0dec0",
+      "deltas": 14215,
+      "acquiredRecords": 70,
+      "nodes": 1439,
+      "traceEvents": 128,
+      "prefixHash": "cf23326e5680c2f33afc8c889492ae067829f6e06a294caa7426403c2bc9c009",
+      "scoredMs": 14204,
+      "settlementMs": 276
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 11761,
+      "budget": {
+        "actions": 32,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 26,
+      "ms": 12351,
+      "gameMs": 110,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 8104,
+          "count": 26
+        },
+        "resume": {
+          "ms": 3681,
+          "count": 26
+        }
+      },
+      "graph": "c6bad8bf3c075abf16ba1d4315cd5835e477865523757d36a392fbb860ae876c",
+      "deltas": 20229,
+      "acquiredRecords": 96,
+      "nodes": 1915,
+      "traceEvents": 128,
+      "prefixHash": "e3b03f074f6552860b357221129f6d6447a12ccecef7241f6f5188d103be6fb9",
+      "scoredMs": 12062,
+      "settlementMs": 290
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 13290,
+      "budget": {
+        "actions": 32,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 26,
+      "ms": 13858,
+      "gameMs": 112,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 9726,
+          "count": 26
+        },
+        "resume": {
+          "ms": 3586,
+          "count": 26
+        }
+      },
+      "graph": "348cf2358a9517b28d0c4cc707e8e92cbb584f2ab99097e80519d93d3f9b8624",
+      "deltas": 26314,
+      "acquiredRecords": 122,
+      "nodes": 2462,
+      "traceEvents": 128,
+      "prefixHash": "4c5b4f63ffe264660475813478f879323b95a401d6aed3a5e40891154782de24",
+      "scoredMs": 13510,
+      "settlementMs": 348
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 15116,
+      "budget": {
+        "actions": 38,
+        "activeTimeMs": 17000,
+        "source": "docs/architecture/sic-v8-validation.md :: KEYD niveau 6, vérifier les objets d'un inventaire opaque",
+        "timeBasis": "measured"
+      },
+      "actions": 31,
+      "ms": 15797,
+      "gameMs": 139,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 11325,
+          "count": 31
+        },
+        "resume": {
+          "ms": 3823,
+          "count": 24
+        }
+      },
+      "graph": "bb54485868c63264e17722c7792a06135af696d4d7b7cf835b50b65091010428",
+      "deltas": 32003,
+      "acquiredRecords": 153,
+      "nodes": 3039,
+      "traceEvents": 128,
+      "prefixHash": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+      "scoredMs": 15372,
+      "settlementMs": 425
+    }
+  ],
+  "trace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

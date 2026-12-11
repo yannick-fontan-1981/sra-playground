@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "FUIT",
+  "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+  "reviewSha256": "a91e87852305c6ce9661256dfaf9c7ac5aaf8265e329915a817acf4ded09a760",
+  "proofSha256": "0673b96d8c03f5578ac28bbeaff472070ec56811b0fcc09f7ed8776fcb2f9f60",
+  "counts": {
+    "reason": {
+      "approved": 0,
+      "rejected": 190,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 0,
+      "rejected": 190,
+      "pending": 0
+    },
+    "result": {
+      "approved": 0,
+      "rejected": 190,
+      "pending": 0
+    }
+  },
+  "fields": 570,
+  "nativeReplay": false
+}

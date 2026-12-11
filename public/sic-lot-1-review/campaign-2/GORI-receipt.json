@@ -1,0 +1,1173 @@
+{
+  "code": "GORI",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "frozenSourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "instrumentationSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 20685,
+  "rationaleAudit": {
+    "actions": 46,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 46,
+    "qualified": 0,
+    "gaps": 46,
+    "operations": 46,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 46,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 2,
+        "timeline": 2,
+        "completedAt": 2
+      },
+      {
+        "level": 2,
+        "actions": 6,
+        "timeline": 6,
+        "completedAt": 8
+      },
+      {
+        "level": 3,
+        "actions": 7,
+        "timeline": 7,
+        "completedAt": 15
+      },
+      {
+        "level": 4,
+        "actions": 3,
+        "timeline": 3,
+        "completedAt": 18
+      },
+      {
+        "level": 5,
+        "actions": 25,
+        "timeline": 25,
+        "completedAt": 43
+      },
+      {
+        "level": 6,
+        "actions": 3,
+        "timeline": 3,
+        "completedAt": 46
+      }
+    ]
+  },
+  "eventTrace": "4659b9d0854aacabc25cde336cf05de59376bac96a0408b22071b4f8135cdf06",
+  "auditMs": 637,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 45,
+  "gaps": {
+    "continued": {
+      "count": 0,
+      "median": null
+    },
+    "boundary": {
+      "count": 45,
+      "median": 410
+    }
+  },
+  "series": [],
+  "pathKinds": [],
+  "effects": [
+    [
+      6,
+      {
+        "x": 23,
+        "y": 20
+      },
+      6,
+      [
+        22,
+        19,
+        24,
+        62
+      ],
+      24,
+      0,
+      "observe_transient_motion",
+      "sic_animation_contact",
+      "Test an input and follow what moves through the animation",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 32
+      },
+      538,
+      [
+        1,
+        19,
+        62,
+        62
+      ],
+      30,
+      1,
+      "test_transient_contact",
+      "sic_animation_contact",
+      "Test a point that could bring the moving piece into contact",
+      2
+    ],
+    [
+      3,
+      null,
+      3,
+      [
+        24,
+        60,
+        26,
+        60
+      ],
+      1,
+      1,
+      "measure_trajectory_adjustment",
+      "sic_animation_contact",
+      "Test how an available command changes the visible magnitude",
+      3
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        24,
+        60,
+        26,
+        60
+      ],
+      1,
+      1,
+      "measure_trajectory_adjustment",
+      "sic_animation_contact",
+      "Test how an available command changes the visible magnitude",
+      4
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        28,
+        60,
+        29,
+        60
+      ],
+      1,
+      1,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        30,
+        60,
+        31,
+        60
+      ],
+      1,
+      1,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 14,
+        "y": 27
+      },
+      6,
+      [
+        13,
+        26,
+        20,
+        62
+      ],
+      25,
+      1,
+      "test_regulated_contact",
+      "sic_animation_contact",
+      "Test a contact projected from the observed motion and current magnitude",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 16,
+        "y": 28
+      },
+      705,
+      [
+        1,
+        23,
+        63,
+        62
+      ],
+      37,
+      2,
+      "test_regulated_contact",
+      "sic_animation_contact",
+      "Test a contact projected from the observed motion and current magnitude",
+      4
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        28,
+        60,
+        29,
+        60
+      ],
+      1,
+      2,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      4
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        30,
+        60,
+        31,
+        60
+      ],
+      1,
+      2,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        32,
+        60,
+        33,
+        60
+      ],
+      1,
+      2,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        34,
+        60,
+        36,
+        60
+      ],
+      1,
+      2,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 24
+      },
+      6,
+      [
+        12,
+        23,
+        16,
+        62
+      ],
+      29,
+      2,
+      "verify_relocated_source",
+      "sic_animation_contact",
+      "Test the trajectory of the newly located source",
+      5
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        37,
+        60,
+        39,
+        60
+      ],
+      1,
+      2,
+      "prepare_obstacle_clearance",
+      "sic_animation_contact",
+      "Adjust the magnitude of the trajectory that hit the obstacle",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 24
+      },
+      240,
+      [
+        1,
+        8,
+        63,
+        62
+      ],
+      42,
+      3,
+      "test_obstacle_clearance",
+      "sic_animation_contact",
+      "Repeat the same aim after the projected path clears the obstacle",
+      5
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        28,
+        60,
+        29,
+        60
+      ],
+      1,
+      3,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        30,
+        60,
+        31,
+        60
+      ],
+      1,
+      3,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 17,
+        "y": 25
+      },
+      389,
+      [
+        1,
+        4,
+        63,
+        62
+      ],
+      35,
+      4,
+      "test_regulated_contact",
+      "sic_animation_contact",
+      "Test a contact projected from the observed motion and current magnitude",
+      5
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        28,
+        60,
+        29,
+        60
+      ],
+      1,
+      4,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        30,
+        60,
+        31,
+        60
+      ],
+      1,
+      4,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 18,
+        "y": 22
+      },
+      6,
+      [
+        8,
+        21,
+        19,
+        62
+      ],
+      24,
+      4,
+      "test_regulated_contact",
+      "sic_animation_contact",
+      "Test a contact projected from the observed motion and current magnitude",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 19,
+        "y": 23
+      },
+      4,
+      [
+        6,
+        23,
+        20,
+        62
+      ],
+      23,
+      4,
+      "test_regulated_contact",
+      "sic_animation_contact",
+      "Test a contact projected from the observed motion and current magnitude",
+      6
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        32,
+        60,
+        33,
+        60
+      ],
+      1,
+      4,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      6
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        34,
+        60,
+        36,
+        60
+      ],
+      1,
+      4,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        37,
+        60,
+        39,
+        60
+      ],
+      1,
+      4,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        40,
+        60,
+        41,
+        60
+      ],
+      1,
+      4,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        42,
+        60,
+        43,
+        60
+      ],
+      1,
+      4,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        44,
+        60,
+        46,
+        60
+      ],
+      1,
+      4,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        47,
+        60,
+        49,
+        60
+      ],
+      1,
+      4,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      3,
+      null,
+      3,
+      [
+        47,
+        60,
+        49,
+        60
+      ],
+      1,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        47,
+        60,
+        49,
+        60
+      ],
+      1,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 61
+      },
+      0,
+      null,
+      1,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 39
+      },
+      1,
+      [
+        4,
+        62,
+        4,
+        62
+      ],
+      4,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 41
+      },
+      33,
+      [
+        4,
+        21,
+        49,
+        62
+      ],
+      9,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 40,
+        "y": 41
+      },
+      1,
+      [
+        8,
+        62,
+        8,
+        62
+      ],
+      4,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 49,
+        "y": 45
+      },
+      1,
+      [
+        6,
+        62,
+        6,
+        62
+      ],
+      4,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 13,
+        "y": 47
+      },
+      1,
+      [
+        4,
+        62,
+        4,
+        62
+      ],
+      3,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 4,
+        "y": 47
+      },
+      3,
+      [
+        4,
+        62,
+        8,
+        62
+      ],
+      9,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 58,
+        "y": 50
+      },
+      1,
+      [
+        8,
+        62,
+        8,
+        62
+      ],
+      3,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 5,
+        "y": 35
+      },
+      0,
+      null,
+      1,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 59,
+        "y": 41
+      },
+      1,
+      [
+        6,
+        62,
+        6,
+        62
+      ],
+      4,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 9
+      },
+      6,
+      [
+        4,
+        8,
+        28,
+        62
+      ],
+      20,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 14,
+        "y": 11
+      },
+      342,
+      [
+        1,
+        4,
+        62,
+        62
+      ],
+      42,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        28,
+        60,
+        29,
+        60
+      ],
+      1,
+      5,
+      "measure_trajectory_adjustment",
+      "sic_animation_contact",
+      "Test how an available command changes the visible magnitude",
+      6
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        30,
+        60,
+        31,
+        60
+      ],
+      1,
+      5,
+      "raise_trajectory_clearance",
+      "sic_animation_contact",
+      "Raise the observed magnitude to seek a contact that clears the visible obstacles",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 3
+      },
+      7,
+      [
+        30,
+        2,
+        62,
+        61
+      ],
+      35,
+      6,
+      "test_regulated_contact",
+      "sic_animation_contact",
+      "Test an arc that reaches the target while avoiding the perpendicular portals",
+      5
+    ]
+  ],
+  "decisions": {
+    "observe_transient_motion": 1,
+    "test_transient_contact": 1,
+    "measure_trajectory_adjustment": 3,
+    "raise_trajectory_clearance": 18,
+    "test_regulated_contact": 6,
+    "verify_relocated_source": 1,
+    "prepare_obstacle_clearance": 1,
+    "test_obstacle_clearance": 1,
+    "compare_public_input": 14
+  },
+  "usage": {
+    "sic_animation_contact": 32,
+    "sic_public_input_exploration": 14
+  },
+  "actions": 46,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 46,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 2024,
+      "budget": {
+        "actions": 7,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GORI; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 2,
+      "ms": 2205,
+      "gameMs": 98,
+      "costs": {
+        "init": {
+          "ms": 831,
+          "count": 1
+        },
+        "advance": {
+          "ms": 1057,
+          "count": 2
+        },
+        "resume": {
+          "ms": 103,
+          "count": 1
+        }
+      },
+      "graph": "2c9cec07671d1b86fafac19e7c1a431471a72f205886793c21a44cf928735731",
+      "deltas": 861,
+      "acquiredRecords": 2,
+      "nodes": 440,
+      "traceEvents": 12,
+      "prefixHash": "b03757ae1681ccd7ccf6514e46069834c1296cd2563203fe8cd4b4b484909385",
+      "scoredMs": 1974,
+      "settlementMs": 231
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 1937,
+      "budget": {
+        "actions": 11,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GORI; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 6,
+      "ms": 2267,
+      "gameMs": 113,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1460,
+          "count": 6
+        },
+        "resume": {
+          "ms": 433,
+          "count": 6
+        }
+      },
+      "graph": "314d2dd22e1d24e555336cd78f9808b9b3590307f7a752a8d7d2ab70f6ac2f0b",
+      "deltas": 2202,
+      "acquiredRecords": 8,
+      "nodes": 502,
+      "traceEvents": 49,
+      "prefixHash": "0d105d26cdd8843641bcd2ef342f0122f26c345587d82f479ccd592c13c071c0",
+      "scoredMs": 1953,
+      "settlementMs": 314
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 2227,
+      "budget": {
+        "actions": 12,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GORI; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 7,
+      "ms": 2583,
+      "gameMs": 154,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1629,
+          "count": 7
+        },
+        "resume": {
+          "ms": 523,
+          "count": 7
+        }
+      },
+      "graph": "9fff6068d8be7cbc5c479934dd060bc6fb723f207c67accac4622940b9af559f",
+      "deltas": 3770,
+      "acquiredRecords": 15,
+      "nodes": 578,
+      "traceEvents": 91,
+      "prefixHash": "c6e2fdd28d6c0a19a92f06b1ddde965ae551d37aed0457ed433b08553ba014ea",
+      "scoredMs": 2318,
+      "settlementMs": 265
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 826,
+      "budget": {
+        "actions": 8,
+        "activeTimeMs": 7000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GORI; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 3,
+      "ms": 1017,
+      "gameMs": 86,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 580,
+          "count": 3
+        },
+        "resume": {
+          "ms": 198,
+          "count": 3
+        }
+      },
+      "graph": "156fd8597891ec6fff452ef357a6b87431c2ed2fe60a45f2f1e1b527a8578511",
+      "deltas": 4441,
+      "acquiredRecords": 18,
+      "nodes": 610,
+      "traceEvents": 109,
+      "prefixHash": "4920933441beefa62b275abbe91700a07514cf3d710fea4d94958c9abfd6414f",
+      "scoredMs": 792,
+      "settlementMs": 225
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 9550,
+      "budget": {
+        "actions": 30,
+        "activeTimeMs": 29000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GORI; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 25,
+      "ms": 10564,
+      "gameMs": 401,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 5251,
+          "count": 25
+        },
+        "resume": {
+          "ms": 4143,
+          "count": 25
+        }
+      },
+      "graph": "4471b3653eb0b5e85a9498bd1495e0ecf98c4e7f9245a729dce234d862a8425c",
+      "deltas": 10039,
+      "acquiredRecords": 43,
+      "nodes": 867,
+      "traceEvents": 128,
+      "prefixHash": "829a8dcec883a4e5a4b4ae94565fc20498171b9429cc1ac1d82a452b1dc73a89",
+      "scoredMs": 10226,
+      "settlementMs": 339
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 1146,
+      "budget": {
+        "actions": 8,
+        "activeTimeMs": 7000,
+        "source": "docs/architecture/sic-v8-validation.md :: GORI niveau 6, retrouver un arc hors des portails",
+        "timeBasis": "measured"
+      },
+      "actions": 3,
+      "ms": 1354,
+      "gameMs": 62,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 895,
+          "count": 3
+        },
+        "resume": {
+          "ms": 232,
+          "count": 3
+        }
+      },
+      "graph": "05f4fa48c2e0cb9279728c92b4e05d72d3e97b3408a96f81c1c830f352b2b7dc",
+      "deltas": 10708,
+      "acquiredRecords": 46,
+      "nodes": 897,
+      "traceEvents": 128,
+      "prefixHash": "42300732e791649c4f0644baa828503be1239d5129dd795174dd6f85f6617639",
+      "scoredMs": 1089,
+      "settlementMs": 265
+    }
+  ],
+  "trace": "42300732e791649c4f0644baa828503be1239d5129dd795174dd6f85f6617639",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

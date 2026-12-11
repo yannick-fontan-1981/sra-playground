@@ -1,0 +1,247 @@
+{
+  "series": 2,
+  "scope": {
+    "commands": 439,
+    "games": 3,
+    "editorialAnchors": 105,
+    "editorialFields": 315,
+    "nativeProofsReused": true,
+    "newNativeReplay": false,
+    "method": "Vérification automatique de chaque commande depuis le niveau 1. Revue ciblée des ancrages C9 complétés par les moments de décision et les révisions C10."
+  },
+  "games": [
+    {
+      "game": "SP80",
+      "anchors": [
+        5,
+        14,
+        35,
+        67,
+        68,
+        69,
+        70,
+        74,
+        75,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "axes": [
+        4.6,
+        4.6,
+        4.8,
+        4.7
+      ],
+      "axisReasons": [
+        "Les cinq Why A95–99 restent répétitifs. À A100, trois directions regroupent les neuf gestes qui séparent les deux repères du dernier coude.",
+        "Le détour possible découle des cases disponibles avant la sélection. Le calcul tient compte de toutes les cellules occupées. La prévision des quatre ouvertures reste conditionnelle au lancement.",
+        "A99 place le premier coude. A100 distingue sa position acquise de la sélection suivante. Le premier déplacement du dernier coude vient à A101, puis la mise en place à A109 et le lancement à A110.",
+        "Le premier carré occupé de la forme vaut (colonne 10, ligne 15), décalé du coin vide de son rectangle. Le passage latéral conserve le gabarit complet jusqu’à la ligne 12, colonne 8."
+      ],
+      "gain": "Une révision A100 rend visible le passage préservé par A95–99. Le lecteur peut vérifier la suite gauche × 4, haut × 3, droite × 2 avant même le premier déplacement.",
+      "limits": "Les quinze champs A95–99 sont des concordances potentielles intactes. La géométrie fournit une possibilité de passage, sans engager neuf commandes ni démontrer le débit futur.",
+      "decisions": [
+        {
+          "action": 100,
+          "field": "reason",
+          "reason": "Montrer la sélection après le premier placement et le détour du dernier coude vérifié sur toutes ses cellules avant la commande."
+        }
+      ]
+    },
+    {
+      "game": "TU93",
+      "anchors": [
+        1,
+        4,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        55,
+        56,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        74,
+        142,
+        143,
+        156,
+        160,
+        161,
+        175,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198
+      ],
+      "axes": [
+        4.6,
+        4.7,
+        4.7,
+        4.8
+      ],
+      "axisReasons": [
+        "Quatre Check associent maintenant chaque patrouille à sa destination lors des transitions de visibilité. La répétition des cinq comparaisons reste dense à A178–189.",
+        "Les origines et les destinations rétablissent la distinction des patrouilles, y compris quand une autre rejoint leur ancienne case. La position du poursuivant masqué demeure une projection.",
+        "A190–191 et A196–197 demandent quel signe rechercher quand le poursuivant redevient discernable. A193–194 conservent le contact latéral et la révélation du sol.",
+        "À A183 deux trajectoires se succèdent en (46, 17). Les nouveaux couples A190–191 en font autant sans conclure à une identité observée. Le sol visible à A194 ne démontre aucune disparition."
+      ],
+      "gain": "Quatre attentes révisées conservent la destination de chaque patrouille avec son point de départ, et signalent le statut incertain du poursuivant pendant et après la superposition.",
+      "limits": "Un état final ne décrit pas tous les croisements intermédiaires. Les trois champs A183 et le constat A194 restent protégés. La densité persiste hors des transitions de visibilité.",
+      "decisions": [
+        {
+          "action": 190,
+          "field": "expectation",
+          "reason": "Préserver chaque départ et arrivée avant le recouvrement attendu. Une marque de patrouille ne suffit pas à localiser le poursuivant."
+        },
+        {
+          "action": 191,
+          "field": "expectation",
+          "reason": "Relier les positions des patrouilles au nouveau repère prévu sans tenir le départ du poursuivant pour confirmé."
+        },
+        {
+          "action": 196,
+          "field": "expectation",
+          "reason": "Préserver chaque départ et arrivée avant le recouvrement attendu. Une marque de patrouille ne suffit pas à localiser le poursuivant."
+        },
+        {
+          "action": 197,
+          "field": "expectation",
+          "reason": "Relier les positions des patrouilles au nouveau repère prévu sans tenir le départ du poursuivant pour confirmé."
+        }
+      ]
+    },
+    {
+      "game": "SB26",
+      "anchors": [
+        1,
+        13,
+        14,
+        15,
+        44,
+        45,
+        46,
+        48,
+        55,
+        57,
+        58,
+        59,
+        61,
+        63,
+        65,
+        72,
+        73,
+        74,
+        75,
+        76,
+        78,
+        79,
+        80,
+        81,
+        82,
+        84,
+        85,
+        86,
+        87,
+        88,
+        108,
+        110,
+        112,
+        123
+      ],
+      "axes": [
+        4.6,
+        4.7,
+        4.7,
+        4.8
+      ],
+      "axisReasons": [
+        "Les noms de couleur et les rangs du modèle rendent lisibles les correspondances. Les deux exemplaires et le critère de priorité allongent encore certains Why.",
+        "La distinction creux ou plein reste explicite. La couleur du lien ne se substitue pas à celles de la suite, comme à A57 où le bleu pointe vers vert, rouge, rouge.",
+        "Le contour sélectionné précède la pose. À A74, la seconde pièce jaune répond au besoin voisin, puis A75 pose la première et A76 sélectionne la suivante.",
+        "Les contours sont contrôlés sur toute la référence. À A44, les rangs 3 à 5 montrent vert, bleu, magenta. À A57 le motif de 2 à 4 se répète de 5 à 7. Les doubles besoins sont ancrés sur le premier bord."
+      ],
+      "gain": "Huit Why rattachent la sélection à la séquence visible ou à une paire de cases de même couleur. Les Check signés ne changent pas.",
+      "limits": "La lecture se limite aux correspondances complètes observées. Les appels imbriqués ou une référence incomplète ne justifient aucune extrapolation. Les énoncés gagnent en précision et restent parfois longs.",
+      "decisions": [
+        {
+          "action": 44,
+          "field": "reason",
+          "reason": "Raccorder le lien creux aux trois couleurs observables de la référence en conservant son rang et la distinction entre sélection et dépôt."
+        },
+        {
+          "action": 57,
+          "field": "reason",
+          "reason": "Comparer les deux occurrences du motif visible sans confondre couleur du lien et couleurs de la séquence."
+        },
+        {
+          "action": 72,
+          "field": "reason",
+          "reason": "Raccorder le lien creux aux trois couleurs observables de la référence en conservant son rang et la distinction entre sélection et dépôt."
+        },
+        {
+          "action": 74,
+          "field": "reason",
+          "reason": "Ancrer les deux besoins voisins et conserver la priorité entre les deux jetons pleins."
+        },
+        {
+          "action": 78,
+          "field": "reason",
+          "reason": "Raccorder le lien creux aux trois couleurs observables de la référence en conservant son rang et la distinction entre sélection et dépôt."
+        },
+        {
+          "action": 80,
+          "field": "reason",
+          "reason": "Ancrer les deux besoins voisins et conserver la priorité entre les deux jetons pleins."
+        },
+        {
+          "action": 84,
+          "field": "reason",
+          "reason": "Raccorder le lien creux aux trois couleurs observables de la référence en conservant son rang et la distinction entre sélection et dépôt."
+        },
+        {
+          "action": 86,
+          "field": "reason",
+          "reason": "Ancrer les deux besoins voisins et conserver la priorité entre les deux jetons pleins."
+        }
+      ]
+    }
+  ]
+}

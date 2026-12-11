@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "DC22",
+  "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+  "reviewSha256": "f483ce3d59cd555a95139f378c11be267c785218a532460d434c9444cba2985c",
+  "proofSha256": "fce66e021d2148ba31c9aaac613585ebc3b2d8b1ea8a3026e784c25999da04cf",
+  "counts": {
+    "reason": {
+      "approved": 23,
+      "rejected": 607,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 12,
+      "rejected": 618,
+      "pending": 0
+    },
+    "result": {
+      "approved": 22,
+      "rejected": 608,
+      "pending": 0
+    }
+  },
+  "fields": 1890,
+  "nativeReplay": false
+}

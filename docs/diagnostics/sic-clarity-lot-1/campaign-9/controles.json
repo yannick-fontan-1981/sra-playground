@@ -1,0 +1,1219 @@
+{
+  "source": "245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+  "run": 48719996677,
+  "auditJob": 149763791851,
+  "conclusion": "success",
+  "tests": {
+    "tests": 499,
+    "pass": 499,
+    "fail": 0,
+    "skipped": 0
+  },
+  "artifacts": [
+    {
+      "id": 16490885027,
+      "name": "lot1-audit-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 606271,
+      "sha256": "5445e47546f440a12d90b4cd2880ad3694eb8965efe031dd41af899425384ee2"
+    },
+    {
+      "id": 16490755798,
+      "name": "reading-1-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 24972015,
+      "sha256": "0b6526f06ea176e136cfe3daa68f46a5fe829279e2912927bda9205980770eb9"
+    },
+    {
+      "id": 16490770402,
+      "name": "reading-2-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 27635205,
+      "sha256": "877085849b3661997d45f6af6f34a080c7bac6f37b04aea81a9b6ebe25ccd679"
+    },
+    {
+      "id": 16489523937,
+      "name": "reading-3-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 9114845,
+      "sha256": "7660dcd8d3cb44d64781bd0ca9b21c9dd1ecf316cb658035d22f13e40918b670"
+    },
+    {
+      "id": 16489947064,
+      "name": "reading-4-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 11773580,
+      "sha256": "5da99b791b15fd662e32b3ab1973d369f145bf2b53a30d0ceda79d1022293f1f"
+    },
+    {
+      "id": 16490516120,
+      "name": "reading-5-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 16999310,
+      "sha256": "603e1b089c0b5ccb81f0f4652bcd9f6513699790f3b80a0edcd7eb56d3594ade"
+    },
+    {
+      "id": 16489982555,
+      "name": "reading-6-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 20359354,
+      "sha256": "92661597d58517d4212b1a79a6ceb4c85f5cfb67c18bf695f7a8471e2e412c49"
+    },
+    {
+      "id": 16489782667,
+      "name": "reading-7-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 13119769,
+      "sha256": "45c232927bf3de2f0f0fac85ff90d6afcff014190e28a766b41cc6193e80a002"
+    }
+  ],
+  "intervals": [
+    {
+      "id": 149763791851,
+      "name": "Rebuild and audit the 21 retained reviews",
+      "start": "2026-12-11T05:21:04.4568469Z",
+      "end": "2026-12-11T05:29:59.1969419Z",
+      "conclusion": "success",
+      "tests": [
+        "ℹ tests 499",
+        "ℹ pass 499",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ]
+    },
+    {
+      "id": 149763792162,
+      "name": "Inspect both readings and recovery chronology (1)",
+      "start": "2026-12-11T05:21:04.0567807Z",
+      "end": "2026-12-11T05:30:42.0734569Z",
+      "conclusion": "success",
+      "tests": []
+    },
+    {
+      "id": 149763792265,
+      "name": "Inspect both readings and recovery chronology (2)",
+      "start": "2026-12-11T05:21:04.1262420Z",
+      "end": "2026-12-11T05:31:01.3012987Z",
+      "conclusion": "success",
+      "tests": []
+    },
+    {
+      "id": 149763792190,
+      "name": "Inspect both readings and recovery chronology (3)",
+      "start": "2026-12-11T05:21:04.2380494Z",
+      "end": "2026-12-11T05:25:20.6127940Z",
+      "conclusion": "success",
+      "tests": []
+    },
+    {
+      "id": 149763792147,
+      "name": "Inspect both readings and recovery chronology (4)",
+      "start": "2026-12-11T05:21:03.7280867Z",
+      "end": "2026-12-11T05:25:39.4679553Z",
+      "conclusion": "success",
+      "tests": []
+    },
+    {
+      "id": 149763792100,
+      "name": "Inspect both readings and recovery chronology (5)",
+      "start": "2026-12-11T05:21:04.0339324Z",
+      "end": "2026-12-11T05:26:57.2683840Z",
+      "conclusion": "success",
+      "tests": []
+    },
+    {
+      "id": 149763792703,
+      "name": "Inspect both readings and recovery chronology (6)",
+      "start": "2026-12-11T05:21:04.9958406Z",
+      "end": "2026-12-11T05:28:52.3773397Z",
+      "conclusion": "success",
+      "tests": []
+    },
+    {
+      "id": 149763792415,
+      "name": "Inspect both readings and recovery chronology (7)",
+      "start": "2026-12-11T05:21:04.1336103Z",
+      "end": "2026-12-11T05:26:00.4722789Z",
+      "conclusion": "success",
+      "tests": []
+    }
+  ],
+  "groups": [
+    {
+      "series": 1,
+      "job": 149763792162,
+      "actions": 123,
+      "links": 11,
+      "reportSha256": "43646f7407d15529f590dac35a9d0e0056fb4d6f43df67c4bc54b03ad76904eb",
+      "verified": true,
+      "chromium": "141.0.7390.37",
+      "rejectedAlteredPatch": true,
+      "normalSummary": {
+        "composed_qualified": 18,
+        "prewritten": 351,
+        "absent": 0
+      },
+      "images": 246,
+      "fields": 369,
+      "readingOrder": [
+        {
+          "game": "DC22",
+          "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+          "actions": 630,
+          "levels": 6,
+          "approved": 1890,
+          "inherited": 0,
+          "operations": 630,
+          "images": 1260,
+          "recoveries": [],
+          "sameLevelJoins": 624,
+          "levelChanges": 5
+        },
+        {
+          "game": "REGN",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 132,
+          "levels": 6,
+          "approved": 396,
+          "inherited": 0,
+          "operations": 132,
+          "images": 264,
+          "recoveries": [],
+          "sameLevelJoins": 126,
+          "levelChanges": 5
+        }
+      ],
+      "comparisonOrder": [
+        {
+          "game": "DC22",
+          "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+          "actions": 630,
+          "levels": 6,
+          "approved": 1890,
+          "inherited": 0,
+          "operations": 630,
+          "images": 1260,
+          "recoveries": [],
+          "sameLevelJoins": 624,
+          "levelChanges": 5
+        },
+        {
+          "game": "REGN",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 132,
+          "levels": 6,
+          "approved": 396,
+          "inherited": 0,
+          "operations": 132,
+          "images": 264,
+          "recoveries": [],
+          "sameLevelJoins": 126,
+          "levelChanges": 5
+        }
+      ]
+    },
+    {
+      "series": 2,
+      "job": 149763792265,
+      "actions": 134,
+      "links": 15,
+      "reportSha256": "2c1984ed980833d1d7cd7ef600b3d7bc5478235bec9298b450b5e567888882c3",
+      "verified": true,
+      "chromium": "141.0.7390.37",
+      "rejectedAlteredPatch": true,
+      "normalSummary": {
+        "composed_qualified": 16,
+        "prewritten": 389,
+        "absent": 0
+      },
+      "images": 270,
+      "fields": 405,
+      "readingOrder": [
+        {
+          "game": "SS03",
+          "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+          "actions": 491,
+          "levels": 8,
+          "approved": 1473,
+          "inherited": 0,
+          "operations": 491,
+          "images": 982,
+          "recoveries": [],
+          "sameLevelJoins": 483,
+          "levelChanges": 7
+        },
+        {
+          "game": "SS04",
+          "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+          "actions": 443,
+          "levels": 8,
+          "approved": 1332,
+          "inherited": 0,
+          "operations": 444,
+          "images": 888,
+          "recoveries": [
+            {
+              "sequence": 130,
+              "operation": "reset",
+              "operationIndex": 131
+            }
+          ],
+          "sameLevelJoins": 436,
+          "levelChanges": 7
+        },
+        {
+          "game": "G50T",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 301,
+          "levels": 7,
+          "approved": 903,
+          "inherited": 0,
+          "operations": 301,
+          "images": 602,
+          "recoveries": [],
+          "sameLevelJoins": 294,
+          "levelChanges": 6
+        }
+      ],
+      "comparisonOrder": [
+        {
+          "game": "SS03",
+          "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+          "actions": 491,
+          "levels": 8,
+          "approved": 1473,
+          "inherited": 0,
+          "operations": 491,
+          "images": 982,
+          "recoveries": [],
+          "sameLevelJoins": 483,
+          "levelChanges": 7
+        },
+        {
+          "game": "SS04",
+          "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+          "actions": 443,
+          "levels": 8,
+          "approved": 1332,
+          "inherited": 0,
+          "operations": 444,
+          "images": 888,
+          "recoveries": [
+            {
+              "sequence": 130,
+              "operation": "reset",
+              "operationIndex": 131
+            }
+          ],
+          "sameLevelJoins": 436,
+          "levelChanges": 7
+        },
+        {
+          "game": "G50T",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 301,
+          "levels": 7,
+          "approved": 903,
+          "inherited": 0,
+          "operations": 301,
+          "images": 602,
+          "recoveries": [],
+          "sameLevelJoins": 294,
+          "levelChanges": 6
+        }
+      ]
+    },
+    {
+      "series": 3,
+      "job": 149763792190,
+      "actions": 48,
+      "links": 15,
+      "reportSha256": "9d98506f904f96172a41f11fbacf4d1da35bc82e1f630be3d8dbf682a6a9e63b",
+      "verified": true,
+      "chromium": "141.0.7390.37",
+      "rejectedAlteredPatch": true,
+      "normalSummary": {
+        "composed_qualified": 25,
+        "prewritten": 119,
+        "absent": 0
+      },
+      "images": 96,
+      "fields": 144,
+      "readingOrder": [
+        {
+          "game": "ISOS",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 33,
+          "levels": 6,
+          "approved": 99,
+          "inherited": 0,
+          "operations": 33,
+          "images": 66,
+          "recoveries": [],
+          "sameLevelJoins": 27,
+          "levelChanges": 5
+        },
+        {
+          "game": "FUIT",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 190,
+          "levels": 6,
+          "approved": 570,
+          "inherited": 0,
+          "operations": 190,
+          "images": 380,
+          "recoveries": [],
+          "sameLevelJoins": 184,
+          "levelChanges": 5
+        },
+        {
+          "game": "KEYD",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 153,
+          "levels": 6,
+          "approved": 459,
+          "inherited": 0,
+          "operations": 153,
+          "images": 306,
+          "recoveries": [],
+          "sameLevelJoins": 147,
+          "levelChanges": 5
+        }
+      ],
+      "comparisonOrder": [
+        {
+          "game": "ISOS",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 33,
+          "levels": 6,
+          "approved": 99,
+          "inherited": 0,
+          "operations": 33,
+          "images": 66,
+          "recoveries": [],
+          "sameLevelJoins": 27,
+          "levelChanges": 5
+        },
+        {
+          "game": "FUIT",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 190,
+          "levels": 6,
+          "approved": 570,
+          "inherited": 0,
+          "operations": 190,
+          "images": 380,
+          "recoveries": [],
+          "sameLevelJoins": 184,
+          "levelChanges": 5
+        },
+        {
+          "game": "KEYD",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 153,
+          "levels": 6,
+          "approved": 459,
+          "inherited": 0,
+          "operations": 153,
+          "images": 306,
+          "recoveries": [],
+          "sameLevelJoins": 147,
+          "levelChanges": 5
+        }
+      ]
+    },
+    {
+      "series": 4,
+      "job": 149763792147,
+      "actions": 57,
+      "links": 15,
+      "reportSha256": "5e22521c7b5fcfc7f12e9751bd62c19157b56e1dd3421ac786d999c85fce23ae",
+      "verified": true,
+      "chromium": "141.0.7390.37",
+      "rejectedAlteredPatch": true,
+      "normalSummary": {
+        "composed_qualified": 33,
+        "prewritten": 138,
+        "absent": 0
+      },
+      "images": 114,
+      "fields": 171,
+      "readingOrder": [
+        {
+          "game": "GIGO",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 70,
+          "levels": 6,
+          "approved": 210,
+          "inherited": 0,
+          "operations": 70,
+          "images": 140,
+          "recoveries": [],
+          "sameLevelJoins": 64,
+          "levelChanges": 5
+        },
+        {
+          "game": "EVAS",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 86,
+          "levels": 6,
+          "approved": 258,
+          "inherited": 0,
+          "operations": 86,
+          "images": 172,
+          "recoveries": [],
+          "sameLevelJoins": 80,
+          "levelChanges": 5
+        },
+        {
+          "game": "SB26",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 124,
+          "levels": 8,
+          "approved": 372,
+          "inherited": 0,
+          "operations": 124,
+          "images": 248,
+          "recoveries": [],
+          "sameLevelJoins": 116,
+          "levelChanges": 7
+        }
+      ],
+      "comparisonOrder": [
+        {
+          "game": "GIGO",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 70,
+          "levels": 6,
+          "approved": 210,
+          "inherited": 0,
+          "operations": 70,
+          "images": 140,
+          "recoveries": [],
+          "sameLevelJoins": 64,
+          "levelChanges": 5
+        },
+        {
+          "game": "EVAS",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 86,
+          "levels": 6,
+          "approved": 258,
+          "inherited": 0,
+          "operations": 86,
+          "images": 172,
+          "recoveries": [],
+          "sameLevelJoins": 80,
+          "levelChanges": 5
+        },
+        {
+          "game": "SB26",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 124,
+          "levels": 8,
+          "approved": 372,
+          "inherited": 0,
+          "operations": 124,
+          "images": 248,
+          "recoveries": [],
+          "sameLevelJoins": 116,
+          "levelChanges": 7
+        }
+      ]
+    },
+    {
+      "series": 5,
+      "job": 149763792100,
+      "actions": 81,
+      "links": 15,
+      "reportSha256": "414b1346d73d4db2949f59f0a043bc3b7b3c948344dfcf57e09e0c4769eff40d",
+      "verified": true,
+      "chromium": "141.0.7390.37",
+      "rejectedAlteredPatch": true,
+      "normalSummary": {
+        "composed_qualified": 21,
+        "prewritten": 222,
+        "absent": 0
+      },
+      "images": 162,
+      "fields": 243,
+      "readingOrder": [
+        {
+          "game": "TU93",
+          "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+          "actions": 205,
+          "levels": 9,
+          "approved": 615,
+          "inherited": 0,
+          "operations": 205,
+          "images": 410,
+          "recoveries": [],
+          "sameLevelJoins": 196,
+          "levelChanges": 8
+        },
+        {
+          "game": "FITE",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 64,
+          "levels": 6,
+          "approved": 192,
+          "inherited": 0,
+          "operations": 64,
+          "images": 128,
+          "recoveries": [],
+          "sameLevelJoins": 58,
+          "levelChanges": 5
+        },
+        {
+          "game": "SWCH",
+          "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+          "actions": 198,
+          "levels": 6,
+          "approved": 594,
+          "inherited": 0,
+          "operations": 198,
+          "images": 396,
+          "recoveries": [],
+          "sameLevelJoins": 192,
+          "levelChanges": 5
+        }
+      ],
+      "comparisonOrder": [
+        {
+          "game": "TU93",
+          "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+          "actions": 205,
+          "levels": 9,
+          "approved": 615,
+          "inherited": 0,
+          "operations": 205,
+          "images": 410,
+          "recoveries": [],
+          "sameLevelJoins": 196,
+          "levelChanges": 8
+        },
+        {
+          "game": "FITE",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 64,
+          "levels": 6,
+          "approved": 192,
+          "inherited": 0,
+          "operations": 64,
+          "images": 128,
+          "recoveries": [],
+          "sameLevelJoins": 58,
+          "levelChanges": 5
+        },
+        {
+          "game": "SWCH",
+          "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+          "actions": 198,
+          "levels": 6,
+          "approved": 594,
+          "inherited": 0,
+          "operations": 198,
+          "images": 396,
+          "recoveries": [],
+          "sameLevelJoins": 192,
+          "levelChanges": 5
+        }
+      ]
+    },
+    {
+      "series": 6,
+      "job": 149763792703,
+      "actions": 96,
+      "links": 15,
+      "reportSha256": "53d0728063f388b3902c820f0a5d434d4d03e9b6a5f27b689ac6135924899064",
+      "verified": true,
+      "chromium": "141.0.7390.37",
+      "rejectedAlteredPatch": true,
+      "normalSummary": {
+        "composed_qualified": 104,
+        "prewritten": 184,
+        "absent": 0
+      },
+      "images": 192,
+      "fields": 288,
+      "readingOrder": [
+        {
+          "game": "GORI",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 46,
+          "levels": 6,
+          "approved": 138,
+          "inherited": 0,
+          "operations": 46,
+          "images": 92,
+          "recoveries": [],
+          "sameLevelJoins": 40,
+          "levelChanges": 5
+        },
+        {
+          "game": "CD82",
+          "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+          "actions": 111,
+          "levels": 6,
+          "approved": 333,
+          "inherited": 0,
+          "operations": 111,
+          "images": 222,
+          "recoveries": [],
+          "sameLevelJoins": 105,
+          "levelChanges": 5
+        },
+        {
+          "game": "THER",
+          "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+          "actions": 47,
+          "levels": 6,
+          "approved": 141,
+          "inherited": 0,
+          "operations": 47,
+          "images": 94,
+          "recoveries": [],
+          "sameLevelJoins": 41,
+          "levelChanges": 5
+        }
+      ],
+      "comparisonOrder": [
+        {
+          "game": "GORI",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 46,
+          "levels": 6,
+          "approved": 138,
+          "inherited": 0,
+          "operations": 46,
+          "images": 92,
+          "recoveries": [],
+          "sameLevelJoins": 40,
+          "levelChanges": 5
+        },
+        {
+          "game": "CD82",
+          "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+          "actions": 111,
+          "levels": 6,
+          "approved": 333,
+          "inherited": 0,
+          "operations": 111,
+          "images": 222,
+          "recoveries": [],
+          "sameLevelJoins": 105,
+          "levelChanges": 5
+        },
+        {
+          "game": "THER",
+          "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+          "actions": 47,
+          "levels": 6,
+          "approved": 141,
+          "inherited": 0,
+          "operations": 47,
+          "images": 94,
+          "recoveries": [],
+          "sameLevelJoins": 41,
+          "levelChanges": 5
+        }
+      ]
+    },
+    {
+      "series": 7,
+      "job": 149763792415,
+      "actions": 63,
+      "links": 20,
+      "reportSha256": "cd5f092c0501d830435e1265214b15e997bed01a1f8f476127a1c49051f0cb57",
+      "verified": true,
+      "chromium": "141.0.7390.37",
+      "rejectedAlteredPatch": true,
+      "normalSummary": {
+        "composed_qualified": 39,
+        "prewritten": 150,
+        "absent": 0
+      },
+      "images": 126,
+      "fields": 189,
+      "readingOrder": [
+        {
+          "game": "HOLE",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 78,
+          "levels": 6,
+          "approved": 234,
+          "inherited": 0,
+          "operations": 78,
+          "images": 156,
+          "recoveries": [],
+          "sameLevelJoins": 72,
+          "levelChanges": 5
+        },
+        {
+          "game": "ETAG",
+          "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+          "actions": 274,
+          "levels": 6,
+          "approved": 822,
+          "inherited": 0,
+          "operations": 274,
+          "images": 548,
+          "recoveries": [],
+          "sameLevelJoins": 268,
+          "levelChanges": 5
+        },
+        {
+          "game": "KLOT",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 100,
+          "levels": 6,
+          "approved": 300,
+          "inherited": 0,
+          "operations": 100,
+          "images": 200,
+          "recoveries": [],
+          "sameLevelJoins": 94,
+          "levelChanges": 5
+        },
+        {
+          "game": "SP80",
+          "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+          "actions": 110,
+          "levels": 6,
+          "approved": 330,
+          "inherited": 0,
+          "operations": 110,
+          "images": 220,
+          "recoveries": [],
+          "sameLevelJoins": 104,
+          "levelChanges": 5
+        }
+      ],
+      "comparisonOrder": [
+        {
+          "game": "HOLE",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 78,
+          "levels": 6,
+          "approved": 234,
+          "inherited": 0,
+          "operations": 78,
+          "images": 156,
+          "recoveries": [],
+          "sameLevelJoins": 72,
+          "levelChanges": 5
+        },
+        {
+          "game": "ETAG",
+          "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+          "actions": 274,
+          "levels": 6,
+          "approved": 822,
+          "inherited": 0,
+          "operations": 274,
+          "images": 548,
+          "recoveries": [],
+          "sameLevelJoins": 268,
+          "levelChanges": 5
+        },
+        {
+          "game": "KLOT",
+          "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+          "actions": 100,
+          "levels": 6,
+          "approved": 300,
+          "inherited": 0,
+          "operations": 100,
+          "images": 200,
+          "recoveries": [],
+          "sameLevelJoins": 94,
+          "levelChanges": 5
+        },
+        {
+          "game": "SP80",
+          "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+          "actions": 110,
+          "levels": 6,
+          "approved": 330,
+          "inherited": 0,
+          "operations": 110,
+          "images": 220,
+          "recoveries": [],
+          "sameLevelJoins": 104,
+          "levelChanges": 5
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "verified": true,
+    "groups": 7,
+    "commands": 602,
+    "channels": 1809,
+    "images": 1206,
+    "links": 106,
+    "normal": {
+      "composed_qualified": 256,
+      "prewritten": 1553,
+      "absent": 0
+    },
+    "reading": {
+      "actions": 3886,
+      "levels": 136,
+      "approved": 11661,
+      "inherited": 0,
+      "operations": 3887,
+      "images": 7774,
+      "sameLevelJoins": 3751,
+      "levelChanges": 115
+    },
+    "comparison": {
+      "actions": 3886,
+      "levels": 136,
+      "approved": 11661,
+      "inherited": 0,
+      "operations": 3887,
+      "images": 7774,
+      "sameLevelJoins": 3751,
+      "levelChanges": 115
+    }
+  },
+  "protected": {
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "referenceSha": "fb143164f3880149b0d3ea4199ee79388dba969f",
+    "requestSha256": "f4a2c35fb9633099e44c0d462c9b004d03c51729befeecde04bc85774b3e5cd7",
+    "runId": "48634467558",
+    "attempt": "1",
+    "node": "v24.22.3",
+    "command": "npm run test:sic-continuity",
+    "testSha256": "90201b2fc8ec09f8e7fcb3c82344338c701052f8ae853c5c57d38867d65cebfe",
+    "startedAt": "2026-12-10T20:01:11.366Z",
+    "finishedAt": "2026-12-10T20:43:22.008Z",
+    "exitCode": 0,
+    "signal": null,
+    "logSha256": "7071ff0912135f0df26d6b21ff10199bcc152e0d4c70c3ea0b4111cd776ec830",
+    "games": 27,
+    "levels": 175,
+    "commands": 8551,
+    "continued": 4945,
+    "longest": 16,
+    "ss01Series": {
+      "crate": 10,
+      "mirror": 8,
+      "position": 15
+    },
+    "perGame": {
+      "AR25": {
+        "levels": 1,
+        "commands": 17,
+        "continued": 12,
+        "longest": 10
+      },
+      "CGWL": {
+        "levels": 6,
+        "commands": 167,
+        "continued": 45,
+        "longest": 7
+      },
+      "COLM": {
+        "levels": 6,
+        "commands": 103,
+        "continued": 57,
+        "longest": 4
+      },
+      "DC22": {
+        "levels": 6,
+        "commands": 630,
+        "continued": 131,
+        "longest": 16
+      },
+      "ESCT": {
+        "levels": 6,
+        "commands": 118,
+        "continued": 9,
+        "longest": 6
+      },
+      "ETAG": {
+        "levels": 6,
+        "commands": 274,
+        "continued": 223,
+        "longest": 16
+      },
+      "GABA": {
+        "levels": 6,
+        "commands": 447,
+        "continued": 408,
+        "longest": 16
+      },
+      "GRAV": {
+        "levels": 6,
+        "commands": 80,
+        "continued": 15,
+        "longest": 10
+      },
+      "HANO": {
+        "levels": 1,
+        "commands": 6,
+        "continued": 3,
+        "longest": 2
+      },
+      "LF52": {
+        "levels": 10,
+        "commands": 713,
+        "continued": 177,
+        "longest": 13
+      },
+      "LKEY": {
+        "levels": 6,
+        "commands": 119,
+        "continued": 78,
+        "longest": 16
+      },
+      "LS20": {
+        "levels": 7,
+        "commands": 393,
+        "continued": 127,
+        "longest": 14
+      },
+      "PORT": {
+        "levels": 6,
+        "commands": 116,
+        "continued": 65,
+        "longest": 9
+      },
+      "SIGN": {
+        "levels": 6,
+        "commands": 271,
+        "continued": 117,
+        "longest": 10
+      },
+      "SK48": {
+        "levels": 8,
+        "commands": 348,
+        "continued": 297,
+        "longest": 16
+      },
+      "SNAR": {
+        "levels": 6,
+        "commands": 163,
+        "continued": 42,
+        "longest": 8
+      },
+      "SS01": {
+        "levels": 8,
+        "commands": 444,
+        "continued": 243,
+        "longest": 16
+      },
+      "SS02": {
+        "levels": 8,
+        "commands": 546,
+        "continued": 439,
+        "longest": 16
+      },
+      "SS03": {
+        "levels": 8,
+        "commands": 491,
+        "continued": 424,
+        "longest": 16
+      },
+      "SS04": {
+        "levels": 8,
+        "commands": 443,
+        "continued": 374,
+        "longest": 16
+      },
+      "SS05": {
+        "levels": 8,
+        "commands": 393,
+        "continued": 351,
+        "longest": 16
+      },
+      "SS06": {
+        "levels": 8,
+        "commands": 405,
+        "continued": 287,
+        "longest": 16
+      },
+      "SS07": {
+        "levels": 8,
+        "commands": 549,
+        "continued": 437,
+        "longest": 16
+      },
+      "SS10": {
+        "levels": 5,
+        "commands": 307,
+        "continued": 192,
+        "longest": 15
+      },
+      "VOIS": {
+        "levels": 6,
+        "commands": 196,
+        "continued": 130,
+        "longest": 12
+      },
+      "WA30": {
+        "levels": 9,
+        "commands": 613,
+        "continued": 252,
+        "longest": 16
+      },
+      "WEAV": {
+        "levels": 6,
+        "commands": 199,
+        "continued": 10,
+        "longest": 3
+      }
+    },
+    "ticketsSha256": "b7e5fcdc1ae58c96e0e2d7b7f54d35d6e924e5d1f5b6ef47a4f5815d4c899271"
+  },
+  "workflowExecution": {
+    "count": 8,
+    "start": "2026-12-11T05:21:03.7280867Z",
+    "end": "2026-12-11T05:31:01.3012987Z",
+    "wallSeconds": 597.573,
+    "cumulativeSeconds": 3359.001,
+    "peak": 8
+  },
+  "recapture": {
+    "sourceSha": "c6df899ce9bd9deaae1aee851dd2b9644029526e",
+    "sha256": "b1e6dd27d6917e41f97791d6d6c628bbff89bb29caaca1b47e081320f74bb47b",
+    "count": 132,
+    "recovered": [
+      83,
+      84
+    ],
+    "run": 48697500425,
+    "artifact": 16479318014,
+    "digest": "sha256:2a51d1e5ea3fd305bcf00ed798ac43271dbdaec531d5e88fe260c9138289a705",
+    "seconds": 55.737
+  },
+  "archivedExecutions": {
+    "count": 12,
+    "start": "2026-12-10T19:47:56.812Z",
+    "end": "2026-12-10T20:39:19.705Z",
+    "wallSeconds": 3082.893,
+    "cumulativeSeconds": 2422.627,
+    "peak": 4,
+    "games": 26,
+    "uniqueGames": 21
+  },
+  "originals": [
+    {
+      "name": "preparation",
+      "games": [
+        "SP80",
+        "SS03",
+        "SS04"
+      ],
+      "source": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "start": "2026-12-10T19:47:56.812Z",
+      "end": "2026-12-10T19:51:12.046Z"
+    },
+    {
+      "name": "contact",
+      "games": [
+        "SWCH",
+        "THER",
+        "TU93"
+      ],
+      "source": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "start": "2026-12-10T19:48:32.763Z",
+      "end": "2026-12-10T19:52:16.268Z"
+    },
+    {
+      "name": "masks",
+      "games": [
+        "KLOT",
+        "CD82",
+        "HOLE"
+      ],
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "start": "2026-12-10T20:00:42.329Z",
+      "end": "2026-12-10T20:02:41.706Z"
+    },
+    {
+      "name": "exposure",
+      "games": [
+        "EVAS",
+        "FITE"
+      ],
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "start": "2026-12-10T20:01:51.048Z",
+      "end": "2026-12-10T20:03:13.374Z"
+    },
+    {
+      "name": "support",
+      "games": [
+        "DC22",
+        "REGN"
+      ],
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "start": "2026-12-10T20:02:36.191Z",
+      "end": "2026-12-10T20:09:31.562Z"
+    },
+    {
+      "name": "routes",
+      "games": [
+        "G50T",
+        "GORI"
+      ],
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "start": "2026-12-10T20:03:21.590Z",
+      "end": "2026-12-10T20:07:21.187Z"
+    },
+    {
+      "name": "surfaces",
+      "games": [
+        "ETAG",
+        "GIGO",
+        "SB26"
+      ],
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "start": "2026-12-10T20:03:42.463Z",
+      "end": "2026-12-10T20:06:34.744Z"
+    },
+    {
+      "name": "pursuit",
+      "games": [
+        "FUIT",
+        "KEYD",
+        "ISOS"
+      ],
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "start": "2026-12-10T20:03:54.821Z",
+      "end": "2026-12-10T20:06:50.156Z"
+    },
+    {
+      "name": "tool",
+      "games": [
+        "DC22"
+      ],
+      "source": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "start": "2026-12-10T20:15:27.073Z",
+      "end": "2026-12-10T20:23:10.596Z"
+    },
+    {
+      "name": "exchange",
+      "games": [
+        "SS04"
+      ],
+      "source": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "start": "2026-12-10T20:16:03.560Z",
+      "end": "2026-12-10T20:17:58.370Z"
+    },
+    {
+      "name": "diversion",
+      "games": [
+        "TU93",
+        "CD82"
+      ],
+      "source": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "start": "2026-12-10T20:17:55.014Z",
+      "end": "2026-12-10T20:20:37.306Z"
+    },
+    {
+      "name": "crossing",
+      "games": [
+        "ETAG"
+      ],
+      "source": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "start": "2026-12-10T20:38:20.729Z",
+      "end": "2026-12-10T20:39:19.705Z"
+    }
+  ],
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01"
+}

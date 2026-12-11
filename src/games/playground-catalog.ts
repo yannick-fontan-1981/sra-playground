@@ -1,0 +1,19 @@
+import { GAME_CATALOG, SOURCE_REPOSITORY, type GameCatalogEntry } from './catalog.ts';
+
+// This list belongs only to the interactive picker. It never changes the
+// evaluation roster, the reference gallery or the engine's admissions.
+export type PlaygroundEntry = Omit<GameCatalogEntry, 'group'> & {
+  group: GameCatalogEntry['group'] | 'experimental';
+};
+const path='experiments/sic-g03-r04/arc3-v3/engine.mjs';
+export const EXPERIMENTAL_GAMES: readonly PlaygroundEntry[] = [{
+  code: 'PRSM', id: 'prsm-arc3-v3', name: 'Prismes', group: 'experimental',
+  family: 'prismes', levels: 6, availability: 'playable',
+  description: 'A visual circuit puzzle in six levels.',
+  sourcePath: path, sourceUrl: SOURCE_REPOSITORY + '/blob/5fa920c9ec60e446a5e78e0c7768ea0d073ae2ca/' + path,
+}];
+export const PLAYGROUND_GAMES: readonly PlaygroundEntry[] = [...GAME_CATALOG, ...EXPERIMENTAL_GAMES];
+export function getPlaygroundGame(code: string): PlaygroundEntry | undefined {
+  const key = code.trim().toUpperCase();
+  return PLAYGROUND_GAMES.find(entry => entry.code === key);
+}

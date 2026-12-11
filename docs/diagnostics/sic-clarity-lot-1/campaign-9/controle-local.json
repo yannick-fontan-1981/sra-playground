@@ -1,0 +1,62 @@
+{
+  "verified": true,
+  "chromium": "141.0.7390.0",
+  "rejectedAlteredPatch": true,
+  "fields": 33,
+  "images": 22,
+  "normalSummary": {
+    "composed_qualified": 5,
+    "prewritten": 28,
+    "absent": 0
+  },
+  "source": "245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+  "actions": [
+    {
+      "game": "KEYD",
+      "sequence": 54
+    },
+    {
+      "game": "KEYD",
+      "sequence": 60
+    },
+    {
+      "game": "KEYD",
+      "sequence": 61
+    },
+    {
+      "game": "KEYD",
+      "sequence": 62
+    },
+    {
+      "game": "THER",
+      "sequence": 12
+    },
+    {
+      "game": "EVAS",
+      "sequence": 50
+    },
+    {
+      "game": "FITE",
+      "sequence": 18
+    },
+    {
+      "game": "SS04",
+      "sequence": 130
+    },
+    {
+      "game": "SS04",
+      "sequence": 131
+    },
+    {
+      "game": "SS04",
+      "sequence": 239
+    }
+  ],
+  "links": 25,
+  "errors": [],
+  "scope": "Échantillon local complémentaire ; les deux lectures chronologiques complètes sont vérifiées par les sept groupes Actions.",
+  "visuallyInspected": [
+    "KEYD A62",
+    "THER A12"
+  ]
+}

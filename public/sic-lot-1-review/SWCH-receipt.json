@@ -1,0 +1,3706 @@
+{
+  "code": "SWCH",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "5abff8f1a1ae34d1790f965ccfe11f227d440aaae027eeac2c530857dbe3e52f",
+  "frozenSourceTreeFingerprint": "5abff8f1a1ae34d1790f965ccfe11f227d440aaae027eeac2c530857dbe3e52f",
+  "instrumentationSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 85752,
+  "rationaleAudit": {
+    "actions": 198,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 198,
+    "qualified": 0,
+    "gaps": 198,
+    "operations": 198,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 198,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 25,
+        "timeline": 25,
+        "completedAt": 25
+      },
+      {
+        "level": 2,
+        "actions": 20,
+        "timeline": 20,
+        "completedAt": 45
+      },
+      {
+        "level": 3,
+        "actions": 30,
+        "timeline": 30,
+        "completedAt": 75
+      },
+      {
+        "level": 4,
+        "actions": 28,
+        "timeline": 28,
+        "completedAt": 103
+      },
+      {
+        "level": 5,
+        "actions": 48,
+        "timeline": 48,
+        "completedAt": 151
+      },
+      {
+        "level": 6,
+        "actions": 47,
+        "timeline": 47,
+        "completedAt": 198
+      }
+    ]
+  },
+  "eventTrace": "85a7a660e9543e5b103f18d0991cb8b1275f2e2c3fa012819f9e78838411dc8f",
+  "auditMs": 2322,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 190,
+  "gaps": {
+    "continued": {
+      "count": 7,
+      "median": 32
+    },
+    "boundary": {
+      "count": 190,
+      "median": 432
+    }
+  },
+  "series": [
+    5,
+    4
+  ],
+  "pathKinds": [
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 4,
+      "type": "move"
+    }
+  ],
+  "effects": [
+    [
+      4,
+      null,
+      51,
+      [
+        14,
+        17,
+        28,
+        62
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_frame_contact",
+      "Check that the direction moves the piece by one tile",
+      1
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        19,
+        17,
+        28,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      1
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        24,
+        17,
+        33,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      2
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        25,
+        17,
+        38,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      2
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        24,
+        17,
+        43,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      2
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        23,
+        17,
+        43,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      2
+    ],
+    [
+      2,
+      null,
+      3,
+      [
+        22,
+        60,
+        22,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      2
+    ],
+    [
+      3,
+      null,
+      51,
+      [
+        21,
+        22,
+        43,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      7
+    ],
+    [
+      2,
+      null,
+      3,
+      [
+        20,
+        60,
+        20,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      6
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        19,
+        22,
+        43,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        18,
+        22,
+        48,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      6
+    ],
+    [
+      2,
+      null,
+      3,
+      [
+        17,
+        60,
+        17,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      6
+    ],
+    [
+      4,
+      null,
+      84,
+      [
+        14,
+        17,
+        48,
+        62
+      ],
+      7,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        14,
+        17,
+        28,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        19,
+        17,
+        28,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      6
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        24,
+        17,
+        33,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      6
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        25,
+        17,
+        33,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      6
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        24,
+        22,
+        33,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      6
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        23,
+        60,
+        23,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      6
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        22,
+        27,
+        33,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      7
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        21,
+        60,
+        21,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      6
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        20,
+        32,
+        33,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        19,
+        37,
+        38,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      6
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        18,
+        37,
+        43,
+        62
+      ],
+      1,
+      0,
+      "P07",
+      "sic_verify_frame_contact",
+      "Approach the frame through the visible surface and revise the route if a step is refused",
+      6
+    ],
+    [
+      1,
+      null,
+      1263,
+      [
+        1,
+        7,
+        57,
+        62
+      ],
+      1,
+      1,
+      "P02",
+      "sic_verify_frame_contact",
+      "Test the direction into the frame after the piece and frame joined visually",
+      6
+    ],
+    [
+      3,
+      null,
+      1088,
+      [
+        4,
+        7,
+        57,
+        62
+      ],
+      1,
+      1,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test the nearby control and retain the visible map if the room goes dark",
+      1
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        14,
+        12,
+        35,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach an untested control and check whether it reveals the distant room",
+      2
+    ],
+    [
+      3,
+      null,
+      1155,
+      [
+        9,
+        7,
+        58,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach an untested control and check whether it reveals the distant room",
+      3
+    ],
+    [
+      3,
+      null,
+      1155,
+      [
+        9,
+        7,
+        58,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Release the used capacity after observing the distant floor and walls",
+      4
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        14,
+        17,
+        32,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the remaining control and check whether it removes the barrier between the rooms",
+      5
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        14,
+        22,
+        31,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the remaining control and check whether it removes the barrier between the rooms",
+      6
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        14,
+        27,
+        30,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the remaining control and check whether it removes the barrier between the rooms",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        14,
+        32,
+        29,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the remaining control and check whether it removes the barrier between the rooms",
+      7
+    ],
+    [
+      2,
+      null,
+      28,
+      [
+        14,
+        22,
+        32,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the remaining control and check whether it removes the barrier between the rooms",
+      7
+    ],
+    [
+      1,
+      null,
+      51,
+      [
+        14,
+        32,
+        27,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Cross the verified passage using floor observed when the rooms were lit",
+      7
+    ],
+    [
+      1,
+      null,
+      51,
+      [
+        14,
+        27,
+        26,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Cross the verified passage using floor observed when the rooms were lit",
+      7
+    ],
+    [
+      1,
+      null,
+      51,
+      [
+        14,
+        22,
+        25,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Cross the verified passage using floor observed when the rooms were lit",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        14,
+        22,
+        24,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Cross the verified passage using floor observed when the rooms were lit",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        19,
+        22,
+        28,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Cross the verified passage using floor observed when the rooms were lit",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        22,
+        22,
+        33,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Cross the verified passage using floor observed when the rooms were lit",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        21,
+        22,
+        38,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Cross the verified passage using floor observed when the rooms were lit",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        20,
+        22,
+        43,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Cross the verified passage using floor observed when the rooms were lit",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        19,
+        22,
+        43,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Cross the verified passage using floor observed when the rooms were lit",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        18,
+        27,
+        43,
+        62
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_frame_contact",
+      "Cross the verified passage using floor observed when the rooms were lit",
+      7
+    ],
+    [
+      4,
+      null,
+      925,
+      [
+        3,
+        2,
+        60,
+        62
+      ],
+      1,
+      2,
+      "P02",
+      "sic_verify_frame_contact",
+      "Test the direction into the frame after the piece and frame joined visually",
+      7
+    ],
+    [
+      3,
+      null,
+      659,
+      [
+        4,
+        2,
+        60,
+        62
+      ],
+      1,
+      2,
+      "P05",
+      "sic_verify_frame_contact",
+      "Free a visible capacity unit while keeping the observed map",
+      1
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        14,
+        7,
+        22,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      2
+    ],
+    [
+      3,
+      null,
+      1359,
+      [
+        4,
+        12,
+        60,
+        62
+      ],
+      1,
+      2,
+      "P05",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      3
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        14,
+        12,
+        23,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      4
+    ],
+    [
+      2,
+      null,
+      82,
+      [
+        19,
+        12,
+        30,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      5
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        19,
+        17,
+        30,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      6
+    ],
+    [
+      3,
+      null,
+      43,
+      [
+        14,
+        22,
+        29,
+        62
+      ],
+      1,
+      2,
+      "P05",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      2,
+      null,
+      52,
+      [
+        19,
+        22,
+        28,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        19,
+        27,
+        27,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        19,
+        32,
+        26,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        19,
+        37,
+        25,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      3,
+      null,
+      83,
+      [
+        14,
+        42,
+        35,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      3,
+      null,
+      53,
+      [
+        9,
+        42,
+        35,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      1,
+      null,
+      776,
+      [
+        9,
+        2,
+        60,
+        62
+      ],
+      1,
+      2,
+      "P05",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      1,
+      null,
+      776,
+      [
+        9,
+        2,
+        60,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Free a visible capacity unit while keeping the observed map",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        9,
+        42,
+        32,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        9,
+        47,
+        31,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        14,
+        47,
+        30,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        19,
+        47,
+        29,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        24,
+        47,
+        33,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        27,
+        47,
+        38,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        26,
+        47,
+        43,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        25,
+        47,
+        48,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      1,
+      null,
+      53,
+      [
+        24,
+        42,
+        48,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      43,
+      [
+        23,
+        27,
+        51,
+        62
+      ],
+      1,
+      2,
+      "P05",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      1,
+      null,
+      53,
+      [
+        22,
+        37,
+        48,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      53,
+      [
+        21,
+        32,
+        48,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      53,
+      [
+        20,
+        27,
+        48,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      52,
+      [
+        19,
+        22,
+        48,
+        62
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      2145,
+      [
+        4,
+        2,
+        58,
+        62
+      ],
+      1,
+      3,
+      "P02",
+      "sic_verify_frame_contact",
+      "Test the direction into the frame after the piece and frame joined visually",
+      7
+    ],
+    [
+      3,
+      null,
+      640,
+      [
+        4,
+        2,
+        60,
+        62
+      ],
+      1,
+      3,
+      "P05",
+      "sic_verify_frame_contact",
+      "Free a visible capacity unit while keeping the observed map",
+      1
+    ],
+    [
+      4,
+      null,
+      740,
+      [
+        19,
+        2,
+        60,
+        62
+      ],
+      1,
+      3,
+      "P05",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      2
+    ],
+    [
+      4,
+      null,
+      740,
+      [
+        19,
+        2,
+        60,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Free a visible capacity unit while keeping the observed map",
+      3
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        14,
+        7,
+        20,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      4
+    ],
+    [
+      3,
+      null,
+      1378,
+      [
+        4,
+        12,
+        60,
+        62
+      ],
+      1,
+      3,
+      "P05",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      5
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        14,
+        12,
+        23,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      6
+    ],
+    [
+      2,
+      null,
+      82,
+      [
+        18,
+        12,
+        28,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        19,
+        17,
+        28,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      3,
+      null,
+      43,
+      [
+        14,
+        22,
+        27,
+        62
+      ],
+      1,
+      3,
+      "P05",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      2,
+      null,
+      52,
+      [
+        19,
+        22,
+        26,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        19,
+        27,
+        25,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        19,
+        32,
+        24,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        19,
+        37,
+        23,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      3,
+      null,
+      83,
+      [
+        14,
+        42,
+        33,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        14,
+        42,
+        33,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        14,
+        47,
+        32,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        19,
+        47,
+        31,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        24,
+        47,
+        33,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        29,
+        47,
+        38,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        28,
+        47,
+        43,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        27,
+        47,
+        48,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      1,
+      null,
+      53,
+      [
+        26,
+        42,
+        48,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      43,
+      [
+        25,
+        27,
+        51,
+        62
+      ],
+      1,
+      3,
+      "P05",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      1,
+      null,
+      53,
+      [
+        24,
+        37,
+        48,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      53,
+      [
+        23,
+        32,
+        48,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      53,
+      [
+        22,
+        27,
+        48,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      52,
+      [
+        21,
+        22,
+        48,
+        62
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      1733,
+      [
+        4,
+        7,
+        61,
+        62
+      ],
+      1,
+      4,
+      "P02",
+      "sic_verify_frame_contact",
+      "Test the direction into the frame after the piece and frame joined visually",
+      7
+    ],
+    [
+      3,
+      null,
+      1284,
+      [
+        4,
+        2,
+        61,
+        62
+      ],
+      1,
+      4,
+      "P05",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      1
+    ],
+    [
+      3,
+      null,
+      1284,
+      [
+        4,
+        2,
+        61,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Free a visible capacity unit while keeping the observed map",
+      2
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        14,
+        7,
+        41,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      3
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        19,
+        7,
+        40,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      4
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        24,
+        7,
+        39,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      5
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        29,
+        7,
+        38,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      6
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        34,
+        7,
+        43,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        36,
+        7,
+        43,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      2,
+      null,
+      82,
+      [
+        36,
+        12,
+        46,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      3,
+      null,
+      789,
+      [
+        4,
+        19,
+        61,
+        62
+      ],
+      1,
+      4,
+      "P05",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      1,
+      null,
+      51,
+      [
+        39,
+        12,
+        45,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      1,
+      null,
+      51,
+      [
+        39,
+        7,
+        44,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      3,
+      null,
+      51,
+      [
+        34,
+        7,
+        43,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      3,
+      null,
+      51,
+      [
+        29,
+        7,
+        42,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      3,
+      null,
+      51,
+      [
+        24,
+        7,
+        41,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      3,
+      null,
+      51,
+      [
+        19,
+        7,
+        40,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        19,
+        7,
+        39,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        19,
+        12,
+        38,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      3,
+      null,
+      51,
+      [
+        14,
+        17,
+        37,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      3,
+      null,
+      43,
+      [
+        11,
+        17,
+        36,
+        62
+      ],
+      1,
+      4,
+      "P05",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        14,
+        17,
+        35,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      2,
+      null,
+      52,
+      [
+        19,
+        17,
+        34,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        19,
+        22,
+        33,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      2,
+      null,
+      83,
+      [
+        19,
+        27,
+        43,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        19,
+        32,
+        43,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        24,
+        32,
+        42,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        29,
+        32,
+        41,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        34,
+        32,
+        43,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        39,
+        32,
+        48,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      43,
+      [
+        14,
+        32,
+        51,
+        62
+      ],
+      1,
+      4,
+      "P05",
+      "sic_verify_frame_contact",
+      "Open the passage between two surveyed rooms while keeping capacity available",
+      7
+    ],
+    [
+      3,
+      null,
+      53,
+      [
+        37,
+        32,
+        48,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      3,
+      null,
+      53,
+      [
+        34,
+        32,
+        43,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      3,
+      null,
+      53,
+      [
+        29,
+        32,
+        38,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      3,
+      null,
+      53,
+      [
+        24,
+        32,
+        34,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      3,
+      null,
+      53,
+      [
+        19,
+        32,
+        33,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      3,
+      null,
+      53,
+      [
+        14,
+        32,
+        32,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      3,
+      null,
+      53,
+      [
+        9,
+        32,
+        31,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      1,
+      null,
+      866,
+      [
+        4,
+        7,
+        61,
+        62
+      ],
+      1,
+      4,
+      "P05",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        9,
+        32,
+        29,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        14,
+        32,
+        28,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        14,
+        37,
+        27,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      2,
+      null,
+      53,
+      [
+        14,
+        42,
+        26,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        14,
+        47,
+        25,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        19,
+        47,
+        28,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      53,
+      [
+        23,
+        42,
+        28,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        22,
+        42,
+        33,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      4,
+      null,
+      53,
+      [
+        21,
+        42,
+        38,
+        62
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      2,
+      null,
+      1895,
+      [
+        4,
+        7,
+        61,
+        62
+      ],
+      1,
+      5,
+      "P02",
+      "sic_verify_frame_contact",
+      "Test the direction into the frame after the piece and frame joined visually",
+      7
+    ],
+    [
+      3,
+      null,
+      708,
+      [
+        4,
+        2,
+        59,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      1
+    ],
+    [
+      3,
+      null,
+      708,
+      [
+        4,
+        2,
+        59,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Free a visible capacity unit while keeping the observed map",
+      2
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        14,
+        7,
+        48,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      3
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        14,
+        12,
+        47,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      4
+    ],
+    [
+      2,
+      null,
+      76,
+      [
+        19,
+        12,
+        55,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      5
+    ],
+    [
+      2,
+      null,
+      48,
+      [
+        19,
+        17,
+        23,
+        26
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the next passage while keeping lighting capacity available",
+      6
+    ],
+    [
+      3,
+      null,
+      25,
+      [
+        14,
+        22,
+        23,
+        30
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Open the next passage while keeping lighting capacity available",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        19,
+        22,
+        55,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        19,
+        27,
+        54,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        19,
+        32,
+        53,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      3,
+      null,
+      3,
+      [
+        52,
+        60,
+        52,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        19,
+        37,
+        51,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      3,
+      null,
+      51,
+      [
+        14,
+        42,
+        50,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      2,
+      null,
+      67,
+      [
+        14,
+        42,
+        55,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the visible refill before the movement reserve runs out",
+      7
+    ],
+    [
+      3,
+      null,
+      48,
+      [
+        9,
+        47,
+        18,
+        51
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      1,
+      null,
+      48,
+      [
+        9,
+        42,
+        13,
+        51
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      1,
+      null,
+      767,
+      [
+        9,
+        2,
+        59,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Reach the control that reveals the next uncharted room",
+      7
+    ],
+    [
+      1,
+      null,
+      767,
+      [
+        9,
+        2,
+        59,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Free a visible capacity unit while keeping the observed map",
+      7
+    ],
+    [
+      4,
+      null,
+      48,
+      [
+        9,
+        42,
+        18,
+        46
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the next passage while keeping lighting capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        14,
+        42,
+        55,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Open the next passage while keeping lighting capacity available",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        19,
+        42,
+        54,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        24,
+        42,
+        53,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        52,
+        60,
+        52,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        29,
+        42,
+        51,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        29,
+        47,
+        50,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        34,
+        47,
+        49,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        39,
+        47,
+        48,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        47,
+        60,
+        47,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      1,
+      null,
+      51,
+      [
+        44,
+        42,
+        48,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      4,
+      null,
+      28,
+      [
+        44,
+        29,
+        51,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Open the next passage while keeping lighting capacity available",
+      7
+    ],
+    [
+      1,
+      null,
+      3,
+      [
+        44,
+        60,
+        44,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      3,
+      null,
+      3,
+      [
+        43,
+        60,
+        43,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      2,
+      null,
+      51,
+      [
+        42,
+        42,
+        48,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      2,
+      null,
+      3,
+      [
+        41,
+        60,
+        41,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      3,
+      null,
+      51,
+      [
+        39,
+        47,
+        48,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      3,
+      null,
+      51,
+      [
+        34,
+        47,
+        43,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      3,
+      null,
+      51,
+      [
+        29,
+        47,
+        38,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      51,
+      [
+        29,
+        42,
+        37,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      51,
+      [
+        29,
+        37,
+        36,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        29,
+        37,
+        38,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      4,
+      null,
+      3,
+      [
+        34,
+        60,
+        34,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      1,
+      null,
+      51,
+      [
+        33,
+        32,
+        38,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        32,
+        32,
+        43,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      4,
+      null,
+      51,
+      [
+        31,
+        32,
+        48,
+        62
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_frame_contact",
+      "Test one dark tile on the route to the next visible target",
+      7
+    ],
+    [
+      1,
+      null,
+      51,
+      [
+        30,
+        27,
+        48,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      51,
+      [
+        29,
+        22,
+        48,
+        62
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_frame_contact",
+      "Reach the exit through the opened gates and remembered terrain",
+      7
+    ],
+    [
+      1,
+      null,
+      38,
+      [
+        11,
+        18,
+        48,
+        62
+      ],
+      1,
+      6,
+      "P02",
+      "sic_verify_frame_contact",
+      "Test the direction into the frame after the piece and frame joined visually",
+      7
+    ]
+  ],
+  "decisions": {
+    "P05": 46,
+    "P07": 146,
+    "P02": 6
+  },
+  "usage": {
+    "sic_verify_frame_contact": 198
+  },
+  "actions": 198,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 198,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 6771,
+      "budget": {
+        "actions": 30,
+        "activeTimeMs": 17000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 25,
+      "ms": 7753,
+      "gameMs": 118,
+      "costs": {
+        "init": {
+          "ms": 891,
+          "count": 1
+        },
+        "advance": {
+          "ms": 4060,
+          "count": 25
+        },
+        "resume": {
+          "ms": 2014,
+          "count": 17
+        }
+      },
+      "graph": "a5e96020fd0781dee3f6ce3934bba419b27afcecb6ae3a0e167b20c3347dc993",
+      "deltas": 4442,
+      "acquiredRecords": 25,
+      "nodes": 614,
+      "traceEvents": 122,
+      "prefixHash": "c73007473fee951eb29663e83927e436f8c26b83c12e2fd88c90da2979355d07",
+      "scoredMs": 7593,
+      "settlementMs": 158
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 6018,
+      "budget": {
+        "actions": 25,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 20,
+      "ms": 6735,
+      "gameMs": 89,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 3938,
+          "count": 20
+        },
+        "resume": {
+          "ms": 2208,
+          "count": 20
+        }
+      },
+      "graph": "865636b38c484a549f7565ecf862038466878d347cc4705b8a4f5e425aa2d257",
+      "deltas": 8915,
+      "acquiredRecords": 45,
+      "nodes": 827,
+      "traceEvents": 128,
+      "prefixHash": "07f47a6df260de8a13d6cc8476fb3e427358bc61a90a3e7c974ed9d6930fe21a",
+      "scoredMs": 6564,
+      "settlementMs": 171
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 11314,
+      "budget": {
+        "actions": 36,
+        "activeTimeMs": 24000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 30,
+      "ms": 12442,
+      "gameMs": 131,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 8168,
+          "count": 30
+        },
+        "resume": {
+          "ms": 3361,
+          "count": 30
+        }
+      },
+      "graph": "add12958e4b8b363e363419fad7368ee59ddd7bc2bafc2c6b87a78355d243f71",
+      "deltas": 15701,
+      "acquiredRecords": 75,
+      "nodes": 1223,
+      "traceEvents": 128,
+      "prefixHash": "f9a2e8f773a32b383a5b3d25ce047aeb894607188ba13c05a8b3e4535647ad48",
+      "scoredMs": 12208,
+      "settlementMs": 234
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 11219,
+      "budget": {
+        "actions": 34,
+        "activeTimeMs": 23000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 28,
+      "ms": 12258,
+      "gameMs": 123,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 8085,
+          "count": 28
+        },
+        "resume": {
+          "ms": 3351,
+          "count": 28
+        }
+      },
+      "graph": "03f2461cd0cccb18651c7cf7e78dbb5ef48d34a1e9d31769043d2a6d9c9935c2",
+      "deltas": 22066,
+      "acquiredRecords": 103,
+      "nodes": 1624,
+      "traceEvents": 128,
+      "prefixHash": "b9e6c8a82b2978e03508b3998e7f5176cf9b89f9ca060ae75f6e38c6188b4cbe",
+      "scoredMs": 12045,
+      "settlementMs": 213
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 22027,
+      "budget": {
+        "actions": 58,
+        "activeTimeMs": 41000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 48,
+      "ms": 23947,
+      "gameMs": 213,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 15632,
+          "count": 48
+        },
+        "resume": {
+          "ms": 6852,
+          "count": 48
+        }
+      },
+      "graph": "9b9cd1dc4dd626cc9c26f8010563362e84b9ac841abd33cd4059d1ad97eb16bd",
+      "deltas": 32998,
+      "acquiredRecords": 151,
+      "nodes": 2332,
+      "traceEvents": 128,
+      "prefixHash": "daf38b600ea4261a9b774f9f358af7068dcdb840dd8e5a99cf18ffd90935a3f0",
+      "scoredMs": 23673,
+      "settlementMs": 274
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 19985,
+      "budget": {
+        "actions": 57,
+        "activeTimeMs": 37000,
+        "source": "docs/architecture/sic-v8-validation.md :: SWCH niveau 6, traverser une salle sans éclairage",
+        "timeBasis": "measured"
+      },
+      "actions": 47,
+      "ms": 21959,
+      "gameMs": 202,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 14618,
+          "count": 47
+        },
+        "resume": {
+          "ms": 5871,
+          "count": 47
+        }
+      },
+      "graph": "2efa549068164792b4567a5c2dd19303c00bbb081e8f3672fb4985369d07ecb9",
+      "deltas": 43671,
+      "acquiredRecords": 198,
+      "nodes": 2993,
+      "traceEvents": 128,
+      "prefixHash": "f56ccebadc1cf91f371ed680b44e7075a52447e40c4cd38fee9c10405ada7b77",
+      "scoredMs": 21651,
+      "settlementMs": 308
+    }
+  ],
+  "trace": "f56ccebadc1cf91f371ed680b44e7075a52447e40c4cd38fee9c10405ada7b77",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

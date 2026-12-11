@@ -1,0 +1,5169 @@
+{
+  "code": "ETAG",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "5f99d0576392ea3e2ee44e5171d21d19cf8129b2e9c9c35b4c0c605268f8a401",
+  "frozenSourceTreeFingerprint": "5f99d0576392ea3e2ee44e5171d21d19cf8129b2e9c9c35b4c0c605268f8a401",
+  "instrumentationSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 51628,
+  "rationaleAudit": {
+    "actions": 274,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 274,
+    "qualified": 0,
+    "gaps": 274,
+    "operations": 274,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 274,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 7,
+        "timeline": 7,
+        "completedAt": 7
+      },
+      {
+        "level": 2,
+        "actions": 35,
+        "timeline": 35,
+        "completedAt": 42
+      },
+      {
+        "level": 3,
+        "actions": 40,
+        "timeline": 40,
+        "completedAt": 82
+      },
+      {
+        "level": 4,
+        "actions": 46,
+        "timeline": 46,
+        "completedAt": 128
+      },
+      {
+        "level": 5,
+        "actions": 66,
+        "timeline": 66,
+        "completedAt": 194
+      },
+      {
+        "level": 6,
+        "actions": 80,
+        "timeline": 80,
+        "completedAt": 274
+      }
+    ]
+  },
+  "eventTrace": "5403450124ae3742a92b50926400edeab77f7fd14a6cc71a0e3781b30b498666",
+  "auditMs": 1896,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 50,
+  "gaps": {
+    "continued": {
+      "count": 223,
+      "median": 22
+    },
+    "boundary": {
+      "count": 50,
+      "median": 883
+    }
+  },
+  "series": [
+    3,
+    5,
+    12,
+    6,
+    10,
+    6,
+    6,
+    14,
+    6,
+    6,
+    7,
+    5,
+    3,
+    10,
+    7,
+    5,
+    7,
+    6,
+    6,
+    6,
+    6,
+    16,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    5,
+    6,
+    7,
+    16,
+    6,
+    7,
+    5,
+    6,
+    7
+  ],
+  "pathKinds": [
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 12,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 10,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 14,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 7,
+      "type": "move"
+    },
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 10,
+      "type": "move"
+    },
+    {
+      "length": 7,
+      "type": "move"
+    },
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 7,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 7,
+      "type": "move"
+    },
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 7,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 7,
+      "type": "move"
+    },
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 7,
+      "type": "move"
+    }
+  ],
+  "effects": [
+    [
+      1,
+      null,
+      605,
+      [
+        6,
+        6,
+        63,
+        61
+      ],
+      1,
+      0,
+      "P05",
+      "sic_switched_surface",
+      "Test access through the visible opening",
+      1
+    ],
+    [
+      4,
+      null,
+      2,
+      [
+        59,
+        61,
+        60,
+        61
+      ],
+      1,
+      0,
+      "P07",
+      "sic_switched_surface",
+      "Use the current surface to reach the last observed target position",
+      1
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        12,
+        22,
+        58,
+        61
+      ],
+      1,
+      0,
+      "P07",
+      "sic_switched_surface",
+      "Use the current surface to reach the last observed target position",
+      2
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        12,
+        22,
+        57,
+        61
+      ],
+      1,
+      0,
+      "P07",
+      "sic_switched_surface",
+      "Use the current surface to reach the last observed target position",
+      2
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        17,
+        22,
+        55,
+        61
+      ],
+      1,
+      0,
+      "P07",
+      "sic_switched_surface",
+      "Use the current surface to reach the last observed target position",
+      2
+    ],
+    [
+      2,
+      null,
+      606,
+      [
+        6,
+        6,
+        63,
+        61
+      ],
+      1,
+      0,
+      "P05",
+      "sic_switched_surface",
+      "Test access through the visible opening",
+      5
+    ],
+    [
+      2,
+      null,
+      868,
+      [
+        5,
+        6,
+        63,
+        63
+      ],
+      3,
+      1,
+      "P02",
+      "sic_switched_surface",
+      "Test contact with the visible target",
+      6
+    ],
+    [
+      2,
+      null,
+      649,
+      [
+        5,
+        6,
+        63,
+        60
+      ],
+      1,
+      1,
+      "P05",
+      "sic_switched_surface",
+      "Test a passage whose arrival is still unknown",
+      3
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        17,
+        42,
+        61,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      4
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        17,
+        47,
+        23,
+        48
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      4
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        22,
+        47,
+        60,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      4
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        27,
+        47,
+        33,
+        48
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      4
+    ],
+    [
+      1,
+      null,
+      646,
+      [
+        5,
+        6,
+        63,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      4
+    ],
+    [
+      2,
+      null,
+      641,
+      [
+        5,
+        6,
+        63,
+        60
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        32,
+        42,
+        58,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        27,
+        47,
+        33,
+        48
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        27,
+        42,
+        57,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        27,
+        37,
+        28,
+        43
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        27,
+        32,
+        56,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        27,
+        27,
+        28,
+        33
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        27,
+        22,
+        55,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        22,
+        22,
+        54,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        17,
+        22,
+        23,
+        23
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        12,
+        22,
+        53,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      1,
+      null,
+      649,
+      [
+        5,
+        6,
+        63,
+        60
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Cross using a passage located on both surfaces",
+      7
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        12,
+        12,
+        52,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        12,
+        12,
+        18,
+        13
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        17,
+        12,
+        51,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        17,
+        17,
+        18,
+        23
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        17,
+        22,
+        50,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      942,
+      [
+        6,
+        6,
+        63,
+        54
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        22,
+        12,
+        49,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        12,
+        28,
+        13
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        27,
+        12,
+        48,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        27,
+        17,
+        47,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        22,
+        28,
+        28
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        27,
+        27,
+        46,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        32,
+        28,
+        38
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        27,
+        37,
+        45,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        32,
+        37,
+        38,
+        38
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      939,
+      [
+        6,
+        6,
+        63,
+        61
+      ],
+      1,
+      1,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      995,
+      [
+        5,
+        1,
+        63,
+        63
+      ],
+      3,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      807,
+      [
+        5,
+        1,
+        63,
+        54
+      ],
+      1,
+      2,
+      "P05",
+      "sic_switched_surface",
+      "Test a passage whose arrival is still unknown",
+      8
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        17,
+        12,
+        18,
+        18
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        17,
+        17,
+        61,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        22,
+        12,
+        23,
+        18
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        22,
+        7,
+        60,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        7,
+        28,
+        8
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      828,
+      [
+        5,
+        6,
+        63,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        12,
+        28,
+        18
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        27,
+        17,
+        33,
+        18
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        32,
+        12,
+        58,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        32,
+        7,
+        33,
+        13
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        32,
+        7,
+        57,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      594,
+      [
+        5,
+        6,
+        63,
+        60
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        37,
+        12,
+        56,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        32,
+        17,
+        38,
+        18
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        27,
+        17,
+        33,
+        18
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        27,
+        17,
+        55,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        22,
+        28,
+        28
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        27,
+        27,
+        54,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        32,
+        28,
+        38
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        27,
+        37,
+        53,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        42,
+        28,
+        48
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        47,
+        28,
+        53
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        22,
+        52,
+        52,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        17,
+        52,
+        23,
+        53
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        12,
+        52,
+        51,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      594,
+      [
+        5,
+        6,
+        63,
+        60
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        12,
+        42,
+        50,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        12,
+        42,
+        18,
+        43
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        17,
+        42,
+        18,
+        48
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        17,
+        47,
+        49,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        17,
+        52,
+        23,
+        53
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      828,
+      [
+        5,
+        6,
+        63,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        22,
+        42,
+        23,
+        48
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        22,
+        42,
+        47,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        42,
+        28,
+        48
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        47,
+        28,
+        53
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        27,
+        52,
+        46,
+        61
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      803,
+      [
+        5,
+        1,
+        63,
+        54
+      ],
+      1,
+      2,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      1131,
+      [
+        5,
+        1,
+        63,
+        63
+      ],
+      3,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      1002,
+      [
+        5,
+        11,
+        63,
+        60
+      ],
+      1,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        7,
+        12,
+        8,
+        18
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        7,
+        12,
+        13,
+        13
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        12,
+        13,
+        18
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        12,
+        17,
+        61,
+        61
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        12,
+        22,
+        18,
+        23
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        17,
+        22,
+        23,
+        23
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      1161,
+      [
+        5,
+        11,
+        63,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      9
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        22,
+        12,
+        60,
+        61
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        12,
+        28,
+        13
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        27,
+        12,
+        33,
+        13
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        32,
+        12,
+        38,
+        13
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      1161,
+      [
+        5,
+        11,
+        63,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        37,
+        17,
+        59,
+        61
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        32,
+        22,
+        38,
+        23
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      998,
+      [
+        5,
+        11,
+        63,
+        60
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        32,
+        27,
+        33,
+        33
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        27,
+        32,
+        58,
+        61
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        32,
+        28,
+        38
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        37,
+        28,
+        43
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        22,
+        42,
+        28,
+        43
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        22,
+        42,
+        57,
+        61
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        17,
+        47,
+        23,
+        48
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        12,
+        47,
+        18,
+        48
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        7,
+        47,
+        13,
+        48
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      1002,
+      [
+        5,
+        11,
+        63,
+        60
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        7,
+        37,
+        56,
+        61
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        7,
+        37,
+        13,
+        38
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        37,
+        13,
+        43
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        42,
+        13,
+        48
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        12,
+        47,
+        55,
+        61
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        17,
+        47,
+        23,
+        48
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      1161,
+      [
+        5,
+        11,
+        63,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        22,
+        37,
+        23,
+        43
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        37,
+        28,
+        38
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        27,
+        37,
+        54,
+        61
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        32,
+        37,
+        38,
+        38
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      1161,
+      [
+        5,
+        11,
+        63,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        37,
+        42,
+        38,
+        48
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        37,
+        47,
+        53,
+        61
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        42,
+        42,
+        43,
+        48
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        42,
+        37,
+        43,
+        43
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        42,
+        37,
+        48,
+        38
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        47,
+        37,
+        53,
+        61
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      998,
+      [
+        5,
+        11,
+        63,
+        60
+      ],
+      1,
+      3,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      996,
+      [
+        5,
+        2,
+        63,
+        63
+      ],
+      3,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      845,
+      [
+        6,
+        2,
+        63,
+        54
+      ],
+      1,
+      4,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        17,
+        13,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        12,
+        22,
+        18,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        17,
+        17,
+        18,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        17,
+        12,
+        61,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        17,
+        12,
+        23,
+        13
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      847,
+      [
+        6,
+        6,
+        63,
+        54
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        22,
+        17,
+        23,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        22,
+        22,
+        60,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        27,
+        17,
+        28,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        27,
+        12,
+        28,
+        18
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        27,
+        12,
+        33,
+        13
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      873,
+      [
+        10,
+        6,
+        63,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        32,
+        17,
+        33,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        32,
+        22,
+        38,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        37,
+        17,
+        38,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        37,
+        12,
+        58,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        37,
+        12,
+        43,
+        13
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      844,
+      [
+        5,
+        6,
+        63,
+        54
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        42,
+        17,
+        43,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        42,
+        22,
+        57,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        47,
+        17,
+        48,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        47,
+        12,
+        48,
+        18
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        47,
+        12,
+        53,
+        13
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      933,
+      [
+        6,
+        6,
+        63,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        52,
+        17,
+        53,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        47,
+        22,
+        53,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        42,
+        22,
+        48,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        37,
+        22,
+        55,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        32,
+        22,
+        38,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        27,
+        22,
+        33,
+        23
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        22,
+        28,
+        28
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        27,
+        27,
+        54,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        32,
+        28,
+        38
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        37,
+        28,
+        43
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        27,
+        42,
+        28,
+        48
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        22,
+        47,
+        53,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        17,
+        47,
+        23,
+        48
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        12,
+        47,
+        18,
+        48
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        7,
+        47,
+        13,
+        48
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      933,
+      [
+        6,
+        6,
+        63,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        7,
+        37,
+        8,
+        43
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        7,
+        37,
+        13,
+        38
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        37,
+        13,
+        43
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        12,
+        42,
+        51,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        12,
+        47,
+        18,
+        48
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      844,
+      [
+        5,
+        6,
+        63,
+        54
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        17,
+        37,
+        18,
+        43
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        17,
+        37,
+        50,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        22,
+        37,
+        23,
+        43
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        22,
+        42,
+        23,
+        48
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        47,
+        28,
+        48
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      873,
+      [
+        10,
+        6,
+        63,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        27,
+        37,
+        28,
+        43
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        27,
+        37,
+        33,
+        38
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        32,
+        37,
+        33,
+        43
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        32,
+        42,
+        48,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        32,
+        47,
+        38,
+        48
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      847,
+      [
+        6,
+        6,
+        63,
+        54
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        37,
+        37,
+        38,
+        43
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        37,
+        37,
+        47,
+        61
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        42,
+        37,
+        43,
+        43
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        42,
+        42,
+        43,
+        48
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        42,
+        47,
+        48,
+        48
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      841,
+      [
+        6,
+        2,
+        63,
+        54
+      ],
+      1,
+      4,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      1031,
+      [
+        5,
+        2,
+        63,
+        63
+      ],
+      3,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      910,
+      [
+        6,
+        6,
+        63,
+        60
+      ],
+      1,
+      5,
+      "P05",
+      "sic_switched_surface",
+      "Test a passage whose arrival is still unknown",
+      10
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        7,
+        37,
+        8,
+        43
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        7,
+        37,
+        13,
+        38
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      9,
+      [
+        12,
+        37,
+        61,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        42,
+        13,
+        48
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        12,
+        47,
+        18,
+        48
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      502,
+      [
+        5,
+        6,
+        63,
+        54
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        17,
+        37,
+        60,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        12,
+        37,
+        18,
+        38
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        37,
+        13,
+        43
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        42,
+        13,
+        48
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        12,
+        47,
+        59,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        17,
+        47,
+        23,
+        48
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      1066,
+      [
+        5,
+        6,
+        63,
+        54
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        22,
+        37,
+        58,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        37,
+        28,
+        38
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        27,
+        37,
+        33,
+        38
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        32,
+        37,
+        38,
+        38
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      1067,
+      [
+        5,
+        6,
+        63,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        37,
+        42,
+        38,
+        48
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        37,
+        47,
+        43,
+        48
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        42,
+        42,
+        43,
+        48
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        42,
+        37,
+        56,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        42,
+        37,
+        48,
+        38
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      502,
+      [
+        5,
+        6,
+        63,
+        54
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        47,
+        42,
+        48,
+        48
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        42,
+        47,
+        55,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        42,
+        42,
+        43,
+        48
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        42,
+        37,
+        43,
+        43
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        42,
+        37,
+        54,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        47,
+        37,
+        53,
+        38
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      910,
+      [
+        6,
+        6,
+        63,
+        60
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        52,
+        42,
+        53,
+        48
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        47,
+        47,
+        53,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        47,
+        42,
+        48,
+        48
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        47,
+        37,
+        48,
+        43
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        42,
+        37,
+        48,
+        38
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        37,
+        37,
+        52,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        32,
+        37,
+        38,
+        38
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        27,
+        37,
+        33,
+        38
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        27,
+        32,
+        28,
+        38
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        27,
+        27,
+        51,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        27,
+        22,
+        28,
+        28
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        22,
+        22,
+        28,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        17,
+        22,
+        50,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        12,
+        22,
+        18,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        7,
+        22,
+        13,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      910,
+      [
+        6,
+        6,
+        63,
+        60
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        7,
+        12,
+        49,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        7,
+        12,
+        13,
+        13
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        12,
+        13,
+        18
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        17,
+        13,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        12,
+        22,
+        48,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      502,
+      [
+        5,
+        6,
+        63,
+        54
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        17,
+        12,
+        18,
+        18
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        12,
+        12,
+        47,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        12,
+        13,
+        18
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        12,
+        17,
+        13,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        12,
+        22,
+        18,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        17,
+        22,
+        46,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      1066,
+      [
+        5,
+        6,
+        63,
+        54
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        22,
+        12,
+        23,
+        18
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        22,
+        12,
+        28,
+        13
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        27,
+        12,
+        45,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        32,
+        12,
+        38,
+        13
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      1066,
+      [
+        5,
+        6,
+        63,
+        54
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        37,
+        17,
+        38,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        37,
+        22,
+        44,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        42,
+        17,
+        43,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        42,
+        12,
+        43,
+        18
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        42,
+        12,
+        48,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      502,
+      [
+        5,
+        6,
+        63,
+        54
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      8,
+      [
+        47,
+        17,
+        48,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      3,
+      null,
+      8,
+      [
+        42,
+        22,
+        48,
+        23
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      9,
+      [
+        42,
+        17,
+        43,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      1,
+      null,
+      8,
+      [
+        42,
+        12,
+        43,
+        18
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        42,
+        12,
+        48,
+        13
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      4,
+      null,
+      8,
+      [
+        47,
+        12,
+        53,
+        13
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      907,
+      [
+        6,
+        6,
+        63,
+        61
+      ],
+      1,
+      5,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        17,
+        53,
+        63
+      ],
+      3,
+      6,
+      "P07",
+      "sic_switched_surface",
+      "Move through a visible cell toward the next passage or destination",
+      11
+    ]
+  ],
+  "decisions": {
+    "P05": 5,
+    "P07": 266,
+    "P02": 1,
+    "witnessedPreview": 2
+  },
+  "usage": {
+    "sic_switched_surface": 272,
+    "sic_test_prepared_effects": 2
+  },
+  "actions": 274,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 274,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 1741,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 7,
+      "ms": 1865,
+      "gameMs": 39,
+      "costs": {
+        "init": {
+          "ms": 610,
+          "count": 1
+        },
+        "advance": {
+          "ms": 801,
+          "count": 7
+        },
+        "resume": {
+          "ms": 324,
+          "count": 4
+        }
+      },
+      "graph": "24ef17b1c95039c1280a51934a5b70d73a654f9f689fc4dee84d4aa917ceca35",
+      "deltas": 1529,
+      "acquiredRecords": 7,
+      "nodes": 470,
+      "traceEvents": 34,
+      "prefixHash": "fa59891322e73aeb1069b27230f36be95d4245bd53e3f195965b5f93c5ec4eaf",
+      "scoredMs": 1768,
+      "settlementMs": 96
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 4127,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 35,
+      "ms": 4603,
+      "gameMs": 150,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 3588,
+          "count": 35
+        },
+        "resume": {
+          "ms": 482,
+          "count": 6
+        }
+      },
+      "graph": "eaf9f643b2141310b085c1eca75a057af68e67c1820c3d283c0ae04c1bf7ebb1",
+      "deltas": 2989,
+      "acquiredRecords": 42,
+      "nodes": 652,
+      "traceEvents": 128,
+      "prefixHash": "7d636c82ddaecf0375ab9e6b1222a1fc06021affc63a7b6fe3cfe54b4ecf6ca9",
+      "scoredMs": 4318,
+      "settlementMs": 285
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 6119,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 40,
+      "ms": 6676,
+      "gameMs": 158,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 5335,
+          "count": 40
+        },
+        "resume": {
+          "ms": 729,
+          "count": 7
+        }
+      },
+      "graph": "7c73a19dbdb84afde220f76a14167983942610d1bc64cabfbb0b565c6d841527",
+      "deltas": 4780,
+      "acquiredRecords": 82,
+      "nodes": 952,
+      "traceEvents": 128,
+      "prefixHash": "d07295768a0b2bc02f0e2f83b2a35981e9cb8a8a5fd398016f798aa39378fc47",
+      "scoredMs": 6287,
+      "settlementMs": 388
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 8109,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 46,
+      "ms": 8774,
+      "gameMs": 192,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 6695,
+          "count": 46
+        },
+        "resume": {
+          "ms": 1349,
+          "count": 9
+        }
+      },
+      "graph": "859157a20889cfe527eaa43085c7e2c2f76977479ad6acbbbf21501fe2865b25",
+      "deltas": 7087,
+      "acquiredRecords": 128,
+      "nodes": 1342,
+      "traceEvents": 128,
+      "prefixHash": "31ae7fb7d1570f02c405624820c000e1bf22690a3a5d258df6fed4781a530b42",
+      "scoredMs": 8266,
+      "settlementMs": 508
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 11625,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 66,
+      "ms": 12629,
+      "gameMs": 264,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 10033,
+          "count": 66
+        },
+        "resume": {
+          "ms": 1533,
+          "count": 11
+        }
+      },
+      "graph": "2c727b7f56420cec38f3ff230d9d53031be8101a350b8533604603e8c1313694",
+      "deltas": 9960,
+      "acquiredRecords": 194,
+      "nodes": 1872,
+      "traceEvents": 128,
+      "prefixHash": "9a40397cfc463edf35081b0e9d464aaa51320605bd9e3696136a85558718b0b2",
+      "scoredMs": 12107,
+      "settlementMs": 522
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 15269,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 80,
+      "ms": 16460,
+      "gameMs": 313,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 13245,
+          "count": 80
+        },
+        "resume": {
+          "ms": 1950,
+          "count": 13
+        }
+      },
+      "graph": "b9bd583974aca2a1255bfe68a1e2127cfa8d1531146a6751b76e5b64bca235b2",
+      "deltas": 13413,
+      "acquiredRecords": 274,
+      "nodes": 2556,
+      "traceEvents": 128,
+      "prefixHash": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
+      "scoredMs": 15819,
+      "settlementMs": 641
+    }
+  ],
+  "trace": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

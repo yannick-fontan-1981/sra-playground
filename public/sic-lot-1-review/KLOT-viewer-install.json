@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "KLOT",
+  "sourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+  "reviewSha256": "853e373013f64ce8a5be8d531742d9a3878304fee33c4780dd59fa321ee11608",
+  "proofSha256": "e85e8318e6c676c6fd5056835374bcfe6a4876d90c319ae0e6cb8a58abc1e711",
+  "counts": {
+    "reason": {
+      "approved": 85,
+      "rejected": 15,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 89,
+      "rejected": 11,
+      "pending": 0
+    },
+    "result": {
+      "approved": 0,
+      "rejected": 100,
+      "pending": 0
+    }
+  },
+  "fields": 300,
+  "nativeReplay": false
+}

@@ -1,0 +1,451 @@
+{
+  "total": {
+    "signed": 1143,
+    "reset": 3,
+    "potential": 2774,
+    "other": 7741
+  },
+  "samples": [
+    {
+      "game": "KLOT",
+      "groups": {
+        "signed": {
+          "count": 155,
+          "sha256": "d02f1614b9ad6ee51b6d34e6f103bac92ad7d2e8d433c6079a910996e81594c1"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 107,
+          "sha256": "aaa2916cf50fb6db7f92ccfb3f246fa72985f912e262354033de03fe8e2ea0bf"
+        },
+        "other": {
+          "count": 38,
+          "sha256": "182fcfa364089f0499cca09e3efb1c6a3dc55311ea2f074b7a4c85bc125d9d87"
+        }
+      }
+    },
+    {
+      "game": "GORI",
+      "groups": {
+        "signed": {
+          "count": 54,
+          "sha256": "18bfc3f2e85042f21042434dfbeb9ba32d4c38eeabd252e7f5a35a34a839616d"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 45,
+          "sha256": "a3960147c4e6a204be9a37a286b4befd7b9bbc42d06dd67e3a0e5616812a0159"
+        },
+        "other": {
+          "count": 39,
+          "sha256": "85e1faf8d91cec3c1e3753f96a3d6acadfc39accd74bf969af30700c66e53b58"
+        }
+      }
+    },
+    {
+      "game": "REGN",
+      "groups": {
+        "signed": {
+          "count": 21,
+          "sha256": "b27f4e8dfb26732438d3d744cdbc33b8efec310f5c00623f3850fc0c67ef957d"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 4,
+          "sha256": "2f45735dace4fe309f8a510bc61b5d36015117984b124ccfff422ce605edd9f0"
+        },
+        "other": {
+          "count": 371,
+          "sha256": "e889ffb7ab4b0b63e927b0419384930a5cab13bc81d5a6fa6d0deac041c7adb5"
+        }
+      }
+    },
+    {
+      "game": "CD82",
+      "groups": {
+        "signed": {
+          "count": 140,
+          "sha256": "39e6f93e9bc31835b9afe4e2e50d6e9ed80d0a6e5963e94f5a46af406f13cedd"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 11,
+          "sha256": "e3f5928647cd50ec753d1b78f0f68541f825f35da8200d2411dd54243d2c3170"
+        },
+        "other": {
+          "count": 182,
+          "sha256": "7703543accaab5fcf0a259df7eccbcd180b9de0c4904f18839b987785080335b"
+        }
+      }
+    },
+    {
+      "game": "DC22",
+      "groups": {
+        "signed": {
+          "count": 1,
+          "sha256": "9f318a4fdd50ee8f12aa09b0c7051996c8874527ba21eb3a1f99e5c35ad7db61"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 56,
+          "sha256": "110ad880138b3e85ab95b1126d995b7ca7f3616ff9a95e1bcc5fee5ea551520e"
+        },
+        "other": {
+          "count": 1833,
+          "sha256": "7ca43a76d877a1b86c8beddc29d339fcf971ee784a0168fec6231fa6dbcc5d2f"
+        }
+      }
+    },
+    {
+      "game": "ETAG",
+      "groups": {
+        "signed": {
+          "count": 231,
+          "sha256": "9bea63589f78674a7f74f83a7a67ee52f35498d3995f16f31c8a9379ef49d749"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 459,
+          "sha256": "d9a34dd963b154909472ca8dce30fc3e41a310c6352890c5f40f3065c411c782"
+        },
+        "other": {
+          "count": 132,
+          "sha256": "e43cfea728c329adad11600022a0f383c47b8bdc665cb10c7b316dfd085e2beb"
+        }
+      }
+    },
+    {
+      "game": "EVAS",
+      "groups": {
+        "signed": {
+          "count": 35,
+          "sha256": "a7f26f6b163b65331c97ddde104e95c0909ba64df151a166f11da9f659f6c635"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 5,
+          "sha256": "315d29f6fbf74e91edb0e2cd56c40b18f806818d56c78417c4cdf003236f4a7f"
+        },
+        "other": {
+          "count": 218,
+          "sha256": "f4e633b18bb866e538465b11dda09330b779b0c29f094d3741c5bd29bdc4ec3a"
+        }
+      }
+    },
+    {
+      "game": "FITE",
+      "groups": {
+        "signed": {
+          "count": 46,
+          "sha256": "f9e17fd7d00b9e59161d8038c912c61d422513c46e5b562f82d685f5692e71d8"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 25,
+          "sha256": "c2f6efa325b0f8fb12058447cbdc992f57db2a7cca59fa9ce88c5bc90c9f22bf"
+        },
+        "other": {
+          "count": 121,
+          "sha256": "e6ff3d103ae92417b453040707a965ba0fd863b7d41868723b87f958b816ab07"
+        }
+      }
+    },
+    {
+      "game": "FUIT",
+      "groups": {
+        "signed": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 294,
+          "sha256": "079dbb82d3af9cbd4925ee09f6d5277411512d38dfc963ed74b53fb25ca5ce31"
+        },
+        "other": {
+          "count": 276,
+          "sha256": "9ef6b6e8da938f67a014814a31fecb3dad3a17704b0a8dfe6e9f8d90174796e6"
+        }
+      }
+    },
+    {
+      "game": "G50T",
+      "groups": {
+        "signed": {
+          "count": 90,
+          "sha256": "05dd37da60f79bf9d4c4f7341301e817f014a3892e09e01a4ea3d627390fb0e8"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 29,
+          "sha256": "0330c8762944e1908b9113dd9538f232836a2080730baf0df54c72e319d4d17c"
+        },
+        "other": {
+          "count": 784,
+          "sha256": "af7d572c5ff3287cedb11a24c0c96645199c5cb097b2d51afcc41d6d8f094e13"
+        }
+      }
+    },
+    {
+      "game": "GIGO",
+      "groups": {
+        "signed": {
+          "count": 25,
+          "sha256": "9d0c7da4c37979cdfcd42092b953886f8219eeb51c962ed2d88380f23f715392"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 2,
+          "sha256": "a166bed6ee57efd6214249a1a56fbfbe725c4690d243100e018656e51bf2adb6"
+        },
+        "other": {
+          "count": 183,
+          "sha256": "63c2c6f2d0f2d7ba0d73a248fab3ef0bab8a7b612164841aa74220281177c984"
+        }
+      }
+    },
+    {
+      "game": "HOLE",
+      "groups": {
+        "signed": {
+          "count": 141,
+          "sha256": "cc39c45da299d9e2eba83a5cf7e1588f524a01dee18cfc11a96b9c8b5561fb82"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 41,
+          "sha256": "d53f2ab8ecc4d3d1e1cc9ee232b5ecdfdf99b472519521be7d7889cdd7e123c5"
+        },
+        "other": {
+          "count": 52,
+          "sha256": "9d81a6ba49ed06fb200755a37455854d67234b2f855f184b8882585727f993cf"
+        }
+      }
+    },
+    {
+      "game": "ISOS",
+      "groups": {
+        "signed": {
+          "count": 6,
+          "sha256": "2b1097b30277a113d1ba975a626464975db5534fe349bf26052c3d54447b275a"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 5,
+          "sha256": "6f206d3ee5a8c296ab86950afbf08773da550583ecc7cb79fdf5ee97e94d1f90"
+        },
+        "other": {
+          "count": 88,
+          "sha256": "a869251caa0cfad2af97f195e5105528f45be46d261227c0cdc1a8f6a0f4b57e"
+        }
+      }
+    },
+    {
+      "game": "KEYD",
+      "groups": {
+        "signed": {
+          "count": 91,
+          "sha256": "525d0dd97ed12dca32d25cfff9094d113e37204820dcd2def60d8d7c47e84416"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 118,
+          "sha256": "d1c4774c005c820f22eaa9e8efff1d47c972812b09b87b213d5aa210cf2b03a4"
+        },
+        "other": {
+          "count": 250,
+          "sha256": "92515324585764f26b97438dcdff1dfdf5a75ec040833e98b61a2d3d8d4cd28e"
+        }
+      }
+    },
+    {
+      "game": "SB26",
+      "groups": {
+        "signed": {
+          "count": 107,
+          "sha256": "d66093c17af7d39107cf0bdcd10ffa0358e5e7f02550006e926c6e73fc075961"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 116,
+          "sha256": "447ec6a45834984de9dd962b8787b4a9d6fd6339b0de685a8cf109c682596df8"
+        },
+        "other": {
+          "count": 149,
+          "sha256": "0aef41aeffeeb9ea05dcd49c0bdaecb85f18a33de61cc6b776a0e0937618f67e"
+        }
+      }
+    },
+    {
+      "game": "SP80",
+      "groups": {
+        "signed": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 228,
+          "sha256": "6bcf9ec6cce8558050f44e030885385a38e83d7298fe025755749f62f8065259"
+        },
+        "other": {
+          "count": 102,
+          "sha256": "5ff3a3422a015d81f8f300cc32930d7bbfea6d90c1376dc076a449b7b0869a47"
+        }
+      }
+    },
+    {
+      "game": "SS03",
+      "groups": {
+        "signed": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 332,
+          "sha256": "998e96ee3de14db67211280a46c38b7a30da99498e94e47579f5e76e1747cfbd"
+        },
+        "other": {
+          "count": 1141,
+          "sha256": "af9d58a523a5dab173880071ec9b0d45c6585de1ed5923a6dc690257765bd109"
+        }
+      }
+    },
+    {
+      "game": "SS04",
+      "groups": {
+        "signed": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "reset": {
+          "count": 3,
+          "sha256": "a3ab4455ea79d108fd713d85ee2e95a9b9db4b4875f637d7e8de67fea53ef8cd"
+        },
+        "potential": {
+          "count": 369,
+          "sha256": "dbe3166aaedae120b1c25f935327c1e4b96a9611f51363c9d5db597199523805"
+        },
+        "other": {
+          "count": 960,
+          "sha256": "7209777c1f972e92983711dc8581abbf0d0e705c786d31afe1af327246268d09"
+        }
+      }
+    },
+    {
+      "game": "SWCH",
+      "groups": {
+        "signed": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 214,
+          "sha256": "3368f9ea0e20c9a911176249aa59ca251af16a70af21489f08d0a45a02ee40d7"
+        },
+        "other": {
+          "count": 380,
+          "sha256": "8f0812a692b9efa1b359e0ecf0fe8813515bce74a0573e2974f060d5e4d66217"
+        }
+      }
+    },
+    {
+      "game": "THER",
+      "groups": {
+        "signed": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 63,
+          "sha256": "2024023ba0a02742ce763f17b3e5bff6f533d87e6f72e4d0b43408dd7cbbe203"
+        },
+        "other": {
+          "count": 78,
+          "sha256": "2268d083d00a29ab099b2d05c761bffe72ef9c14173b8457fb3a433201fe53c9"
+        }
+      }
+    },
+    {
+      "game": "TU93",
+      "groups": {
+        "signed": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "reset": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "potential": {
+          "count": 251,
+          "sha256": "7c19c590b784699671aeac99bd423ee8eaf6777ff2490ea30322eb4ceec60dd1"
+        },
+        "other": {
+          "count": 364,
+          "sha256": "e941681c6edacbbae397e1834d4ec2f57ddf04d6eeb265267f5d0f529e5d77d6"
+        }
+      }
+    }
+  ]
+}

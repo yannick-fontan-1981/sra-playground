@@ -1,0 +1,17 @@
+# Lot 1 · Résumé ordinaire
+
+[PR 321](https://github.com/yannick-fontan-1981/sra-playground/pull/321), branche `codex/sic-clarity-lot-1`. C10 896fcb059a5b87857af369eb8b44da7099c21717, [revue](campaign-10/BILAN-21.md) sur 2a34ae3d8807745c662b56210017210ca002c83f, run 48788148139 avec 8 succès. Main initial 1e48ce6c03513fe87ef14be3f751fe5031a7fd01 à [929 blancs](main-1e48ce6c.json), C10 à 1 146. Les 47 révisions ne valent pas admission.
+
+Pilote DC22 48818700931, archive 16542980154, trois liens et deux comparaisons. Première qualification fee5da3b, run 48820703949, 278 tests et 26 témoins. SS04 en budget ordinaire, reset A130, trois champs et retour à A120 validés par 48824648955 (16543359239). Les [45 rapprochements](ordinary-pairs.json) complètent 5 428 signatures. [6 619 composés](ordinary-admissions.json), [5 042 replis](ordinary-unresolved.json) à contrôler sur les 21 parties.
+
+Production combinée 6155eb0f8cbd2594f2061506d619496a7efa76b4 avec main a892ea9f7bde40ee8f3b8d13615660591a5d0441 (#322). Site v383, source 2479a83d248be1dd76cfdb5ea41ec118a3efef4d identique à ce main avant livraison. [Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651) en cours. Contrôles 16546340173, 957 champs protégés identiques, seul le test historique ESCT attend encore l’empreinte de choice-rationale.ts avant #322. Le test corrigé exige les empreintes des fichiers réels et le catalogue G complet. Les 118 gestes dont 20 escortes et les contrôles négatifs passent en local. Ce changement ne touche aucun fichier livré.
+
+Comparer les 21 rapports au SHA de production, vérifier les contrôles de PR et le contrôle corrigé, fusionner puis publier. Contrôle local utile avec `node scripts/verify-sic-integration-retained.mjs && node --test tests/sic-esct-g-escort-admission.test.mjs`.
+
+## Livraison #321 · 11 décembre 2026
+
+Têtes relues avant intervention, `e96c3b360b742037a0c8cc9ae4d1cbabbbb4273d` et `a892ea9f7bde40ee8f3b8d13615660591a5d0441`. Fusion de contrôle `cfa0d0d1e8f73ce9179dea589a31ff66e2f43d87`. [Continuité 30/30](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48826954917) et [ESCT corrigé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48826944809) réussis.
+
+[Strict 48826954902](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48826954902), archive 16548111051. Seul WA30 s’arrête au L9 après A608 (P02, 50 497 ms), 61 gestes sur 80, à 51 001 ms pour 51 000. Huit préfixes publics identiques à 48820710078 et 48815814852, 547 gestes. L8 coûte 83 730 ms contre 63 743 sur le lot 2 (48825834019). Le L9 réussi de 48820710078 coûte 44 990 ms pour 66 gestes. Vérifier le coût du même trajet sans modifier les limites, le chronomètre ou les conditions d’arrivée. Ne pas relancer seulement l’agrégateur.
+
+Les neuf groupes Chromium 48825689651 sur 6155eb0f ont réussi. Agrégation initiale ignorée après le contrôle ESCT depuis corrigé. Rapprochement indépendant des 63 canaux des 21 rapports, 136 niveaux, 3 886 gestes et un reset, 6 619 composés et 5 042 orange RGB(232,149,56), aucun absent. Les 597 variations de texte par rapport à C10 interdisent de recopier sa note. Empreinte SHA-256 de la liste index et JS `18fdfade0b9ce56932378d9ca05fa6b7d32d46dc68b0dca9012d93d5ef2371ff`. Conserver le lien A130→A120 de SS04 et les deux sens A195↔196 de DC22. À faire ensuite, vérifier les contrôles sur le dernier candidat, fusionner, comparer l’arbre et le build à livrer, puis contrôler le site privé en partant du L1.

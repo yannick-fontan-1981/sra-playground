@@ -1,0 +1,15 @@
+{
+  "REGN": {
+    "sourceSha": "c6df899ce9bd9deaae1aee851dd2b9644029526e",
+    "sha256": "b1e6dd27d6917e41f97791d6d6c628bbff89bb29caaca1b47e081320f74bb47b",
+    "count": 132,
+    "recovered": [
+      83,
+      84
+    ],
+    "run": 48697500425,
+    "artifact": 16479318014,
+    "digest": "sha256:2a51d1e5ea3fd305bcf00ed798ac43271dbdaec531d5e88fe260c9138289a705",
+    "seconds": 55.737
+  }
+}

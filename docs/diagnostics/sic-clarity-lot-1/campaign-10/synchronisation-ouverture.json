@@ -1,0 +1,29 @@
+{
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "lot1": "3fb4aed9aa52b4869b35ea8947478cd1f92ee634",
+  "ahead": 107,
+  "behind": 0,
+  "otherRefs": {
+    "lot2": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "lot3": "d90c0070fbdb11ccd77b2f83d10480498b1c036e",
+    "lot4": "d74f659ae1e18bb2f40b314f3fff7dafbfd32ed0",
+    "lot5": "fe48882abacf72fed9b34939049522afc14bfc0b",
+    "integration": "68e774ac756073ea03e71441072f0e1adb42fbdd"
+  },
+  "changes": [
+    "docs/diagnostics/sic-clarity-lot-3/REPRISE.md",
+    "docs/diagnostics/sic-clarity-lot-3/SCORES.md",
+    "docs/diagnostics/sic-clarity-lot-3/compile-22.py",
+    "docs/diagnostics/sic-clarity-lot-3/series-22-execution.json",
+    "docs/diagnostics/sic-clarity-lot-3/series-22-images/SS01-13.png",
+    "docs/diagnostics/sic-clarity-lot-3/series-22-images/SS01-270.png",
+    "docs/diagnostics/sic-clarity-lot-3/series-22-images/SS01-299.png",
+    "docs/diagnostics/sic-clarity-lot-3/series-22-images/SS05-331.png",
+    "docs/diagnostics/sic-clarity-lot-3/series-22-manifest.json",
+    "docs/diagnostics/sic-clarity-lot-3/series-22-rating-review.json",
+    "docs/diagnostics/sic-clarity-lot-3/series-22-results.json",
+    "docs/diagnostics/sic-clarity-lot-3/series-22-validation.json",
+    "docs/diagnostics/sic-clarity-lot-3/series-22.md"
+  ],
+  "previous": "../campaign-9/synchronisation-finale.json"
+}

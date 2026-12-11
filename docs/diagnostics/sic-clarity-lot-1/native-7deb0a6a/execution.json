@@ -1,0 +1,16 @@
+{
+  "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+  "games": [
+    "SWCH",
+    "THER",
+    "TU93"
+  ],
+  "startedAt": "2026-12-10T15:03:26.502Z",
+  "finishedAt": "2026-12-10T15:07:13.960Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "startLevel": 1,
+  "workers": 1,
+  "serial": true
+}

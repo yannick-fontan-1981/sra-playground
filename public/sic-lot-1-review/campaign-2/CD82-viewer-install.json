@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "CD82",
+  "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+  "reviewSha256": "873d3abe5f3310b5c5f858155ab2e1f25d4032044b904852d76b5e3a5ffa3ace",
+  "proofSha256": "0f02e7dfa34b126c522935af4d439c5c614e4af7612c11c6fde1997ee50ceb73",
+  "counts": {
+    "reason": {
+      "approved": 58,
+      "rejected": 53,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 87,
+      "rejected": 24,
+      "pending": 0
+    },
+    "result": {
+      "approved": 6,
+      "rejected": 105,
+      "pending": 0
+    }
+  },
+  "fields": 333,
+  "nativeReplay": false
+}
