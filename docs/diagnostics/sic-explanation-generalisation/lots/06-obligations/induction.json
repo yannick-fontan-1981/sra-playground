@@ -1,0 +1,251 @@
+{
+  "source": "162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+  "artifact": 16487189501,
+  "orders": [
+    null,
+    [
+      "hold_contact",
+      "measure_shift"
+    ],
+    [
+      "measure_shift",
+      "hold_contact"
+    ]
+  ],
+  "log": [
+    {
+      "sequence": 60,
+      "stage": "fit",
+      "input": {
+        "status": "ready",
+        "targets": [
+          {
+            "position": [
+              32,
+              20
+            ],
+            "role": "measure_shift"
+          },
+          {
+            "position": [
+              20,
+              50
+            ],
+            "role": "hold_contact"
+          },
+          {
+            "position": [
+              38,
+              32
+            ],
+            "role": "hold_contact"
+          }
+        ],
+        "measured": []
+      },
+      "oldOrder": null,
+      "prediction": [
+        "[20,50]",
+        "[32,20]",
+        "[38,32]"
+      ],
+      "label": [
+        "[32,20]"
+      ],
+      "error": true,
+      "remaining": 1
+    },
+    {
+      "sequence": 68,
+      "stage": "fit",
+      "input": {
+        "status": "ready",
+        "targets": [
+          {
+            "position": [
+              20,
+              50
+            ],
+            "role": "hold_contact"
+          },
+          {
+            "position": [
+              38,
+              32
+            ],
+            "role": "hold_contact"
+          }
+        ],
+        "measured": [
+          {
+            "position": [
+              32,
+              20
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:68:frame:027f0ce95433fe30",
+            "tick": 8,
+            "retained": false
+          }
+        ]
+      },
+      "oldOrder": [
+        "measure_shift",
+        "hold_contact"
+      ],
+      "prediction": [
+        "[20,50]",
+        "[38,32]"
+      ],
+      "label": [
+        "[20,50]",
+        "[38,32]"
+      ],
+      "error": false,
+      "remaining": 1
+    },
+    {
+      "sequence": 155,
+      "stage": "frozen",
+      "input": {
+        "status": "ready",
+        "targets": [
+          {
+            "position": [
+              2,
+              8
+            ],
+            "role": "measure_shift"
+          },
+          {
+            "position": [
+              20,
+              26
+            ],
+            "role": "measure_shift"
+          },
+          {
+            "position": [
+              20,
+              38
+            ],
+            "role": "hold_contact"
+          }
+        ],
+        "measured": []
+      },
+      "oldOrder": [
+        "measure_shift",
+        "hold_contact"
+      ],
+      "prediction": [
+        "[2,8]",
+        "[20,26]"
+      ],
+      "label": [
+        "[2,8]",
+        "[20,26]"
+      ],
+      "error": false,
+      "remaining": 1
+    },
+    {
+      "sequence": 156,
+      "stage": "frozen",
+      "input": {
+        "status": "ready",
+        "targets": [
+          {
+            "position": [
+              20,
+              26
+            ],
+            "role": "measure_shift"
+          },
+          {
+            "position": [
+              20,
+              38
+            ],
+            "role": "hold_contact"
+          }
+        ],
+        "measured": [
+          {
+            "position": [
+              2,
+              8
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:156:frame:276ceba45d13c830",
+            "tick": 1,
+            "retained": false
+          }
+        ]
+      },
+      "oldOrder": [
+        "measure_shift",
+        "hold_contact"
+      ],
+      "prediction": [
+        "[20,26]"
+      ],
+      "label": [
+        "[20,26]"
+      ],
+      "error": false,
+      "remaining": 1
+    },
+    {
+      "sequence": 162,
+      "stage": "frozen",
+      "input": {
+        "status": "ready",
+        "targets": [
+          {
+            "position": [
+              20,
+              38
+            ],
+            "role": "hold_contact"
+          }
+        ],
+        "measured": [
+          {
+            "position": [
+              2,
+              8
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:156:frame:276ceba45d13c830",
+            "tick": 1,
+            "retained": true
+          },
+          {
+            "position": [
+              20,
+              26
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:162:frame:14b9d02aea019979",
+            "tick": 7,
+            "retained": false
+          }
+        ]
+      },
+      "oldOrder": [
+        "measure_shift",
+        "hold_contact"
+      ],
+      "prediction": [
+        "[20,38]"
+      ],
+      "label": [
+        "[20,38]"
+      ],
+      "error": false,
+      "remaining": 1
+    }
+  ],
+  "emitted": [
+    "measure_shift",
+    "hold_contact"
+  ],
+  "finalErrors": []
+}
