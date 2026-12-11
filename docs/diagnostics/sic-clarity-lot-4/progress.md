@@ -55,3 +55,7 @@ Après ddf4e4950226690965fbdb4fe48b2c2291e010f9, [48798461780](https://github.co
 ## Série 11 · comparaison des trois champs
 
 Après 18c2112d8cd08c18f2d7253e8af5a0065ad78638, [qualification](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48802809930) en cours. [Comparaisons](pass-10/examples.md) de 643 gestes, dont toutes les modifications. Le témoin LS20 conserve 1 179 paires de textes sur 393 commandes. Les deux parcours WA30 concordent, y compris la suite des positions du porteur de A327 à A338. Les nouvelles appréciations éditoriales sont de 4,4 pour AS66 et 4,6 pour SS02. Les 19 autres notes sont maintenues. Vérifier l’archive et chaque certificat avant synchronisation.
+
+## Série 12 · qualification et synchronisation
+
+Après 4fc302c3c47e9058ac5029fbfc7a038d60105878, [48802809930](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48802809930) certifie 10 065 positions sans refus. Archive 16532145784 vérifiée. 9 798 signatures identiques à P9, 228 renouvelées, 39 ajouts. Les 118 pertes P8 gardent leur texte. Parmi les 1 817 antérieures, six Why changent. Aucune nouvelle perte. Le fetch et la synchronisation avec main 1e48ce6c03513fe87ef14be3f751fe5031a7fd01 après qualification ne modifient pas la source. La branche contient déjà main. Vérifier le registre et lancer l’intégrité de la restitution.
