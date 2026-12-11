@@ -1,3 +1,14 @@
+# Reprise Prismes · G03
+
+## Livraison vérifiée le 11 décembre 2026
+
+- [PR #326](https://github.com/yannick-fontan-1981/sra-playground/pull/326) depuis `experiment/prismes-sra-playground-20261211`, tête poussée `e482ed32cf2f697ee77f3921f04724985174ec9b`. 2 jobs Prismes, 11 de rejeu strict et 30 de continuité réussis. Fusion confirmée sur [main](https://github.com/yannick-fontan-1981/sra-playground/commit/7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6) à `7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6`.
+- [Prismes sur le site existant](https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM#playground), version **385**, déploiement `appgdep_6b1c64179c74819187d413a19ebd9ad3` réussi, politique d’accès privée inchangée. SHA local et distant Sites `a1f943ad21608134999014bb5728e04099567b76`. Une publication concomitante a avancé la source Sites pendant l’envoi. Le premier envoi local a été rejeté sans écrasement. Après réouverture, les sources Git de la version 385, du build local, de la tête qualifiée et de main ont toutes l’arbre `bc7f7d2728da6f8c3f3979205729a84f5cc976b7`. Aucune seconde version déclenchée. Le hash d’archive déclaré par l’hébergeur pour les 513 fichiers est `sha256:85d9e6fe3d6d5667c9c9521bdb67c6c2428b91a62ea476fcc1eb864439951c24`.
+
+## Étape suivante
+
+Relever les contrôles manuels et un seul Solve All dans une nouvelle session depuis L1 sur le site publié. Les [traces de qualification](BILAN.md) ci-dessous ne remplacent pas cette mesure.
+
 # Prismes et G03 — point de reprise du 11 décembre 2026
 
 Branche de suivi `docs/prismes-g03-livraison-20261211`. Publication visée sur le site privé existant, sans changement d’accès. Aucun changement du moteur, du protocole ou des budgets.
