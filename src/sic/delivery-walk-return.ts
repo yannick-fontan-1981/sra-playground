@@ -184,10 +184,14 @@ function contactResult(receipt:DirectionalReturn, choice:CapturedChoiceRationale
       // The old receiver belongs to the earlier board. The same appearance
       // across levels does not establish the identity of an individual.
       if (!prior && earlier && supportsEarlierRemoval(earlier,receipt,choice,r.beforeRef)) {
-        clauses.push(action('show', { subject:noun('observation',{of:reference('level',earlier.level),
-          evidenceActionRef:earlier.ref}), tense:'past',
+        // The earlier displacement is the cargo's. The subsequent contact
+        // is a separate observation, not a track into the current level.
+        clauses.push(action('show',{subject:noun('observation',{of:reference('level',earlier.level),
+          evidenceActionRef:earlier.ref}),tense:'past',
           content:action('move',{subject:noun('piece',{article:'a'}),origin:noun('receiver',{location:at(earlier.from)}),
-            destination:{preposition:'to',term:at(earlier.to)},tense:'past'}) }));
+            destination:{preposition:'to',term:at(earlier.to)},tense:'past'})}),
+          action('precede',{subject:noun('move',{article:'this'}),tense:'past',
+            object:noun('contact',{location:reference('level',earlier.level),evidenceActionRef:earlier.contactRef})}));
       }
     } else {
       if (finalPeers.length!==1 || !end || !point(end.point) || typeof end.inset!=='boolean') return;
@@ -218,7 +222,10 @@ function contactResult(receipt:DirectionalReturn, choice:CapturedChoiceRationale
         clauses.push(timed && !same(end.point,q.goal)
           ? relate('but',action('predict',{subject:noun('route'),object:noun('contact',{location:at(q.goal)}),tense:'past'}),
             action('appear',{subject:other,location:at(end.point),tense:'past'}),'comma')
-          : describeMotion(other,from.point,end.point));
+          : targets.some(p=>same(p,from.point)) && !targets.some(p=>same(p,end.point))
+            ? action('move',{subject:other,origin:noun('receiver',{location:at(from.point)}),
+              destination:{preposition:'to',term:at(end.point)},tense:'past'})
+            : describeMotion(other,from.point,end.point));
       }
     }
   } else if (q.wait) {

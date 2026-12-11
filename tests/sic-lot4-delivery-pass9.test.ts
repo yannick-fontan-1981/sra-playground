@@ -29,6 +29,7 @@ test('an earlier removal belongs to its own receiver map and does not identify t
   assert.ok(isReasoningClause(report,0,ref=>evidence.includes(ref)));
   assert.match(renderSentence(report),/disappeared from row 3, column 4 after the contact.*level 2 showed that a piece moved from the receiver at row 4, column 2 to row 4, column 3/);
   assert.doesNotMatch(renderSentence(report),/other carrier moved a piece/);
+  assert.match(renderSentence(report), /This move preceded the contact at level 2\.$/);
   facts.initialPeers.push({point:[2,3],inset:true});
   assert.equal(read(),undefined);
 });

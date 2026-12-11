@@ -1,3 +1,4 @@
+import { pushAccessFinding } from '../src/sic/push-access-clarity.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { explainPushAccessStep, type PushAccessPlan } from '../src/sic/observed-push-access.ts';
@@ -63,5 +64,36 @@ test('Entering the support under a block differs from extending the route onto w
     plan.start.supports.push(first);
     plan.steps[0]!.after.supports.push(first);
     assert.doesNotMatch(renderSentence(explainPushAccessStep({ ...plan, supportProof: undefined }, 0).choice.clause), /next foothold/);
+  }
+});
+
+test('The block can reach a known support one push before it creates a new one', () => {
+  for (const vertical of [false, true]) {
+    const plan = support(vertical, 2);
+    const [first, landing] = plan.start.bodies as [string,string];
+    const start = { ...plan.start, bodies:[first], supports:[landing] };
+    const step = plan.steps[0]!;
+    plan.start = start;
+    plan.field.water.push(landing);
+    plan.steps = [
+      { command:step.command, pushed:true, after:{ actor:first, bodies:[landing], supports:[landing] } },
+      { command:step.command, pushed:true, after:{ actor:landing, bodies:[], supports:[landing,...step.after.supports] } }
+    ];
+    const read = () => explainPushAccessStep(plan, 0).choice;
+    const choice = read();
+    assert.ok(isReasoningClause(choice.clause));
+    assert.match(renderSentence(choice.clause), /can push the block .* onto the foothold at pixel .*The next push can form a foothold at pixel/);
+    const family = 'sic_public_input_exploration';
+    const observationFacts = { family, schema:'sic.push-access.return.v1', beforeRef:'a', afterRef:'b',
+      before:plan.start, after:plan.steps[0]!.after, marks:[], gates:[], delta:vertical ? [0,-2]:[3,0] };
+    const receipt = { command:vertical ? 1:4, fromLevel:1, toLevel:1, nativeCheck:{ family, matched:true,
+      observationRef:'b', reason:'push_access_step_confirmed', observationFacts } };
+    const finding = pushAccessFinding(receipt as never,
+      { ...choice, capturedAt:{stepIndex:0,observationRef:'a'} } as never);
+    assert.ok(finding && isReasoningClause(finding));
+    assert.match(renderSentence(finding), /block moved from pixel .* onto the foothold/);
+    assert.doesNotMatch(renderSentence(finding), /formed|next push/);
+    plan.steps.pop();
+    assert.doesNotMatch(renderSentence(read().clause), /next push/);
   }
 });

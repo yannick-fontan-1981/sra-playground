@@ -97,11 +97,16 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
     const target = extend ? noun('foothold', { modifier: 'next', location: at(contact.landing) })
       : contact.foothold ? noun('foothold', { article: 'a', location: at(contact.landing) })
       : field.marks.includes(contact.landing) ? plate(contact.landing) : undefined;
+    const supportedLanding = !contact.foothold && contact.size === 1
+      && before.supports.includes(contact.landing) && field.water?.includes(contact.landing)
+      && !field.marks.includes(contact.landing);
     const push = extend
       ? action('push', { subject: keyTerm(step), object: block(contact.first), tense: 'can',
           purpose: action('clear', { object: noun('foothold'), destination: { preposition: 'for', term: actor } }) })
       : contact.size === 1
-      ? action('push', { subject: keyTerm(step), object: block(contact.first), destination: destination(contact.landing), tense: 'can' })
+      ? action('push', { subject: keyTerm(step), object: block(contact.first), tense: 'can',
+          destination: supportedLanding ? { preposition: 'onto', term: noun('foothold', { location: at(contact.landing) }) }
+            : destination(contact.landing) })
       : action('push', { subject: keyTerm(step), object: count('block', contact.size), manner: 'one cell',
           purpose: action('clear', { object: noun('square', { location: at(contact.first) }),
             destination: { preposition: 'for', term: actor } }), tense: 'can' });
@@ -109,6 +114,18 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
       why.push(action('reach',{subject:actor,object:goal,tense:'can',negative:true,
         destination:{preposition:'without',term:noun('push',{article:'a'})}}));
     why.push(push);
+    // Restrict the forecast to the very next step already in this plan.
+    // The next observation is not available when choosing this push.
+    const next = plan.steps[index+1];
+    if (supportedLanding && next && left > 1 && proof?.ref && proof.crossingRef
+      && proof.ref !== proof.crossingRef && base.evidence.includes(proof.ref) && base.evidence.includes(proof.crossingRef)
+      && step.command.action_ref === next.command.action_ref) {
+      const future = effect(step.after, next.after, next.pushed)?.contact;
+      if (future?.foothold && future.size === 1 && future.first === contact.landing && field.water.includes(future.landing))
+        why.push(action('form', { subject: noun('push', { modifier: 'next' }), tense: 'can',
+          object: noun('foothold', { article: 'a', location: at(future.landing) }),
+          destination: { preposition: 'on', term: noun('water') } }));
+    }
     if (contact.foothold) {
       if (supportProof) {
         // Entering a compatible support is evidence for this use, not
@@ -207,6 +224,8 @@ export function pushAccessFinding(receipt: DirectionalReturn, choice: CapturedCh
   } else {
     reports.push(action('move', { subject: noun('block', contact.size > 1 ? { modifier: 'last' } : {}), origin: at(contact.last), tense: 'past',
       destination: f.marks.includes(contact.landing) ? { preposition: 'onto', term: plate(contact.landing) }
+        : contact.size === 1 && f.before.supports.includes(contact.landing)
+        ? { preposition: 'onto', term: noun('foothold', { location: at(contact.landing) }) }
         : { preposition: 'to', term: at(contact.landing) } }));
   }
   if (f.gates.length) {
