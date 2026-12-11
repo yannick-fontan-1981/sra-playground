@@ -4,7 +4,7 @@
 
 - Base distante vérifiée : `599d440013c2493fa43a7ce2388c7b08261c877c`.
 - Main : `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`, zéro retard au départ. Intégration commune inchangée.
-- Audit C8 `16485954246` récupéré : les comparaisons `eighth/` servent de référence indépendante. Vérification des dix registres à consigner avec les contrôles.
+- Audit C8 `16485954246` récupéré : les comparaisons `eighth/` servent de référence indépendante. ZIP et dix registres vérifiés ; les 21 fichiers de comparaison reconstruits sont identiques octet par octet à Actions.
 - Les deltas des autres lots ne touchent aucun des 21 jeux du lot 1. Les 219 désaccords SS07 restent séparés. Détails : `synchronisation-ouverture.json`.
 - Série 1 : KEYD A43–44, A51, A54, A57–66, puis SP80, TU93 et SB26. Les observations distinguent place unique, dépôt local et reprise du cyan.
 - Séries 2 et 3 : relecture parallèle des 17 autres jeux, sur les observations natives conservées.
