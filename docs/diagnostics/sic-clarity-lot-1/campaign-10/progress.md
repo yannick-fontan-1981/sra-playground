@@ -29,3 +29,7 @@ Le ZIP d’audit C9 a été rapproché de son empreinte. Reconstruction indépen
 ## Gel pour qualification
 
 47 propositions retenues sur 47 après protection des signatures, concordances, reproductions et témoins. Les 80 refus de C9 gardent leur statut et leur texte. Reconstruction C10 indépendante identique sur 21 jeux. Les 11 614 autres enregistrements, les 81 champs témoins et la totalité des admissions restent identiques. Les quatre tests de projection et les 51 tests des lecteurs passent. Les 649 ancrages sont répartis en sept groupes selon les durées observées en C9. Les contrôles du résumé ordinaire et les deux expériences conservent leurs résultats.
+
+## Qualification distante ouverte
+
+Source `2a34ae3d8807745c662b56210017210ca002c83f`, run [48788148139](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48788148139). Les sept archives Chromium C9 et le ZIP d’audit ont été rapprochés de leurs empreintes. Les 602 captures antérieures contiennent 1 206 images de plateau. La nouvelle comparaison vérifiera chaque paire commune, même si le texte a décalé le plateau dans la page. Le binaire Chromium local manque derrière le lanceur installé. Le contrôle de référence est celui des sept navigateurs Actions.

@@ -1,0 +1,76 @@
+{
+  "source": "245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+  "run": 48719996677,
+  "verifiedZipDigests": [
+    {
+      "id": 16490885027,
+      "name": "lot1-audit-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 606271,
+      "sha256": "5445e47546f440a12d90b4cd2880ad3694eb8965efe031dd41af899425384ee2"
+    },
+    {
+      "id": 16490755798,
+      "name": "reading-1-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 24972015,
+      "sha256": "0b6526f06ea176e136cfe3daa68f46a5fe829279e2912927bda9205980770eb9"
+    },
+    {
+      "id": 16490770402,
+      "name": "reading-2-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 27635205,
+      "sha256": "877085849b3661997d45f6af6f34a080c7bac6f37b04aea81a9b6ebe25ccd679"
+    },
+    {
+      "id": 16489523937,
+      "name": "reading-3-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 9114845,
+      "sha256": "7660dcd8d3cb44d64781bd0ca9b21c9dd1ecf316cb658035d22f13e40918b670"
+    },
+    {
+      "id": 16489947064,
+      "name": "reading-4-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 11773580,
+      "sha256": "5da99b791b15fd662e32b3ab1973d369f145bf2b53a30d0ceda79d1022293f1f"
+    },
+    {
+      "id": 16490516120,
+      "name": "reading-5-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 16999310,
+      "sha256": "603e1b089c0b5ccb81f0f4652bcd9f6513699790f3b80a0edcd7eb56d3594ade"
+    },
+    {
+      "id": 16489982555,
+      "name": "reading-6-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 20359354,
+      "sha256": "92661597d58517d4212b1a79a6ceb4c85f5cfb67c18bf695f7a8471e2e412c49"
+    },
+    {
+      "id": 16489782667,
+      "name": "reading-7-245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+      "size_in_bytes": 13119769,
+      "sha256": "45c232927bf3de2f0f0fac85ff90d6afcff014190e28a766b41cc6193e80a002"
+    }
+  ],
+  "retainedCapture": {
+    "sourceSha": "c6df899ce9bd9deaae1aee851dd2b9644029526e",
+    "sha256": "b1e6dd27d6917e41f97791d6d6c628bbff89bb29caaca1b47e081320f74bb47b",
+    "count": 132,
+    "recovered": [
+      83,
+      84
+    ],
+    "run": 48697500425,
+    "artifact": 16479318014,
+    "digest": "sha256:2a51d1e5ea3fd305bcf00ed798ac43271dbdaec531d5e88fe260c9138289a705",
+    "seconds": 55.737
+  },
+  "comparisonMethod": "SHA-256 des noms triés suivis de NUL et du digest SHA-256 binaire de chaque fichier de comparaison.",
+  "c8Archive": "241af26fb4facb3a1cab7d8b055b49f4eedb102076d1f5f8955181b9be3898f0",
+  "c9ArchiveAndRebuild": "3f8f3c4e73be00bcfd7ca77c476470ed2a40597ce357e26c8e75ad5b28a33d5f",
+  "c10BuildAndRebuild": "5fce8bb0556dac9a07c74c7e5ac499947303eb47930d4cc3a8e552a750a4cc81",
+  "verifiedGames": 21,
+  "fieldsC8C9": 11661,
+  "unchangedC8C9": 11633,
+  "approvedEditsC8C9": 28,
+  "retainedRejections": 80
+}
