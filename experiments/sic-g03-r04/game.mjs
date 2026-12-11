@@ -108,8 +108,10 @@ function draw(s) {
   } else {
     // Separate port on each socket for each cable. A crossing is an overpass.
     for (const i of [1,0]) {
-      wire(heads[i], heads[source(s, i)] + (i ? 3 : -3), i ? 21 : 15, colors[i]);
-      key(heads[i], colors[i], i === s.fork);
+      // Before separation even the complete colour histogram is invariant.
+      const ink = colors[s.split ? i : 0];
+      wire(heads[i], heads[source(s, i)] + (i ? 3 : -3), i ? 21 : 15, ink);
+      key(heads[i], ink, i === s.fork);
     }
   }
 
