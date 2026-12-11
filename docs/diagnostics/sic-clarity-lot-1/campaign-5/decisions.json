@@ -1,0 +1,328 @@
+{
+  "DC22": {
+    "reason": [
+      [
+        "397",
+        "Le clic et le point de départ sont tous deux localisés, la règle de destination reste en question."
+      ],
+      [
+        "410-412,419-420,481,483,485,487",
+        "L’état localisé du sol et la position du sujet distinguent la première mesure en contexte et la réutilisation sur le chemin de la marque."
+      ],
+      [
+        "460-462,574-576",
+        "La distance départage les destinations avant le nombre de clics. Le contrôle de la transition mesurée est localisé."
+      ],
+      [
+        "495,500,505,507,509,511",
+        "La différence mesurée dans la zone d’essai justifie de retenter le contrôle temporaire."
+      ],
+      [
+        "506,508,510",
+        "Le vecteur et le bouton connus sont rapprochés du support avant la vérification."
+      ]
+    ],
+    "expectation": [
+      [
+        "190-191,193-194",
+        "Le déplacement mesuré est chiffré. Les trois positions sont vérifiables avant le clic."
+      ],
+      [
+        "195-196",
+        "Distinguer la fermeture immobile et le test de déplacement solidaire. Un essai sans mouvement ne tranche pas."
+      ],
+      [
+        "373-384",
+        "Distinguer la teinte du sujet, celle du repère, sa couverture et les voisins de même forme."
+      ],
+      [
+        "397",
+        "Comparer le point de départ encore couvert aux repères d’arrivée de même motif."
+      ],
+      [
+        "410-412,419-420,481,483,485,487",
+        "Le sol et la pièce sont situés et la projection n’est invoquée que si elle est disponible."
+      ],
+      [
+        "460-462,574-576",
+        "Les deux paires de couleurs et le nombre d’étapes encore nécessaires rendent le prochain motif contrôlable."
+      ],
+      [
+        "495,500,505,507,509,511",
+        "Séparer l’animation de ce qui subsisterait à la fin."
+      ],
+      [
+        "506,508,510",
+        "Les deux extrémités du déplacement et sa direction permettent de contrôler le rapprochement."
+      ]
+    ],
+    "result": [
+      [
+        "196",
+        "La translation commune établit la prise sans perdre les positions du curseur ni les deux trajets."
+      ],
+      [
+        "373-384",
+        "Les silhouettes sont recomptées indépendamment sur les deux images. Le démenti vise la prédiction locale et indique le repère manqué."
+      ],
+      [
+        "397",
+        "Le départ et l’arrivée sont situés ensemble. Un exemple ne démontre pas la règle."
+      ],
+      [
+        "401,495,500,505,507,509",
+        "L’image du changement et le retour complet du plateau et des commandes visibles sont distingués."
+      ],
+      [
+        "455-458,494,499,504,511",
+        "La zone changée est située et mesurée. La stabilité du panneau est vérifiée séparément."
+      ],
+      [
+        "410-412,419-420,481,483,485,487",
+        "Compter les pixels effectivement modifiés et vérifier à part la pièce immobile. La projection exclut la partie masquée."
+      ],
+      [
+        "460-462,574-576",
+        "Comparer le code du motif mesuré et celui de la destination sans déclarer un transfert."
+      ],
+      [
+        "592,596,601,606",
+        "La position de départ et la stabilité du panneau remplacent la répétition du contact."
+      ]
+    ]
+  },
+  "SS03": {
+    "reason": [
+      [
+        "48,50,57,92-98,101-102,170-171,195-199,201-202,207-208,265",
+        "Le mouvement est nommé. La case libérée, le contrôle qu’il reste à presser et la barrière attendue se lisent sur le préfixe projeté. Le lien de pression est vérifié sur les motifs observés avant la commande."
+      ],
+      [
+        "60-62,65-66,68",
+        "La fermeture projetée pousse une pièce sur un contrôle. Le texte distingue la traction préparatoire de la poussée et précise le second appui lorsque les deux sont requis."
+      ],
+      [
+        "334-335,338-342,344-345,347,349-352,396,398,401,405-407,409-410,418-421,427,434-437",
+        "La position de traction et la direction du geste sont reliées à la prochaine pression ou libération et aux passages qui devraient réagir. La formulation conserve la nature conditionnelle de cette suite."
+      ],
+      [
+        "400,412,426,442,460",
+        "Le texte localise le contrôle relâché et chaque barrière correspondante. La route reprise est distinguée du seul mouvement en cours."
+      ]
+    ]
+  },
+  "G50T": {
+    "reason": [
+      [
+        "12-19",
+        "Le geste relie deux positions accessibles. La prévision de l’autre trajet devient vérifiable au même instant, y compris quand les deux empreintes risquent de se confondre."
+      ],
+      [
+        "21,23,25,27",
+        "Le mouvement vers le récepteur est situé par rapport à l’appui prévu sur le trajet enregistré et aux cases visibles."
+      ],
+      [
+        "127-135",
+        "La distance mesurée de la commande justifie le prochain déplacement. Le contact et le nombre de pas restants restent lisibles."
+      ],
+      [
+        "280",
+        "Le geste et le moment de l’arrivée sont explicites. Le sol dont dépend la pose du pied doit être rétabli par un enregistrement antérieur, ce qui reste une prédiction."
+      ]
+    ],
+    "expectation": [
+      [
+        "12-19,21-27",
+        "Les deux positions sont à comparer sur le même pas de relecture. La superposition possible limite ce qu’une seule silhouette peut confirmer."
+      ],
+      [
+        "28,60,125,157,208,258",
+        "La pièce, la cible et le maintien attendu des autres silhouettes sont tous conservés et la vérification visuelle est orientée."
+      ]
+    ],
+    "result": [
+      [
+        "33,46,56,83,146,176",
+        "Chaque empreinte distincte est vérifiée sur le plateau et chaque pixel de sol est comparé à la projection. Le changement simultané ne suffit pas à désigner une cause unique."
+      ]
+    ]
+  },
+  "REGN": {
+    "expectation": [
+      [
+        "26,29,34,37,55,66,69",
+        "Le repérage visuel de la pièce et de la marque complète le contrôle des silhouettes voisines qu’il fallait préserver."
+      ]
+    ],
+    "result": [
+      [
+        "27,44,47,53,69",
+        "Les couleurs locales de la silhouette et du marqueur sont vérifiées séparément. Les autres empreintes restent comptées et la perte du suivi laisse l’arrivée incertaine."
+      ],
+      [
+        "31",
+        "Le texte commence par la première image, situe les neuf régions temporaires puis revient à la comparaison de la commande seule sur la scène stabilisée."
+      ]
+    ]
+  },
+  "SS04": {
+    "reason": [
+      [
+        "6-11",
+        "La position visée à côté de l’objet précède l’essai de traction. Le geste de départ et la case libérée sont identifiés."
+      ],
+      [
+        "29,46",
+        "Les deux échanges ont des fonctions différentes, préparer le contrôle ou tester une permutation encore incertaine."
+      ],
+      [
+        "113,248",
+        "La destination libre est localisée et le déplacement préserve les autres pièces."
+      ],
+      [
+        "292,314",
+        "Les positions du passage et de l’appui distinguent la progression vers la sortie de la création d’un support."
+      ]
+    ],
+    "expectation": [
+      [
+        "6-11",
+        "Comparer séparément la position de la croix et celle de l’objet avant de parler de traction."
+      ],
+      [
+        "29,46",
+        "Les deux positions à vérifier sont indiquées sur le même repère que le retour."
+      ],
+      [
+        "106-109,125,127,129",
+        "Le marqueur visé, la pièce suivie et le risque de confondre un autre mouvement sont distingués."
+      ],
+      [
+        "292,314",
+        "Trois sites à contrôler, dont le passage et l’appui projeté, sans annoncer la transformation comme acquise."
+      ]
+    ],
+    "result": [
+      [
+        "6-10",
+        "La croix est retrouvée par ses branches, l’objet par son empreinte sur place. Les départs ne montrent aucune traction. Le déplacement seul ne prouve pas le contrôle direct."
+      ],
+      [
+        "28-29,37,43-47",
+        "Les deux extrémités du déplacement sont visibles. L’échange est distingué du trajet qui préserve les pièces."
+      ],
+      [
+        "36,364",
+        "La seule apparition du motif d’appui est adjacente à la position occupée auparavant sur la barrière. Aucun transfert d’identité n’est affirmé."
+      ],
+      [
+        "49",
+        "La croix finit à l’origine prévue au lieu de la destination. Le constat évite de dire que la croix n’a pas bougé alors que les images montrent un décalage."
+      ],
+      [
+        "105,119,166,245,280,362",
+        "La première image où la croix quitte l’origine et atteint la sortie ancre le résultat officiel."
+      ],
+      [
+        "106",
+        "Le témoin négatif est limité à cet essai. La commande, la pièce restée sur place et le marqueur sont retrouvés."
+      ],
+      [
+        "292,314",
+        "Les passages se ferment à l’emplacement des pièces. Le nouvel appui est situé séparément dans le même retour."
+      ]
+    ]
+  },
+  "ETAG": {
+    "reason": [
+      [
+        "1-7",
+        "L’ouverture choisie, l’ancienne position du marqueur, le pas refusé et le test du contact sont explicités selon la phase."
+      ]
+    ],
+    "expectation": [
+      [
+        "1-7",
+        "L’attente situe la pièce et distingue un refus, une traversée et le test du score."
+      ],
+      [
+        "41,69,75,81,95,98,108,115,120,127,169,175,181,187,193,213,219,226,242,248,255,260,266,273",
+        "Le dernier pas de la route entre dans une ouverture dont la destination est encore inconnue. Une arrivée aux mêmes coordonnées peut changer de surface. Les accès restent à examiner."
+      ],
+      [
+        "83,129",
+        "Couleur et position précisent les deux repères. Les pièces ressemblantes sont contrôlées séparément."
+      ]
+    ],
+    "result": [
+      [
+        "1-6",
+        "L’arrivée réelle est distinguée du pas refusé. Le marqueur n’est plus visible puis redevient visible sur une autre surface."
+      ],
+      [
+        "7,42,82,128,194,274",
+        "La première image montrant le remplacement du marqueur est située avant la transition. Pour les surfaces cartographiées, l’empreinte de départ est encore visible."
+      ]
+    ]
+  },
+  "TU93": {
+    "expectation": [
+      [
+        "31",
+        "Le contrôle distingue la pièce et l’indicateur par leurs couleurs et positions, et vérifie les autres pièces."
+      ]
+    ],
+    "result": [
+      [
+        "1-12,36,42",
+        "L’empreinte distinctive et le décalage observé séparent les commandes efficaces des essais où seuls les pixels périphériques changent."
+      ],
+      [
+        "30,45,64,84,113,141,155,176",
+        "La première correspondance unique du motif sur la case prévue est repérée dans l’animation. Le départ est vérifié avant de citer le score."
+      ],
+      [
+        "55-57,61-62",
+        "La pièce couvre la case de contact avant sa relecture à découvert au départ suivant. La conclusion sur le sol reste limitée à cette case."
+      ],
+      [
+        "156-160",
+        "Le premier instant d’arrivée, la position inchangée du marqueur du poursuivant et les autres pixels modifiés sont distingués."
+      ]
+    ]
+  },
+  "SWCH": {
+    "reason": [
+      [
+        "154-156,165",
+        "Le coût d’accès est comparé à la réserve. À la seconde recharge, le maximum déjà lu dans cette série rend visible la marge au-delà d’un aller-retour."
+      ],
+      [
+        "157-158,170-171,181",
+        "La correspondance de couleur motive le test. La source du sol, le trajet restant et la réserve restent lisibles."
+      ],
+      [
+        "184,186-189",
+        "Le sol déjà mesuré, le passage ouvert puis la sortie sont reliés avec les deux distances et le budget de départ."
+      ]
+    ],
+    "result": [
+      [
+        "7,9,12-13,19,21",
+        "Une correspondance unique du motif établit la position finale. Le refus est local, une arrivée ailleurs ne vaut pas immobilité."
+      ],
+      [
+        "24-25,44-45,75,103,151,198",
+        "Le contact initial est séparé de l’entrée. Seule une image où le motif occupe le cadre autorise à dire que l’entrée est visible."
+      ],
+      [
+        "26,29,34,104,152",
+        "Le contrôle modifié et la pièce restée sur place sont distingués du changement distant de lumière, de capacité ou de passage."
+      ],
+      [
+        "157,170",
+        "L’arrivée sur le sol mémorisé est reliée au nombre de commandes restant pour atteindre le contrôle."
+      ]
+    ]
+  }
+}

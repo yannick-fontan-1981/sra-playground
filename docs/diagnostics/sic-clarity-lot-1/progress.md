@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+## 10 décembre 2026 · Cinquième campagne
+
+[Reprise](campaign-5/REPRISE.md) · [Bilan](campaign-5/BILAN-21.md) · [Contrôles](campaign-5/CONTROLES.md)
+
+1. [DC22, SS03, G50T et REGN](campaign-5/serie-1.md). Comparaison sur les preuves de C4. Les décisions distinguent une fermeture d’une prise démontrée, une projection d’une pièce visible et un mouvement préparatoire de la traction.
+2. [SS04, ETAG, TU93 et SWCH](campaign-5/serie-2.md). Les 174 champs sélectionnés doivent être confirmés au gel transversal. Le reset est une opération séparée.
 ## 10 décembre 2026 · Quatrième campagne
 
 [Bilan des 21 jeux](campaign-4/BILAN-21.md) · [Contrôles](campaign-4/CONTROLES.md) · [Reprise](campaign-4/REPRISE.md) · [Intégration](../sic-clarity-integration/lot-1-campaign-4.md)

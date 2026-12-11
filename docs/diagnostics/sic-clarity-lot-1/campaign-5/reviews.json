@@ -1,0 +1,82 @@
+{
+  "DC22": {
+    "axes": [
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "A194–196 séparent approche, fermeture et premier transport. A373–384 distinguent repère, pièce et voisin. A460–462 expliquent pourquoi une destination plus proche l’emporte sur une option moins coûteuse en clics, puis comparent les couleurs à chaque étape.",
+    "limits": "Les passages entre marche et panneau restent difficiles à suivre après certains essais. Une correspondance ponctuelle ne prouve pas la règle de transfert. A515 garde le déplacement commun plutôt qu’un simple comptage de pixels."
+  },
+  "SS03": {
+    "axes": [
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "À A65–66, l’approche puis la traction mettent une pièce sur la trajectoire de la barrière. Sa fermeture pousserait la file sur un second contrôle, ce qui permettrait l’ouverture attendue. A334 et A400 distinguent libération et pression. A401 précise depuis quelle position tirer.",
+    "limits": "Les longues chaînes imposent encore de suivre beaucoup de coordonnées. À A273, la barrière cachée au départ empêche de reconstruire la liaison sans ambiguïté. A69 conserve le relevé antérieur du déplacement simultané."
+  },
+  "G50T": {
+    "axes": [
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "A12 sépare la coïncidence prévue des positions et la preuve de deux pièces visibles. À A46 et A146, les empreintes et le sol découvert sont confrontés aux prévisions. A280 précise que la pose du pied au pas 11 dépend du sol que l’enregistrement doit rétablir.",
+    "limits": "La comparaison des deux premiers gestes à A32 reste dense. Une empreinte commune comme à A143 ne permet toujours pas de distinguer deux pièces. Le partage de responsabilité entre enregistrements reste ouvert."
+  },
+  "REGN": {
+    "axes": [
+      4,
+      4,
+      4.5,
+      4.5
+    ],
+    "gain": "À A26–27, le lecteur sait quelle pièce et quelle marque comparer. A31 commence par le changement éphémère et le distingue de l’état final de la commande isolée. A44 et A69 séparent les pixels persistants de l’identité de la pièce.",
+    "limits": "À A2, les variations de hauteur des barres ne suffisent pas à établir la condition de victoire. A68 n’explique pas toutes les transformations. A92 laisse ouverte l’identité de la forme qui rejoint la zone voisine."
+  },
+  "SS04": {
+    "axes": [
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "A6 et A10 montrent pourquoi le départ ne prouve pas une traction. A29 prépare l’essai d’A36. A49 distingue la case atteinte de celle prévue. Aux A292, A314 et A364, l’origine possible du nouvel appui est localisée sans affirmer une transformation individuelle.",
+    "limits": "La lecture de la croix perd en netteté à A11. Le marqueur d’A129 reste ambigu. Le dernier geste A130, le reset et A131 gardent chacun leur chronologie. Le voisinage de l’appui ne prouve pas à lui seul quelle pièce l’a produit."
+  },
+  "ETAG": {
+    "axes": [
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "Le refus d’A2 explique la reprise par le haut à A3. A6 retrouve le marqueur, A7 le recouvre dans la première image. A41 demande de vérifier la surface même si les coordonnées concordent. A42 situe le contact avant le changement de niveau.",
+    "limits": "Les contacts avec plusieurs silhouettes semblables aux A83 et A129 demandent un contrôle distinct du résultat. Le choix entre passages reste long aux A196–197 et la répétition des vérifications alourdit certains trajets."
+  },
+  "TU93": {
+    "axes": [
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "A1 à A5 opposent les mouvements aux seuls changements du bord. A55–56 sépare le contact du moment où le sol redevient lisible. A156–160 situe le déplacement du joueur tout en vérifiant que le poursuivant n’a pas encore quitté son passage.",
+    "limits": "Les deux silhouettes d’A32–35 restent difficiles à attribuer. Les premiers motifs d’un trajet gardé à A62–64 restent généraux. Le recouvrement aux A190 et A196 limite toujours la preuve de position."
+  },
+  "SWCH": {
+    "axes": [
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "Le refus d’A7 diffère de la redirection d’A13. A34 situe l’effet à distance. A165 chiffre le coût aller-retour et la marge d’une recharge. A184 relie la route sombre à la mesure antérieure du sol. A25 et A198 distinguent deux preuves de fin de niveau.",
+    "limits": "Les nombreux retours vers le cadre se répètent. Le plan chiffre ses distances, mais la lecture ne détaille pas toutes les alternatives. L’image unique de plusieurs changements de niveau laisse l’entrée exacte invérifiable."
+  }
+}

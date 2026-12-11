@@ -27,7 +27,7 @@ async function signature(c:Part) {
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(shape(c)));
   return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
 }
-async function bySignature(rows:Rows,s:string) {
+export async function bySignature(rows:Rows,s:string) {
   ensure(/^[a-f0-9]{64}$/.test(s));
   const distinct=new Map(parts(rows).map(p=>[shape(p),p]));
   const keys=await Promise.all([...distinct.values()].map(async p=>[await signature(p),shape(p)] as const));

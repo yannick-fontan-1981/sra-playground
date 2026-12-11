@@ -93,7 +93,7 @@ async function propose(x,readExperience,readReturn,updates){
   if(updates){
     const composed={};
     for(const read of updates){
-      const proposal=read(x);
+      const proposal=await read(x);
       for(const k of fields)if(proposal?.[k]){
         assert.ok(!composed[k]||composed[k]===proposal[k],x.choice.criterion+' competing readings '+k);
         composed[k]=proposal[k];
