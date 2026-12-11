@@ -14,7 +14,7 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(
 const output = resolve(process.argv[2]); mkdirSync(output, { recursive: true });
 const request = JSON.parse(readFileSync(process.argv[3] ?? 'docs/diagnostics/sic-clarity-lot-1/viewer-request.json', 'utf8'));
 assert.equal(request.schema, 'sic.clarity-lot-1-viewer-request.v1');
-const subpath = [2,3,4,5].includes(request.campaign) ? '/campaign-2' : '';
+const subpath = [2,3,4,5,6].includes(request.campaign) ? '/campaign-2' : '';
 const campaign = subpath ? '&campaign='+request.campaign : '';
 const viewerSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const log = openSync(join(output, 'vite.log'), 'w');
@@ -206,9 +206,9 @@ try {
     const bytes = gunzipSync(readFileSync('public/sic-lot-1-review'+subpath+'/viewer/' + game.toLowerCase() + '.json.gz'));
     let data = JSON.parse(bytes);
     if (request.checkComparisonOrder === true) verifyInstallation(game,data);
-    if([3,4,5].includes(request.campaign)) {
-      const folder=request.campaign===5 ? 'fifth' : request.campaign===4 ? 'fourth' : 'third';
-      const seals=request.campaign===5 ? 'src/sic-lot-1-fifth-seals.json' : request.campaign===4 ? 'src/sic-lot-1-fourth-seals.json' : 'src/sic-lot-1-seals.json';
+    if([3,4,5,6].includes(request.campaign)) {
+      const folder=request.campaign===6 ? 'sixth' : request.campaign===5 ? 'fifth' : request.campaign===4 ? 'fourth' : 'third';
+      const seals=request.campaign===6 ? 'src/sic-lot-1-sixth-seals.json' : request.campaign===5 ? 'src/sic-lot-1-fifth-seals.json' : request.campaign===4 ? 'src/sic-lot-1-fourth-seals.json' : 'src/sic-lot-1-seals.json';
       const root='public/sic-lot-1-review'+subpath+'/';
       const relative=folder+'/'+game+'.json.gz';
       const raw=gunzipSync(readFileSync(root+relative));
@@ -217,9 +217,10 @@ try {
       assert.equal(patch.proofSha256,digest(readFileSync(root+data.artifacts.proof)));
       data=applyReading(data,patch,digest(bytes),folder);
       assert.equal(data.artifacts['Reviewed changes'],relative);
+      if(patch.recheckSha256)assert.equal(digest(readFileSync(root+data.artifacts['Additional native capture'])),patch.recheckSha256);
 
       // A valid document with the wrong seal must never display a reviewed field.
-      if([4,5].includes(request.campaign) && !report.rejectedAlteredPatch) {
+      if([4,5,6].includes(request.campaign) && !report.rejectedAlteredPatch) {
         const target=origin+'/sic-lot-1-review'+subpath+'/'+relative;
         const reject=route=>route.fulfill({status:200,contentType:'application/json',body:raw.toString()+' '});
         await page.route(target,reject);
@@ -341,7 +342,7 @@ try {
       const nativePanel = await page.locator('#lot-panel').isVisible();
       const nearRecovery = data.actions.some(row => row.recoveries?.length
         && row.level === action.level && sequence >= row.sequence - 1 && sequence <= row.sequence + 2);
-      if(request.campaign===5)assert.equal(nativePanel,true,game+' '+sequence+' ordinary summary unavailable');
+      if([5,6].includes(request.campaign))assert.equal(nativePanel,true,game+' '+sequence+' ordinary summary unavailable');
       if (nearRecovery) assert.equal(nativePanel, true, 'Normal summary must be accessible on both sides of a recovery');
       if (action.recoveries?.length) {
         const rendered = await page.locator('[data-sic-resolution-action]').evaluateAll(rows => rows.map(row => ({

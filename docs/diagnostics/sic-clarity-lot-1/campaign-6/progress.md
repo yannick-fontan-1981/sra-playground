@@ -21,3 +21,9 @@ Les 51 propositions sur fond orange ont été confrontées aux champs C5. Les de
 Les douze parcours déjà blancs ont été relus à leurs moments décisifs. THER A10–13 sépare taille et ordre de test après un changement de tableau. À EVAS A48–49, le registre d’observations s’allonge sans période confirmée. SB26 A14–15 exige encore un placement après la sélection. La déviation de SP80 A69 reste conditionnée au lancement. CD82 A13–14 reprend la réduction du nombre d’hypothèses avant la prédiction du trait. FUIT A159 utilise le même repère visuel au lâcher et au retour. KLOT A14 conserve la justification liée au geste précédent. Les ancrages de GIGO, HOLE, ISOS, KEYD et SWCH ont été maintenus après relecture. Les changements des explications ne touchent aucune commande, règle de mouvement ou limite du solveur.
 
 Les 28 tests ciblés passent localement. Le rapprochement ajoute A84 aux 37 moments décisifs historiques de REGN sans en retirer aucun. Les deux captures sont accessibles séparément depuis la revue.
+
+## Série 4 · gel des 21 parcours
+
+La reconstruction locale compare chaque champ au texte C5 affiché sur la même commande. Les 11 230 champs admis le restent, dont 168 révisions et 11 062 textes conservés. Les 431 nouvelles admissions portent le total à 11 661. Le registre garde les 917 variantes écartées. Les comparaisons exhaustives sont confiées à l’archive du workflow.
+
+Le résumé ordinaire contient 1 146 champs composés sans conflit. Les 413 ancrages de commande et le reset correspondent à 108 compositions et 1 134 formulations préécrites. L’égalité de texte sans signature passe de 2 787 à 2 774, avec une différence sur un champ de SS03 et douze de THER. Le contrôle de rendu et le contrôle de continuité doivent valider le gel.
