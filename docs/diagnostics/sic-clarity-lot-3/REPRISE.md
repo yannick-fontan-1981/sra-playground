@@ -1,4 +1,11 @@
 # Reprise — SIC explicabilité, lot 3
+## Série 23 · En cours
+
+Départ distant vérifié `d90c0070fbdb11ccd77b2f83d10480498b1c036e`. GitHub donne 99 commits d’avance et aucun de retard sur `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Le code S22 est identique à `78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95` dans src.
+
+Avant tout rejeu, reprise du manifeste S22, des huit lectures, des huit archives de preuves, des reçus principaux et du complément Chromium avec vérification des SHA-256. La [référence](series-23-baseline.json) fixe les emplacements blancs par champ, les observations, les parcours et les reprises. Les 2 806 positions sont un minimum, sans promotion automatique de la nouvelle rédaction. La couverture SS est conservée depuis l’artefact 16489425501.
+
+Contrastes prioritaires à revoir sur les producteurs génériques. Les trois retours sans variation du plateau sur SS01 ne démontrent aucun contact. Sur LF52 A23 le détail de portage est uniforme malgré 29 pixels modifiés. Examiner également les relais, les transports synchronisés et les absences de candidats de PRTL et STCK.
 
 ## Série 22 · Terminée · 21 jeux
 
