@@ -1,3 +1,4 @@
+import { conciseProjection } from './concise-projection-en.ts';
 import { matchesExplanationFacts, explanationClauseShape, explanationClauseShapeSha256 } from './explanation-match.ts';
 export { validExplanationMatch, matchesExplanationFacts, explanationClauseShape, explanationClauseShapeSha256 } from './explanation-match.ts';
 import { sha256Bytes } from '../logos-engine/v6-hash.ts';
@@ -136,6 +137,7 @@ export function planReading(input: FieldInput): { text: string; signature: strin
     || !equal(clause, field === 'reason' ? choiceReasonClause(choice) : choice.expected)) return;
   if (field === 'reason' && choice.goal && equal(explanationClauseShape(choice.clause), explanationClauseShape(choice.goal))) return;
   let text = actorPrediction(choice, palette, field) ?? conciseChoice(choice, palette, field)
+    ?? conciseProjection(choice, palette, field)
     ?? (field === 'expectation' ? carryCheck(choice, palette) ?? transitionCheck(choice, palette)
       : carryReason(choice, palette) ?? transitionReason(choice, palette));
   let path;
