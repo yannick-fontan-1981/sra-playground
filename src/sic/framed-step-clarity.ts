@@ -1,6 +1,6 @@
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { measureCoupledPairs } from '../logos-engine/v6-coupled-pair-observation.ts';
-import { readFogDisplay, type FogGlyphRoute } from './fog-glyph-route.ts';
+import { fogGlyphOutlineMatches, readFogDisplay, type FogGlyphRoute } from './fog-glyph-route.ts';
 import type { FramedChoiceFacts } from './choice-route-rationales.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
@@ -114,6 +114,10 @@ export function framedStepChoice(f: FramedChoiceFacts) {
       why.push(property === 'color' ? relate('while', changed,
         action('stay', { subject: noun('shape'), state: 'unchanged', tense: 'past' })) : changed);
     }
+    if (f.purpose === 'test_color' && !f.known.color && wanted !== undefined) {
+      why.push(relate('while', action('change', {subject:noun('station'), object:noun('color'), tense:'may'}),
+        action('stay',{subject:noun('shape'),state:'unchanged'})));
+    }
     if (f.rotationContacts) why.push(relate('if',
       action('align', { subject: count('contact', f.rotationContacts), object: motif, tense: 'would' }),
       action('repeat', { subject: noun('station'), object: noun('turn', { modifier: manner ? 'same' : 'projected' }) })));
@@ -136,9 +140,10 @@ export function framedStepChoice(f: FramedChoiceFacts) {
       if (refill.steps <= f.index || !refill.at) continue;
       const stop = noun('refill', { location: xy(refill.at) });
       const rise = {origin: moves(refill.before), destination: to(moves(refill.after))};
+      // Each time is measured from the current decision, never from
+      // the previous stop. Preserve both readings even at repeated refills.
       if (refill.steps !== budget?.nextSteps || !same(refill.at, target))
-        why.push(action('reach', { subject: piece, object: stop, destination: inMoves(refill.steps - f.index),
-          tense: 'should', purpose: action('increase', { object: reserve, ...rise }) }));
+        why.push(action('increase', { inMoves:refill.steps-f.index, subject:stop, object:reserve, ...rise, tense:'should' }));
       else if (fundedStop) why.push(action('increase', { subject: noun('refill', {modifier:'planned'}), object:reserve, ...rise, tense:'should' }));
       else why.push(action('increase', { subject: reserve, ...rise, location: noun('contact'), tense: 'should' }));
     }
@@ -292,6 +297,34 @@ export function framedStepFinding(receipt: DirectionalReturn, choice: CapturedCh
     const color = check.reason === 'color_preserved_shape_and_orientation';
     findings.push(action('change',{subject:noun(color ? 'color' : 'shape',{of:motif}),tense:'past'}),
       action('stay',{subject:pair(noun(color ? 'shape' : 'color'),noun('orientation')),state:'unchanged',tense:'past'}));
+  } else if (f.kind === 'cycle' && check.reason === 'shape_changed_with_color_preserved') {
+    const cycle = (f.model as CompositeCycleState).layout;
+    if (!cycle?.display || !same(at,cycle.shape) || !Number.isSafeInteger(cycle.anchorInk) || !Number.isSafeInteger(cycle.displayGround)) return;
+    const left = readCompositeCycleDisplay(before,cycle), right = readCompositeCycleDisplay(after,cycle);
+    if (!left || !right || left.mask === right.mask || left.ink !== right.ink || left.ink < 0) return;
+    findings.push(action('change',{subject:noun('shape',{of:motif}),tense:'past'}),
+      action('stay',{subject:noun('color',{article:'its'}),state:'unchanged',tense:'past'}));
+    if (cycle.wanted?.mask && cycle.wanted.mask.length === right.mask.length)
+      findings.push(action('match',{subject:noun('shape',{modifier:'new'}),object:noun('shape',{of:noun('exit')}),
+        ...(right.mask === cycle.wanted.mask ? {} : {negative:true})}));
+  } else if (f.kind === 'fog' && l.effect === 'shape') {
+    const local = f.model as FogGlyphRoute;
+    const left = readFogDisplay(before,local.carry,local.hiddenInk), right = readFogDisplay(after,local.carry,local.hiddenInk);
+    // A different normalized mask can preserve the number of filled squares.
+    // Do not count separators in binary masks, or bytes in coordinate sets.
+    if (!left || !right || left.mask === right.mask || left.ink !== right.ink || left.turn !== right.turn) return;
+    const filled = (mask:string) => count('square',local.carry.oriented
+      ? [...mask].filter(bit=>bit==='1').length : mask.split(';').length, undefined,'filled');
+    const a=filled(left.mask), b=filled(right.mask), outline=noun('outline',{modifier:'displayed'});
+    findings.push(a.count === b.count ? relate('but',action('change',{subject:outline,tense:'past'}),
+      action('keep',{subject:such('it'),object:b,tense:'past'})) :
+      action('change',{subject:outline,origin:a,destination:to(b),tense:'past'}));
+    const target = local.target;
+    if (target?.glyph && target.evidence && choice.evidence.includes(target.evidence)) {
+      const matches = fogGlyphOutlineMatches({...local,glyph:right});
+      if (matches !== undefined) findings.push(action('match',{subject:noun('outline',{modifier:'new'}),
+        object:noun('outline',{of:noun('exit',{modifier:'remembered'})}),...(matches ? {} : {negative:true})}));
+    }
   } else if (f.kind === 'cycle' && check.reason === 'color_changed_with_shape_preserved') {
     const cycle = (f.model as CompositeCycleState).layout;
     if (!cycle?.display || !same(at, cycle.color) || !Number.isSafeInteger(cycle.anchorInk) || !Number.isSafeInteger(cycle.displayGround)) return;

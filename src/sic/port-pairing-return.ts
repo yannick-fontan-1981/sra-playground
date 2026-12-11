@@ -138,7 +138,8 @@ function shapeFinding(r: DirectionalReturn, choice: CapturedChoiceRationale, boa
   const markers = (body: PointSet, cells: typeof prior) =>
     new PointSet([...body].filter(p => cells.get(pointKey(p))?.value === f.marker));
   const oldPorts = markers(previous,prior), newPorts = markers(next,current);
-  if (oldPorts.size && newPorts.size && Array.isArray(q.connectionCounts) && oldPorts.size === q.connectionCounts[part] && !oldPorts.equals(newPorts)) {
+  if (oldPorts.size && newPorts.size && Array.isArray(q.connectionCounts) && oldPorts.size === q.connectionCounts[part]) {
+    if (oldPorts.equals(newPorts)) reports.push(action('stay',{subject:count('connection',newPorts.size),manner:'in place',tense:'past'}));
     const appear = newPorts.difference(oldPorts), disappear = oldPorts.difference(newPorts);
     for (const [set,verb] of [[appear,'appear'],[disappear,'disappear']] as const) {
       if (!set.size) continue;

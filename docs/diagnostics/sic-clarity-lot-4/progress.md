@@ -27,3 +27,5 @@ Reprendre d’abord AS66 A1 et A4, A19 et A83, les ouvertures A35–60 et A65–
 - SS02 et SKBN · Distinguer silhouettes appuis et passage · 17 tests locaux · [contacts-placement](pass-7/contacts-placement.md) · parent 8d9ece0a71
 
 - WA30 et GARE · Séparer porteur charge et décompte des réceptions · 9 tests locaux · [transport](pass-7/transport.md) · parent d5edf291ed
+
+- LS19 et CN04 · Conserver les échéances et les appariements · 12 tests locaux · [transformations](pass-7/transformations.md) · parent 27395d7f9a

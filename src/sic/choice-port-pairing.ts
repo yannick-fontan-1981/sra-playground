@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, cellGroup, check, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 import type { PortChoiceFacts } from './choice-route-rationales.ts';
 import type { GeometryControl } from './port-geometry-control.ts';
 import { placedPorts, type PortModel, type PortPose } from '../logos-engine/v6-port-assembly.ts';
@@ -87,7 +87,7 @@ function pairingPlan(facts: PortPairingChoiceFacts, piece: Term): Clause | undef
   const fit = action('align', { subject: noun('fit', { modifier: 'projected' }),
     object: noun('connection', { plural: true, of: piece }),
     destination: { preposition: 'with', term: noun('connection', { modifier: 'matching', plural: true }) },
-    location: terms(facts.pairingSites.map(grid)) });
+    location: cellGroup(...facts.pairingSites.map(grid)) });
   // Do not describe an assembly of several displaced pieces as a fit already
   // available at the end of this single piece's route.
   const conditional = facts.requiresOtherMoves ? relate('when', fit,
@@ -180,7 +180,9 @@ export function portPairingChoiceRationale(facts: PortPairingChoiceFacts, eviden
       expected = check(both(action('change', { subject: noun('appearance', { of: piece }) }),
         action('keep', { subject: noun('piece', { modifier: 'all', plural: true }), object: noun('position', { article: 'their', plural: true }) })), 'that');
     } else {
-      clause = sentences(action('rank', { subject: piece, state: 'first', destination: { preposition: 'among',
+      clause = sentences(facts.knownBodies.filter(known=>!known).length === 1
+        ? action('be',{subject:piece,object:noun('piece',{modifier:'last',with:noun('connection',{modifier:'unmeasured',plural:true,article:undefined})})})
+        : action('rank', { subject: piece, state: 'first', destination: { preposition: 'among',
         term: count('piece', facts.knownBodies.filter(known => !known).length, undefined, 'unmeasured') } }),
       action('reveal', { subject: command(facts.input, facts.point), object: noun('mark', { of: noun('connection', { plural: true }), plural: true }), tense: 'may',
         purpose: action('compare', { object: noun('pairing', { modifier: 'possible', plural: true }) }) }));
@@ -196,7 +198,7 @@ export function portPairingChoiceRationale(facts: PortPairingChoiceFacts, eviden
     if (facts.measuredTurn === undefined) {
       if (facts.unknown.length !== 1 || facts.unknown[0] !== facts.input) return undefined;
       clause = sentences(plan, orientationNeeded, action('be', { subject: command(facts.input), object: noun('command', { modifier: 'remaining', with: noun('effect', { modifier: 'unmeasured' }) }) }),
-        action('test', { subject: command(facts.input), object: noun('rotation', { of: piece }),
+        action('test', { subject: command(facts.input), object: noun('rotation', { of: noun('piece',{article:'this'}) }),
           purpose: action('reach', { object: noun('orientation', { modifier: 'required' }) }) }));
       expected = check(both(action('rotate', { subject: piece }), otherPositions()));
     } else {
@@ -219,15 +221,13 @@ export function portPairingChoiceRationale(facts: PortPairingChoiceFacts, eviden
     criterion = facts.overlapping ? 'ports.test_temporary_overlap' : facts.allowsOverlap ? 'ports.approach_temporary_overlap' : 'ports.shortest_separated_route';
     const solidOverlap = noun('overlap', { article: undefined,
       of: noun('material', { modifier: 'solid', of: noun('piece', { plural: true }) }) });
-    const route = facts.allowsOverlap ? sentences(
+    // Only describe the path as separated if the search found one.
+    if (facts.allowsOverlap) clause = sentences(plan,
       action('find', { subject: noun('search'), object: noun('route', { article: 'a' }), negative: true, tense: 'past',
         destination: { preposition: 'without', term: solidOverlap } }),
-      action(facts.overlapping ? 'test' : 'approach', { subject: command(facts.input), object: noun('overlap', { modifier: 'temporary' }) }))
-      : sentences(action('find', { subject: noun('search'), tense: 'past',
-        object: noun('route', { article: 'a', modifier: 'shortest' }), destination: { preposition: 'without', term: solidOverlap } }),
-      facts.movesLeft === 1 ? action('be', { subject: noun('move', { article: 'this' }), object: noun('move', { modifier: 'last', of: noun('route') }) })
-        : action('be', { subject: noun('move', { article: 'this' }), destination: { preposition: 'among', term: count('move', facts.movesLeft, undefined, 'remaining') } }));
-    clause = sentences(plan, route);
+      action(facts.overlapping ? 'test' : 'approach', { subject: command(facts.input), object: noun('overlap', { modifier: 'temporary' }) }));
+    else clause = sentences(action('require',{subject:noun('route',{article:'a',modifier:'shortest'}),
+      object:count('move',facts.movesLeft,undefined,'remaining'), destination:{preposition:'without',term:solidOverlap}}), plan);
     expected = sentences(...(facts.pieceCell ? [action('find', { object: piece })] : []),
       action('meet', { subject: facts.pieceCell
         ? pair(noun('row', { modifier: 'top', article: 'its' }), noun('column', { modifier: 'leftmost', article: 'its' }))

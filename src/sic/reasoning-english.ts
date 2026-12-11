@@ -319,7 +319,18 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     }
     case 'reference': return value.unit + ' ' + value.index;
     case 'pair': return renderTerm(value.left, palette) + ' and ' + renderTerm(value.right, palette);
-    case 'list': return (value.groupCells ? groupedCells(value.items) : undefined) ?? new Intl.ListFormat('en', { type: 'conjunction' }).format(value.items.map(item => renderTerm(item, palette)));
+    case 'list': {
+      const directions:string[]=[];
+      for(const item of value.items) {
+        if(item.kind !== 'noun' || item.head !== 'opening' || item.article!=='a' || !item.modifier ||
+           !['upward','rightward','downward','leftward'].includes(item.modifier) ||
+           !Object.keys(item).every(key=>['kind','head','article','modifier'].includes(key))) break;
+        directions.push(item.modifier);
+      }
+      if(directions.length>1 && directions.length===value.items.length && new Set(directions).size===directions.length)
+        return new Intl.ListFormat('en',{type:'conjunction'}).format(directions)+' openings';
+      return (value.groupCells ? groupedCells(value.items) : undefined) ?? new Intl.ListFormat('en', { type: 'conjunction' }).format(value.items.map(item => renderTerm(item, palette)));
+    }
     case 'site': return value.unit === 'cell' ? `row ${value.row}, column ${value.column}` : `pixel (${value.column}, ${value.row})`;
     case 'count': {
       const quantity = value.count === value.total && value.count > 1 ? (value.count === 2 ? 'both' : `all ${value.count}`)
