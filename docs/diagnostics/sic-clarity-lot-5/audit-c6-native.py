@@ -10,7 +10,7 @@ load=lambda name:json.loads((root/(name+'.json')).read_text())
 source='2c26eef61de36a482495b4e143317d7f056ac7aa'
 previous='817d3b1ba8c21b86c501dad71ad486b0b0e6d5db'
 renderer='efcb1f70a8038538a37431366cdfdd780eac309f'
-def baseline(folder):
+def baseline(folder,previous=previous,renderer=renderer):
     seen={}
     for path in sorted(folder.glob('verified-*.zip')):
         with zipfile.ZipFile(path) as archive:
@@ -31,11 +31,11 @@ def baseline(folder):
     assert len(seen)==7517
     return seen
 
-def compare(folder,before,partial=False):
-    history_source = json.loads(Path(os.environ['C6_PRIOR']).read_text()) if 'C6_PRIOR' in os.environ else json.loads(
+def compare(folder,before,partial=False,*,source=source,focus_name='campagne-6-actions',prior_var='C6_PRIOR'):
+    history_source = json.loads(Path(os.environ[prior_var]).read_text()) if prior_var in os.environ else json.loads(
         subprocess.check_output(['git','show',source+':docs/diagnostics/sic-clarity-lot-5/reader-admissions.json'],text=True))
     history={(e['game'],e['action'],e['field']):e for e in history_source['entries']}
-    focus=load('campagne-6-actions')
+    focus=load(focus_name)
     reviewed=set()
     levels=[]
     candidates=[]

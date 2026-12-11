@@ -66,7 +66,7 @@ class Reader:
         return self.archive.open(self.folder + path)
 
 
-def main():
+def main(check_overlap=occlusion):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('reader', nargs='+')
     parser.add_argument('--out', type=Path)
@@ -95,7 +95,7 @@ def main():
                 if r['kind'] != 'action' or r['code'] != game:
                     continue
                 n = r['sequence']
-                occlusion(r, out[game][n], args)
+                check_overlap(r, out[game][n], args)
                 pending.remove(n)
                 if not pending:
                     break

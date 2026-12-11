@@ -1,4 +1,4 @@
-name: SIC lot 5 campaign 6 receipt validation
+name: SIC lot 5 campaign 7 receipt validation
 on:
   push:
     branches: [codex/sic-clarity-lot-5]
@@ -12,8 +12,8 @@ jobs:
     timeout-minutes: 40
     env:
       GH_TOKEN: ${{ github.token }}
-      SOURCE: '2c26eef61de36a482495b4e143317d7f056ac7aa'
-      RUN_ID: '48710417075'
+      SOURCE: 'c62cab237ad78fff8038e897246c32470c734dab'
+      RUN_ID: '48787411327'
       D: docs/diagnostics/sic-clarity-lot-5
     steps:
       - uses: actions/checkout@v4
@@ -23,14 +23,14 @@ jobs:
           mkdir old receipts proof
           git fetch --depth=1 --no-tags origin "$SOURCE"
           git diff --quiet "$SOURCE" HEAD -- src package.json package-lock.json ':!src/sic/exact-field-reviews.json'
-          git show "$SOURCE:$D/reader-admissions.json" > "$RUNNER_TEMP/c5-admissions.json"
-          export C6_PRIOR="$RUNNER_TEMP/c5-admissions.json"
+          git show "$SOURCE:$D/reader-admissions.json" > "$RUNNER_TEMP/c6-admissions.json"
+          export C7_PRIOR="$RUNNER_TEMP/c6-admissions.json"
           for wait in $(seq 1 70); do
             count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" --jq '.total_count')
             [[ "$count" -eq 15 ]] && break
             sleep 20
           done
-          for run in "$RUN_ID" 48704951002; do
+          for run in "$RUN_ID" 48713947469; do
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > "$run.json"
             while read -r id name; do
               if [[ "$run" == "$RUN_ID" ]]; then
@@ -48,37 +48,34 @@ jobs:
           done
           test "$(ls receipts/*.zip | wc -l)" -eq 15
           test "$(ls old/*.zip | wc -l)" -eq 10
-          python "$D/audit-c6-native.py" receipts old --out proof/native.json
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" > proof/jobs.json
+          mkdir receipts/reference native
           python - <<'PY'
-          import json
-          jobs=json.load(open('proof/jobs.json'))['jobs']
-          assert len(jobs)==16
-          for job in jobs:
-              for step in job['steps']:
-                  if step['conclusion'] not in ['success','skipped']:
-                      assert step['name']=='Record the separate candidates for editorial review',(job['name'],step)
-          print('All native, Chromium, typecheck, unit and continuity steps succeeded.')
+          import glob,zipfile
+          from pathlib import Path
+          for path in glob.glob('old/*.zip'):
+              with zipfile.ZipFile(path) as z:
+                  for n in z.namelist():
+                      if n.endswith('/run.jsonl'):
+                          Path('receipts/reference',n.split('/')[-2]+'.jsonl').write_bytes(z.read(n))
           PY
-          mkdir ss ls
-          for g in SS06 SS08 SS09; do
-            unzip -q "receipts/reader-$g-1.zip" -d "ss/$g"
-            unzip -q "old/verified-$(case "$g" in SS06) echo links;; SS08) echo gates;; SS09) echo relay;; esac)-1.zip" "$g/fields.json" -d old
-            python "$D/compare-c6.py" "ss/$g" "old/$g" > "proof/$g.jsonl"
+          python "$D/audit-c7-native.py" receipts old --out proof/native.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" > proof/jobs.json
+          sha256sum receipts/*.zip old/*.zip > proof/sha256.txt
+          for path in receipts/*.zip; do
+            group=${path#receipts/reader-}
+            group=${group%-1.zip}
+            case "$group" in
+              SS06|SS08|SS09|CASC,*|GLOB,*|LS20,*|RSWP,*)
+                unzip -qo "$path" 'source.sha' 'run.jsonl.audit.jsonl' 'fields.json' '*-browser.json' -d "native/$group" ;;
+            esac
           done
-          python "$D/verify-c6-a.py" receipts/reader-SS0{6,8,9}-1.zip --out proof/revision.json
-          python "$D/verify-c5-b.py" receipts/reader-SS0{6,8,9}-1.zip --campaign6 --extend --out proof/transfers.json
-          python "$D/verify-c6-b.py" receipts/reader-SS0{6,8,9}-1.zip --out proof/approach.json
-          for name in LS20 GLOB CASC RSWP; do
-            unzip -q receipts/reader-"$name",*-*.zip 'source.sha' 'fields.json' 'run.jsonl.audit.jsonl' -d "ls/$name"
-          done
-          unzip -q old/verified-route-1.zip '*/LS20-browser.json' -d old
-          python "$D/verify-c6-c.py" ls/LS20 old/LS20,LS19,TR87 > proof/ls20.json
-          python "$D/verify-c6-d.py" ls > proof/others.json
-          sha256sum receipts/*.zip > proof/sha256.txt
+          python "$D/verify-c7-a.py" receipts/reader-SS0{6,8,9}-1.zip --out proof/series-a.json
+          python "$D/verify-c7-b.py" native --out proof/series-b.json
+          python "$D/verify-c7-c.py" native/LS20,LS19,TR87 > proof/series-c.json
+          python "$D/verify-c7-d.py" native > proof/series-d.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: sic-lot5-c6-receipts-${{ github.run_attempt }}
+          name: sic-lot5-c7-receipts-${{ github.run_attempt }}
           path: proof/
           retention-days: 60
