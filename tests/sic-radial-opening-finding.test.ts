@@ -39,18 +39,18 @@ const beforeRef = 'radial-proof-retention:epoch:1:revision:9:frame:12345678';
 const afterRef = 'radial-proof-retention:epoch:1:revision:10:frame:23456789';
 const earlier = 'radial-proof-retention:epoch:1:revision:3:frame:87654321';
 
-function scenario(cell = 0, turn = 1, terminal = false, origin = 6, ink = 2) {
+function scenario(cell = 0, turn = 1, terminal = false, origin = 6, ink = 2, measuring = false) {
   const initial = connected.map(p => [...p]);
   initial[cell] = rotateRadialPorts(connected[cell]!, -turn);
   const before = frame(initial, origin, ink), after = frame(connected, origin, ink);
   const scene = measureRadialPorts(before) as RadialExplanationScene;
   assert.ok(scene);
   const { point, grid, ports } = scene.cells[cell]!;
-  const facts = radialExplanationReturn({ scene, cell, connected, knownTurn: turn,
+  const facts = radialExplanationReturn({ scene, cell, connected, knownTurn: measuring ? null : turn,
     beforeObservationRef: beforeRef, observationRef: afterRef, completionFrameIndex: terminal ? 1 : undefined }, after)!;
-  const raw = radialTurnChoiceRationale({ point, grid, before: ports, target: connected[cell]!, turn,
-    predicted: connected[cell], rotationProofRef: earlier, completesLayout: terminal, tileCount: 9,
-    selectedCell: cell, unmatchedCells: [cell], scanOrder: 'rows_then_columns' }, [beforeRef, earlier]);
+  const raw = radialTurnChoiceRationale({ point, grid, before: ports, target: connected[cell]!, turn: measuring ? null : turn,
+    ...(measuring ? {} : { predicted: connected[cell], rotationProofRef: earlier }), completesLayout: terminal, tileCount: 9,
+    selectedCell: cell, unmatchedCells: [cell], scanOrder: 'rows_then_columns' }, measuring ? [beforeRef] : [beforeRef, earlier]);
   const choice = captureChoiceRationale(raw, { observationRef: beforeRef, level: 1, sequence: 8, stepIndex: 1 });
   assert.ok(choice);
   const receipt = { command: 6, clickPosition: point, fromLevel: 1, toLevel: 1, sequence: 9,
@@ -65,6 +65,19 @@ function scenario(cell = 0, turn = 1, terminal = false, origin = 6, ink = 2) {
   };
   return { read, boards, facts };
 }
+
+test('only an asymmetric first measurement cites the action whose settled image separates the turns', () => {
+  const first = scenario(0, 1, false, 6, 2, true);
+  assert.match(first.read()!, /clockwise.*The return of action 9 showed a rightward opening\./);
+  assert.equal(first.read({ uniqueQuarterTurn: 3 }), undefined);
+  assert.equal(first.read({}, { ...first.boards, after: first.boards.before }), undefined);
+  assert.match(scenario(5, 3, false, 10, 7, true).read()!,
+    /counterclockwise.*The return of action 9 showed upward and leftward openings\./);
+  const straight = scenario(1, 1, false, 6, 2, true).read()!;
+  assert.match(straight, /Both directions would produce these openings/);
+  assert.doesNotMatch(straight, /action 9|confirmed|clockwise/);
+  assert.doesNotMatch(scenario().read()!, /action 9/);
+});
 
 test('the measured opening is located and comes from the returned board', () => {
   const { read, boards } = scenario();
@@ -82,12 +95,12 @@ test('the measured opening is located and comes from the returned board', () => 
 
 test('the same reader follows a different position, ink, shape and turn direction', () => {
   const { read } = scenario(5, 3, false, 10, 7);
-  assert.match(read()!, /row 2, column 3.*counterclockwise.*upward opening and a leftward opening/);
+  assert.match(read()!, /row 2, column 3.*counterclockwise.*upward and leftward openings/);
 });
 
 test('a straight tile shows its returned openings without claiming a new direction measurement', () => {
   const { read, boards } = scenario(1);
-  assert.match(read()!, /rightward opening and a leftward opening.*SIC predicted a clockwise rotation, but both directions would produce these openings/);
+  assert.match(read()!, /rightward and leftward openings.*SIC predicted a clockwise rotation, but both directions would produce these openings/);
   assert.doesNotMatch(read()!, /rotated|confirmed/);
   assert.match(read({}, boards, false)!, /Both directions would produce these openings/);
   assert.doesNotMatch(read({}, boards, false)!, /clockwise|predicted/);

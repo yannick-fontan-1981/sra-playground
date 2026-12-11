@@ -195,7 +195,13 @@ export function radialFinding(r: DirectionalReturn, choice: CapturedChoiceRation
   ] : [
     action('rotate', { subject: tile, object: count('turn', 1, undefined, 'quarter'),
       destination: { preposition: 'in', term: noun('direction', { modifier: turn === 1 ? 'clockwise' : 'counterclockwise' }) }, tense: 'past' }),
-    action('have', { subject: such('it'), object: radialOpenings(measured.after) }),
+    // Cite the settled image that distinguished the two predictions. Use
+    // the receipt number, never an observation revision or animation index.
+    !won && q.turn === null && choice.criterion === 'ports.measure_rotation'
+      && Number.isSafeInteger(r.sequence) && r.sequence > 0 && r.sequence === choice.capturedAt.sequence + 1
+      ? action('show', { subject: noun('return', { of: reference('action', r.sequence) }),
+        object: radialOpenings(measured.after), tense: 'past' })
+      : action('have', { subject: such('it'), object: radialOpenings(measured.after) }),
   ];
   if (!won) result.push(same(measured.after, q.target)
     ? action('match', { subject: noun('opening', { article: 'its', plural: true }), object: noun('plan') })

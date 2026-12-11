@@ -25,6 +25,21 @@ function projectedStop(part: Clause): Stop | undefined {
     return { delay: inMoves, at: subject.location, before, after };
 }
 
+// During the approach both deadlines refer to this command. Keep the
+// contact itself separate, and never shorten a conditional or qualified leg.
+function landmark(part: Clause | undefined, head: 'station' | 'exit') {
+  if (part?.kind !== 'action' || part.verb !== 'reach'
+    || !only(part, ['kind','verb','subject','object','destination'])) return;
+  const { subject, object, destination } = part;
+  if (subject?.kind !== 'noun' || subject.head !== 'route' || subject.article !== 'the'
+    || !only(subject, ['kind','head','article']) || object?.kind !== 'noun'
+    || object.head !== head || object.article !== 'the' || object.location?.kind !== 'site'
+    || !only(object, ['kind','head','article','location']) || destination?.preposition !== 'in'
+    || !only(destination, ['preposition','term'])) return;
+  const delay = reading(destination.term);
+  if (delay !== undefined) return { place: object, delay };
+}
+
 export function refillForecast(clauses: readonly Clause[], render: (term: Term) => string) {
   const moves = (count: number) => render({ kind: 'count', head: 'move', count });
   const stops: Stop[] = [];
@@ -39,6 +54,30 @@ export function refillForecast(clauses: readonly Clause[], render: (term: Term) 
   // increase next to its location and count both delays from here.
   if (stops.length === 2 && clauses.some(c => c.kind === 'action' && c.verb === 'rotate'
     && c.tense === 'past' && !c.negative && (c.manner === 'clockwise' || c.manner === 'counterclockwise'))) {
+    const station = landmark(clauses.at(-5), 'station'), exit = landmark(clauses.at(-4), 'exit');
+    const budget = clauses.at(-3);
+    if (station && exit && station.delay > 1 && station.delay < stops[1]!.delay
+      && stops[0]!.delay < exit.delay && budget?.kind === 'link' && budget.relation === 'so'
+      && !budget.punctuation && budget.lead.kind === 'action' && budget.lead.verb === 'cover'
+      && budget.follow.kind === 'action' && budget.follow.verb === 'need'
+      && only(budget.lead, ['kind','verb','subject','object']) && only(budget.follow, ['kind','verb','subject','object'])
+      && budget.lead.subject?.kind === 'noun' && budget.lead.subject.head === 'reserve'
+      && budget.lead.subject.modifier === 'current' && budget.lead.subject.article === 'the'
+      && only(budget.lead.subject, ['kind','head','modifier','article'])
+      && budget.follow.subject?.kind === 'noun' && budget.follow.subject.head === 'route'
+      && budget.follow.subject.article === 'the' && only(budget.follow.subject, ['kind','head','article'])) {
+      const remaining = reading(budget.lead.object), extra = budget.follow.object;
+      if (remaining !== undefined && extra?.kind === 'count' && extra.head === 'move'
+        && extra.modifier === 'additional' && only(extra, ['kind','head','count','modifier'])
+        && extra.count > 0 && remaining + extra.count === exit.delay) {
+        const due = [...stops].reverse().map(stop => 'in ' + moves(stop.delay) + ' at ' + render(stop.at)
+          + ' (from ' + stop.before + ' to ' + stop.after + ')');
+        return { length: 5, text: 'The route reaches ' + render(station.place) + ' in ' + moves(station.delay)
+          + ' and ' + render(exit.place) + ' in ' + moves(exit.delay)
+          + '. The reserve covers ' + moves(remaining) + ', ' + moves(extra.count)
+          + ' short. From here, expect refills ' + due.join(' and ') };
+      }
+    }
     const items = stops.reverse().map(s => 'from ' + s.before + ' to ' + moves(s.after)
       + ' at ' + render(s.at) + ' in ' + moves(s.delay));
     return { length: 2, text: 'Refills should raise the reserve ' + items.join(' and ') };

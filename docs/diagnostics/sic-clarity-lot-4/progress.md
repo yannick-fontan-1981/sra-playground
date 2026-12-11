@@ -5,3 +5,5 @@ Départ vérifié `2a48128bbb93514f5ae3f764011e2ce7cce23d77`. Main `1e48ce6c0351
 Prochaine étape · contrôler les textes de WA30, AS66, SS02, LS19, GARE et PIPE avant de geler la source. [Bilan précédent](pass-10/README.md).
 
 - Après `b762723a604d910b614666399a9e8ce344e16742` · SS02 A85 et A131 distinguent l’appui libéré et le prochain. GARE A33 annonce les deux arrivées dans l’ordre. À A51 le trajet individuel reste à prouver. Tests ajoutés, validation en attente.
+
+- Après `7cc58138c91e205b2ef04fb07aa78954b4b7f772` · LS19 A190–194 sépare les deux prévisions. PIPE A14 date le premier retour mesuré sans en faire une prédiction. Les deux anciennes suites PIPE entrent dans la sélection de contrôle. Suite · AS66 et WA30.

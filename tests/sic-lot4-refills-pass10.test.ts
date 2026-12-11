@@ -46,3 +46,19 @@ test('Direction is read from the complete display, independently of the predicte
   assert.doesNotMatch(renderSentence(read([0,7,7,0],[7,0,0,7])!),/clockwise/);
   assert.equal(read([0,7,0,8]),undefined);
 });
+
+test('On approach, count both refills from here and keep the two reserve readings at their own sites', () => {
+  const approach = structuredClone(facts);
+  approach.step.step = [1, 2];
+  approach.budget.nextSteps = 2;
+  const explain = () => framedStepChoice(approach as any)!;
+  const { why, expected } = explain();
+  assert.ok(why && isReasoningClause(why));
+  const original = structuredClone(why), text = renderSentence(why);
+  assert.match(text, /station at pixel \(3, 4\) in 2 moves and the exit at pixel \(6, 6\) in 10 moves/);
+  assert.match(text, /covers 4 moves, 6 moves short\. From here, expect refills in 3 moves at pixel \(2, 6\) \(from 2 to 8\) and in 8 moves at pixel \(6, 4\) \(from 4 to 8\)/);
+  assert.deepEqual(why, original);
+  assert.doesNotMatch(renderSentence(expected), /rotates|refill/);
+  approach.budget.refills[0]!.steps = 1;
+  assert.doesNotMatch(renderSentence(explain().why!), /From here, expect refills/);
+});
