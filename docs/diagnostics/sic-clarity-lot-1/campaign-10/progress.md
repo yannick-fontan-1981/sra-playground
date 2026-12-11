@@ -21,3 +21,7 @@ Le ZIP d’audit C9 a été rapproché de son empreinte. Reconstruction indépen
 ## Série 3 · GIGO, HOLE, EVAS, REGN et THER
 
 413 commandes, 141 ancrages. Six propositions. Pour EVAS la numérotation des images est conditionnée à une première image de départ. A36 reste exclu. Pour REGN, les neuf pixels des trois autres contours sont contrôlés séparément de la silhouette de départ. Les 17 tests passent. Les preuves de GIGO, HOLE et THER restent inchangées.
+
+## Série 4 · Onze jeux et témoins
+
+2 835 commandes, un reset et 330 ancrages. Les 80 refus antérieurs ont été vérifiés aux mêmes positions dans le rendu C9. Les 76 signatures et les quatre concordances potentielles restent en place. G50T A280 au pas 11, SS03 A49/A167/A169 et le reset de SS04 ont été relus. Aucune réécriture retenue dans ce groupe. Le contrôle local de continuité réussit sur les 26 fichiers des 27 jeux protégés. Les quatre rapprochements de tickets concordent.
