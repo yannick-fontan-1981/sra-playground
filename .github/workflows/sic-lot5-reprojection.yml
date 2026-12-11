@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      RENDER_RUN: '48692911994'
-      RENDERER: '322de52f11b53097d33365ee6b6833c3065a28a1'
-      SOURCE: '81d8b01654aafc194574146bbf18473f8182112b'
+      RENDER_RUN: '48704951002'
+      RENDERER: 'efcb1f70a8038538a37431366cdfdd780eac309f'
+      SOURCE: '817d3b1ba8c21b86c501dad71ad486b0b0e6d5db'
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
           import assert from 'node:assert/strict';
           const old=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/native-registry.json'));
           const current=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
-          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-4-signatures.json'));
+          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-5-signatures.json'));
           assert.equal(delta.source,process.env.SOURCE);
           const prior=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/preceding.json')).entries;
           const entries=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/reader-admissions.json')).entries;
@@ -49,15 +49,12 @@ jobs:
           const additions=delta.changes.filter(e=>!priorIds.has(key(e)));
           assert.equal(entries.length,prior.length+additions.length);
           const rebound=additions.filter(e=>e.before!==null);
-          assert.equal(rebound.length,196);
+          assert.equal(rebound.length,0);
           for(const e of additions){
             const next=byKey.get(key(e));
             assert.equal(next.signature,e.signature);
-            if(e.before!==null){
-              assert.ok(e.game==='SS07'&&e.field==='expectation'&&next.retained);
-              assert.equal(next.replaces,e.before);
-              assert.equal(e.previousText,e.text);
-            }else assert.equal(e.previousStatus,'prewritten');
+            assert.equal(e.before,null);
+            assert.equal(e.previousStatus,'prewritten');
           }
           for(const entry of prior){
             const change=approved.get(key(entry));
@@ -70,8 +67,23 @@ jobs:
             }
           }
           const protectedChecks=prior.filter(e=>e.game==='SS07'&&e.retained&&e.field==='expectation');
-          assert.equal(protectedChecks.length,23);
-          for(const check of protectedChecks)assert.deepEqual(byKey.get(key(check)),check);
+          assert.equal(protectedChecks.length,219);
+          const priorDelta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-4-signatures.json'));
+          const additional=new Set(priorDelta.changes.filter(x=>x.game==='SS07'&&x.field==='expectation').map(key));
+          assert.equal(additional.size,196);
+          let renewed=0;
+          for(const check of protectedChecks){
+            const id=key(check), next=byKey.get(id);
+            if(!additional.has(id)||!approved.has(id))assert.deepEqual(next,check);
+            else {
+              const c=approved.get(id);
+              assert.equal(c.previousText,c.text);
+              assert.deepEqual(next,{...check,source:process.env.SOURCE,signature:c.signature});
+              renewed++;
+            }
+          }
+          assert.equal(renewed,26);
+          console.log('SS07 checks verified',protectedChecks.length,'additional signatures refreshed',renewed);
           for (const {game,action,field,before,signature} of delta.changes) {
             const i=action-1;
             assert.equal(old[game]?.[field]?.[i]??null,before);
@@ -85,7 +97,7 @@ jobs:
           NODE
       - name: Rebuild reviewed signatures from the merged native source
         run: |
-          gh run download 48678649782 --pattern 'verified-*-1' -D before
+          gh run download 48692911994 --pattern 'verified-*-1' -D before
           # The previous audit is read only through its rendered snapshots.
           find before -type f ! -name '*-browser.json' -delete
           for i in $(seq 1 80); do
