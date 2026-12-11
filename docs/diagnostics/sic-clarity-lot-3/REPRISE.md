@@ -1,9 +1,13 @@
 # Reprise — SIC explicabilité, lot 3
-## Série 25 · En cours · Sources spécialisées par rôle
+## Série 25 · En cours · Relecture des champs
 
-Départ commun `a892ea9f7bde40ee8f3b8d13615660591a5d0441`. Les 3 057 champs de référence ont été [reconstruits](series-25-baseline.json) avant rejeu. Les témoins STCK réussissent sans modifier leur assertion. A28 et A39 nécessitent une fin stable dans la même animation. Le contrôle Chromium utilise désormais les cibles de S25. La sélection compare les centres des deux pièces.
+Base commune `a892ea9f7bde40ee8f3b8d13615660591a5d0441`, Site 383 dont l’arbre Git est identique à la base. Les [3 057 champs](series-25-baseline.json) sont reconstruits avant rejeu.
 
-La composition du retour au plan reste dans le producteur concerné. Le fichier commun choice-rationale.ts est revenu à son empreinte initiale pour préserver les critères historiques. Le détour vers un porteur a été revérifié indépendamment de la sélection. Reprendre les lectures SS, les archives du panel et le complément des centres. La qualification stricte devra réunir les 21 parcours sur un seul SHA.
+Le panel 48861673390 fournit les reçus natifs des groupes 0 et 2 à 7. Plusieurs contrôles de navigateur préliminaires ont utilisé les cibles S24. Pour KA59, utiliser le complément 48862095903 avec les trois centres vérifiés dans Chromium. La [comparaison](compare-25.py) sépare les textes hérités et S24. La source SS est `6e3dd6d361a2ec8b8777997a60adaec6c9e80d42`, run 48863777262.
+
+Les 26 retraits de LF52, les 135 appuis, les sélections et les 30 mesures de déplacement de rail ont été vérifiés. Garder orange les 19 retours qui résument la charge sans dire ce qui est transporté. Les [contrôles transversaux](check-25-shared.py) distinguent couleur requise et obtenue, contour et symbole, cellule et périphérie, réserve et dépense.
+
+Le registre historique reconstruit a le même contenu actif que S24. Les 202 nouvelles mentions reviewed_source_changed concernent exclusivement les variantes en attente. Une source stricte commune reste à qualifier après les votes.
 
 ## Série 24 · Terminée · 21 jeux
 
