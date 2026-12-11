@@ -44,7 +44,7 @@ test('A planned reflection is a future route step only within the selected prefi
   p.memory.mirror = { action: 'ACTION5', ref: earlier, previewInk: 6 };
   p.steps.push({ action: { action_ref: 'ACTION5', data: {} }, after: { actor: '19,7', bodies: ['13,10','22,13'] } });
   const read = () => renderSentence(fieldCarryStepChoice(p, 1, { ...plain, placed: ['13,10'] }, p.target, 3).clause);
-  assert.match(read(), /prepares a reflection from row 3, column 4 to row 3, column 7/);
+  assert.match(read(), /prepares a reflection of the outline from row 3, column 4 to row 3, column 7/);
   p.memory.mirror.ref = 'absent';
   assert.doesNotMatch(read(), /prepares a reflection/);
   p.memory.mirror.ref = earlier;

@@ -175,7 +175,7 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
       checks.push(check(action('open', { subject: noun('passage', { article: 'a' }) })));
     } else if (paired && launch && jumpEnd && !reflected) {
       why.push(action('prepare', { subject: noun('move', { article: 'this' }),
-        object: noun('reflection', { article: 'a' }), origin: at(launch.actor),
+        object: noun('reflection', { article: 'a', of: noun('outline') }), origin: at(launch.actor),
         destination: { preposition: 'to', term: at(jumpEnd.actor) } }));
     } else if (!reflected && jumpEnd && launch && launch.actor === jumpEnd.actor
       && launch.bodies.length === 1 && jumpEnd.bodies.length === 1 && launch.bodies[0] !== jumpEnd.bodies[0]
