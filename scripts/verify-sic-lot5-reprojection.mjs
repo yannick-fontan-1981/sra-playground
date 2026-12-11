@@ -17,7 +17,7 @@ const rows=[],differences=[],seen=new Set();
 const files=(root)=>readdirSync(root,{recursive:true}).filter(n=>n.endsWith('-browser.json'));
 const baseline=new Map(files(previous).map(n=>[n.split('/').at(-1).split('-')[0],join(previous,n)]));
 assert.equal(baseline.size,32);
-const delta=load('docs/diagnostics/sic-clarity-lot-5/campagne-2-signatures.json');
+const delta=load('docs/diagnostics/sic-clarity-lot-5/campagne-3-signatures.json');
 assert.equal(delta.source,source);
 const approved=new Map(delta.changes.map(c=>[[c.game,c.action,c.field].join('/'),c]));
 const changesSeen=new Set();

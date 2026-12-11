@@ -1,6 +1,10 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
-## Campagne 3 · Vérifier le rendu des champs
+## Campagne 3 · Comparaison finale
+
+Le rendu est figé sur `fcd7d10a9d2a325201d4ca5a39a12fd25a9cc76f`, run 48678649782. Vérifier la reconstruction indépendante du catalogue, les 32 instantanés de référence et tous les champs protégés avant le bilan.
+
+### Rendu attendu
 
 Les 32 parcours de 48676247688 ont été comparés sur `91c260a3`. Les décisions individuelles sont rattachées aux signatures réelles dans [le delta](campagne-3-signatures.json). Prochaine étape, contrôler les 15 groupes Chromium et régénérer le catalogue depuis les reçus. La comparaison visuelle de référence est 48658245285.
 
