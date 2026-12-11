@@ -1,0 +1,749 @@
+{
+  "source": "162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+  "mode": "candidate",
+  "scope": "local native L1–L3 only",
+  "actions": 123,
+  "decisions": [
+    {
+      "sequence": 11,
+      "level": 1,
+      "command": {
+        "id": 5
+      },
+      "family": "sic_verify_remote_replay",
+      "criterion": "replay.test_remaining_control_after_reversible_effect",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+        "sequence": 10,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": null,
+        "reason": "compare_replayed_motion_and_remote_return",
+        "experimentVerdict": "undecided"
+      },
+      "rationale": "Contact opened the distant passage, leaving it restored the obstruction, and returning opened it again. This control remains untested while the passage is open.",
+      "facts": {
+        "intention": "replay",
+        "changed": 23,
+        "current": [
+          38,
+          8
+        ],
+        "expected": null,
+        "destination": [
+          38,
+          8
+        ],
+        "retained": true
+      },
+      "beforeHash": "ea46f3437799ce1471b783898e0f8ee91c945e3182efed126ae06112d1ade12f",
+      "afterHash": "0c56717accb832fbfdf6018f15e167ee1efd3a69c3a481b0211f9ff99cdd8e6c"
+    },
+    {
+      "sequence": 28,
+      "level": 2,
+      "command": {
+        "id": 5
+      },
+      "family": "sic_test_prepared_effects",
+      "criterion": "prepared.recheck_witnessed_preview",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7",
+        "sequence": 27,
+        "level": 2,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": null,
+        "reason": "measure_prepared_return",
+        "experimentVerdict": "refuted"
+      },
+      "rationale": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 7, row 3. Space produced the earlier arrival and can test whether the marker still works here.",
+      "facts": {},
+      "beforeHash": "b918ff3043f438f7e1cdf1810f3f13908d7c6e933710af30dbd3778734854f27",
+      "afterHash": "b918ff3043f438f7e1cdf1810f3f13908d7c6e933710af30dbd3778734854f27"
+    },
+    {
+      "sequence": 29,
+      "level": 2,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_verify_remote_replay",
+      "criterion": "replay.only_reachable_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+        "sequence": 28,
+        "level": 2,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": true,
+        "reason": "recorded_contribution_reconciled"
+      },
+      "rationale": "Only one candidate contact is reachable in the current model. The chosen route to the contact at row 27, column 39 takes 2 moves. A visible connection leads from the contact to a distant part near row 51, column 39. Reaching the contact tests whether that part changes. Left was measured to move the piece 6 pixels left. From row 27, column 51, that reaches row 27, column 45. Left starts a route of 2 moves. The shortest one found with a different first move starts with Up and takes 8 moves.",
+      "facts": {
+        "intention": "move",
+        "changed": 0,
+        "crossingTick": 0,
+        "current": [
+          50,
+          26
+        ],
+        "expected": [
+          44,
+          26
+        ],
+        "destination": [
+          38,
+          26
+        ],
+        "retained": false
+      },
+      "beforeHash": "b918ff3043f438f7e1cdf1810f3f13908d7c6e933710af30dbd3778734854f27",
+      "afterHash": "3facba6661e4f276c35404ca24231be41e616292d1677adad899282599b7655f",
+      "needs": [
+        {
+          "key": "[\"d1d9819a872510dec08034d4\",\"e0a7c066851b9b45ae7c0ec5\",\"ACTION5\",null]",
+          "obligation": "revalidate_the_inherited_arrival",
+          "condition": "an_observed_change_precedes_the_effect",
+          "state": "contradicted",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          },
+          "scope": "priority_only",
+          "release_authority": false,
+          "rule": "production_contrast_moves_revalidation_to_later_priority",
+          "unknown": "the_physical_cause_of_production",
+          "satisfaction": "observe_a_change_or_test_the_unprepared_return_at_the_later_priority",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+          "level_epoch": 2,
+          "frame_hash": "b918ff3043f438f7"
+        }
+      ]
+    },
+    {
+      "sequence": 60,
+      "level": 3,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_verify_remote_replay",
+      "criterion": "replay.only_reachable_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:b4753a2ff4637d8b",
+        "sequence": 59,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": true,
+        "reason": "recorded_contribution_reconciled"
+      },
+      "rationale": "SIC chose the contact at row 21, column 33 as the only contact eligible for this test. 8 moves left. A visible connection leads from the contact to a distant part near row 21, column 51. Reaching the contact tests whether that part changes. Up was measured to move the piece 6 pixels up. From row 21, column 9, that reaches row 15, column 9. Up starts a route of 8 moves. The search found no route to the same destination starting with Down, Left, Right.",
+      "facts": {
+        "intention": "move",
+        "changed": 0,
+        "crossingTick": 0,
+        "current": [
+          8,
+          20
+        ],
+        "expected": [
+          8,
+          14
+        ],
+        "destination": [
+          32,
+          20
+        ],
+        "retained": false
+      },
+      "beforeHash": "b4753a2ff4637d8bd220e1a1bb0a4f6547be295615768adbb9888cf9518de048",
+      "afterHash": "37a8ced113c7a826aef5ee2a427a2f11ce46a6534ca6e8377138d72f4919710a",
+      "needs": [
+        {
+          "key": "[\"d1d9819a872510dec08034d4\",\"e0a7c066851b9b45ae7c0ec5\",\"ACTION5\",null]",
+          "obligation": "revalidate_the_inherited_arrival",
+          "condition": "an_observed_change_precedes_the_effect",
+          "state": "contradicted",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          },
+          "scope": "priority_only",
+          "release_authority": false,
+          "rule": "production_contrast_moves_revalidation_to_later_priority",
+          "unknown": "the_physical_cause_of_production",
+          "satisfaction": "observe_a_change_or_test_the_unprepared_return_at_the_later_priority",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:b4753a2ff4637d8b",
+          "level_epoch": 3,
+          "frame_hash": "b4753a2ff4637d8b"
+        }
+      ]
+    },
+    {
+      "sequence": 67,
+      "level": 3,
+      "command": {
+        "id": 2
+      },
+      "family": "sic_verify_remote_replay",
+      "criterion": "replay.only_reachable_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:67:frame:b67b5421ecd59fc3",
+        "sequence": 66,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": true,
+        "reason": "remote_block_shift_observed",
+        "experimentVerdict": "supported"
+      },
+      "rationale": "Continue to the contact at row 21, column 33. 1 move left. A visible connection leads from the contact to a distant part near row 21, column 51. Reaching the contact tests whether that part changes. Down was measured to move the piece 6 pixels down. From row 15, column 33, that reaches row 21, column 33.",
+      "facts": {
+        "intention": "move",
+        "changed": 0,
+        "crossingTick": 7,
+        "current": [
+          32,
+          14
+        ],
+        "expected": [
+          32,
+          20
+        ],
+        "destination": [
+          32,
+          20
+        ],
+        "retained": true
+      },
+      "beforeHash": "b67b5421ecd59fc38fb470935e97c1082fec9fe95a80c5d2e7fe0ba2386a2676",
+      "afterHash": "027f0ce95433fe302623cf963c9d6e2e7319866e9f5400379e1581cf7dde7959",
+      "needs": [
+        {
+          "key": "[\"d1d9819a872510dec08034d4\",\"e0a7c066851b9b45ae7c0ec5\",\"ACTION5\",null]",
+          "obligation": "revalidate_the_inherited_arrival",
+          "condition": "an_observed_change_precedes_the_effect",
+          "state": "contradicted",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          },
+          "scope": "priority_only",
+          "release_authority": false,
+          "rule": "production_contrast_moves_revalidation_to_later_priority",
+          "unknown": "the_physical_cause_of_production",
+          "satisfaction": "observe_a_change_or_test_the_unprepared_return_at_the_later_priority",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:b4753a2ff4637d8b",
+          "level_epoch": 3,
+          "frame_hash": "b4753a2ff4637d8b"
+        }
+      ]
+    },
+    {
+      "sequence": 68,
+      "level": 3,
+      "command": {
+        "id": 2
+      },
+      "family": "sic_verify_remote_replay",
+      "criterion": "replay.only_reachable_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:68:frame:027f0ce95433fe30",
+        "sequence": 67,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": true,
+        "reason": "remote_shift_persists_after_departure",
+        "experimentVerdict": "supported"
+      },
+      "rationale": "Only one candidate contact is reachable in the current model. The chosen route to the contact at row 33, column 39 takes 3 moves. A visible connection leads from the contact to a distant part near row 51, column 39. Reaching the contact tests whether that part changes. Down was measured to move the piece 6 pixels down. From row 21, column 33, that reaches row 27, column 33. Down starts a route of 3 moves. The search found no route to the same destination starting with Up, Left, Right.",
+      "facts": {
+        "intention": "move",
+        "changed": 0,
+        "crossingTick": 8,
+        "current": [
+          32,
+          20
+        ],
+        "expected": [
+          32,
+          26
+        ],
+        "destination": [
+          38,
+          32
+        ],
+        "retained": false
+      },
+      "beforeHash": "027f0ce95433fe302623cf963c9d6e2e7319866e9f5400379e1581cf7dde7959",
+      "afterHash": "88ce67ac45267a0c1ee76e7621a03663dae3635f8f8209f96ddc6186ca8b05ba",
+      "needs": [
+        {
+          "key": "[\"d1d9819a872510dec08034d4\",\"e0a7c066851b9b45ae7c0ec5\",\"ACTION5\",null]",
+          "obligation": "revalidate_the_inherited_arrival",
+          "condition": "an_observed_change_precedes_the_effect",
+          "state": "contradicted",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          },
+          "scope": "priority_only",
+          "release_authority": false,
+          "rule": "production_contrast_moves_revalidation_to_later_priority",
+          "unknown": "the_physical_cause_of_production",
+          "satisfaction": "observe_a_change_or_test_the_unprepared_return_at_the_later_priority",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:b4753a2ff4637d8b",
+          "level_epoch": 3,
+          "frame_hash": "b4753a2ff4637d8b"
+        }
+      ]
+    },
+    {
+      "sequence": 70,
+      "level": 3,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_verify_remote_replay",
+      "criterion": "replay.only_reachable_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:70:frame:2badd693dea9044c",
+        "sequence": 69,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": true,
+        "reason": "recorded_contribution_reconciled",
+        "experimentVerdict": "supported"
+      },
+      "rationale": "Continue to the contact at row 33, column 39. 1 move left. A visible connection leads from the contact to a distant part near row 51, column 39. Reaching the contact tests whether that part changes. Right was measured to move the piece 6 pixels right. From row 33, column 33, that reaches row 33, column 39.",
+      "facts": {
+        "intention": "move",
+        "changed": 0,
+        "crossingTick": 10,
+        "current": [
+          32,
+          32
+        ],
+        "expected": [
+          38,
+          32
+        ],
+        "destination": [
+          38,
+          32
+        ],
+        "retained": true
+      },
+      "beforeHash": "2badd693dea9044cb1eb8868d4af627f4ec5af6774b809586aed85b70a9a70f1",
+      "afterHash": "0d03ff80067192c078fc7e2a01bcfa931a6a358dd99dd8d177aa6a435b7d3244",
+      "needs": [
+        {
+          "key": "[\"d1d9819a872510dec08034d4\",\"e0a7c066851b9b45ae7c0ec5\",\"ACTION5\",null]",
+          "obligation": "revalidate_the_inherited_arrival",
+          "condition": "an_observed_change_precedes_the_effect",
+          "state": "contradicted",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          },
+          "scope": "priority_only",
+          "release_authority": false,
+          "rule": "production_contrast_moves_revalidation_to_later_priority",
+          "unknown": "the_physical_cause_of_production",
+          "satisfaction": "observe_a_change_or_test_the_unprepared_return_at_the_later_priority",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:b4753a2ff4637d8b",
+          "level_epoch": 3,
+          "frame_hash": "b4753a2ff4637d8b"
+        }
+      ]
+    },
+    {
+      "sequence": 71,
+      "level": 3,
+      "command": {
+        "id": 5
+      },
+      "family": "sic_verify_remote_replay",
+      "criterion": "replay.record_sustained_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:71:frame:0d03ff80067192c0",
+        "sequence": 70,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": true,
+        "reason": "rewind_restored_obstructions_and_recorded_contributions",
+        "experimentVerdict": "supported"
+      },
+      "rationale": "The contact at row 33, column 39 changed 23 distant pixels, including row 51, column 39. Saving the route lets one piece hold that contact while the controlled piece moves on.",
+      "facts": {
+        "intention": "commit",
+        "changed": 23,
+        "crossingTick": 11,
+        "current": [
+          38,
+          32
+        ],
+        "expected": [
+          8,
+          20
+        ],
+        "destination": [
+          38,
+          32
+        ],
+        "retained": false
+      },
+      "beforeHash": "0d03ff80067192c078fc7e2a01bcfa931a6a358dd99dd8d177aa6a435b7d3244",
+      "afterHash": "df07e89c678971adba03e0639de906d0a9502a938a066d3904ba06cb2577a039",
+      "needs": [
+        {
+          "key": "[\"d1d9819a872510dec08034d4\",\"e0a7c066851b9b45ae7c0ec5\",\"ACTION5\",null]",
+          "obligation": "revalidate_the_inherited_arrival",
+          "condition": "an_observed_change_precedes_the_effect",
+          "state": "contradicted",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          },
+          "scope": "priority_only",
+          "release_authority": false,
+          "rule": "production_contrast_moves_revalidation_to_later_priority",
+          "unknown": "the_physical_cause_of_production",
+          "satisfaction": "observe_a_change_or_test_the_unprepared_return_at_the_later_priority",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:b4753a2ff4637d8b",
+          "level_epoch": 3,
+          "frame_hash": "b4753a2ff4637d8b"
+        }
+      ]
+    },
+    {
+      "sequence": 72,
+      "level": 3,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_verify_remote_replay",
+      "criterion": "replay.only_reachable_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:72:frame:df07e89c678971ad",
+        "sequence": 71,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": true,
+        "reason": "recorded_contribution_reconciled"
+      },
+      "rationale": "SIC chose the contact at row 51, column 21 as the only contact eligible for this test. 21 moves left. A visible connection leads from the contact to a distant part near row 33, column 21. Reaching the contact tests whether that part changes. The route later lands at row 21, column 51 on step 11. That landing uses floor exposed by a shift recorded for step 8. SIC projects 1 recorded route reaching the same square on replay step 1. Up starts a route of 21 moves. The search found no route to the same destination starting with Down, Left, Right.",
+      "facts": {
+        "intention": "move",
+        "changed": 0,
+        "crossingTick": 0,
+        "support": {
+          "contact": [
+            38,
+            32
+          ],
+          "atStep": 8,
+          "timedShift": true,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:68:frame:027f0ce95433fe30",
+          "landing": [
+            50,
+            20
+          ],
+          "index": 10,
+          "tick": 11
+        },
+        "current": [
+          8,
+          20
+        ],
+        "expected": [
+          8,
+          14
+        ],
+        "destination": [
+          20,
+          50
+        ],
+        "retained": false
+      },
+      "beforeHash": "df07e89c678971adba03e0639de906d0a9502a938a066d3904ba06cb2577a039",
+      "afterHash": "d26308d1ec6274194c66c0464c9dd7efd2e3c4743dba165b071fcc072563faa0",
+      "needs": [
+        {
+          "key": "[\"d1d9819a872510dec08034d4\",\"e0a7c066851b9b45ae7c0ec5\",\"ACTION5\",null]",
+          "obligation": "revalidate_the_inherited_arrival",
+          "condition": "an_observed_change_precedes_the_effect",
+          "state": "contradicted",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          },
+          "scope": "priority_only",
+          "release_authority": false,
+          "rule": "production_contrast_moves_revalidation_to_later_priority",
+          "unknown": "the_physical_cause_of_production",
+          "satisfaction": "observe_a_change_or_test_the_unprepared_return_at_the_later_priority",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:b4753a2ff4637d8b",
+          "level_epoch": 3,
+          "frame_hash": "b4753a2ff4637d8b"
+        }
+      ]
+    },
+    {
+      "sequence": 79,
+      "level": 3,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_verify_remote_replay",
+      "criterion": "replay.only_reachable_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:79:frame:cfad1b9af1d6f81e",
+        "sequence": 78,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": true,
+        "reason": "persistent_shift_reproduced_at_recorded_tick"
+      },
+      "rationale": "Continue to the contact at row 51, column 21. 14 moves left. The route later lands at row 21, column 51 on step 11. That landing uses floor exposed by a shift recorded for step 8.",
+      "facts": {
+        "intention": "move",
+        "changed": 0,
+        "crossingTick": 7,
+        "support": {
+          "contact": [
+            38,
+            32
+          ],
+          "atStep": 8,
+          "timedShift": true,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:68:frame:027f0ce95433fe30",
+          "landing": [
+            50,
+            20
+          ],
+          "index": 3,
+          "tick": 11
+        },
+        "current": [
+          38,
+          8
+        ],
+        "expected": [
+          44,
+          8
+        ],
+        "destination": [
+          20,
+          50
+        ],
+        "retained": true
+      },
+      "beforeHash": "cfad1b9af1d6f81e33361dd08e453d50246aca8fc5131c0afc1c3e0ac9cc2371",
+      "afterHash": "8b615e080ef624b2f3d95b372944fc13f6f5e18cd4e72d9cf02ddffc92cecdf5",
+      "needs": [
+        {
+          "key": "[\"d1d9819a872510dec08034d4\",\"e0a7c066851b9b45ae7c0ec5\",\"ACTION5\",null]",
+          "obligation": "revalidate_the_inherited_arrival",
+          "condition": "an_observed_change_precedes_the_effect",
+          "state": "contradicted",
+          "evidence": {
+            "prepared": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0c56717accb832fb",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea46f3437799ce14",
+              "change": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c9321e6cf1e0bb6d"
+            },
+            "silentFresh": {
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:b918ff3043f438f7",
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:b918ff3043f438f7"
+            }
+          },
+          "scope": "priority_only",
+          "release_authority": false,
+          "rule": "production_contrast_moves_revalidation_to_later_priority",
+          "unknown": "the_physical_cause_of_production",
+          "satisfaction": "observe_a_change_or_test_the_unprepared_return_at_the_later_priority",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:b4753a2ff4637d8b",
+          "level_epoch": 3,
+          "frame_hash": "b4753a2ff4637d8b"
+        }
+      ]
+    },
+    {
+      "sequence": 82,
+      "level": 3,
+      "command": {
+        "id": 2
+      },
+      "family": "sic_verify_remote_replay",
+      "criterion": "replay.only_reachable_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:82:frame:2cb0ad9057f1a29d",
+        "sequence": 81,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": true,
+        "reason": "recorded_contribution_reconciled"
+      },
+      "rationale": "Continue to the contact at row 51, column 21. 11 moves left. This move lands at row 21, column 51 on step 11. That landing uses floor exposed by a shift recorded for step 8.",
+      "facts": {
+        "intention": "move",
+        "changed": 0,
+        "crossingTick": 10,
+        "support": {
+          "contact": [
+            38,
+            32
+          ],
+          "atStep": 8,
+          "timedShift": true,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:68:frame:027f0ce95433fe30",
+          "landing": [
+            50,
+            20
+          ],
+          "index": 0,
+          "tick": 11
+        },
+        "current": [
+          50,
+          14
+        ],
+        "expected": [
+          50,
+          20
+        ],
+        "destination": [
+          20,
+          50
+        ],
+        "retained": true
+      },
+      "beforeHash": "2cb0ad9057f1a29d9f25485f56701733abd467ae840662bc6681cb59630b2609",
+      "afterHash": "a6e815f10fb6611856cdcac0daed6dd4d2e6dd15304b7aebb95f0632c40ab3a1"
+    },
+    {
+      "sequence": 89,
+      "level": 3,
+      "command": {
+        "id": 3
+      },
+      "family": "sic_verify_remote_replay",
+      "criterion": "replay.only_reachable_contact",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:89:frame:ab835342214ffa12",
+        "sequence": 88,
+        "level": 3,
+        "stepIndex": 0
+      },
+      "check": {
+        "matched": true,
+        "reason": "recorded_contribution_reconciled"
+      },
+      "rationale": "Continue to the contact at row 51, column 21. 4 moves left. This move lands at row 51, column 39 on step 18. That landing uses floor opened when the recorded piece reaches row 33, column 39 on step 11.",
+      "facts": {
+        "intention": "move",
+        "changed": 0,
+        "crossingTick": 17,
+        "support": {
+          "contact": [
+            38,
+            32
+          ],
+          "atStep": 11,
+          "timedShift": false,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:71:frame:0d03ff80067192c0",
+          "landing": [
+            38,
+            50
+          ],
+          "index": 0,
+          "tick": 18
+        },
+        "current": [
+          44,
+          50
+        ],
+        "expected": [
+          38,
+          50
+        ],
+        "destination": [
+          20,
+          50
+        ],
+        "retained": true
+      },
+      "beforeHash": "ab835342214ffa1225fa5232b8a8ca59d1d127660b41df7526afd117f4e25a20",
+      "afterHash": "0f358cdd53d1535cdaa1d7569a13f762cdf670d537e16fedb1a8e3f761db7130"
+    }
+  ]
+}
