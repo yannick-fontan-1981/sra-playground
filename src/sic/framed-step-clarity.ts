@@ -22,6 +22,7 @@ type Layout = {
 type Model = {
   at?: NativePoint; layout?: Layout;
   rotation?: number; rotationEvidence?: string;
+  colorProof?: { from: number; to: number; at: NativePoint; before: string; after: string };
   transitions?: { shape?: Record<string, string>; color?: Record<string, number> };
   carry?: { rotationWitness?: string; rotation?: { delta: number; evidence?: string }; memory: Layout; display: { box: NativeBox }; oriented?: { dots: number[] } };
   inset?: { body: NativeBox; target: NativeBox }; pair?: { sites: NativeBox[] };
@@ -84,7 +85,8 @@ export function framedStepChoice(f: FramedChoiceFacts) {
   if (next < 1 || next > distance) return;
   const goal = purpose === 'exit' ? noun('exit', { location: xy(target) })
     : purpose === 'recharge' ? noun('refill', { location: xy(target) })
-    : noun('station', { location: xy(target) });
+    : noun('station', { location: xy(target),
+      ...(purpose === 'color' && budget?.end === 'station_test' && l.model.colorProof ? { modifier:'unverified' as const } : {}) });
   // A station may repeat a witnessed effect. This never identifies the
   // current landing as a contact during the walk toward that station.
   const { model } = l;
@@ -110,7 +112,15 @@ export function framedStepChoice(f: FramedChoiceFacts) {
       why.push(action('rotate', { subject: motif, manner, tense: 'past', destination: { preposition: 'on', term: earlier } }));
     } else if ((property === 'shape' || property === 'color') && f.known[property]
       && Object.keys(model.transitions?.[property] ?? {}).length) {
-      const changed = action('change', { subject: earlier, object: noun(property), tense: 'past' });
+      const proof = model.colorProof;
+      const changed = property === 'color' && wanted !== undefined && proof && proof.from !== proof.to
+        && proof.before && proof.after && proof.before !== proof.after
+        && Array.isArray(proof.at) && proof.at.length === 2 && [proof.from,proof.to,...proof.at].every(n => Number.isSafeInteger(n) && n >= 0)
+        && model.transitions?.color?.[proof.from] === proof.to
+        ? action('change', { subject: noun('contact', { modifier: 'earlier', article: 'a', location: xy(proof.at) }),
+          object: motif, tense: 'past', origin: {kind:'color',ink:proof.from,contrast:true},
+          destination: to({kind:'color',ink:proof.to,contrast:true}) })
+        : action('change', { subject: earlier, object: noun(property), tense: 'past' });
       why.push(property === 'color' ? relate('while', changed,
         action('stay', { subject: noun('shape'), state: 'unchanged', tense: 'past' })) : changed);
     }

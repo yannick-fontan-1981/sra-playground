@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## 2a9ffc82306ddb12b9173e73d1ef22b59d10eb52
+
+[Contrôle 48709003184](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48709003184) réussi. 21 tests charge, 9 762 certificats, 11 646 champs. Les anciennes pertes se répartissent en 612 Why, 723 Check et 12 Observed. Sur les 470 suivantes, la seule substitution hors production de la clause de choix P6 retrouve les 235 Check. 212 Why ont changé de texte, 23 de structure à texte égal.
+
+Prochaine action · Vérifier les groupes de déplacements et les commandes encore à départager sur AS66 et WA30, puis les références du premier contact de LS19 A175. Contrôler la dernière image du transport.
+
 ## a7fec88ae03a27ea74b6a13836cdef5bf87e4247
 
 Main 1e48ce6c inclus, 122 commits devant. Intégration 68e774ac inchangée. Contrôle 48707725257 réussi. Dix archives identifiées et contrôlées par empreinte sur 48704722495. Les 470 nouvelles pertes couvrent CN04 (320), SC25 (122), S5I5 (26), CRAF (2). À CN04 A39 et A52, le Check demande une sélection sans déplacement. Conserver le retour hérité qui situe quatre puis deux connecteurs. GABA A357, rendre visible l’égalité des deux approches.

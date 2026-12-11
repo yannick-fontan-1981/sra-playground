@@ -65,10 +65,35 @@ export function openingSample(input:string,beforeRef:string,afterRef:string,{bef
   return { family, schema:openingSchema, input, beforeRef, afterRef, boxes, same, changed, pairs, ...(patch?.box ? {temporary:patch.box} : {}) };
 }
 
-function correspondences(pairs: NonNullable<ReturnType<typeof controlSample>>['pairs']) {
-  return pairs.map(({ink,start,end})=>action('have',{
-    subject:noun('shape',{ink,location:center(start)}),object:noun('match',{article:'a',location:center(end),
-      relativeTo:{anchor:noun('position',{article:'its',modifier:'initial'}),unit:'pixel',dx:end[0]-start[0],dy:end[1]-start[1]}})}));
+// A shared displacement licenses grouping the matches, never attributing
+// the motion to one command. Preserve the correspondence order in both lists.
+type Pairs = Array<NonNullable<ReturnType<typeof controlSample>>['pairs'][number]>;
+function correspondences(pairs: Pairs, showPaths = false) {
+  const groups = new Map<string, Pairs>();
+  for (const p of pairs) {
+    const key = showPaths && 'path' in p ? 'path:' + groups.size
+      : [p.end[0] - p.start[0], p.end[1] - p.start[1]].join(',');
+    const group = groups.get(key);
+    if (group) group.push(p);
+    else groups.set(key, [p]);
+  }
+  return [...groups.values()].map(group => {
+    const first = group[0]!;
+    const {ink, start, end} = first;
+    if (showPaths && 'path' in first) return action('show', {subject:noun('animation'), content:action('move', {
+      subject:noun('shape',{ink}), tense:'past', origin:center(start), destination:{preposition:'to',term:center(end)},
+      manner:end[0]!==start[0] ? end[0]>start[0]?'right':'left' : end[1]>start[1]?'down':'up' })});
+    const dx = end[0] - start[0], dy = end[1] - start[1];
+    const sources = group.map(p => noun('shape', {ink:p.ink, location:center(p.start)}));
+    if (group.length === 1) return action('have', {subject:sources[0]!, object:noun('match', {
+      article:'a', location:center(end),
+      relativeTo:{anchor:noun('position',{article:'its',modifier:'initial'}),unit:'pixel',dx,dy}})});
+    return action('have', {
+      subject:termList(...sources),
+      object:{kind:'noun',head:'match',plural:true,location:termList(...group.map(p=>center(p.end))),
+        relativeTo:{anchor:noun('position',{article:'their',modifier:'initial',plural:true}),unit:'pixel',dx,dy}},
+    });
+  });
 }
 
 export function overlapFinding(receipt:DirectionalReturn, choice:CapturedChoiceRationale, boards:Boards) {
@@ -104,7 +129,9 @@ export function controlFinding(receipt: DirectionalReturn, choice: CapturedChoic
     if (!Array.isArray(boxes) || boxes.length!==choice.facts.slots) return;
     const sample=openingSample(input,before,check.observationRef,boards,boxes);
     if (!sample || JSON.stringify(sample.temporary)!==JSON.stringify(facts.temporary) || sample.changed!==facts.changed || JSON.stringify(sample.pairs)!==JSON.stringify(facts.pairs) || sample.same!==facts.same || JSON.stringify(boxes)!==JSON.stringify(facts.boxes)) return;
-    return sentences(...correspondences(sample.pairs),action('remain',{subject:noun('opening',{modifier:'candidate',...(boxes.length>1?{plural:true}:{}),
+    return sentences(...correspondences(sample.pairs),
+      ...(sample.pairs.length ? [action('remain',{subject:noun('effect',{modifier:'direct',of:commandTerm(input)!}),state:'unconfirmed'})] : []),
+      action('remain',{subject:noun('opening',{modifier:'candidate',...(boxes.length>1?{plural:true}:{}),
       location:termList(...boxes.map(center))}),state:'unchanged',destination:{preposition:'on',term:noun('board',{modifier:'settled'})},tense:'past'}),
       ...(sample.same?[action('match',{subject:noun('board',{modifier:'settled'}),object:noun('board',{modifier:'earlier'}),tense:'past'})]:[]),
       ...(!sample.same && facts.revisited===true?[action('match',{subject:noun('board',{modifier:'settled'}),object:noun('arrangement',{modifier:'known',article:'a'}),tense:'past'})]:[]),
@@ -122,11 +149,6 @@ export function controlFinding(receipt: DirectionalReturn, choice: CapturedChoic
       destination:{preposition:'between',term:pair(site(l+1,t+1),site(r+1,b+1))}}),
       action('remain',{subject:pair(noun('piece',{modifier:'controlled'}),noun('direction',{article:'its'})),state:'unknown'}));
   }
-  return sentences(...sample.pairs.map(pair=>{
-    const {ink,start,end}=pair;
-    if ('path' in pair) return action('show',{subject:noun('animation'),content:action('move',{
-      subject:noun('shape',{ink}),tense:'past',origin:center(start),destination:{preposition:'to',term:center(end)},
-      manner:end[0]!==start[0] ? end[0]>start[0]?'right':'left' : end[1]>start[1]?'down':'up' })});
-    return correspondences([pair])[0]!;
-  }),action('remain',{subject:noun('effect',{modifier:'direct',of:commandTerm(input)!}),state:'unconfirmed'}));
+  return sentences(...correspondences(sample.pairs,true),
+    action('remain',{subject:noun('effect',{modifier:'direct',of:commandTerm(input)!}),state:'unconfirmed'}));
 }
