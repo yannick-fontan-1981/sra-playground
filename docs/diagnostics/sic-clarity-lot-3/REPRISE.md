@@ -1,11 +1,9 @@
 # Reprise — SIC explicabilité, lot 3
-## Série 25 · En cours · Votes individuels
+## Série 25 · Qualification stricte · 21 jeux
 
-La reconstruction du [socle S24](series-25-baseline.json) a confirmé les 3 057 champs avant rejeu. Le [détail des sources](review-25-inputs.json) relie les reçus natifs des 19 jeux au run 48861673390 et au complément KA59 48862095903. Le contrôle Chromium préliminaire de cinq groupes utilisait la liste S24. La vérification stricte devra contrôler les nouvelles cibles sur un SHA commun.
+Base `a892ea9f7bde40ee8f3b8d13615660591a5d0441`, même arbre Git que la source du Site privé 383. Les 3 057 admissions ont été [reconstruites](series-25-baseline.json). La [compilation 48865115407](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48865115407) a relu les 17 archives des [trois sources préparatoires](review-25-inputs.json). Le catalogue conserve les anciennes adresses. 46 signatures sont renouvelées, dont 26 formulations révisées. [526 champs](votes-25.json) sont proposés en plus, dont 14 sur SS01 et SS05. Les 19 retours de rails chargés restent en réserve.
 
-SS01 et SS05 ont été relus sur `6e3dd6d361a2ec8b8777997a60adaec6c9e80d42`, [run 48863777262](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48863777262). 36 changements de formulation, dont 22 renouvellements. Les 17 Why longs de SS05 ont été examinés. Treize dépassent encore 45 mots, dont A320 où la fonction de la libération est précisée.
-
-Les [votes](votes-25.json) proposent 526 nouveaux champs. Conserver les 19 retours des rails chargés en orange. Ne publier aucune note avant les contrôles stricts, la continuité et la vérification du rendu.
+La dernière vérification doit reprendre les 21 parcours au niveau 1 sur ce seul commit, comparer les [trois canaux](series-25-field-comparison.json), les 141 niveaux et les 2 546 reprises, puis vérifier les sélections dans Chromium et la continuité. Les notes dépendent de la lecture et des preuves, indépendamment du nombre d'admissions.
 
 ## Série 24 · Terminée · 21 jeux
 
