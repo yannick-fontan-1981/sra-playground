@@ -1,5 +1,9 @@
 # Reprise — SIC explicabilité, lot 3
-## Série 23 · En cours
+## Série 23 · Revue native en cours
+
+Source de revue `8a1cedbf75051711e6f27bd160c42fbc9303e9ec`, runs 48787528624 et 48787528593. La comparaison locale SS01/SS05 vérifie les 837 gestes. Les nouveaux textes modifient 72 Why de SS01, 80 Why et quatre Check de SS05. Les 374 signatures antérieures à réexaminer incluent des champs dont seul le choix signé a changé. Les 28 comparaisons, les 13 interruptions et le motif du reset L6 à 279 sont identiques. Les trois retours immobiles disposent de deux images publiques. Le lecteur doit encore les retrouver dans Chromium.
+
+Le contrôle complémentaire local de LF52 s’arrête au plafond de 105 s du L7 après 484 gestes identiques à S22. Aucun élargissement du budget. Conserver ce résultat à part et vérifier le groupe natif 0. Le registre des textes historiques reconstruit conserve les 204 variantes et les cinq resets. Les 75 ajouts de diagnostic concernent des variantes déjà en attente dont le producteur a changé.
 
 Départ distant vérifié `d90c0070fbdb11ccd77b2f83d10480498b1c036e`. GitHub donne 99 commits d’avance et aucun de retard sur `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Le code S22 est identique à `78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95` dans src.
 
