@@ -8,7 +8,24 @@ L’[ancien essai](https://github.com/yannick-fontan-1981/sra-playground/blob/fd
 
 Le [contrôle de non-régression](https://github.com/yannick-fontan-1981/sra-playground/blob/c40905de9c99e4f48f1adf3064c3f7adc55366a6/docs/diagnostics/prismes-playground/replay.mjs) suit les 69 gestes historiques puis applique le même clic 70. Il contrôle aussi, hors moteur, les deux commandes alternatives après les préfixes de 24 et 58 gestes. Les coordonnées des essais sont comptées à partir de zéro. Le résumé du site numérote les colonnes et les lignes à partir de un.
 
-## Ce qui se passe après le retrait de la navigation
+## Vérification après synchronisation du lot 1
+
+Le [run 48870332852](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48870332852) teste `e482ed32cf2f697ee77f3921f04724985174ec9b` incluant le lot 1 sur `a1be176212b7fc47d7d425cd2539c24f53f5b798`. Le [journal natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48870332852/artifacts/16567489277) contient **555 clics reçus**. Le L1 se termine toujours en 34 gestes. Le L2 prend 521 gestes avant le plafond de temps actif. Le score reste de 1/6. L’empreinte de la source SIC est inchangée.
+
+Le [vérificateur](PRSM-verifier.mjs) recalcule le SHA-256 de la suite des paquets visuels ordinaires, trames d’animation comprises, depuis l’observation initiale. Les 555 premières lignes de l’essai de 563 gestes suffisent à retrouver exactement l’empreinte native de la seconde exécution. Le champ `secondRun` de la [trace](PRSM-clics.json) donne cette borne et les deux empreintes sont contrôlées séparément.
+
+| L2 natif | Avant le lot 1 | Avec le lot 1 |
+| --- | ---: | ---: |
+| Ouvertures observées | 19 | 18 |
+| Actions quand les réponses sont ouvertes | 42 | 41 |
+| Réponses effectivement engagées | 0 | 0 |
+| Clics sur les emplacements quand les réponses sont fermées | 39 | 39 |
+| Fermetures par la zone de reprise | 19 | 18 |
+| Dont dès le premier geste suivant | 12 | 11 |
+
+La 19ᵉ ouverture arrive en A558 dans la première trace, au-delà du dernier geste payé dans la seconde. Ces deux parcours partagent le même préfixe. On n’obtient donc aucune preuve d’évolution du raisonnement à partir de l’écart de durée.
+
+## Premier essai après le retrait de la navigation
 
 [Essais sur la source `c40905de`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48864740993) · [archive locale corrigée](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48864740993/artifacts/16566005662) · [Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48864740993/artifacts/16565507708) · [natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48864740993/artifacts/16564823407). Ces archives sont temporaires. La [trace native](PRSM-clics.json) et son [vérificateur](PRSM-verifier.mjs) sont versionnés. L’ancienne archive à 104 clics comporte encore les boutons de niveau.
 
@@ -27,6 +44,8 @@ Les 36 clics de contrôle des voyants dans Chromium s’ajoutent aux 26 gestes d
 - Les 19 fermetures suivent un clic dans la zone de remise à zéro, dont 12 dès l’action suivante. Deux sont au coin (0, 0) de cette zone en A158 et A376. On ne connaît pas l’intention à partir des coordonnées. Au total, le L2 comporte 66 clics dans cette zone. Ce sont des commandes ACTION6. Le compteur de réinitialisations du protocole vaut zéro.
 
 Le vérificateur rejoue uniquement le jeu avec les coordonnées enregistrées. Il compare le niveau, le nombre de trames, les pixels modifiés, le crédit et l’indice à chaque retour. Il détecte les deux signes de réponse sur l’image stable du L2 et recoupe le résultat avec la forme de la bande de 34 × 12 pixels ouverte au L1 en A25, même en renumérotant les couleurs par ordre d’apparition. Après fermeture, dix images sont identiques à l’entrée du L2 et neuf ne diffèrent que de 18 pixels sur la commande de vitesse. Ces critères de diagnostic restent hors du sujet.
+
+**Le L2 reste gagnable à la première ouverture.** Après A25 puis après A123, le vérificateur revient au préfixe enregistré depuis L1 et énumère les quatre couples possibles de clics sur les réponses. Un seul couple fait passer au tableau suivant dans chaque cas. L’ordre gagnant est inversé. Réutiliser le rôle des boutons ouverts est donc pertinent. Recopier la séquence du L1 échoue au L2. Ces huit variantes sont des contrôles hors SIC. Elles n’ajoutent aucun crédit à l’essai et ne prouvent pas ce que SIC savait de l’ordre à choisir.
 
 Pour reproduire, dans un dépôt avec les deux références disponibles, exécuter à la racine sous Node 24. Le dernier argument est le dossier de la copie de travail contenant le jeu.
 

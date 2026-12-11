@@ -32,6 +32,30 @@
       "reason": "level_active_time_budget"
     }
   ],
+  "secondRun": {
+    "source": "e482ed32cf2f697ee77f3921f04724985174ec9b",
+    "run": 48870332852,
+    "job": 150284773406,
+    "sourceDigest": "0acc6e9e12f9085fc212e0b1acf2d3c3b0fe816365fc7887b9ec1f4fb23364fb",
+    "paidPrefix": 555,
+    "trajectorySha256": "c79342f04df993b241d0bd8e3ed0f42fffd9315a859f7e2dc28c83c1c928edea",
+    "results": [
+      {
+        "level": 1,
+        "actions": 34,
+        "status": "paused",
+        "completed": 1,
+        "reason": null
+      },
+      {
+        "level": 2,
+        "actions": 521,
+        "status": "stopped",
+        "completed": 1,
+        "reason": "level_active_time_budget"
+      }
+    ]
+  },
   "columns": [
     "levelBefore",
     "click",
