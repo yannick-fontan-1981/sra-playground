@@ -13,3 +13,7 @@ Les 31 variantes de THER distinguent les deux classements et mesurent le retour 
 ## Série 2 · Trajets et causalité
 
 26 variantes proposées. G50T distingue la longueur comparée des deux trajets du pas dont dépend le sol. A280 garde son pas 11 et A298 son signal au pas 14. SS03 garde les deux progrès spatiaux plus précis à A167 et A169. A171 vérifie les deux ouvertures. Pour DC22, la rangée d’ouvertures reste une possibilité. Pour REGN, le suivi et la visibilité restent distincts. Aucun remplacement des deux captures d’A83–84. Les 81 champs témoins seront contrôlés par égalité complète.
+
+## Série 3 · Douze autres chronologies
+
+Sur 1 951 commandes en 79 niveaux, 29 contrôles natifs négatifs orientent la lecture. Les révisions explicitent l’accès testé (FITE), la vacance préparée (KLOT), le concurrent visible (SB26), la réserve avant un essai (SWCH), les divergences résiduelles (CD82) et le classement (GORI). Conserver dix Check de GORI et dix Why de KLOT déjà signés, ainsi que cinq Why de KLOT encore potentiels. Les six autres jeux conservent leurs textes après relecture des bifurcations. Les notes détaillent les limites restantes.
