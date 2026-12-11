@@ -1,0 +1,17 @@
+{
+  "source": "2ad16568d5badde9c89e3abbaf67960b74b8856e",
+  "run": 48787233717,
+  "archives": {
+    "reference-sic.zip": "db0f4a938ed41b008e672769b3e0dd4c02f95aceeab4da176abe5898f26913ce",
+    "candidate-sic.zip": "7f1213d634966786365e3c2ddcdbb67393c2343a853cae95d8da412c1cfc9ce8",
+    "deprived-sic.zip": "51f6eb81d79d29b2a83f10abf3144c62783dfdcd0a26f8d735cf3d96384c30eb",
+    "reference-sic-fallback.zip": "fdaaf2a3b339e13bf3f40479bf5b10eda553e6d3f06d8aac478332f3ba769371",
+    "candidate-sic-fallback.zip": "e8c3d260eedff7124fa5211916b995e2eff1c4724a836dbbf5c531200b1873fb",
+    "deprived-sic-fallback.zip": "0b80d6d1629e86ced880025a981949c22d56077b09c3bc4849263ec126e8a93a"
+  },
+  "masked": {
+    "60": "9232dbba9063038e2d52879592d85ab857e7775a71947455dd13a3d8fa83c7c1",
+    "155": "8d5c552df91b327de06a086c9b8a7b22ae7fb58f2e73b8f67fe103e5695c0429",
+    "156": "00cde4b8770a0cebcc8e0ad5f39ba90d3601755e5db939439aa766a84799c922"
+  }
+}

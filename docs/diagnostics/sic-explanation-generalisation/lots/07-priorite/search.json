@@ -1,0 +1,1566 @@
+{
+  "summary": {
+    "60": {
+      "evaluated": 12,
+      "depth": 10,
+      "queued": 12,
+      "counts": {
+        "no-hold-route": 1,
+        "single-preparation-guard": 11
+      },
+      "rows": [
+        {
+          "steps": [],
+          "at": [
+            8,
+            20
+          ],
+          "frame": "c0954dc5553436bf7709fcfd9f516fefa4d16ac110f3e16aab58582fa37ea7ac",
+          "routes": [
+            [
+              "measure_shift",
+              32,
+              20,
+              8
+            ],
+            [
+              "hold_contact",
+              20,
+              50,
+              null
+            ],
+            [
+              "hold_contact",
+              38,
+              32,
+              null
+            ]
+          ],
+          "verdict": "no-hold-route",
+          "choices": [
+            [
+              32,
+              20,
+              "ACTION1",
+              8
+            ],
+            [
+              32,
+              20,
+              "ACTION1",
+              8
+            ]
+          ]
+        },
+        {
+          "steps": [
+            1
+          ],
+          "at": [
+            8,
+            14
+          ],
+          "frame": "874a72fa48110d9b1be03387ed5b95bdcff5eb741f90bfbfc6dfa24668d53a3f",
+          "verdict": "single-preparation-guard"
+        },
+        {
+          "steps": [
+            1,
+            1
+          ],
+          "at": [
+            8,
+            8
+          ],
+          "frame": "03007735d9edee908377fbfe20827562e9ffe3803920c269f7985a9f2adf261e",
+          "verdict": "single-preparation-guard"
+        },
+        {
+          "steps": [
+            1,
+            1,
+            4
+          ],
+          "at": [
+            14,
+            8
+          ],
+          "frame": "56fcb3c9718caefc3523e893b5627f30964422a0e228889ed42fb4a31ccfdcbc",
+          "verdict": "single-preparation-guard"
+        },
+        {
+          "steps": [
+            1,
+            1,
+            4,
+            4
+          ],
+          "at": [
+            20,
+            8
+          ],
+          "frame": "80654a77a615b673f82884365e0578ce0a1095fca33e00f656fd6e41e7794bea",
+          "verdict": "single-preparation-guard"
+        },
+        {
+          "steps": [
+            1,
+            1,
+            4,
+            4,
+            4
+          ],
+          "at": [
+            26,
+            8
+          ],
+          "frame": "9ba28dc0d14287c70a9d30e562f3430112e872d1b1013b60e89261e349331452",
+          "verdict": "single-preparation-guard"
+        },
+        {
+          "steps": [
+            1,
+            1,
+            4,
+            4,
+            4,
+            4
+          ],
+          "at": [
+            32,
+            8
+          ],
+          "frame": "ef283806c6dfed43397bd3d5ca4ae1b6b516962a076d51893ddf5c6cd414c9ce",
+          "verdict": "single-preparation-guard"
+        },
+        {
+          "steps": [
+            1,
+            1,
+            4,
+            4,
+            4,
+            4,
+            2
+          ],
+          "at": [
+            32,
+            14
+          ],
+          "frame": "0a36caaf8b1abc562b82b61579de0a14beb34a39c5b031a4610a86849a424b1d",
+          "verdict": "single-preparation-guard"
+        },
+        {
+          "steps": [
+            1,
+            1,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "at": [
+            38,
+            8
+          ],
+          "frame": "96924c93abf39926a716e134f840a080007cc5b3d9c748e93c2173a9bac21075",
+          "verdict": "single-preparation-guard"
+        },
+        {
+          "steps": [
+            1,
+            1,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "at": [
+            44,
+            8
+          ],
+          "frame": "05c020777b1f1dd3506c99585326b1cbf09b02199b12051c4d353a5e822a7cc8",
+          "verdict": "single-preparation-guard"
+        },
+        {
+          "steps": [
+            1,
+            1,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "at": [
+            50,
+            8
+          ],
+          "frame": "7a0d3c5b562805adaac28dfadffaac032c0d9b87f29e20d878e062f31ba32356",
+          "verdict": "single-preparation-guard"
+        },
+        {
+          "steps": [
+            1,
+            1,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            2
+          ],
+          "at": [
+            50,
+            14
+          ],
+          "frame": "02d5784963040e7c27fe37041cab98b499d3ce4404a45c818a2e1f510044a084",
+          "verdict": "single-preparation-guard"
+        }
+      ]
+    },
+    "155": {
+      "evaluated": 11,
+      "depth": 6,
+      "queued": 11,
+      "counts": {
+        "measure-cheaper": 7,
+        "tie": 4
+      },
+      "rows": [
+        {
+          "steps": [],
+          "at": [
+            2,
+            14
+          ],
+          "frame": "4c0223da00c53da3aac9d93f7c72195f381b3dcbd1e78cdc27fafd40f223a5f5",
+          "retained": [
+            null,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              2,
+              8,
+              1
+            ],
+            [
+              "measure_shift",
+              20,
+              26,
+              5
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              7
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              2,
+              8,
+              "ACTION1",
+              1
+            ],
+            [
+              2,
+              8,
+              "ACTION1",
+              1
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2
+          ],
+          "at": [
+            2,
+            20
+          ],
+          "frame": "a7640a61fe3ed0b8132d056a3bc0f57f802fed382d81aa6ad4b360fbd614465b",
+          "retained": [
+            null,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              2,
+              8,
+              2
+            ],
+            [
+              "measure_shift",
+              20,
+              26,
+              4
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              6
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              2,
+              8,
+              "ACTION1",
+              2
+            ],
+            [
+              2,
+              8,
+              "ACTION1",
+              2
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2
+          ],
+          "at": [
+            2,
+            26
+          ],
+          "frame": "9cd77790d78b1c7eb0650991e894ebec10f42c7b19f0704b16ead0d836eeb034",
+          "retained": [
+            null,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              2,
+              8,
+              3
+            ],
+            [
+              "measure_shift",
+              20,
+              26,
+              5
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              5
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              2,
+              8,
+              "ACTION1",
+              3
+            ],
+            [
+              2,
+              8,
+              "ACTION1",
+              3
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            4
+          ],
+          "at": [
+            8,
+            20
+          ],
+          "frame": "4225e463123b99852ae01ab36843b8e1f71215db0e9cb72d2ef79df334fb2e0a",
+          "retained": [
+            null,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              2,
+              8,
+              3
+            ],
+            [
+              "measure_shift",
+              20,
+              26,
+              3
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              7
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              2,
+              8,
+              "ACTION3",
+              3
+            ],
+            [
+              2,
+              8,
+              "ACTION3",
+              3
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            2
+          ],
+          "at": [
+            2,
+            32
+          ],
+          "frame": "fc9b10b595d1681fefbdf760b4d1ff0a14a4c6b1364a3ca05edb872b74ff2496",
+          "retained": [
+            null,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              2,
+              8,
+              4
+            ],
+            [
+              "measure_shift",
+              20,
+              26,
+              4
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              4
+            ]
+          ],
+          "verdict": "tie",
+          "choices": [
+            [
+              2,
+              8,
+              "ACTION1",
+              4
+            ],
+            [
+              2,
+              8,
+              "ACTION1",
+              4
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            4,
+            4
+          ],
+          "at": [
+            14,
+            20
+          ],
+          "frame": "99b163113f0a80d86025e595cfe1eced3cc9ee176083e15f48fd617a16a3d836",
+          "retained": [
+            null,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              2,
+              8,
+              4
+            ],
+            [
+              "measure_shift",
+              20,
+              26,
+              2
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              8
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION4",
+              2
+            ],
+            [
+              20,
+              26,
+              "ACTION4",
+              2
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            2,
+            4
+          ],
+          "at": [
+            8,
+            32
+          ],
+          "frame": "9a6f07a7789309eeb53300f65022f763af776183db2e21e863831841248a7d10",
+          "retained": [
+            null,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              2,
+              8,
+              5
+            ],
+            [
+              "measure_shift",
+              20,
+              26,
+              3
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              3
+            ]
+          ],
+          "verdict": "tie",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION4",
+              3
+            ],
+            [
+              20,
+              26,
+              "ACTION4",
+              3
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            4,
+            4,
+            4
+          ],
+          "at": [
+            20,
+            20
+          ],
+          "frame": "2d4fad41bed3265e1186a2362c33e8019f971e132fa7c57f6b8bc4e3d2964e50",
+          "retained": [
+            null,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              2,
+              8,
+              5
+            ],
+            [
+              "measure_shift",
+              20,
+              26,
+              1
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              9
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION2",
+              1
+            ],
+            [
+              20,
+              26,
+              "ACTION2",
+              1
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            2,
+            4,
+            4
+          ],
+          "at": [
+            14,
+            32
+          ],
+          "frame": "56c1e9594deeebcbdbd2355d4c14981a1f618c23f239b10c9d30020d288fc0ff",
+          "retained": [
+            null,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              2,
+              8,
+              6
+            ],
+            [
+              "measure_shift",
+              20,
+              26,
+              2
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              2
+            ]
+          ],
+          "verdict": "tie",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION4",
+              2
+            ],
+            [
+              20,
+              26,
+              "ACTION4",
+              2
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            4,
+            4,
+            4,
+            1
+          ],
+          "at": [
+            20,
+            14
+          ],
+          "frame": "75f053b8dbf82a95ed93b93346e740b8eb46397e9972c27be23e6f42cdfa9191",
+          "retained": [
+            null,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              2,
+              8,
+              6
+            ],
+            [
+              "measure_shift",
+              20,
+              26,
+              2
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              10
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION2",
+              2
+            ],
+            [
+              20,
+              26,
+              "ACTION2",
+              2
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            2,
+            4,
+            4,
+            4
+          ],
+          "at": [
+            20,
+            32
+          ],
+          "frame": "3f3af5ffbc4d4ed0491f56f822d33b85a162b872d37886358247a173ddb9b8dd",
+          "retained": [
+            null,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              2,
+              8,
+              7
+            ],
+            [
+              "measure_shift",
+              20,
+              26,
+              1
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              1
+            ]
+          ],
+          "verdict": "tie",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION1",
+              1
+            ],
+            [
+              20,
+              26,
+              "ACTION1",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "156": {
+      "evaluated": 16,
+      "depth": 10,
+      "queued": 16,
+      "counts": {
+        "measure-cheaper": 11,
+        "tie": 5
+      },
+      "rows": [
+        {
+          "steps": [],
+          "at": [
+            2,
+            8
+          ],
+          "frame": "6656765736ed136c198bf16a65a5b751efb7bfa245f2c4dd36a04ff1e9488261",
+          "retained": [
+            false,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              6
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              8
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION2",
+              6
+            ],
+            [
+              20,
+              26,
+              "ACTION2",
+              6
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2
+          ],
+          "at": [
+            2,
+            14
+          ],
+          "frame": "843b6e8d6fea480492fb3928bf96caf76d1b311d135caf9ca7251088e91927b0",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              5
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              7
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION2",
+              5
+            ],
+            [
+              20,
+              26,
+              "ACTION2",
+              5
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2
+          ],
+          "at": [
+            2,
+            20
+          ],
+          "frame": "c1c47fd1760f90ebbbd39e378141ab6ef3648ce8144a75f8cddf241e56df859f",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              4
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              6
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION4",
+              4
+            ],
+            [
+              20,
+              26,
+              "ACTION4",
+              4
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            2
+          ],
+          "at": [
+            2,
+            26
+          ],
+          "frame": "79014808fe096091a0be52745cb8491010fedd1df1b223d3a549b489cb0c2905",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              5
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              5
+            ]
+          ],
+          "verdict": "tie",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION1",
+              5
+            ],
+            [
+              20,
+              26,
+              "ACTION1",
+              5
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            4
+          ],
+          "at": [
+            8,
+            20
+          ],
+          "frame": "6be0b363c96f78851853e2de38a2c23234da138a1477c8924bcb1550f90ba7a9",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              3
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              7
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION4",
+              3
+            ],
+            [
+              20,
+              26,
+              "ACTION4",
+              3
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "at": [
+            2,
+            32
+          ],
+          "frame": "902a123cd5fc2ca0ca019bd2715258261d7c87c5d679710ff816ed8cae75ae4f",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              4
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              4
+            ]
+          ],
+          "verdict": "tie",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION4",
+              4
+            ],
+            [
+              20,
+              26,
+              "ACTION4",
+              4
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "at": [
+            14,
+            20
+          ],
+          "frame": "f058ed5473aff6d3f9a4ae549972aeb480f405c97e62f08eab4b382850015c15",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              2
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              8
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION4",
+              2
+            ],
+            [
+              20,
+              26,
+              "ACTION4",
+              2
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            2,
+            2,
+            4
+          ],
+          "at": [
+            8,
+            32
+          ],
+          "frame": "7313aa0f6032cd5e6910fc94ffce329c704479a31558043ab0dab04bd6b6a01a",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              3
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              3
+            ]
+          ],
+          "verdict": "tie",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION4",
+              3
+            ],
+            [
+              20,
+              26,
+              "ACTION4",
+              3
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            4,
+            4,
+            4
+          ],
+          "at": [
+            20,
+            20
+          ],
+          "frame": "e983a49845dd09fd14299aa8cb66101488f7224a1b58e0601aa9604d28213fe0",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              1
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              9
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION2",
+              1
+            ],
+            [
+              20,
+              26,
+              "ACTION2",
+              1
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            2,
+            2,
+            4,
+            4
+          ],
+          "at": [
+            14,
+            32
+          ],
+          "frame": "1f810fdd421db0f1b3fa68195163f31cb65d77b72604ae48e41d6a6ca2a499e3",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              2
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              2
+            ]
+          ],
+          "verdict": "tie",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION4",
+              2
+            ],
+            [
+              20,
+              26,
+              "ACTION4",
+              2
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            4,
+            4,
+            4,
+            1
+          ],
+          "at": [
+            20,
+            14
+          ],
+          "frame": "815a6d5c95ae9c11cdac3ee8fa453714fb459049dfb792d32b2b9bcd716e57aa",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              2
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              10
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION2",
+              2
+            ],
+            [
+              20,
+              26,
+              "ACTION2",
+              2
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            2,
+            2,
+            4,
+            4,
+            4
+          ],
+          "at": [
+            20,
+            32
+          ],
+          "frame": "9036f6e061532fa8f1ff25b83a31d293f32ab11b0a0a183dec995d976a6836c7",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              1
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              1
+            ]
+          ],
+          "verdict": "tie",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION1",
+              1
+            ],
+            [
+              20,
+              26,
+              "ACTION1",
+              1
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            4,
+            4,
+            4,
+            1,
+            1
+          ],
+          "at": [
+            20,
+            8
+          ],
+          "frame": "3513da7d7767c3a8a1eeb09a6fe621713d21d4aa56dd9b2f3e0698c7d0e136fb",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              3
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              11
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION2",
+              3
+            ],
+            [
+              20,
+              26,
+              "ACTION2",
+              3
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            4,
+            4,
+            4,
+            1,
+            1,
+            4
+          ],
+          "at": [
+            26,
+            8
+          ],
+          "frame": "ab8b3769b8a47e31da7c623d3892d6860f263015eb9cef9ddf48b483e85ea9ea",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              4
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              12
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION3",
+              4
+            ],
+            [
+              20,
+              26,
+              "ACTION3",
+              4
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            4,
+            4,
+            4,
+            1,
+            1,
+            4,
+            4
+          ],
+          "at": [
+            32,
+            8
+          ],
+          "frame": "370ba1f1011ff16006cae28d728d96058d055743472d2411397423f5d2cecf53",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              5
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              13
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION3",
+              5
+            ],
+            [
+              20,
+              26,
+              "ACTION3",
+              5
+            ]
+          ]
+        },
+        {
+          "steps": [
+            2,
+            2,
+            4,
+            4,
+            4,
+            1,
+            1,
+            4,
+            4,
+            4
+          ],
+          "at": [
+            38,
+            8
+          ],
+          "frame": "0dc98673c982b6e819ca5fe31b0e7f04175ecaef8a538cc5bc3b5a08a2c9bfdd",
+          "retained": [
+            true,
+            null
+          ],
+          "routes": [
+            [
+              "measure_shift",
+              20,
+              26,
+              6
+            ],
+            [
+              "hold_contact",
+              20,
+              38,
+              14
+            ]
+          ],
+          "verdict": "measure-cheaper",
+          "choices": [
+            [
+              20,
+              26,
+              "ACTION3",
+              6
+            ],
+            [
+              20,
+              26,
+              "ACTION3",
+              6
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "picked": null
+}
