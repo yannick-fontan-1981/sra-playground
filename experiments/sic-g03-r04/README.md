@@ -31,3 +31,5 @@ node experiments/sic-g03-r04/parcours.mjs > tableaux.json
 La première commande reproduit le contrôle scientifique depuis L1 et la seconde vérifie les six parcours humains par le témoin. Les sorties dévoilent les solutions. Ne pas les donner au joueur. Les numéros visibles dans la navigation, les indices et la progression locale sont hors de l’interface mesurée. Voir le [protocole](PROTOCOLE.md) et le [dossier documentaire](https://github.com/yannick-fontan-1981/sra-playground/tree/docs/sic-generalisation-composition-20261209/docs/diagnostics/sic-generalisation/G03).
 
 Le corpus est public et spécialisé. Aucun appel au SRA. Aucun des tableaux ne peut devenir une épreuve réservée.
+
+Pour examiner séparément les rivaux sur les 64 configurations claires, lancer `node experiments/sic-g03-r04/rivals.mjs`. Cette analyse postérieure au premier certificat rend la mémoire au moment de répondre et distingue abstention et devinette. `lost` enlève une association du témoin après perception. Seule l’ablation visuelle de verify.mjs établit une impossibilité pour toute politique.
