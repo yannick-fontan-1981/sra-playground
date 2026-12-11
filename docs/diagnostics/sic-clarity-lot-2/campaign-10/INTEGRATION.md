@@ -51,3 +51,7 @@ Pour chacun des 26 gestes, le texte précédent égale le texte renouvelé, la s
 Les registres sans recouvrement ne prouvent pas la compatibilité de toutes les sources. La comparaison à trois voies constate encore des conflits dans les grammaires communes, la projection et, selon les branches, le rendu et le contrôle de conservation. Les détails par fichier restent dans les JSON. Une fusion générale des cinq branches devra réconcilier les producteurs, les preuves et les registres, puis vérifier le code combiné.
 
 La campagne 10 ne fusionne aucune branche étrangère et ne publie pas le site. La synchronisation depuis `main` et sa comparaison distante après qualification sont consignées dans le bilan de clôture. Les contrôles de conservation, continuité et Chromium qualifient le code de campagne; ils ne simulent pas la future fusion générale des cinq lots.
+
+## Vérification après le push
+
+Le [relevé de clôture](checks/overlap-close.json) retrouve le code et le registre de `69491465ac3511f0f5d14b43fdd1098a4f01bf69` localement et à distance. Les douze positions modifiées sont disjointes des changements des autres lots. Les 219 Check SS07 restent distincts. Les 23 cas historiques et les 52 liens individuels du lot 5 sont vérifiés sur les nouvelles têtes. Les conflits de code entre branches demeurent à traiter lors de l’intégration coordonnée.
