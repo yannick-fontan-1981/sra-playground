@@ -1,0 +1,47 @@
+{
+  "repeat": {
+    "samePrefix": 64,
+    "changedA5": 32,
+    "sureWins": 32,
+    "abstentions": 32,
+    "paid": 352,
+    "winsWithGuess": 48,
+    "lossesWithGuess": 16
+  },
+  "change": {
+    "samePrefix": 64,
+    "changedA5": 32,
+    "sureWins": 32,
+    "abstentions": 32,
+    "paid": 352,
+    "winsWithGuess": 48,
+    "lossesWithGuess": 16
+  },
+  "left": {
+    "samePrefix": 64,
+    "changedA5": 32,
+    "sureWins": 32,
+    "abstentions": 32,
+    "paid": 352,
+    "winsWithGuess": 48,
+    "lossesWithGuess": 16
+  },
+  "right": {
+    "samePrefix": 64,
+    "changedA5": 32,
+    "sureWins": 32,
+    "abstentions": 32,
+    "paid": 352,
+    "winsWithGuess": 48,
+    "lossesWithGuess": 16
+  },
+  "lost": {
+    "samePrefix": 64,
+    "changedA5": 64,
+    "sureWins": 0,
+    "abstentions": 64,
+    "paid": 256,
+    "winsWithGuess": null,
+    "lossesWithGuess": null
+  }
+}

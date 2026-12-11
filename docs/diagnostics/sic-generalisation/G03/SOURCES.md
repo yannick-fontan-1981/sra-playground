@@ -45,3 +45,22 @@ sha256sum certificat.json details.jsonl
 | details.jsonl, onze arbres complets puis 256 parcours, 267 lignes | `29f57de35e43c3df74634913fcee09c13040df93b43267c4667918368092ad03` |
 
 Les clés de configurations n’existent que dans le banc. Dans les arbres, un nœud désigne un historique public non terminal, y compris lorsqu’il est coupé au plafond. Une arête compte une classe de clic essayée à ce nœud. Les issues terminales sont évaluées directement. Les compteurs de transitions physiques et de groupes d’histoires répondent à des questions différentes.
+
+## Vérification de la version finale
+
+Les six tableaux et leur export suivent le premier certificat à `1f281c150218840ef8806200bf1fcc916ae515d6`. Le complément sur les rivaux termine la branche expérimentale à `cfe78bac3422eb31f6ad17e2cdf01352db7f628a`. L’écart avec la branche G02 est de cinq commits et 14 fichiers ajoutés dans le seul dossier experiments/sic-g03-r04. Les 14 fichiers ont été extraits à nouveau depuis cette tête et comparés au travail local. Le certificat et le journal complet ont été régénérés depuis cette extraction. Les deux empreintes du premier essai sont inchangées.
+
+```sh
+node experiments/sic-g03-r04/parcours.mjs > tableaux.json
+node experiments/sic-g03-r04/rivals.mjs > rivaux.json
+node experiments/sic-g03-r04/offline.mjs > Prismes.html
+sha256sum tableaux.json rivaux.json Prismes.html
+```
+
+| Sortie régénérée sur la tête finale | Empreinte SHA-256 |
+| --- | --- |
+| [tableaux.json](tableaux.json) | `31ddfc12615f114cbb8f5bb7735bac4e5a33172859713daead8d374d3ba773c9` |
+| [rivaux.json](rivaux.json) | `b07a27ab3f5e60a5ea43881c58012230d454064ed48ba8591e304c44e23bb588` |
+| Prismes.html autonome | `4a63613fd214dc09d6d3edec9e809fb1170802b5b5bb0698547122140acaf177` |
+
+Pour contrôler la page, ouvrir le fichier dans un profil neuf. Lire le champ actions de chaque parcours de gauche à droite. C correspond au centre, L et R aux deux poussoirs latéraux, a à d aux tuiles de gauche à droite. Cliquer au centre des surfaces sur le canevas et vérifier le compteur après chaque clic, la réussite et le déverrouillage du tableau suivant. Le premier et le deuxième tableau gardent les mêmes quatre premiers clics. Pour une découverte personnelle, éviter de lire les parcours.
