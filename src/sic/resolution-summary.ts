@@ -388,7 +388,10 @@ export function recropDifference(receipt: DirectionalReturn, reasoning: Resoluti
   if (!first || !others.length) return;
   const [x, y, right, bottom] = encloseReturnRegions(first, others);
   if (x < 0 || y < 0 || right >= width || bottom >= before.length) return;
-  const area: NativeBox = [Math.max(0, x - 2), Math.max(0, y - 2), Math.min(width - 1, right + 2), Math.min(before.length - 1, bottom + 2)];
+  // A click can change the outside border while leaving the centre intact.
+  const pad = receipt.command === 6 ? 3 : 2;
+  const area: NativeBox = [Math.max(0, x - pad), Math.max(0, y - pad),
+    Math.min(width - 1, right + pad), Math.min(before.length - 1, bottom + pad)];
   const a = cropReturn(before, area, 1), b = cropReturn(after, area, 1);
   if (!a.some((row, i) => row.some((pixel, j) => pixel !== b[i]![j]))) return;
   return { label: 'Measured area', before: a, after: b,
@@ -532,6 +535,27 @@ function captureDecisionBoard(rows: NativeRows, supplied: NonNullable<Resolution
   return { rows: cropReturn(rows, window, 1), origin: [left, top], focus: focus.map(({ label, box: [x, y, endX, endY] }) => ({
     label, box: [x - left, y - top, endX - left, endY - top],
   })) };
+}
+
+// Compare the actual return with the complete board, then show the same
+// focused window twice. A stationary image alone says nothing about contact.
+export function unchangedBoardProof(receipt: DirectionalReturn, decision: ResolutionStep['decisionBoard'],
+  before?: NativeRows, after?: NativeRows): ResolutionStep['proof'] {
+  const response = receipt.publicResponse, width = before?.[0]?.length;
+  if (!decision?.origin || !width || !before || !after || receipt.fromLevel !== receipt.toLevel
+    || receipt.frameCount !== 1 || receipt.gameOver || receipt.restart || receipt.changes?.totalPixels !== 0
+    || !response?.commandsUnchanged || response.transient || response.available.length || response.unavailable.length
+    || before.length !== after.length || before.some((row,y) => row.length !== width
+      || after[y]?.length !== width || row.some((pixel,x) => pixel !== after[y]![x]))) return;
+  const [x,y] = decision.origin;
+  const w = decision.rows[0]?.length, h = decision.rows.length;
+  if (!w || !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x + w > width || y + h > before.length
+    || decision.rows.some((row,j) => row.length !== w || row.some((p,i) => before[y+j]![x+i] !== p))) return;
+  const area: NativeBox = [x,y,x+w-1,y+h-1];
+  return { action: receipt.sequence, label: 'Unchanged board', before: cropReturn(before, area, 1),
+    after: cropReturn(after, area, 1), beforeLabel: 'Area before the action',
+    afterLabel: 'Same area in the only returned frame',
+    caption: 'The entire board and available commands stayed the same. The images show the decision area.' };
 }
 
 function selectPhases(actions: readonly Landmark[]): readonly ResolutionStep[] {
@@ -680,6 +704,8 @@ export class ResolutionHistory {
       ? [{ label: 'Observed board', box: [0, 0, before[0].length - 1, before.length - 1] as const }] : undefined;
     const decisionBoard = (evidence?.choice || step.completed || evidence?.retainDecisionBoard) && before && decisionFocus
       && (evidence?.choice || !isCompletionProof(step.proof?.label)) ? captureDecisionBoard(before, decisionFocus) : undefined;
+    const stationary = !step.proof && !step.completed && !step.returnedToStart && evidence?.choice && focus?.length
+      ? unchangedBoardProof(receipt, decisionBoard, before, after) : undefined;
     const focusByName = (name: string) => focus?.find(region => region.label === name)?.box;
     const square = step.controlHoldingClaim && focusByName('Marked square');
     const passage = step.controlHoldingClaim && focusByName('Passage');
@@ -703,7 +729,7 @@ export class ResolutionHistory {
         && receipt.publicResponse?.commandsUnchanged && !step.returnedToStart && !step.completed
       ? { family, fingerprint, position: receipt.clickPosition.join(',') } : undefined;
     level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(decisionBoard ? { decisionBoard } : {}),
-      ...(controlSprites ? { controlSprites } : {}) },
+      ...(controlSprites ? { controlSprites } : {}), ...(stationary ? { proof: stationary } : {}) },
       captured: true, measured, decided, returnIdentity, unchangedClick });
   }
 
