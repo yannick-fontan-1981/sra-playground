@@ -169,6 +169,11 @@ def verify():
         assert list(diffs.values())==[60,158,160,160,160,160]
         assert [rows[159]['command']['id'] for rows in [r,c,d]]==[1,1,2]
         groups[solver]=diffs
+    for mode in ["reference","candidate","deprived"]:
+        left,right=cells[mode+"-sic"],cells[mode+"-sic-fallback"]
+        for key in ["physical","timing","eventTrace","commandsL5","stop"]:
+            assert left[key]==right[key]
+        assert left["stop"]=="level_action_budget" and left["levels"][-1][:2]==[False,60]
     return dict(source=source,tree=tree,budgets=budgets,matchedPrefix=159,
                 remainingActionsAtChoice=55,firstDifference=groups,cells=cells)
 if __name__=='__main__':print(json.dumps(verify(),indent=2,ensure_ascii=False))

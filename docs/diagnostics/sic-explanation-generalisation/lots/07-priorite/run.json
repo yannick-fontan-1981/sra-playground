@@ -1,0 +1,60 @@
+{
+  "source": "ef6c966b9a31c51ee584a4434f9ef315be6c76f5",
+  "tree": "f386d11ba2e09b44f342e6b81d69b72c9db5dafb",
+  "workflow": "570782c5565e378f6a0aee64ab37cfde18664612",
+  "run": 48798523877,
+  "jobs": [
+    {
+      "id": 150029995090,
+      "name": "candidate sic",
+      "conclusion": "success"
+    },
+    {
+      "id": 150029995202,
+      "name": "reference sic",
+      "conclusion": "success"
+    },
+    {
+      "id": 150029995361,
+      "name": "reference sic-fallback",
+      "conclusion": "success"
+    },
+    {
+      "id": 150029995453,
+      "name": "candidate sic-fallback",
+      "conclusion": "success"
+    }
+  ],
+  "github": {
+    "16529601942": {
+      "name": "ebg07-candidate-sic",
+      "digest": "sha256:a100fcab0ac0b7d168a7c0502fa7283bb43ffc2ddbb64a9f686d80d929ac32e4",
+      "run": 48798523877
+    },
+    "16528633379": {
+      "name": "ebg07-reference-sic",
+      "digest": "sha256:8d7c0dc27c0cb3ccfac65a8d4638bce830c24142e0fb6128591ec19e1e75d1dd",
+      "run": 48798523877
+    },
+    "16530001205": {
+      "name": "ebg07-candidate-sic-fallback",
+      "digest": "sha256:a6a7b699818f406dd7f4c328835166d80f284c1ea0e200377b26b46c2006fba5",
+      "run": 48798523877
+    },
+    "16530360952": {
+      "name": "ebg07-reference-sic-fallback",
+      "digest": "sha256:9fcde026e8949ac134ff583f9a304d8e61fcd464c65514cb6d393388356c8f4b",
+      "run": 48798523877
+    }
+  },
+  "local": [
+    "deprived-sic",
+    "deprived-sic-fallback"
+  ],
+  "interruptedLocal": [
+    "reference-sic",
+    "reference-sic-fallback",
+    "candidate-sic",
+    "candidate-sic-fallback"
+  ]
+}

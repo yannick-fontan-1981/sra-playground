@@ -1,0 +1,3395 @@
+{
+  "source": "ef6c966b9a31c51ee584a4434f9ef315be6c76f5",
+  "tree": "f386d11ba2e09b44f342e6b81d69b72c9db5dafb",
+  "budgets": [
+    [
+      33,
+      28000
+    ],
+    [
+      38,
+      36000
+    ],
+    [
+      77,
+      83000
+    ],
+    [
+      38,
+      41000
+    ],
+    [
+      60,
+      73000
+    ]
+  ],
+  "matchedPrefix": 159,
+  "remainingActionsAtChoice": 55,
+  "firstDifference": {
+    "sic": {
+      "offered": 60,
+      "offeredL5": 158,
+      "selected": 160,
+      "command": 160,
+      "packet": 160,
+      "frame": 160
+    },
+    "sic-fallback": {
+      "offered": 60,
+      "offeredL5": 158,
+      "selected": 160,
+      "command": 160,
+      "packet": 160,
+      "frame": 160
+    }
+  },
+  "cells": {
+    "reference-sic": {
+      "zipSHA256": "cd3f67d261fc1c521a84529e7dd5afa7e5868c7307dae53fb5155d28639dcdeb",
+      "jsonlSHA256": "92e795ec73741256f78804a68042af755b6041a80330d7e67f8d151e597ee40f",
+      "eventTrace": "ea05d8abd2607d45f004087e3ab31bcc87cd7fc8a3b0af6e31a8c8fbeee33bab",
+      "started": "2026-12-11T14:11:47.015Z",
+      "wallMs": 107019,
+      "levels": [
+        [
+          true,
+          27,
+          9283
+        ],
+        [
+          true,
+          32,
+          12859
+        ],
+        [
+          true,
+          64,
+          30811
+        ],
+        [
+          true,
+          31,
+          13965
+        ],
+        [
+          false,
+          60,
+          32714
+        ]
+      ],
+      "stop": "level_action_budget",
+      "withdrawals": [],
+      "recoveries": [],
+      "priorActiveMsEstimate": 2724,
+      "firstRefusal": null,
+      "decisions": [
+        {
+          "at": 60,
+          "origin": "specialist",
+          "applied": null,
+          "offered": [
+            [
+              32,
+              20
+            ]
+          ],
+          "selected": [
+            32,
+            20
+          ],
+          "first": 1,
+          "routes": {
+            "reachable": 1,
+            "moves": 8,
+            "considered": 1,
+            "alternatives": []
+          }
+        },
+        {
+          "at": 68,
+          "origin": "specialist",
+          "applied": null,
+          "offered": [
+            [
+              20,
+              50
+            ],
+            [
+              38,
+              32
+            ]
+          ],
+          "selected": [
+            38,
+            32
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 1,
+            "moves": 3,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  20,
+                  50
+                ],
+                "moves": null
+              }
+            ]
+          }
+        },
+        {
+          "at": 158,
+          "origin": "specialist",
+          "applied": null,
+          "offered": [
+            [
+              2,
+              8
+            ],
+            [
+              20,
+              26
+            ]
+          ],
+          "selected": [
+            20,
+            26
+          ],
+          "first": 4,
+          "routes": {
+            "reachable": 2,
+            "moves": 2,
+            "alternative": 4,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  2,
+                  8
+                ],
+                "moves": 4
+              }
+            ]
+          }
+        },
+        {
+          "at": 160,
+          "origin": "specialist",
+          "applied": null,
+          "offered": [
+            [
+              2,
+              8
+            ]
+          ],
+          "selected": [
+            2,
+            8
+          ],
+          "first": 1,
+          "routes": {
+            "reachable": 1,
+            "moves": 6,
+            "considered": 1,
+            "alternatives": []
+          }
+        },
+        {
+          "at": 166,
+          "origin": "specialist",
+          "applied": null,
+          "offered": [
+            [
+              20,
+              38
+            ]
+          ],
+          "selected": [
+            20,
+            38
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 1,
+            "moves": 8,
+            "considered": 1,
+            "alternatives": []
+          }
+        }
+      ],
+      "familiesL5": {
+        "sic_verify_remote_replay": 60
+      },
+      "commandsL5": [
+        2,
+        4,
+        4,
+        4,
+        2,
+        1,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        2,
+        5,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        4,
+        4,
+        4,
+        1,
+        1,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        5,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        4,
+        4,
+        4,
+        1,
+        1,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical": {
+        "records": [
+          {
+            "action": 174,
+            "slotPixels": 17,
+            "restored": [
+              [
+                20,
+                26
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                20,
+                38
+              ]
+            ]
+          },
+          {
+            "action": 196,
+            "slotPixels": 17,
+            "restored": [
+              [
+                20,
+                26
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                20,
+                38
+              ]
+            ]
+          }
+        ],
+        "clears": [],
+        "stationary": [],
+        "phases": [
+          {
+            "end": 174,
+            "commands": 19,
+            "changesOfPose": 19
+          },
+          {
+            "end": 196,
+            "commands": 21,
+            "changesOfPose": 21
+          }
+        ],
+        "phaseAttempts": [
+          174,
+          196
+        ],
+        "nativeFalse": [],
+        "unknown": [],
+        "sites": [
+          {
+            "contact": [
+              2,
+              8
+            ],
+            "role": "shift",
+            "passage": [
+              20,
+              8
+            ],
+            "events": [
+              {
+                "action": 165,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 173,
+                "persistsAfterLeaving": 166,
+                "restored": 174
+              },
+              {
+                "action": 185,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 165,
+                "record": 174,
+                "entry": 186,
+                "maskedAt": 186,
+                "restored": 196
+              },
+              {
+                "action": 207,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 165,
+                "record": 196,
+                "entry": 208,
+                "maskedAt": 208
+              }
+            ],
+            "entries": [
+              {
+                "action": 186,
+                "covered": 24,
+                "tick": 12,
+                "opening": 185
+              },
+              {
+                "action": 208,
+                "covered": 24,
+                "tick": 12,
+                "opening": 207
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              26
+            ],
+            "role": "shift",
+            "passage": [
+              38,
+              26
+            ],
+            "events": [
+              {
+                "action": 159,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 173,
+                "persistsAfterLeaving": 160,
+                "restored": 174
+              },
+              {
+                "action": 179,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 159,
+                "record": 174,
+                "visibleThrough": 191,
+                "entry": 192,
+                "maskedAt": 192,
+                "restored": 196
+              },
+              {
+                "action": 201,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 159,
+                "record": 196,
+                "visibleThrough": 213,
+                "entry": 214,
+                "maskedAt": 214
+              }
+            ],
+            "entries": [
+              {
+                "action": 192,
+                "covered": 24,
+                "tick": 18,
+                "opening": 179
+              },
+              {
+                "action": 214,
+                "covered": 24,
+                "tick": 18,
+                "opening": 201
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              38
+            ],
+            "role": "hold",
+            "passage": [
+              20,
+              56
+            ],
+            "events": [
+              {
+                "action": 173,
+                "tick": 19,
+                "changesOfPose": 19,
+                "kind": "direct",
+                "pixels": 23,
+                "restored": 174
+              },
+              {
+                "action": 193,
+                "tick": 19,
+                "changesOfPose": 19,
+                "kind": "replay",
+                "pixels": 23,
+                "source": 173,
+                "record": 174,
+                "visibleThrough": 195,
+                "restored": 196
+              }
+            ]
+          }
+        ]
+      },
+      "timing": {
+        "linked": [
+          [
+            165,
+            174,
+            185,
+            186
+          ],
+          [
+            165,
+            196,
+            207,
+            208
+          ],
+          [
+            159,
+            174,
+            179,
+            192
+          ],
+          [
+            159,
+            196,
+            201,
+            214
+          ],
+          [
+            173,
+            174,
+            193,
+            null
+          ]
+        ],
+        "finalPhaseExecuted": 18,
+        "finalPhasePlanned": 30,
+        "holdDue": 19,
+        "plannedEntry": 26,
+        "plannedOnly": 12,
+        "indeterminate": [
+          195
+        ]
+      }
+    },
+    "candidate-sic": {
+      "zipSHA256": "72d1530122e6db86a9316c71baeef1eec65de12c240a5cc1b0c8222c0cd2219c",
+      "jsonlSHA256": "fc67521150f8156909c0c913a9b3667ae7ede6055aeedce70157da3fd5cd1ccb",
+      "eventTrace": "ea05d8abd2607d45f004087e3ab31bcc87cd7fc8a3b0af6e31a8c8fbeee33bab",
+      "started": "2026-12-11T14:08:05.459Z",
+      "wallMs": 131609,
+      "levels": [
+        [
+          true,
+          27,
+          11982
+        ],
+        [
+          true,
+          32,
+          16107
+        ],
+        [
+          true,
+          64,
+          37301
+        ],
+        [
+          true,
+          31,
+          17467
+        ],
+        [
+          false,
+          60,
+          38986
+        ]
+      ],
+      "stop": "level_action_budget",
+      "withdrawals": [],
+      "recoveries": [],
+      "priorActiveMsEstimate": 2867,
+      "firstRefusal": null,
+      "decisions": [
+        {
+          "at": 60,
+          "origin": "compiled",
+          "applied": [
+            "measure_shift",
+            "hold_contact"
+          ],
+          "offered": [
+            [
+              32,
+              20
+            ]
+          ],
+          "selected": [
+            32,
+            20
+          ],
+          "first": 1,
+          "routes": {
+            "reachable": 1,
+            "moves": 8,
+            "considered": 1,
+            "alternatives": []
+          }
+        },
+        {
+          "at": 68,
+          "origin": "compiled",
+          "applied": [
+            "measure_shift",
+            "hold_contact"
+          ],
+          "offered": [
+            [
+              20,
+              50
+            ],
+            [
+              38,
+              32
+            ]
+          ],
+          "selected": [
+            38,
+            32
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 1,
+            "moves": 3,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  20,
+                  50
+                ],
+                "moves": null
+              }
+            ]
+          }
+        },
+        {
+          "at": 158,
+          "origin": "compiled",
+          "applied": [
+            "measure_shift",
+            "hold_contact"
+          ],
+          "offered": [
+            [
+              2,
+              8
+            ],
+            [
+              20,
+              26
+            ]
+          ],
+          "selected": [
+            20,
+            26
+          ],
+          "first": 4,
+          "routes": {
+            "reachable": 2,
+            "moves": 2,
+            "alternative": 4,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  2,
+                  8
+                ],
+                "moves": 4
+              }
+            ]
+          }
+        },
+        {
+          "at": 160,
+          "origin": "compiled",
+          "applied": [
+            "measure_shift",
+            "hold_contact"
+          ],
+          "offered": [
+            [
+              2,
+              8
+            ]
+          ],
+          "selected": [
+            2,
+            8
+          ],
+          "first": 1,
+          "routes": {
+            "reachable": 1,
+            "moves": 6,
+            "considered": 1,
+            "alternatives": []
+          }
+        },
+        {
+          "at": 166,
+          "origin": "compiled",
+          "applied": [
+            "measure_shift",
+            "hold_contact"
+          ],
+          "offered": [
+            [
+              20,
+              38
+            ]
+          ],
+          "selected": [
+            20,
+            38
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 1,
+            "moves": 8,
+            "considered": 1,
+            "alternatives": []
+          }
+        }
+      ],
+      "familiesL5": {
+        "sic_verify_remote_replay": 60
+      },
+      "commandsL5": [
+        2,
+        4,
+        4,
+        4,
+        2,
+        1,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        2,
+        5,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        4,
+        4,
+        4,
+        1,
+        1,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        5,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        4,
+        4,
+        4,
+        1,
+        1,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical": {
+        "records": [
+          {
+            "action": 174,
+            "slotPixels": 17,
+            "restored": [
+              [
+                20,
+                26
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                20,
+                38
+              ]
+            ]
+          },
+          {
+            "action": 196,
+            "slotPixels": 17,
+            "restored": [
+              [
+                20,
+                26
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                20,
+                38
+              ]
+            ]
+          }
+        ],
+        "clears": [],
+        "stationary": [],
+        "phases": [
+          {
+            "end": 174,
+            "commands": 19,
+            "changesOfPose": 19
+          },
+          {
+            "end": 196,
+            "commands": 21,
+            "changesOfPose": 21
+          }
+        ],
+        "phaseAttempts": [
+          174,
+          196
+        ],
+        "nativeFalse": [],
+        "unknown": [],
+        "sites": [
+          {
+            "contact": [
+              2,
+              8
+            ],
+            "role": "shift",
+            "passage": [
+              20,
+              8
+            ],
+            "events": [
+              {
+                "action": 165,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 173,
+                "persistsAfterLeaving": 166,
+                "restored": 174
+              },
+              {
+                "action": 185,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 165,
+                "record": 174,
+                "entry": 186,
+                "maskedAt": 186,
+                "restored": 196
+              },
+              {
+                "action": 207,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 165,
+                "record": 196,
+                "entry": 208,
+                "maskedAt": 208
+              }
+            ],
+            "entries": [
+              {
+                "action": 186,
+                "covered": 24,
+                "tick": 12,
+                "opening": 185
+              },
+              {
+                "action": 208,
+                "covered": 24,
+                "tick": 12,
+                "opening": 207
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              26
+            ],
+            "role": "shift",
+            "passage": [
+              38,
+              26
+            ],
+            "events": [
+              {
+                "action": 159,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 173,
+                "persistsAfterLeaving": 160,
+                "restored": 174
+              },
+              {
+                "action": 179,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 159,
+                "record": 174,
+                "visibleThrough": 191,
+                "entry": 192,
+                "maskedAt": 192,
+                "restored": 196
+              },
+              {
+                "action": 201,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 159,
+                "record": 196,
+                "visibleThrough": 213,
+                "entry": 214,
+                "maskedAt": 214
+              }
+            ],
+            "entries": [
+              {
+                "action": 192,
+                "covered": 24,
+                "tick": 18,
+                "opening": 179
+              },
+              {
+                "action": 214,
+                "covered": 24,
+                "tick": 18,
+                "opening": 201
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              38
+            ],
+            "role": "hold",
+            "passage": [
+              20,
+              56
+            ],
+            "events": [
+              {
+                "action": 173,
+                "tick": 19,
+                "changesOfPose": 19,
+                "kind": "direct",
+                "pixels": 23,
+                "restored": 174
+              },
+              {
+                "action": 193,
+                "tick": 19,
+                "changesOfPose": 19,
+                "kind": "replay",
+                "pixels": 23,
+                "source": 173,
+                "record": 174,
+                "visibleThrough": 195,
+                "restored": 196
+              }
+            ]
+          }
+        ]
+      },
+      "timing": {
+        "linked": [
+          [
+            165,
+            174,
+            185,
+            186
+          ],
+          [
+            165,
+            196,
+            207,
+            208
+          ],
+          [
+            159,
+            174,
+            179,
+            192
+          ],
+          [
+            159,
+            196,
+            201,
+            214
+          ],
+          [
+            173,
+            174,
+            193,
+            null
+          ]
+        ],
+        "finalPhaseExecuted": 18,
+        "finalPhasePlanned": 30,
+        "holdDue": 19,
+        "plannedEntry": 26,
+        "plannedOnly": 12,
+        "indeterminate": [
+          195
+        ]
+      }
+    },
+    "deprived-sic": {
+      "zipSHA256": "3a5fac77e1a409f723df318be79186baba857da57f2384cbd61d2031a4af618f",
+      "jsonlSHA256": "244a81fd1f361a73945beefdac02c7b73f27f9c2063cfa1835e37e336ddc43da",
+      "eventTrace": "6fc04587fd06c6a043332284bef7b631da5288d1aa83c788b223196d3397cbad",
+      "started": "2026-12-11T14:03:10.132Z",
+      "wallMs": 151465,
+      "levels": [
+        [
+          true,
+          27,
+          15170
+        ],
+        [
+          true,
+          32,
+          21671
+        ],
+        [
+          true,
+          64,
+          43945
+        ],
+        [
+          true,
+          31,
+          21430
+        ],
+        [
+          false,
+          60,
+          39041
+        ]
+      ],
+      "stop": "level_action_budget",
+      "withdrawals": [],
+      "recoveries": [],
+      "priorActiveMsEstimate": 3331,
+      "firstRefusal": {
+        "ordinal": 162,
+        "family": "sic_verify_remote_replay",
+        "at": [
+          20,
+          38
+        ],
+        "pixels": 23,
+        "retained": [
+          null,
+          true
+        ],
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:162:frame:380d9e884e355692"
+      },
+      "decisions": [
+        {
+          "at": 60,
+          "origin": "compiled",
+          "applied": null,
+          "offered": [
+            [
+              32,
+              20
+            ],
+            [
+              20,
+              50
+            ],
+            [
+              38,
+              32
+            ]
+          ],
+          "selected": [
+            32,
+            20
+          ],
+          "first": 1,
+          "routes": {
+            "reachable": 1,
+            "moves": 8,
+            "considered": 3,
+            "alternatives": [
+              {
+                "position": [
+                  20,
+                  50
+                ],
+                "moves": null
+              },
+              {
+                "position": [
+                  38,
+                  32
+                ],
+                "moves": null
+              }
+            ]
+          }
+        },
+        {
+          "at": 68,
+          "origin": "compiled",
+          "applied": null,
+          "offered": [
+            [
+              20,
+              50
+            ],
+            [
+              38,
+              32
+            ]
+          ],
+          "selected": [
+            38,
+            32
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 1,
+            "moves": 3,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  20,
+                  50
+                ],
+                "moves": null
+              }
+            ]
+          }
+        },
+        {
+          "at": 158,
+          "origin": "compiled",
+          "applied": null,
+          "offered": [
+            [
+              2,
+              8
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              20,
+              38
+            ]
+          ],
+          "selected": [
+            20,
+            26
+          ],
+          "first": 4,
+          "routes": {
+            "reachable": 3,
+            "moves": 2,
+            "alternative": 4,
+            "considered": 3,
+            "alternatives": [
+              {
+                "position": [
+                  2,
+                  8
+                ],
+                "moves": 4
+              },
+              {
+                "position": [
+                  20,
+                  38
+                ],
+                "moves": 8
+              }
+            ]
+          }
+        },
+        {
+          "at": 160,
+          "origin": "compiled",
+          "applied": null,
+          "offered": [
+            [
+              2,
+              8
+            ],
+            [
+              20,
+              38
+            ]
+          ],
+          "selected": [
+            20,
+            38
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 2,
+            "moves": 2,
+            "alternative": 6,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  2,
+                  8
+                ],
+                "moves": 6
+              }
+            ]
+          }
+        }
+      ],
+      "familiesL5": {
+        "sic_verify_remote_replay": 7,
+        "sic_cursor_role_memory": 6,
+        "sic_public_input_exploration": 40,
+        "sic_test_prepared_effects": 2,
+        "sic_recheck_directional_controls": 5
+      },
+      "commandsL5": [
+        2,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        4,
+        4,
+        1,
+        2,
+        2,
+        3,
+        5,
+        4,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        4,
+        4,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      "physical": {
+        "records": [
+          {
+            "action": 171,
+            "slotPixels": 17,
+            "restored": [
+              [
+                20,
+                38
+              ]
+            ]
+          },
+          {
+            "action": 177,
+            "slotPixels": 17,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 189,
+            "slotPixels": 17,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 194,
+            "slotPixels": 17,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 204,
+            "slotPixels": 17,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 209,
+            "slotPixels": 17,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          }
+        ],
+        "clears": [
+          {
+            "action": 184,
+            "slotPixels": 26,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 199,
+            "slotPixels": 26,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 214,
+            "slotPixels": 26,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          }
+        ],
+        "stationary": [
+          170,
+          172,
+          174,
+          176,
+          179,
+          180,
+          181,
+          183,
+          186,
+          188,
+          191,
+          193,
+          196,
+          198,
+          201,
+          203,
+          206,
+          208,
+          211,
+          213
+        ],
+        "phases": [
+          {
+            "end": 171,
+            "commands": 16,
+            "changesOfPose": 15
+          },
+          {
+            "end": 177,
+            "commands": 5,
+            "changesOfPose": 2
+          },
+          {
+            "end": 184,
+            "commands": 6,
+            "changesOfPose": 2
+          },
+          {
+            "end": 189,
+            "commands": 4,
+            "changesOfPose": 2
+          },
+          {
+            "end": 194,
+            "commands": 4,
+            "changesOfPose": 2
+          },
+          {
+            "end": 199,
+            "commands": 4,
+            "changesOfPose": 2
+          },
+          {
+            "end": 204,
+            "commands": 4,
+            "changesOfPose": 2
+          },
+          {
+            "end": 209,
+            "commands": 4,
+            "changesOfPose": 2
+          },
+          {
+            "end": 214,
+            "commands": 4,
+            "changesOfPose": 2
+          }
+        ],
+        "phaseAttempts": [
+          171,
+          177,
+          184,
+          189,
+          194,
+          199,
+          204,
+          209,
+          214
+        ],
+        "nativeFalse": [
+          162,
+          164,
+          166,
+          168
+        ],
+        "unknown": [
+          [
+            178,
+            "unattributed_opening",
+            [
+              2,
+              8
+            ]
+          ],
+          [
+            190,
+            "unattributed_opening",
+            [
+              2,
+              8
+            ]
+          ],
+          [
+            195,
+            "unattributed_opening",
+            [
+              2,
+              8
+            ]
+          ],
+          [
+            205,
+            "unattributed_opening",
+            [
+              2,
+              8
+            ]
+          ],
+          [
+            210,
+            "unattributed_opening",
+            [
+              2,
+              8
+            ]
+          ]
+        ],
+        "sites": [
+          {
+            "contact": [
+              2,
+              8
+            ],
+            "role": "shift",
+            "passage": [
+              20,
+              8
+            ],
+            "events": [
+              {
+                "action": 173,
+                "tick": 2,
+                "changesOfPose": 1,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 176,
+                "persistsAfterLeaving": 175,
+                "restored": 177
+              },
+              {
+                "action": 178,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "unknown",
+                "pixels": 45,
+                "visibleThrough": 183
+              },
+              {
+                "action": 185,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 188,
+                "persistsAfterLeaving": 187,
+                "restored": 189
+              },
+              {
+                "action": 190,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "unknown",
+                "pixels": 45,
+                "visibleThrough": 193,
+                "restored": 194
+              },
+              {
+                "action": 195,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "unknown",
+                "pixels": 45,
+                "visibleThrough": 198
+              },
+              {
+                "action": 200,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 203,
+                "persistsAfterLeaving": 202,
+                "restored": 204
+              },
+              {
+                "action": 205,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "unknown",
+                "pixels": 45,
+                "visibleThrough": 208,
+                "restored": 209
+              },
+              {
+                "action": 210,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "unknown",
+                "pixels": 45,
+                "visibleThrough": 213
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              26
+            ],
+            "role": "shift",
+            "passage": [
+              38,
+              26
+            ],
+            "events": [
+              {
+                "action": 159,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 166,
+                "persistsAfterLeaving": 160,
+                "closed": 167
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              38
+            ],
+            "role": "hold",
+            "passage": [
+              20,
+              56
+            ],
+            "events": [
+              {
+                "action": 161,
+                "tick": 7,
+                "changesOfPose": 7,
+                "kind": "direct",
+                "pixels": 23,
+                "closed": 162
+              },
+              {
+                "action": 169,
+                "tick": 15,
+                "changesOfPose": 15,
+                "kind": "direct",
+                "pixels": 23,
+                "visibleThrough": 170,
+                "restored": 171
+              }
+            ]
+          }
+        ]
+      },
+      "timing": {
+        "linked": []
+      }
+    },
+    "reference-sic-fallback": {
+      "zipSHA256": "f44be111c1e4f2dae45291b46b3e5c9a454089b8472120ad5c7369dc003e6bbd",
+      "jsonlSHA256": "2c14f08f67a18cdb2a737a20d612c4fcb87ac3b678d4c6321d79a4380c77c48a",
+      "eventTrace": "ea05d8abd2607d45f004087e3ab31bcc87cd7fc8a3b0af6e31a8c8fbeee33bab",
+      "started": "2026-12-11T14:13:04.305Z",
+      "wallMs": 141360,
+      "levels": [
+        [
+          true,
+          27,
+          13186
+        ],
+        [
+          true,
+          32,
+          16902
+        ],
+        [
+          true,
+          64,
+          39820
+        ],
+        [
+          true,
+          31,
+          18449
+        ],
+        [
+          false,
+          60,
+          42037
+        ]
+      ],
+      "stop": "level_action_budget",
+      "withdrawals": [
+        {
+          "at": 1,
+          "kind": "sic_fallback_primary_withdrawn",
+          "family": "sic_verify_remote_replay",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f79ab0e9d856fdf8"
+        }
+      ],
+      "recoveries": [],
+      "priorActiveMsEstimate": 3091,
+      "firstRefusal": null,
+      "decisions": [
+        {
+          "at": 60,
+          "origin": "specialist",
+          "applied": null,
+          "offered": [
+            [
+              32,
+              20
+            ]
+          ],
+          "selected": [
+            32,
+            20
+          ],
+          "first": 1,
+          "routes": {
+            "reachable": 1,
+            "moves": 8,
+            "considered": 1,
+            "alternatives": []
+          }
+        },
+        {
+          "at": 68,
+          "origin": "specialist",
+          "applied": null,
+          "offered": [
+            [
+              20,
+              50
+            ],
+            [
+              38,
+              32
+            ]
+          ],
+          "selected": [
+            38,
+            32
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 1,
+            "moves": 3,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  20,
+                  50
+                ],
+                "moves": null
+              }
+            ]
+          }
+        },
+        {
+          "at": 158,
+          "origin": "specialist",
+          "applied": null,
+          "offered": [
+            [
+              2,
+              8
+            ],
+            [
+              20,
+              26
+            ]
+          ],
+          "selected": [
+            20,
+            26
+          ],
+          "first": 4,
+          "routes": {
+            "reachable": 2,
+            "moves": 2,
+            "alternative": 4,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  2,
+                  8
+                ],
+                "moves": 4
+              }
+            ]
+          }
+        },
+        {
+          "at": 160,
+          "origin": "specialist",
+          "applied": null,
+          "offered": [
+            [
+              2,
+              8
+            ]
+          ],
+          "selected": [
+            2,
+            8
+          ],
+          "first": 1,
+          "routes": {
+            "reachable": 1,
+            "moves": 6,
+            "considered": 1,
+            "alternatives": []
+          }
+        },
+        {
+          "at": 166,
+          "origin": "specialist",
+          "applied": null,
+          "offered": [
+            [
+              20,
+              38
+            ]
+          ],
+          "selected": [
+            20,
+            38
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 1,
+            "moves": 8,
+            "considered": 1,
+            "alternatives": []
+          }
+        }
+      ],
+      "familiesL5": {
+        "sic_learn_remote_replay": 60
+      },
+      "commandsL5": [
+        2,
+        4,
+        4,
+        4,
+        2,
+        1,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        2,
+        5,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        4,
+        4,
+        4,
+        1,
+        1,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        5,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        4,
+        4,
+        4,
+        1,
+        1,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical": {
+        "records": [
+          {
+            "action": 174,
+            "slotPixels": 17,
+            "restored": [
+              [
+                20,
+                26
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                20,
+                38
+              ]
+            ]
+          },
+          {
+            "action": 196,
+            "slotPixels": 17,
+            "restored": [
+              [
+                20,
+                26
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                20,
+                38
+              ]
+            ]
+          }
+        ],
+        "clears": [],
+        "stationary": [],
+        "phases": [
+          {
+            "end": 174,
+            "commands": 19,
+            "changesOfPose": 19
+          },
+          {
+            "end": 196,
+            "commands": 21,
+            "changesOfPose": 21
+          }
+        ],
+        "phaseAttempts": [
+          174,
+          196
+        ],
+        "nativeFalse": [],
+        "unknown": [],
+        "sites": [
+          {
+            "contact": [
+              2,
+              8
+            ],
+            "role": "shift",
+            "passage": [
+              20,
+              8
+            ],
+            "events": [
+              {
+                "action": 165,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 173,
+                "persistsAfterLeaving": 166,
+                "restored": 174
+              },
+              {
+                "action": 185,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 165,
+                "record": 174,
+                "entry": 186,
+                "maskedAt": 186,
+                "restored": 196
+              },
+              {
+                "action": 207,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 165,
+                "record": 196,
+                "entry": 208,
+                "maskedAt": 208
+              }
+            ],
+            "entries": [
+              {
+                "action": 186,
+                "covered": 24,
+                "tick": 12,
+                "opening": 185
+              },
+              {
+                "action": 208,
+                "covered": 24,
+                "tick": 12,
+                "opening": 207
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              26
+            ],
+            "role": "shift",
+            "passage": [
+              38,
+              26
+            ],
+            "events": [
+              {
+                "action": 159,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 173,
+                "persistsAfterLeaving": 160,
+                "restored": 174
+              },
+              {
+                "action": 179,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 159,
+                "record": 174,
+                "visibleThrough": 191,
+                "entry": 192,
+                "maskedAt": 192,
+                "restored": 196
+              },
+              {
+                "action": 201,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 159,
+                "record": 196,
+                "visibleThrough": 213,
+                "entry": 214,
+                "maskedAt": 214
+              }
+            ],
+            "entries": [
+              {
+                "action": 192,
+                "covered": 24,
+                "tick": 18,
+                "opening": 179
+              },
+              {
+                "action": 214,
+                "covered": 24,
+                "tick": 18,
+                "opening": 201
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              38
+            ],
+            "role": "hold",
+            "passage": [
+              20,
+              56
+            ],
+            "events": [
+              {
+                "action": 173,
+                "tick": 19,
+                "changesOfPose": 19,
+                "kind": "direct",
+                "pixels": 23,
+                "restored": 174
+              },
+              {
+                "action": 193,
+                "tick": 19,
+                "changesOfPose": 19,
+                "kind": "replay",
+                "pixels": 23,
+                "source": 173,
+                "record": 174,
+                "visibleThrough": 195,
+                "restored": 196
+              }
+            ]
+          }
+        ]
+      },
+      "timing": {
+        "linked": [
+          [
+            165,
+            174,
+            185,
+            186
+          ],
+          [
+            165,
+            196,
+            207,
+            208
+          ],
+          [
+            159,
+            174,
+            179,
+            192
+          ],
+          [
+            159,
+            196,
+            201,
+            214
+          ],
+          [
+            173,
+            174,
+            193,
+            null
+          ]
+        ],
+        "finalPhaseExecuted": 18,
+        "finalPhasePlanned": 30,
+        "holdDue": 19,
+        "plannedEntry": 26,
+        "plannedOnly": 12,
+        "indeterminate": [
+          195
+        ]
+      }
+    },
+    "candidate-sic-fallback": {
+      "zipSHA256": "10684eec135d562e8bd69467107479f47c5397c725007e4cb1f19360690cf62a",
+      "jsonlSHA256": "36f1764595bc4a2458faa9bf0f44f6fb5e8e9d6865c36d95211f3e06b180e36d",
+      "eventTrace": "ea05d8abd2607d45f004087e3ab31bcc87cd7fc8a3b0af6e31a8c8fbeee33bab",
+      "started": "2026-12-11T14:13:08.019Z",
+      "wallMs": 112887,
+      "levels": [
+        [
+          true,
+          27,
+          10545
+        ],
+        [
+          true,
+          32,
+          13763
+        ],
+        [
+          true,
+          64,
+          31971
+        ],
+        [
+          true,
+          31,
+          14817
+        ],
+        [
+          false,
+          60,
+          33640
+        ]
+      ],
+      "stop": "level_action_budget",
+      "withdrawals": [
+        {
+          "at": 1,
+          "kind": "sic_fallback_primary_withdrawn",
+          "family": "sic_verify_remote_replay",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f79ab0e9d856fdf8"
+        }
+      ],
+      "recoveries": [],
+      "priorActiveMsEstimate": 2475,
+      "firstRefusal": null,
+      "decisions": [
+        {
+          "at": 60,
+          "origin": "compiled",
+          "applied": [
+            "measure_shift",
+            "hold_contact"
+          ],
+          "offered": [
+            [
+              32,
+              20
+            ]
+          ],
+          "selected": [
+            32,
+            20
+          ],
+          "first": 1,
+          "routes": {
+            "reachable": 1,
+            "moves": 8,
+            "considered": 1,
+            "alternatives": []
+          }
+        },
+        {
+          "at": 68,
+          "origin": "compiled",
+          "applied": [
+            "measure_shift",
+            "hold_contact"
+          ],
+          "offered": [
+            [
+              20,
+              50
+            ],
+            [
+              38,
+              32
+            ]
+          ],
+          "selected": [
+            38,
+            32
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 1,
+            "moves": 3,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  20,
+                  50
+                ],
+                "moves": null
+              }
+            ]
+          }
+        },
+        {
+          "at": 158,
+          "origin": "compiled",
+          "applied": [
+            "measure_shift",
+            "hold_contact"
+          ],
+          "offered": [
+            [
+              2,
+              8
+            ],
+            [
+              20,
+              26
+            ]
+          ],
+          "selected": [
+            20,
+            26
+          ],
+          "first": 4,
+          "routes": {
+            "reachable": 2,
+            "moves": 2,
+            "alternative": 4,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  2,
+                  8
+                ],
+                "moves": 4
+              }
+            ]
+          }
+        },
+        {
+          "at": 160,
+          "origin": "compiled",
+          "applied": [
+            "measure_shift",
+            "hold_contact"
+          ],
+          "offered": [
+            [
+              2,
+              8
+            ]
+          ],
+          "selected": [
+            2,
+            8
+          ],
+          "first": 1,
+          "routes": {
+            "reachable": 1,
+            "moves": 6,
+            "considered": 1,
+            "alternatives": []
+          }
+        },
+        {
+          "at": 166,
+          "origin": "compiled",
+          "applied": [
+            "measure_shift",
+            "hold_contact"
+          ],
+          "offered": [
+            [
+              20,
+              38
+            ]
+          ],
+          "selected": [
+            20,
+            38
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 1,
+            "moves": 8,
+            "considered": 1,
+            "alternatives": []
+          }
+        }
+      ],
+      "familiesL5": {
+        "sic_learn_remote_replay": 60
+      },
+      "commandsL5": [
+        2,
+        4,
+        4,
+        4,
+        2,
+        1,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        2,
+        5,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        4,
+        4,
+        4,
+        1,
+        1,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        5,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        4,
+        4,
+        4,
+        1,
+        1,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical": {
+        "records": [
+          {
+            "action": 174,
+            "slotPixels": 17,
+            "restored": [
+              [
+                20,
+                26
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                20,
+                38
+              ]
+            ]
+          },
+          {
+            "action": 196,
+            "slotPixels": 17,
+            "restored": [
+              [
+                20,
+                26
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                20,
+                38
+              ]
+            ]
+          }
+        ],
+        "clears": [],
+        "stationary": [],
+        "phases": [
+          {
+            "end": 174,
+            "commands": 19,
+            "changesOfPose": 19
+          },
+          {
+            "end": 196,
+            "commands": 21,
+            "changesOfPose": 21
+          }
+        ],
+        "phaseAttempts": [
+          174,
+          196
+        ],
+        "nativeFalse": [],
+        "unknown": [],
+        "sites": [
+          {
+            "contact": [
+              2,
+              8
+            ],
+            "role": "shift",
+            "passage": [
+              20,
+              8
+            ],
+            "events": [
+              {
+                "action": 165,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 173,
+                "persistsAfterLeaving": 166,
+                "restored": 174
+              },
+              {
+                "action": 185,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 165,
+                "record": 174,
+                "entry": 186,
+                "maskedAt": 186,
+                "restored": 196
+              },
+              {
+                "action": 207,
+                "tick": 11,
+                "changesOfPose": 11,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 165,
+                "record": 196,
+                "entry": 208,
+                "maskedAt": 208
+              }
+            ],
+            "entries": [
+              {
+                "action": 186,
+                "covered": 24,
+                "tick": 12,
+                "opening": 185
+              },
+              {
+                "action": 208,
+                "covered": 24,
+                "tick": 12,
+                "opening": 207
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              26
+            ],
+            "role": "shift",
+            "passage": [
+              38,
+              26
+            ],
+            "events": [
+              {
+                "action": 159,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 173,
+                "persistsAfterLeaving": 160,
+                "restored": 174
+              },
+              {
+                "action": 179,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 159,
+                "record": 174,
+                "visibleThrough": 191,
+                "entry": 192,
+                "maskedAt": 192,
+                "restored": 196
+              },
+              {
+                "action": 201,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "replay",
+                "pixels": 45,
+                "source": 159,
+                "record": 196,
+                "visibleThrough": 213,
+                "entry": 214,
+                "maskedAt": 214
+              }
+            ],
+            "entries": [
+              {
+                "action": 192,
+                "covered": 24,
+                "tick": 18,
+                "opening": 179
+              },
+              {
+                "action": 214,
+                "covered": 24,
+                "tick": 18,
+                "opening": 201
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              38
+            ],
+            "role": "hold",
+            "passage": [
+              20,
+              56
+            ],
+            "events": [
+              {
+                "action": 173,
+                "tick": 19,
+                "changesOfPose": 19,
+                "kind": "direct",
+                "pixels": 23,
+                "restored": 174
+              },
+              {
+                "action": 193,
+                "tick": 19,
+                "changesOfPose": 19,
+                "kind": "replay",
+                "pixels": 23,
+                "source": 173,
+                "record": 174,
+                "visibleThrough": 195,
+                "restored": 196
+              }
+            ]
+          }
+        ]
+      },
+      "timing": {
+        "linked": [
+          [
+            165,
+            174,
+            185,
+            186
+          ],
+          [
+            165,
+            196,
+            207,
+            208
+          ],
+          [
+            159,
+            174,
+            179,
+            192
+          ],
+          [
+            159,
+            196,
+            201,
+            214
+          ],
+          [
+            173,
+            174,
+            193,
+            null
+          ]
+        ],
+        "finalPhaseExecuted": 18,
+        "finalPhasePlanned": 30,
+        "holdDue": 19,
+        "plannedEntry": 26,
+        "plannedOnly": 12,
+        "indeterminate": [
+          195
+        ]
+      }
+    },
+    "deprived-sic-fallback": {
+      "zipSHA256": "3dbab0fa78c67ce4e80caf792efe7193cdad791713156c23afbfb68905c8113c",
+      "jsonlSHA256": "40bad1b148df5d13624a4f4ac5c534ffe353842afb405dfe6691a53c20b226ea",
+      "eventTrace": "6fc04587fd06c6a043332284bef7b631da5288d1aa83c788b223196d3397cbad",
+      "started": "2026-12-11T14:03:40.141Z",
+      "wallMs": 144928,
+      "levels": [
+        [
+          true,
+          27,
+          14481
+        ],
+        [
+          true,
+          32,
+          18370
+        ],
+        [
+          true,
+          64,
+          42037
+        ],
+        [
+          true,
+          31,
+          19101
+        ],
+        [
+          false,
+          60,
+          41713
+        ]
+      ],
+      "stop": "level_action_budget",
+      "withdrawals": [
+        {
+          "at": 1,
+          "kind": "sic_fallback_primary_withdrawn",
+          "family": "sic_verify_remote_replay",
+          "observation_ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:f79ab0e9d856fdf8"
+        }
+      ],
+      "recoveries": [],
+      "priorActiveMsEstimate": 3405,
+      "firstRefusal": {
+        "ordinal": 162,
+        "family": "sic_learn_remote_replay",
+        "at": [
+          20,
+          38
+        ],
+        "pixels": 23,
+        "retained": [
+          null,
+          true
+        ],
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:162:frame:380d9e884e355692"
+      },
+      "decisions": [
+        {
+          "at": 60,
+          "origin": "compiled",
+          "applied": null,
+          "offered": [
+            [
+              32,
+              20
+            ],
+            [
+              20,
+              50
+            ],
+            [
+              38,
+              32
+            ]
+          ],
+          "selected": [
+            32,
+            20
+          ],
+          "first": 1,
+          "routes": {
+            "reachable": 1,
+            "moves": 8,
+            "considered": 3,
+            "alternatives": [
+              {
+                "position": [
+                  20,
+                  50
+                ],
+                "moves": null
+              },
+              {
+                "position": [
+                  38,
+                  32
+                ],
+                "moves": null
+              }
+            ]
+          }
+        },
+        {
+          "at": 68,
+          "origin": "compiled",
+          "applied": null,
+          "offered": [
+            [
+              20,
+              50
+            ],
+            [
+              38,
+              32
+            ]
+          ],
+          "selected": [
+            38,
+            32
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 1,
+            "moves": 3,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  20,
+                  50
+                ],
+                "moves": null
+              }
+            ]
+          }
+        },
+        {
+          "at": 158,
+          "origin": "compiled",
+          "applied": null,
+          "offered": [
+            [
+              2,
+              8
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              20,
+              38
+            ]
+          ],
+          "selected": [
+            20,
+            26
+          ],
+          "first": 4,
+          "routes": {
+            "reachable": 3,
+            "moves": 2,
+            "alternative": 4,
+            "considered": 3,
+            "alternatives": [
+              {
+                "position": [
+                  2,
+                  8
+                ],
+                "moves": 4
+              },
+              {
+                "position": [
+                  20,
+                  38
+                ],
+                "moves": 8
+              }
+            ]
+          }
+        },
+        {
+          "at": 160,
+          "origin": "compiled",
+          "applied": null,
+          "offered": [
+            [
+              2,
+              8
+            ],
+            [
+              20,
+              38
+            ]
+          ],
+          "selected": [
+            20,
+            38
+          ],
+          "first": 2,
+          "routes": {
+            "reachable": 2,
+            "moves": 2,
+            "alternative": 6,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  2,
+                  8
+                ],
+                "moves": 6
+              }
+            ]
+          }
+        }
+      ],
+      "familiesL5": {
+        "sic_learn_remote_replay": 7,
+        "sic_cursor_role_memory": 6,
+        "sic_public_input_exploration": 40,
+        "sic_test_prepared_effects": 2,
+        "sic_recheck_directional_controls": 5
+      },
+      "commandsL5": [
+        2,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        4,
+        4,
+        1,
+        2,
+        2,
+        3,
+        5,
+        4,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        4,
+        4,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5,
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      "physical": {
+        "records": [
+          {
+            "action": 171,
+            "slotPixels": 17,
+            "restored": [
+              [
+                20,
+                38
+              ]
+            ]
+          },
+          {
+            "action": 177,
+            "slotPixels": 17,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 189,
+            "slotPixels": 17,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 194,
+            "slotPixels": 17,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 204,
+            "slotPixels": 17,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 209,
+            "slotPixels": 17,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          }
+        ],
+        "clears": [
+          {
+            "action": 184,
+            "slotPixels": 26,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 199,
+            "slotPixels": 26,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          },
+          {
+            "action": 214,
+            "slotPixels": 26,
+            "restored": [
+              [
+                2,
+                8
+              ]
+            ]
+          }
+        ],
+        "stationary": [
+          170,
+          172,
+          174,
+          176,
+          179,
+          180,
+          181,
+          183,
+          186,
+          188,
+          191,
+          193,
+          196,
+          198,
+          201,
+          203,
+          206,
+          208,
+          211,
+          213
+        ],
+        "phases": [
+          {
+            "end": 171,
+            "commands": 16,
+            "changesOfPose": 15
+          },
+          {
+            "end": 177,
+            "commands": 5,
+            "changesOfPose": 2
+          },
+          {
+            "end": 184,
+            "commands": 6,
+            "changesOfPose": 2
+          },
+          {
+            "end": 189,
+            "commands": 4,
+            "changesOfPose": 2
+          },
+          {
+            "end": 194,
+            "commands": 4,
+            "changesOfPose": 2
+          },
+          {
+            "end": 199,
+            "commands": 4,
+            "changesOfPose": 2
+          },
+          {
+            "end": 204,
+            "commands": 4,
+            "changesOfPose": 2
+          },
+          {
+            "end": 209,
+            "commands": 4,
+            "changesOfPose": 2
+          },
+          {
+            "end": 214,
+            "commands": 4,
+            "changesOfPose": 2
+          }
+        ],
+        "phaseAttempts": [
+          171,
+          177,
+          184,
+          189,
+          194,
+          199,
+          204,
+          209,
+          214
+        ],
+        "nativeFalse": [
+          162,
+          164,
+          166,
+          168
+        ],
+        "unknown": [
+          [
+            178,
+            "unattributed_opening",
+            [
+              2,
+              8
+            ]
+          ],
+          [
+            190,
+            "unattributed_opening",
+            [
+              2,
+              8
+            ]
+          ],
+          [
+            195,
+            "unattributed_opening",
+            [
+              2,
+              8
+            ]
+          ],
+          [
+            205,
+            "unattributed_opening",
+            [
+              2,
+              8
+            ]
+          ],
+          [
+            210,
+            "unattributed_opening",
+            [
+              2,
+              8
+            ]
+          ]
+        ],
+        "sites": [
+          {
+            "contact": [
+              2,
+              8
+            ],
+            "role": "shift",
+            "passage": [
+              20,
+              8
+            ],
+            "events": [
+              {
+                "action": 173,
+                "tick": 2,
+                "changesOfPose": 1,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 176,
+                "persistsAfterLeaving": 175,
+                "restored": 177
+              },
+              {
+                "action": 178,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "unknown",
+                "pixels": 45,
+                "visibleThrough": 183
+              },
+              {
+                "action": 185,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 188,
+                "persistsAfterLeaving": 187,
+                "restored": 189
+              },
+              {
+                "action": 190,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "unknown",
+                "pixels": 45,
+                "visibleThrough": 193,
+                "restored": 194
+              },
+              {
+                "action": 195,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "unknown",
+                "pixels": 45,
+                "visibleThrough": 198
+              },
+              {
+                "action": 200,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 203,
+                "persistsAfterLeaving": 202,
+                "restored": 204
+              },
+              {
+                "action": 205,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "unknown",
+                "pixels": 45,
+                "visibleThrough": 208,
+                "restored": 209
+              },
+              {
+                "action": 210,
+                "tick": 1,
+                "changesOfPose": 1,
+                "kind": "unknown",
+                "pixels": 45,
+                "visibleThrough": 213
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              26
+            ],
+            "role": "shift",
+            "passage": [
+              38,
+              26
+            ],
+            "events": [
+              {
+                "action": 159,
+                "tick": 5,
+                "changesOfPose": 5,
+                "kind": "direct",
+                "pixels": 45,
+                "visibleThrough": 166,
+                "persistsAfterLeaving": 160,
+                "closed": 167
+              }
+            ]
+          },
+          {
+            "contact": [
+              20,
+              38
+            ],
+            "role": "hold",
+            "passage": [
+              20,
+              56
+            ],
+            "events": [
+              {
+                "action": 161,
+                "tick": 7,
+                "changesOfPose": 7,
+                "kind": "direct",
+                "pixels": 23,
+                "closed": 162
+              },
+              {
+                "action": 169,
+                "tick": 15,
+                "changesOfPose": 15,
+                "kind": "direct",
+                "pixels": 23,
+                "visibleThrough": 170,
+                "restored": 171
+              }
+            ]
+          }
+        ]
+      },
+      "timing": {
+        "linked": []
+      }
+    }
+  }
+}
