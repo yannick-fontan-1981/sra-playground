@@ -1,3 +1,4 @@
+import { outlineResultText } from './outline-reading.ts';
 import { routeResultText } from './object-route-reading.ts';
 import { transferResultText } from './transfer-probe-reading.ts';
 import { pairResultText } from './gravity-pair-reading.ts';
@@ -22,6 +23,7 @@ export function resolutionSentence(clause: Clause | undefined, palette: readonly
       ?? pairResultText(choice,clause,palette)
       ?? transferResultText(choice,clause,palette)
       ?? routeResultText(choice,clause,palette)
+      ?? outlineResultText(choice,clause,palette)
       ?? isolatedResultText(choice,clause,palette);
     if (measured) return measured;
   }

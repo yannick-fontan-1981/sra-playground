@@ -1,3 +1,4 @@
+import { outlineReading } from './outline-reading.ts';
 import { routeReading } from './object-route-reading.ts';
 import { transferReading } from './transfer-probe-reading.ts';
 import { pairReading } from './gravity-pair-reading.ts';
@@ -158,6 +159,7 @@ export function planReading(input: FieldInput): { text: string; signature: strin
     ?? checkBalanceReading(choice, palette, field) ?? conciseProjection(choice, palette, field)
     ?? (field === 'expectation' ? carryCheck(choice, palette) ?? transitionCheck(choice, palette)
       : carryReason(choice, palette) ?? transitionReason(choice, palette))
+    ?? outlineReading(choice,field,palette)
     ?? routeReading(choice,field,palette)
     ?? transferReading(choice,field,palette);
   let path;
