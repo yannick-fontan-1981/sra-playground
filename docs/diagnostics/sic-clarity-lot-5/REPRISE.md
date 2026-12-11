@@ -1,5 +1,32 @@
 # SIC · Lot 5 · Reprise du 11 décembre 2026
 
+## Campagne 7 · Clôture du 11 décembre 2026 à Recife
+
+**6 189 blancs sur 11 667 (53,05 %), 5 478 orange (46,95 %), aucun absent.** Le gain de 202 champs représente 1,73 point. Les 31 améliorations de textes blancs et 123 renouvellements à texte identique sont comptés séparément.
+
+**Moyenne éditoriale partielle de 4,08/5**, après 4,05/5. Chaque jeu compte une fois. La relecture de 555 décisions sur 37 niveaux en ajoute 214 au cumul de campagne 6. Le cumul atteint 1 291 décisions sur 100 niveaux. Les 1 291 sauts ont été contrôlés dans le rendu actuel, y compris les huit qui restaient à vérifier.
+
+[Bilan](campagne-7-relecture.md) · [Lecture par jeu](lecture-21.md) · [Évaluation](campagne-7-evaluation.json) · [Champs](reader-field-review.json) · [Signatures](campagne-7-signatures.json) · [Validation](final-validation.json)
+
+Les 202 gains comprennent 152 Why, 29 Check et 21 Observed. La reconstruction retrouve 2 504 signatures et les 233 changements visibles attendus. Aucune perte ni dérive de champ. SS01 A37, les autres champs communs de SS01 et SS05 et les 219 Check de SS07 sont préservés.
+
+**Production** [`c62cab237ad78fff8038e897246c32470c734dab`](https://github.com/yannick-fontan-1981/sra-playground/commit/c62cab237ad78fff8038e897246c32470c734dab), run [48787411327](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48787411327), tentative 1 des quinze groupes. Les 32 jeux, 213 niveaux et 7 517 gestes sont conservés. Typage, 887 tests principaux, 211 ciblés sous [48787411421](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48787411421), continuité sur 175 entrées et 26 fichiers. Les quinze archives et les dix références sont identifiées dans [les reçus](campagne-7-recus.json). Contrôle intégral [48788228753](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48788228753), artefact `16525106765`.
+
+**Rendu** [`caa746901458923114a0679162905934a94d2b2c`](https://github.com/yannick-fontan-1981/sra-playground/commit/caa746901458923114a0679162905934a94d2b2c), run [48789687992](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48789687992), comparaison avec 48713947469. Chromium contrôle 4 796 images et 1 602 liens avec témoins. Reconstruction et quatre relectures sur [`f347fe4876b88e6755d844a3a287be219aca6d3f`](https://github.com/yannick-fontan-1981/sra-playground/commit/f347fe4876b88e6755d844a3a287be219aca6d3f), run [48789815686](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48789815686), artefact `16525374808`.
+
+**Premier écart**. La première lecture de SS06 A188, A315 et SS08 A160 manque uniquement l'appui masqué, avant l'enregistrement des gestes antérieurs. La nouvelle lecture sur la même image retrouve l'appui. La position des deux pièces reste confirmée. Ne pas transformer cet écart de reconnaissance en disparition physique.
+
+La branche `codex/sic-clarity-lot-5` comprend [main à `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`](https://github.com/yannick-fontan-1981/sra-playground/commit/1e48ce6c03513fe87ef14be3f751fe5031a7fd01). Zéro commit de retard. Le dernier main récupéré est déjà ancêtre. Il n'y a donc pas de commit de fusion à créer. Aucun envoi vers main, aucune publication du site.
+
+**Reprise de campagne 8**. Réutiliser ces reçus et les quatre séries A–D. Les listes de lecture et les scores n'autorisent aucune admission.
+
+1. SS09 A85–110. Distinguer ce qui relance la tentative du gain géométrique. Réduire le rappel répété à A315–321 et expliquer pourquoi le calcul abandonne la proposition précédente à A532–540. Revoir A481–485, A488, A520–528 et A554–555. Préserver A487 et A509.
+2. SS06 A255–260, A268–273, A309 et A335–336. SS08 A94–96, A110, A128 et A148. Distinguer transfert, simple mouvement et échange de deux positions. Conserver la première lecture des appuis et la relecture sur la même image.
+3. LS20. Poursuivre les autres niveaux et les étapes de contact, en séparant acquisition, réemploi de la carte, réserve, seuil de recharge, entrée et sortie. Maintenir les témoins de rotation et de transfert.
+4. GMAP A17–20 et CASC A67–68. Relier les régions entre images et isoler le masque de la pièce. DICO, réduire les répétitions tout en explicitant la règle du déclencheur. RSWP, relier disponibilité du récepteur et motif mesuré avant de remplacer les retours hérités. Garder les incertitudes de GRAV, TR87 et TRIA.
+
+Procéder par séries de deux ou trois jeux. Conserver les conditions et les preuves dans chaque lecture isolée. Toute modification significative de production impose source figée, rejeux depuis L1, témoins, typage, tests, continuité, Chromium, reconstruction indépendante et contrôle des admissions communes. Réserver 30 % du contexte à la clôture. Synchroniser avec main, sans fusion vers main ni publication. Fournir le tableau des 21 notes avant/après, le bilan et un prompt autonome pour la campagne suivante. Transmettre cette obligation à chaque génération.
+
 ## Campagne 6 · Clôture du 11 décembre 2026 à Recife
 
 **5 987 champs blancs sur 11 667 (51,32 %), 5 680 orange, aucun absent.** Gain net de 110 phrases, avec 109 Why et un Check. S’ajoutent 80 améliorations de phrases blanches et 177 renouvellements identiques. Les 190 changements visibles sont tous vérifiés et les 2 302 signatures sont reconstruites.

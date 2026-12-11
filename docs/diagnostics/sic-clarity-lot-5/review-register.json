@@ -1,6 +1,6 @@
 {
   "schema": "sic.lot5-final-review-register.v1",
-  "status": "Campagne 4 vérifiée sur 32 jeux, dont 21 évaluations partielles. Historique conservé.",
+  "status": "Campagne 7 vérifiée sur 32 jeux, dont 21 notes partielles. Les entrées historiques gardent leur provenance.",
   "branch": "codex/sic-clarity-lot-5",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -4490,7 +4490,7 @@
   "beforeReaderCampaign": {
     "status": "Own source-bound reviews completed with field-specific holds; seven common integration handoffs"
   },
-  "nextExactAction": "SS09 A716–717, SS08 A381 et A390–392, SS06 A188 et A315.",
+  "nextExactAction": "SS09 A85–110, SS06 A255–260, SS08 A110 et A128, LS20 et retours de la série D.",
   "readerProgress": {
     "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
     "previous": "3de14dbb0d221b1e67afceb23a12e1e6c876f33b",
@@ -6149,5 +6149,13 @@
     "register": "reader-admissions.json",
     "checks": "campagne-4-controles.json",
     "next": "SS09 A716–717, SS08 A381 et A390–392, SS06 A188 et A315."
+  },
+  "campaign7": {
+    "source": "c62cab237ad78fff8038e897246c32470c734dab",
+    "results": "campagne-7-relecture.json",
+    "register": "reader-admissions.json",
+    "evaluation": "campagne-7-evaluation.json",
+    "validation": "final-validation.json",
+    "next": "SS09 A85–110, SS06 A255–260, SS08 A110 et A128, LS20 et retours de la série D."
   }
 }

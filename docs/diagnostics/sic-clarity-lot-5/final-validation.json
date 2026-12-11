@@ -1,1 +1,59 @@
-{"source":"2c26eef61de36a482495b4e143317d7f056ac7aa","renderer":"d6342903714c50439ac2b8b1a3023a28200d9f9b","reconstruction":"cc9f92067419788319676db00cff9a8ef0c85a05","runs":{"native":48710417075,"tests":48710417083,"review":48713947450,"reviewArtifact":16487840216,"render":48713947469,"reconstruction":48716375969,"artifact":16488672892},"timing":{"nativeWallMs":992000,"nativeStepTotalMs":2772000,"nativePeak":7,"start":"2026-12-11T04:07:50.000Z","end":"2026-12-11T04:24:22.000Z","finalCheck":"2026-12-11T04:54:50Z","fullWallMs":2820000,"scoredMs":2383120},"proofs":{"all":{"images":4256,"links":1422},"lot":{"images":3539,"links":1183}},"main":"1e48ce6c03513fe87ef14be3f751fe5031a7fd01","behindMain":0}
+{
+  "source": "c62cab237ad78fff8038e897246c32470c734dab",
+  "renderer": "caa746901458923114a0679162905934a94d2b2c",
+  "reconstruction": "f347fe4876b88e6755d844a3a287be219aca6d3f",
+  "runs": {
+    "native": 48787411327,
+    "tests": 48787411421,
+    "review": 48788228753,
+    "reviewArtifact": 16525106765,
+    "render": 48789687992,
+    "reconstruction": 48789815686,
+    "artifact": 16525374808
+  },
+  "timing": {
+    "nativeWallMs": 380000,
+    "nativeStepTotalMs": 2780000,
+    "nativePeak": 12,
+    "start": "2026-12-11T12:59:20.000Z",
+    "end": "2026-12-11T13:05:40.000Z",
+    "finalCheck": "2026-12-11T13:26:23.197Z",
+    "fullWallMs": 1623197,
+    "scoredMs": 2394932
+  },
+  "proofs": {
+    "all": {
+      "images": 4796,
+      "links": 1602
+    },
+    "lot": {
+      "images": 4079,
+      "links": 1363
+    }
+  },
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "behindMain": 0,
+  "coverage": {
+    "games": 32,
+    "levels": 213,
+    "actions": 7517,
+    "fields": 22551,
+    "signatures": 2504,
+    "missing": 0,
+    "visible": 233,
+    "protectedFields": 33,
+    "protectedChecks": 219
+  },
+  "checks": {
+    "typecheck": true,
+    "primary": 887,
+    "targeted": 211,
+    "continuity": 175,
+    "files": 26
+  },
+  "marginsMs": {
+    "CASC-L6": 4427,
+    "LS20-L6": 8985,
+    "WA30-L9": 8912
+  }
+}

@@ -22,3 +22,9 @@ Les [sélections par champ](campagne-7-signatures.json) distinguent 202 nouveaut
 Le contrôle étendu d'A315 de SS06 confirme également le Why. La prévision d'un transfert de la pièce orange cite le retour du niveau 1, révision 20. A314 valide la continuation. Le premier contrôle de l'appui après A315 appartient au retour et ne fournit aucune preuve à la décision antérieure.
 
 À SS09, A481–485 et A520–527 ne permettent pas d'assimiler le recul de la pièce à un contact direct. A488 et A554–555 demandent de préciser la fonction de Space. Les candidats d'A45 et A111 ne justifient pas le remplacement du test. À SS08, A110 et A128 impliquent un échange de positions. À SS06, A309 nécessite la condition de réflexion. Conserver les textes en place. Les candidats Observed réduits à des nombres de pixels ou à une forme dépourvue d'identité ne sont pas admis.
+
+## Clôture
+
+Rendu et reconstruction réussis. Les 233 changements visibles et les 123 autres renouvellements sont confirmés. Le classement correct des champs relus compare chaque champ à son propre texte précédent. Une confusion entre le texte du champ et celui de fin de ligne a été corrigée avant publication du registre. Le collecteur vérifie désormais les trois totaux par champ et l’égalité effective de chaque renouvellement. Les 1 291 décisions du registre ont un saut vérifié.
+
+Voir le [bilan final](campagne-7-relecture.md), les [preuves](final-validation.json) et la [reprise](REPRISE.md).
