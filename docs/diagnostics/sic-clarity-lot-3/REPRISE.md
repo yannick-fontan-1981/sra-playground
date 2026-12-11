@@ -7,6 +7,8 @@ Les [deux revues](series-24-manifest.json) 48801051353 et 48801051508 ont réuss
 
 Les [votes](votes-24.json) proposent 184 ajouts aux 2 873 champs conservés. Huit blancs ont changé de texte. Sur les 225 champs modifiés, 33 restent réservés. Les résultats des [comparaisons](series-24-field-comparison.json) sont à reproduire en phase stricte avant de retenir les notes. Les 310 tests locaux et TypeScript passent. Recontrôler le registre historique, les signatures, les témoins de SS01, les 161 sauts, la continuité, Chromium et la dernière tête de main.
 
+La qualification stricte est lancée sur `7b44decb1b85317c1c0a2ebad02f95e69a4fc78c`. Vérifier [48805376543](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48805376543) et [48805376535](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48805376535). Le [rapprochement](reconcile-24.py) lit les archives téléchargées, sans lancer de nouvelle partie. Les résultats définitifs attendent ces deux contrôles.
+
 ## Série 23 · Terminée · 21 jeux
 
 Branche `codex/sic-clarity-lot-3`. Départ vérifié `d90c0070fbdb11ccd77b2f83d10480498b1c036e`. Revue sur `8a1cedbf75051711e6f27bd160c42fbc9303e9ec` avec les runs 48787528624 et 48787528593. Source de production qualifiée `045d0fcb40ab6174304b82b8a14b5593e4eb9d51`. Après la campagne, récupération de `origin/main` à `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`, déjà ancêtre de la branche. Aucune nouvelle intégration commune. Les autres lots ont leurs propres têtes. Aucun envoi vers main ni publication du site.
