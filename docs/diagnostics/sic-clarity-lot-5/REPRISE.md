@@ -1,6 +1,15 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
-## Campagne 4 · Relecture en cours
+## Campagne 4 · Gel de production
+
+Source `81d8b01654aafc194574146bbf18473f8182112b`, [rejeu et Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48690710419) en cours. Sur ce gel, GitHub a validé le typage, les 837 tests et la continuité sur les 26 archives. Les [170 tests ciblés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48690769757) de `9735386c` passent sur le même code. Le premier gel `dc1318b3` avait signalé des bornes de région potentiellement absentes. La correction les contrôle avant de lire la scène précédente.
+
+- [A](campagne-4-serie-a.md) · Comparer une direction isolée et une paire, reprendre les essais sans inventer la trajectoire, distinguer dessin et pièce.
+- [B](campagne-4-serie-b.md) · Isoler le premier démenti et les positions encore établies.
+- [C](campagne-4-serie-c.md) · Mesurer les 92 silhouettes, les rotations et les transferts.
+- [D](campagne-4-serie-d.md) · Distinguer préparation, effet, ordre des tests et priorité.
+
+Prochaine opération sur chaque ZIP du gel, comparer les candidats et signatures aux rendus de campagne 3, puis activer les seuls champs retenus. Les notes proposées dans les fiches restent conditionnelles.
 
 Départ `3de14dbb`, main déjà intégré `1e48ce6c`. Les ZIP reader de 48676247688 et les rendus verified de 48678649782 servent de référence. [Décisions ciblées](campagne-4-actions.json) à inspecter par ordre chronologique. Vérifier séparément les 92 retours de déplacement encore orange et les ruptures de plan. Les séries A à D partagent le même gel pour les tests des consommateurs communs. Aucune activation sur le seul critère de couleur. Les chiffres de campagne 3 restent la référence tant que la reconstruction indépendante et le rendu ne sont pas confirmés.
 
