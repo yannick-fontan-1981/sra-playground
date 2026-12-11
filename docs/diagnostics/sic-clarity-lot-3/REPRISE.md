@@ -2,6 +2,8 @@
 
 ## Série 22 · Qualification stricte en cours · 21 jeux
 
+Source stricte `78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95`. [Contrôles principaux et continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48717283885). [Huit groupes du panel](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48717283891). Les deux runs partagent exactement la même source.
+
 La revue porte sur 21 jeux, 141 niveaux et 3 909 gestes. Départ distant réel `f94202be`, sept commits après `9b606026`. Les producteurs corrigés restent génériques. Aucune fusion vers main ni publication du site.
 
 - Référence S21 vérifiée avant tout rejeu. Run 48700960456, artefact 16482769258, SHA-256 `640cf0464c376979de476d96d1f9fea3a79a1be0758a48784cbc1d87bf42986a`.

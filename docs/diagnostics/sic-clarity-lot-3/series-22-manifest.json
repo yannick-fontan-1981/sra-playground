@@ -1,0 +1,227 @@
+{
+  "schema": "sic.lot3.series22-manifest.v1",
+  "strictSource": "78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95",
+  "branch": "codex/sic-clarity-lot-3",
+  "baseVerified": "9b6060268b9ea117e32245c7700f1fded4ff5bb7",
+  "resumedHead": "f94202be4c85c55dbd478ff1194f24136f650eba",
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "referenceSS": {
+    "run": 48700960456,
+    "artifact": 16482769258,
+    "sha256": "640cf0464c376979de476d96d1f9fea3a79a1be0758a48784cbc1d87bf42986a"
+  },
+  "referencePanel": {
+    "run": 48709071123,
+    "artifacts": [
+      [
+        16486585140,
+        "proofs-0-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        46304309,
+        "sha256:7124834b955ce7c2072940b0b9eeb6a98d82405390e7728847bcffc57a189717"
+      ],
+      [
+        16486270142,
+        "readings-0-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        269541,
+        "sha256:a8b83f58b4d61d92853751afd66008814200d53ce4f0c2f70a13951df8e64387"
+      ],
+      [
+        16485465918,
+        "readings-6-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        176079,
+        "sha256:e86fb9dfb5ca095e1a224b1d80db9d92949badb2e44f5eed2aefbaf541fba623"
+      ],
+      [
+        16485228500,
+        "proofs-1-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        17769734,
+        "sha256:3bb8a47f0c34e6a52692e1fc808dddb900746e238a060e2816ff4d2408e0ab72"
+      ],
+      [
+        16485168789,
+        "readings-5-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        103783,
+        "sha256:506714e9f2ca980cd5ab8269c7df5c180580c8b0bb11b43c7f11bece688474d1"
+      ],
+      [
+        16485024167,
+        "readings-3-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        192059,
+        "sha256:b9ec4207b0437b50a39839185851188d0b51e368c99b591e22bdef58625fd7fb"
+      ],
+      [
+        16484943939,
+        "readings-7-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        126882,
+        "sha256:24445ba2b6b4d2958efd55eabdc7dd7b54ac88a98f2fc2244db27e529d30e121"
+      ],
+      [
+        16484879497,
+        "readings-4-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        148227,
+        "sha256:e430d05971b851661f0c6d08349549c22b07dec5b812b3140a7dbbdcc09355cb"
+      ],
+      [
+        16484879342,
+        "readings-2-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        148421,
+        "sha256:ab688334311754abb554901ee9e120727b469187979fb7a06d5c9566db25cad8"
+      ],
+      [
+        16484864309,
+        "proofs-2-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        18612223,
+        "sha256:e177058a55c5270a4f219f8b187ff80531c6f143aec6c91d298a766d4dff5212"
+      ],
+      [
+        16484808102,
+        "proofs-3-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        22977351,
+        "sha256:8b5fcc71a89e395ac82fc7762d4881d049e0164b96615582bc5431ebc3e1fc23"
+      ],
+      [
+        16484668181,
+        "readings-1-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        119116,
+        "sha256:4a41ead38b6ca76a6ea0dab719aa2528fc573720a2747acae272e3d2eaac5c57"
+      ],
+      [
+        16484593252,
+        "proofs-7-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        14226620,
+        "sha256:a244a75fa6e4d6203a7c23cdf454580573f1b0b787dda000f2f6793370451d1d"
+      ],
+      [
+        16484318827,
+        "proofs-4-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        18269141,
+        "sha256:45adc0b0da82c68cc74da66a0109bd4f26b0aac0e189adabbbd53f05f975630d"
+      ],
+      [
+        16484193813,
+        "proofs-5-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        14591521,
+        "sha256:ea4fc0e9f94ba021508df8b9f5eb471b1517f20503909887fcd4bfa2ae41ac8d"
+      ],
+      [
+        16483694693,
+        "proofs-6-9e2126f0470670e24581f5240c60cbad7e7df86e",
+        22345424,
+        "sha256:ffaf80c2ebc4fa29742cff97720b450a7fbef9952f1082a6ce02e4cc0673600c"
+      ]
+    ]
+  },
+  "reviewSS": {
+    "run": 48712519085,
+    "source": "a0c523872dd847d308a50e49def474a0ab67bdf9",
+    "artifact": 16486624124,
+    "sha256": "0f1617ae7d0a79f7ab27582d3b2e2ebf0133d727a762526e6f3ab5aa81f72f24"
+  },
+  "reviewPanel": {
+    "run": 48712804028,
+    "source": "4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+    "artifacts": [
+      [
+        16487570608,
+        "readings-7-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        128617,
+        "sha256:6ba4f04a53b4d00b80f56cf6fb4086319b07607b267920095483bee891fde695"
+      ],
+      [
+        16487490420,
+        "readings-6-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        180259,
+        "sha256:82fe53d17ad2359e335d3b3a5a5ba08bb25df679cdf1d1bf6a07b11b54f8e769"
+      ],
+      [
+        16487440842,
+        "proofs-7-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        15814737,
+        "sha256:ad0f4c7f49aa5af2816477f2b48ec7bf9dd9307d804cdf20faa1cb2b0aa8413d"
+      ],
+      [
+        16487423029,
+        "proofs-0-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        48962407,
+        "sha256:e06c700a53ba696834bb9ea1835d08e212a992ae87fceefd681bbbb1426ebd1d"
+      ],
+      [
+        16487360995,
+        "readings-5-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        109732,
+        "sha256:06c631a301d1ecd739aface56e65c027e56f3e6062eb4e2733def6fa50193958"
+      ],
+      [
+        16487347309,
+        "proofs-4-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        20072933,
+        "sha256:af2e0b0e3d90a6120efd84b34532ee97e49dc5e79949ce721e9617be97f9feaa"
+      ],
+      [
+        16487346368,
+        "readings-2-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        154022,
+        "sha256:b22b1eb5da07733f239f7f959b4be07243ccca43d12f2835262a4cdeecd59721"
+      ],
+      [
+        16487049046,
+        "readings-0-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        313732,
+        "sha256:fda3afcb2c50a134424290f26856e533303c30a60e1608feacb4f7bea3c0697f"
+      ],
+      [
+        16486841309,
+        "proofs-3-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        24666503,
+        "sha256:aca6dd9df05867e84a28af1d04044a84e2f207f8c0cae3c67a05e93dfe075943"
+      ],
+      [
+        16486728937,
+        "readings-4-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        153911,
+        "sha256:da6e8f7a61cce33c06c948f6f40b1ff08adb385211e3e1be75cd47dba7e83bb8"
+      ],
+      [
+        16486548332,
+        "proofs-5-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        16151163,
+        "sha256:77c51006c472a128de99ca90e746f64ce20ef2f74332feb6e312938682ad6ba4"
+      ],
+      [
+        16486508822,
+        "proofs-2-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        20394917,
+        "sha256:5b26147248e47d0ae2e977de33871c73ff1dbb64515b4845478975fde2e8af0e"
+      ],
+      [
+        16486158371,
+        "readings-3-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        201948,
+        "sha256:7e89f8f75ca5ff7293b776ab782b2bd9aed311dc92ea8feccbd61663a6a511d8"
+      ],
+      [
+        16485888922,
+        "readings-1-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        136876,
+        "sha256:d5b5ee41108f27e48e3f071a8cb658739ec191b2bf2d2cff3d7b081b68c91ca9"
+      ],
+      [
+        16485869101,
+        "proofs-1-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        19475079,
+        "sha256:168404f3262ebd31da346c3855196f45b7a15ba3d947681b41827d3d35a52384"
+      ],
+      [
+        16485749365,
+        "proofs-6-4c4d78ed9c5476334f15c91ab8bc42d6df97b410",
+        24349184,
+        "sha256:7da8b32c9b413853e7560b8ec27cc26b5feeeb7629322e11315db7f35d272cf9"
+      ]
+    ]
+  },
+  "strict": {
+    "targetedRun": 48717283885,
+    "panelRun": 48717283891,
+    "status": "running"
+  }
+}
