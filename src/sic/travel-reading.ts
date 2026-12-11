@@ -3,7 +3,7 @@ import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import { readTravelGrid, type ObservedTravel } from './observed-travel-frontier.ts';
 import { choiceRationale, type CapturedChoiceRationale, type ChoiceRationale } from './choice-rationale.ts';
-import { action, check, count, noun, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, check, count, noun, relate, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 import { commandTerm } from './choice-input-rationale.ts';
 
 type Grid = ObservedTravel['grid'];
@@ -14,6 +14,22 @@ const cell = (grid:Grid, key:string) => {
 };
 const piece = noun('piece',{modifier:'controlled'});
 const mark = noun('mark',{modifier:'nearest'});
+
+// Bind a single, already measured translation. Reaching the mark may
+// still require a separate trial. A route cost is not a count of moves.
+type Motion = ObservedTravel['moves'][string];
+function approachLanding(g: Grid, actor: string, target: string, motion?: Motion) {
+  if (!motion?.ref || !Array.isArray(motion.delta) || motion.delta.length !== 2
+    || !Number.isSafeInteger(g.pitch) || g.pitch < 1 || !motion.delta.every(Number.isSafeInteger)
+    || motion.delta.filter(n => n !== 0).length !== 1 || !motion.delta.includes(g.pitch) && !motion.delta.includes(-g.pitch)
+    || ![actor,target].every(k => /^\d+,\d+$/.test(k) && k.split(',').every((v,i) =>
+      Number.isSafeInteger(Number(v)) && Number(v) % g.pitch === g.phase[i]))) return;
+  const next = actor.split(',').map((v,i) => Number(v) + motion.delta[i]!);
+  const axis = motion.delta[0] ? 0 : 1;
+  const goal = Number(target.split(',')[axis]);
+  if (next.join() === target || Math.abs(next[axis]! - goal) >= Math.abs(Number(actor.split(',')[axis]) - goal)) return;
+  return next.join();
+}
 
 // The ranked landing can be several moves away. Only the measured delta
 // of the command being issued predicts the next square.
@@ -39,6 +55,20 @@ export function travelQuestion(q:ChoiceRationale, grid:Grid, moves?:ObservedTrav
       action('use',{object:op,origin:from,purpose:action('measure',{object:noun('movement')})})),
       check(action('leave',{subject:piece,object:from})));
   const motion = moves?.[command];
+  if (q.criterion === 'travel.reach_mark_before_contact' && active?.goal && active.cell === target
+    && !q.facts.reuse && !q.facts.walk && /^ACTION[1-4]$/.test(command) && motion && q.evidence.includes(motion.ref)) {
+    const landing = approachLanding(grid, actor, target, motion);
+    if (!landing) return;
+    const here = cell(grid,landing), visible = noun('mark',{modifier:'visible', location:to});
+    const why = sentences(action('move',{subject:op, tense:'should', object:piece,
+      destination:{preposition:'to', term:here}, purpose:action('approach',{object:visible})}),
+      action('test',{object:noun('contact',{with:noun('mark',{article:'this'})}),
+        destination:{preposition:'before',term:noun('landing',{article:'a',modifier:'unconfirmed'})}}));
+    const expected = sentences(check(action('move',{subject:piece,origin:from,destination:{preposition:'to',term:here}})),
+      check(action('change',{subject:noun('board'), manner:'elsewhere'})));
+    return choiceRationale(q.criterion, why, {...facts, motion, landing, pitch:grid.pitch, phase:grid.phase},
+      q.evidence, {goal:action('reach',{object:visible}), expected});
+  }
   if (q.criterion !== 'travel.rank_contact' || !active || !motion || !q.evidence.includes(motion.ref)
     || active.cell!==target || active.goal || active.score!==active.cost+4*active.near-active.switchBonus) return;
   const key = actor.split(',').map((v,i)=>Number(v)+motion.delta[i]!).join(',');
@@ -90,7 +120,12 @@ export function travelReading(q:CapturedChoiceRationale,r:DirectionalReturn,won:
     return sentences(action('move',{subject:noun('mark',{ink:start[i]}),origin:from,destination:{preposition:'to',term:to},tense:'past'}),
       action('test',{object:noun('control'),destination:{preposition:'with',term:noun('move',{modifier:'next'})}}));
   }
-  if (q.criterion === 'travel.reach_mark_before_contact' && !walk && source !== target && !landing && !reuse
+  const {motion,active}=q.facts as {motion?:Motion;active?:Rank};
+  const single = q.criterion === 'travel.reach_mark_before_contact' && !walk && !reuse && !!landing;
+  if (single && (!motion || !q.evidence.includes(motion.ref) || !active?.goal || active.cell !== target
+    || !landing || landing !== approachLanding(g,source,target,motion) || !a.cells.has(landing)
+    || r.nativeCheck.reason !== 'observed_public_input_return' || frames.length !== 1)) return;
+  if (q.criterion === 'travel.reach_mark_before_contact' && !walk && source !== target && !reuse
     && r.nativeCheck.reason === 'observed_public_input_return' && frames.length === 1 && b.pieces.includes(source)
     && !changed(target)) {
     const [x, y] = source.split(',').map(Number);
@@ -106,6 +141,12 @@ export function travelReading(q:CapturedChoiceRationale,r:DirectionalReturn,won:
   const where=cell(g,arrival);
   const result:Clause[]=[arrival===source?action('stay',{subject:piece,location:from,tense:'past'}):
     action('move',{subject:piece,origin:from,destination:{preposition:'to',term:where},tense:'past'})];
+  if (single) {
+    const elsewhere = [...a.cells.keys()].filter(k => k !== source && k !== arrival && changed(k));
+    if (elsewhere.length && elsewhere.length <= 4) return sentences(result[0]!,
+      action('change',{subject:noun('board'),location:termList(...elsewhere.map(k=>cell(g,k))),tense:'past'}),
+      action('verify',{object:noun('route'),destination:{preposition:'to',term:noun('mark',{location:to})}}));
+  }
   if (walk && arrival !== source && r.nativeCheck.matched === false && r.nativeCheck.reason === 'walk_observation_changed') {
     const stopped = interruptedWalk(result[0]!, before, after, walk.from, walk.to);
     if (stopped) return stopped;

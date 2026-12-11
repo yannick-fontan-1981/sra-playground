@@ -1,5 +1,41 @@
 # Lecture des 21 jeux du lot 3
 
+## Série 25
+
+Les 21 parcours sont rejoués depuis L1 sur le même SHA. Ils totalisent 141 niveaux et 3 909 gestes. Le reset historique de SS01 L6 reste décrit séparément.
+
+Les cinq axes sont également pondérés. Les quatre premiers sont des jugements éditoriaux. La couverture décisive mesure la présence des trois candidats, de leurs faits et d’une preuve préalable. La couleur reste indépendante de la note.
+
+La moyenne conserve la fraction exacte de couverture avant l’arrondi final au dixième. Les décimales servent au contrôle du calcul. La fraction affichée donne le nombre de moments complets sur le nombre de moments sélectionnés.
+
+Le [bilan](series-25.md) détaille les écarts avec S24 et les réserves. Les [résultats complets](series-25-results.json) conservent les fractions avant arrondi, les ancrages et les trois canaux séparés.
+
+Source vérifiée `086fb05d8d0edc80edbd45ade523a50928c49cff`.
+
+| Jeu | Gestes / niveaux | Moyenne S24 | Publiée S24 | Clarté | Fidélité | Enchaînement | Preuves | Couverture | Moyenne avant arrondi | Publiée | Blancs | Orange |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [AMZE](series-25.md#amze) | 34 / 6 | 4,120000 | 4,1 | 3,8 | 4,5 | 3,0 | 4,3 | 5,000000 (12/12) | 4,120000 | **4,1** | 40 (39,2 %) | 62 (60,8 %) |
+| [CAVA](series-25.md#cava) | 83 / 6 | 3,780000 | 3,8 | 3,5 | 3,9 | 3,2 | 3,3 | 5,000000 (27/27) | 3,780000 | **3,8** | 12 (4,8 %) | 237 (95,2 %) |
+| [CLRS](series-25.md#clrs) | 84 / 6 | 3,700000 | 3,7 | 3,5 | 3,0 | 3,0 | 4,0 | 5,000000 (26/26) | 3,700000 | **3,7** | 144 (57,1 %) | 108 (42,9 %) |
+| [DAME](series-25.md#dame) | 65 / 6 | 3,720000 | 3,7 | 3,1 | 4,0 | 3,1 | 3,4 | 5,000000 (25/25) | 3,720000 | **3,7** | 16 (8,2 %) | 179 (91,8 %) |
+| [ELAS](series-25.md#elas) | 268 / 6 | 3,560000 | 3,6 | 3,0 | 3,8 | 2,8 | 3,2 | 5,000000 (31/31) | 3,560000 | **3,6** | 18 (2,2 %) | 786 (97,8 %) |
+| [KA59](series-25.md#ka59) | 311 / 7 | 3,540000 | 3,5 | 3,0 | 3,6 | 2,9 | 3,3 | 5,000000 (33/33) | 3,560000 | **3,6** | 50 (5,4 %) | 883 (94,6 %) |
+| [LF52](series-25.md#lf52) | 713 / 10 | 3,640000 | 3,6 | 3,4 | 3,8 | 2,9 | 3,4 | 5,000000 (72/72) | 3,700000 | **3,7** | 230 (10,8 %) | 1909 (89,2 %) |
+| [LIFE](series-25.md#life) | 139 / 6 | 3,600000 | 3,6 | 3,2 | 3,7 | 3,0 | 3,1 | 5,000000 (27/27) | 3,600000 | **3,6** | 39 (9,4 %) | 378 (90,6 %) |
+| [LKEY](series-25.md#lkey) | 119 / 6 | 3,620000 | 3,6 | 3,3 | 3,7 | 2,9 | 3,2 | 5,000000 (37/37) | 3,620000 | **3,6** | 32 (9,0 %) | 325 (91,0 %) |
+| [LP85](series-25.md#lp85) | 189 / 8 | 3,820000 | 3,8 | 3,5 | 4,0 | 3,2 | 3,4 | 5,000000 (34/34) | 3,820000 | **3,8** | 44 (7,8 %) | 523 (92,2 %) |
+| [POLA](series-25.md#pola) | 40 / 6 | 4,060000 | 4,1 | 3,6 | 4,0 | 3,7 | 4,0 | 5,000000 (22/22) | 4,060000 | **4,1** | 9 (7,5 %) | 111 (92,5 %) |
+| [PRTL](series-25.md#prtl) | 108 / 6 | 3,560000 | 3,6 | 3,1 | 3,9 | 2,8 | 3,2 | 5,000000 (58/58) | 3,600000 | **3,6** | 73 (22,5 %) | 251 (77,5 %) |
+| [SIGN](series-25.md#sign) | 271 / 6 | 3,760000 | 3,8 | 3,5 | 3,7 | 3,4 | 3,2 | 5,000000 (26/26) | 3,760000 | **3,8** | 51 (6,3 %) | 762 (93,7 %) |
+| [SMLP](series-25.md#smlp) | 59 / 6 | 4,400000 | 4,4 | 4,0 | 4,5 | 4,0 | 4,5 | 5,000000 (27/27) | 4,400000 | **4,4** | 22 (12,4 %) | 155 (87,6 %) |
+| [SS01](series-25.md#ss01) | 444 / 8 | 4,720000 | 4,7 | 4,8 | 4,6 | 4,8 | 4,6 | 5,000000 (101/101) | 4,760000 | **4,8** | 1227 (92,1 %) | 105 (7,9 %) |
+| [SS05](series-25.md#ss05) | 393 / 8 | 4,720000 | 4,7 | 4,6 | 4,7 | 4,8 | 4,7 | 5,000000 (89/89) | 4,760000 | **4,8** | 1102 (93,5 %) | 77 (6,5 %) |
+| [STCK](series-25.md#stck) | 52 / 6 | 3,960000 | 4,0 | 3,6 | 4,2 | 3,3 | 3,9 | 5,000000 (30/30) | 4,000000 | **4,0** | 23 (14,7 %) | 133 (85,3 %) |
+| [SU15](series-25.md#su15) | 122 / 9 | 3,520000 | 3,5 | 3,3 | 3,5 | 3,0 | 3,1 | 5,000000 (50/50) | 3,580000 | **3,6** | 49 (13,4 %) | 317 (86,6 %) |
+| [SYME](series-25.md#syme) | 78 / 6 | 4,600000 | 4,6 | 4,2 | 4,7 | 4,3 | 4,8 | 5,000000 (29/29) | 4,600000 | **4,6** | 161 (68,8 %) | 73 (31,2 %) |
+| [TN36](series-25.md#tn36) | 138 / 7 | 4,020000 | 4,0 | 3,6 | 4,1 | 3,5 | 3,9 | 5,000000 (53/53) | 4,020000 | **4,0** | 105 (25,4 %) | 309 (74,6 %) |
+| [WEAV](series-25.md#weav) | 199 / 6 | 4,400000 | 4,4 | 4,0 | 4,5 | 4,0 | 4,5 | 5,000000 (38/38) | 4,400000 | **4,4** | 136 (22,8 %) | 461 (77,2 %) |
+
 ## Série 24
 
 Les 21 parcours sont rejoués depuis L1 sur le même SHA. Ils totalisent 141 niveaux et 3 909 gestes. Le reset historique de SS01 L6 reste décrit séparément.

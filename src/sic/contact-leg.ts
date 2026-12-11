@@ -118,10 +118,11 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
       return { proof, expected, why: sentences(
         action('keep', { object: parked, manner: 'in place', purpose: action('transfer', {
           subject: fire, tense: 'can', object: such('it'), destination: { preposition: 'to', term: at(remote) } }) }),
-        action('select', { object: noun('piece', { location: at(to) }), purpose: action('prepare', {
-          object: noun('push', { modifier: 'first' }), origin: at(push.from) }) }),
-        action('move', { subject: noun('push', { modifier: 'first' }), object: noun('object'),
-          origin: at(push.to), destination: { preposition: 'to', term: at(push.placed) }, tense: 'should' })) };
+        action('select', { object: noun('piece', { location: at(to) }),
+          purpose: action('reach', { object: at(push.from), destination: {
+            preposition: 'for', term: noun('push', { modifier: 'first' }) } }) }),
+        action('push', { object: noun('object'), origin: at(push.to),
+          destination: { preposition: 'to', term: at(push.placed) } })) };
     return { proof, expected, why: sentences(
       action('keep', { object: parked, manner: 'in place',
         destination: { preposition: 'for', term: noun('transfer') } }),
@@ -140,7 +141,11 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
   if (!again && fire && transfer && transfer.from === transfer.to && s.role === c.relay.pivotRole
     && dest === second && !next.select && !next.passenger && next.to !== to && /^ACTION[1-4]$/.test(next.op)) {
     return { proof: { ...proof, fixed: contactCellBox(c, landing), destination: contactCellBox(c, dest) },
-      expected, why: sentences(
+      expected: sentences(check(action('push', { subject: cmd, object: noun('object'), origin: at(to),
+        destination: { preposition: 'to', term: at(dest) } })),
+        relate('while', action('enter', { subject: controlled, object: noun('cell', { modifier: 'vacated' }), tense: 'should' }),
+          action('stay', { subject: parked, manner: 'in place' }))),
+      why: sentences(
         action('push', { object: noun('object'), origin: at(to), destination: { preposition: 'to', term: at(dest) }, instrument: cmd }),
         action('use', { object: noun('cell', { modifier: 'vacated' }),
           purpose: action('reach', { object: at(next.to) }) }),

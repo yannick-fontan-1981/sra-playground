@@ -1,3 +1,4 @@
+import { contactSelectionWhy } from './contact-selection.ts';
 import { surfaceCrossingReason } from './choice-surface-crossing.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, input, noun, pair, reference, relate, sentences, site, type Clause } from './reasoning-english.ts';
@@ -539,7 +540,7 @@ export function contactChoiceRationale(facts: ContactChoiceFacts, evidence: read
         purpose: action('measure', { object: noun('extension', { modifier: 'periodic' }) }) }));
   } else if (facts.selecting) {
     criterion = 'contacts.select_next_contributor';
-    clause = relate('so', action('require', { subject: noun('leg', { modifier: 'next' }), object: noun('movement', { of: noun('piece', { modifier: 'unselected' }) }) }),
+    clause = contactSelectionWhy(facts, evidence) ?? relate('so', action('require', { subject: noun('leg', { modifier: 'next' }), object: noun('movement', { of: noun('piece', { modifier: 'unselected' }) }) }),
       action('transfer', { subject: noun('selection'), object: noun('control', { modifier: 'directional', plural: true }), destination: { preposition: 'to', term: noun('piece', { modifier: 'unselected' }) }, tense: 'may' }));
   } else if (facts.automatic) {
     criterion = 'contacts.use_measured_extension_window';
