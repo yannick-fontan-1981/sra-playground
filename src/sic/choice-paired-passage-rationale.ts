@@ -109,26 +109,31 @@ export function pairedPassageChoice(facts: PairedPassageChoiceFacts, evidence: r
         destination: { preposition: 'beyond', term: opening(link.to) } })));
     }
   } else if (crossing && !switchLanding) {
-    why.push(action('reach', { subject: square, tense: 'can',
+    // A movement across the floor already identifies the moving square.
+    // Preserve both opening sites, the cost of this leg and the total.
+    const actor = noun('square',{ink:facts.actor.color,location:at(facts.actor.point)});
+    why.push(action('reach', { subject: actor, tense: 'can',
       object: noun('crossing', { modifier: 'next', location: at(crossing.from.point) }),
-      along: noun('floor', { modifier: 'visible' }),
+      along: noun('floor'),
       destination: { preposition: 'in', term: count('move', nextCrossing + 1) } }),
       pairing(facts, crossing), action('suggest', { subject: noun('appearance', { modifier: 'matching' }),
         object: noun('connection', { article: 'a' }), destination: { preposition: 'between', term: noun('opening', { plural: true }) } }));
   }
   if (facts.remainingVisits && !facts.switching) {
-    const countedInPlan = facts.completeCoverage && facts.neutral;
-    if (!countedInPlan) why.push(action('remain', { subject: count('visit', facts.remainingVisits, undefined, 'unverified') }));
+    if (!facts.completeCoverage) why.push(action('remain', { subject: count('visit', facts.remainingVisits, undefined, 'unverified') }));
     const objective = facts.completeCoverage
-      ? relate('and', action('cover', { object: countedInPlan ? count('visit',facts.remainingVisits,undefined,'remaining') : noun('visit', { modifier: 'remaining', plural: true }) }), action('reach', { object: exit(facts) }))
+      ? relate('and', action('cover', { object: count('visit',facts.remainingVisits,undefined,'remaining') }), action('reach', { object: exit(facts) }))
       : action('reach', { object: noun('passage', { modifier: 'unverified' }) });
     // The first crossing can be the whole *local* route. Do not add
     // its cost twice, or imply that this also covers the rest of the board.
     if (!facts.completeCoverage && crossing && nextCrossing>0 && nextCrossing+1===facts.routeLength) {
       why.push(action('reach',{subject:noun('route',{modifier:'shortest'}),object:noun('passage',{modifier:'unverified'})}));
     } else {
-      const plan = noun('plan',{modifier:facts.completeCoverage ? 'complete' : 'next'});
-      why.push(action('need', { subject: noun('route', { modifier: 'shortest', of: plan }),
+      // Full coverage was optimized over routes that include the exit.
+      // Do not assign that minimum to the local approach to the opening.
+      const subject = facts.completeCoverage ? noun('plan',{modifier:'shortest complete'})
+        : noun('route',{modifier:'shortest',of:noun('plan',{modifier:'next'})});
+      why.push(action('need', { subject,
         object: count('move', facts.routeLength), purpose: objective }));
     }
   }

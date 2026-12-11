@@ -104,6 +104,8 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
   if (!point(from) || !point(to) || same(from, to) || from[1] !== to[1] || Math.abs(to[0] - from[0]) !== f.measuredStepAfter) return;
   let removed = 0;
   const affected: Term[] = [], remaining: Term[] = [];
+  const resolved:Clause[]=[];
+  const cards=(choice.facts.display as {cards?:{point:NativePoint}[]}|undefined)?.cards;
   for (const [j, before] of a.entries()) {
     const after = b[j]!;
     if (before.palette !== after.palette || (i !== j && !same(before.origin, after.origin))
@@ -117,6 +119,12 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
     if (lost) {
       affected.push({ ...count('card',lost), ink:before.palette, contrast:true });
       remaining.push({ ...count('card',after.options.length), ink:before.palette, contrast:true });
+      const last=after.options[0]!.card, location=cards?.[last]?.point;
+      if (after.options.length===1 && Number.isSafeInteger(last) && last>=0 && point(location)
+        && cards?.filter(card=>same(card.point,location)).length===1) {
+        resolved.push(action('be',{subject:noun('card',{rankFromLeft:last+1,ink:before.palette,
+          location:pixel(location),contrast:true}),object:noun('match',{modifier:'unique'})}));
+      }
     }
     removed += lost;
   }
@@ -134,7 +142,9 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
       destination:{preposition:'for',term:count('shape',affected.length)},tense:'past'})] : []),
     ...(removed ? [action('exclude',{subject:noun('view',{modifier:'new'}),object:termList(...affected),tense:'past'})] : [action('fit',{subject:noun('arrangement',{modifier:'all',plural:true}),
       object:noun('view',{modifier:'new'}),tense:'past'}),...pending]),
-    ...(affected.length>1 ? [action('fit',{subject:termList(...remaining),object:noun('view',{modifier:'new'})})] : []));
+    ...(remaining.length && (affected.length>1 || !resolved.length)
+      ? [action('fit',{subject:termList(...remaining),object:noun('view',{modifier:'new'})})] : []),
+    ...resolved);
 }
 
 const openings = (v: unknown): v is number[] => Array.isArray(v) && v.length >= 1 && v.length <= 3

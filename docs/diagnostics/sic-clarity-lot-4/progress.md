@@ -33,3 +33,5 @@ Reprendre d’abord AS66 A1 et A4, A19 et A83, les ouvertures A35–60 et A65–
 - GABA et SC25 · Relier la zone observée au contact sans inférer la victoire · 43 tests locaux · [contacts-preuves](pass-7/contacts-preuves.md) · parent aad6dfd72c
 
 - PIPE HPDL et TICT · Comparer les états intermédiaires et la région modifiée · 7 tests locaux · [transformations-reglages](pass-7/transformations-reglages.md) · parent d0f27d51fd
+
+- GRIL SERI et PORT · Situer la preuve intermédiaire et le coût du passage · 33 tests locaux · [transport-vues](pass-7/transport-vues.md) · parent 59026aae54

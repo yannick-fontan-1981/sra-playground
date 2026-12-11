@@ -155,6 +155,15 @@ export function directProbeFinding(choice: CapturedChoiceRationale, r: Direction
   const matches=measureComponentTranslations(before,after,p=>p.area>=4 && p.area*4<area);
   const at=(b:NativeBox)=>site(b[0]+1,b[1]+1,'pixel');
   const control=action('remain',{subject:noun('control',{modifier:'direct',article:undefined}),state:'unconfirmed'});
+  // A non-directional probe can affect many regions together. Even a
+  // unique translated silhouette elsewhere does not identify the direct
+  // response. Preserve the connected component measured in the receipt.
+  const lead=measured.changes.samples[0];
+  if (r.command===5 && !measured.translation && lead && lead.pixels>1 && measured.changes.regionCount>1) {
+    return sentences(action('change',{subject:count('pixel',lead.pixels,undefined,'connected'),tense:'past',
+      destination:{preposition:'between',term:pair(at(lead.box),site(lead.box[2]+1,lead.box[3]+1,'pixel'))}}),
+      action('change',{subject:count('region',measured.changes.regionCount-1,undefined,'other'),tense:'past'}),control);
+  }
   if (matches.length===1) {
     const {from,to,displacement:[dx,dy]}=matches[0]!;
     if (dx && dy) return;
