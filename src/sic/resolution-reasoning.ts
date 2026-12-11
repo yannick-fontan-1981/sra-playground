@@ -1,3 +1,4 @@
+import { routePremiseFinding } from './actor-route-premise.ts';
 import { comparisonFinding } from './comparison-finding.ts';
 import { channelProjectionFinding } from './channel-projection-return.ts';
 import { actorRelayFinding } from './actor-relay-return.ts';
@@ -376,7 +377,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
   const serviceOrView = observedServiceOrView(choice, receipt.nativeCheck?.observationFacts, receipt.nativeCheck?.observationRef ?? '', won, receipt.command, receipt.clickPosition);
   const fogFinding = observedFogGlyphReturn(choice, boards, won ? receipt.fromLevel : undefined);
-  const relayFinding = choice.criterion.startsWith('actors.') ? actorRelayFinding(choice, receipt, won, boards) : undefined;
+  const relayFinding = choice.criterion.startsWith('actors.') ? routePremiseFinding(choice, receipt, won, boards) ?? actorRelayFinding(choice, receipt, won, boards) : undefined;
   const cursor = choice.facts.cursor as Experiment['cursorTrial'];
   const mark = !won && boards && choice.criterion === 'prepared.cursor_select' && cursor && receipt.command === 6
     && cursor.command === 'ACTION6:' + receipt.clickPosition?.join(',')

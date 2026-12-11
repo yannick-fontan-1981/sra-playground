@@ -82,3 +82,25 @@ test('a receiver can be cooling in an empty room after a simultaneous turn', () 
   assert.match(renderSentence(result, palette), /yellow room was empty\. A changed pattern indicated a cooling receiver/);
   assert.equal(observedServiceOrView(choice, { ...ret, measured: { ...plan.expected, hot: [false, false] } }, ref(9), false, 5), undefined);
 });
+
+test('only identical room stocks and independently matched patterns allow a shared reading', () => {
+  const forecast = (expected: WorkshopTurn['expected']) =>
+    captureChoiceRationale(explainWorkshopChoice(layout, stock, { ...turn, expected }, null, [ref(8)]), at)!;
+  const common = { workers:[1,0], stock:[[0,1,0],[0,1,0]], hot:[false,false] };
+  const choice = forecast(common);
+  assert.equal(renderSentence(choice.expected!, palette),
+    'Panel 1 should show the yellow room. Panel 2 should show the cyan room. Each room should contain 1 orange piece. Each receiver should be ready with its initial pattern.');
+  assert.match(renderSentence(observedServiceOrView(choice, { ...ret, measured:common }, ref(9), false, 5)!, palette),
+    /Each room contained 1 orange piece\. Each receiver was ready with its initial pattern\./);
+  assert.equal(observedServiceOrView(choice, { ...ret, measured:{ ...common, hot:[false,true] } }, ref(9), false, 5), undefined);
+  for (const changed of [{ ...common, workers:[0,0] }, { ...common, stock:[[0,1,0],[1,0,0]] }]) {
+    const text = renderSentence(forecast(changed).expected!, palette);
+    assert.match(text, /cyan room should contain.*yellow room should contain.*Each receiver should be ready/);
+    assert.doesNotMatch(text, /Each room/);
+  }
+  const mixed = renderSentence(forecast({ ...common, hot:[true,false] }).expected!, palette);
+  assert.match(mixed, /cyan room should contain.*cooling with a changed pattern.*yellow room should contain.*ready with its initial pattern/);
+  assert.doesNotMatch(mixed, /Each room|Each receiver/);
+  const hot = { ...common, hot:[true,true], stock:[[0,0,0],[0,0,0]] };
+  assert.match(renderSentence(forecast(hot).expected!, palette), /Each room should be empty\. Each receiver should be cooling with a changed pattern/);
+});

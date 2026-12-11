@@ -4,6 +4,7 @@ import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import { action, color, count, input, noun, pair, sentences, site, type Clause } from './reasoning-english.ts';
 import { shiftedMask } from './probe-mask.ts';
+import { validRestoration } from './restored-regions.ts';
 import { readInputReturn } from './input-return.ts';
 
 /** Recompute from both settled boards. A changed drawing is not a displacement. */
@@ -57,5 +58,11 @@ export function probeRegionFinding(choice: CapturedChoiceRationale, receipt: Dir
         destination:{preposition:'to',term:color(after[t]![l]!)}, tense:'past' })
     : action('change', { subject:count('pixel',pixels,undefined,'connected'), destination: { preposition:'between', term:pair(at(l,t),at(r,b)) },
         tense:'past' }));
+  const restored = proof.restored;
+  if (restored && regions.some(region=>validRestoration(restored,proof.beforeRef,region,before,after))) {
+    changes.push(action('reverse', { subject:input(receipt.command), tense:'past',
+      object:noun('colorChange',{plural:true}), origin:input(Number(restored.original.slice(6))),
+      destination:{preposition:'on',term:count('pixel',restored.pixels,restored.pixels)} }));
+  }
   return sentences(...changes, action('stay', { subject:noun('command',{modifier:'available',plural:true}), state:'unchanged', tense:'past' }));
 }

@@ -29,10 +29,20 @@ const stockText = (colors: Palette, state: WorkshopState, forecast: boolean): Cl
     const panels = state.workers.flatMap((location, i) => location === r ? [panel(i)] : []);
     return action('show', { subject: panels.length === 1 ? panels[0]! : termList(...panels), object: room(colors, r), tense });
   });
+  // Summarise a common receiver state independently of the stock. A room
+  // without a worker must still be named, even if all inventories are equal.
+  const shared = state.hot.length > 1 && state.hot.length === state.stock.length
+    && state.hot.every(h => typeof h === 'boolean' && h === state.hot[0]);
+  const equalStock = shared && state.stock.every((row, r) => state.workers.includes(r) && same(row, state.stock[0]));
   for (const [r, amounts] of state.stock.entries()) {
     const contents = amounts.flatMap((n, i) => n ? [piece(colors.materials[i]!, n)] : []);
-    const inventory = contents.length ? action('contain', { subject: room(colors, r), object: termList(...contents), tense })
-      : action('be', { subject: room(colors, r), state: 'empty', tense });
+    const subject = equalStock ? noun('room', { article: 'each' }) : room(colors, r);
+    const inventory = contents.length ? action('contain', { subject, object: termList(...contents), tense })
+      : action('be', { subject, state: 'empty', tense });
+    if (shared) {
+      if (!equalStock || !r) result.push(inventory);
+      continue;
+    }
     // hot is measured against the full initial receiver tile, independently
     // of stock. Only the forecast uses a projected state.
     const hot = state.hot[r]!;
@@ -48,6 +58,13 @@ const stockText = (colors: Palette, state: WorkshopState, forecast: boolean): Cl
       state: hot ? 'cooling' : 'ready', tense, destination: { preposition: 'with', term: pattern } });
     if (contents.length > 1) result.push(inventory, readiness);
     else result.push(relate('and', inventory, readiness));
+  }
+  if (shared) {
+    const hot = state.hot[0]!;
+    result.push(action('be', { subject: noun('receiver', { article: 'each' }), state: hot ? 'cooling' : 'ready',
+      destination: { preposition: 'with', term: noun('pattern', {
+        article: hot ? 'a' : 'its', modifier: hot ? 'changed' : 'initial'
+      }) }, tense }));
   }
   return result;
 };

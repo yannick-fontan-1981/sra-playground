@@ -20,7 +20,7 @@ const nouns = {
   observation: 'observation', arrangement: 'arrangement', access: 'access', plan: 'plan', test: 'test',
   action: 'action', limit: 'limit', contact: 'contact', response: 'response',
   appearance: 'appearance', obstacle: 'obstacle', cell: 'cell', connection: 'connection', exit: 'exit',
-  answer: 'answer', candidate: 'candidate', card: 'card', color: 'color', drop: 'drop', example: 'example',
+  answer: 'answer', candidate: 'candidate', card: 'card', color: 'color', colorChange: 'color change', drop: 'drop', example: 'example',
   feedback: 'feedback', group: 'group', inputValue: 'input', label: 'label', layout: 'layout', line: 'line',
   model: 'model', opening: 'opening', operand: 'operand', opponent: 'opponent', orientation: 'orientation',
   outline: 'outline', piece: 'piece', placement: 'placement', point: 'point', recipe: 'recipe', reply: 'reply',
@@ -219,7 +219,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
 
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
-  manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily';
+  manner?: 'alone' | 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily';
   state?: 'ready' | 'cooling' | 'dark' | 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed';
   origin?: Term;
   instrument?: Term;

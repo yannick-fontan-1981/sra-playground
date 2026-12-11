@@ -12,6 +12,7 @@ interface InputReturnFacts {
   readonly beforeRef: string;
   readonly afterRef: string;
   readonly command: string;
+  readonly restored?: import('./restored-regions.ts').RestoredRegion;
   readonly group?: { inks?: number[]; boxes: readonly NativeBox[]; outside: number; regions: number; largest?: { box: NativeBox; pixels: number } };
   readonly recheck?: ReturnType<typeof recheckResponse>;
   readonly changedPixels: number;

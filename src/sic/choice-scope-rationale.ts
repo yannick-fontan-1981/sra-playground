@@ -143,8 +143,8 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
     } else clauses.push(action('test', { subject: such('SIC'), object: cell, purpose: action('confirm', { object: noun('answerCell', { modifier: 'remaining' }) }) }));
     expected = singleCandidateProbe
       ? sentences(check(relate('or', action('respond', { subject: count('cell', f.totalSites, f.totalSites) }),
-          action('stay', { subject: noun('response'),
-            destination: { preposition: 'within', term: noun('cell', { location: site(chosen.point[0] + 1, chosen.point[1] + 1, 'pixel') }) } }))),
+          action('respond', { subject: noun('cell', { location: site(chosen.point[0] + 1, chosen.point[1] + 1, 'pixel') }),
+            manner: 'alone' }))),
         action('leave', { subject: noun('reply', { article: 'a', modifier: 'local' }), object: count('candidate', chosen.outside, remaining),
           destination: { preposition: 'under', term: noun('singleTriggerHypothesis') }, tense: 'would' }),
         check(action('advance', { subject: noun('game') })))

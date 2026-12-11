@@ -1,3 +1,4 @@
+import { firstContactTest, firstContactFinding } from './first-contact-test.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
@@ -16,6 +17,7 @@ const tile = (rows: NativeRows, box: NativeBox) => rows.slice(box[1], box[3] + 1
 
 // Capture the actual contact grid. No subsequent picture can inform this choice.
 export function contactLeg(c: FrontierContact, index: number, rows: NativeRows | undefined, expected?: Clause) {
+  if (!index && c.project.purpose === 'test_contact') return firstContactTest(c, rows);
   const s = c.project.steps[index] as Partial<RelayStep> | undefined;
   if (!c.priorContact || !expected || !s || c.project.purpose !== 'reach_goal'
     || !valid(s.from) || !valid(s.to) || !s.op || s.boundary || s.passenger || !c.width
@@ -74,6 +76,7 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
 
 type Proof = { source: NativeBox; target: NativeBox; actor: string; single?: number; fixed?: NativeBox; destination?: NativeBox };
 export function observedContactLeg(choice: CapturedChoiceRationale, r: DirectionalReturn, before: NativeRows, after: NativeRows): Clause | undefined {
+  if (choice.facts.firstContact) return firstContactFinding(choice, r, before, after);
   const { leg, step: s, width, priorContact } = choice.facts as unknown as { leg?: Proof; step: RelayStep; width: number; priorContact: string };
   if (!leg || !priorContact || !choice.evidence.includes(priorContact) || !valid(width) || !width || !s || !valid(s.from) || !valid(s.to)
     || s.from === s.to || (s.select ? s.op !== 'ACTION6:' + r.clickPosition?.join() : s.op !== 'ACTION' + r.command)) return;

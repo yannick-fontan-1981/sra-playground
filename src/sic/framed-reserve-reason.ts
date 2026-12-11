@@ -3,7 +3,7 @@ import type { FramedChoiceFacts } from './choice-route-rationales.ts';
 import type { ManagedFramedPlan } from './managed-framed-access.ts';
 import type { GlyphWorkshopState, GlyphWorkshopStep } from './managed-glyph-workshop.ts';
 import type { GlyphRouteState, GlyphRouteStep } from './managed-glyph-access.ts';
-import { action, check, count, input, noun, pair, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, check, color, count, input, noun, pair, relate, sentences, site, type Clause } from './reasoning-english.ts';
 
 const point = (v: unknown): v is NativePoint =>
   Array.isArray(v) && v.length === 2 && v.every(n => Number.isSafeInteger(n) && n >= 0);
@@ -108,15 +108,113 @@ export function workshopApproach(f: FramedChoiceFacts, evidence: readonly string
 }
 
 
+/** The estimate extends beyond the current command. A later refill only
+ * contributes once the route reaches it, and a test is not the exit. */
+function routeBalance(f: FramedChoiceFacts, step: GlyphRouteStep, state: GlyphRouteState): Clause | undefined {
+  const b = step.budget, stop = b?.refills?.[0], estimate = f.budget?.refills?.[0];
+  if (!b || !f.budget || b.nextSteps !== 1 || b.refills.length > 1 || (!!stop !== !!estimate)
+    || !point(state.layout.exit) || (b.end === 'exit' && !same(b.endAt, state.layout.exit))) return;
+  const cost = step.distance, stock = step.units;
+  const goal = b.end === 'exit' ? action('reach', { object: noun('exit', { location: pixel(state.layout.exit) }) })
+    : action('test', { object: noun('effect', { modifier: 'unverified', of: noun('station') }) });
+  const route = relate(cost > stock ? 'but' : 'and',
+    action('require', { subject: noun('route', { modifier: 'projected' }), object: moves(cost), purpose: goal }),
+    action('cover', { subject: noun('reserve'), object: moves(stock) }), 'comma');
+  if (!stop) return cost <= stock ? route : undefined;
+  if (!point(stop.at) || !state.layout.charges?.some(at => same(at, stop.at))
+    || ![stop.steps, stop.before, stop.after].every(Number.isSafeInteger)
+    || stop.steps !== estimate?.steps || stop.before !== estimate.before || stop.after !== estimate.after
+    || stop.steps <= 1 || stop.steps >= cost || stop.steps > stock || stop.before !== stock - stop.steps + 1
+    || stop.after <= stop.before || stop.after < cost - stop.steps) return;
+  return sentences(route,
+    action('reach', { subject: noun('piece'), tense: 'should', object: noun('refill', { location: pixel(stop.at) }),
+      destination: { preposition: 'in', term: moves(stop.steps) } }),
+    action('increase', { subject: noun('contact'), tense: 'should', object: noun('reserve'),
+      origin: moves(stop.before), destination: { preposition: 'to', term: moves(stop.after) } }));
+}
+
+type StationReading = { expected: Clause; why?: Clause; support?: readonly string[] };
+
+/** An entry identified by a band is a projected connection. A previous
+ * landing at the same entry is stronger evidence, still subject to a test.
+ * The edge may outlive the short rolling list of recent observations. */
+function transferReading(f: FramedChoiceFacts, step: GlyphRouteStep, state: GlyphRouteState): StationReading | undefined {
+  const { entry, step: to, action: key } = step, { layout } = state;
+  if (f.index || !f.contact || step.effect !== 'transport' || step.walk?.length || key !== f.input
+    || !point(entry) || !same(to, step.target) || same(entry, to) || same(state.at, to)
+    || !ordinaryMove(key, state.at, entry, layout.pitch) || !Array.isArray(state.landings)
+    || !layout.cells?.some(p => same(p, entry)) || !layout.cells.some(p => same(p, to))
+    || state.blocked?.some(edge => same(edge.from, state.at) && same(edge.to, entry))) return;
+  const links = state.landings.filter(edge => same(edge.entry, entry)), link = links[0];
+  if (links.length !== 1 || !link || !same(link.to, to) || link.evidence?.length !== 1 || !link.evidence[0]) return;
+  const balance = routeBalance(f, step, state);
+  if (!balance) return;
+  const condition = link.evidence[0] === layout.evidence
+    ? action('follow', { subject: noun('transfer'), object: noun('map', { modifier: 'earlier' }) })
+    : action('repeat', { subject: noun('transfer', { modifier: 'earlier' }) });
+  const why = sentences(
+    action('bring', { subject: input(Number(key.slice(6))), tense: 'should', object: noun('piece'),
+      destination: { preposition: 'to', term: noun('entry', { location: pixel(entry) }) } }),
+    relate('if', action('be', { subject: noun('landing'), tense: 'should', location: pixel(to) }), condition), balance);
+  const expected = sentences(
+    action('verify', { object: noun('landing', { location: pixel(to) }),
+      destination: { preposition: 'after', term: noun('entry', { location: pixel(entry) }) } }),
+    check(action('remain', { subject: noun('motif', { modifier: 'displayed' }), state: 'unchanged' })),
+    action('compare', { object: noun('gauge'),
+      destination: { preposition: 'with', term: noun('forecast', { of: count('move', step.units - 1, undefined, 'remaining') }) } }));
+  return { why, expected, support: link.evidence };
+}
+
+function contactReason(f: FramedChoiceFacts, role: 'shape' | 'color', step: GlyphRouteStep,
+  state: GlyphRouteState, evidence: readonly string[]): { why: Clause; support?: string[] } | undefined {
+  const shown = f.shown, wanted = state.layout.wanted, balance = routeBalance(f, step, state);
+  if (!shown?.mask || !wanted?.mask || !balance || !Number.isSafeInteger(shown.ink) || !Number.isSafeInteger(wanted.ink)
+    || shown.ink < 0 || wanted.ink < 0 || !point(step.step)) return;
+  const paint = role === 'color', property = paint ? 'ink' : 'mask', other = paint ? 'mask' : 'ink';
+  const changes = paint ? state.colorEffects : state.shapeEffects;
+  if (!Array.isArray(changes) || f.known[role] !== (changes.length > 0) || shown[property] === wanted[property]) return;
+  const previous = changes.at(-1);
+  if (previous && (!previous.from || !previous.to || !evidence.includes(previous.evidence)
+    || previous.from[property] === previous.to[property] || previous.from[other] !== previous.to[other]
+    || previous.to.ink !== shown.ink || previous.to.mask !== shown.mask)) return;
+  const reason = paint
+    ? action('require', { subject: noun('exit'), object: color(wanted.ink) })
+    : action('differ', { subject: noun('shape', { modifier: 'displayed' }), object: noun('shape', { of: noun('exit') }) });
+  const display = action('show', { subject: noun('motif', { modifier: 'displayed' }), object: color(shown.ink) });
+  const contact = action(previous ? 'repeat' : 'test', { subject: input(Number(step.action.slice(6))),
+    object: previous ? noun('contact') : noun('station'), location: pixel(step.step),
+    purpose: action('change', { object: noun(role) }) });
+  const change = action('change', { subject: noun('contact', { modifier: 'earlier' }), object: noun(role), tense: 'past',
+    ...(paint && previous ? { origin: color(previous.from.ink), destination: { preposition: 'to' as const, term: color(shown.ink) } } : {}) });
+  const prior = relate('while', change, action('stay', { subject: noun(paint ? 'shape' : 'color'), state: 'unchanged', tense: 'past' }));
+  // With a moving station the route planner can reuse an earlier color
+  // transition. Require the same initial glyph and a unique matching effect.
+  const retained = paint && state.rotation?.period
+    ? state.retainedColors?.filter(effect => effect.from.ink === shown.ink) ?? [] : [];
+  if (retained.length) {
+    const effect = retained[0];
+    if (retained.length !== 1 || !effect?.evidence || effect.from.mask !== shown.mask || effect.to.mask !== shown.mask
+      || !Number.isSafeInteger(effect.to.ink) || effect.to.ink < 0 || effect.to.ink === shown.ink
+      || state.colorEffects.some(change => change.from.ink === shown.ink)) return;
+    const transition = relate('if', action('change', { subject: input(Number(step.action.slice(6))),
+      object: color(shown.ink), destination: { preposition: 'to', term: color(effect.to.ink) },
+      location: pixel(step.step), tense: 'should' }), action('repeat', { subject: noun('effect', { modifier: 'earlier' }) }));
+    return { why: sentences(...(previous ? [prior] : []), reason, transition, balance), support: [effect.evidence] };
+  }
+  const mismatch = paint && !previous ? relate('but', display, reason, 'comma') : reason;
+  return { why: sentences(...(previous ? [prior] : []), relate('so', mismatch, contact, 'comma'), balance) };
+}
+
+
 /** A route can end at a station test, well before the exit. The cost per
  * move is itself a prediction, particularly on the first step of a new map.
  * Test it against the gauge rather than treating the balance as observed. */
-export function stationReading(f: FramedChoiceFacts, evidence: readonly string[]): { expected: Clause; why?: Clause } | undefined {
+export function stationReading(f: FramedChoiceFacts, evidence: readonly string[]): StationReading | undefined {
   if (f.kind !== 'cycle' || !evidence.length || !f.budget || f.tracking
-    || !['test_shape', 'test_color', 'recharge'].includes(f.purpose)) return;
+    || !['test_shape', 'test_color', 'recharge', 'transport'].includes(f.purpose)) return;
   const state = f.model as GlyphRouteState | undefined, step = f.step as GlyphRouteStep | undefined;
   const layout = state?.layout, budget = step?.budget, i = f.index;
-  if (!state || !layout || !step || !budget || !same(state.at, f.current) || !same(step.entry, step.step)
+  if (!state || !layout || !step || !budget || !same(state.at, f.current)
     || !same(step.target, f.target) || step.purpose !== f.purpose || step.units !== f.reserve || step.distance !== f.distance
     || !Array.isArray(budget.refills) || !Array.isArray(f.budget.refills)
     || budget.refills.length !== f.budget.refills.length
@@ -125,6 +223,8 @@ export function stationReading(f: FramedChoiceFacts, evidence: readonly string[]
     || layout.reserve.cost < 1 || i < 0 || i >= budget.nextSteps || budget.nextSteps > step.distance
     || budget.nextSteps > step.units || (budget.end !== 'station_test' && budget.end !== 'exit')
     || (budget.end === 'exit' && !same(budget.endAt, layout.exit))) return;
+  if (f.purpose === 'transport') return transferReading(f, step, state);
+  if (!same(step.entry, step.step)) return;
   const role = f.purpose === 'test_shape' ? 'shape' : f.purpose === 'test_color' ? 'color' : 'charge';
   if (role === 'charge' ? !layout.charges?.some(at => same(at, step.target)) : !same(layout[role], step.target)) return;
   const contact = budget.nextSteps === i + 1;
@@ -166,8 +266,9 @@ export function stationReading(f: FramedChoiceFacts, evidence: readonly string[]
           origin: moves(stop.before), destination: { preposition: 'to', term: moves(stop.after) } }));
     }
   }
+  const contactProof = contact && role !== 'charge' ? contactReason(f, role, step, state, evidence) : undefined;
   const landing = action('verify', { object: noun('position', { of: noun('piece') }), location: pixel(to) });
   const reserve = action('compare', { object: noun('gauge'),
     destination: { preposition: 'with', term: noun('forecast', { of: count('move', projected, undefined, 'remaining') }) } });
-  return { expected: sentences(landing, motif, reserve), ...(why ? { why } : {}) };
+  return { expected: sentences(landing, motif, reserve), ...(why ? { why } : contactProof) };
 }

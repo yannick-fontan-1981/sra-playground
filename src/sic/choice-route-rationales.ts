@@ -576,6 +576,7 @@ export function contactChoiceRationale(facts: ContactChoiceFacts, evidence: read
 }
 
 export interface FramedChoiceFacts {
+  shown?: { ink: number; mask: string };
   priorEdit?: { beforeRef: string; afterRef: string; family?: string; command: string; scene: number[] };
   kind: 'initial' | 'managed' | 'cycle' | 'fog'; purpose: string; input: string; contact: boolean;
   inset?: boolean; trials?: readonly string[]; known: { shape: boolean; color: boolean; rotation: boolean };
@@ -680,7 +681,8 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
         action('require', { subject: noun('route', { modifier: 'complete' }), object: noun('refill') })));
   }
   const station = stationReading(facts, evidence);
-  if (station) return choiceRationale(criterion, station.why ?? clause, { ...facts }, evidence, { expected: station.expected });
+  if (station) return choiceRationale(facts.purpose === 'transport' ? 'frames.test_mapped_transfer' : criterion,
+    station.why ?? clause, { ...facts }, [...evidence, ...(station.support ?? [])], { expected: station.expected });
   const expected = facts.kind === 'initial' && purpose === 'control'
     ? probeExpectation(facts.input, (facts.model as { pair?: { sites?: unknown } } | null)?.pair?.sites, false) : undefined;
   return choiceRationale(criterion, clause, { ...facts }, evidence, { expected });

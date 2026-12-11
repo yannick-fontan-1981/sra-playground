@@ -101,7 +101,7 @@ test('a single-cell forecast needs membership and a valid partition, independent
   const first = inspect([2], 2);
   assert.match(renderSentence(first.clause), /single-trigger hypothesis leaves 3 candidates/);
   assert.doesNotMatch(renderSentence(first.clause), /earlier|local response/);
-  assert.match(renderSentence(first.expected!), /all 9 cells respond.*cell at pixel \(8, 4\).*local reply would leave 2 of 3 candidates under the single-trigger hypothesis.*game advances/);
+  assert.match(renderSentence(first.expected!), /all 9 cells respond or the cell at pixel \(8, 4\) responds alone\. A local reply would leave 2 of 3 candidates under the single-trigger hypothesis\. Check whether the game advances\./);
   for (const ambiguous of [inspect([0], 2), inspect([1,2], 2), inspect([2], 3)])
     assert.doesNotMatch(renderSentence(ambiguous.expected!), /local reply would leave/);
 });

@@ -62,3 +62,31 @@ test('four separate edits outside both patterns do not demonstrate movement', ()
   b[1]![0]=0; b[0]![0]=1;
   assert.equal(probeRegionFinding(decision(true),r,{before:a,after:b}),undefined);
 });
+
+import { regionRecorder, validRestoration } from '../src/sic/restored-regions.ts';
+test('restore separate components only along an uninterrupted chain of exact reversed edits', () => {
+  const ref = (i:number) => 'source:epoch:4:revision:'+i+':frame:ab';
+  const at = (i:number, pixels:number, groups:number) => ({
+    command:'ACTION'+i, beforeRef:ref(i), afterRef:ref(i+1), sameCommands:true, changedRegions:groups, changedPixels:pixels
+  });
+  const a = [[0,1,0,3,4,0,0]], b = [[2,2,0,1,1,0,0]], c = [[2,2,0,1,1,0,2]];
+  const d = [[0,1,0,1,1,0,2]], e = [[0,1,0,3,4,0,2]];
+  const record = regionRecorder();
+  assert.equal(record(at(1,4,2),a,b),undefined);
+  assert.equal(record(at(2,1,1),b,c),undefined);
+  const first = record(at(3,2,1),c,d)!;
+  assert.deepEqual(first.refs,[ref(1),ref(2),ref(3)]);
+  assert.ok(validRestoration(first,ref(3),{box:[0,0,1,0],pixels:2},c,d));
+  assert.ok(!validRestoration(first,ref(3),{box:[0,0,1,0],pixels:2},c,[[1,0,0,1,1,0,2]]));
+  const last = record(at(4,2,1),d,e)!;
+  assert.deepEqual(last.box,[3,0,4,0]);
+  assert.equal(last.original,'ACTION1');
+  const stale = regionRecorder();
+  stale(at(1,4,2),a,b);
+  assert.equal(stale(at(3,2,1),c,d),undefined);
+  const partial = regionRecorder();
+  partial(at(1,4,2),a,b);
+  const partialBoard = [[0,2,0,1,1,0,0]];
+  assert.equal(partial(at(2,1,1),b,partialBoard),undefined);
+  assert.equal(partial(at(3,1,1),partialBoard,[[0,1,0,1,1,0,0]]),undefined);
+});

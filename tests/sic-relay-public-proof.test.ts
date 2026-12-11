@@ -322,3 +322,62 @@ test('Displacement checks need a single load and both pieces. An exchange additi
   after[0]![0] = 6;
   assert.equal(read(),undefined);
 });
+
+const tiles = (...cells: number[][]) => [0,1,2].map(i => cells.flatMap(tile => tile.slice(3*i,3*i+3)));
+const solid = Array<number>(9).fill(3);
+const cross = (ink:number, selected=false) => [3,ink,3,ink,selected?0:ink,ink,3,ink,3];
+const d: ActorCell = [3,0], e: ActorCell = [4,0];
+const twins = [{ink:8,from:a,to:b},{ink:2,from:d,to:d}];
+const pose = {kind:'pose',guard:'relay_pose',actors:twins} as const;
+const step = {actor:8,command:'ACTION4',from:a,to:b};
+
+test('A moving load needs its entire path and open passages in every frame', () => {
+  const load = [6,6,6,6,1,6,6,6,6], gate = [7,3,7,5,3,5,7,5,7];
+  const before = tiles(cross(8,true),load,solid,cross(2),gate);
+  const after = tiles(solid,cross(8,true),load,cross(2),gate);
+  const frames = [1,2,3].map(i => before.map(r => [...Array(i).fill(3),...r.slice(0,9-i),...r.slice(9)]));
+  const sample = {before,after,frames};
+  const choice = {...captured,criterion:'actors.prepare_object_placement',facts:{
+    ...step,relay:{movedLoads:[c],addedSupports:[],future:{kind:'contact',at:a,target:b,command:'ACTION4',
+      remaining:0,objectFrom:[b],objectTo:[c]}},
+    forecast:{...pose,groups:[{kind:'load',before:[b],after:[c]}],fields:[{kind:'passage',at:e,before:true,after:true}]}}};
+  const read = () => measureRelayReturn(choice,grid,beforeRef,afterRef,sample,false);
+  const raw = read();
+  assert.ok(raw);
+  const ticket = {...receipt,command:4,nativeCheck:{...receipt.nativeCheck!,observationFacts:raw}};
+  const result = renderSentence(actorRelayFinding(choice,ticket,false,sample)!);
+  assert.match(result,/Frame 3 shows.*pattern of the load moved from row 1, column 2 to row 1, column 3.*piece stayed at row 1, column 4.*passage at row 1, column 5 stayed open/);
+  assert.equal(actorRelayFinding(choice,{...ticket,nativeCheck:{...ticket.nativeCheck,matched:false}},false,sample),undefined);
+  assert.equal(actorRelayFinding(choice,{...ticket,nativeCheck:{...ticket.nativeCheck,observationFacts:{
+    ...raw,detail:{...raw.detail,passages:[a]}}}},false,sample),undefined);
+  frames[0]![0]![4] = 4;
+  assert.equal(read(),undefined);
+  frames[0]![0]![4] = 6;
+  frames[1]![1]![13] = 4;
+  assert.equal(read(),undefined);
+  frames[1]![1]![13] = 3;
+  assert.ok(read());
+  after[0]![6] = 0;
+  assert.equal(read(),undefined);
+});
+
+test('An unexpected exchange requires reversed marked bodies and the restored reflector pattern', () => {
+  const reflector = [1,3,3,4,1,3,4,4,1];
+  const before = tiles(cross(8,true),reflector,solid,cross(2));
+  const after = tiles(cross(2),reflector,solid,cross(8,true));
+  const sample = {before,after,frames:[before,after]};
+  const choice = {...captured,criterion:'actors.relay_alignment',facts:{...step,relayStep:{pieces:twins},
+    forecast:{...pose,groups:[{kind:'reflector',before:[b],after:[c]}],fields:[]}}};
+  const read = () => measureRelayReturn(choice,grid,beforeRef,afterRef,sample,false);
+  const raw = read();
+  assert.ok(raw);
+  const ticket = {...receipt,command:4,nativeCheck:{...receipt.nativeCheck!,observationFacts:raw,matched:false,reason:'actor_outcome_contradicted'}};
+  assert.match(renderSentence(actorRelayFinding(choice,ticket,false,sample)!),
+    /expected.*column 2.*Frame 2 shows.*exchanged their positions.*reached row 1, column 4.*reached row 1, column 1.*earlier pattern of the reflector.*must revise/);
+  assert.equal(actorRelayFinding(choice,{...ticket,nativeCheck:{...ticket.nativeCheck,matched:true}},false,sample),undefined);
+  after[0]![3] = 2;
+  assert.equal(read(),undefined);
+  after[0]![3] = 1;
+  after[1]![10] = 8;
+  assert.equal(read(),undefined);
+});

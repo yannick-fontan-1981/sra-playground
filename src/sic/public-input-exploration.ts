@@ -3,6 +3,7 @@ import { panelChoice, type PanelChoiceFacts } from './choice-panel-rationales.ts
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import { action as reasonAction, compareTerms, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
 import { inputChoiceRationale } from './choice-input-rationale.ts';
+import { regionRecorder } from './restored-regions.ts';
 import { measureInputReturn } from './input-return.ts';
 import {bindWalkingSeries,describeInterruptedWalk,reviewInterruptedWalk,walkingPremise,walkingReturn,walkingRevision,type BoundWalkingStep} from './verified-walking-series.ts';
 import { acquirePanelService, type PanelServiceAcquisition } from './observed-panel-services.ts';
@@ -752,6 +753,7 @@ function comparePreviousControlTest(control: AnimatedPanelControl, rows: NativeR
 
 export function createSicPublicInputExploration(fallback = false): NativeFamily<Proposal> {
   let state = initial();
+  const recordRegions = regionRecorder();
   let decide: NativeProgramHandle | undefined;
   const entryReturns = new WeakMap<EntryProposal, Promise<OrderedEntry>>();
   const interruptedWalks = new WeakMap<Proposal, { ref: string; focus: NonNullable<ReturnType<typeof reviewInterruptedWalk>['focus']> }>();
@@ -2837,6 +2839,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         before, after, command, rows, afterRows, frames ?? []) : undefined;
       const groupObservation = repeated && inputChoice?.facts.rectangle && !resolutionFinding
         ? measureInputReturn(inputChoice, before, after, command, rows, afterRows, frames ?? []) : undefined;
+      const restored = recordRegions(inputObservation, rows, afterRows);
       const inputImage = inputObservation ? observedTrackedRegions(frames ?? [], afterRows, [
         { label: 'Board compared before and after the input', box: [0, 0, rows[0]!.length - 1, rows.length - 1] },
         ...(inputObservation.target ? [{ label: 'Clicked shape', box: inputObservation.target.box }] : []),
@@ -2847,7 +2850,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         reviewEvidence = stationaryInputReport(command.action_ref);
       return completion ? { ...completion, events, ...channelRecord } : { events, ...channelRecord, ...(reviewEvidence ? { reviewEvidence } : {}),
         ...(groupObservation ? { resolutionObservation: groupObservation } : {}),
-        ...(inputObservation ? { resolutionObservation: inputObservation } : {}),
+        ...(inputObservation ? { resolutionObservation: restored ? { ...inputObservation, restored } : inputObservation } : {}),
         ...(inputImage ? { resolutionAnimation: inputImage } : {}),
         ...(resolutionFinding ? { resolutionFinding } : {}),
         ...(checkedAnimation ? { resolutionAnimation: checkedAnimation } : {}), ...accessAnimation, ...visibleMovement,

@@ -626,6 +626,9 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
   const target = cycleSubject(local.layout, step.target), action = { action_ref: step.action, data: {} };
   const walk = 'walk' in step ? step.walk?.slice(0, remaining) ?? [] : [];
   const actions = walk.length > 1 ? walk.map(leg => ({ action_ref: leg.action, data: {} })) : [action];
+  // Compare the display at the decision, never the outcome of the proposed contact.
+  const shown = 'glyphRoute' in plan && inContact && (step.purpose === 'test_color' || step.purpose === 'test_shape')
+    ? readGlyph(rows, plan.glyphRoute.local.layout.shownBox, plan.glyphRoute.local.layout.display.scale) : null;
   const { point: [sx, sy], side, scale } = 'display' in local.layout ? local.layout.display : local.layout.symbol;
   const symbol: NativeBox = [sx, sy, sx + side * scale - 1, sy + side * scale - 1];
   const motifs = 'glyphWorkshop' in plan
@@ -640,6 +643,7 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
         resolutionExplanation: { ...explainCycleChoice(step, landing, index, known),
           choice: framedChoiceRationale({ kind: 'cycle', purpose: step.purpose, input: command.action_ref, contact: inContact, known,
             current: local.at, target: step.target, step, model: local, reserve: step.units, distance: step.distance,
+            ...(shown ? { shown } : {}),
             budget: 'budget' in step ? step.budget : undefined, index, tracking: 'tracking' in step ? step.tracking : undefined },
             [...new Set([...evidence, ...(rotationEvidence ? [rotationEvidence] : [])])]),
           evidence: rotationEvidence && !evidence.includes(rotationEvidence) ? [...evidence, rotationEvidence] : evidence,

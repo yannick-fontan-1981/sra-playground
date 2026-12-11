@@ -85,6 +85,7 @@ import {
 } from './observed-platform-relay.ts';
 import { sicNeedId } from './need-identity.ts';
 import { actorChoiceRationale, actorStopRationale, type ActorChoiceFacts, type ActorChoiceSelection, type ActorStopFacts } from './choice-actor-rationales.ts';
+import { withRoutePremise } from './actor-route-premise.ts';
 import { measureRelayReturn } from './actor-relay-return.ts';
 import { withActorRouteExpectation, type ActorRouteForecast } from './choice-actor-expectation.ts';
 import { withActorRevisionRecoveryEvidence, type ActorRevisionRecoveryDetail, type RevisionReflectorObservation, type RevisionRouteSearch } from './actor-revision-recovery-evidence.ts';
@@ -4929,7 +4930,20 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       ...(facts.pressure?.evidence ?? []), ...(facts.hydraulic?.supportEvidence ? [facts.hydraulic.supportEvidence] : []),
       ...(facts.hydraulic?.responseEvidence ? [facts.hydraulic.responseEvidence] : []),
       ...(facts.reflection?.evidence ? [facts.reflection.evidence] : [])])];
-    const choice = withActorRouteExpectation(actorChoiceRationale(facts,references),actorRouteForecast(step,h));
+    const baseChoice = withActorRouteExpectation(actorChoiceRationale(facts,references),actorRouteForecast(step,h));
+    let choice = baseChoice;
+    if (baseChoice && (baseChoice.criterion === 'actors.prepare_transfer_alignment' ||
+        baseChoice.criterion === 'actors.test_reachable_object_response')) {
+      const future = [];
+      let origin = step.to;
+      for (const next of offer.steps.slice(index+1)) {
+        const cell = next.to ?? next.contact;
+        if (!origin || next.from !== origin || next.actor !== step.actor || !cell || !next.tile || next.select !== undefined) break;
+        future.push({at:point(cell), tile:next.tile, command:next.action.action_ref, contact:!next.to});
+        origin = next.to;
+      }
+      choice = withRoutePremise(baseChoice,h.shape,future);
+    }
     return { ...step, expected_after: step.to ? point(step.to) : null,
       resolutionExplanation: explanation || plannedTest || why || choice ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}), ...(choice ? { choice } : {}) } : null };
   });
