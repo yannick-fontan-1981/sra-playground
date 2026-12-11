@@ -1151,7 +1151,14 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
         ...(loadEffect?.stationed ? { held: false, stationed: loadEffect.stationed } : {}),
         refs: reason ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         rejected: reason ? local.rejected : [...local.rejected, proposal.attempt] };
-      return reason ? openingReport(proposal, first, second, frames, reason, support, redirection, loadEffect?.stationed) : { events: [] };
+      if (!reason) return { events: [] };
+      const report = openingReport(proposal, first, second, frames, reason, support, redirection, loadEffect?.stationed);
+      const scene = local.scene.supports;
+      if (!scene || !support || (choice.kind !== 'drop' && choice.kind !== 'walk')) return report;
+      const { actor: movedPiece, carried, cubes, open } = support.after;
+      return { ...report, resolutionObservation: { schema: 'sic.support-return.v1', actor: movedPiece, carried, cubes, open,
+        plates: scene.plates, floor: scene.floorInk, ink: scene.plateInk,
+        beforeRef: before.observation_ref, afterRef: after.observation_ref } };
     },
     state: () => ({ state, retained }),
     restore(value: NativeRecord) {

@@ -45,7 +45,10 @@ export function measureMarkedReturn(choice: ProgramChoice, { model }: ProgramWit
     return { ...refs, kind: 'insertion', base: next, inserted, point: [choice.action.data.x!, choice.action.data.y!] };
   }
   if (choice.kind !== 'run_verified_program' || !same(display(first), word)) return;
-  const base = roundBase ?? next;
+  // Joint programs record the stop in a forecast, not in the simple
+  // trajectory field. Require a unique turn and decode the whole board.
+  const turn = !roundBase && !next && choice.respondents?.length === 1 ? choice.respondents[0] : undefined;
+  const base = roundBase ?? next ?? turn?.base;
   if (!point(base) || !ends.some(b => same(b.base, base) && same(b.word, word))) return;
   const neighbors = initial.filter(b => choice.affected.some(box => same(box, wordBounds(b, model))));
   if (!neighbors.length || neighbors.length !== choice.affected.length) return;
@@ -62,6 +65,17 @@ export function measureMarkedReturn(choice: ProgramChoice, { model }: ProgramWit
   };
   const lastNeighbor = neighbors.length === 1 && !others.length ? neighbors[0]! : undefined;
   if (lastNeighbor && !clear(finish, lastNeighbor)) return;
+  if (turn) {
+    if (others.length !== turn.targets.length || ends.length !== others.length + 1
+      || initial.length !== neighbors.length + 1
+      || !initial.some(b => same(wordBounds(b, model), choice.actor) && same(b.word, word))
+      || new Set(ends.map(b => b.base.join())).size !== ends.length
+      || !others.every(b => turn.targets.some(t => same(b.base, t.base) && same(b.word, t.word)))
+      || (!others.length && (!completed || !lastNeighbor))) return;
+    const positions = turn.targets.map(t => others.find(b => same(b.base, t.base))!)
+      .map(b => ({ base: b.base, layers: b.word.length }));
+    return { ...refs, kind: 'joint', base, positions, initial: total(neighbors), remaining: total(others) };
+  }
   let reduction = {};
   if (completed && lastNeighbor?.word.length === 2) {
     // Require a resolved single layer before citing a disappearance. A
@@ -131,6 +145,21 @@ export function observedMarkedReturn(choice: CapturedChoiceRationale, receipt: D
       action('change', { subject: noun('sequence', { modifier: 'displayed' }), tense: 'past',
       origin: layers(f.layersBefore), destination: { preposition: 'to', term: layers(r.word.length) } }),
       action('stay', { subject: actor, tense: 'past', location: at(r.base) }));
+  }
+  if (r.kind === 'joint' && f.kind === 'run_verified_program' && f.edit === false && f.respondentForecasts === 1
+    && same(f.next, r.base) && same(f.positions, r.positions) && Array.isArray(r.positions)
+    && r.positions.every(p => p && point(p.base) && natural(p.layers) && p.layers > 0)
+    && new Set([r.base, ...r.positions.map(p => p.base)].map(p => p.join())).size === r.positions.length + 1
+    && natural(r.initial) && r.initial > 0 && natural(r.remaining)
+    && r.positions.reduce((sum, p) => sum + p.layers, 0) === r.remaining && (r.remaining > 0 || won)) {
+    const findings: Clause[] = [action('show', { subject: reference('frame', r.lastFrame), tense: 'past',
+      object: actor, location: at(r.base) })];
+    if (r.initial !== r.remaining) findings.push(action('change', { subject: noun('stack', { modifier: 'other',
+      plural: f.affectedStacks === 1 ? undefined : true }), tense: 'past', origin: layers(r.initial),
+      destination: { preposition: 'to', term: layers(r.remaining) } }));
+    for (const p of r.positions) findings.push(action('remain', { subject: layers(p.layers), tense: 'past', location: at(p.base) }));
+    if (won) findings.push(action('complete', { subject: such('SIC'), object: reference('level', receipt.fromLevel), tense: 'past' }));
+    return sentences(...findings);
   }
   if (f.edit !== false || f.kind !== 'run_verified_program' || !point(r.site) || !natural(r.frame)
     || !r.frame || r.frame > r.lastFrame || !natural(r.remaining) || !natural(r.initial) || !r.initial) return;

@@ -1,13 +1,13 @@
 {
   "schema": "sic.clarity-lot-request.v1",
   "lot": 3,
-  "series": "series-23",
+  "series": "series-24",
   "games": [
     "SS01",
     "SS05"
   ],
   "witnessGames": [],
-  "priorVerifiedSha": "78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95",
+  "priorVerifiedSha": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
   "priorityActions": {
     "SS01": [
       1,
@@ -291,6 +291,14 @@
       305,
       314,
       318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
       327,
       328,
       329,
@@ -330,6 +338,6 @@
       393
     ]
   },
-  "phase": "strict",
-  "reviewRevision": 2
+  "phase": "review",
+  "reviewRevision": 1
 }

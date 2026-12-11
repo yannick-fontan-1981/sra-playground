@@ -13,15 +13,15 @@ import { resolutionSentence, resultClauses } from '../src/sic/resolution-languag
 const requestPath = 'docs/diagnostics/sic-clarity-lot-3/replay-request.json';
 const request = JSON.parse(readFileSync(requestPath, 'utf8'));
 const panel = process.argv[3] === '--panel';
-const quiet = panel || ['series-17', 'series-18', 'series-19', 'series-20', 'series-21', 'series-22', 'series-23'].includes(request.series);
+const quiet = panel || ['series-17', 'series-18', 'series-19', 'series-20', 'series-21', 'series-22', 'series-23', 'series-24'].includes(request.series);
 const allowed = ['PRTL', 'KA59', 'LF52', 'AMZE', 'CAVA', 'CLRS', 'DAME', 'ELAS', 'LIFE', 'LKEY', 'LP85', 'POLA', 'SIGN', 'SMLP', 'SS01', 'SS05', 'STCK', 'SU15', 'SYME', 'TN36', 'WEAV'];
 if (panel) {
-  const {groups, phase} = JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/series-23-panel.json'));
+  const {groups, phase} = JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/series-24-panel.json'));
   assert.deepEqual(groups.flat().sort(), allowed.filter(c=>!['SS01','SS05'].includes(c)).sort());
   assert.ok(['baseline','review','strict'].includes(phase));
   if (phase==='baseline') assert.equal(execFileSync('git',['rev-parse','HEAD:src'],{encoding:'utf8'}).trim(),
-    '06ddd7cb7ad91b58dd5aa50b7d36f128be395910', 'series 22 producers and catalogues');
-  Object.assign(request,{series:'panel-23-'+phase, games:groups[Number(process.argv[4])], witnessGames:[], priorityActions:{}});
+    'ea50f34c6d13948276ab804be82596cecf1f531e', 'series 23 producers and catalogues');
+  Object.assign(request,{series:'panel-24-'+phase, games:groups[Number(process.argv[4])], witnessGames:[], priorityActions:{}});
 }
 assert.ok(Array.isArray(request.games) && request.games.length && request.games.length <= 3);
 assert.equal(new Set(request.games).size, request.games.length);
@@ -129,7 +129,7 @@ for (const code of scheduled) {
     }
     assert.equal(reading.length, native.actions, code + ': full chronological reading export');
     if (panel) {
-      const {inspect}=await import('../docs/diagnostics/sic-clarity-lot-3/panel-23.mjs');
+      const {inspect}=await import('../docs/diagnostics/sic-clarity-lot-3/panel-24.mjs');
       inspect(destination,code,native,reading);
     }
   } catch (error) { errors.push(String(error)); console.error(error.stack?.slice(0,900)); }

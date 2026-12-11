@@ -8,7 +8,7 @@ import type { LayoutStep } from './reachable-preview-configurations.ts';
 import { localExchange } from './observed-board-changes.ts';
 import { cellMatches } from './calibrate-spatial-controls.ts';
 import { same, type XY } from './access-terrain.ts';
-import { action, noun, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, noun, pair, sentences, site, type Clause } from './reasoning-english.ts';
 import { commandTerm } from './choice-input-rationale.ts';
 
 const point = (p: unknown): p is XY => Array.isArray(p) && p.length === 2
@@ -45,6 +45,20 @@ export function observedAccessTest(q: CapturedChoiceRationale, r: DirectionalRet
     if (!terminal || terminal.op !== 'ACTION' + r.command || terminal.before !== q.capturedAt.observationRef
       || !point(terminal.to) || !point(terminal.pitch) || !terminal.pitch.every(Boolean) || r.frameCount !== 1
       || check.reason !== 'measure_prepared_return' || check.experimentVerdict) return;
+    // One unchanged return only constrains what was visible. It cannot
+    // establish contact, a collision or the permanent effect of this input.
+    const response = r.publicResponse, op = commandTerm(terminal.op);
+    if (op && response?.commandsUnchanged && !response.available.length && !response.unavailable.length
+      && !response.transient && !r.translation && r.changes?.totalPixels === 0
+      && r.fromLevel === r.toLevel && q.evidence.includes(terminal.before)
+      && terminal.to[0] < 2 * before[0]!.length && terminal.to[1] < 2 * before.length
+      && before.length === after.length && before.every((row, y) =>
+        row.length === after[y]?.length && row.every((v, x) => v === after[y]![x])))
+      return sentences(action('stay', { subject: pair(noun('board'), noun('command', { modifier: 'available', plural: true })),
+        state: 'unchanged', tense: 'past', destination: { preposition: 'after', term: op } }),
+      action('advance', { subject: noun('level'), negative: true, tense: 'past' }),
+      action('confirm', { subject: noun('frame', { modifier: 'returned' }), negative: true,
+        object: noun('contact', { modifier: 'projected', location: pixel(terminal.to) }) }));
     const swap = localExchange(before, after);
     if (!swap) return;
     let covered = false;

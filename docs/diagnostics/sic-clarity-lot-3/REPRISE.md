@@ -3,6 +3,8 @@
 
 Départ `45e36e7fcc40d9e3b5325ddc00a6dd606791727a`. GitHub confirme que `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` est déjà inclus. [Référence S23](series-24-baseline.json) reconstruite depuis les neuf archives de lecture vérifiées avant rejeu, dont 16527702807. Conserver 2 873 admissions, 141 niveaux, 3 909 gestes et 2 546 reprises. Les nouvelles formulations restent à examiner séparément pour chaque champ.
 
+Revue S24 en cours. Comparer la sélection initiale, les sauts, les relais, les retours immobiles, les plaques et les piles. Les contrôles Chromium incluent toute la séquence SS05 A318–329. Les 204 variantes du registre historique sont intactes. Attendre les lectures natives avant les votes.
+
 ## Série 23 · Terminée · 21 jeux
 
 Branche `codex/sic-clarity-lot-3`. Départ vérifié `d90c0070fbdb11ccd77b2f83d10480498b1c036e`. Revue sur `8a1cedbf75051711e6f27bd160c42fbc9303e9ec` avec les runs 48787528624 et 48787528593. Source de production qualifiée `045d0fcb40ab6174304b82b8a14b5593e4eb9d51`. Après la campagne, récupération de `origin/main` à `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`, déjà ancêtre de la branche. Aucune nouvelle intégration commune. Les autres lots ont leurs propres têtes. Aucun envoi vers main ni publication du site.

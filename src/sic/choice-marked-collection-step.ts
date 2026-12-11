@@ -153,14 +153,26 @@ export function markedProgramChoice(p: ProgramChoice, base: ChoiceRationale) {
   // refilling an empty display. Neither edit establishes a stationary stack.
   if ((remove && !p.word.length && !p.next && p.sceneMembers[0]?.join() === region.join())
     || (insert && !p.sceneMembers.length && p.word.length === 1 && !p.actor && !p.contactTrial)) {
-    return choiceRationale(base.criterion, base.clause, withSite, evidence, { goal: base.goal, expected: display });
+    const checks = [display, remove
+      ? check(action('disappear', { subject: noun('layer', { modifier: 'last', location: pixel(point) }) }))
+      : check(action('show', { subject: visible, object: noun('instruction', { article: 'a', ink: p.word[0] }) }))];
+    if (insert && p.next?.length === 2 && p.next.every(natural) && p.scheduled?.[0]?.base.join() === p.next.join()) {
+      checks.push(check(action('appear', { subject: actor, location: pixel(p.next) })));
+    }
+    return choiceRationale(base.criterion, base.clause, withSite, evidence, { goal: base.goal, expected: sentences(...checks) });
   }
   if ((!insert && !remove) || !p.next || p.next.length !== 2 || !p.next.every(natural) || !p.actor) return base;
   const expected = sentences(display, check(action('stay', { subject: actor, location: pixel(p.next) })));
   if (p.contactTrial) {
     if (!insert || !p.contactTrial.destination || (p.contactTrial.pending && !unknown)
       || !p.next.every((value, i) => value >= p.actor![i]! && value <= p.actor![i + 2]!)) return base;
-    return choiceRationale(base.criterion, base.clause, withSite, evidence, { goal: base.goal, expected });
+    // Only the suffix is known on the first use of a new control.
+    const first = p.sceneMembers[0];
+    const detail = unknown && first && first.every(natural)
+      ? check(action('stay', { subject: noun('layer', { ink: p.word[1], location: pixel(center(first)) }), state: 'visible' }))
+      : !unknown ? check(action('be', { subject: noun('instruction', { modifier: 'first' }), object: color(p.word[0]!) })) : undefined;
+    return choiceRationale(base.criterion, base.clause, { ...withSite, first }, evidence,
+      { goal: base.goal, expected: detail ? sentences(expected, detail) : expected });
   }
   const vector = facts.measuredMove;
   const contact = facts.interaction === true && vector === undefined;

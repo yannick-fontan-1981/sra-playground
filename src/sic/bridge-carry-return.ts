@@ -98,6 +98,17 @@ export function observedBridge(choice: CapturedChoiceRationale, receipt: Directi
   // verified group only when it covers the entire initial occupation.
   // Keep new occupations, openings and any individual release explicit.
   const initial = Object.keys(marks).filter(k => occupants(start).includes(k));
+  if (!probe && (bridge.controls?.length || 0) > 0) {
+    const filled = Object.keys(marks).filter(k => !initial.includes(k) && end.bodies.includes(k));
+    const freed = initial.filter(k => start.bodies.includes(k) && !occupants(end).includes(k));
+    if (filled.length) result.push(action('be', { subject: group('mark', filled), state: 'occupied' }));
+    if (freed.length) result.push(action('be', { subject: group('mark', freed), state: 'empty' }));
+    const selected = bridge.controls!;
+    if (selected.length > 1 && !bridge.linked && new Set(selected).size === selected.length
+      && selected.every(k => marks[k] && !occupants(start).includes(k) && !occupants(end).includes(k)))
+      result.push(action('remain', { subject: count('mark', selected.length, selected.length, 'selected'),
+        state: 'empty', tense: 'past' }));
+  }
   if (held.length > 1 && new Set(held).size === held.length && same(initial, held))
     result.push(action('remain', { subject: count('mark',held.length,held.length,'held'), state:'occupied', tense:'past' }));
   else if (held.length) result.push(stayed(held));

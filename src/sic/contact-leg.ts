@@ -96,9 +96,32 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
   const { landing, remote } = c.relay.plan.design;
   if (remote !== c.project.site || !valid(landing) || !valid(remote) || !next) return;
   const parked = noun('piece', { location: at(landing) });
+  const { first, second } = c.relay.plan.design;
+  const fire = c.relay.transfer === c.transform && commandTerm(c.relay.transfer);
   if (s.select && from === landing && s.peerFrom === to && s.peerTo === from && next.from === to && next.peerFrom === landing) {
     const push = c.project.steps.slice(index + 1).find(v => v.role);
     if (!push || !valid(push.placed)) return;
+    // The parked piece, not the one selected now, is to be transferred.
+    // Check that the same object is pushed to the second setting before
+    // predicting the destination of the parked piece.
+    const steps = c.relay.plan.steps.slice(index + 1);
+    const trigger = steps.findIndex(v => v.op === c.transform);
+    const setup = steps.slice(0, trigger), pushes = setup.filter(v => v.role);
+    const end = steps[trigger];
+    if (fire && end && end.peerFrom === landing && end.peerTo === remote && end.from === end.to
+      && valid(second) && first === push.to && push.role === c.relay.pivotRole
+      && pushes[0]?.to === first && pushes.at(-1)?.placed === second
+      && pushes.every((v, i) => v.role === push.role && !v.passenger && !v.boundary
+        && v.to === (i ? pushes[i - 1]!.placed : first))
+      && setup.every((v, i) => v.peerFrom === landing && v.peerTo === landing && !v.select
+        && v.from === (i ? setup[i - 1]!.to : to)) && end.from === setup.at(-1)?.to)
+      return { proof, expected, why: sentences(
+        action('keep', { object: parked, manner: 'in place', purpose: action('transfer', {
+          subject: fire, tense: 'can', object: such('it'), destination: { preposition: 'to', term: at(remote) } }) }),
+        action('select', { object: noun('piece', { location: at(to) }), purpose: action('prepare', {
+          object: noun('push', { modifier: 'first' }), origin: at(push.from) }) }),
+        action('move', { subject: noun('push', { modifier: 'first' }), object: noun('object'),
+          origin: at(push.to), destination: { preposition: 'to', term: at(push.placed) }, tense: 'should' })) };
     return { proof, expected, why: sentences(
       action('keep', { object: parked, manner: 'in place',
         destination: { preposition: 'for', term: noun('transfer') } }),
@@ -114,6 +137,16 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
   const transfer = c.relay.plan.steps[index + 2];
   if (!again && (next.role || transfer?.op !== c.relay.transfer || transfer.from !== next.to
     || transfer.peerFrom !== landing || transfer.peerTo !== remote)) return;
+  if (!again && fire && transfer && transfer.from === transfer.to && s.role === c.relay.pivotRole
+    && dest === second && !next.select && !next.passenger && next.to !== to && /^ACTION[1-4]$/.test(next.op)) {
+    return { proof: { ...proof, fixed: contactCellBox(c, landing), destination: contactCellBox(c, dest) },
+      expected, why: sentences(
+        action('push', { object: noun('object'), origin: at(to), destination: { preposition: 'to', term: at(dest) }, instrument: cmd }),
+        action('use', { object: noun('cell', { modifier: 'vacated' }),
+          purpose: action('reach', { object: at(next.to) }) }),
+        action('transfer', { subject: fire, tense: 'may', object: parked,
+          destination: { preposition: 'to', term: at(remote) } })) };
+  }
   const purpose = again ? action('prepare', { object: noun('push', { modifier: 'next' }),
     destination: { preposition: 'to', term: at(next.placed!) } })
     : action('reach', { object: at(next.to),

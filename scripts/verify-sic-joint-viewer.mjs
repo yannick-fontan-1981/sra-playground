@@ -44,7 +44,7 @@ try {
   assert.equal(cases.length,ids.size);
   if(panel) {
     assert.equal(result.git,sourceSha);
-    const targets=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/panel-targets-23.json'));
+    const targets=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/panel-targets-24.json'));
     assert.ok(requestedGames.length);
     assert.deepEqual([...ids],requestedGames.flatMap(game=>targets[game].map(n=>game+'-'+n)));
   }
