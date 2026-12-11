@@ -24,3 +24,9 @@ Pour une ouverture unique à une commande, le Check relie directement le centre 
 - A91, A95 et A110 montrent déjà un désaccord de couleur au départ. A99 et A103 présentent d’abord un accord puis un écart à l’arrêt prévu. Dans les cinq cas le moteur a clos la route. L’orientation observée d’un obstacle ne répare pas un désaccord de position.
 - À A126 seule la deuxième pièce passe de (39, 23) à (39, 15). L’autre reste en (47, 39). À A127 le centre d’arrivée avait déjà la couleur attendue et reste stable pendant l’animation. Le franchissement demeure inconnu même si le contrôle natif global réussit.
 - À A147 les deux carrés correspondent à la projection. À A153 seul le passage de la pièce bleue est étayé. La deuxième traversée reste ouverte. Le sens de l’obstacle doit être lu sur le retour de chaque geste, même si son centre est identique aux deux instants.
+
+## Décisions après rejeu
+
+Sept Why gagnent un repère concret avant le geste. Les essais qui ne localisent pas encore la pièce restent réservés, ainsi que le classement maladroit d’une seule entrée. Vingt Check localisent le contrôle, l’ouverture ou l’arrêt minuté. Trois Observed sont proposés à A62–64, où les centres situent le décalage et le contrôle reste incertain. Aux actions 2 et 3, le candidat montre les extrémités mais ne reprend pas le mouvement pendant l’animation. Conserver l’hérité tant que le lecteur perd cette preuve. L’ouverture de A4 est localisée dans le Check. Le résultat conserve l’hérité.
+
+GARE A52 et A53. Les deux charges ont maintenant des provenances distinctes. A52 s’allonge de 30 caractères et A53 n’en économise qu’un. L’identité justifie cette place supplémentaire. A33 reste à alléger. Les sept changements ne diminuent pas les 23 Why de plus de 500 caractères.
