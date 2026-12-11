@@ -76,21 +76,29 @@ export function approachPush(t: MechanismTrial, index: number) {
     || !same(read.c, p.placed) || !same(read.to, p.arrival) || !same(push.c, step.c) || same(push.c, push.placed)
     || rest.slice(0, rest.indexOf(read)).some((v, i) => !same(v.to, rest[i + 1]!.p) || same(v.to, v.p)
       || !same(v.placed, rest[i + 1]!.c) || (v.stage === 'move' ? !same(v.placed, v.c) : v.stage !== 'write'))) return;
-  const why: Clause[] = [
-    action('use', { object: command, purpose: action('approach', {
-      object: noun('contact', { modifier: 'next', location: center(push.p) }) }) }),
-    action('remain', { subject: count('move', turns), destination: { preposition: 'before', term: noun('push') } }),
-    action('move', { subject: noun('push', { article: 'this' }), object: noun('piece', { modifier: 'movable' }), origin: center(push.c),
-      destination: { preposition: 'to', term: center(push.placed) }, tense: 'may' }),
-    ...(!same(push.placed, p.placed) ? [action('require', { subject: noun('plan'),
-      object: noun('piece', { modifier: 'movable', location: center(p.placed) }),
-      destination: { preposition: 'before', term: commandTerm(cause.op)! } })] : []),
-    action('reach', { subject: noun('route', { modifier: 'projected',
-      ...(same(push.placed, p.placed) ? { with: noun('piece', { location: center(p.placed) }) } : {}) }),
-      object: center(p.arrival), destination: { preposition: 'outside', term: noun('region', { modifier: 'current' }) }, tense: 'may' }),
-  ];
-  if (tied.length > 1) why.push(action('resolve', { subject: noun('order', { modifier: 'search' }),
-    object: noun('tie'), destination: { preposition: 'among', term: count('route', tied.length) } }));
+  // Give the projection and tie break when choosing the route. On a
+  // multi-push approach, explain the next displacement instead of repeating
+  // the entire search at every step. Keep both placements in the proof.
+  const single = same(push.placed, p.placed);
+  const opening = !index || p.steps[index - 1]?.stage !== 'move';
+  const why: Clause[] = [action('use', { object: command, purpose: action(!single && turns === 1 ? 'reach' : 'approach', {
+    object: !single && turns === 1 ? center(push.p) : noun('contact', { modifier: 'next', location: center(push.p) }) }) })];
+  if (single || turns > 1) why.push(action('remain', { subject: count('move', turns),
+    destination: { preposition: 'before', term: noun('push') } }));
+  if (single || !opening || turns === 1) why.push(action('move', { subject: noun('push', single ? { article: 'this' } : { modifier: 'next' }),
+    object: noun('piece', { modifier: 'movable' }), ...(single || turns > 1 ? { origin: center(push.c) } : {}),
+    destination: { preposition: 'to', term: center(push.placed) }, tense: 'may' }));
+  if (!single && turns === 1) why.push(action('require', { subject: noun('plan'),
+    object: noun('piece', { location: center(p.placed) }), destination: { preposition: 'before', term: commandTerm(cause.op)! } }));
+  if (single || opening) {
+    why.push(single ? action('reach', { subject: noun('route', { modifier: 'projected',
+      with: noun('piece', { location: center(p.placed) }) }), object: center(p.arrival),
+      destination: { preposition: 'outside', term: noun('region', { modifier: 'current' }) }, tense: 'may' })
+      : action('open', { subject: noun('placement', { modifier: 'final', location: center(p.placed) }),
+        object: noun('access', { article: undefined }), destination: { preposition: 'to', term: center(p.arrival) }, tense: 'may' }));
+    if (tied.length > 1) why.push(action('resolve', { subject: noun('order', { modifier: 'search' }),
+      object: noun('tie'), destination: { preposition: 'among', term: count('route', tied.length) } }));
+  }
   // A final approach is tested against the cell, not exact equality with
   // its center. A turn may shift the measured center of the moving piece.
   const destination = center(step.to);

@@ -11,7 +11,24 @@ import { choiceRationale } from './choice-rationale.ts';
 export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
   details: Parameters<typeof fieldCarryChoice>[2], exit: string | undefined, pitch: number, gates: readonly Passage[] = []) {
   const base = basicCarryChoice(plan, index, details, exit, pitch, gates);
-  return carryPath(plan, index, base, pitch, exit) ?? base;
+  const choice = carryPath(plan, index, base, pitch, exit) ?? base;
+  const prior = plan.steps[index - 1];
+  if (!prior || !choice.expected || !choice.facts.grid) return choice;
+  // Prior projections become facts only after a successful native check
+  // and a fresh guard at selection time. Retain the kind of change here.
+  const start = plan.steps[index - 2]?.after ?? plan.start;
+  const end = prior.after;
+  const shifted = (a: string[], b: string[]) => a.length === b.length && a.some(k => !b.includes(k));
+  const held = Object.keys(plan.marks).filter(k => start.bodies.includes(k) && end.bodies.includes(k));
+  const mirror = plan.memory.mirror;
+  const reflected = mirror && prior.action.action_ref === mirror.action && plan.evidence.includes(mirror.ref);
+  const previousCarry = reflected && start.actor !== end.actor ? 'paired_landing'
+    : 'supports' in start && 'supports' in end && shifted(start.supports, end.supports) ? 'support'
+    : shifted(start.bodies, end.bodies) ? 'positions'
+    : 'hazards' in start && 'hazards' in end && shifted(start.hazards, end.hazards) ? 'positions'
+    : held.length ? 'held'
+    : prior.action.action_ref === plan.steps[index]!.action.action_ref ? 'repeat' : 'landing';
+  return { ...choice, facts: { ...choice.facts, previousCarry, previousHolds: held.length } };
 }
 
 function basicCarryChoice(plan: FieldCarryPlan, index: number,
@@ -227,7 +244,18 @@ function basicCarryChoice(plan: FieldCarryPlan, index: number,
       || now !== (search.commands === index + 1) || now && ![a, b].every(p => after.bodies.includes(p))) return fallback;
     const sites = pair(at(a), at(b));
     const why: Clause[] = [];
-    if (composition.searches?.some(s => s.kind === 'exit' && !s.found)) why.push(
+    // Approaching a contact site can increase the separation between the
+    // two pieces. Distinguish that alignment from closing the gap.
+    const shift = moved.length === 1 ? moved[0] : undefined;
+    const partner = before.bodies.find(k => shift && k !== shift.from && after.bodies.includes(k));
+    const gap = (k: string, other: string) => point(k).reduce((n,v,i) => n + Math.abs(v-point(other)[i]!), 0);
+    const near = (k: string) => Math.min(gap(k,a), gap(k,b));
+    const closer = shift && partner && gap(shift.to, partner) < gap(shift.from, partner);
+    const approach = !now && shift && partner && before.bodies.length === 2
+      && memory.witness && evidence.includes(memory.witness)
+      && point(shift.from).every((v,i) => Math.abs(v - point(before.actor)[i]!) <= radius * pitch)
+      && (closer || near(shift.to) < near(shift.from)) && gap(shift.to, partner) > pitch;
+    if ((!index || !approach) && composition.searches?.some(s => s.kind === 'exit' && !s.found)) why.push(
       action('find', { subject: such('SIC'), tense: 'past', object: noun('route', { article: 'no' }),
         destination: { preposition: 'to', term: noun('exit') } }));
     const goal = action('test', { object: noun('effect', { of: noun('contact') }) });
@@ -235,6 +263,13 @@ function basicCarryChoice(plan: FieldCarryPlan, index: number,
       why.push(action('bring', { subject: command, object: count('piece', 2), tense: 'may',
         destination: { preposition: 'into', term: noun('contact', { article: undefined }) }, location: sites }),
       action('remain', { subject: noun('effect', { of: noun('contact', { article: 'this' }) }), state: 'unknown' }));
+    } else if (approach && shift) {
+      why.push(action('carry', { subject: command, tense: 'should', object: pieces([shift.from]),
+        destination: { preposition: 'toward', term: closer ? noun('piece', { modifier: 'other' })
+          : noun('site', { modifier: 'planned', plural: true }) } }),
+      action('prepare', { subject: noun('move', { article: 'this' }), object: noun('contact', { article: undefined,
+        location: sites }) }),
+      action('remain', { subject: noun('effect', { of: noun('contact') }), state: 'unknown' }));
     } else {
       why.push(action('use', { object: command, purpose: action('reach', { object: at(after.actor) }) }),
         action('bring', { subject: noun('plan'), object: count('piece', 2), tense: 'can',

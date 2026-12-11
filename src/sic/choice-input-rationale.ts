@@ -120,8 +120,44 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
         action('rank', { subject: noun('testOrder'), object: probe, state: 'first' }), 'comma');
     }
   }
+  // A fresh, direct key test may reveal a moving shape or a change in
+  // appearance. Do not infer control from the key label, or describe an
+  // earlier change unless the current observation is its destination.
+  const nextKey = choice.nearestAlternatives?.[0];
+  const priorKey = change && commandTerm(change.action);
+  const frame = change && /:frame:([0-9a-f]+)$/.exec(change.evidence)?.[1];
+  const changed = priorKey && change && frame && evidence[0] === change.evidence
+    && change.destination?.startsWith(frame + ':') && /^ACTION[1-4]$/.test(change.action);
+  const directions = new Set([choice.probe, ...(choice.nearestAlternatives ?? []).map(v => v.action)]);
+  const firstDirections = !change && ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'].every(key => directions.has(key));
+  const visible = noun('shape', { article: 'a', modifier: 'visible' });
+  const freshKey = depth === 0 && evidence.length && target?.command?.action_ref === choice.probe
+    && !target?.shape && /^ACTION[1-5]$/.test(choice.probe) && alternate && choice.probe !== choice.alternative
+    && nextKey && nextKey.action === choice.alternative && nextKey.deferred === false && choice.witnessedReturns === 0
+    && nextKey.returns === choice.alternativeReturns && (changed || firstDirections)
+    && (criterion === 'input.encounter_order.input_order' && !nextKey.returns
+      || criterion === 'input.fewer_returns' && nextKey.returns > 0 && choice.evidence?.length === nextKey.returns);
+  if (freshKey && alternate) {
+    const question = choice.probe === 'ACTION5'
+      ? action('respond', { subject: noun('board') })
+      : action('move', { subject: visible });
+    const test = action('use', { object: probe, purpose: check(question) });
+    location = changed && priorKey ? sentences(action('change', { subject: noun('arrangement'), tense: 'past',
+      destination: { preposition: 'after', term: priorKey } }), test) : test;
+    const comparison = noun('comparison', { article: 'this' });
+    rank = choice.criterion === 'fewer_returns'
+      ? relate('while', action('have', { subject: probe, object: noun('test', { article: 'no', modifier: 'recorded' }),
+          destination: { preposition: 'in', term: comparison } }),
+        action('have', { subject: alternate, object: count('test', choice.alternativeReturns, undefined, 'recorded') }))
+      : relate('so', action('have', { subject: pair(probe, alternate), object: noun('test', { article: 'no', modifier: 'recorded' }),
+          destination: { preposition: 'in', term: comparison } }),
+        action('rank', { subject: noun('testOrder'), object: probe, state: 'first' }), 'comma');
+    remaining = undefined;
+  }
   const expected = depth === 0 ? sentences(
-    target?.shape && probe.kind === 'input' && probe.point
+    freshKey ? check(relate('or', action('move', { subject: visible }),
+      action('change', { subject: noun('appearance', { article: 'its' }), destination: { preposition: 'after', term: probe } })))
+      : target?.shape && probe.kind === 'input' && probe.point
       ? check(relate('or', action('change', { subject: shape(target, probe) }),
         action('change', { subject: noun('region', { article: 'a', modifier: 'different' }) })))
       : check(action('change', { subject: probe, object: noun('board') })),

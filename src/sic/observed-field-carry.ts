@@ -907,7 +907,7 @@ export function checkFieldCarryReturn(plan: FieldCarryPlan, index: number, befor
   return samePose(visible, { ...expected, bodies: expected.bodies.filter(cell => !pair.includes(cell)) });
 }
 
-export function observeFieldCarryCompletion(plan: FieldCarryPlan, index: number, before: NativeRows, frames: readonly NativeRows[]) {
+export function observeFieldCarryCompletion(plan: Pick<FieldCarryPlan, 'memory' | 'marks' | 'steps'>, index: number, before: NativeRows, frames: readonly NativeRows[]) {
   const scene = picture(before, plan.memory, plan.marks);
   const expected = plan.steps[index]?.after.actor;
   if (!scene || scene.actor === scene.exit || expected !== scene.exit) return undefined;

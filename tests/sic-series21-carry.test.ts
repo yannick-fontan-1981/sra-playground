@@ -84,8 +84,8 @@ test('Grouping a support and moving pieces keeps every ordered pair and both hel
   p.steps[1]!.after = { actor: '10,7', bodies: ['10,10','13,10','16,13','22,4'], supports: ['10,4'], hazards: [] };
   const { why, check } = read(p, '10,4');
   assert.match(why, /Right should move 2 pieces and the support.*together/);
-  assert.match(check!, /row 4, column 3 moves to row 4, column 4.*row 4, column 4 moves to row 4, column 5/);
-  assert.match(check!, /support at row 2, column 3 moves to row 2, column 4/);
+  assert.match(check!, /row 4, column 3 should reach row 4, column 4.*row 4, column 4 should reach row 4, column 5/);
+  assert.match(check!, /support at row 2, column 3 should reach row 2, column 4/);
   assert.match(check!, /marks at row 5, column 6 and row 2, column 8 should remain occupied/);
   assert.equal(read(p, '13,4').check, undefined);
 });

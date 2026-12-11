@@ -144,21 +144,52 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
       if (held.length) why.push(action('remain', { subject: group('mark',held), state: 'occupied', tense: 'should' }));
     }
   } else if (plan.reflectiveRoute && !localRoute && !bridge && !composition && exit && target === exit) {
-    goal = action('reach', { object: noun('exit', { location: at(exit) }) });
+    const destination = noun('exit', { location: at(exit) });
+    goal = action('reach', { object: destination });
+    // A planned jump is available only within the issued prefix. Do not
+    // infer a future reflection merely from the route family or the exit.
+    const jump = mirror && evidence.includes(mirror.ref)
+      ? plan.steps.findIndex((s, i) => i > index && s.action.action_ref === mirror.action) : -1;
+    const launch = jump > index ? plan.steps[jump - 1]!.after : undefined;
+    const jumpEnd = jump > index ? plan.steps[jump]!.after : undefined;
+    const paired = launch && jumpEnd && launch.actor !== jumpEnd.actor && aligned(launch.actor) && aligned(jumpEnd.actor);
     if (reflected && before.actor !== after.actor) {
-      why.push(action('use', { object: op,
-        purpose: action('reach', { object: noun('landing', { modifier: 'paired', location: at(after.actor) }) }) }));
+      why.push(action('use', { object: op, purpose: action('reach', {
+        object: noun('landing', { modifier: 'paired', location: at(after.actor) }) }) }));
       if (!shift && before.bodies.length && !singleHolder)
         checks.push(check(action('stay', { subject: group('piece',before.bodies), manner: 'in place' })));
-    } else if (before.actor !== after.actor) why.push(move);
-    if (shift) why.push(action(reflected ? 'move' : 'carry', { subject: op, object: group('piece',[shift.from]), tense: 'may',
-      destination: { preposition: placement ? 'onto' : 'to', term: placement ? group('mark',[shift.to]) : at(shift.to) } }));
-    if (placement) checks.push(check(action('open', { subject: noun('passage', { article: 'a' }) })));
+    } else if (!reflected && !shift) {
+      why.push(action('move', { subject: op, object: noun('outline'), tense: 'would',
+        destination: { preposition: 'to', term: last ? destination : at(after.actor) } }));
+    }
+    if (shift) {
+      const translate = action(reflected ? 'move' : 'carry', { subject: op, object: group('piece',[shift.from]), tense: 'may',
+        destination: { preposition: placement ? 'onto' : 'to', term: placement ? group('mark',[shift.to]) : at(shift.to) } });
+      if (reflected && before.actor === after.actor)
+        why.push(relate('while', translate, action('stay', { subject: noun('outline'), manner: 'in place' })));
+      else why.push(translate);
+    }
+    if (placement) {
+      why.push(action('test', { object: noun('access', { article: undefined }),
+        destination: { preposition: 'through', term: noun('passage') } }));
+      checks.push(check(action('open', { subject: noun('passage', { article: 'a' }) })));
+    } else if (paired && launch && jumpEnd && !reflected) {
+      why.push(action('prepare', { subject: noun('move', { article: 'this' }),
+        object: noun('reflection', { article: 'a' }), origin: at(launch.actor),
+        destination: { preposition: 'to', term: at(jumpEnd.actor) } }));
+    } else if (!reflected && jumpEnd && launch && launch.actor === jumpEnd.actor
+      && launch.bodies.length === 1 && jumpEnd.bodies.length === 1 && launch.bodies[0] !== jumpEnd.bodies[0]
+      && aligned(launch.bodies[0]!) && aligned(jumpEnd.bodies[0]!)) {
+      why.push(action('move', { subject: noun('reflection', { modifier: 'planned' }), tense: 'may',
+        object: noun('piece'), origin: at(launch.bodies[0]!), destination: { preposition: 'to', term: at(jumpEnd.bodies[0]!) } }));
+    } else if (!last) {
+      why.push(action('lead', { subject: noun('route', { modifier: 'planned' }),
+        destination: { preposition: 'to', term: destination } }));
+    }
     if (held.length) why.push(action('remain', { subject: group('mark',held), state: 'occupied', tense: 'should' }));
-    else if (reflected && before.actor !== after.actor) why.push(action('match', { subject: noun('landing', { article: 'this' }),
-      object: noun('reflection', { modifier: 'measured' }) }));
-    else if (!shift && !last) why.push(action('lead', { subject: noun('route', { modifier: 'planned' }),
-      destination: { preposition: 'to', term: noun('exit', { location: at(exit) }) } }));
+    return choiceRationale(base.criterion, sentences(...why), { ...facts, reflectiveRoute: true,
+      ...(jump > index && !reflected && launch && jumpEnd ? { nextReflection: { jump, launch, jumpEnd } } : {}) },
+      evidence, { goal, expected: base.expected ?? sentences(...checks) });
   } else if (bridge && !bridge.linked && base.expected && base.criterion === 'carry.reuse_feasible_carry_route'
     && bridge.commands > index && bridge.commands >= plan.steps.length) {
     goal = action('reach', { object: target === exit ? noun('exit', { location: at(target) }) : at(target) });

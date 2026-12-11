@@ -91,11 +91,36 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
     destination: { preposition: 'to', term: at(to) } }));
   if (!movements.length && before.bodies.length && !probe)
     movements.push(action('stay', { subject: noun('piece', { modifier: 'movable', plural: before.bodies.length > 1 ? true : undefined }), manner: 'in place' }));
-  const compare: Clause[] = [check(movements.length ? relate('while', landing, movements.shift()!) : landing)];
-  if (movements.length) compare.push(check(movements.reduce((a, b) => relate('and', a, b))));
+  // Keep every ordered pair visible, including a destination vacated by
+  // another mover. Split crowded returns into short, independent checks.
+  const crowded = !details.onSupport && shifts.length >= 2 && (held.length >= 2 || probe);
+  const compare: Clause[] = crowded
+    ? [action('verify', { object: noun('outline'), location: at(after.actor) }),
+      ...shifts.map(({ kind, from, to }) => action('reach', { subject: group(kind, [from]),
+        object: at(to), tense: 'should' }))]
+    : [check(movements.length ? relate('while', landing, movements.shift()!) : landing)];
+  if (!crowded && movements.length) compare.push(check(movements.reduce((a, b) => relate('and', a, b))));
   const why: Clause[] = [];
   let goal: Clause;
   let crossing: { slot: number; at: string; offset: number } | undefined;
+  // An access test can succeed with an unoccupied linked mark. When
+  // the current board itself witnesses this arrangement, restart from
+  // the real outline. Do not infer which weight opened the passage.
+  const resolved = !index && !controls.length && !probe && supportShift && !bridge.linked
+    && supportRef === evidence[0] && memory.supportAt && before.supports.includes(memory.supportAt)
+    && memory.supportAt !== supportShift.from ? linked.filter(g => {
+      return !g.closed && g.occupied.length
+        && g.marks.length > g.occupied.length && g.occupied.every(k => held.includes(k))
+        && g.marks.every(k => g.occupied.includes(k) === occupants(before).includes(k));
+    }) : [];
+  const access = resolved.length === 1 ? resolved[0] : undefined;
+  if (access) {
+    const empty = access.marks.filter(k => !access.occupied.includes(k));
+    why.push(relate('although', action('be', { subject: group('passage',[access.at]), state: 'open' }),
+      action('be', { subject: group('mark',empty), state: 'empty' })));
+    why.push(action('begin', { object: noun('route', { modifier: 'new' }), origin: at(before.actor),
+      purpose: action('cross', { object: noun('gap') }) }));
+  }
   if (probe) {
     goal = affected.length ? action('test', { object: noun('access', { article: undefined }),
       destination: { preposition: 'through', term: group('passage', affected) } })
@@ -106,11 +131,11 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
     else if (toTest.includes(after.actor)) why.push(action('move', { subject: command, tense: 'can', object: actor,
       destination: { preposition: 'onto', term: group('mark', [after.actor]) } }));
     else return;
-    if (mover && toTest.includes(after.actor)) why.push(action('reach', { subject: actor,
+    if (mover && toTest.includes(after.actor)) why.push(action('reach', { subject: noun('outline'),
       object: group('mark', [after.actor]), tense: 'may' }));
     const required = controls.filter(k => held.includes(k));
     const use = action('use', { object: noun('placement', { article: 'this' }), purpose: goal });
-    why.push(required.length ? relate('while', use, hold(required)) : use);
+    why.push(required.length ? relate('while', mover && toTest.includes(after.actor) ? goal : use, hold(required)) : use);
     compare.push(check(relate('or', action('open', { subject: affected.length ? group('passage', affected) : noun('passage', { article: 'a' }) }),
       action('appear', { subject: noun('support', { article: 'a', modifier: 'new' }) }))));
   } else if (reflected) {
@@ -159,7 +184,7 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
       why.push(action('remain', { subject: count('move', remaining), purpose: action('reach', { object: group('mark',toTest) }) }));
       why.push(action('appear', { subject: noun('crossing', { article: 'a', modifier: 'new' }), tense: 'may' }));
       compare.push(check(action('remain', { subject: group('mark',toTest), state: 'empty' })));
-    } else why.push(action('remain', { subject: count('command', remaining), purpose: goal }));
+    } else if (!access) why.push(action('remain', { subject: count('command', remaining), purpose: goal }));
   }
   if (passage) why.push(relate('while', action('stay', { subject: group('passage', [passage.at]), state: 'open', tense: 'should' }),
     hold(passage.marks)));
@@ -167,5 +192,7 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
   else if (held.length) compare.push(check(hold(held)));
   const reader = { profile, body, support, mobile, mirror, controls: {}, tried: [] };
   return choiceRationale(criterion, sentences(...why), { ...fallback.facts, grid, reader, direction, supportRef, witness,
-    remaining, held, affected, crossing, passage: passage?.marks, shifts }, evidence, { goal, expected: sentences(...compare) });
+    remaining, held, affected, crossing, passage: passage?.marks, shifts,
+    ...(access ? { access: { at: access.at, marks: access.marks, occupied: access.occupied, ref: supportRef,
+      newSupport: memory.supportAt } } : {}) }, evidence, { goal, expected: sentences(...compare) });
 }

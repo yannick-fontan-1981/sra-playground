@@ -9,7 +9,7 @@ import type { RelayStep } from './relay-transport-plan.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import { commandTerm } from './choice-input-rationale.ts';
-import { action, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, check, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
 
 const actor = noun('piece', { modifier: 'controlled' });
 const cell = (n: unknown): n is number => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0;
@@ -59,6 +59,36 @@ export function contactProgress(c: FrontierContact, index: number, expected?: Cl
   const purpose = push
     ? action('push', { object: noun('object', { location: at(next.to) }), destination: { preposition: 'to', term: at(next.placed!) } })
     : action('test', { object: noun('transfer'), destination: { preposition: 'to', term: at(next.to) } });
+  // A relay walk has a measurable invariant. Check the parked peer,
+  // and the object awaiting its push, independently of the moving piece.
+  if (proof.fixed && cell(s.peerFrom) && project.purpose === 'reach_goal' && c.relay
+    && project.steps.slice(index, j + 1).every((leg: Leg) => leg.peerFrom === s.peerFrom && leg.peerTo === s.peerFrom)
+    && (!push || ![s.from, s.to, s.peerFrom].includes(next.to))) {
+    const stationary = action('stay', { subject: noun('piece', { modifier: 'other' }), location: at(s.peerFrom) });
+    const walk = action('bring', { subject: cmd, object: actor, destination: { preposition: 'to', term: at(s.to) } });
+    expected = check(relate('while', walk, push
+      ? relate('and', stationary, action('stay', { subject: noun('object'), location: at(next.to) })) : stationary));
+  }
+  // A local step can go farther from the mark. Require a connected
+  // post-transfer walk ending at that mark before explaining the detour.
+  const distance = (a: number, b: number) => Math.abs(a % width - b % width)
+    + Math.abs(Math.floor(a / width) - Math.floor(b / width));
+  const transfer = commandTerm(next.op);
+  if (!push && !proof.fixed && !c.relay && project.purpose === 'reach_goal' && cell(project.site)
+    && cell(s.from) && cell(s.to) && transfer && next.op === c.transform && c.scoringObservationRef
+    && distance(s.to, project.site) > distance(s.from, project.site)
+    && distance(s.to, next.from) < distance(s.from, next.from)
+    && distance(next.to, project.site) < distance(s.from, project.site)
+    && project.steps.at(-1)?.to === project.site
+    && project.steps.slice(j + 1).every((leg: Leg, k) => !leg.role && !leg.select && !leg.passenger && !leg.boundary
+      && leg.op !== c.transform && leg.from === project.steps[j + k]?.to && distance(leg.from, leg.to) === 1)) {
+    const mark = noun('mark', { location: at(project.site) });
+    return { proof, expected, why: sentences(
+      action('use', { object: cmd, purpose: action(s.to === next.from ? 'reach' : 'approach', { object: position }) }),
+      action('transfer', { subject: transfer, object: actor, tense: 'may', destination: { preposition: 'to', term: at(next.to) } }),
+      action('lead', { subject: noun('route', { modifier: 'planned' }), origin: at(next.to),
+        destination: { preposition: 'to', term: mark } })) };
+  }
   const why = s.to === next.from
     ? action('use', { object: cmd, purpose: action('reach', { object: position, purpose }) })
     : sentences(action('move', { subject: cmd, object: actor, destination: { preposition: 'to', term: at(s.to) }, tense: 'can' }),
