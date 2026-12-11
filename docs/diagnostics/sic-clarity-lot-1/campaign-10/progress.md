@@ -9,3 +9,7 @@ Le ZIP d’audit C9 a été rapproché de son empreinte. Reconstruction indépen
 ## Première lecture
 
 À GORI A16 et A17, les deux Why sont signés, les deux Check et les deux Observed sont des concordances potentielles. Rechercher le contraste des mesures au premier retour libre qui permette encore de vérifier les réglages et l’essai. À KEYD, séparer réserve nécessaire et prévision, puis état projeté et lecture du slot masqué. Conserver les Why C9.
+
+## Série 1 · GORI et KEYD
+
+199 commandes, 73 ancrages. Les deux essais GORI A7 et A18 permettent de relier la hausse antérieure de trois pixels aux deux pixels mesurés puis réemployés. Préservation des six champs A16–17 et des Observed A14/A16/A17. Les quatre recharges KEYD séparent besoin de la route et prévision. Neuf transferts ou passages portent sur un contenu masqué. Les 16 Why C9 sont exclus des 28 révisions proposées. Les 21 tests de mesure passent localement.
