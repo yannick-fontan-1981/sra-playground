@@ -2,7 +2,9 @@
 
 **Série 1 poussée avec ce point de reprise · 2/23.** Les quatre références correspondent au cadrage. Départ vérifié `0c2634a4804f5fb460378167a07a6fa9df6dd436`. Les quatre commandes ci-dessous passent, dont les six tests. Les deux blobs PRSM de [sources.json](sources.json) et les deux clics du reçu natif ont été vérifiés. Le préfixe de 555 gestes a la même empreinte que celle référencée dans G03. [Fiches](lot-01/fiches.jsonl).
 
-Avant A59, la comparaison des deux sources manque dans le résumé. Avant A124, l'admission des signes comme commandes candidates est inconnue. Deux possibilités physiques établies hors agent, aucune attribution causale. Suite immédiate, reprendre les 19 tests F par ZIPP, WA30 et RECR.
+Avant A59, la comparaison des deux sources manque dans le résumé. Avant A124, l'admission des signes comme commandes candidates est inconnue. Deux possibilités physiques établies hors agent, aucune attribution causale. Point vérifié `faa5c1fa1d2f88913db60f6ce209d9ec4aadcb9f`.
+
+**Série 2 · 21/23.** R11 a été examiné en commençant par ZIPP, WA30 et RECR. Contrôles sur le corpus d’explicabilité F, les sept tables G01 et les 16 reçus natifs à `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Les 19 commandes, témoins et gestes suivants sont rapprochés, avec huit couvertures, neuf immobilités, un déplacement hors marque et un retour illisible. Aucun crédit immédiat. La couverture du point par une boîte diffère de l’égalité des centres dans trois témoins. Il reste à rechercher les citations ultérieures dans l’index complet si accessible, puis à lire CONN D63 et SYME D78 avant le contrôle de sortie.
 
 | Référence Git | Valeur au cadrage |
 | --- | --- |
