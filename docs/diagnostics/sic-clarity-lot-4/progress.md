@@ -1,3 +1,7 @@
+# SIC · lot 4 · campagne 7 en cours
+
+[Suivi et contrôles](pass-7/journal.md). Le dernier état qualifié reste celui de la sixième campagne.
+
 # SIC · lot 4 · sixième campagne terminée
 
 [Bilan](pass-6/README.md) · [21 notes et prochaines actions](pass-6/review.md) · [Choix éditoriaux](pass-6/decisions.json) · [433 exemples](pass-6/examples.md) · [Preuves par série](pass-6/series.md) · [Journal intermédiaire](pass-6/journal.md) · [Admission commune](common-integration.md)
