@@ -21,3 +21,13 @@ Le premier rejeu prend les quinze mêmes groupes depuis le niveau 1. Le lecteur 
 Les empreintes des sept archives natives C8 utilisées pour la relecture initiale correspondent au registre. L’archive de reconstruction retrouve les 283 différences de C8, sans élément manquant, et les 31 positions blanches protégées. Les vérificateurs des séries A à D sont conservés avec le nouveau contrôle des positions, des prévisions et des retours.
 
 La comparaison des champs utilise le rendu C8 effectivement activé. La source native seule contient aussi des candidats qui n’ont pas été admis. Les deux instantanés remplissent des fonctions différentes. Pour LS20 et le dernier groupe, les vérificateurs C8 restent la référence physique. Le contrôle du texte activé passe par les vérificateurs C9 car les versions C8 exigent le maintien de certains champs orange ou d’une ancienne tournure.
+
+## Gel refusé à SS09 A45
+
+Le [premier rejeu](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48809675855) ne qualifie pas la production. Dans l’archive 16536492438, le graphe natif exige des valeurs JSON explicites pour enregistrer le test projeté avec Space. La commande clavier ne porte pas de coordonnées de clic. Le nouveau producteur avait attaché directement un terme de grammaire avec une propriété optionnelle absente. Le typage et les tests de rendu seuls ne détectaient pas cette absence. Le compteur s’arrête à 45 au lieu de 739.
+
+La correction réemploie la sérialisation commune de la décision et vérifie le passage JSON du certificat clavier. Les quatre tests du producteur passent. Le contrôle des reçus 48810665600 est lié au gel écarté. Les quinze groupes sont relancés sans modification des seuils. Les archives refusées restent distinctes.
+
+## Livraison demandée
+
+La consigne de livraison reçue pendant la campagne remplace l’interdiction initiale de fusion et de publication pour le lot 5. Après qualification, intégrer le lot entier sur main et livrer SRA Playground en conservant son accès privé. Les autres branches ne sont pas intégrées individuellement.

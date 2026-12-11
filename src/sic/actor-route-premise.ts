@@ -1,6 +1,6 @@
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { ActorChoiceFacts } from './choice-actor-rationales.ts';
-import type { ChoiceRationale, CapturedChoiceRationale } from './choice-rationale.ts';
+import { choiceRationale, type ChoiceRationale, type CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import { action, check, color, count, input, noun, reference, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 
@@ -16,7 +16,12 @@ const command = (name:string) => input(Number(name.slice(6)));
 /** Freeze the first patterned square of the approach together with every
  * intervening guard. A position test is not proof of a later interaction. */
 export function withRoutePremise(choice:ChoiceRationale|undefined, grid:Grid|undefined, future:readonly Guard[]) {
-  if (!choice || choice.expected || !grid) return choice;
+  if (!choice || choice.invalid || choice.expected || !grid) return choice;
+  // Native state only accepts explicit JSON. The grammar may omit the
+  // pointer position of a keyboard command. Use the same boundary as the
+  // original choice, including its non-finite number checks.
+  const publish=(expected:Clause,premise?:Premise) => choiceRationale(choice.criterion,choice.clause,
+    {...choice.facts,...(premise?{premise}:{})},choice.evidence,{goal:choice.goal,expected});
   const f=choice.facts as unknown as ActorChoiceFacts;
   const walk=choice.criterion==='actors.prepare_transfer_alignment' && f.kind==='approach_a_visible_transfer_alignment';
   const trial=choice.criterion==='actors.test_reachable_object_response' && f.kind==='test_observed_object_interaction';
@@ -28,13 +33,13 @@ export function withRoutePremise(choice:ChoiceRationale|undefined, grid:Grid|und
     const other=noun('piece',{ink:peer.ink,location:point(peer.cell)});
     const dx=f.from[0]-peer.cell[0], dy=f.from[1]-peer.cell[1];
     if (Math.abs(dx)+Math.abs(dy)!==1) return choice;
-    if (f.command==='ACTION5') return {...choice,expected:sentences(
+    if (f.command==='ACTION5') return publish(sentences(
       check(action('move',{subject:command(f.command),object:noun('piece',{ink:f.actor,location:point(f.from)})})),
-      check(action('move',{subject:command(f.command),object:other})))};
+      check(action('move',{subject:command(f.command),object:other}))));
     const exit:Cell=[f.from[0]+dx,f.from[1]+dy];
     if (valid(exit) && f.directions.some(d=>d.action===f.command && d.axis[0]===dx && d.axis[1]===dy && choice.evidence.includes(d.evidence)))
-      return {...choice,expected:sentences(check(action('reach',{subject:piece,object:point(exit)})),
-        check(action('follow',{subject:other,destination:{preposition:'to',term:point(f.from)}})))};
+      return publish(sentences(check(action('reach',{subject:piece,object:point(exit)})),
+        check(action('follow',{subject:other,destination:{preposition:'to',term:point(f.from)}}))));
     return choice;
   }
   if (!valid(f.to) || !future.length || !/^ACTION[1-4]$/.test(f.command) ||
@@ -54,7 +59,7 @@ export function withRoutePremise(choice:ChoiceRationale|undefined, grid:Grid|und
       destination:{preposition:'for',term:trial?command(last.command):reference('step',f.index+index+2)}}))];
   if (walk && f.alignment) tests.push(relate('when', action('verify',{object:noun('preview',{location:point(f.alignment.destination)})}),
       action('reach',{subject:piece,object:point(f.alignment.stance)})));
-  return {...choice,facts:{...choice.facts,premise},expected:sentences(...tests)};
+  return publish(sentences(...tests),premise);
 }
 
 /** Compare only the two frames of this command. No subsequent selection or

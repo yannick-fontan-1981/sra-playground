@@ -58,3 +58,14 @@ test('the center can remain visible when the whole prediction fails',()=>{
   s.boards.after[4]![7]=1;
   assert.equal(s.read(),undefined);
 });
+
+test('a planned keyboard test publishes only explicit JSON to the native graph',()=>{
+  const s=sample();
+  const base={...s.choice,criterion:'actors.test_reachable_object_response',expected:undefined,
+    clause:{kind:'action',verb:'move'},facts:{...s.choice.facts,kind:'test_observed_object_interaction',
+      actors:[{ink:8,cell:[0,0]}],planned:2,contact:{at:[1,1],stance:[1,0]},next:{command:'ACTION5'}}};
+  const choice=withRoutePremise(base,{phase:[0,0],pitch:3,mask:[1,3,4,5,7]},
+    [{at:[1,1],tile:'1,1,1,1,1,1,1,8,1',command:'ACTION5',contact:true}]);
+  assert.match(renderSentence(choice!.expected!),/Space/);
+  assert.deepEqual(choice,JSON.parse(JSON.stringify(choice)));
+});
