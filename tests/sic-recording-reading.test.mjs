@@ -24,7 +24,7 @@ function replay(color=6,x=1,id=4,overlap=false){
 test('projected movement and the separate outlines are checked independently',()=>{
   for(const s of [replay(),replay(7,4,3)]){
     const {reason,result}=recordingReading(s);
-    assert.match(reason,/would take/);assert.match(result,/matching outline/);
+    assert.match(reason,/should move the controlled piece 2 pixels/);assert.match(result,/matching outline/);
     s.publicAfter.frame=s.publicBefore.frame;
     assert.deepEqual(recordingReading(s),{reason});
   }

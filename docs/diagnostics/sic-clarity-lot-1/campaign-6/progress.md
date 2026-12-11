@@ -15,3 +15,9 @@ Les 132 commandes et les plateaux de REGN sont identiques sur les deux captures.
 ## Série 2
 
 Les 51 propositions sur fond orange ont été confrontées aux champs C5. Les deux lectures concurrentes du suivi de silhouettes sont départagées par les masques restés en place. FITE A64 distingue l’arrivée visible dès l’image 5 du marqueur final à l’image 64. Les deux opérations voisines du reset de SS04 restent séparées. La comparaison de GORI A13 reste inchangée.
+
+## Série 3
+
+Les douze parcours déjà blancs ont été relus à leurs moments décisifs. THER A10–13 sépare taille et ordre de test après un changement de tableau. À EVAS A48–49, le registre d’observations s’allonge sans période confirmée. SB26 A14–15 exige encore un placement après la sélection. La déviation de SP80 A69 reste conditionnée au lancement. CD82 A13–14 reprend la réduction du nombre d’hypothèses avant la prédiction du trait. FUIT A159 utilise le même repère visuel au lâcher et au retour. KLOT A14 conserve la justification liée au geste précédent. Les ancrages de GIGO, HOLE, ISOS, KEYD et SWCH ont été maintenus après relecture. Les changements des explications ne touchent aucune commande, règle de mouvement ou limite du solveur.
+
+Les 28 tests ciblés passent localement. Le rapprochement ajoute A84 aux 37 moments décisifs historiques de REGN sans en retirer aucun. Les deux captures sont accessibles séparément depuis la revue.

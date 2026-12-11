@@ -99,7 +99,8 @@ function recordedPlan(f:ReplayChoiceFacts,h:Recording,criterion:string):Reading{
   const lead=c?.reachable===1&&node&&same(goal,node.position)?
     (c.considered&&c.considered>1?'only one of '+c.considered+' contacts is reachable, at ':'the only contact considered is at ')+pixel(goal):
     'the '+target+' is at '+pixel(goal);
-  const route=step+' on a route of '+units(n,'move');
+  const route=cmd+' should move the controlled piece '+units(distance(p,q),'pixel')+' to '+pixel(q)+
+    ' on a route of '+units(n,'move');
   let current=together;
   if(!current&&projection.peers.length===1){
     const path=h.paths[0]!.path,from=path[tick-1],to=path[tick];
@@ -114,7 +115,7 @@ function recordedPlan(f:ReplayChoiceFacts,h:Recording,criterion:string):Reading{
     const link='step '+support.tick+' needs floor at '+pixel(support.landing);
     const source=support.timedShift?'a recorded shift on step '+support.atStep:
       'the recording reaching '+pixel(support.contact)+' on step '+support.atStep;
-    return {reason:prose(lead,route,current,link+', which depends on '+source,alternative)};
+    return {reason:prose(lead+' ('+units(n,'move')+')',step,current,link+', which depends on '+source,alternative)};
   }
   return {reason:prose(lead,route,current,watch,alternative)};
 }

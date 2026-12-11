@@ -41,7 +41,7 @@ const extra = {
   TU93: [4,5,13,31,32,37,46,55,56,69,72,82,114,142,151,156,161,162,177,178,190,191,192,193,194,196,197,204,205],
 };
 
-export function decisiveCoverage(fresh) {
+export function decisiveCoverage(fresh, selectedIds, retainedIds, newSequences) {
   const game = fresh.baseline.code;
   assert.ok(Object.hasOwn(extra, game), 'Unknown lot 1 review sample');
   assert.ok(fresh.routeVerified && !fresh.sourceDirty, 'Need a verified native route');
@@ -75,6 +75,17 @@ export function decisiveCoverage(fresh) {
     const [moment] = selectDecisiveMoments([row], []);
     if (!moments.has(moment.id)) moments.set(moment.id, moment);
   }
+  // A new, earlier variant can displace its former first occurrence.
+  // Retain that occurrence and inspect every recovered choice as well.
+  if(retainedIds)for(const row of commands.values()){
+    const id=row.game+':L'+row.level+':action:'+row.sequence;
+    if(!retainedIds.has(id)&&!newSequences?.has(row.sequence))continue;
+    if(!moments.has(id)){
+      const [moment]=selectDecisiveMoments([row],[]);
+      assert.equal(moment.id,id);moments.set(id,moment);
+    }
+  }
+  if(selectedIds)for(const id of moments.keys())selectedIds.add(id);
   const total = moments.size;
   const covered = [...moments.values()].filter(m => m.hasDynamicTriplet && m.sourceChoiceRetained && m.priorEvidenceLinked).length;
   return { covered, total, score: total ? Math.round(50 * covered / total) / 10 : 0 };

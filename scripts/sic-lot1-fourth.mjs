@@ -131,6 +131,7 @@ async function run(old) {
   const updates=sixth?(await import('./sic-lot1-sixth-readers.mjs')).createReaders():fifth?(await import('./sic-lot1-fifth-readers.mjs')).createReaders():null;
   const enrich=sixth?(await import('./sic-lot1-recheck.mjs')).createRecheck(g,commands):null;
   if(enrich)patch.recheckSha256=load(dir+'recapture.json')[g].sha256;
+  const newlyCaptured=new Map();
   let seen=0;
   for await(const x of commands(file,audit)){
     const {sequence,level,operationIndex,choice,reasonClause,phrases,machineChecks,receipt}=x;
@@ -141,6 +142,7 @@ async function run(old) {
     assert.deepEqual(x.publicBefore.frame,a.before);assert.deepEqual(x.publicAfter.frame,a.after);
 
     const sample=enrich?await enrich(x):x;
+    if(sample!==x)newlyCaptured.set(sequence,sample.choice);
     const proposed=await propose(sample,readExperience,readReturn,updates);
     for(const field of fields){
       const previous=prior.actions[seen-1].fields[field], text=proposed[field], k=seen+'/'+field;
@@ -185,13 +187,23 @@ async function run(old) {
   assert.deepEqual(counts(prior),reference.after);
   const before=reference.after, after=counts(installed), white=after.reduce((a,b)=>a+b,0);
   const triplets=ordered(installed).filter(a=>fields.every(f=>a.fields[f].verdict==='approved')).length;
-  assert.deepEqual(decisiveCoverage(audit),old.coverage);
+  const priorMoments=new Set(),currentMoments=new Set();
+  assert.deepEqual(decisiveCoverage(audit,priorMoments),old.coverage);
   for(const [n,field,,text] of patch.fields){
     const row=audit.examples[n-1];
     row.phrases={...row.phrases,[field]:text};
   }
-  const coverage=decisiveCoverage(audit);
-  assert.equal(coverage.total,old.coverage.total);
+  // Never drop a historical moment. A new pre-command certificate can
+  // introduce a new clause variant, and only at an explicitly joined step.
+  for(const [n,choice] of newlyCaptured){
+    const row=audit.examples[n-1];
+    row.choice=choice;row.reasonClause=choice.clause;
+  }
+  const coverage=decisiveCoverage(audit,currentMoments,priorMoments,newlyCaptured);
+  for(const id of priorMoments)assert(currentMoments.has(id));
+  const extraMoments=[...currentMoments].filter(id=>!priorMoments.has(id));
+  for(const id of extraMoments)assert(newlyCaptured.has(Number(id.split(':').at(-1))));
+  if(extraMoments.length)coverage.extraMoments=extraMoments;
   const score={game:g,coverage,before,after,fields:old.fields,white,orange:old.fields-white,triplets,newFields:white-reference.white,revised,
     withheld:pairs.filter(p=>!p.accepted).length,comparisonDigest:hash(JSON.stringify(pairs))};
   scores.push(score);

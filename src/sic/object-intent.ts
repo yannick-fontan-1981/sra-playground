@@ -204,7 +204,14 @@ function relative(p:Point,q:Point){
   ensure((x===tx)!==(y===ty));
   return x===tx ? ty>y?'down':'up' : tx>x?'right':'left';
 }
-function grip(f:Chasing, move:string, input:string): Intent {
+export function gripPixels(x: {choice:{facts:Record<string,unknown>};command:Command}):Intent {
+  const f=x.choice.facts as unknown as Chasing;
+  ensure(f.kind==='grip'&&f.routeGoal==='contact'&&natural(f.routeLength)>0);
+  const k=key(x.command);
+  return grip(f,name(k),k,p=>'pixel ('+point(p).map(n=>n+1).join(', ')+')');
+}
+const boardPosition=site;
+function grip(f:Chasing, move:string, input:string, site=boardPosition): Intent {
   const route=f.rank.route!, a=f.before, b=f.projected;
   const step=route[0]!, end=route.at(-1)!.expected;
   ensure(step.input===input && route.length===f.routeLength && same(step.expected.actor,b.actor) && !end.peers!.length

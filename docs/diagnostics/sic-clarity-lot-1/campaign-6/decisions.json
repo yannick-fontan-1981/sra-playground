@@ -500,5 +500,65 @@
         "Les empreintes et le changement de la zone reliée sont mesurés séparément. Les superpositions ou la persistance après départ sont signalées quand elles importent."
       ]
     ]
+  },
+  "EVAS": {
+    "reason": [
+      [
+        "10-17,23,27-33,39-42,46-49,53-59,66-67,71-72,76-82",
+        "L’attente précédente prolonge bien le même échantillon, sans période confirmée. Le prochain délai sert à tester le moment de passage."
+      ]
+    ]
+  },
+  "SP80": {
+    "reason": [
+      [
+        "69-74,101-109",
+        "Situer la pièce venant d’être sélectionnée ou déplacée, le dernier virage et l’effet qui ne sera éprouvé qu’au lancement."
+      ]
+    ]
+  },
+  "CD82": {
+    "reason": [
+      [
+        "9,14,76",
+        "Le déplacement antérieur sans peinture réduit les hypothèses encore possibles et leur accord justifie la nouvelle commande."
+      ]
+    ]
+  },
+  "SB26": {
+    "reason": [
+      [
+        "2,4,6,8,11,13,15,17,19,21,23,26,28,30,32,34,36,38,41,43,47,49,51,53,56,60,62,64,68,70,75,77,81,83,87,89,92,96,100,102,104,106,109,111,113,117,119,121",
+        "La sélection est acquise. La place demandée reste vide et exige un clic distinct."
+      ]
+    ]
+  },
+  "THER": {
+    "reason": [
+      [
+        "10-25",
+        "La comparaison reprend sur le plateau modifié. La taille ou l’ordre des essais départage réellement les deux possibilités."
+      ]
+    ],
+    "expectation": [
+      [
+        "10-25",
+        "Aligner les repères avec le choix et séparer l’animation des modifications durables et des commandes encore disponibles."
+      ]
+    ]
+  },
+  "FUIT": {
+    "reason": [
+      [
+        "159",
+        "La position de lâcher, l’obstacle à reprendre et le trajet ultérieur sont tous exprimés dans le même repère que le retour."
+      ]
+    ],
+    "expectation": [
+      [
+        "159",
+        "La position de lâcher, l’obstacle à reprendre et le trajet ultérieur sont tous exprimés dans le même repère que le retour."
+      ]
+    ]
   }
 }
