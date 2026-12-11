@@ -1,3 +1,7 @@
+# SIC · Lot 2 · Campagne 9 en cours
+
+Départ c668ec4c361eaa78e4fcd849f319b288cde4e9dc. [Lecture ciblée des grilles](campaign-9/inspect.mjs) à partir de RE86 L1 A8, puis CWSE, BP35, SK48 et SS07. Aucun changement des admissions à cette étape. Référence qualifiée ci-dessous.
+
 # SIC · Lot 2 · Campagne 8 vérifiée
 
 Branche codex/sic-clarity-lot-2. Vérifier la tête documentaire distante, puis main et les autres lots. Dernier code et registre qualifiés `adb559af3c176092e2fef0861d8f1d1a743052b0`. Main incorporé `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`, sans retard. Aucun envoi vers main ni publication indépendante.
