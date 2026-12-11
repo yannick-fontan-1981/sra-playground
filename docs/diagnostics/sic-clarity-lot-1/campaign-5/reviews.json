@@ -78,5 +78,135 @@
     ],
     "gain": "Le refus d’A7 diffère de la redirection d’A13. A34 situe l’effet à distance. A165 chiffre le coût aller-retour et la marge d’une recharge. A184 relie la route sombre à la mesure antérieure du sol. A25 et A198 distinguent deux preuves de fin de niveau.",
     "limits": "Les nombreux retours vers le cadre se répètent. Le plan chiffre ses distances, mais la lecture ne détaille pas toutes les alternatives. L’image unique de plusieurs changements de niveau laisse l’entrée exacte invérifiable."
+  },
+  "FUIT": {
+    "axes": [
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "À A17 et A40, l’arrivée correcte de la pièce conserve sa valeur malgré l’erreur de réponse de la cible. À A48 la case commune est observable, le sort de la cible reste incertain.",
+    "limits": "À A1 et A14, les ordres de fuite concurrents restent longs à comparer. L’échec collectif n’explique pas encore quelle règle sera préférée."
+  },
+  "FITE": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "A12 et A64 rendent vérifiable la coïncidence du dernier marqueur et du déplacement. La lecture à A44 permet de remonter au choix de la case accessible.",
+    "limits": "À A17–18, de nombreux décalages concurrents rendent le contrôle direct incertain. A28–32 demandent un suivi du passage dans l’ouverture. Les retours manquants justifient le maintien de la note."
+  },
+  "GIGO": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "Après l’essai de sélection à A16, le lecteur sait quel mouvement vérifier. A52 relie le déplacement des deux salles au dégagement de la suivante. Les six fins montrent où suivre la ligne.",
+    "limits": "À A27–28, il reste difficile de visualiser toutes les salles imbriquées dans le paragraphe de préparation. Le choix de l’ordre des déplacements reste peu comparé."
+  },
+  "EVAS": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "gain": "A4–5 distinguent le changement fugitif du retour sur la case initiale. À A36, le sens des rayures et les deux sites permettent de suivre le franchissement.",
+    "limits": "Les attentes de A17 et A49 citent de longues séries d’observations. Le lecteur doit encore déduire pourquoi une autre fenêtre de passage serait meilleure. Note maintenue."
+  },
+  "GORI": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "Le trajet de A13 se termine au contact visuel de l’obstacle. Le lecteur peut comprendre pourquoi A14 prépare une modification de la jauge, même si la cible reste à atteindre.",
+    "limits": "À A21 la trajectoire entière ne se laisse pas rattacher avec certitude à une source. À A43 l’apparition successive d’une forme semblable reste ambiguë."
+  },
+  "ISOS": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "A1–3 forment une expérience lisible. Le premier sommet correspond au modèle, le geste suivant mesure une hauteur, puis la répétition vérifie cette mesure avec les bases fixes.",
+    "limits": "À A6 et A28 l’explication des faces latérales et du choix entre plusieurs branches possibles reste plus difficile à suivre que l’élévation."
+  },
+  "KEYD": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "Les masques de dix et douze pixels à A5 et A24 permettent de relier l’objet visible avant le recouvrement à sa place en réserve. L’essai initial éclaire la réutilisation à A20.",
+    "limits": "À A43 et A99, les règles de dépense et le choix du trajet vers le passage restent distribués sur plusieurs gestes. La correspondance visuelle ne prouve pas le pouvoir de l’objet."
+  },
+  "THER": {
+    "axes": [
+      4,
+      4,
+      3.5,
+      4.5
+    ],
+    "gain": "À A25 la persistance de la zone recolorée est vérifiable et distinguée de la règle de victoire. L’ordre des tests est explicite à A12.",
+    "limits": "La chronologie de A10–13 ne suffit toujours pas à relier les essais isolés à une hypothèse globale. Une conclusion plus précise ne justifie pas de remonter la note du parcours."
+  },
+  "HOLE": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "À A78, les cinq régions encore inachevées se lisent dans le découpage antérieur à la peinture. Les vingt-cinq régions et la légende se contrôlent dans la même image.",
+    "limits": "À A31, un centre situé entre deux lignes exige encore un effort de localisation. Il reste difficile de savoir quelles autres poches partageront la couleur avant l’essai."
+  },
+  "CD82": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "À A14 et A31, le nombre de pixels modifiés et la réduction de l’écart reprennent la prédiction des modèles en accord. À A82, le résultat peut encore départager des modèles.",
+    "limits": "A1–2 confrontent le lecteur à beaucoup de modèles sans exemple simple de ce qui les distingue. Six rappels de confirmation améliorent la preuve locale sans modifier la note globale."
+  },
+  "KLOT": {
+    "axes": [
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "À A14, le résultat de A13 localise la pièce et justifie le dernier mouvement. Le contrôle distingue l’ajustement entier, les pièces stables et la fin officielle. Même amélioration aux cinq autres fins.",
+    "limits": "A8–9 puis A51–55 exigent encore de suivre plusieurs cases destinées à être libérées. Les chemins concurrents ne sont pas toujours comparés."
+  },
+  "SP80": {
+    "axes": [
+      4.5,
+      4,
+      4.5,
+      4
+    ],
+    "gain": "À A14 et A20, l’arrivée de la barre est vérifiable tout de suite. Le nombre d’ouvertures reste prédit jusqu’au lancement.",
+    "limits": "Les déviations et les essais de commande aux changements de configuration, notamment autour de A35 et A68, demandent encore une reconstruction visuelle. Les quatre reformulations ne suffisent pas à modifier l’évaluation générale."
+  },
+  "SB26": {
+    "axes": [
+      4.5,
+      4,
+      4.5,
+      4
+    ],
+    "gain": "Les 41 sélections simples proposent un contrôle en deux endroits. La bordure change et la case de destination reste vide. À A1 et A14, la distinction prépare directement le dépôt suivant.",
+    "limits": "La concurrence entre jetons semblables et le détail des séquences liées à A44 et A74 restent moins explicites. Les contrôles de série se répètent lorsque la rangée est longue."
   }
 }
