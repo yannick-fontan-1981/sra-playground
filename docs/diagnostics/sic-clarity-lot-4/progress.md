@@ -35,3 +35,5 @@ Reprendre d’abord AS66 A1 et A4, A19 et A83, les ouvertures A35–60 et A65–
 - PIPE HPDL et TICT · Comparer les états intermédiaires et la région modifiée · 7 tests locaux · [transformations-reglages](pass-7/transformations-reglages.md) · parent d0f27d51fd
 
 - GRIL SERI et PORT · Situer la preuve intermédiaire et le coût du passage · 33 tests locaux · [transport-vues](pass-7/transport-vues.md) · parent 59026aae54
+
+- CRAF S5I5 et ZIPP · Distinguer copies direction et contraintes locales · 32 tests locaux · [contraintes](pass-7/contraintes.md) · parent b3555886a1

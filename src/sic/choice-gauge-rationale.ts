@@ -297,7 +297,7 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
       const mark = markerAt(facts, dependency.before);
       why.push(action('require', { subject: noun('alignment'), object: mark, purpose: action('reach', { object: targetAt(dependency.target) }) }));
       if (!same(dependency.before, dependency.after)) why.push(action('move', { subject: noun('press', { modifier: 'current' }),
-        object: noun('mark', { article: 'this', ink: facts.markerInk }),
+        object: noun('mark', { article: 'this' }),
         destination: { preposition: 'to', term: at(dependency.after) }, tense: dependency.conditional ? 'may' : 'can' }));
       if (dependency.operation === 'turn') {
         // A retained route can include a prefix that has already run. A turn
@@ -334,7 +334,9 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
     } else if (!facts.reopensTarget && !facts.restoresTarget && !facts.receivers?.length) why.push(action('give', { subject: noun('movement', { modifier: 'projected' }),
       object: noun('clearance'), destination: { preposition: 'to', term: noun('route', { of: noun('bar', { modifier: 'marked', plural: true }) }) } }));
     if (facts.kind === 'route') why.push(action('avoid', { subject: noun('route', { modifier: 'shortest' }), object: noun('separator') }));
-    why.push(action('require', { subject: noun('route', { modifier: facts.retained ? 'retained' : 'selected' }), object: count('press', facts.remaining, undefined, 'remaining') }));
+    why.push(dependency && facts.retained ?
+      action('remain',{subject:count('press',facts.remaining),destination:{preposition:'on',term:noun('route',{modifier:'retained'})}})
+      : action('require', { subject: noun('route', { modifier: facts.retained ? 'retained' : 'selected' }), object: count('press', facts.remaining, undefined, 'remaining') }));
     if (facts.kind === 'clearance' && !facts.retained) why.push(
       action('rank', { subject: noun('search'), object: noun('route', { plural: true }), destination: { preposition: 'by', term: noun('count', { of: noun('press', { plural: true }) }) } }),
       action('find', { subject: noun('search'), object: noun('route', { modifier: 'complete' }), state: 'first', tense: 'past' }));
