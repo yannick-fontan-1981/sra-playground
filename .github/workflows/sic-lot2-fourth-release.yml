@@ -3,6 +3,8 @@ on:
   push:
     branches: [codex/sic-clarity-lot-2]
     paths:
+      - scripts/verify-sic-integration-retained.mjs
+      - scripts/sic-choice-rationale-reviewed.json
       - docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/import.test.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-4/common-integration/import.test.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-7/checks/*.mjs

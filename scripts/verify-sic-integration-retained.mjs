@@ -181,6 +181,15 @@ const fourth = {
   'src/sic/choice-actor-rationales.ts': ['06c8dc3a3fd32cb9e9c66a82a3c68896ddc80f775e7be3079a45b9ff63cf1266',
     '75af8968bd54c3b9592516ff28fb6f535a208c0f03f34d9495982de8563274a2'],
 };
+// C7 adds an independently signed alternative. The original rendered
+// candidate, UI registry and all earlier editorial labels remain pinned.
+const seventh = {
+  'src/sic/resolution-reasoning.ts': ['0415099dc382a0ba46a81f87dcbf15c9d76665d5af82a9893ef86702cb3c1985',
+    '8c62ba770427826898db604fd4d7e043ed6d9f866f2a4c8667a6c82c0d60e9c4'],
+  'src/sic/resolution-language-en.ts': ['7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715',
+    '6faa818d45c4bf62dbb6df91c897ee85b871ff6133e189b4ea9654d1f35832ce'],
+};
+const checkedSeventh = new Set();
 const checkedFourth = new Set();
 const refresh = process.argv.includes('--refresh'), updates = new Map();
 for (const [key, original] of Object.entries(originals)) {
@@ -190,8 +199,12 @@ for (const [key, original] of Object.entries(originals)) {
     const pair = replacements[source.path], update = fourth[source.path];
     const actual = digest(bytes(source.path));
     if (pair && update) assert.equal(pair[1], update[0], source.path + ' campaign 3 source');
-    const initial = pair?.[0] ?? update?.[0] ?? source.sha256;
-    const expected = update?.[1] ?? pair?.[1] ?? source.sha256;
+    const latest = seventh[source.path];
+    const prior = update?.[1] ?? pair?.[1];
+    if (latest && prior) assert.equal(latest[0], prior, source.path + ' pre-C7 producer');
+    const initial = pair?.[0] ?? update?.[0] ?? latest?.[0] ?? source.sha256;
+    const expected = latest?.[1] ?? prior ?? source.sha256;
+    if (latest) checkedSeventh.add(source.path);
     assert.equal(actual, expected, source.path + ' current producer');
     assert.equal(source.sha256, refresh ? initial : expected, name + ' source fingerprint');
     if (update) checkedFourth.add(source.path);
@@ -201,6 +214,7 @@ for (const [key, original] of Object.entries(originals)) {
   assert.equal(digest(previous), original, name + ' historical catalogue');
   updates.set(name, current);
 }
+assert.equal(checkedSeventh.size, Object.keys(seventh).length, 'Every C7 fingerprint must match a source record');
 assert.equal(checkedFourth.size, Object.keys(fourth).length, 'Every C4 fingerprint must match a source record');
 if (refresh) for (const [name, content] of updates) writeFileSync(path(name), content);
 console.log(JSON.stringify({ games, resets, refreshed: refresh }));
