@@ -1,3 +1,4 @@
+import { observedCarryReset } from './observed-carry-reset.ts';
 import { observedHighlight } from './observed-highlight.ts';
 import { observedMotion } from './observed-motion.ts';
 import { observedCarry } from './observed-carry.ts';
@@ -8,7 +9,7 @@ import type { NativeResolution } from './native-resolution.ts';
 import type { Clause } from './reasoning-english.ts';
 import { observedPair } from './observed-relay-pose.ts';
 
-type Boards = { readonly before:NativeRows; readonly after:NativeRows; readonly frames?:readonly NativeRows[] };
+type Boards = { readonly entry?:NativeRows; readonly before:NativeRows; readonly after:NativeRows; readonly frames?:readonly NativeRows[] };
 const fingerprint = (rows:NativeRows) =>
   sha256Bytes(new TextEncoder().encode(JSON.stringify(rows))).slice(0,16);
 
@@ -18,10 +19,12 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
   boards?:Boards):Clause|undefined {
   const choice=plan?.resolutionEvidence?.choice, guard=receipt.nativeCheck;
   if(!boards || !plan?.family || !choice?.capturedAt || choice.invalid || !choice.evidence.length
-    || !guard?.observationRef || plan.family!==guard.family || guard.matched===false
+    || !guard?.observationRef || plan.family!==guard.family
     || receipt.sequence!==choice.capturedAt.sequence+1 || receipt.fromLevel!==choice.capturedAt.level
     || (!won && receipt.toLevel!==receipt.fromLevel))return;
-  const observation=observedPair(choice,receipt,won,boards.frames?.length??0,true)
+  const observation=guard.matched===false
+    ? (won ? undefined : observedCarryReset(choice,receipt,boards))
+    : observedPair(choice,receipt,won,boards.frames?.length??0,true)
     ?? observedCarry(choice,receipt,boards,won)
     ?? (won ? undefined : observedMotion(choice,receipt,boards) ?? observedHighlight(choice,receipt,boards));
   if(!observation)return;

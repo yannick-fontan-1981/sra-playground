@@ -346,7 +346,7 @@ function observedFieldReturn(plan: NativeResolution | null, receipt: Directional
 }
 
 export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
-  boards?: { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] }): ResolutionReasoning | undefined {
+  boards?: { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[]; readonly entry?: NativeRows }): ResolutionReasoning | undefined {
   const legacy = projectLegacyResolutionReasoning(receipt, plan, won, boards);
   const choice = plan?.resolutionEvidence?.choice;
   if (!choice) return legacy;

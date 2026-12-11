@@ -189,6 +189,18 @@ const seventh = {
   'src/sic/resolution-language-en.ts': ['7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715',
     '6faa818d45c4bf62dbb6df91c897ee85b871ff6133e189b4ea9654d1f35832ce'],
 };
+// C8 changes only how observed evidence is conveyed to the renderer.
+const eighth = {
+  "src/sic/resolution-reasoning.ts": [
+    "8c62ba770427826898db604fd4d7e043ed6d9f866f2a4c8667a6c82c0d60e9c4",
+    "80588b4a83167c381cd824581d163cfc148966b8c626f408174b6f4858afe9e1"
+  ],
+  "src/sic/resolution-summary.ts": [
+    "0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda",
+    "5c1bb5e77b3994e1cef6dface2289e067dee78913126f55f01f84cd6f4652bb5"
+  ]
+};
+const checkedEighth = new Set();
 const checkedSeventh = new Set();
 const checkedFourth = new Set();
 const refresh = process.argv.includes('--refresh'), updates = new Map();
@@ -202,8 +214,14 @@ for (const [key, original] of Object.entries(originals)) {
     const latest = seventh[source.path];
     const prior = update?.[1] ?? pair?.[1];
     if (latest && prior) assert.equal(latest[0], prior, source.path + ' pre-C7 producer');
-    const initial = pair?.[0] ?? update?.[0] ?? latest?.[0] ?? source.sha256;
-    const expected = latest?.[1] ?? prior ?? source.sha256;
+    const initial = pair?.[0] ?? update?.[0] ?? latest?.[0] ?? eighth[source.path]?.[0] ?? source.sha256;
+    const currentPair = eighth[source.path];
+    const preEighth = latest?.[1] ?? prior ?? currentPair?.[0] ?? source.sha256;
+    if (currentPair) {
+      assert.equal(currentPair[0], preEighth, source.path + ' pre-C8 producer');
+      checkedEighth.add(source.path);
+    }
+    const expected = currentPair?.[1] ?? preEighth;
     if (latest) checkedSeventh.add(source.path);
     assert.equal(actual, expected, source.path + ' current producer');
     assert.equal(source.sha256, refresh ? initial : expected, name + ' source fingerprint');
@@ -214,6 +232,7 @@ for (const [key, original] of Object.entries(originals)) {
   assert.equal(digest(previous), original, name + ' historical catalogue');
   updates.set(name, current);
 }
+assert.equal(checkedEighth.size, Object.keys(eighth).length, 'Every C8 source must be accounted for');
 assert.equal(checkedSeventh.size, Object.keys(seventh).length, 'Every C7 fingerprint must match a source record');
 assert.equal(checkedFourth.size, Object.keys(fourth).length, 'Every C4 fingerprint must match a source record');
 if (refresh) for (const [name, content] of updates) writeFileSync(path(name), content);
