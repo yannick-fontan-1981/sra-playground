@@ -19,3 +19,9 @@ Prochaine étape · contrôler les textes de WA30, AS66, SS02, LS19, GARE et PIP
 - Après fe4d1ba7cb7a836569c4c5077eb074610a231bd6 · 10 archives et 10 065 dossiers de P10 vérifiés. 118 pertes P8 et 1 817 antérieures, 12 285 signatures hors lot. WA30 sépare le départ du porteur de la charge et situe le contact antérieur. Sur SS02, examiner A84, A130 et A491 entre deux créations d’appui. Les quinze Why LS19 avec une seule recharge ou aucune conservent l’hérité. Suite · figer la source commune pour les dix groupes et la continuité.
 
 - Après `fb9a77209da6166799097bf2d9fab4566a302902` · 519 tests ciblés réussis localement, dont les six anciens cas de PIPE. Dix groupes, 643 décisions à visiter. Les plafonds, le catalogue et la chronologie restent inchangés. Suite · recueillir les résultats et traiter uniquement les groupes en échec.
+
+## Intégration du lot 4
+
+Intégrité [48815079257](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48815079257) réussie sur `8332b7ca125b47fe8326b97f5714dc3537c8dc6a`. Les 28 archives concordent, 8 551 commandes dont 4 945 poursuites. Durée au mur jusqu’au contrôle final, 30 min 45 s. Archive 16538116102.
+
+La version 382 du site correspond à l’arbre GitHub 8ba33093, avant l’intégration du lot 3. Le lot 4 inclut celle-ci. Le compilateur écarterait les 204 variantes historiques en raison de huit empreintes obsolètes. Le rapprochement ne porte que sur les empreintes de source et les références mécaniques des quatre catalogues. Les deux fichiers d’admission du navigateur restent identiques. Vérifier indépendamment les 942 champs, les 15 champs de récupération et le résultat de la compilation avant d’avancer main. Aucun changement du moteur après le gel.

@@ -1,0 +1,46 @@
+name: SIC lot 4 P11 delivery
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths:
+      - 'docs/diagnostics/sic-clarity-lot-4/pass-11/delivery.json'
+      - '.github/workflows/sic-lot4-integration11.yml'
+      - 'scripts/verify-sic-integration-retained.mjs'
+permissions:
+  contents: read
+jobs:
+  retention:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Keep the qualified runtime and approvals
+        run: |
+          git diff --exit-code --stat d284fbc4e2f8748348d2272333c93e65fa5bab11 HEAD -- src public tests package.json package-lock.json
+          git merge-base --is-ancestor 1e48ce6c03513fe87ef14be3f751fe5031a7fd01 HEAD
+          mkdir -p /tmp/delivery
+          git rev-parse HEAD HEAD^{tree} > /tmp/delivery/source
+          npm ci > /tmp/delivery/install.log
+          node scripts/verify-sic-integration-retained.mjs | tee /tmp/delivery/retained.json
+        shell: bash
+      - name: Build without any admission drift
+        run: |
+          npm run build > /tmp/delivery/build.log 2>&1 || { tail -n 20 /tmp/delivery/build.log | cut -c1-250; exit 1; }
+          git diff --exit-code --stat
+          test -s dist/index.html
+          sha256sum src/sic/{choice-rationale-reviewed.json,exact-field-reviews.json} > /tmp/delivery/registries
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/delivery/checksums
+          wc -l /tmp/delivery/checksums
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot4-build-${{ github.sha }}
+          path: /tmp/delivery
+          retention-days: 30

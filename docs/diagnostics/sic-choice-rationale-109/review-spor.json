@@ -19,11 +19,11 @@
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "3e212088556a390605dd587b3f240ae11a9757424a96b43bf3b48c75af619930"
+      "sha256": "e5c55e69a83d50742d32c5e9ff69f6245f21062c9cc591fcce96f26c391b06e7"
     },
     {
       "path": "src/sic/resolution-reasoning.ts",
-      "sha256": "7f55ddb322c21c85a0073344e71937c4f6b4c9a14218b56f4dd337a9ea2b4518"
+      "sha256": "57f83d22a062300ac6cbc363e85b9d88c565ab7ae6c4e671c197c0b1dfb254dc"
     },
     {
       "path": "src/sic/resolution-language-en.ts",
@@ -39,15 +39,15 @@
     },
     {
       "path": "src/sic/prepared-return.ts",
-      "sha256": "f5b53901b070ab9a1b0afeccd0647e4beafb5ab44b207b2365621e4bc260dda1"
+      "sha256": "2367f43ddb22740849fcf05d59a2922e344af18c432bb2cdc60920873eff5a8b"
     },
     {
       "path": "src/sic/choice-input-rationale.ts",
-      "sha256": "fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca"
+      "sha256": "39629da61855f24b85550fba70bc72a35b17bc3c8846eec10635d20da4add61d"
     },
     {
       "path": "src/sic/choice-prepared-rationale.ts",
-      "sha256": "f43485f1d3cd926d1d0e9c27bfdedf29c38c8f143aaf085d779c1ad38ca969dc"
+      "sha256": "643388190692620cb881f52ade7a5de0e2464d430d414e6fa3ab42f4c2805261"
     },
     {
       "path": "src/sic/configuration-trial-explanation.ts",
@@ -55,15 +55,15 @@
     },
     {
       "path": "src/sic/test-prepared-effects.ts",
-      "sha256": "d0338660b922df8e4e3ebabb92fafaa298b14643e50427c95a5498ef24848ce5"
+      "sha256": "806a5117535361918a525713263f4c3e6102f606d1ee257922d2758d5b3df807"
     },
     {
       "path": "src/sic/public-input-exploration.ts",
-      "sha256": "768357ef18c9fbb0822242d87cebca1eaddaffda3211ff6f3b196cf0763c48e6"
+      "sha256": "2b3b0b10236105897af206945395f3408ece5ee2fba05504df37cdfa8eac903d"
     },
     {
       "path": "src/sic/input-return.ts",
-      "sha256": "1068c2a6b93d5a49ae782ebef78d62dc005ab2ccdba3d0543779d35a500442aa"
+      "sha256": "bf7dee9e29540e18522bdd5ae12586b8c1e8fb8e290a91101f0a36f0799d6cd5"
     },
     {
       "path": "src/logos-engine/v6-native-runtime.ts",
