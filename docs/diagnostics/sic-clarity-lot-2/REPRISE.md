@@ -1,5 +1,5 @@
-# SIC · Lot 2 · Campagne 7 en cours
+# SIC · Lot 2 · Campagne 7 en qualification
 
-Départ 8c498d6e. Main 1e48ce6c intégré. Aucun envoi vers main, aucune publication. Les [34 mesures de SS07](campaign-7/ss07.md) sont sur 60f4d71b. [Série 2](campaign-7/cgwl.md) relue sur CGWL, neuf constats et deux révisions de route proposés. La remise en place de A93 reste en anglais hérité. [Série 3](campaign-7/motion.md) relue sur RE86, BP35 et M0R0 avec 46 retours proposés. Les quatre lecteurs utilisent les preuves d’origine. Aucun fait natif changé.
+Départ 8c498d6e, main 1e48ce6c déjà intégré. [SS07](campaign-7/ss07.md) sur 60f4d71b. [CGWL](campaign-7/cgwl.md) et [trois mesures](campaign-7/motion.md) sur f29fc5ae. [Dix Why raccourcis](campaign-7/why.md). La relecture des 106 actions et le calcul C7 donnent 91 nouveaux blancs, dix reformulations et 10 021 blancs sur 11 664. Le choix de commande et les faits natifs restent inchangés.
 
-Le registre reste celui de C6. Prochaine étape, intégrer les dix Why simplifiés, reconstruire les campagnes dans l’ordre puis valider la projection commune et le rendu. Contrôler les autres lots et synchroniser depuis main après vérification. Reprendre les dix archives de campaign-4/sources.json et le rendu C6 16475994948.
+Vérifier les jobs de rendu et de conservation sur la tête distante avant remise. Comparer Chromium à 16475994948 par campaign-7/checks/compare-dom.mjs. La reconstruction remonte de C7 à C6, puis C5. Pour la projection commune, utiliser withSeventhCampaign qui applique withSixthCampaign. Ne recopier aucun registre entier sur une branche commune. Contrôler les autres lots et synchroniser depuis main après vérification. Aucun envoi vers main, aucune publication.

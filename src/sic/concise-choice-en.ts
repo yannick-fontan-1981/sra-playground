@@ -1,3 +1,4 @@
+import { shortPlanReason } from './concise-plan-reasons.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 import { displayCascadeDetailRationale, type DisplayCascadeChoiceFacts } from './choice-display-coupling-rationale.ts';
 import type { ContactChoiceFacts } from './choice-delivery-rationales.ts';
@@ -146,9 +147,36 @@ function orderedShift(c: CapturedChoiceRationale, field: Field): Clause | undefi
     || !same(before.referenceColors, after.referenceColors) || !same(before.reference, after.reference)
     || before.root[across] === after.root[across] || before.root[along] !== after.root[along]
     || before.tip[along] !== after.tip[along] || after.root[across] !== after.tip[across]
-    || own.matched !== own.total || own.total !== d.landings.length || own.total !== after.referenceColors.length
+    || own.matched !== own.total || !positive(own.total) || own.total !== after.referenceColors.length
     || !positive(rest.total) || !natural(rest.matched) || rest.matched > rest.total
     || !reproduces(c, orderedContactChoice(f, d, c.evidence))) return;
+  // Some shifts also move pieces outside the reference order. The
+  // projected landing count is not the number ordered by this support.
+  // Leave their detailed Check to the native per-piece projection.
+  if (own.total < d.landings.length) {
+    if (field !== 'reason' || !d.crossesLink || !same(later.motion.before, after)
+      || next.axis !== along || next.after !== 1 || !d.landings.every(p => point(p.point) && p.ink !== null && natural(p.ink))
+      || new Set(d.landings.map(p => p.point.join(','))).size !== d.landings.length) return;
+    const lines: Clause[] = [action('shift', { subject: input(Number(f.command.slice(6))), tense: 'should',
+      object: noun('support', { modifier: along ? 'vertical' : 'horizontal' }),
+      origin: at(before.root), destination: { preposition: 'to', term: at(after.root) } })];
+    if (prior) lines.push(action('support', { subject: noun('return', { of: reference('action', prior.action) }),
+      tense: 'past', object: noun('prediction', { modifier: 'earlier' }) }));
+    const move = noun('move', { article: 'this' });
+    lines.push(action('require', { subject: move, object: noun('connection', { article: 'a', modifier: 'visible' }) }),
+      action('move', { subject: count('piece', d.landings.length), tense: 'should' }),
+      action('preserve', { subject: noun('support', { article: 'this' }), tense: 'should',
+        object: noun('order', { modifier: 'reference', of: count('piece', own.total), location: at(after.reference) }) }),
+      action('bring', { subject: input(Number(later.motion.command.slice(6))), tense: 'should',
+        object: noun('piece', { article: 'a' }), destination: { preposition: 'to', term: at(later.landing) },
+        location: noun('contact', { modifier: 'next' }) }),
+      relate('if', action('predict', { subject: noun('model'), object: omission.result === 'blocked'
+        ? noun('move', { article: 'a', modifier: 'blocked' }) : noun('mismatch', { article: 'a' }) }),
+        action('issue', { subject: such('SIC'), object: count('command', omission.remaining, undefined, 'remaining'),
+          destination: { preposition: 'without', term: move } })));
+    return sentences(...lines);
+  }
+  if (own.total !== d.landings.length) return;
   const direction = Math.sign(after.tip[along] - after.root[along]);
   const pieces = [...d.landings].sort((a, b) => direction * (a.point[along] - b.point[along]));
   if (!direction || pieces.some(({ point: p, ink }, i) => !point(p) || p[across] !== after.root[across]
@@ -195,7 +223,8 @@ function orderedShift(c: CapturedChoiceRationale, field: Field): Clause | undefi
  * responsible for checking its exact admission against the reviewed text. */
 export function conciseChoice(choice: CapturedChoiceRationale, palette: readonly string[], field: Field): string | undefined {
   const compose = choice?.criterion === 'display_detail.projected_activation_and_next_control'
-    ? rankedButton : choice?.criterion === 'ordered_contact.prepare_next_piece_contact' ? orderedShift : undefined;
+    ? rankedButton : choice?.criterion === 'ordered_contact.prepare_next_piece_contact' ? orderedShift
+      : field === 'reason' ? shortPlanReason : undefined;
   if (!compose || (field !== 'reason' && field !== 'expectation')) return;
   try {
     if (!captureChoiceRationale(choice, choice.capturedAt, choice.continuation)) return;

@@ -85,6 +85,7 @@ function bound(row,step,r,field) {
   if(field==='result') {
     if(!native?.observationRef || step.reasoning?.evidenceRef!==native.observationRef ||
       !matches(r.after,native.observationRef) || !row.publicAfter?.frame)return 'return identity';
+    if(r.animationHash && digest(row.publicAfter.frames??[])!==r.animationHash)return 'return animation';
     if(!matchesBoard(native.observationRef,row.publicAfter,r.afterHash,r.lot))return 'return frame';
   }
 }
