@@ -256,6 +256,9 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
         && direction && plan.steps[index-1]!.action.action_ref === input.action_ref && toTest.includes(other)
         && point(old).every((v,i) => v + pitch * direction!.delta[i]! === point(carried[0]!.from)[i]))
         previousRelease = at(old);
+      // Use the projected departure only to identify a currently empty
+      // mark. The preceding action is cited by the normal guarded link.
+      if (previousRelease) why.push(action('be', { subject: noun('mark', { location: previousRelease }), state: 'empty' }));
       // The support's full translation is independently checked below.
       why.push(supportShift && !toTest.includes(other) ? relate('while', align, action('move', { subject: group('support', [supportShift.from]),
         destination: { preposition: 'to', term: at(supportShift.to) } })) : align);

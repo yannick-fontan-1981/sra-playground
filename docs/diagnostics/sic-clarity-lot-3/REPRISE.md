@@ -1,9 +1,9 @@
 # Reprise — SIC explicabilité, lot 3
-## Série 25 · En cours · Relecture après correction de l'animation
+## Série 25 · En cours · Sources spécialisées par rôle
 
-Départ commun `a892ea9f7bde40ee8f3b8d13615660591a5d0441`, site 383. Les [3 057 champs](series-25-baseline.json) ont été reconstruits avant tout rejeu (contrôle 48860368343). La première source `df9e379c` a réussi TypeScript et les 310 tests précédents, mais le témoin de disparition de pile a échoué. Pendant la surbrillance, les bords changent. Le producteur vérifie maintenant l'intérieur des instructions pendant l'animation et conserve le contrôle du plateau stable.
+Départ commun `a892ea9f7bde40ee8f3b8d13615660591a5d0441`. Les 3 057 champs de référence ont été [reconstruits](series-25-baseline.json) avant rejeu. Les témoins STCK réussissent sans modifier leur assertion. A28 et A39 nécessitent une fin stable dans la même animation. Le contrôle Chromium utilise désormais les cibles de S25. La sélection compare les centres des deux pièces.
 
-Reprendre les deux runs de cette révision sur la même source. Revoir les mouvements, les relais, les marques, les passages, le retrait des pièces, la sélection et la réserve avant tout vote.
+La composition du retour au plan reste dans le producteur concerné. Le fichier commun choice-rationale.ts est revenu à son empreinte initiale pour préserver les critères historiques. Le détour vers un porteur a été revérifié indépendamment de la sélection. Reprendre les lectures SS, les archives du panel et le complément des centres. La qualification stricte devra réunir les 21 parcours sur un seul SHA.
 
 ## Série 24 · Terminée · 21 jeux
 

@@ -75,7 +75,7 @@ test('A release is temporary only if the selected prefix restores that control a
   assert.equal(readBridge(plan).expected,undefined);
 });
 
-test('The prior release can be cited only after the matched return and a fresh guard', () => {
+test('A cited return distinguishes the vacated mark from the next alignment', () => {
   const p = bridge();
   p.marks = {'13,16':[2],'16,10':[3]};
   p.bridge!.controls = Object.keys(p.marks);
@@ -84,6 +84,8 @@ test('The prior release can be cited only after the matched return and a fresh g
   const raw = readBridge(p,1);
   const q = captureChoiceRationale(raw,{...at,stepIndex:1},{action:2,observationRef:ref,matched:true,
     reason:'local_carry_witnessed',guard:'local_carry_premises_witnessed'})!;
-  assert.match(renderSentence(choiceReasonClause(q)), /Action 2 freed the mark at row 6, column 5.*align.*row 4, column 6/);
-  assert.doesNotMatch(renderSentence(choiceReasonClause({...q,continuation:undefined})), /freed/);
+  assert.match(renderSentence(choiceReasonClause(q)), /action 2.*mark at row 6, column 5 is empty.*align.*row 4, column 6/i);
+  assert.doesNotMatch(renderSentence(choiceReasonClause({...q,continuation:undefined})), /action 2/i);
+  p.start.bodies[0] = '16,16';
+  assert.doesNotMatch(renderSentence(readBridge(p,1).clause), /mark at row 6, column 5 is empty/);
 });

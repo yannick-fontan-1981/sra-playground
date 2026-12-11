@@ -141,7 +141,11 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
   if (!again && fire && transfer && transfer.from === transfer.to && s.role === c.relay.pivotRole
     && dest === second && !next.select && !next.passenger && next.to !== to && /^ACTION[1-4]$/.test(next.op)) {
     return { proof: { ...proof, fixed: contactCellBox(c, landing), destination: contactCellBox(c, dest) },
-      expected, why: sentences(
+      expected: sentences(check(action('push', { subject: cmd, object: noun('object'), origin: at(to),
+        destination: { preposition: 'to', term: at(dest) } })),
+        relate('while', action('enter', { subject: controlled, object: noun('cell', { modifier: 'vacated' }), tense: 'should' }),
+          action('stay', { subject: parked, manner: 'in place' }))),
+      why: sentences(
         action('push', { object: noun('object'), origin: at(to), destination: { preposition: 'to', term: at(dest) }, instrument: cmd }),
         action('use', { object: noun('cell', { modifier: 'vacated' }),
           purpose: action('reach', { object: at(next.to) }) }),
