@@ -1,0 +1,124 @@
+:root {
+  color-scheme: dark;
+  --ink: #f1f6ff;
+  --dim: #afbdd3;
+  --aqua: #6bedd9;
+  --amber: #ffc975;
+  --line: #304058;
+  --board: clamp(360px, min(54vw, 100vh - 170px), 640px);
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: #09111f;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 20% 35%, #102a3c 0, transparent 60%);
+}
+main { width: min(100%, var(--board) + 410px); }
+header, .brand, button, nav, .row, .level { display: flex; align-items: center; }
+header, .level { justify-content: space-between; }
+header {
+  gap: 12px;
+  padding-bottom: 20px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { gap: 10px; font-size: 24px; letter-spacing: -1px; font-weight: 750; }
+.brand svg { width: 42px; }
+nav, .row { gap: 6px; }
+button {
+  justify-content: center;
+  font: inherit;
+  font-size: .94rem;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: #142137;
+  padding: 0 14px;
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+nav button { border-color: transparent; background: transparent; color: var(--aqua); }
+nav [aria-current] { background: #183b43; border-color: var(--aqua); color: var(--aqua); }
+button:disabled { color: #708098; cursor: default; }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+@media (hover: hover) {
+  button:enabled:hover { border-color: var(--ink); background: #223550; }
+}
+button:enabled:active { background: #2f4969; }
+#restart { gap: 7px; background: transparent; }
+#restart svg { width: 18px; }
+.console {
+  display: grid;
+  grid-template-columns: minmax(0, var(--board)) minmax(318px, 1fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+}
+.board {
+  padding: 9px;
+  border: 1px solid #456076;
+  border-radius: 15px;
+  box-shadow: 0 16px 38px #01051259;
+  background: #111f31;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+}
+canvas.active { cursor: crosshair; }
+.level {
+  font: bold .79rem/1.5 ui-monospace, monospace;
+  letter-spacing: .07em;
+  color: var(--aqua);
+  text-transform: uppercase;
+}
+#budget { color: var(--amber); }
+h1, h2, p { margin: 0; }
+h1 { margin: 8px 0 12px; letter-spacing: -.045em; font-size: clamp(1.8rem, 3.3vw, 2.35rem); line-height: 1.15; }
+h2 { font-size: 1.15rem; letter-spacing: -.02em; }
+p { color: var(--dim); }
+.guide {
+  border-left: 3px solid var(--amber);
+  padding: 10px 16px;
+  margin: 24px 0;
+  background: linear-gradient(90deg, #ffc97510, transparent);
+}
+.guide p { margin-top: 4px; color: #e1e8f3; }
+.guide.win { border-color: var(--aqua); background: linear-gradient(90deg, #6bedd913, transparent); }
+#next { width: 100%; background: var(--aqua); color: #0a2327; }
+#next:hover { background: #a0f9ed; }
+.row { margin-bottom: 9px; }
+.row span { margin-right: auto; font-size: .92rem; font-weight: 600; }
+.caution { font-size: .84rem; margin: 15px 0 8px; }
+summary { color: var(--aqua); cursor: pointer; font-size: .93rem; font-weight: 600; padding: 8px 0; }
+details p { font-size: .93rem; }
+
+@media (max-width: 760px) {
+  body { padding: 14px 16px; align-items: start; }
+  main { max-width: 480px; }
+  header { flex-wrap: wrap; gap: 8px; padding-bottom: 10px; margin-bottom: 14px; }
+  nav { order: 1; flex-basis: 100%; justify-content: space-between; gap: 2px; }
+  .console { grid-template-columns: 1fr; gap: 12px; }
+  section { display: contents; }
+  .level { grid-row: 1; }
+  h1 { grid-row: 2; font-size: 1.45rem; margin: -5px 0 0; }
+  .objective { grid-row: 3; font-size: .92rem; margin-top: -7px; }
+  .board { grid-row: 4; padding: 5px; }
+  .guide { margin: 0; padding: 6px 12px; font-size: .94rem; }
+  h2 { font-size: 1.05rem; }
+  .row { margin-bottom: 6px; }
+  .caution { margin: 8px 0 0; }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09111f">
+  <title>Prismes</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./play.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke-width="2.6" stroke-linejoin="round">
+          <path stroke="#6bedd9" d="M22 3 4 35h36L22 3Z"/>
+          <path stroke="#6bedd9" d="M1 23h10l15-10"/>
+          <path stroke="#ffc975" d="m14 29 15-11 18 6m-23-1 20 9"/>
+        </svg>
+        Prismes
+      </div>
+      <nav aria-label="Tableaux accessibles"></nav>
+      <button id="restart" type="button" title="Recommencer ce tableau depuis le début">
+        <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2">
+          <path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/>
+        </svg>
+        Rejouer
+      </button>
+    </header>
+    <div class="console">
+      <div class="board">
+        <canvas width="64" height="64" aria-label="Plateau de Prismes, utilisable aussi avec les boutons de commande"></canvas>
+      </div>
+      <section aria-labelledby="name">
+        <div class="level">
+          <span id="number"></span>
+          <span id="budget"></span>
+        </div>
+        <h1 id="name"></h1>
+        <p class="objective">Retrouve les deux signes cachés et choisis la tuile qui les réunit, de gauche à droite.</p>
+        <div class="guide" role="status" aria-atomic="true">
+          <h2 id="prompt"></h2>
+          <p id="tip"></p>
+        </div>
+        <button id="next" type="button" hidden></button>
+        <div id="controls" hidden>
+          <div class="row" id="calibration">
+            <span>Poussoir central</span>
+            <button type="button" data-key=" " aria-label="Poussoir central, touche espace">Espace</button>
+          </div>
+          <div class="row" id="scanners">
+            <span>Poussoirs</span>
+            <button type="button" data-key="1" aria-label="Poussoir de gauche, touche 1">1</button>
+            <button type="button" data-key="2" aria-label="Poussoir de droite, touche 2">2</button>
+          </div>
+          <div class="row" id="tiles">
+            <span>Tuiles</span>
+            <button type="button" data-key="q" aria-label="Première tuile, touche Q">Q</button>
+            <button type="button" data-key="s" aria-label="Deuxième tuile, touche S">S</button>
+            <button type="button" data-key="d" aria-label="Troisième tuile, touche D">D</button>
+            <button type="button" data-key="f" aria-label="Quatrième tuile, touche F">F</button>
+          </div>
+          <p class="caution">Vise le plateau ou utilise les touches. Un clic hors cible sur la grille met fin à l’essai.</p>
+          <details>
+            <summary>Un indice</summary>
+            <p id="hint"></p>
+          </details>
+        </div>
+      </section>
+    </div>
+    <noscript>Active JavaScript pour jouer à Prismes.</noscript>
+  </main>
+</body>
+</html>
