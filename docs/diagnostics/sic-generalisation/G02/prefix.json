@@ -1,0 +1,200 @@
+{
+  "scored": false,
+  "protocol": "fa264335ef82146239406257dda482f9c58d1716",
+  "engine": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "host": "6aca6b24da3799845cd74c407d73e5127938f898",
+  "adapter": "e994cf060b278169310ba29eaf09bc03f56056f3",
+  "node": "v24.22.3",
+  "zlib": "1.3.2.1-motley-285e94b",
+  "recovery": {
+    "version": 1,
+    "mode": "active",
+    "maxDepth": 88,
+    "maxNodes": 1000,
+    "solver": "sic"
+  },
+  "budgets": {
+    "targetLevels": 2,
+    "levelActionCaps": [
+      96,
+      96
+    ],
+    "maxActions": 96,
+    "levelActiveTimeCapsMs": [
+      60000,
+      60000
+    ],
+    "parallelWorkers": 1
+  },
+  "hostLimits": {
+    "commands": 96,
+    "states": 12000,
+    "ticks": 160
+  },
+  "p09StateMeter": null,
+  "fallback": false,
+  "recoveries": [],
+  "trace": [
+    {
+      "A": 1,
+      "packetSha256": "fe5650dc75cbc5ede303c9f66dd6515c1fb894a4aea38e63adfaa9f87a7b56a6",
+      "decision": {
+        "kind": "action",
+        "reason": null,
+        "actions": 0,
+        "cycles": 0,
+        "levelsCompleted": 0,
+        "level": 1,
+        "activeSeconds": 0.7604732099999999,
+        "lastDecision": "sic_public_input_exploration",
+        "sourceDigest": "0acc6e9e12f9085fc212e0b1acf2d3c3b0fe816365fc7887b9ec1f4fb23364fb",
+        "nodeCount": 414,
+        "graphRevision": 422,
+        "graphChain": "1881d0cc13161ba1beb71fb774623c874929f1c8f5f69e739b9a543a8142fce8",
+        "family": "sic_public_input_exploration",
+        "plan": [
+          {
+            "action_ref": "ACTION1",
+            "data": {}
+          }
+        ],
+        "question": "Test an available command on this board",
+        "strategy": "compare_public_input",
+        "command": {
+          "actionRef": "ACTION1",
+          "data": {}
+        },
+        "ticket": {
+          "id": "probe:native:1",
+          "sessionId": "probe",
+          "sourceDigest": "0acc6e9e12f9085fc212e0b1acf2d3c3b0fe816365fc7887b9ec1f4fb23364fb",
+          "observationRef": "probe:epoch:1:revision:1:frame:0a2aa347bd4b30ee",
+          "graphChain": "1881d0cc13161ba1beb71fb774623c874929f1c8f5f69e739b9a543a8142fce8",
+          "nativeExecutionDigest": "7a85f9fe97dd75ae81c31482e15bb57344ace7d676a0fb87174cf2be5b1b73cb",
+          "frameHash": "0a2aa347bd4b30ee",
+          "level": 1,
+          "levelsCompleted": 0,
+          "decisionRevision": 1,
+          "actionIndex": 0,
+          "actionRef": "ACTION1",
+          "data": {}
+        }
+      },
+      "played": {
+        "action_ref": "ACTION1",
+        "data": {}
+      },
+      "differs": true,
+      "executionMs": 1.8775000000000546,
+      "before": {
+        "facts": {
+          "armed": false
+        },
+        "goal": {
+          "id": "acquire_control_from_public_returns",
+          "conditions": [
+            {
+              "fact": "armed",
+              "value": true
+            }
+          ]
+        },
+        "calibration": {
+          "waited": false,
+          "successfulTrial": false,
+          "transferred": false,
+          "tried": [],
+          "stage": "wait"
+        }
+      },
+      "after": {
+        "frame": "3e50ac3e40a93d82",
+        "facts": {
+          "armed": true
+        },
+        "goal": {
+          "id": "acquire_control_from_public_returns",
+          "conditions": [
+            {
+              "fact": "armed",
+              "value": true
+            }
+          ]
+        },
+        "calibration": {
+          "waited": false,
+          "successfulTrial": true,
+          "transferred": false,
+          "tried": [
+            "ACTION1"
+          ],
+          "stage": "wait"
+        },
+        "lastReturn": {
+          "ref": "public-return:1",
+          "command": {
+            "action_ref": "ACTION1",
+            "data": {}
+          },
+          "before": {
+            "armed": false
+          },
+          "after": {
+            "armed": true
+          },
+          "elapsed": 1,
+          "beforeTick": 0,
+          "beforeLevel": 1,
+          "accepted": true,
+          "reason": "opaque_control_changed_armed",
+          "changes": [
+            "armed"
+          ],
+          "finalFrame": true
+        },
+        "official": {
+          "outcome": null,
+          "reason": "not_yet_submitted"
+        },
+        "elapsedTicks": 1,
+        "state": "NOT_FINISHED"
+      },
+      "seals": [
+        {
+          "kind": "sealed_prefix",
+          "family": "sic_public_input_exploration",
+          "revision": 1,
+          "acquired_actions": 1
+        }
+      ]
+    }
+  ],
+  "stop": "first_command_difference",
+  "executed": 1,
+  "wallMs": 1082.7053710000002,
+  "afterAcquisitionNoFurtherExecution": {
+    "kind": "boundary",
+    "reason": null,
+    "actions": 1,
+    "cycles": 1,
+    "levelsCompleted": 0,
+    "level": 1,
+    "activeSeconds": 1.0645992759999996,
+    "lastDecision": "sic_public_input_exploration",
+    "sourceDigest": "0acc6e9e12f9085fc212e0b1acf2d3c3b0fe816365fc7887b9ec1f4fb23364fb",
+    "nodeCount": 434,
+    "graphRevision": 643,
+    "graphChain": "9b3e9a4557c6a9ab908fcd7438823fee41bc585612a5b97105dbf80438e4e7c1",
+    "family": "sic_public_input_exploration",
+    "plan": [
+      {
+        "action_ref": "ACTION1",
+        "data": {}
+      }
+    ],
+    "question": "Test an available command on this board",
+    "strategy": "compare_public_input",
+    "command": null,
+    "ticket": null
+  }
+}
