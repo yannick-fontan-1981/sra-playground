@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 const root = 'docs/diagnostics/sic-clarity-lot-4', pass = process.argv[4] ?? '4';
-assert.match(pass,/^([4-9]|10)$/);
+assert.match(pass,/^([4-9]|1[01])$/);
 const work = root+'/pass-'+pass;
 const { groups, tests, series } = JSON.parse(readFileSync(work+'/request.json'));
 const sample = JSON.parse(readFileSync(work+'/focus.json'));
