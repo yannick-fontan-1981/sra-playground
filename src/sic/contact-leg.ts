@@ -118,10 +118,11 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
       return { proof, expected, why: sentences(
         action('keep', { object: parked, manner: 'in place', purpose: action('transfer', {
           subject: fire, tense: 'can', object: such('it'), destination: { preposition: 'to', term: at(remote) } }) }),
-        action('select', { object: noun('piece', { location: at(to) }), purpose: action('prepare', {
-          object: noun('push', { modifier: 'first' }), origin: at(push.from) }) }),
-        action('move', { subject: noun('push', { modifier: 'first' }), object: noun('object'),
-          origin: at(push.to), destination: { preposition: 'to', term: at(push.placed) }, tense: 'should' })) };
+        action('select', { object: noun('piece', { location: at(to) }),
+          purpose: action('reach', { object: at(push.from), destination: {
+            preposition: 'for', term: noun('push', { modifier: 'first' }) } }) }),
+        action('push', { object: noun('object'), origin: at(push.to),
+          destination: { preposition: 'to', term: at(push.placed) } })) };
     return { proof, expected, why: sentences(
       action('keep', { object: parked, manner: 'in place',
         destination: { preposition: 'for', term: noun('transfer') } }),

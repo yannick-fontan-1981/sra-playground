@@ -209,7 +209,8 @@ function basicCarryChoice(plan: FieldCarryPlan, index: number,
       } else {
         if (remaining > 1) why.push(action('reach', { subject: noun('route', { modifier: 'planned' }),
           object: target, destination: { preposition: 'in', term: count('move', remaining) } }));
-        if (!direct || !bodies.length || remaining === 1) why.push(action('move', { subject: command, object: actor, tense: 'would',
+        if (!direct || !bodies.length || remaining === 1) why.push(action('move', { subject: command,
+          object: approach && held.length ? outline : actor, tense: 'would',
           destination: { preposition: 'to', term: remaining === 1 ? target : at(after.actor) } }));
       }
       if (approach) why.push(action('test', { subject: such('SIC'), object: noun('reflection', { article: 'a' }),
@@ -314,9 +315,14 @@ function basicCarryChoice(plan: FieldCarryPlan, index: number,
     const destination = noun('exit', { location: at(exit) });
     const goal = action('reach', { object: destination });
     const remaining = bridge.commands - index;
-    const why = sentences(action('lead', { subject: noun('crossing', { modifier: 'measured' }),
-      destination: { preposition: 'to', term: destination } }),
-    action('remain', { subject: count('command', remaining, bridge.commands) }), move, keep());
+    const route = action('lead', { subject: noun('crossing', { modifier: 'measured' }),
+      destination: { preposition: 'to', term: destination } });
+    const budget = action('remain', { subject: count('command', remaining, bridge.commands) });
+    const distance = (k: string) => point(k).reduce((n,v,i) => n + Math.abs(v - point(exit)[i]!), 0);
+    const why = index && held.length > 1 && distance(after.actor) < distance(before.actor)
+      ? sentences(budget, action('use', { object: command, purpose: after.actor === exit
+        ? goal : action('approach', { object: destination, destination: { preposition: 'through', term: at(after.actor) } }) }), keep())
+      : sentences(route, budget, move, keep());
     const expected = after.actor !== exit ? verifyMove : check(relate('and', action('reach', { subject: outline, object: destination }),
       action('record', { subject: noun('game'), object: such('level completion') })));
     return choiceRationale(fallback.criterion, why, { ...facts, remaining }, evidence, { goal, expected });

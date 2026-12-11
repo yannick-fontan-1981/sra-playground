@@ -1,4 +1,4 @@
-import { action, count, input, isReasoningClause, noun, reference, sentences, type Clause } from './reasoning-english.ts';
+import { action, count, input, isReasoningClause, noun, reference, sentences, site, type Clause } from './reasoning-english.ts';
 
 /** A certificate emitted by the branch which selected the command. It is not
  * reconstructed from the command's eventual return or from legacy prose. */
@@ -109,6 +109,15 @@ export function choiceReasonClause(choice: CapturedChoiceRationale): Clause {
     const subject = reference('action', prior.action);
     const { previousCarry, previousHolds } = choice.facts;
     const link = (clause: Clause) => sentences(clause, choice.clause);
+    const release = record(choice.facts.previousRelease);
+    if (release?.kind === 'site' && release.unit === 'cell' && typeof release.row === 'number'
+      && typeof release.column === 'number' && Number.isSafeInteger(release.row) && release.row > 0
+      && Number.isSafeInteger(release.column) && release.column > 0)
+      return link(action('free', { subject, object: noun('mark', {
+        location: site(release.column, release.row) }), tense: 'past' }));
+    if (previousCarry === 'positions' && choice.facts.bridge && Array.isArray(choice.facts.shifts)
+      && choice.facts.shifts.length && Array.isArray(choice.facts.affected) && choice.facts.affected.length)
+      return link(action('match', { subject, object: noun('plan'), tense: 'past' }));
     if (previousCarry === 'held' && typeof previousHolds === 'number' && Number.isSafeInteger(previousHolds) && previousHolds > 0)
       return link(action('keep', { subject, object: previousHolds === 1 ? noun('mark') : count('mark', previousHolds),
         state: 'occupied', tense: 'past' }));
@@ -122,6 +131,15 @@ export function choiceReasonClause(choice: CapturedChoiceRationale): Clause {
     if (previousCarry === 'repeat')
       return link(action('match', { subject, object: noun('move', { modifier: 'planned' }), tense: 'past' }));
   }
+  // A confirmed push and the fresh spatial guard support another push
+  // in the relay. Neither verifies the partner's subsequent transfer.
+  if (prior.matched === true && prior.reason === 'push_pose_confirmed' && prior.guard === 'spatial_premise_confirmed'
+    && prior.observationRef === choice.capturedAt.observationRef && prior.action === choice.capturedAt.sequence
+    && choice.criterion === 'prepared.prepare_object_displacement' && choice.capturedAt.stepIndex > 0
+    && record(choice.facts.leg)?.fixed && record(choice.facts.nextContact)?.op === choice.facts.transform
+    && choice.facts.transform && choice.facts.priorContact && choice.evidence.includes(String(choice.facts.priorContact)))
+    return sentences(action('confirm', { subject: reference('action', prior.action),
+      object: noun('push'), tense: 'past' }), choice.clause);
   const returned = noun('return', { of: reference('action', prior.action) });
   const allowed = prior.matched === true
     ? action('support', { subject: returned, object: noun('prediction'), tense: 'past' })

@@ -94,9 +94,8 @@ export function observedBridge(choice: CapturedChoiceRationale, receipt: Directi
     result.push(action('remain', { subject: count('move', bridge.probeAt - index),
       purpose: action('test', { object: group('mark', [bridge.controls[0]!]) }) }));
   }
-  // The Check already locates each stationary mark. Summarise the
-  // verified group only when it covers the entire initial occupation.
-  // Keep new occupations, openings and any individual release explicit.
+  // When Check groups the initial holders, locate them in the return.
+  // A new occupation is not part of the previously held set.
   const initial = Object.keys(marks).filter(k => occupants(start).includes(k));
   if (!probe && (bridge.controls?.length || 0) > 0) {
     const filled = Object.keys(marks).filter(k => !initial.includes(k) && end.bodies.includes(k));
@@ -109,7 +108,16 @@ export function observedBridge(choice: CapturedChoiceRationale, receipt: Directi
       result.push(action('remain', { subject: count('mark', selected.length, selected.length, 'selected'),
         state: 'empty', tense: 'past' }));
   }
-  if (held.length > 1 && new Set(held).size === held.length && same(initial, held))
+  const mixed = held.length > 1 && held.some(k => start.hazards.includes(k)) && held.some(k => start.bodies.includes(k));
+  if (mixed && held.every(k => start.hazards.includes(k) && end.hazards.includes(k)
+    || start.bodies.includes(k) && end.bodies.includes(k))) {
+    for (const key of ['bodies', 'hazards'] as const) {
+      const squares = held.filter(k => start[key].includes(k));
+      result.push(action('remain', { subject: noun(key === 'bodies' ? 'piece' : 'pattern', {
+        article: squares.length > 1 ? 'the' : 'a', plural: squares.length > 1 ? true : undefined }), tense: 'past',
+        destination: { preposition: 'on', term: group('mark', squares) } }));
+    }
+  } else if (held.length > 1 && new Set(held).size === held.length && same(initial, held))
     result.push(action('remain', { subject: count('mark',held.length,held.length,'held'), state:'occupied', tense:'past' }));
   else if (held.length) result.push(stayed(held));
   return sentences(...result);
