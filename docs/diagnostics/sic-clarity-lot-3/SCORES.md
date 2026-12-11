@@ -20,13 +20,24 @@ Le [barème](../sic-choice-rationale-109/explainability-rubric.md) donne le mêm
 | [PRTL](prtl-native-review-ff9333.json) | `ff9333` | A8–25 | 3,0 | 4,0 | 2,0 | 3,0 | 5,0 | **3,4** |
 | [SIGN](sign-native-review-804e4e.json) | `804e4e` | 29 gestes | 3,5 | 3,5 | 3,0 | 3,0 | 3,4 | **3,3** |
 | [SMLP](series-14-SMLP-review.json) | `1249f740` | 59 gestes, 27/27 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
-| [SS01](series-20.md) | `e3ba159b` | 444 gestes, 97/97 moments | 4,1 | 4,3 | 4,1 | 4,2 | 5,0 | **4,3** |
-| [SS05](series-20.md) | `e3ba159b` | 393 gestes, 68/68 moments | 4,0 | 4,3 | 3,9 | 4,3 | 5,0 | **4,3** |
+| [SS01](series-21.md) | `7fd52f2c` | 444 gestes, 97/97 moments | 4,2 | 4,4 | 4,3 | 4,4 | 5,0 | **4,5** |
+| [SS05](series-21.md) | `7fd52f2c` | 393 gestes, 71/71 moments | 4,3 | 4,5 | 4,3 | 4,4 | 5,0 | **4,5** |
 | [STCK](series-11-STCK-review.json) | `0d2bc0fc` | 52 gestes, 20/30 moments | 3,5 | 4,0 | 3,0 | 3,5 | 3,3 | **3,5** |
 | [SU15](series-15-SU15-review.json) | `e8319a47` | 122 gestes, 49/49 moments | 3,0 | 3,3 | 2,7 | 3,0 | 5,0 | **3,4** |
 | [SYME](series-13-SYME-review.json) | `e3ecfceb` | 78 gestes, 29/29 moments | 4,2 | 4,7 | 4,3 | 4,8 | 5,0 | **4,6** |
 | [TN36](series-16-TN36-review.json) | `a6e4699b` | 138 gestes, 45/53 moments | 3,5 | 4,1 | 3,3 | 3,9 | 4,2 | **3,8** |
 | [WEAV](series-08-WEAV-review.json) | `6b8cfd8d` | 50 gestes, 38/38 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
+
+## Série 21
+
+La [lecture complète](series-21.md) couvre les 837 gestes et traite séparément le reset de L6. Les quatre jugements éditoriaux et la [couverture décisive](series-21-coverage.json) pèsent chacun 20 %. SS01 obtient 4,46 avant arrondi, SS05 obtient 4,50. Les 97 et 68 moments du panel de série 20 sont tous conservés. SS05 ajoute trois moments complets. Les [comparaisons par champ et par niveau](series-21-fields.json) et les [décisions signées](series-21-review.json) maintiennent les 1 873 admissions historiques.
+
+| Jeu | Note sur 5 | Why blancs | Check blancs | Observed blancs | Blancs avant → après | Orange avant → après |
+|---|---:|---:|---:|---:|---:|---:|
+| SS01 | 4,3 → 4,5 | 360 | 403 | 376 | 1 028 (77,2 %) → 1 139 (85,5 %) | 304 (22,8 %) → 193 (14,5 %) |
+| SS05 | 4,3 → 4,5 | 254 | 392 | 342 | 845 (71,7 %) → 988 (83,8 %) | 334 (28,3 %) → 191 (16,2 %) |
+
+Pour SS01, la distinction entre immobilité, placement et transfert améliore l’enchaînement. Les 28 vignettes de translation retrouvées renforcent les preuves. Les suites chiffrées restent denses. Pour SS05, le passage de l’approche à l’alignement puis au maintien est plus lisible. Les 15 Why de mise en contact avec transport et les contrôles simultanés de nombreux objets demandent encore une explication plus sélective.
 
 ## Série 20
 
