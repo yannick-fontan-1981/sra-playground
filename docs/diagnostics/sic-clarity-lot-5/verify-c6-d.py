@@ -114,7 +114,7 @@ for g, n in sorted(wanted):
 
 if args.rendered:
     old = {(r['game'], r['action']): r['fields'] for r in json.loads(
-        (here / 'reader-field-review.json').read_text())['actions'] if (r['game'],r['action']) in wanted}
+        (here / 'campagne-6-reference-d.json').read_text())['actions'] if (r['game'],r['action']) in wanted}
     for g, ns in cases.items():
         browser, = args.rendered.rglob(f'{g}-browser.json')
         rows = {r['n']: r for r in json.loads(browser.read_text()) if r['n'] in ns}

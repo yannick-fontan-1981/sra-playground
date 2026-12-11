@@ -1,5 +1,21 @@
 # SIC · Lot 5 · Reprise du 11 décembre 2026
 
+## Campagne 6 · Qualification en cours le 11 décembre 2026
+
+Production figée `2c26eef61de36a482495b4e143317d7f056ac7aa`. Les 32 parcours depuis L1 conservent 213 niveaux et 7 517 gestes. Le run natif `48710417075` contient deux exports éditoriaux en échec, SS08 et SS09, sur une option sans signature. Tous les rejeux, contrôles d’images, tests et contrôles de continuité ont réussi. Le correctif d’export est dans `10369cc8`. La validation intégrale des 15 archives et des quatre séries a réussi sous `48713947450`, artefact `16487840216`. Le premier gel `3dc40533` avait une erreur de typage, corrigée avant la source qualifiée.
+
+876 tests principaux, 210 ciblés sous `48710417083`, continuité de 175 entrées sur 26 fichiers. LS20 L6 garde 14 434 ms de marge et WA30 L9 11 807 ms. Aucun budget changé. Les 15 étapes natives cumulent 2 772 s, avec un pic de sept étapes simultanées et 992 s du premier début natif à la dernière fin native.
+
+293 décisions sur 29 niveaux ont été relues par les quatre vérificateurs. Le cumul éditorial atteint 1 077 décisions et 97 niveaux. Les évaluations restent partielles.
+
+Admissions poussées sur `d6342903714c50439ac2b8b1a3023a28200d9f9b`. Le delta contient 110 nouvelles phrases, 109 Why et un Check, 80 améliorations de phrases déjà blanches et 177 renouvellements identiques. Cela devrait porter le lot à 5 987 blancs et 5 680 orange. Attendre les validations ci-dessous avant la clôture.
+
+Le rendu est en cours sous `48713947469`. La reconstruction est en cours sous `48714021070`, source documentaire `cbce4fb475cd2408d2ed4420d0165660cb522b85`. Elle doit retrouver 2 302 signatures et les 190 changements visibles autorisés. Les deux tâches travaillent sur les mêmes reçus natifs.
+
+La première prémisse contradite de SS06 A188 et A315 et SS08 A160 demeure inconnue. Le masque recouvre le motif de l’appui, sans prouver la cause du refus. Les déplacements vers la pièce partenaire, les sélections et les plans abandonnés restent orange. Les 17 nouveaux Why de LS20 distinguent l’exigence de la sortie, le pas et la réserve. À A175–176 et A178–179, la rotation requise n’est pas encore terminée.
+
+Les détails sont dans `campagne-6-a.md` à `campagne-6-d.md`, les quatre vérificateurs et `campagne-6-signatures.json`. Compléter le registre du rendu, les notes, le bilan, puis vérifier main et clôturer avec un prompt autonome de campagne 7. Aucun lot n’est fusionné dans main et le site reste inchangé.
+
 ## Campagne 5 · Lecture du 11 décembre 2026 à Recife
 
 **5 877 champs blancs sur 11 667 (50,37 %), 5 790 orange, aucun absent.** Gain net de 116 phrases composées (109 Why, 0 Check, 7 Observed). 17 phrases déjà blanches changent et 198 signatures sont renouvelées à texte identique. Les 133 changements visibles ont tous été comparés au rendu précédent.
