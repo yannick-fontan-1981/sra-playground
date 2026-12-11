@@ -139,12 +139,20 @@ def check(row, fields, browser, initial, seen, args):
         assert offset == route['remaining']-1
     assert all(part['after']['actors'][who]!=packed(goal) for part in prefix[:-1])
     assert len(prefix)==route['remaining'] or prefix[-1]['after']['actors'][who]!=packed(goal)
-    option, = (o for o in reason['options'] if ' may transfer the piece to ' in o.get('text',''))
-    text = option['text']
-    assert LABEL[row['command']['id']]+' should move the '+alignment[1]+' piece to ' in text
-    assert f'It needs {moves} remaining move' in text
-    assert LABEL[trigger]+' may transfer the piece to ' in text and ' if it is at ' in text
-    assert coordinates(text)==[current['to'],goal,body['to'],origin]
+    if args.campaign6:
+        option, = (o for o in reason['options'] if ' may transfer it from ' in o.get('text',''))
+        text = option['text']
+        assert LABEL[row['command']['id']]+' should move the '+alignment[1]+' piece to ' in text
+        assert f'It needs {moves} more move' in text
+        assert LABEL[trigger]+' may transfer it from ' in text
+        assert coordinates(text)==[current['to'],goal,origin,body['to']]
+    else:
+        option, = (o for o in reason['options'] if ' may transfer the piece to ' in o.get('text',''))
+        text = option['text']
+        assert LABEL[row['command']['id']]+' should move the '+alignment[1]+' piece to ' in text
+        assert f'It needs {moves} remaining move' in text
+        assert LABEL[trigger]+' may transfer the piece to ' in text and ' if it is at ' in text
+        assert coordinates(text)==[current['to'],goal,body['to'],origin]
     if args.published:
         assert browser[0][1:] == ['composed_qualified',text,'rgb(227, 225, 223)']
     return dict(record, moves=moves,goal=goal,triggerAt=earlier,offset=offset,landing=body['to'],
@@ -207,6 +215,7 @@ if __name__=='__main__':
     parser.add_argument('files',nargs='+')
     parser.add_argument('--out')
     parser.add_argument('--rendered',nargs='+')
+    parser.add_argument('--campaign6',action='store_true')
     parser.add_argument('--extend',action='store_true')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--baseline',action='store_true')

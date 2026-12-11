@@ -15,6 +15,9 @@ for a,b in zip(json.loads((native/'fields.json').read_text()),json.loads((old/'f
             assert not x, key
             continue
         o = f['options'][0]
+        if not o.get('key') or not o.get('text'):
+            assert not x, key
+            continue
         if x and o['key']==x['signature']:
             assert o.get('text')==x['text'],key
             continue
