@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, symlinkSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
@@ -20,11 +21,13 @@ const frozen = JSON.parse(read('review-esct-candidate-g.json'));
 const catalogue = JSON.parse(read('review-esct.json'));
 
 test('each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission', () => {
-  // The shared grammar and return projector were revalidated on the retained traces.
-  // Only their module digests may change. Every exact refusal and fact guard remains G.
-  const shared = ['src/sic/reasoning-english.ts', 'src/sic/resolution-reasoning.ts'];
-  const retained = data => ({ ...data, sourceFingerprints: data.sourceFingerprints.filter(row => !shared.includes(row.path)) });
-  assert.deepEqual(retained(catalogue), retained(frozen));
+  // The retained G projection is replayed below. Only these producers changed
+  // since G. Require the active catalogue to identify their actual source bytes.
+  const shared = new Set(['src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-reasoning.ts']);
+  const sourceFingerprints = frozen.sourceFingerprints.map(row => shared.has(row.path)
+    ? { ...row, sha256: createHash('sha256').update(readFileSync(join(root, row.path))).digest('hex') }
+    : row);
+  assert.deepEqual(catalogue, { ...frozen, sourceFingerprints });
   const isolated = mkdtempSync(join(tmpdir(), 'sic-esct-g-review-'));
   try {
     mkdirSync(join(isolated, directory), { recursive: true });
