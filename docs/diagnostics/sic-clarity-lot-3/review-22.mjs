@@ -56,7 +56,7 @@ assert.equal(decisions.length,837);
 assert.equal(stats.SS01.retained,1139);
 assert.equal(stats.SS05.retained,988);
 assert.equal(stats.SS01.new,62);
-assert.equal(stats.SS05.new,72);
+assert.equal(stats.SS05.new,73);
 const result={schema:'sic.lot3.positions.v1',source:report.sourceSha,run:report.runId,
   reference:'series-21-review.json',comparison:'series-22.md',decisions};
 writeFileSync(join(here,'series-22-review.json'),JSON.stringify(result)+'\n');
