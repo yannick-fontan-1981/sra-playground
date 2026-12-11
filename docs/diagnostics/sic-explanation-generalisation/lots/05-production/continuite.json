@@ -1,0 +1,2432 @@
+{
+  "source": "162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+  "replayRun": 48713907139,
+  "scope": "26 permitted continuity witnesses",
+  "replayedGames": 0,
+  "groups": [
+    {
+      "mode": "candidate",
+      "group": 0,
+      "games": [
+        "AR25",
+        "CGWL",
+        "ESCT",
+        "HANO",
+        "SS06",
+        "WA30"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-candidate-0-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    },
+    {
+      "mode": "candidate",
+      "group": 1,
+      "games": [
+        "SS01",
+        "SS07",
+        "VOIS",
+        "WEAV"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-candidate-1-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    },
+    {
+      "mode": "candidate",
+      "group": 2,
+      "games": [
+        "LF52",
+        "PORT",
+        "SIGN",
+        "SS02"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-candidate-2-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    },
+    {
+      "mode": "candidate",
+      "group": 3,
+      "games": [
+        "GABA",
+        "LS20",
+        "SK48",
+        "SS03"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-candidate-3-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    },
+    {
+      "mode": "candidate",
+      "group": 4,
+      "games": [
+        "ETAG",
+        "GRAV",
+        "LKEY",
+        "SS04"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-candidate-4-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    },
+    {
+      "mode": "candidate",
+      "group": 5,
+      "games": [
+        "COLM",
+        "DC22",
+        "SNAR",
+        "SS05"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-candidate-5-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    },
+    {
+      "mode": "reference",
+      "group": 0,
+      "games": [
+        "AR25",
+        "CGWL",
+        "ESCT",
+        "HANO",
+        "SS06",
+        "WA30"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-reference-0-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    },
+    {
+      "mode": "reference",
+      "group": 1,
+      "games": [
+        "SS01",
+        "SS07",
+        "VOIS",
+        "WEAV"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-reference-1-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    },
+    {
+      "mode": "reference",
+      "group": 2,
+      "games": [
+        "LF52",
+        "PORT",
+        "SIGN",
+        "SS02"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-reference-2-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    },
+    {
+      "mode": "reference",
+      "group": 3,
+      "games": [
+        "GABA",
+        "LS20",
+        "SK48",
+        "SS03"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-reference-3-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    },
+    {
+      "mode": "reference",
+      "group": 4,
+      "games": [
+        "ETAG",
+        "GRAV",
+        "LKEY",
+        "SS04"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-reference-4-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    },
+    {
+      "mode": "reference",
+      "group": 5,
+      "games": [
+        "COLM",
+        "DC22",
+        "SNAR",
+        "SS05"
+      ],
+      "status": "passed",
+      "artifact": "ebg-continuity-reference-5-162f8ff85dab1dc49d22f42ab1d46203680b9d22"
+    }
+  ],
+  "results": [
+    {
+      "code": "AR25",
+      "reference": {
+        "actions": 17,
+        "resets": 0,
+        "trajectory": "79a55cb7b2a69f8c21b10535cf8c671246e17841b1ff5f295bff30039653817b",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 17,
+            "won": true
+          }
+        ],
+        "receiptSha256": "3a3f285de2e1615635b475ca23f2eac6d0eb3ae7f6361c59ad48fe89d47d6362"
+      },
+      "candidate": {
+        "actions": 17,
+        "resets": 0,
+        "trajectory": "79a55cb7b2a69f8c21b10535cf8c671246e17841b1ff5f295bff30039653817b",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 17,
+            "won": true
+          }
+        ],
+        "receiptSha256": "742bd803b787ece8c8dac71b1050adefd280a837becaa959413c2609c707e2c0"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "CGWL",
+      "reference": {
+        "actions": 167,
+        "resets": 0,
+        "trajectory": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 15,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 16,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 15,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 18,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 61,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 42,
+            "won": true
+          }
+        ],
+        "receiptSha256": "74912dad83eb04ceb41432f6e3dac42b708212ff4f7880dd0f837dabb4f69c22"
+      },
+      "candidate": {
+        "actions": 167,
+        "resets": 0,
+        "trajectory": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 15,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 16,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 15,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 18,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 61,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 42,
+            "won": true
+          }
+        ],
+        "receiptSha256": "36affe8cd6cd216a87e9f5bf120b16e53329a774461fc6e8c2195d92e1e7a993"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "COLM",
+      "reference": {
+        "actions": 103,
+        "resets": 0,
+        "trajectory": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 17,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 17,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 20,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 23,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 10,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 16,
+            "won": true
+          }
+        ],
+        "receiptSha256": "9ac7b8a76d63d4314364fbf8e521354920c38e5a510ce8a149fec2f5abfd248e"
+      },
+      "candidate": {
+        "actions": 103,
+        "resets": 0,
+        "trajectory": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 17,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 17,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 20,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 23,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 10,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 16,
+            "won": true
+          }
+        ],
+        "receiptSha256": "4c81639621f4338eb5fd41725ae4fdbedc8485eb109dddef8e9a4ebb8233c3ce"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "DC22",
+      "reference": {
+        "actions": 630,
+        "resets": 0,
+        "trajectory": "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 22,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 44,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 45,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 76,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 185,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 258,
+            "won": true
+          }
+        ],
+        "receiptSha256": "b071effbebd0c4d5533b5298dd1a6f49f521b693ee5da9b83f3366eb5aa2c686"
+      },
+      "candidate": {
+        "actions": 630,
+        "resets": 0,
+        "trajectory": "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 22,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 44,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 45,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 76,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 185,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 258,
+            "won": true
+          }
+        ],
+        "receiptSha256": "40095b109bca19b6cf0e7759cddf0859b66a965077f0f22c7fadefad8ff853b8"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "ESCT",
+      "reference": {
+        "actions": 118,
+        "resets": 0,
+        "trajectory": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 16,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 17,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 21,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 22,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 17,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 25,
+            "won": true
+          }
+        ],
+        "receiptSha256": "37b6e44c74069b46441ca837b02cf197484000bbfdce30d6d13010ecb5af5171"
+      },
+      "candidate": {
+        "actions": 118,
+        "resets": 0,
+        "trajectory": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 16,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 17,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 21,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 22,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 17,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 25,
+            "won": true
+          }
+        ],
+        "receiptSha256": "1f6eaa45d5f947ba170b229a8acdd7a101e38f56e15d9eb58a5b86e08cdab5e4"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "ETAG",
+      "reference": {
+        "actions": 274,
+        "resets": 0,
+        "trajectory": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 7,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 35,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 46,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 66,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 80,
+            "won": true
+          }
+        ],
+        "receiptSha256": "eea70debcf47d1520973eb95fead61b999bc31b7fc1408c1f5490ab0abc12b80"
+      },
+      "candidate": {
+        "actions": 274,
+        "resets": 0,
+        "trajectory": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 7,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 35,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 46,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 66,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 80,
+            "won": true
+          }
+        ],
+        "receiptSha256": "387d55a67cb37a6845fd5b2cf78bc879664cde1ed035ad943ac39f4dd4507b6d"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "GABA",
+      "reference": {
+        "actions": 447,
+        "resets": 0,
+        "trajectory": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 47,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 37,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 67,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 88,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 106,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 102,
+            "won": true
+          }
+        ],
+        "receiptSha256": "26d72e3ee9b61bb426aecfbdc8bbeb75efd4d80c92125bdc1c6f5ac3a96879e2"
+      },
+      "candidate": {
+        "actions": 446,
+        "resets": 0,
+        "trajectory": "0c31e7f95cb69e0b67a2c32c1c87ce8e7290ac5ba556a6805b3f8df8b5d61d5d",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 47,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 37,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 67,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 88,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 106,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 101,
+            "won": true
+          }
+        ],
+        "receiptSha256": "4e457cb927b8b4fa4141fd28a0055e4d3c646856f3e8ebddc6efdd82152d279b"
+      },
+      "sameTrajectory": false,
+      "actionDifference": -1,
+      "samePerLevelActions": false
+    },
+    {
+      "code": "GRAV",
+      "reference": {
+        "actions": 80,
+        "resets": 0,
+        "trajectory": "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 11,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 32,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 6,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 8,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 13,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 10,
+            "won": true
+          }
+        ],
+        "receiptSha256": "8ed2f995cb8c6089bf44072a0aea0dfe8f300b06a06da90392dcfeffbd40439a"
+      },
+      "candidate": {
+        "actions": 80,
+        "resets": 0,
+        "trajectory": "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 11,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 32,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 6,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 8,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 13,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 10,
+            "won": true
+          }
+        ],
+        "receiptSha256": "05b8d69e4f2a1627ba94846c1ea4c0ad27fb48d8b61dc50ae1cc2e2349657b11"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "HANO",
+      "reference": {
+        "actions": 6,
+        "resets": 0,
+        "trajectory": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 6,
+            "won": true
+          }
+        ],
+        "receiptSha256": "3a3f285de2e1615635b475ca23f2eac6d0eb3ae7f6361c59ad48fe89d47d6362"
+      },
+      "candidate": {
+        "actions": 6,
+        "resets": 0,
+        "trajectory": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 6,
+            "won": true
+          }
+        ],
+        "receiptSha256": "742bd803b787ece8c8dac71b1050adefd280a837becaa959413c2609c707e2c0"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "LF52",
+      "reference": {
+        "actions": 713,
+        "resets": 0,
+        "trajectory": "d19704a5589bbb009ece09a686749e27eecc63e027cbe3061566c6c34c779e5a",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 8,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 46,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 54,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 99,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 91,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 148,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 68,
+            "won": true
+          },
+          {
+            "level": 9,
+            "actions": 112,
+            "won": true
+          },
+          {
+            "level": 10,
+            "actions": 47,
+            "won": true
+          }
+        ],
+        "receiptSha256": "8a16316cb9e8d87006c5a37ab5e5e37f54353b8edc1c1cd74f48fe7302a97883"
+      },
+      "candidate": {
+        "actions": 713,
+        "resets": 0,
+        "trajectory": "d19704a5589bbb009ece09a686749e27eecc63e027cbe3061566c6c34c779e5a",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 8,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 46,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 54,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 99,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 91,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 148,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 68,
+            "won": true
+          },
+          {
+            "level": 9,
+            "actions": 112,
+            "won": true
+          },
+          {
+            "level": 10,
+            "actions": 47,
+            "won": true
+          }
+        ],
+        "receiptSha256": "dc85d6f3bcbafd5c422a6a51cab869e547891ba176a525b8f83e46fe01b72e53"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "LKEY",
+      "reference": {
+        "actions": 119,
+        "resets": 0,
+        "trajectory": "3f50d25d81af73c6f4f1c523f037de1cac53f3974558751f7182e87b071c300c",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 8,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 8,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 20,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 29,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 24,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 30,
+            "won": true
+          }
+        ],
+        "receiptSha256": "d8a590e49c4dd072119e3fe03ec25564f37b0c60496495423e895491c9c43158"
+      },
+      "candidate": {
+        "actions": 119,
+        "resets": 0,
+        "trajectory": "3f50d25d81af73c6f4f1c523f037de1cac53f3974558751f7182e87b071c300c",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 8,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 8,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 20,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 29,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 24,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 30,
+            "won": true
+          }
+        ],
+        "receiptSha256": "e6097c61fcdfb81d798d604830bfc49fc00895556edb1d0f17131f76bc4e48a2"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "LS20",
+      "reference": {
+        "actions": 393,
+        "resets": 0,
+        "trajectory": "6541166c4d64796d06e108954750d594316b53e70ce94d0f11001fadce5d2eb7",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 15,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 45,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 41,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 43,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 48,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 94,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 107,
+            "won": true
+          }
+        ],
+        "receiptSha256": "5b0465538c83eaf1bb23aad211489ce6091e4a680238ccb96120642c21af066b"
+      },
+      "candidate": {
+        "actions": 393,
+        "resets": 0,
+        "trajectory": "6541166c4d64796d06e108954750d594316b53e70ce94d0f11001fadce5d2eb7",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 15,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 45,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 41,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 43,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 48,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 94,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 107,
+            "won": true
+          }
+        ],
+        "receiptSha256": "2d49f3b6aa4371c1e9b02fdd29bc6b713d5a97ea53c36538376fdcec0f232309"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "PORT",
+      "reference": {
+        "actions": 116,
+        "resets": 0,
+        "trajectory": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 16,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 18,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 26,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 19,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 19,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 18,
+            "won": true
+          }
+        ],
+        "receiptSha256": "a8dbad055d951c58f20c556767548f98d865f633a91e69f8135a04b5f278c28e"
+      },
+      "candidate": {
+        "actions": 116,
+        "resets": 0,
+        "trajectory": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 16,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 18,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 26,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 19,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 19,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 18,
+            "won": true
+          }
+        ],
+        "receiptSha256": "4b059b27786391dd74b7591ebf3aebf0206847619d0cd63ce3a5a378f608da66"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "SIGN",
+      "reference": {
+        "actions": 271,
+        "resets": 0,
+        "trajectory": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 15,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 44,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 56,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 22,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 53,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 81,
+            "won": true
+          }
+        ],
+        "receiptSha256": "665d55f2f8c518cef3330ae806e1c02eecdd0d82375aaa5dc4b2e90a3aa50133"
+      },
+      "candidate": {
+        "actions": 271,
+        "resets": 0,
+        "trajectory": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 15,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 44,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 56,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 22,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 53,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 81,
+            "won": true
+          }
+        ],
+        "receiptSha256": "aab62983a84321f2305a8335d3bb906b8249fb57b06cc8979890475e05752355"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "SK48",
+      "reference": {
+        "actions": 348,
+        "resets": 0,
+        "trajectory": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 19,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 39,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 33,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 33,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 33,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 69,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 80,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 42,
+            "won": true
+          }
+        ],
+        "receiptSha256": "18ec9d1ad71f33f318b8a9f30265d22102796e055865ab01ddaa02fee1967773"
+      },
+      "candidate": {
+        "actions": 348,
+        "resets": 0,
+        "trajectory": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 19,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 39,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 33,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 33,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 33,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 69,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 80,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 42,
+            "won": true
+          }
+        ],
+        "receiptSha256": "c3094e540b1a4ad46a17ad11693cbb256aafce6826a36e27d04ffa7d1262c40d"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "SNAR",
+      "reference": {
+        "actions": 163,
+        "resets": 0,
+        "trajectory": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 16,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 24,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 23,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 36,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 35,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 29,
+            "won": true
+          }
+        ],
+        "receiptSha256": "5838f54d7205952e2c0b835e9b95de93e377507ba902a032518049405055e1b0"
+      },
+      "candidate": {
+        "actions": 163,
+        "resets": 0,
+        "trajectory": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 16,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 24,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 23,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 36,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 35,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 29,
+            "won": true
+          }
+        ],
+        "receiptSha256": "c86b25145c9bb8c88d3df96864af7bb07f5bef6ceabe1c74f62ca43b08014163"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "SS01",
+      "reference": {
+        "actions": 444,
+        "resets": 1,
+        "trajectory": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 36,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 32,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 42,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 79,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 61,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 116,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 37,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 41,
+            "won": true
+          }
+        ],
+        "receiptSha256": "459c060bba530f5c18e87b9d6ec1e06d36e7841683f098b7c2c443ec3d4e0287"
+      },
+      "candidate": {
+        "actions": 444,
+        "resets": 1,
+        "trajectory": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 36,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 32,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 42,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 79,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 61,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 116,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 37,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 41,
+            "won": true
+          }
+        ],
+        "receiptSha256": "bc7771d4924a20cb989ad30fba0ce4256434b2009a91d0ef39fd6aa1acac2354"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "SS02",
+      "reference": {
+        "actions": 546,
+        "resets": 0,
+        "trajectory": "2931b7f4370ac9ea22385ded59f95e9febb9ac3f155094aaade9aca105e58eef",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 27,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 39,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 80,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 126,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 96,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 54,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 84,
+            "won": true
+          }
+        ],
+        "receiptSha256": "c82341fce8d5a171dfab5682c3050723e5a3fc1876a7c50224868bf3012a8d85"
+      },
+      "candidate": {
+        "actions": 546,
+        "resets": 0,
+        "trajectory": "2931b7f4370ac9ea22385ded59f95e9febb9ac3f155094aaade9aca105e58eef",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 27,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 39,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 80,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 126,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 96,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 54,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 84,
+            "won": true
+          }
+        ],
+        "receiptSha256": "733e0c19ee69ee5e2c04bfea683697f7361f47d83943a1eba19ba2d087051013"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "SS03",
+      "reference": {
+        "actions": 491,
+        "resets": 0,
+        "trajectory": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 47,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 27,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 63,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 38,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 56,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 60,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 160,
+            "won": true
+          }
+        ],
+        "receiptSha256": "87627e7eb9e40df9e218caa49eef2e9de364a794b7be53395250a2aa905992eb"
+      },
+      "candidate": {
+        "actions": 491,
+        "resets": 0,
+        "trajectory": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 47,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 27,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 63,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 38,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 56,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 60,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 160,
+            "won": true
+          }
+        ],
+        "receiptSha256": "c043619e0ea2355272ae8ce92560b57bc23fd742d0855acc0597ef19ca229e72"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "SS04",
+      "reference": {
+        "actions": 443,
+        "resets": 1,
+        "trajectory": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 51,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 54,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 14,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 47,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 79,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 35,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 82,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 81,
+            "won": true
+          }
+        ],
+        "receiptSha256": "7e0b0b61a554813dd2d236c1dcece02dd6c74de500bb6f6361b827c83e30696d"
+      },
+      "candidate": {
+        "actions": 443,
+        "resets": 1,
+        "trajectory": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 51,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 54,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 14,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 47,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 79,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 35,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 82,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 81,
+            "won": true
+          }
+        ],
+        "receiptSha256": "6e3918b25582c9e5d65b096cda9609880e79118ba9864ad29f62b6350e2896e1"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "SS05",
+      "reference": {
+        "actions": 393,
+        "resets": 0,
+        "trajectory": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 36,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 65,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 51,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 87,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 31,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 26,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 59,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 38,
+            "won": true
+          }
+        ],
+        "receiptSha256": "efeb8e304036231d27569a339f171b9d244605db7825a6c33f0ae6ef915fb42b"
+      },
+      "candidate": {
+        "actions": 393,
+        "resets": 0,
+        "trajectory": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 36,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 65,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 51,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 87,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 31,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 26,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 59,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 38,
+            "won": true
+          }
+        ],
+        "receiptSha256": "0d546fe10595bd479f3f0e28191004a40e0a7014db1547109cf4b9482ad25590"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "SS06",
+      "reference": {
+        "actions": 405,
+        "resets": 0,
+        "trajectory": "e7b6540731de85c2552ca5b3a3f37f19f8106ea8dd68bf49572a11a245cf9760",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 36,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 41,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 89,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 37,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 45,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 33,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 63,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 61,
+            "won": true
+          }
+        ],
+        "receiptSha256": "1f3a568e6d65bc263bb7bdc19a5e4581647c5b897e396ce773f7dbde17691a01"
+      },
+      "candidate": {
+        "actions": 405,
+        "resets": 0,
+        "trajectory": "e7b6540731de85c2552ca5b3a3f37f19f8106ea8dd68bf49572a11a245cf9760",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 36,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 41,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 89,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 37,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 45,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 33,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 63,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 61,
+            "won": true
+          }
+        ],
+        "receiptSha256": "9cd8f18daaf32b73525fbe00fe19db66d4990d75731fc1cd5ef175474830ff09"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "SS07",
+      "reference": {
+        "actions": 549,
+        "resets": 0,
+        "trajectory": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 54,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 59,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 28,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 73,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 69,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 45,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 87,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 134,
+            "won": true
+          }
+        ],
+        "receiptSha256": "767f070b94b2ccd751c7bf15477f945ceff17c4320c3e86dce104b239c917935"
+      },
+      "candidate": {
+        "actions": 549,
+        "resets": 0,
+        "trajectory": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 54,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 59,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 28,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 73,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 69,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 45,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 87,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 134,
+            "won": true
+          }
+        ],
+        "receiptSha256": "29c1b2e00bb3dafcac9b10c9fb2077464f5326b8226f23ba9d5defa353bf6d89"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "VOIS",
+      "reference": {
+        "actions": 196,
+        "resets": 0,
+        "trajectory": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 14,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 18,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 34,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 23,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 36,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 71,
+            "won": true
+          }
+        ],
+        "receiptSha256": "d5ca4fae69874e8072f59434ae943604aa1e39a7763a99d5ad9f0abbbe600974"
+      },
+      "candidate": {
+        "actions": 196,
+        "resets": 0,
+        "trajectory": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 14,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 18,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 34,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 23,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 36,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 71,
+            "won": true
+          }
+        ],
+        "receiptSha256": "430318998fa484c93a21e52e0a61d15d189497d8ed9f7e7c02ac0677e0816040"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "WA30",
+      "reference": {
+        "actions": 613,
+        "resets": 0,
+        "trajectory": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 26,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 59,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 76,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 48,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 113,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 48,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 42,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 135,
+            "won": true
+          },
+          {
+            "level": 9,
+            "actions": 66,
+            "won": true
+          }
+        ],
+        "receiptSha256": "a2613503d4ac48cc7ba07abf4cc3f04bf396c78393e5f2fd42015b4411ccecce"
+      },
+      "candidate": {
+        "actions": 613,
+        "resets": 0,
+        "trajectory": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 26,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 59,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 76,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 48,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 113,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 48,
+            "won": true
+          },
+          {
+            "level": 7,
+            "actions": 42,
+            "won": true
+          },
+          {
+            "level": 8,
+            "actions": 135,
+            "won": true
+          },
+          {
+            "level": 9,
+            "actions": 66,
+            "won": true
+          }
+        ],
+        "receiptSha256": "fb229e631e31d7af22605682d3f2b80ffb0ebe61a2ddbe0e8505b6edd84e46b4"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    },
+    {
+      "code": "WEAV",
+      "reference": {
+        "actions": 199,
+        "resets": 0,
+        "trajectory": "edfe272676670067ceab7237f32bad22a26aa779a47be0b2e6733c650682595f",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 27,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 28,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 24,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 40,
+            "won": true
+          }
+        ],
+        "receiptSha256": "291da1d4f6ed112db541a48d8083ed058cd793b1ad7b141f928425d66899f02f"
+      },
+      "candidate": {
+        "actions": 199,
+        "resets": 0,
+        "trajectory": "edfe272676670067ceab7237f32bad22a26aa779a47be0b2e6733c650682595f",
+        "levels": [
+          {
+            "level": 1,
+            "actions": 27,
+            "won": true
+          },
+          {
+            "level": 2,
+            "actions": 28,
+            "won": true
+          },
+          {
+            "level": 3,
+            "actions": 24,
+            "won": true
+          },
+          {
+            "level": 4,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 5,
+            "actions": 40,
+            "won": true
+          },
+          {
+            "level": 6,
+            "actions": 40,
+            "won": true
+          }
+        ],
+        "receiptSha256": "52ca50a195249e69f97d3925b2ff99dfbdf1a3391406e5df29d086f1a7b49052"
+      },
+      "sameTrajectory": true,
+      "actionDifference": 0,
+      "samePerLevelActions": true
+    }
+  ],
+  "referenceLevels": 170,
+  "candidateLevels": 170
+}
