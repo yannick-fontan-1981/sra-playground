@@ -1,0 +1,24 @@
+id,jeu,niveau,avant_action,session,repere
+PRSM-A059,PRSM,2,59,Solve All site 385,A56–58 / lecture
+PRSM-A124,PRSM,2,124,Solve All site 385,A123 / réponse
+R11-CAVA-A008,CAVA,2,8,F,indices.csv L2 / témoin L1 A6
+R11-CGWL-A126,CGWL,6,126,F,indices.csv L3 / témoin L5 A104
+R11-DC22-A373,DC22,6,373,F,indices.csv L4 / témoin L4 A186
+R11-G50T-A028,G50T,2,28,F,indices.csv L5 / témoin L1 A11
+R11-G50T-A258,G50T,7,258,F,indices.csv L6 / témoin L6 A218
+R11-GABA-A346,GABA,6,346,F,indices.csv L7 / témoin L5 A242
+R11-GIGO-A025,GIGO,4,25,F,indices.csv L8 / témoin L3 A23
+R11-GRIL-A040,GRIL,6,40,F,indices.csv L9 / témoin L5 A29
+R11-HOLE-A031,HOLE,5,31,F,indices.csv L10 / témoin L4 A27
+R11-LKEY-A017,LKEY,3,17,F,indices.csv L11 / témoin L2 A12
+R11-PORT-A061,PORT,4,61,F,indices.csv L12 / témoin L3 A49
+R11-PORT-A099,PORT,6,99,F,indices.csv L13 / témoin L4 A70
+R11-PRTL-A007,PRTL,2,7,F,indices.csv L14 / témoin L1 A2
+R11-PRTL-A075,PRTL,6,75,F,indices.csv L15 / témoin L5 A59
+R11-RECR-A090,RECR,6,90,F,indices.csv L16 / témoin L5 A78
+R11-TN36-A098,TN36,7,98,F,indices.csv L17 / témoin L6 A76
+R11-TU93-A031,TU93,2,31,F,indices.csv L18 / témoin L1 A28
+R11-WA30-A548,WA30,9,548,F,indices.csv L19 / témoin L8 A458
+R11-ZIPP-A024,ZIPP,3,24,F,indices.csv L20 / témoin L2 A9
+R17-D63,CONN,1,1,V8,demarches.csv D63 / ne pas assimiler au clic F
+R17-D78,SYME,1,1,V8,demarches.csv D78 / ne pas assimiler au clic F
