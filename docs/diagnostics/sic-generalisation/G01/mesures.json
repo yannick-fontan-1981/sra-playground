@@ -1,0 +1,81 @@
+{
+  "comparaison": {
+    "autre_niveau": 13,
+    "clic_cible_v8_inconnue": 43,
+    "clic_distinct_documente": 1,
+    "commande_distincte": 17,
+    "meme_identifiant": 21,
+    "recu_du_run_absent": 3
+  },
+  "couples_jeu_famille": 211,
+  "criteres": {
+    "plusieurs_jeux": {
+      "gestes": 4425,
+      "identifiants": 57
+    },
+    "un_jeu": {
+      "gestes": 14707,
+      "identifiants": 552
+    }
+  },
+  "demarches": 98,
+  "effets_controles": 10520,
+  "familles": {
+    "plusieurs_jeux": {
+      "gestes": 7042,
+      "identifiants": 13
+    },
+    "un_jeu": {
+      "gestes": 12726,
+      "identifiants": 106
+    }
+  },
+  "gestes_F": 19768,
+  "gestes_sans_critere": 636,
+  "jeux_F": 109,
+  "jeux_majorite_famille_unique": 82,
+  "jeux_temoins": 70,
+  "moteur_F": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "moteur_ciblees": null,
+  "moteur_ouvertures": "8ce7ee3563fa1d5eca1639c6ad03975cfc962460",
+  "niveaux_F": 708,
+  "objets_git": {
+    "docs/architecture/sic-v8-composition-des-98-strategies.md": "26a5a801cf3edc8d2faf88407448e483eed50bb5",
+    "docs/architecture/sic-v8-sous-strategies.md": "f7be3253ccc842dcedadd714efcd55e530048b2d",
+    "docs/architecture/sic-v8-strategies-observees.md": "d07febf7fb034f4a96d178af315c47ca3ce26175",
+    "docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability-corpus.json.gz": "0a3ab019c87b5e440c9dc3d22c1dee20af07d461",
+    "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts": "ea24d7fbb1cf78df7fd2ced08500891031aa319b",
+    "docs/diagnostics/sic-choice-rationale-109/candidate-f-official-report.json.gz": "8ce9dbec1d3c8b016a6f7c18f988ef97018d6772",
+    "docs/diagnostics/sic-choice-rationale-109/candidate-f-projection-exact-proof.json.gz": "4bdb060be6b775d299392bcc17b4906a3165c509"
+  },
+  "par_jeu_sans_critere": {
+    "CATR": 1,
+    "GARE": 56,
+    "GLOB": 2,
+    "GORI": 32,
+    "GRIL": 71,
+    "KA59": 11,
+    "KLOT": 100,
+    "LF52": 8,
+    "MOTO": 57,
+    "PIPE": 1,
+    "PRTL": 100,
+    "R11L": 97,
+    "REGN": 2,
+    "UPST": 41,
+    "VALV": 57
+  },
+  "primitives": 15,
+  "qualification_explicative_rapport_F": false,
+  "recus_F": 68,
+  "reprises_F": 5,
+  "retours": {
+    "Confirmée": 25,
+    "Contredite": 1,
+    "Sans prédiction vérifiée": 67,
+    "Sans prédiction vérifiée · niveau terminé": 5
+  },
+  "revision_sources": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "run_F": 48395000648,
+  "version": 1
+}
