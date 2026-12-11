@@ -64,3 +64,13 @@ Les 77 refus comprennent 32 concordances signées, 26 empreintes potentielles et
 Le gel technique [0b42d552](https://github.com/yannick-fontan-1981/sra-playground/commit/0b42d55215b144f0ff29d485df2f6f305367c5a8) est évalué par le [run 48711166137](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48711166137). La comparaison avec les 21 fichiers d’audit de C7 est exacte, y compris les refus et les textes affichés. Deux reconstructions indépendantes de C8 donnent les mêmes fichiers. Les 81 témoins restent identiques. Le contrôle local des 27 jeux protégés et ses quatre recoupements sur tickets ont réussi.
 
 Les notes placent DC22, G50T et SS03 à 4,8. Les dix-huit autres jeux atteignent 4,7. Les 29 nouvelles correspondances de SS03, les 13 reproductions conservées et les textes préécrits du résumé ordinaire restent séparés. La qualification distante et la vérification finale de main restent à consigner.
+
+## Clôture contrôlée
+
+Le run 48711166137 a réussi ses huit jobs. Audit de 468 tests. Chromium vérifie 469 ancrages, 1 410 champs, 940 images et 106 liens. Les sept rejets de correctifs altérés et les deux parcours complets du viewer sont confirmés. Les archives et les dix registres ont été comparés aux fichiers construits localement. Le récapitulatif de la continuité est identique au reçu d’origine.
+
+L’agrégation locale avait d’abord compté les raccords depuis les seules commandes. Le contrat du viewer les compte par opération. Le reset autonome de SS04 ajoute une opération. Le contrôle corrigé conserve 436 raccords pour SS04 et 3 751 au total, exactement comme C7. Aucun compteur ni texte de production n’a été modifié pour ce contrôle.
+
+Le bilan et les cinq axes ont été réévalués sur 21 jeux. Quatre jeux passent de 4,6 à 4,7 et DC22 de 4,7 à 4,8. La moyenne publiée est de 4,71. Les 81 témoins, les deux observations de REGN, G50T A280, SS03 A167/A169 et le reset de SS04 sont inchangés dans leurs enregistrements complets. Les 42 correspondances expérimentales n’ont pas été admises.
+
+La vérification distante confirme main ancêtre de la branche, zéro retard et aucune fusion nécessaire. Les branches voisines sont consignées séparément. Aucun merge du lot dans main, aucune publication. Reprise C9 dans REPRISE.md.
