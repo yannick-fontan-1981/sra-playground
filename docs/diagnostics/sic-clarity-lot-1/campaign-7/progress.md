@@ -17,3 +17,9 @@ Les 31 variantes de THER distinguent les deux classements et mesurent le retour 
 ## Série 3 · Douze autres chronologies
 
 Sur 1 951 commandes en 79 niveaux, 29 contrôles natifs négatifs orientent la lecture. Les révisions explicitent l’accès testé (FITE), la vacance préparée (KLOT), le concurrent visible (SB26), la réserve avant un essai (SWCH), les divergences résiduelles (CD82) et le classement (GORI). Conserver dix Check de GORI et dix Why de KLOT déjà signés, ainsi que cinq Why de KLOT encore potentiels. Les six autres jeux conservent leurs textes après relecture des bifurcations. Les notes détaillent les limites restantes.
+
+## Gel C7 et contrôles indépendants
+
+Gel GitHub `f4bce99884a4ac1e225b6dc2998ff67909b2a50f`, run [48705036947](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48705036947). Les contrôles locaux confirment 208 révisions et 27 refus, une couverture de 1 306 moments sur 1 306 et l’identité des 81 champs protégés. Les mesures ne dépendent pas du nombre de propositions. Le second contrôle, chronologique, retrouve les 1 143 signatures des commandes et les 2 774 correspondances potentielles une à une. L’expérience sur treize clauses en reproduit treize, sans admission. Le contrat de continuité vérifié localement réunit 27 jeux, 175 niveaux et 8 551 commandes. Le lot protégé utilise les tickets historiques.
+
+La note de GIGO précise après contre-lecture que la salle de 42 × 25 déplace quatre autres salles. Les textes du viewer et les cinq sous-notes sont inchangés. Le comparatif C1 à C7 accompagne le bilan.

@@ -489,7 +489,7 @@
         4.6,
         5
       ],
-      "gain": "A27–28, la colonne visée reste 49. Le déplacement conjoint de quatre salles réduit l’écart à deux cases puis une. A52, la bande à libérer pour la future position de l’autre salle couvre réellement les colonnes 17 à 42 de la ligne 32.",
+      "gain": "A27–28, la colonne visée reste 49. La salle de 42 × 25 entraîne quatre salles intérieures et réduit l’écart à deux cases puis une. A52, la bande à libérer pour la future position de l’autre salle couvre réellement les colonnes 17 à 42 de la ligne 32.",
       "limits": "Le résultat d’A52 ne montre encore que le premier point du conflit. Les autres parcours possibles ne sont pas départagés.",
       "seventh": 4.6,
       "anchorDigest": "678f991689636c48bfa5a5c68df9a1cd10ef84eb3760ec2bcd4014d038900ab4"
