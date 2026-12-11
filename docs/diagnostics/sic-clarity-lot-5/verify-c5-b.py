@@ -146,7 +146,7 @@ def check(row, fields, browser, initial, seen, args):
     assert LABEL[trigger]+' may transfer the piece to ' in text and ' if it is at ' in text
     assert coordinates(text)==[current['to'],goal,body['to'],origin]
     if args.published:
-        assert browser[0][1:] == ['composed_qualified',text]
+        assert browser[0][1:] == ['composed_qualified',text,'rgb(227, 225, 223)']
     return dict(record, moves=moves,goal=goal,triggerAt=earlier,offset=offset,landing=body['to'],
                 inPrefix=offset<len(prefix),key=option['key'])
 

@@ -1,10 +1,22 @@
-# SIC — lot 5 — reprise du 10 décembre 2026
+# SIC · Lot 5 · Reprise du 11 décembre 2026
 
-## Campagne 5 · Rejeu en cours
+## Campagne 5 · Lecture du 11 décembre 2026 à Recife
 
-Le gel `817d3b1ba8c21b86c501dad71ad486b0b0e6d5db` rassemble les quatre séries A à D. Les premiers essais `d1befed4` et `af21d03a` ont précédé la consolidation des décomptes d'ouvertures et de la capacité commune. Utiliser exclusivement le rejeu 48700193413 et les tests ciblés 48700193421 pour le bilan. Aucun changement du registre n'est encore qualifié. Référence inchangée de 5 761 blancs, 5 906 orange, 938 décisions sur 90 niveaux.
+**5 877 champs blancs sur 11 667 (50,37 %), 5 790 orange, aucun absent.** Gain net de 116 phrases composées (109 Why, 0 Check, 7 Observed). 17 phrases déjà blanches changent et 198 signatures sont renouvelées à texte identique. Les 133 changements visibles ont tous été comparés au rendu précédent.
 
-[Révision](campagne-5-a.md) · [Alignement](campagne-5-b.md) · [Transferts et essais](campagne-5-c.md) · [Mesures et capacité](campagne-5-d.md) · [Sélection](campagne-5-actions.json). Après le rejeu, exécuter verify-c5-a.py à verify-c5-d.py sur les groupes reader. Comparer le rendu verified du run 48692911994 aux candidatures. Renouveler les seules signatures touchées et comparer les 32 rendus. Reconstruire les admissions. Vérifier le dernier main.
+**Moyenne partielle de 4,03/5** contre 3,99. Les notes sont des appréciations éditoriales, de même poids par jeu. Les séquences relues couvrent 230 décisions et 37 niveaux au cours de cette campagne. Le cumul sans doublon porte sur 962 décisions et 90 niveaux, dont 954 décisions avec navigation contrôlée dans ce rendu. Ces chiffres ne décrivent pas une étude auprès d’utilisateurs.
+
+[Relecture et validations](campagne-5-relecture.md) · [Notes et limites](lecture-21.md) · [Décisions par champ](reader-field-review.json) · [Signatures](campagne-5-signatures.json) · [Mesures de position](campagne-5-positions.json)
+
+**Rejeu** `817d3b1ba8c21b86c501dad71ad486b0b0e6d5db` sur [48700193413](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48700193413) et tests ciblés [48700193421](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48700193421). Les 32 jeux, dont 11 témoins, conservent leurs 213 niveaux et 7 517 gestes depuis L1. LS20 L6 a atteint la limite de 50 s à la première tentative. Les 285 premiers gestes, les commandes et toutes les images du préfixe sont identiques. La seconde tentative du groupe LS20, LS19 et TR87 sur le même SHA a réussi en gardant les budgets initiaux. LS20 L6 a pris 48,023 s. Marge de WA30 L9 de 7 565 ms.
+
+**Rendu** `efcb1f70a8038538a37431366cdfdd780eac309f`, [48704951002](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704951002). Sur le lot, 2 852 images et 954 liens vérifiés. Avec témoins, 3 569 images et 1 193 liens. Les 22 551 champs ont été comparés aux clichés Chromium du run 48692911994.
+
+**Reconstruction** `c035ee1a223a6f4e601422a3fffe642e45f844f1`, [48705000761](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48705000761), artefact `16483384295`. Les 2 192 signatures ont été retrouvées. Les 33 champs de SS01 et SS05 restent stables, dont SS01 A37. Les 23 Check historiques de SS07 sont intacts. Parmi les 196 autres, 26 signatures ont changé sans modifier ni la phrase ni la preuve du contrôle.
+
+**Synchronisation** de `codex/sic-clarity-lot-5` avec `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Main est déjà ancêtre. Aucun retard, aucune fusion vers main ni publication du site. Le bilan documentaire suit les SHA ci-dessus.
+
+**Suite recommandée.** Commencer par la première prémisse non confirmée de SS06 A188 et A315 et SS08 A160. Raccourcir les Why successifs sans perdre l’alignement et le transfert. Étendre LS20 aux situations comparables hors L7. Puis GMAP A17–20 et CASC A67–68.
 
 ## Campagne 4 · Relecture du 10 décembre 2026 à Recife
 
