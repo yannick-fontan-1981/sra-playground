@@ -1,25 +1,33 @@
-# SIC · Lot 2 · Campagne 9 en cours
+# SIC · Lot 2 · Campagne 9
 
-Série 4. [Quinze Why relus](campaign-9/approche.md). Projection C9 sur 71 gestes, 36 ajouts et 15 reformulations. Qualification du registre et de Chromium en cours.
-Série 3. [SK48 et SS07](campaign-9/contact.md) relus. Comparer maintenant les longues raisons avant admission.
-Série 2. [CWSE et BP35](campaign-9/motion.md) relus, huit retours proposés. Prochaine lecture SK48 L4 A93–94.
-Série 1. [RE86](campaign-9/selection.md) relu, candidats sans signature. Prochain contrôle CWSE L5 A113–114.
-Départ c668ec4c361eaa78e4fcd849f319b288cde4e9dc. [Lecture ciblée des grilles](campaign-9/inspect.mjs) à partir de RE86 L1 A8, puis CWSE, BP35, SK48 et SS07. Aucun changement des admissions à cette étape. Référence qualifiée ci-dessous.
+Branche codex/sic-clarity-lot-2. Vérifier la tête distante, puis main et les autres lots. Dernier code entièrement testé `ed26a001489fe6e70c69c6dd5435d7292d3516bc`. Main de référence `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Aucune fusion du lot vers main et aucune publication indépendante du site.
 
-# SIC · Lot 2 · Campagne 8 vérifiée
+[Bilan et 22 notes](campaign-9/BILAN.md) · [Intégration](campaign-9/INTEGRATION.md) · [C8](campaign-8/BILAN.md)
 
-Branche codex/sic-clarity-lot-2. Vérifier la tête documentaire distante, puis main et les autres lots. Dernier code et registre qualifiés `adb559af3c176092e2fef0861d8f1d1a743052b0`. Main incorporé `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`, sans retard. Aucun envoi vers main ni publication indépendante.
+## Résultat de la projection
 
-[Notes et contrôles](campaign-8/BILAN.md) · [Intégration et conflits](campaign-8/INTEGRATION.md) · [Qualification](campaign-8/checks/qualification.json) · [C7](campaign-7/BILAN.md).
+22 jeux, 143 niveaux, 3 888 gestes. 10 134 blancs sur 11 664 (86,88 %), 1 530 orange, 2 630 gestes entièrement blancs. Why 3 376 blancs et 512 orange, Check 3 721 et 167, Observed 3 037 et 851. Les 1 120 moments décisifs restent complets. Sur 71 gestes relus, 36 nouveaux blancs et quinze Why remplacés après lecture, sans renouvellement à texte identique. Moyenne de qualité 4,39/5 et clarté 3,88/5. Les 17 notes non réévaluées conservent la version d’origine.
 
-22 jeux, 143 niveaux, 3 888 gestes. 10 098 blancs sur 11 664 (86,57 %), 1 566 orange, 2 598 gestes entièrement blancs. Why 3 373 et 515, Check 3 719 et 169, Observed 3 006 et 882. Les 1 120 moments décisifs ont trois candidats. Relecture partielle de 98 actions, 77 nouveaux Observed, quatre Why et deux Check reformulés. Moyennes sur 5, qualité 4,37 et clarté 3,85. Les quinze notes non réévaluées gardent leur version.
+Les quatre séries sont documentées dans [sélection et placement](campaign-9/selection.md), [CWSE et BP35](campaign-9/motion.md), [contact et passage](campaign-9/contact.md) et [les quinze raisons](campaign-9/approche.md). Les tableaux et journaux volumineux restent dans les artefacts.
 
-## Première action de campagne 9
+## Preuves à réutiliser
 
-Ouvrir **RE86 L1 A8**, reçu 16461315000 de bdb3c184. Comparer les trois champs et les grilles. Après Space, le point blanc passe de (19, 25) à (37, 46). Un troisième pixel change en (60, 64), de 15 à 1. [Mesures](campaign-8/checks/selector.json) et [script](campaign-8/checks/selector.py). Comparer à A5, A20, A31, A34 et A37. Vérifier si le troisième changement est indépendant à partir des preuves disponibles. Ne pas ignorer systématiquement la dernière ligne. Préserver A1–7, A263–265, A269–274 et le refus à A356. [Lecteur](../../../src/sic/observed-highlight.ts) et [bilan](campaign-8/highlight.md).
+Campagne et Playground 48711693641, artefact 16486034598. Conservation 48711693671, artefact 16486093996. Témoins interlots 16486546946. reviews-c9.json.gz porte l’empreinte 924d378a6bad66c06ddc407e73572605c764670e07ff4a42c8050c78101ccf13. Le [reçu](campaign-9/checks/qualification.json) confirme 566 tests, 18 contrôles historiques, 27 jeux de continuité, 11 664 champs, 11 656 images et huit canevas de passage supplémentaires. R11L gagne en 97 gestes sur six niveaux. Main est entièrement inclus, sans retard. Les premières tentatives locales ont subi des interruptions, la qualification complète est celle de GitHub.
 
-Ensuite, CWSE L5 A113–114, BP35 L1 A5–6, SK48 L4 A93–94. Respecter les [lectures de C8](campaign-8/readings.json), y compris les refus, et les [83 avis](campaign-8/verdicts.json). Conserver les 127 avis C6, les 101 avis C7, les 11 336 certificats externes, les douze Why SPOR et les 219 Check SS07, dont les 23 historiques. Les 26 renouvellements à texte identique du lot 5 lui sont propres. Aucune approbation automatique.
+## Première action de campagne 10
 
-Réutiliser les [dix archives](campaign-4/sources.json), [Chromium et reviews-c8.json.gz](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48705774523/artifacts/16485065492), les [témoins interlots](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48705774523/artifacts/16482903335) et la [conservation historique](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48705774536/artifacts/16483842744). Campagne 48705774523 et contrôle 48705774536. Pour la projection commune, [withEighthCampaign](campaign-8/import-reviews.mjs) appelle withSeventhCampaign. Inverser d'abord les changements de C9, puis C8, C7 et C6 pour les tests historiques. Restaurer les longueurs des listes creuses. Si les sources changent, contrôler les empreintes réversibles et régénérer l'index par build-sic-choice-rationale-registry.mjs. Toute modification des faits natifs impose le rejeu concerné depuis L1 avec les budgets d'origine et un worker par jeu.
+Ouvrir **RE86 L1 A25**, reçu 16461315000 de bdb3c184. Comparer les trois champs, les grilles et A24 avant de consulter A26. Up prévoit le point de (19, 13) à (19, 10). Un support visible rejoint la marque en (25, 10), deux projections sortent du champ, colonne 19, lignes théoriques −1 et 0. L’[analyse](campaign-9/checks/edge.json) ne signe aucun champ. L’[outil](campaign-9/checks/edge.py) prend le chemin du native.jsonl.audit.jsonl.gz. Séparer le support visible de l’hypothèse sur le contour complet. L’animation de victoire A26 ne justifie jamais A25.
 
-Garder les gros journaux hors du chat. Pousser les progrès régulièrement. Qualifier sur un SHA unique puis synchroniser depuis main, contrôler les conflits, les signatures, le rendu et le retard distant. Terminer par un tableau comparatif unique des 22 jeux et un prompt autonome actualisé.
+Comparer A15 et A17, puis A78 et A139 où Space est encore un essai, A164 où le blanc n’est pas suffisamment localisé, et A356 avec une extrémité de croix masquée. Préserver les vingt constats C9, les 37 de C8, A263–265 et A269–274. Les noms de jeux, niveaux, gestes, couleurs absolues et emplacements fixes ne doivent décider d’aucune règle de production.
+
+Ensuite, SK48 A93–97, l’arrivée sur la marque ne change pas le niveau et A96–97 ne donnent plus de changement visible. M0R0 garde 82 constats orange. BP35 A5–6, A28 et A47 sont mesurés, mais la position d’écran reste distincte de la position native et du coin de la fenêtre. CGWL A76–77 et A93–94 gardent leur prudence. CWSE A51–52 et A113–114 ont un constat localisé, mais leurs Check restent longs. SS07 garde ses trois contrôles visuels, sans loi durable à A368.
+
+## Conservation et qualification
+
+Préserver les 10 134 admissions du lot et les 11 336 signatures externes, les 127, 101, 83 et 51 avis de C6–C9, les douze Why SPOR, les 219 Check partagés SS07 et leurs 23 cas historiques, les 46 champs LOGI A8–30, les 26 constats COLM C8 et les deux Why CWSE C8. Les 26 renouvellements du lot 5 appartiennent à cette branche. Relire avant toute nouvelle signature blanche.
+
+withNinthCampaign appelle withEighthCampaign. Pour C10, inverser sa propre modification avant de reconstruire C9 avec eighthRegistry puis C8 avec seventhRegistry. Conserver les tailles initiales des listes creuses, toutes les empreintes d’échantillons et les absences de candidats optionnels. Avant d’évoluer les producteurs, extraire ces absences depuis reviews-c9.json.gz. La liste C8 est déjà enregistrée, celle de C7 reste inchangée.
+
+Les producteurs natifs n’ont pas changé pendant C9. Réutiliser les dix archives du [manifeste C4](campaign-4/sources.json). Tout changement de faits natifs imposera le rejeu des jeux concernés depuis L1, budgets d’origine et un worker par jeu. Exécuter les tests, les imports historiques, npm run test:sic-continuity, la construction, TypeScript et Chromium. Régénérer les deux index avec node scripts/build-sic-choice-rationale-registry.mjs. Les empreintes de resolution-summary.ts sont réversibles dans le contrôle historique.
+
+Commiter et pousser régulièrement. Après la campagne 10, synchroniser la branche depuis main courant, contrôler le code combiné et vérifier zéro retard. Donner un seul tableau comparatif des 22 notes et un prompt autonome pour C11. Limiter la longueur du chat aux extractions ciblées et conserver les détails sur GitHub.

@@ -1,6 +1,6 @@
 # SIC · Lot 2 · Campagne 9
 
-Qualification en cours. Les contrôles historiques et interlots sont réussis. Le contrôle global de continuité et le navigateur de campagne restent attendus.
+Campagne qualifiée sur ed26a001. Les contrôles GitHub, le navigateur et la comparaison distante de main sont réussis.
 **36 nouveaux champs blancs et 15 raisons raccourcies**, sur 71 gestes relus. La qualité moyenne passe de 4,37 à 4,39 sur 5. La clarté moyenne passe de 3,85 à 3,88. Les 17 jeux sans réévaluation conservent leur échantillon, leurs axes et leur version. Les cinq réévaluations restent partielles.
 
 [Départ](https://github.com/yannick-fontan-1981/sra-playground/commit/c668ec4c361eaa78e4fcd849f319b288cde4e9dc) · [Code de campagne](https://github.com/yannick-fontan-1981/sra-playground/commit/ed26a001489fe6e70c69c6dd5435d7292d3516bc) · [Campagne et navigateur](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48711693641) · [Conservation](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48711693671) · [Intégration](INTEGRATION.md)
@@ -50,6 +50,19 @@ Les 3 888 gestes couvrent 143 niveaux dans 22 jeux. Sur 11 664 champs, les blanc
 - Observed passe de 3 006 à 3 037 blancs, avec 851 orange.
 
 Les [51 avis](verdicts.json) utilisent le choix antérieur et les références publiques disponibles au bon instant. Le [contrôle de conservation](supplement/retention.mjs) retrouve 10 083 signatures inchangées et quinze remplaçantes relues. Aucun retrait. Les 11 336 signatures externes et les 127, 101 et 83 avis des campagnes 6, 7 et 8 sont préservés, y compris les 46 champs LOGI A8–30. Les douze Why SPOR, le registre SS07 entier et les positions protégées restent identiques. [Contrôle des branches](checks/overlap.json).
+
+## Vérifications et synchronisation
+
+[Reçu de qualification](checks/qualification.json). La dernière source entièrement testée est ed26a001489fe6e70c69c6dd5435d7292d3516bc. Les archives natives n’ont pas été rejouées puisque les commandes, les faits capturés et les producteurs natifs n’ont pas changé.
+
+- [Run de campagne 48711693641](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48711693641). 566 tests réussis, aucune omission ni échec. Continuité sur 27 jeux, 175 niveaux et 8 551 commandes. Les reconstitutions historiques C4–C9 et la projection commune retrouvent leurs registres. TypeScript et la construction sont réussis.
+- [Conservation 48711693671](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48711693671). 18 tests réussis, construction ordinaire et conservation FT09, SPOR, ESCT et recovery. [Artefact 16486093996](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48711693671/artifacts/16486093996).
+- [Playground et comparaisons 16486034598](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48711693641/artifacts/16486034598). 11 664 champs, 11 656 images historiques, 544 liens vérifiés, 726 sauts et 62 captures. Les 33 095 destinations présentes sont retrouvées dans les parcours. [Comparaison C8/C9](checks/dom.json), zéro écart hors des 51 avis. Huit canevas supplémentaires sont vérifiés séparément, puis les captures de SS07 A347 et A367 sont inspectées. Le seul essai neuf est R11L depuis L1, victoire en 97 gestes sur six niveaux.
+- [Témoins interlots 16486546946](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48711693641/artifacts/16486546946). 33 champs, 33 images et 73 liens vérifiés sans erreur.
+- Depuis le début du premier job jusqu’à la fin du dernier, le temps mural est de 13 min 42 s. Trois jobs ont tourné simultanément au maximum. Il n’y a pas de nouvelle durée de rejeu pour la campagne des 22 jeux. L’essai R11L ne dispose pas d’un chronomètre autonome.
+- L’environnement local s’est déconnecté pendant le premier clonage. Quelques essais locaux de TypeScript et Chromium ont été interrompus. Le contrôle réduit par niveau a vérifié 210 champs sur 213 avant un plantage sur RE86 A356, dont le texte est resté orange. Les contrôles complets sur GitHub, y compris cette action, sont réussis. Les 15 nouveaux tests locaux et la reconstitution C8/C9 locale ont aussi réussi.
+- Main courant 1e48ce6c03513fe87ef14be3f751fe5031a7fd01, entièrement inclus. [Avant et après synchronisation](checks/post-main.json), 1b5d2483501020c5833b563d328f3e8e869ed50f dans les deux cas, zéro commit de retard. Aucune fusion supplémentaire nécessaire. Le commit de clôture suivant ne modifie que les documents et les reçus. Aucun envoi du lot vers main et aucune publication du site.
+- Les autres branches ont été relevées à nouveau après la qualification. Le contrôle de recouvrement conserve les 219 Check SS07 et les 26 renouvellements déjà documentés. Aucune des 51 décisions de C9 ne recoupe leurs changements de registre. Les conflits de source restent consignés pour la future intégration commune.
 
 ## Suite
 

@@ -1,13 +1,13 @@
 {
   "refs": {
-    "1": "0b42d55215b144f0ff29d485df2f6f305367c5a8",
-    "2": "ed26a001489fe6e70c69c6dd5435d7292d3516bc",
-    "3": "f94202be4c85c55dbd478ff1194f24136f650eba",
-    "4": "3bf3fed936de0af3297cb5f8621afeedab5c5754",
-    "5": "10369cc8dca6ff5cee3a72d4387a7bbf474aae33",
+    "1": "599d440013c2493fa43a7ce2388c7b08261c877c",
+    "2": "1b5d2483501020c5833b563d328f3e8e869ed50f",
+    "3": "2fe4d72bfe53a7ce588adc0c8ec99838b850e572",
+    "4": "ebdf07b1e470a980d89874aa98ca681e390500ac",
+    "5": "51c48277a5a7cdf289d3c30e002aa2ad1678ae58",
     "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01"
   },
-  "remoteLot2": "ed26a001489fe6e70c69c6dd5435d7292d3516bc",
+  "remoteLot2": "1b5d2483501020c5833b563d328f3e8e869ed50f",
   "baselineLot2": "c668ec4c361eaa78e4fcd849f319b288cde4e9dc",
   "previousLot5": "f59dbead86bf57b5cc48f96c6691d0b5996b1717",
   "sourceScope": "src and scripts (.ts, .tsx, .js, .mjs), common changes relative to main, git merge-file",
