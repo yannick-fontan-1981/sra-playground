@@ -2,7 +2,9 @@
 
 ## 10 décembre 2026 · Quatrième campagne
 
-[Reprise et contrôles](campaign-4/REPRISE.md)
+[Bilan des 21 jeux](campaign-4/BILAN-21.md) · [Contrôles](campaign-4/CONTROLES.md) · [Reprise](campaign-4/REPRISE.md) · [Intégration](../sic-clarity-integration/lot-1-campaign-4.md)
+
+**10 789 champs blancs sur 11 661, soit 92,5 %.** 3 274 triplets entièrement blancs. Moyenne éditoriale de 4,37 sur 5, 21 jeux à 4 ou plus et trois à 4,5. La projection de revue reste distincte du résumé ordinaire. Le lot est à jour de main. Aucune publication.
 
 - Série 1 · REGN +111, SS03 +84, FUIT +47. Le déplacement mesuré, la traction différée et les réponses concurrentes sont distingués. REGN A92 révise aussi un blanc. Les anciennes formulations sont conservées sur les projections de barrière incomplètes.
 - Série 2 · GIGO +59, EVAS +78, SWCH +147. L’ouverture, le coût du détour, la recharge et l’éclairage sont mesurés séparément. Les contacts ambigus et les fins sans mesure restent ouverts.
@@ -11,7 +13,6 @@
 - Série 5 · FITE +30, KEYD +33, THER +32, ISOS +25. Les mesures et résultats de détour sont localisés. La confirmation de position ne suffit pas pour qualifier tout le trajet.
 - Série 6 · GORI +12, SP80 +19, HOLE +9, SB26 +8, KLOT +6. Les derniers écarts de surface et les essais de commande sont confrontés aux champs hérités. Les données trop ambiguës restent orange.
 - Relecture transversale · REGN gagne encore 21 champs, dont les attentes de mobilité, le contrôle de la préparation et l’essai du repère. Les moments décisifs complets passent à 34 sur 37.
-<!-- suite C4 -->
 
 ## 10 décembre 2026 · Troisième campagne
 

@@ -41,7 +41,7 @@ Les notes sont sur 5. Les flèches indiquent les nombres de champs blancs et de 
 
 Le [barème commun](../../sic-choice-rationale-109/explainability-rubric.md) donne un cinquième à chaque axe. Les quatre premiers sont des jugements éditoriaux. La lecture reprend les 102 ancrages de C3 et étend la sélection à 147 commandes, avec le reset au passage de SS04 A130 à A131. Le cinquième axe conserve les 1 305 moments décisifs. Les trois textes, les faits et une référence préalable sont réunis pour 1 267 moments contre 1 225 en C3. La couverture en blanc ne participe pas à la formule.
 
-Les validations sont indépendantes pour chaque champ. Les 1 976 comparaisons supplémentaires ont conduit à 1 494 admissions, à la réécriture d’un blanc et au maintien de 398 anciens blancs et de 83 textes orange. Il reste aussi 789 champs orange sans nouvelle proposition comparable. Les données de base, les verdicts historiques et les 9 295 admissions sont conservés. [Décisions](decisions.json) · [Mesures et empreintes](counts.json) · [Notes et empreintes](notes.json)
+Les validations sont indépendantes pour chaque champ. Les 1 976 comparaisons supplémentaires ont conduit à 1 494 admissions, à la réécriture d’un blanc et au maintien de 398 anciens blancs et de 83 textes orange. Il reste aussi 789 champs orange sans nouvelle proposition comparable. Les données de base, les verdicts historiques et les 9 295 admissions sont conservés. [Décisions](decisions.json) · [Refus motivés](refus.json) · [Mesures et empreintes](counts.json) · [Notes et empreintes](notes.json)
 
 | Jeu | Clarté | Fidélité | Enchaînement | Preuves | Couverture décisive | Moments complets | Nouvelles admissions |
 |---|---:|---:|---:|---:|---:|---:|---:|
