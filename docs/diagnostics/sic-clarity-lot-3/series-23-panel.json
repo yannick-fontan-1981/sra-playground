@@ -1,5 +1,5 @@
 {
-  "phase": "review",
+  "phase": "strict",
   "series": 23,
   "groups": [
     [
@@ -38,5 +38,5 @@
       "DAME"
     ]
   ],
-  "reviewRevision": 1
+  "reviewRevision": 2
 }

@@ -1,0 +1,302 @@
+{
+  "source": "8a1cedbf75051711e6f27bd160c42fbc9303e9ec",
+  "run": 48787528624,
+  "panelRun": 48787528593,
+  "rechecked": {
+    "SS01": {
+      "Why": [
+        42,
+        43,
+        57,
+        58,
+        59,
+        111,
+        114,
+        115,
+        116,
+        124,
+        127,
+        137,
+        138,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        153,
+        157,
+        163,
+        164,
+        165,
+        166,
+        167,
+        170,
+        173,
+        183,
+        184,
+        185,
+        186,
+        230,
+        234,
+        242,
+        313,
+        314,
+        332,
+        345,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        369,
+        370,
+        371,
+        375,
+        376,
+        379,
+        382,
+        388,
+        389,
+        392,
+        434,
+        438,
+        439,
+        440,
+        442
+      ],
+      "Check": [],
+      "Observed": []
+    },
+    "SS05": {
+      "Why": [
+        153,
+        169,
+        171,
+        172,
+        176,
+        177,
+        178,
+        185,
+        201,
+        204,
+        205,
+        217,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        312,
+        314,
+        315,
+        316,
+        317,
+        350,
+        368,
+        371,
+        372,
+        373,
+        374,
+        381,
+        382,
+        383,
+        385,
+        386,
+        387,
+        388,
+        389,
+        391,
+        392,
+        393
+      ],
+      "Check": [
+        382,
+        383,
+        384,
+        388
+      ],
+      "Observed": []
+    }
+  },
+  "votes": [
+    {
+      "game": "SS01",
+      "channel": "Check",
+      "actions": [
+        191,
+        269,
+        298
+      ],
+      "reason": "La position mesurable annoncée avant le geste complète le contrôle du passage au niveau suivant. Le retour unique est désormais disponible pour tester cette attente."
+    },
+    {
+      "game": "SS01",
+      "channel": "Observed",
+      "actions": [
+        38,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "reason": "Réévaluation sans changement de texte. Le centre mesuré reste dans la cellule prévue. La réponse vérifie aussi l’immobilité de l’autre pièce, absente du constat hérité."
+    },
+    {
+      "game": "SS05",
+      "channel": "Why",
+      "actions": [
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        369,
+        370,
+        377,
+        378,
+        379,
+        380
+      ],
+      "reason": "La commande situe la prochaine étape et relie la marque à un passage identifié dont l’ouverture reste hypothétique."
+    },
+    {
+      "game": "PRTL",
+      "channel": "Why",
+      "actions": [
+        28,
+        30,
+        31,
+        32,
+        43,
+        44,
+        45,
+        46,
+        59,
+        60,
+        61,
+        62
+      ],
+      "reason": "La couleur choisie, la surface et le rôle de la paire distinguent sélection et pose."
+    },
+    {
+      "game": "PRTL",
+      "channel": "Check",
+      "actions": [
+        28,
+        30,
+        31,
+        32,
+        43,
+        44,
+        45,
+        46,
+        59,
+        60,
+        61,
+        62
+      ],
+      "reason": "L’état du symbole et la position du personnage sont vérifiables séparément, ainsi que le rapprochement de la charge à A32."
+    },
+    {
+      "game": "PRTL",
+      "channel": "Why",
+      "actions": [
+        33,
+        55,
+        97
+      ],
+      "reason": "Le contrôle de prise, la charge et sa future plaque sont localisés avant la prise."
+    },
+    {
+      "game": "PRTL",
+      "channel": "Check",
+      "actions": [
+        34,
+        70,
+        103
+      ],
+      "reason": "Le contrôle situe la plaque et le passage. A103 exige aussi que l’autre appui reste occupé."
+    },
+    {
+      "game": "STCK",
+      "channel": "Check",
+      "actions": [
+        16,
+        17,
+        18,
+        26,
+        27,
+        28,
+        38,
+        39
+      ],
+      "reason": "La prévision unique indique où la pile s’arrêtera et quelles couches doivent rester ailleurs. Le dernier contact peut faire disparaître les autres piles."
+    },
+    {
+      "game": "LF52",
+      "channel": "Why",
+      "actions": [
+        156
+      ],
+      "reason": "La révision vient du suivi inattendu qui vient d’être mesuré. Le nouveau plan anticipe les deux mouvements et situe le saut."
+    },
+    {
+      "game": "LF52",
+      "channel": "Check",
+      "actions": [
+        155,
+        156
+      ],
+      "reason": "L’attente distingue la position du premier contour et la stabilité puis le déplacement du suivant."
+    },
+    {
+      "game": "LF52",
+      "channel": "Observed",
+      "actions": [
+        23
+      ],
+      "reason": "Le bord apparaît autour du sujet. La destination change, sans préjuger du saut."
+    },
+    {
+      "game": "LF52",
+      "channel": "Observed",
+      "actions": [
+        155,
+        156
+      ],
+      "reason": "Chaque déplacement est mesuré séparément. La même relation de suivi dément puis confirme les prévisions successives."
+    }
+  ],
+  "reserves": {
+    "SS01": {
+      "Why": "Les priorités ne chiffrent pas toujours les alternatives. Le précédent de contact ne détaille pas le critère visuel comme le fait le texte hérité.",
+      "Observed": "La stabilité des commandes disparaît du constat bref. Garder la version héritée."
+    },
+    "SS05": {
+      "Why": "Le regroupement des trois marques perd leur position. Certains supports manquent de justification locale ou le texte privilégie une cible plus lointaine que le prochain contrôle."
+    },
+    "PRTL": {
+      "Why": "L’avantage sur le trajet déjà situé est insuffisant ou la finalité est répétée.",
+      "Check": "L’hérité garde un effet, une position ou une distinction utiles.",
+      "Observed": "Le changement de pixels ne désigne pas un objet avec assez de précision."
+    },
+    "STCK": {
+      "Check": "Le décompte seul ou l’édition à poste fixe ne gagne rien sur l’hérité. La reprise sans acteur visible en dit moins."
+    },
+    "LF52": {
+      "Why": "A155 mêle coordonnées en pixels et en cases et omet le précédent de déplacement confirmé.",
+      "Check": "La comparaison ne montre pas de gain net sur la prévision héritée.",
+      "Observed": "La variation du bord ou de la destination ne suffit pas à garantir un saut. Seules les lectures vérifiées individuellement sont retenues."
+    }
+  }
+}

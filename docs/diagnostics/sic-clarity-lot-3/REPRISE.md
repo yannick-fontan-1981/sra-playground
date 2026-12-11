@@ -1,5 +1,9 @@
 # Reprise — SIC explicabilité, lot 3
-## Série 23 · Revue native en cours
+## Série 23 · Qualification stricte en cours
+
+Les deux runs de revue sont réussis. Le groupe dédié a franchi LF52 L7 en 67 478 ms sur 105 000 et terminé 713 gestes. Les 21 jeux conservent leurs 141 niveaux et 3 909 gestes. Les votes sont conservés dans [votes-23.json](votes-23.json). La [comparaison](series-23-field-comparison.json) est séparée par champ. Les 67 nouveaux votes proposés ne seront comptés qu’après contrôle des signatures et de la couleur effective.
+
+La référence reste le dernier main intégré, sans modification sur main. Vérifier de nouveau après les contrôles.
 
 Source de revue `8a1cedbf75051711e6f27bd160c42fbc9303e9ec`, runs 48787528624 et 48787528593. La comparaison locale SS01/SS05 vérifie les 837 gestes. Les nouveaux textes modifient 72 Why de SS01, 80 Why et quatre Check de SS05. Les 374 signatures antérieures à réexaminer incluent des champs dont seul le choix signé a changé. Les 28 comparaisons, les 13 interruptions et le motif du reset L6 à 279 sont identiques. Les trois retours immobiles disposent de deux images publiques. Le lecteur doit encore les retrouver dans Chromium.
 

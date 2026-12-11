@@ -24,7 +24,7 @@ def rows(root,g):
  return data
 def version(r,key):
  # Include alternatives, keeping a contradicted or incomplete observation separate.
- return [v['text'] for v in r['options'][key] if v.get('text')]
+ return list(dict.fromkeys(v['text'] for v in r['options'][key] if v.get('text')))
 def check(base,now,game):
  before=rows(base,game)
  after=rows(now,game)
