@@ -110,3 +110,9 @@ Recomptage sur les lignes visibles, avec une paire composé/orange par colonne, 
 ## Vérification sur le domaine privé ouverte
 
 La session propriétaire est désormais ouverte. Accès et version contrôlés à nouveau, v384 sur main a1be1762. DC22 et SS04 ont démarré depuis le L1 en SIC avec les liens runThrough. Poursuivre la lecture directe des champs, des preuves et des compteurs sur l’URL hébergée. Pour les 21 jeux, utiliser les cibles des rapports : DC22, CD82, ETAG, EVAS, FITE, FUIT, GIGO, GORI, HOLE, ISOS, KEYD, KLOT, REGN, SP80, SWCH et THER ont 6 niveaux, G50T en a 7, SB26, SS03 et SS04 en ont 8 et TU93 en a 9. Vérifier l’arrivée depuis L1 et les commandes avant d’ouvrir Objectives, Summary.
+
+## Premières observations sur le site
+
+Les 21 compteurs Why, Check et Observed des sept premiers résumés lus sur le domaine privé (SS04, THER, ISOS, FUIT, HOLE, GORI et KLOT) concordent, 1 396 composés, 1 418 orange et 0 absent. SS04 a gagné en 443 actions, niveau 4 après Right à A130. Les trois champs du reset apparaissent en blanc, le tableau de récupération montre la disposition rétablie, le clic A120 ouvre « Action 120 · Up ». Les deux premiers champs du geste perdu restent orange. La note provisoire affichée correspond à F et ne peut servir à noter le résumé livré.
+
+Pendant les parcours, [#326](https://github.com/yannick-fontan-1981/sra-playground/pull/326) a intégré PRSM, main `7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6`, descendant de la fusion #321. Le site est passé à la v385, source `a1f943ad21608134999014bb5728e04099567b76`. Conserver cette publication plus récente. Plusieurs onglets ont été interrompus avec la charge du navigateur, y compris DC22 au L4. Repartir depuis le L1 et ne compter que les parcours avec victoire et tableau complet.
