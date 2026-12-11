@@ -59,15 +59,20 @@ function observe(x:Row){
   const [l,t,r,d]=p.box,[u,v]=locate(p,key(x.command),x);
   ensure(b.frame[v]?.[u]===p.shape.color&&same(b.frames.at(-1),b.frame));
   let inside=0,outside=0;
+  const dyes=new Map<string,number>();
   for(const [y,row] of a.frame.entries()){
     ensure(row.length===b.frame[y]?.length);
     for(const [i,color] of row.entries())if(color!==b.frame[y]![i]){
-      if(i>=l&&i<=r&&y>=t&&y<=d)inside++;else outside++;
+      if(i>=l&&i<=r&&y>=t&&y<=d){
+        const change=ink(color,x.palette)+' to '+ink(b.frame[y]![i]!,x.palette);
+        dyes.set(change,(dyes.get(change)??0)+1);inside++;
+      }else outside++;
     }
   }
-  ensure(inside>1&&outside>1);
-  return prose('the clicked pixel at '+at([u,v])+' finished '+ink(p.shape.color,x.palette)+', just as it started',
-    inside+' pixels changed inside the box around the shape and '+outside+' outside it',
+  ensure(inside>1&&outside>1&&dyes.size<=2);
+  const detail=[...dyes].map(([change,count])=>count+' from '+change).join(' and ');
+  return prose('the pixel at '+at([u,v])+' ended as it began, '+ink(p.shape.color,x.palette),
+    inside+' pixels changed inside the box around the shape ('+detail+') and '+outside+' outside',
     'the same '+units(a.availableActionIds.length,'command')+' remained available');
 }
 export function createTrialReading(){
