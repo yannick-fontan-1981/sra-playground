@@ -25,3 +25,7 @@ Le ZIP d’audit C9 a été rapproché de son empreinte. Reconstruction indépen
 ## Série 4 · Onze jeux et témoins
 
 2 835 commandes, un reset et 330 ancrages. Les 80 refus antérieurs ont été vérifiés aux mêmes positions dans le rendu C9. Les 76 signatures et les quatre concordances potentielles restent en place. G50T A280 au pas 11, SS03 A49/A167/A169 et le reset de SS04 ont été relus. Aucune réécriture retenue dans ce groupe. Le contrôle local de continuité réussit sur les 26 fichiers des 27 jeux protégés. Les quatre rapprochements de tickets concordent.
+
+## Gel pour qualification
+
+47 propositions retenues sur 47 après protection des signatures, concordances, reproductions et témoins. Les 80 refus de C9 gardent leur statut et leur texte. Reconstruction C10 indépendante identique sur 21 jeux. Les 11 614 autres enregistrements, les 81 champs témoins et la totalité des admissions restent identiques. Les quatre tests de projection et les 51 tests des lecteurs passent. Les 649 ancrages sont répartis en sept groupes selon les durées observées en C9. Les contrôles du résumé ordinaire et les deux expériences conservent leurs résultats.
