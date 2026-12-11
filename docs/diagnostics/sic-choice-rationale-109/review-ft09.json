@@ -35,7 +35,7 @@
     },
     {
       "path": "src/sic/resolution-summary.ts",
-      "sha256": "0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda"
+      "sha256": "36aba6c82062817f19d5d4f7b5da800f9c9ff5686d04ff1fa2829d4827e9a078"
     },
     {
       "path": "src/sic/completion-evidence.ts",

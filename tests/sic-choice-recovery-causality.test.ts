@@ -42,11 +42,11 @@ test('the transport reset consumes a current closure proof, not a stale or absen
     priorPushes: ['ACTION1'], remainingPushes: [] };
   family.restore(memory);
   const blocked = reset(family.requestedStopRationale!(observation, sicObservedTransportDeadlock), sicObservedTransportDeadlock);
-  assert.match(blocked.why, /SIC found no available push for the movable piece/);
+  assert.match(blocked.why, /The last push left no room to push the movable piece/);
   memory.contactFrontier.deadlock.repair.remainingPushes = ['ACTION2'];
   family.restore(memory);
   assert.doesNotMatch(reset(family.requestedStopRationale!(observation, sicObservedTransportDeadlock), sicObservedTransportDeadlock).why,
-    /no available push/);
+    /left no room/);
   memory.contactFrontier.deadlock.ref = prior;
   family.restore(memory);
   assert.equal(family.requestedStopReason!(observation), null);
