@@ -1,8 +1,12 @@
 # Reprise — SIC explicabilité, lot 3
 
-## Série 20 · Revue en cours · SS01 et SS05
+## Série 20 · Revue terminée, contrôle strict en cours
 
-Départ `3d239957`. Artefacts de série 19 vérifiés avant tout rejeu. Les premiers producteurs sont sur `af963e24` et `2bc0b941`. Premier rejeu depuis L1 réussi sur `a5f67b85` (run 48690750190, artefact 16477940693). Sur les 837 gestes, 58 Check restaurés et 276 comptages remplacés. Empreintes historiques réconciliées sur `4beda3a6`. La seconde lecture resserre les marches sans charge et les séries de marques tenues. La première synchronisation après rejeu confirme `1e48ce6c` déjà intégré. Comparer chaque champ aux deux versions, conserver les 1 336 admissions, puis synchroniser main et contrôler le registre, la continuité et Chromium. Aucun déploiement.
+Branche `codex/sic-clarity-lot-3`, départ `3d239957`. Corrections `af963e24`, `2bc0b941`, `a5f67b85`. Premier rejeu depuis L1 réussi (run 48690750190, artefact 16477940693). Empreintes historiques réconciliées sur `4beda3a6`. Le second rejeu [48692480451](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48692480451) sur `e3ba159b` allège le guidage et les énumérations. Artefact 16478531080, SHA-256 `7197582acd9e313c196e22a0cb92ac98f472173088f6c1ec4c7d23deb1efdecf`. La validation locale retrouve les mêmes 837 décisions et preuves. [Revue](series-20.md) et [notes](SCORES.md). Synchronisation après campagne, `origin/main` à `1e48ce6c` déjà intégré. Aucun déploiement.
+
+- SS01 obtient 4,3 sur 5, avec 1028 blancs et 304 orange. Les 26 Check absents sont composés, dont 26 admis. Les comptages en tête d’Observed passent de 199 à 29.
+- SS05 obtient 4,3 sur 5, avec 845 blancs et 334 orange. Les 32 Check absents sont composés, dont 28 admis. Les comptages en tête d’Observed passent de 106 à 0.
+- Préserver les 1 873 admissions, dont les 1 336 de série 19. La revue compare chaque champ à l’hérité. Le registre exact correspond à 566 Why, 767 Check et 540 Observed.
 
 ## Série 19 · Terminée · SS01 et SS05
 
