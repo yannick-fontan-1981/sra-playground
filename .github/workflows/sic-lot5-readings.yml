@@ -12,8 +12,8 @@ jobs:
     timeout-minutes: 40
     env:
       GH_TOKEN: ${{ github.token }}
-      SOURCE: '6ea1d0b56f2730cd9d5fe4c7935e193174418af0'
-      RUN_ID: '48797941417'
+      SOURCE: '84e5335d62363673d99ff2bf841f147b1d3ad16e'
+      RUN_ID: '48799627269'
       D: docs/diagnostics/sic-clarity-lot-5
     steps:
       - uses: actions/checkout@v4

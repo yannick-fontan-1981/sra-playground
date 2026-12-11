@@ -8,6 +8,8 @@ Le contrôle relit les masques dans les images de décision et de retour. Les in
 
 Sur chacun de ces quatre départs, la troisième étape suppose un dessin en (10,7) avec une marque magenta en bas du masque de neuf pixels. Après Down, cette case est déjà uniforme. La case de Left, elle, reste conforme. A86, A94, A102 et A110 atteignent bien (9,7), mais la suite ne peut plus s’appuyer sur le dessin prévu. Le premier garde confirme le geste à A86 et A102. Il contredit le résultat d’ensemble à A94 et A110. Même si les quatre masques locaux ont changé, les deux derniers refus ne s’expliquent pas à eux seuls par ce changement.
 
+Un indice sépare les quatre cas. Le centre de la croix orange reste au même endroit sur chaque paire d’images. Sa position de départ change entre tentatives, en colonne 5 et successivement aux lignes 10, 9, 8 et 7. À A86 et A102, ses neuf pixels restent identiques. À A94, les deux coins de gauche deviennent magenta. À A110, le coin supérieur droit change aussi. Sur les deux retours refusés, le choix suivant ne reconnaît plus que la magenta. Les coins modifiés et la perte de reconnaissance coïncident. Cela ne démontre ni une disparition physique ni la cause interne exacte du refus.
+
 À A87, A95 et A103, Up remet une projection proche à portée d’un pas. Le gain attendu n’est plus que de deux cases. À A111, Left prépare un autre test. Au départ suivant, la position initiale et le motif de la troisième case sont revenus. La géométrie du trajet est à nouveau compatible avec l’observation. Le calcul garde les directions mesurées. Il ne garantit pas que le motif persistera.
 
 ## Une révision et ses six suites

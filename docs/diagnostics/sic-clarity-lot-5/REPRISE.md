@@ -1,5 +1,11 @@
 # SIC · Lot 5 · Reprise du 11 décembre 2026
 
+## Campagne 8 · Contrôles en cours
+
+Le [journal](campagne-8-journal.md) expose le refus du premier gel à SS06 A189. La correction limite la condition des positions inversées à la preuve d’un échange.
+
+Source corrigée `84e5335d62363673d99ff2bf841f147b1d3ad16e`, [rejeux des quinze groupes](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48799627269) et [contrôles ciblés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48799627218). Reprendre les reçus sur cette seule source. Les séries [A](campagne-8-a.md), [B](campagne-8-b.md), [C](campagne-8-c.md) et [D](campagne-8-d.md) sont des lectures préparatoires. La campagne 7 reste la référence qualifiée jusqu’à la reconstruction et à la vérification du rendu de chaque changement. Conserver le tableau des 21 jeux et le prompt autonome de campagne suivante à chaque génération.
+
 ## Campagne 7 · Clôture du 11 décembre 2026 à Recife
 
 **6 189 blancs sur 11 667 (53,05 %), 5 478 orange (46,95 %), aucun absent.** Le gain de 202 champs représente 1,73 point. Les 31 améliorations de textes blancs et 123 renouvellements à texte identique sont comptés séparément.

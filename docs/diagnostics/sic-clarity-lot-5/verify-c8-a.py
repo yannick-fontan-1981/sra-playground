@@ -72,13 +72,25 @@ for raw in (args.group/'run.jsonl.audit.jsonl').open('rb'):
             assert third['tile']==glyph(square)!=glyph(square,True) and a['gain']==14
             assert len(steps)==7 and f['index']==0
             expected[n]=(square,third['tile'],glyph(square,True))
+            other,=[a for a in f['actors'] if a['ink']!=f['actor']]
+            assert other['cell']==[4,9-(n-85)//8] and body(other['cell'],other['ink'])
+            hits['starts']+=1
         elif n-1 in long:
             square,predicted,actual=expected[n-1]
             assert f['index']==1 and glyph(square)==actual==glyph(square,True)!=predicted
             assert steps[2]['tile']==predicted
             assert r['receipt']['nativeCheck']['matched']==(n in (86,102))
+            peer,=[a for a in f['actors'] if a['ink']!=f['actor']]
+            old,new=tile(peer['cell']),tile(peer['cell'],True)
+            assert body(peer['cell'],peer['ink']) and body(peer['cell'],peer['ink'],True)
+            corners=[i for i in range(9) if old[i]!=new[i]]
+            assert corners=={86:[],94:[0,6],102:[],110:[0,2,6]}[n]
+            assert all(new[i]==f['actor'] for i in corners)
+            if corners:hits['changedCorners']+=1
         else:
             assert len(steps)==1 and a['gain']==2 and f['command']=='ACTION1'
+    if n in (87,95,103,111):
+        assert len(f['actors'])==(1 if n in (95,111) else 2)
     change=f.get('routeChange')
     if change:
         assert all(ref in c['evidence'] for ref in change['evidence'])
