@@ -28,3 +28,7 @@ Série B. Un seul geste de SS06 change entre les deux gels, A189. Les trois cham
 Série D. Les groupes de GMAP, CASC et RSWP et leurs témoins gardent les mêmes champs entre les deux gels. Les 28 Check unitaires de DICO sont désormais individualisés, contre sept textes distincts auparavant. La longueur moyenne de la proposition passe de 199,2 à 207,5 caractères, sans compter la mention orange. L’amélioration porte sur l’identification de l’essai, pas sur la longueur. La visibilité reste à valider dans Chromium.
 
 La comparaison de campagne 7 avec la source corrigée est impérative avant la clôture. Les gestes ciblés pour la navigation ne sont pas tous des décisions évaluées.
+
+## Registre soumis à Chromium
+
+Les seize jobs de 48799627269 ont réussi. Les sept archives qui portent les séries ont été comparées séparément. Seul A189 de SS06 diffère du premier gel. La liste par champ distingue 194 nouvelles admissions, 89 améliorations de textes déjà blancs et 43 renouvellements à texte identique. Les 326 décisions de champ ont une clé précise. Seules les 283 modifications visibles désignées sont permises. Le contrôle intégral et la reconstruction restent nécessaires à la clôture.
