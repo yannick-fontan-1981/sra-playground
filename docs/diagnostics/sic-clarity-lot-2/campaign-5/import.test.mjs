@@ -1,3 +1,4 @@
+import {tenthRegistry} from '../campaign-11/import-reviews.mjs';
 import {ninthRegistry} from '../campaign-10/import-reviews.mjs';
 import {eighthRegistry} from '../campaign-9/import-reviews.mjs';
 import {seventhRegistry} from '../campaign-8/import-reviews.mjs';
@@ -11,7 +12,7 @@ import { withFifthCampaign } from './import-reviews.mjs';
 
 test('All recorded C5 and prior signatures agree with the compiled registry',()=>{
   const initial=readFieldReviews(), merged=withFifthCampaign(initial);
-  const exact=fifthRegistry(sixthRegistry(seventhRegistry(eighthRegistry(ninthRegistry(JSON.parse(readFileSync('src/sic/exact-field-reviews.json')))))));
+  const exact=fifthRegistry(sixthRegistry(seventhRegistry(eighthRegistry(ninthRegistry(tenthRegistry(JSON.parse(readFileSync('src/sic/exact-field-reviews.json'))))))));
   for(const [k,signature] of merged.lotTwoSignatures) {
     const [g,n,f]=k.split('/');
     assert.equal(exact[g][f][n-1],signature,k);

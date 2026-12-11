@@ -1,3 +1,4 @@
+import { previewReading } from './witness-preview-reading.ts';
 import { probeReading } from './probe-reading.ts';
 import { conciseProjection } from './concise-projection-en.ts';
 import { checkBalanceReading } from './check-balance-reading.ts';
@@ -138,7 +139,7 @@ export function planReading(input: FieldInput): { text: string; signature: strin
   if (!scope || Number(scope[2]) !== level || !Number.isSafeInteger(sequence) || sequence < 0
     || !equal(clause, field === 'reason' ? choiceReasonClause(choice) : choice.expected)) return;
   if (field === 'reason' && choice.goal && equal(explanationClauseShape(choice.clause), explanationClauseShape(choice.goal))) return;
-  let text = probeReading(choice, field) ?? actorPrediction(choice, palette, field) ?? conciseChoice(choice, palette, field)
+  let text = probeReading(choice, field) ?? previewReading(choice, field) ?? actorPrediction(choice, palette, field) ?? conciseChoice(choice, palette, field)
     ?? checkBalanceReading(choice, palette, field) ?? conciseProjection(choice, palette, field)
     ?? (field === 'expectation' ? carryCheck(choice, palette) ?? transitionCheck(choice, palette)
       : carryReason(choice, palette) ?? transitionReason(choice, palette));

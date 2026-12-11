@@ -12,5 +12,19 @@
       "Le premier essai renseigne le suivant. Après les quatre sondes, A119 réduit l’écart, A168 déplace le couple sans le réduire. Le choix de toute la route n’est pas réexpliqué.",
       "Les positions proviennent des deux grilles. Les passages sont contrôlés indépendamment du compteur de pixels. Le repérage des plaques reste collectif."
     ]
+  },
+  "CGWL": {
+    "axes": [
+      4.3,
+      4.6,
+      4.5,
+      4.7
+    ],
+    "comments": [
+      "Les deux lignes voisines permettent de retrouver le centre exact. Le Check n’invente plus des pièces semblables. Le détail des zones animées reste dense.",
+      "Chaque nouvel essai reprend un témoin d’un niveau antérieur et une marque précise. La position finale limite la conclusion à la prédiction testée.",
+      "Le changement de cible entre les deux essais de Right devient visible. La suite montre un autre moyen d’approcher un objet, sans en attribuer la cause à cette seule expérience.",
+      "Les deux grilles, le retour de l’expérience, la première région animée et le témoin antérieur sont vérifiés. Les essais de transport hors de ce cas restent distincts."
+    ]
   }
 }

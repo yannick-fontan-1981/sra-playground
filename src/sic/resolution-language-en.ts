@@ -1,3 +1,4 @@
+import { previewResultText } from './witness-preview-reading.ts';
 import { captureChoiceRationale, choiceReasonClause, type CapturedChoiceRationale } from './choice-rationale.ts';
 import { action, count, hasBoundWording, input, noun, reference, relate, renderSentence, such, type Clause } from './reasoning-english.ts';
 import type { ResolutionLevel, ResolutionStep } from './resolution-summary.ts';
@@ -8,6 +9,10 @@ import type { ResolutionLevel, ResolutionStep } from './resolution-summary.ts';
 export function resolutionSentence(clause: Clause | undefined, palette: readonly string[] = [],
   choice?: CapturedChoiceRationale): string | undefined {
   if (!clause) return;
+  if (choice?.criterion === 'prepared.recheck_witnessed_preview') {
+    const preview = previewResultText(choice,clause);
+    if (preview) return preview;
+  }
   if (hasBoundWording(clause, palette)) return renderSentence(clause, palette);
   if (!choice || !captureChoiceRationale(choice, choice.capturedAt, choice.continuation)) return;
   const encoded = JSON.stringify(clause);
