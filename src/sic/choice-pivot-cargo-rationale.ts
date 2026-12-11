@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 const cell = (p: readonly number[]) => site(p[0]! + 1, p[1]! + 1);
 const command = (ref: string) => input(Number(ref.replace(/^ACTION/, '')));
@@ -233,11 +233,11 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
     clauses.push(plannedDestination(facts.placement));
   }
   if (equalDetour && comparison) {
-    clauses.push(action('require', { subject: noun('approach'), object: count('move',comparison.plannedMoves),
-      instrument: command(facts.input) }),
-      action('require', { subject: noun('route',{modifier:'shortest'}), object: count('move',comparison.plannedMoves),
-        destination: {preposition:'to',term:noun('position',{modifier:'same'})},
-        instrument: command(comparison.otherInputs[0]!) }));
+    // The cost of the full delivery plan below cannot break the tie
+    // between two routes to the same release stance.
+    clauses.push(action('tie', { subject: pair(command(facts.input), command(comparison.otherInputs[0]!)),
+      destination: { preposition: 'at', term: count('move', comparison.plannedMoves) },
+      purpose: action('reach', { object: noun('position', { modifier: 'same' }) }) }));
   } else if (facts.intent === 'move' && facts.approach !== null) {
     const length = action('require', { subject: noun('approach'), object: count('move', facts.approach) });
     clauses.push(facts.approachComparison ? relate('when', length,
