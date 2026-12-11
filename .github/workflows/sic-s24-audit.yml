@@ -1,0 +1,44 @@
+name: SIC lot 3 – vérification d’archives S24
+on:
+  push:
+    branches: ['codex/sic-clarity-lot-3-s24-audit-7b44decb']
+    paths: ['.github/workflows/sic-s24-audit.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Relire les archives du SHA qualifié et confirmer les deux sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=docs/diagnostics/sic-clarity-lot-3
+          test "$(git rev-parse HEAD^)" = '8596c33a4c5646d9f2864bcbd3ca5534da49944b'
+          git fetch --no-tags --depth=1 origin 45e36e7fcc40d9e3b5325ddc00a6dd606791727a
+          cp .s24-audit/* "$RUNNER_TEMP/"
+          git checkout --detach '8596c33a4c5646d9f2864bcbd3ca5534da49944b'
+          cp "$RUNNER_TEMP/series-24-manifest.json" "$RUNNER_TEMP/series-24-execution.json" "$d/"
+          npm ci
+          python "$RUNNER_TEMP/revalidate.py"
+          python "$RUNNER_TEMP/bilan.py"
+          python "$RUNNER_TEMP/reprise.py"
+          cat "$d/series-24-validation.json"
+          git diff --exit-code -- src scripts tests .github
+          git add -- "$d"/series-24-{manifest,execution,validation,results,signatures,coverage,display,jumps,witnesses,reading,continuity}.json "$d"/series-24.md "$d"/REPRISE.md "$d"/SCORES.md
+          git diff --cached --check
+          git diff --cached --stat
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m 'SIC S24 · Consolider les décisions, les notes des 21 jeux et les vérifications strictes'
+          git push origin HEAD:refs/heads/codex/sic-clarity-lot-3
+          git rev-parse HEAD
