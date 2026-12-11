@@ -1,0 +1,2052 @@
+{
+  "source": "d57682d259227060037e239373a2441ba6444737",
+  "run": 48680611424,
+  "job": 149634118630,
+  "artifact": 16473821294,
+  "sha256": "ac6ff09ab76d2f9de47d5f4b88b01a6ec32fba9a7e5408a9223a08fd0bb771ec",
+  "tests": {
+    "physical-tests": 45,
+    "producer-tests": 130,
+    "series-18-tests": 5,
+    "series-19-tests": 34
+  },
+  "replay": [
+    {
+      "code": "SS01",
+      "startedAt": "2026-12-11T00:30:32.669Z",
+      "finishedAt": "2026-12-11T00:32:36.077Z",
+      "verified": true,
+      "actions": 444,
+      "counts": [
+        36,
+        32,
+        42,
+        79,
+        61,
+        116,
+        37,
+        41
+      ],
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+        "actualTrace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "candidateFields": {
+        "Why": 444,
+        "Check": 418,
+        "Observed": 444
+      },
+      "wallMs": 116732,
+      "start": 1,
+      "workers": 1,
+      "recoveries": {
+        "reset": 1,
+        "undo": 0
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 36,
+          "limit": 44,
+          "activeMs": 8569,
+          "limitMs": 73000,
+          "prefix": "8c3b44dc69ee37c7eaccdec679323d3c862d14bda80b61aaaa08e4017e5fbe40"
+        },
+        {
+          "level": 2,
+          "actions": 32,
+          "limit": 39,
+          "activeMs": 4711,
+          "limitMs": 65000,
+          "prefix": "c7663bc2c446a1985c786790a15303093989753c6ee658dcb5b86e58a12d6406"
+        },
+        {
+          "level": 3,
+          "actions": 42,
+          "limit": 51,
+          "activeMs": 8112,
+          "limitMs": 86000,
+          "prefix": "9c75f359d15392809f063f07d6fa47aa156460df848cc1435ae936cdd309d182"
+        },
+        {
+          "level": 4,
+          "actions": 79,
+          "limit": 95,
+          "activeMs": 13145,
+          "limitMs": 160000,
+          "prefix": "41bef22c1250ba32c61b5495a62dd72d60f3ce79bac3c38a5b2fd157d7a2dfbf"
+        },
+        {
+          "level": 5,
+          "actions": 61,
+          "limit": 75,
+          "activeMs": 20583,
+          "limitMs": 126000,
+          "prefix": "96f7be54cbeb0407c80f6369e3a9d092da290419666235ec9298663c05ebbb08"
+        },
+        {
+          "level": 6,
+          "actions": 116,
+          "limit": 140,
+          "activeMs": 32223,
+          "limitMs": 235000,
+          "prefix": "fb0c8a6de3c932b9b7cf75297eeb24f01ac1e6813ae26e2215bad8aa4d611895"
+        },
+        {
+          "level": 7,
+          "actions": 37,
+          "limit": 45,
+          "activeMs": 9398,
+          "limitMs": 75000,
+          "prefix": "6fdb2480ae628efaffd35b66f2932e0b4531d57d00d09be8bbdca9c2cb572d80"
+        },
+        {
+          "level": 8,
+          "actions": 41,
+          "limit": 50,
+          "activeMs": 9217,
+          "limitMs": 84000,
+          "prefix": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044"
+        }
+      ]
+    },
+    {
+      "code": "SS05",
+      "startedAt": "2026-12-11T00:32:36.078Z",
+      "finishedAt": "2026-12-11T00:33:28.441Z",
+      "verified": true,
+      "actions": 393,
+      "counts": [
+        36,
+        65,
+        51,
+        87,
+        31,
+        26,
+        59,
+        38
+      ],
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+        "actualTrace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "candidateFields": {
+        "Why": 393,
+        "Check": 361,
+        "Observed": 393
+      },
+      "wallMs": 45936,
+      "start": 1,
+      "workers": 1,
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 36,
+          "limit": 44,
+          "activeMs": 5234,
+          "limitMs": 73000,
+          "prefix": "dc8e6b703554964fe38ce6ffd12e38be25c6b4390f6e7e0ea6c65dc0662894fb"
+        },
+        {
+          "level": 2,
+          "actions": 65,
+          "limit": 78,
+          "activeMs": 4296,
+          "limitMs": 132000,
+          "prefix": "6caab37eb1055492318aef8333ac32dd7241344ebfe8210eeb029455f5c521f5"
+        },
+        {
+          "level": 3,
+          "actions": 51,
+          "limit": 62,
+          "activeMs": 3794,
+          "limitMs": 104000,
+          "prefix": "8b8e6d359a949a58def35cceef7910ce015c57f9f91cd14aa46d829655c0758b"
+        },
+        {
+          "level": 4,
+          "actions": 87,
+          "limit": 105,
+          "activeMs": 5894,
+          "limitMs": 177000,
+          "prefix": "2c03c6f9087ab0e57a6632f39a09b5fb93c98e0c17369e54e3a718bd2fefff20"
+        },
+        {
+          "level": 5,
+          "actions": 31,
+          "limit": 38,
+          "activeMs": 3430,
+          "limitMs": 63000,
+          "prefix": "2abb36726ba80c29432edea110de9ba6310173e52165a4bf053a4dbdbb9d1e40"
+        },
+        {
+          "level": 6,
+          "actions": 26,
+          "limit": 32,
+          "activeMs": 2447,
+          "limitMs": 53000,
+          "prefix": "de89af8c8774c1384beadcd64e4ab1c4fce0aabe1c63f55a9e24e6ad72247ec9"
+        },
+        {
+          "level": 7,
+          "actions": 59,
+          "limit": 71,
+          "activeMs": 8183,
+          "limitMs": 120000,
+          "prefix": "bd6ea578ecc1f72c4e0c8e505dbbe85b76519472b94cfef6d2864bc638dd5a33"
+        },
+        {
+          "level": 8,
+          "actions": 38,
+          "limit": 46,
+          "activeMs": 5572,
+          "limitMs": 77000,
+          "prefix": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7"
+        }
+      ]
+    }
+  ],
+  "registry": {
+    "sha256": "b3afd467bfc39c10272686d30a3558a5589ab30ecf17e77b9ff74e6d2196debe",
+    "otherEntriesUnchanged": 80,
+    "games": {
+      "SS01": {
+        "negativeControls": 1213,
+        "sameSignatures": 210,
+        "wordingChanged": 44,
+        "fields": {
+          "Why": {
+            "previous": 84,
+            "white": 223,
+            "lost": [],
+            "orange": 221
+          },
+          "Check": {
+            "previous": 274,
+            "white": 353,
+            "lost": [],
+            "orange": 91
+          },
+          "Observed": {
+            "previous": 42,
+            "white": 134,
+            "lost": [],
+            "orange": 310
+          }
+        }
+      },
+      "SS05": {
+        "negativeControls": 1147,
+        "sameSignatures": 404,
+        "wordingChanged": 29,
+        "fields": {
+          "Why": {
+            "previous": 104,
+            "white": 129,
+            "lost": [],
+            "orange": 264
+          },
+          "Check": {
+            "previous": 287,
+            "white": 358,
+            "lost": [],
+            "orange": 35
+          },
+          "Observed": {
+            "previous": 100,
+            "white": 139,
+            "lost": [],
+            "orange": 254
+          }
+        }
+      }
+    }
+  },
+  "viewer": {
+    "colors": {
+      "composed_qualified": 154,
+      "prewritten": 38
+    },
+    "fields": 192,
+    "images": 187,
+    "links": 466,
+    "verified": true,
+    "errors": []
+  },
+  "samples": [
+    {
+      "game": "SS01",
+      "level": 1,
+      "action": 1,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "2ba8cc378dd8fd8f3bccf10399bf6d9a134a0b77129d702d0120014c672a4a99"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "4fe7b4adf32f673a2d90f81ea3ebbfffe36aa8d9bd0bb41df86a9ee389386f34"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "0a94b441b2488231376ce39d2d75a48299c3ac8c6ebd9d7fb9e339c28665747a"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 1,
+      "action": 2,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "8f3d1e66167d55cb05c77ef6666a5f94b7a09547fa469e256e724909238c8708"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "15df907282ec8e3e644d31239484997bb715e352fdab228b916d2e4518ec6d28"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "83174df1c8a1e1f694dbe4c0fb3fa819b5a535aa45341dc21118993dde049740"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 1,
+      "action": 8,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "b7fb3a40f436b54be254e11676215e0c3f55d411f6df4da68e945b540d8cda60"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "96e17a6fac93f516b0de1fa7cb80764dd131f1240b5325d64109b4d6a5c0c9a5"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "6fd2014e98e28c579e631e68a50fb4136d145e7519d37423125e723c9160ebbf"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 1,
+      "action": 14,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "a30215b3528139eab69ef6df5da35f80549ef87953a53dea1f40f2be2e4ab4e5"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "065deaedff8199115dd1732467c4a6fb94297ced53e225c2af02b7c7a3e358c8"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "ec88f6be7e383ad3948eb65d997fc8f7811cd4ab9ece8b994156cbdcb5eb16b0"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 1,
+      "action": 36,
+      "images": 2,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "2a47ad7df0a568324f2ff50d8ac05fb0b6f9e9c3b7fc7c3c7c5105b1c88a8fcd"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "f87b081599c5249100b2b1905ef10c1671ebaf4c6762fca1f0302192ce21aa10"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "779b88b696eda3afa5560e861762a4ebdcc3d2d62ae3e79f80d4a795f783c339"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "action": 37,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "2261e46d149df9a387a605b6cf3f4455338dc0aeda654038d3554b6012dea0a3"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "ad9ae5979674d6f0967c580ad41fd6780599ea2a90a23ffcee6728f78ba4f1ff"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "db1b8e558172fc9e5197e31325980c51a94db8a333e0218c202aa2ced3c83fbe"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "action": 41,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "d26b53e99cc25b88e96a36da01e69f5e26ff45585ee06bf560a47390955d1c84"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "4199443e7e0c0ea1a454ebfc52b55ac3bf04ae9a41076999254c68b7bd359c99"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "002382f5298b43a8e43c2a1b0f4b0cd9ea081bfbf7e0a7cefbe1875a42f860d3"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "action": 42,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "1bdb619e6cb09dd91b8995f50490a422c6cb55905ca6f6cc8c030e747736a029"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "6f5354978ae114ba7a44d6742b22e3c1bf5a6da9e7ec302e2454ae468373eb01"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "56f74c2fb07db1f0c9b6e24e46e322ede25b98b3ed5ae3da3bf20035035cfab2"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "action": 49,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "42c413de022d6466a89f622500ed87c64d4bbd6b9538069ed8666b07ff421f57"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "e4edc2303bb5c49277b8657385707ef44d8d9d66cf879370f8fd8b51624cc868"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "f0cc11d2643c2fa3ee33fffc526eb5994f714b47b3dbaf5b04034486435e8213"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "action": 50,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "8b93de9c013aefcb37f3993cfff1d45710309c9a3a5c529dc3fc79e9eb2e6809"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "4c26678ee580c637ebf30535ca93bcad5c8b8157480d68cb13e502cefa3a6fff"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "b57bf7db9cb7ca01b87f50cda47119d42ca3b582b23bb15d00c07055a1a7c0eb"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "action": 56,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "b06301ceff78e5b2b391e74b42d41b0006fc9c530c9f020f5f35f94b6f85ae75"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "4077a80c401b1b1ef0fe73e3220591f3ba9a588c6424b40fe5b7260c11802f6b"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "9679a5cd979559ef77045d9b1bb8f6d777d626545e4a51b5e29522f2441f1261"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "action": 68,
+      "images": 2,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "fe7d31900944372ca60ddae3cae0ff2935c1e9632cf07cce7d47bb8bf44cfebe"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "b09da72ff4bffac6636612fa216f2d13dad341954f821e0e1b512ebf37cf72ad"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "94c9909a2b3bb13674ebce53c44eb6e873f1ff8b923461af179352e561f61ed1"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 3,
+      "action": 76,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "fb22ad3c154344d8093d17f2be94f0f7803344e60246d4dba213e07284243c22"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "d16ff3c1f3e4fa67b4307221b5926beb4171328c3ab5af18e68800279c1faf7e"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "24b52cccb95b38e9cc9e6e7fde59fcdfa98cc8002071aa984538eba4e8a7ad5a"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 3,
+      "action": 78,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "f748958fb5422e3e11b49bf504b23033dc70a87233e0422c922817eb83c7f601"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "b2ddb34c7563c29cd2f7cbe2261f73f8c248c6f4a2fbe1d2d9e94bc6d1896049"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "cb46d87b56bd20968afa700f60e36f59e3cc7cc21939dc5ebc5e1fe25401c42b"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 3,
+      "action": 102,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "98e86ae773d472d869fba484a06e6f0608d8a2a799437c24b223bb5e1805f3c2"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "804a67fcc2173c55c4f6cac27eb71ed76c57714da33c70700f55df97855b841f"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "3bbebdfd8d5d6d9dc1d587d228b82614fd7f9041b11318b48698c0e2230df9c1"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 4,
+      "action": 121,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "9a8221ce88ad267300501574561e40487c78f7ae9c18ee81f67fa99d597be98d"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "bfb76ec96e9959db683728a935bba4cadd2af58a94dddef17baadb66a2ca6d03"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "bf23fd69d3015c808819884fc104ab9a10fb9dcbea520dda1b0d1fabe2e2b43e"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 4,
+      "action": 162,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "a69e54a0d1afbddad2e6f397281b87be72c4a17d4834d7b410dc4b2656a46394"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "ea3cabd27026c59943bb4da4f30a27f52d6ded179e8899a9b2fd406b922fbd8a"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "ec5a2411bd489eff9acf0349e687a705bde554b4f5f42eddb21978d70fd3624d"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 5,
+      "action": 191,
+      "images": 1,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "fe7d31900944372ca60ddae3cae0ff2935c1e9632cf07cce7d47bb8bf44cfebe"
+        },
+        "expectation": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "3c19264a6ac7fee3379a3feeecbc26d80a0062a571e57748776381680a4b1848"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "4ebb113e59f2707dbc101d8bef73490bba378d70a0aa564a99966525c7fa8bdf"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 5,
+      "action": 216,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "bf4661bc87657372b3289cd9e4294b12500657163948ea37df9caf582f135a9b"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "8033785d71b152ece1c55325f448e14d8e29ed458ad34b4be9228ba5b30222c4"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "1c1456c47133e062783a78979009058517e7dc54f5bd55e01379c0fa01079de8"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 5,
+      "action": 246,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "a579c532b602586eb4dfb95b78ba778b5b6ca91fa161a801a7a2369ba42116d8"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "2ff3daae1d73791aa24dd8e99c0afa512729f70a6e5013199b01f6035f90134e"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "8cda7efded6597275c2eccdfa9afe8ab5430117f7a7d874de595819a6ab6cc7a"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 6,
+      "action": 365,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "d8a572688f51274ec8198f22061cef0c1d9f68a7234e55d9d71dcf71d91f3c05"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "b349e7fb74615121ba4769ffa6694b8f0835d67f8b3fee8ee1c5edb54815842b"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "81f2a623fae58807f1102d05fc677dff089fec93867d482213d7f15fc9d34ef3"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 6,
+      "action": 366,
+      "images": 2,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "3a8a3800dce46bc9c8e5ba0ca6d7bb676eb039e7980522851dda825f3dd78d22"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "77b82ccc00940e6cdbb50f430b0eb18c2a040ded7932c14f930b63f5c2af346d"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "e8d3c17bdb2bc21eba555de14cd68e5555f0cede84347a1cc5f09f19f6f353dd"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 7,
+      "action": 367,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "53141583c71029675c6a68080468c872de41f4096fc6df06d426a92f942d53ac"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "96b7cf0475c50f0136e7ed47c96277a4f1a1065bf172e9c57bdac41ba7532562"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "44bec7ef4dfc661c8127839b2e6d3d08bd0f4eb9fe53f50adf3d6e8a339b2716"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 7,
+      "action": 374,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "31b0a7070522ec778a805914b64befdb617c9f50a08e893363c50cb7f87773e9"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "66aefdb778f837e49e94fe45af72830fe4ddf23a0de5eecfa99eda0f5f67b432"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "2d106326345b49baa545344abbc4f2f7439d73c94dbbd1b19a77d3cd91e8b32f"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 7,
+      "action": 375,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "7e293d8f6347ab3ef1532b247cc90eb9fe35717a1051362fcff8df224681c450"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "525b69eb305b6e7f665fe3812578350bbdf47b11d08384747d1795ac9fe9526d"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "e46dcc3db2509ad08eaff1d5f322623d67b2c57687fcc577a1d438c2504920a9"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 7,
+      "action": 376,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "d2d05844305d9bd5a040225e7f0e2901f08931f5e4bc89a01bc9c05765b32fe8"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "f3d884e9e90a1f194025996b27136068474e29f9c4517180070697ba4d6bc4f1"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "015356c2b4143555027173c55c16ff6e4135c27ef1b0d39c61ed81030cbc796b"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 7,
+      "action": 377,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "9c2819e51a4f4c742deec0ab8aac250f3f15c6af26faef5e8854298009d743c3"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "860541c113a12db1e7c136c78fdf5079fdc8477aef287854e67ec9a2c20921c1"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "21bbedbab302b943212fb92c7c111d1d56843242b4e93d6f1ffc97cdc654157a"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 7,
+      "action": 378,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "d8e0be312728dc318ccf2994f0abee4db51c55fde71f48f3a4dda97be105abf9"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "84ba3f64ae28fafc39d0a435feaf3e6929f5ef9c89496807bc0f4444277b6516"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "6aa1fa069ba34d51ef5bb711da4186d0b4d2186b3596e6b9493aee57c4e712ff"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 7,
+      "action": 386,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "b20d40b0686233cd322423a36a47356a1dc56c11bed1d4e63bea4c90a64c7339"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "9961ba6a833c05eb24ce0486948ea3dbc7ba3afebbb4c4f93ffe972ffecc7282"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "c2e099aa517575f3226a41cdc9e8be9b733b22f20fe4ab0e3eb05da186972639"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 8,
+      "action": 433,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "4d675a180642abbd55f8bd6c9436ce00a793ebf182ce9547575edcd47b288f06"
+        },
+        "expectation": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "fe8e51ef8a372240fadc1a669b7bbfb2bb6db1c0ea82c970e165e3afc3daaef8"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "675cd0693913e0f0b8d1f26f3e4b634cd5845d3b83f8065de3a9ad67796f2dcc"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 8,
+      "action": 434,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "f23039af114ee3f20a6b7068540c2bc8b5790bea9a5da031a85f2bcb21918ac1"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "968fd96c21ed15cf97c3cb88db1965e0016125225cddd34363f6805faee0c0e0"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "6e0ff0e54e8ab2934dac3b6f5e4a56c71e0c15636d647c8734cd592776e89133"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 8,
+      "action": 438,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "e8f4724b205a6c68a3d69dd372097ca1cd7f94f24255a4317d61b7d4825154d6"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "c7682777f9bde6203e9f3f5e241d0420809ce2c70f154a2511d7be67131c6e93"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "019ce851c3a8170e514b16692019cc297c55981427b5dcebff549694ea8f15f4"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 8,
+      "action": 439,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "1f79d296853bc42c00b64f8b1232cf4d71107ed370b0f90227d9864797fddc6d"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "5fdfc01b5883771d1ccd7c04ad1c06d72936cf1acbf736f8ee039306e300f680"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "a38aaed74338dfc165c9d40f4627841f8262287bad3f6efbf7f4514486f7ace7"
+        }
+      }
+    },
+    {
+      "game": "SS01",
+      "level": 8,
+      "action": 440,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "223d7f760b7254c321d0bd9940544d913e45f8a98577a553bd368070f1f28ef3"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "c56596146a68d49e29e13897892445511ace8ab378196e5d9a6c06a6365d789e"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "3cd62e0378e3bc4692f704fcf03f2dc2f2924454ac6bcbf006880937a4f2698e"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 1,
+      "action": 19,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "ba753ed9ab274140f55c9b8cdbb1e450107c12eb449f8bd30ce222961d2fad23"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "cf2aed1f4ee7b55c11802bc39e11a871cf1a9ceb18ea69fbc2f7a0423df85603"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "1e4bb2610e782430ab4e6ca28d15f5c38f9b972cc4080a314cd424ef0f0ed988"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 1,
+      "action": 30,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "e7ad57dfbf35e55c72e96efa6badf5ba2781fde71d81273eef39668f7a1a8c22"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "666bf4d681fd3ed99a25acb341804a850f4c6d7ef922e2d6bc36b3bb7263e286"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "1f671415e0ffd7e1c205c2d41b3613a338bfce0b0a21abf1de8028c286b20ac4"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 1,
+      "action": 31,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "5bbe065c48e3374f398fc28e79d4ea8cf0fa679ef8d61ac3cba0742b2e2eed55"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "86ce804ac7ed3d8a4cdef88906a51d8fdd3de0f9d7bc9442a186641232d9547d"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "8a0de137149f00f9fdc9dbe007ce3795e9ab56183cf3b75a4fce50b29a7a808f"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 1,
+      "action": 32,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "f002b2b9c1d9eab3994fcdeef92034f50d9b6c4f38999eca1c2250e11fc840ad"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "35fe3d72c2e0a9a2dce1dd311a3bd1dbd0f2630f856850c4c2384ecf95a13c01"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "221866e07b5092f448fec7469d3093764322445373e166b2e46915092cca955a"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 1,
+      "action": 33,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "b20c0bec7d0f62cc6953127cf5854bf634098c67e79d2d116dcb5f9d911ba13a"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "6256305059d3a9804f19f9ddf5a73fe71db24f84276345bef9a580bdadc1e59d"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "a9bb1805edb5f28ff9ac8097c1c9b544661b7864a073c47df21551c11ab57600"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 1,
+      "action": 35,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "5a43fd1f2f0001838aca5534c73a9248140772668952ebdf4940f05057748e74"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "0cb2470f2ef4afc07967c83dbdc1719e3c7e80233b06bbdc8e0f201ad5255d46"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "033baeda33f37b564642adeb56b4336511ba2410ea4830c1e83b8eb349d44d03"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 1,
+      "action": 36,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "ce83f9560086829ae6fd93465d8e8799d01f3bc7606c101ff4f3b1696e4c4ea9"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "083d71d24943431f99fc37c1de5cdfa1eac182a08b04b63bf1fc92d0d9b5e5f6"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "77efe90fb4adc0201141b5d6417cfe952af5ae1add345c0b798054ba48a54991"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 2,
+      "action": 45,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "8b38d788c2bb018047db146f0ef02a46391e379cd6456dc1d10bd58d479b7ce2"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "706641e6d474e8387c788d74f76db5aa2dd47fd21c4f4136a664262cbcd5298e"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "1372918e109ae0f2da1238da0311d18ea68253e9d69ac567d59181574cebe236"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 2,
+      "action": 90,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "da6dc67ac133ae6040c4c67c8d41f6944c08f146c4d6973824c424ced253d2f7"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "1e80393e1474fb2918c243a99148305960ce8abe5a7919fff8420289e5955909"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "a74895c2dc3db6136d560b718b499a87eb4259dfd1de7b85b3155cbf3c613bc0"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 139,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "332755a4e78875d7b084ec0508c16bdc273b2cd32ca3a6ebba46ab6a6113c06b"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "db0618b60f8cac10187ad1039f7002231a4b65a9a94a91a04b3bc5b6acfffd21"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "58aa3af4f90152aa52f7c1f723072a55c8c13a717d22fea59b3a01ede61ca538"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 140,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "bc9e4393fa007c7aa1c1ca72ba6865e023c7e83ecee68d8286edc1206c6f9426"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "43a414070b2c6d8f5e31e7d61189644d3c1f910fcb5c8994cf95fbfd613ff692"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "e36c91e8945b8941294a816d06e7aae2fd4d47d6debe3e5d25c67f376499291e"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 141,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "f262a9957ecaa19ce602a5ac26c3b1da0f6296dc7e98214d3ee182f6014a2d20"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "76e001e6fa2ef304b3c64500a5bcece710bef46ff9309377ac631e8c9e8ca09f"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "3ebb5337ea326e9d745faedfeda90bdf453f5a56fcbb625e30ce6f172ad04bd5"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 151,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "58260db1e8935c4871ca7477f3ed7a26f8401269dc66967ebb37da812982644a"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "d7ee88a72b5a56fa0c01b37d2bb94e1bc417edd3db22869a71ebbb5fcee047c3"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "a8e7ad3157888e54e47d2716413bf571fb5b0aa7beb35863ddaf6f879024fe9e"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "action": 152,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "ce83f9560086829ae6fd93465d8e8799d01f3bc7606c101ff4f3b1696e4c4ea9"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "b32e74e67f31c88780c794b777d22292111ff013c359f2fe1f8092768aabb72d"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "77efe90fb4adc0201141b5d6417cfe952af5ae1add345c0b798054ba48a54991"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 7,
+      "action": 297,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "6bad09a83bc87906e50859a1ea4e4fd416dad73ab2b490ba36985e3cef58a840"
+        },
+        "expectation": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "da6cc189087a4f8fee286e9d3500fbeb47afc7de1feac05ab1d71ce24d388b57"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "6839a167726ccf6bc4fe7acec9b614a5dc0cf7046c583ff4f7a8e6ead6c3ba1b"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 7,
+      "action": 298,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "5dac61ba011f8377ba21692da2e7dd58b71c0e7da4b484a16330bcb72ea31203"
+        },
+        "expectation": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "561d8980e31680167ac539462ce10bcf1fc8c9f0957197d9696949babdcecd7d"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "fe250016e7798baa721f64e747c298bfac85fbe513f2315f0e97a871dee60fff"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 7,
+      "action": 299,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "d5147df4e29ea03ff727098930103a337c63e5d706b5dea1d9e2acfd583b1669"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "e099787422eaf7f611cba8ebb285ac13eafb20cf6785d3706351f4898b48583e"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "f176816ee21f4a8cd3d9a5cc18d54ef7d91d5db924e9983efaee902792dee14b"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 7,
+      "action": 305,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "f2d99bc6da4668eae58cb32f3b21f6e87f0981c6172ed55f6fac321ae9819f3e"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "55333be30f6e4c41716e103bf338c8b02a981467376876db1f04bb0c39ab5387"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "a08508d374dd514bdce8279cd21986e539022bcf5eccfd664bf399f3b616b932"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 7,
+      "action": 330,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "53e6f19eadb8ebadee98697fd98b7648dd9991aeb47e6cdc6e6b91944662d2bd"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "2924c8bd784c58e006c9a3fae58669a4dd0642a14db510b19f64593fbf4a8ea4"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "62009b0ae7df169c974ce7a9820df5037626eca2c342445de7aadd426ea55da2"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 7,
+      "action": 348,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "7c46ec0650b830e0e3bbfc70940f816ffb050b710c3329f1766696e54b6f9074"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "288c7fc26648f6dd7508f7382942f9a92b6d81e82d84f3250734cc89fca30afd"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "c4b853ae4ee40ab615a9fa6fde4132ca86e5a1da211219a63c95c24836ad541c"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 7,
+      "action": 350,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "8d953529e20337f9ebc23880622fecf6223b004546a6da910c6dc76441eb1e71"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "0d42b20b645bf070ea6f3ace11f4caa0e600010b71b712e7f9e45aa6c766d20a"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "d659201aeb690913a1052a1d773f76669b2e078079b54d3727fbc538ae5a0dd3"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 359,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "fab2acf283473877a1b9ebb3fe984f2299604d6c76bf63d34d27ffa599f691b5"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "d5040d51b8882a28552a163fbca8c6ed5c022860d66c529881fe12efcb09a1b9"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "3748cce3ad96c8fc5cc7ebb5b4fc5cbc372d00c9ddc8d5010e619d66124ee054"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 360,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "9af9e7b555602b842f8e7fb44a9d9888a9b649e5d6ee0871c8097ab77ac68a95"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "ded222166cca3c499fc9f508fe0dfb83ba22360ba44dda3ed5d440c26f4e5dad"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "75721a82c101921544d16fd8b167861c8e5a980378172149feb8728a2d5092c7"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 368,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "89663254714d1c4fcf6ad0b8696b016480b53e1d18230d66555a729620067654"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "e55e83772c8980aa7d58e9458289bac68d5e5d73a5f80312ed5c4c248dc16b61"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "d5c406b292527140adbc420dd7edc46c0e778b202610848066975e33dde8223d"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 375,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "789433e6c5ce2d4706cefd43a6e2e497833b6660d41fe957ebc745b1030a2153"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "c0fe90d98f81f5209250ca0499b022c40e8be3e73aa14b6be6cbe1d5a0bba6fb"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "5947c9b81822f574be4d5ef30a2e344ec78d6514200ce363d099afde3ca4693b"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 383,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "25fdde54791ec823793a833a82922fe235e9d75b466ddd8727a4239f63f44f6f"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "38c98e8c880465a873785fe19d50d160dfa2e2b04ef85faaf954e96f8e645406"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "4f952fe64521ee98b4935b21c0f5518ffa56f799c4a803bd2763957519cdbe34"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 385,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "e679c7c8c6e3c20a5dfe9ad928cf63db3c16327299124f693da45f549376a059"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "37cead525ff2080212cb46e9487f66086116472c43556b28f9eaaa6e09652309"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "3a8167bf6fa2e635e0272afa66459b153f474d6c8ee04ba9fa8deb808d5d3e2b"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 388,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "ae09a1903ca16a98877c1a11ba44ee2505664dcc06dc8136894ee43ed3b81766"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "102cfa833a4bb90b1d460db10c2de848d6586379ab852af0ef0271d2759e762f"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "f181aff7d8c33f9c651dfcdd6c35c97ab5920e5541bc3d5db683031331925d7a"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 389,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "39eb8ac2bd86e8d11db22f5e94c8a05fc15440611ec9d231af6ff24a62392113"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "55371b354d52cac4baf3ade270e4bac73c93a835e205d0e40dc7141ec0c1f267"
+        },
+        "result": {
+          "status": "prewritten",
+          "color": "rgb(232, 149, 56)",
+          "textSha256": "debd3e83fda1c6c1c03a1782e817ff71456144d6f6b655a131c0b08119e26374"
+        }
+      }
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "action": 390,
+      "images": 3,
+      "fields": {
+        "reason": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "190ba89b5d2feceed4bb1513cf69ce87d16d12d4be9b9678ab0ac674d97300be"
+        },
+        "expectation": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "b6045791f0d005eeef38af32c130fa12fb051a6ea9f66bfc946ae1e3c2d58579"
+        },
+        "result": {
+          "status": "composed_qualified",
+          "color": "rgb(227, 225, 223)",
+          "textSha256": "2de29fb79e255d83763de3e40c0b2202b833db3c798a5d9ba1b74b3af9a355cb"
+        }
+      }
+    }
+  ],
+  "timing": {
+    "source": "d57682d259227060037e239373a2441ba6444737",
+    "run": 48680611424,
+    "conclusion": "success",
+    "jobs": 32,
+    "elapsedFromCreationSeconds": 1458,
+    "queueSeconds": 452,
+    "elapsedFromFirstJobSeconds": 1006,
+    "replays": 29,
+    "peakReplays": 10,
+    "replaySeconds": 3430,
+    "ranges": [
+      {
+        "job": 149634118630,
+        "group": "Lot 3 producer tests and chronological evidence",
+        "startedAt": "2026-12-11T00:30:31Z",
+        "endedAt": "2026-12-11T00:33:33Z",
+        "seconds": 182
+      },
+      {
+        "job": 149634119092,
+        "group": "continuity / Complete actor campaign / SS08",
+        "startedAt": "2026-12-11T00:29:05Z",
+        "endedAt": "2026-12-11T00:31:07Z",
+        "seconds": 122
+      },
+      {
+        "job": 149634119125,
+        "group": "continuity / Complete actor campaign / SS09",
+        "startedAt": "2026-12-11T00:29:02Z",
+        "endedAt": "2026-12-11T00:33:32Z",
+        "seconds": 270
+      },
+      {
+        "job": 149634119446,
+        "group": "continuity / Continuity / la-ruse-verte",
+        "startedAt": "2026-12-11T00:29:42Z",
+        "endedAt": "2026-12-11T00:31:00Z",
+        "seconds": 78
+      },
+      {
+        "job": 149634119491,
+        "group": "continuity / Continuity / profile-preparation",
+        "startedAt": "2026-12-11T00:32:52Z",
+        "endedAt": "2026-12-11T00:33:42Z",
+        "seconds": 50
+      },
+      {
+        "job": 149634119511,
+        "group": "continuity / Continuity / l-axe-violet",
+        "startedAt": "2026-12-11T00:29:05Z",
+        "endedAt": "2026-12-11T00:30:39Z",
+        "seconds": 94
+      },
+      {
+        "job": 149634119516,
+        "group": "continuity / Continuity / pressure-transfer",
+        "startedAt": "2026-12-11T00:31:13Z",
+        "endedAt": "2026-12-11T00:32:32Z",
+        "seconds": 79
+      },
+      {
+        "job": 149634119524,
+        "group": "continuity / Continuity / destination-set",
+        "startedAt": "2026-12-11T00:29:01Z",
+        "endedAt": "2026-12-11T00:31:09Z",
+        "seconds": 128
+      },
+      {
+        "job": 149634119555,
+        "group": "continuity / Continuity / passage-walking",
+        "startedAt": "2026-12-11T00:33:38Z",
+        "endedAt": "2026-12-11T00:34:09Z",
+        "seconds": 31
+      },
+      {
+        "job": 149634119558,
+        "group": "continuity / Continuity / la-force-rouge",
+        "startedAt": "2026-12-11T00:29:30Z",
+        "endedAt": "2026-12-11T00:31:47Z",
+        "seconds": 137
+      },
+      {
+        "job": 149634119562,
+        "group": "continuity / Continuity / local-carry",
+        "startedAt": "2026-12-11T00:28:50Z",
+        "endedAt": "2026-12-11T00:29:37Z",
+        "seconds": 47
+      },
+      {
+        "job": 149634119564,
+        "group": "continuity / Continuity / oriented-delivery",
+        "startedAt": "2026-12-11T00:28:49Z",
+        "endedAt": "2026-12-11T00:33:31Z",
+        "seconds": 282
+      },
+      {
+        "job": 149634119567,
+        "group": "continuity / Continuity / observed-openings",
+        "startedAt": "2026-12-11T00:32:36Z",
+        "endedAt": "2026-12-11T00:33:25Z",
+        "seconds": 49
+      },
+      {
+        "job": 149634119580,
+        "group": "continuity / Continuity / population-preparation",
+        "startedAt": "2026-12-11T00:32:53Z",
+        "endedAt": "2026-12-11T00:33:34Z",
+        "seconds": 41
+      },
+      {
+        "job": 149634119601,
+        "group": "continuity / Continuity / actor-composition",
+        "startedAt": "2026-12-11T00:28:48Z",
+        "endedAt": "2026-12-11T00:31:09Z",
+        "seconds": 141
+      },
+      {
+        "job": 149634119607,
+        "group": "continuity / Continuity / marked-field",
+        "startedAt": "2026-12-11T00:32:05Z",
+        "endedAt": "2026-12-11T00:33:27Z",
+        "seconds": 82
+      },
+      {
+        "job": 149634119639,
+        "group": "continuity / Continuity / workshop-phase",
+        "startedAt": "2026-12-11T00:34:16Z",
+        "endedAt": "2026-12-11T00:36:32Z",
+        "seconds": 136
+      },
+      {
+        "job": 149634119725,
+        "group": "continuity / Continuity / cargo-transport",
+        "startedAt": "2026-12-11T00:32:23Z",
+        "endedAt": "2026-12-11T00:33:49Z",
+        "seconds": 86
+      },
+      {
+        "job": 149634119756,
+        "group": "continuity / Continuity / queue-receipts",
+        "startedAt": "2026-12-11T00:32:24Z",
+        "endedAt": "2026-12-11T00:32:52Z",
+        "seconds": 28
+      },
+      {
+        "job": 149634119855,
+        "group": "continuity / Continuity / matching-edges",
+        "startedAt": "2026-12-11T00:35:02Z",
+        "endedAt": "2026-12-11T00:35:28Z",
+        "seconds": 26
+      },
+      {
+        "job": 149634119962,
+        "group": "continuity / Continuity / mirror-isles",
+        "startedAt": "2026-12-11T00:29:09Z",
+        "endedAt": "2026-12-11T00:31:39Z",
+        "seconds": 150
+      },
+      {
+        "job": 149634121583,
+        "group": "continuity / Continuity / public-panel",
+        "startedAt": "2026-12-11T00:34:58Z",
+        "endedAt": "2026-12-11T00:40:41Z",
+        "seconds": 343
+      },
+      {
+        "job": 149634121880,
+        "group": "continuity / Continuity / crossing-rows",
+        "startedAt": "2026-12-11T00:35:04Z",
+        "endedAt": "2026-12-11T00:36:15Z",
+        "seconds": 71
+      },
+      {
+        "job": 149634121914,
+        "group": "continuity / Continuity / guarded-passengers",
+        "startedAt": "2026-12-11T00:35:58Z",
+        "endedAt": "2026-12-11T00:37:06Z",
+        "seconds": 68
+      },
+      {
+        "job": 149634121950,
+        "group": "continuity / Continuity / support-selection",
+        "startedAt": "2026-12-11T00:35:01Z",
+        "endedAt": "2026-12-11T00:36:41Z",
+        "seconds": 100
+      },
+      {
+        "job": 149634122091,
+        "group": "continuity / Continuity / grid-navigation",
+        "startedAt": "2026-12-11T00:36:41Z",
+        "endedAt": "2026-12-11T00:37:48Z",
+        "seconds": 67
+      },
+      {
+        "job": 149634122118,
+        "group": "continuity / Continuity / carrier-preparation",
+        "startedAt": "2026-12-11T00:35:02Z",
+        "endedAt": "2026-12-11T00:43:02Z",
+        "seconds": 480
+      },
+      {
+        "job": 149634122123,
+        "group": "continuity / Continuity / native-sources",
+        "startedAt": "2026-12-11T00:37:35Z",
+        "endedAt": "2026-12-11T00:37:44Z",
+        "seconds": 9
+      },
+      {
+        "job": 149634122153,
+        "group": "continuity / Continuity / surface-routes",
+        "startedAt": "2026-12-11T00:35:47Z",
+        "endedAt": "2026-12-11T00:36:40Z",
+        "seconds": 53
+      }
+    ]
+  },
+  "historical": {
+    "reference": "a3adb7ff",
+    "changes": "SPOR source hashes for the two shared producer files and derived catalogue hash",
+    "retained": {
+      "games": {
+        "FT09": {
+          "actions": 75,
+          "fields": 225,
+          "white": {
+            "reason": 75,
+            "expectation": 75,
+            "result": 75
+          },
+          "orange": 0
+        },
+        "SPOR": {
+          "actions": 121,
+          "fields": 363,
+          "white": {
+            "reason": 89,
+            "expectation": 102,
+            "result": 113
+          },
+          "orange": 59
+        },
+        "ESCT": {
+          "actions": 118,
+          "fields": 354,
+          "white": {
+            "reason": 39,
+            "expectation": 101,
+            "result": 89
+          },
+          "orange": 125
+        }
+      },
+      "resets": {
+        "resets": 5,
+        "fields": 15,
+        "white": 11
+      },
+      "refreshed": false
+    },
+    "browserSha256": "838d5d8bca2ebcea5aa12d94fdd7987cafe096933efe8c5993d1f4c6d6a26bcc"
+  },
+  "comparedTo": "b40332f12fa5b5cbfd7888a288b610dfa390752e",
+  "reproduced": [
+    "actions",
+    "budgets",
+    "recoveries",
+    "trajectories",
+    "evidence links",
+    "before and after digests",
+    "inherited and composed texts",
+    "field signatures",
+    "coverage"
+  ]
+}

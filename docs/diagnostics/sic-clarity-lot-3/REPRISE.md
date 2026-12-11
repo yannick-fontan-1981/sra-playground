@@ -1,8 +1,18 @@
 # Reprise — SIC explicabilité, lot 3
 
-## Série 19 · Revue terminée, contrôle final en cours · SS01 et SS05
+## Série 19 · Terminée · SS01 et SS05
 
-Branche `codex/sic-clarity-lot-3`. Base `a3adb7ff`. Corrections `6d9e16d3`, `280cd116` et `950e8026`. [Première passe](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48675689261), puis [rejeu intégral](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48677156228) sur `b40332f1`, artefact `16470279669`. 16 niveaux et 837 gestes identiques, [1 336 admissions](series-19.md) dont les 891 précédentes. [Notes](SCORES.md) SS01 4,0 et SS05 3,9. Revue et registre `caa73fcb`. Synchronisation après campagne, `git merge --ff-only origin/main` confirme que `1e48ce6c` est déjà intégré. Le [premier contrôle strict](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48678983004) sur `c7488649` a retrouvé les parcours. La reconstruction du registre historique a détecté deux empreintes SPOR obsolètes avant Chromium. Après validation des 942 champs historiques et de 15 champs de récupération, les deux empreintes sont mises à jour. Le registre historique du navigateur reste identique. Relance stricte avec les six gestes supplémentaires du second passage. Aucune fusion vers main ni publication.
+Branche `codex/sic-clarity-lot-3`, départ `a3adb7ff`. Corrections `6d9e16d3`, `280cd116`, `950e8026` et `b40332f1`. [Revue](series-19.md) et [notes](SCORES.md) enregistrées sur `caa73fcb`. Après la campagne, `origin/main` à `1e48ce6c` est déjà intégré. Le contrôle `c7488649` a relevé deux empreintes de source à renouveler pour SPOR. Registre historique revalidé à affichage identique. Aucune fusion vers main ni publication.
+
+Dernier code vérifié `d57682d259227060037e239373a2441ba6444737`, [run 48680611424](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48680611424), [artefact 16473821294](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48680611424/artifacts/16473821294), SHA-256 `ac6ff09ab76d2f9de47d5f4b88b01a6ec32fba9a7e5408a9223a08fd0bb771ec`. [Validation](series-19-validation.json) de 16 niveaux et 837 gestes depuis L1, budgets et preuves conservés. TypeScript, 214 tests ciblés, Chromium sur 64 gestes et [continuité](series-19-continuity.json) sur 175 niveaux protégés, plus SS08 et SS09. Réutiliser ces reçus et [les comparaisons](series-19-review.json) avant tout rejeu.
+
+- SS01 passe de 3,5 à 4,0 sur 5. 710 blancs et 622 orange. A374–377 distingue le transfert, la silhouette manquante, la position retrouvée et la poussée dont l’appui reste à tester.
+- SS05 passe de 3,6 à 3,9 sur 5. 626 blancs et 553 orange. A359, A388 et A390 relient les ouvertures aux marques occupées. Les 73 Check absents de L7–8 existent, 71 passent en blanc. A297 et A298 restent orange.
+- Conserver les 1 336 admissions, dont les 891 de la série 18. Les notes et les proportions de champs blancs mesurent deux choses différentes.
+
+### Suite proposée pour la série 20
+
+Commencer par les 26 Check absents de SS01, notamment A23, A45, A61 et L5 A198–199, A204. À A425 et A433, vérifier quelle pièce reste sélectionnée avant de prolonger une route. Examiner ensuite les 32 Check absents de SS05, en priorité A4, A11, A18, A230–231, A239 et A253. Revoir A297–298 et A330. Pour les Observed qui commencent par un comptage de pixels (199 et 106), rechercher la relation qui change la décision suivante, sans attribuer au geste un effet encore incertain. Alléger les longues listes de marques.
 
 ## Série 18 · Terminée · SS01 et SS05
 
