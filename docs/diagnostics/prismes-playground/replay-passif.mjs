@@ -7,7 +7,14 @@ import './replay.mjs'; // Préfixes historiques et choix opposés en A25 et A59.
 
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
 const {rows} = read('trace.json');
-const {events, sha, resets, reason, initial} = read('sic.json');
+const baseline = read('sic.json');
+const candidate = read('sic-integration.json');
+assert.equal(candidate.sha, 'e482ed32cf2f697ee77f3921f04724985174ec9b');
+for(const key of ['sourceDigest','initial','recovery','limits','reason','resets'])
+  assert.deepEqual(candidate[key],baseline[key],key);
+assert.equal(candidate.events.length,555);
+assert.deepEqual(candidate.events,baseline.events.slice(0,555));
+const {events, sha, resets, reason, initial} = baseline;
 const digest = frame => createHash('sha256').update(JSON.stringify(frame)).digest('hex');
 assert.equal(sha, 'c40905de9c99e4f48f1adf3064c3f7adc55366a6');
 assert.deepEqual([events.length, resets, reason], [563, 0, 'level_active_time_budget']);
@@ -60,4 +67,13 @@ assert.ok(l2.fermetures.every(a => l2.remises.includes(a)));
 assert.deepEqual(events.slice(111,123).filter((e,i) => [0,1,6,11].includes(i)).map(e => [e.action,e.pixels]),
   [[[12,36],161],[[24,53],0],[[24,53],0],[[12,36],459]]);
 assert.ok([113,118].every(a => l2.clicsFermes.includes(a)));
-console.log(JSON.stringify({actions:events.length, reason, stats},null,2));
+for (const run of [baseline,candidate]) {
+  const at = indices => indices.filter(a => a<=run.events.length);
+  const windows = at(l2.ouvertures).map((start,i) => [start,l2.fermetures[i]]);
+  assert.ok(windows.every(([start,end]) => start<end && end<=run.events.length));
+  const chances = windows.reduce((n,[start,end]) => n + end-start,0);
+  assert.deepEqual([windows.length,chances], run===baseline?[19,42]:[18,41]);
+  console.log(JSON.stringify({sha:run.sha,actions:run.events.length,reason,level2:{
+    windows, chances, responses:at(l2.reponses), lockedClicks:at(l2.clicsFermes).length, resetClicks:at(l2.remises).length
+  }},null,2));
+}
