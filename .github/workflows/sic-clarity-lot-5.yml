@@ -4,6 +4,9 @@ on:
     branches: [codex/sic-clarity-lot-5]
     paths:
       - '.github/workflows/sic-clarity-lot-5.yml'
+      - 'src/sic/choice-panel-rationales.ts'
+      - 'src/sic/choice-route-rationales.ts'
+      - 'src/sic/choice-actor-rationales.ts'
       - 'src/sic/arrange-turn-posts*.ts'
       - 'src/sic/field-isolation*.ts'
       - 'src/sic/program-origin*.ts'

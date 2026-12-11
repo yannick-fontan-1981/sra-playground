@@ -219,7 +219,7 @@ test('an exit prefix counts only the commands already consumed and requires a wi
     step: { walk }, model: { layout: { exit: [6, 8], pitch: 2 } }, reserve: 9, distance: 5, index: 1, budget };
   const text = (plan: Parameters<typeof framedChoiceRationale>[0], refs = [ref(3)]) =>
     renderSentence(framedChoiceRationale(plan, refs).clause);
-  assert.match(text(facts), /exit at pixel \(7, 9\).*Down should move the piece to pixel \(5, 5\).*4 of 8 available moves if the motif stays unchanged/);
+  assert.match(text(facts), /exit at pixel \(7, 9\) requires a matching motif.*Down should move the piece to pixel \(5, 5\).*4 of 8 available moves/);
   assert.match(text({ ...facts, reserve: 5 }), /all 4 available moves/);
   assert.doesNotMatch(text(facts, []), /Down should/);
   assert.doesNotMatch(text({ ...facts, target: [0, 0] }), /Down should/);

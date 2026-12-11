@@ -284,15 +284,15 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
       const project = action('transfer', { subject:command(later.command), object:such('it'),
         ...(!aligned ? { origin:at(later.piece.from) } : {}),
         destination:{ preposition:'to', term:at(later.piece.to) }, tense:'may' });
-      const finish = action('need', { subject:such('it'), object:count('move',remaining.moves),
+      const finish = action('need', { subject:such('it'), object:count('move',remaining.moves,undefined,'more'),
         purpose:action('reach', { object:destination(remaining.goal) }) });
       if (aligned) {
         const now = why.pop()!;
         why.push(relate('so', now, project, 'comma'), finish);
-      } else if (!facts.index || facts.revision) {
-        why.push(finish, project);
       } else {
-        why.push(project, finish);
+        // Put the count before the projection. It is measured from this
+        // step, not from the projected landing several commands later.
+        why.push(finish, project);
       }
       return choiceRationale('actors.follow_required_route', sentences(...why),
         { ...facts, relayStep: { ...step, laterTransfer:later } }, evidence);

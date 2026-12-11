@@ -92,7 +92,7 @@ export function panelChoice(facts:PanelChoiceFacts,evidence:readonly string[]) {
         && clicks.every(ref => typeof ref === 'string' && ref !== prior && evidence.includes(ref))) {
         cause = sentences(previous, relate('so',
           action('leave',{subject:count('click',clicks.length),object:noun('board',{article:'this'}),state:'unchanged',tense:'past'}),
-          action('test',{subject:such('SIC'),object:control,purpose:action('find',{object:noun('movement',{modifier:'visible'})})}), 'comma'));
+          action('test',{subject:such('SIC'),object:control,purpose:check(action('move',{subject:noun('shape',{article:'a'})}))}), 'comma'));
         const shape = noun('shape',{article:'a'});
         expected = sentences(action('compare',{object:noun('shape',{modifier:'visible',plural:true}),
           destination:{preposition:'after',term:control}}),

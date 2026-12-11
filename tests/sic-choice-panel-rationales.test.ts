@@ -57,7 +57,7 @@ test('a recalled direction needs the preceding measurement and both unchanged re
   const draft=panelChoice(facts,[prior,click,ref]);
   assert.ok(draft.expected);
   const why=renderSentence(draft.clause);
-  assert.match(why ?? '',/Left changed the board.*[2Tt].*clicks left this board unchanged.*SIC tests Left/);
+  assert.match(why ?? '',/Left changed the board.*[2Tt].*clicks left this board unchanged.*SIC tests Left to check whether a shape moves/);
   assert.match(renderSentence(draft.expected) ?? '',/after Left.*a shape moves.*appearance.*board stays unchanged/);
   for (const evidence of [[prior,ref],[click,ref]]) assert.equal(panelChoice(facts,evidence).expected,undefined);
   assert.equal(panelChoice({...facts,source:{...facts.source,stationaryClickRefs:[ref,ref]}},[prior,ref]).expected,undefined);

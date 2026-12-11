@@ -604,11 +604,10 @@ function exitWalkReason(facts: FramedChoiceFacts): Clause | undefined {
   const shift = delta[move.action];
   if (!shift || move.step[0] - from[0] !== shift[0] || move.step[1] - from[1] !== shift[1]) return;
   return sentences(
-    action('match', { subject: noun('motif', { modifier: 'displayed' }), object: noun('exit', { location: pixel(target) }) }),
+    action('require', { subject: noun('exit', { location: pixel(target) }), object: noun('motif', { article:'a', modifier:'matching' }) }),
     action('move', { subject: command(move.action), object: noun('piece'), tense: 'should',
       destination: { preposition: 'to', term: pixel(move.step) } }),
-    relate('if', action('use', { subject: noun('route'), object: count('move', distance - index, reserve - index, 'available'), tense: 'should' }),
-      action('stay', { subject: noun('motif'), state: 'unchanged' })));
+    action('use', { subject: noun('route'), object: count('move', distance - index, reserve - index, 'available'), tense: 'should' }));
 }
 export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readonly string[]) {
   let clause: Clause, criterion: string;

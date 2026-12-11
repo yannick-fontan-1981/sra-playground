@@ -265,7 +265,7 @@ test('A later transfer binds the moving body after an intervening contact', () =
   const render = (transfer = laterTransfer, kind = route.kind) => actorChoiceRationale({
     ...route, kind, relayStep:{ ...route.relayStep!, laterTransfer:transfer } }, [beforeRef])!;
   const reason = renderSentence(render().clause);
-  assert.match(reason, /Right should move .*row 1, column 3\. It needs 5 moves.*row 3, column 6\. Space may transfer it from row 4, column 3 to row 3, column 5/);
+  assert.match(reason, /Right should move .*row 1, column 3\. It needs 5 more moves.*row 3, column 6\. Space may transfer it from row 4, column 3 to row 3, column 5/);
   const aligned = render({ ...laterTransfer, offset:1, piece:{ ...laterTransfer.piece,from:c } });
   assert.match(renderSentence(aligned.clause), /column 3, so Space may transfer it to row 3, column 5/);
   assert.equal(renderSentence(render(laterTransfer,'compose_reflection_and_linked_gate_access').clause), reason);

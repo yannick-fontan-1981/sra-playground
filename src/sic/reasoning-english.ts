@@ -203,7 +203,7 @@ type Modifier = 'single' | 'board-wide' | 'first untested' | 'last untested' | '
   | 'affected' | 'searched' | 'possible' | 'inferred' | 'receiving' | 'declared' | 'viable' | 'immediate' | 'higher' | 'scaled'
   | 'larger' | 'confirmed' | 'observation' | 'used' | 'official' | 'largest' | 'exact' | 'reverse' | 'refuted' | 'gated' | 'unheld'
   | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied'
-  | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
+  | 'more' | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
     relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' | 'pixel' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number }
@@ -413,7 +413,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
   const clause = value as Record<string, unknown>;
   const term = (value: unknown, n = depth + 1): value is Term => {
     if (n > 48 || !value || typeof value !== 'object' || Array.isArray(value)) return false;
-    const t = value as Record<string, unknown>, finite = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+    const t = value as Record<string, unknown>, finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
     switch (t.kind) {
       case 'color': return finite(t.ink);
       case 'noun': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head)
