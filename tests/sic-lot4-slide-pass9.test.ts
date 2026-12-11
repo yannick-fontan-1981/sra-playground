@@ -49,3 +49,29 @@ test('the first step of a tracked square differs from its final displacement',()
   assert.match(run(),/Frame 1 .*tracked square moved right.*settled board shows the tracked square at pixel \(11, 8\).*direct effect .* unconfirmed/);
   choice.facts.tracked.ink=7;assert.doesNotMatch(run(),/tracked square/);
 });
+
+test('Only a single uninterrupted track between enclosed edges explains an apparent reversal',()=>{
+  const scene=(x0:number,k:number)=>Array.from({length:24},(_,y)=>Array.from({length:24},(_,x):number=>
+    x<2||y<2||x>21||y>21?2:y>=8&&y<=9&&x>=x0&&x<x0+2?5:
+      y>=4&&y<=5&&x>=k&&x<k+2?3:y>=16&&y<=17&&x>=8+k&&x<10+k?4:0));
+  const before=scene(16,4), after=scene(6,6), command='ACTION4';
+  const choice={criterion,capturedAt:{observationRef:'a'},evidence:['a'],
+    facts:{command,strategy:'learn_slide_control',tracked:{box:[16,8,17,9],ink:5}}};
+  const run=(frames:number[][][])=>{
+    const boards={before,after,frames};
+    const receipt={command:4,fromLevel:1,toLevel:1,nativeCheck:{family,reason:'observe_slide_and_stop',matched:null,
+      observationRef:'b',observationFacts:controlSample(command,'a','b',boards)}};
+    const out=controlFinding(receipt as never,choice as never,boards);
+    assert.ok(out && isReasoningClause(out));
+    return renderSentence(out);
+  };
+  const frames=[18,20,2,4,6].map(x=>scene(x,6));
+  assert.match(run(frames),/Frame 2 .*edge at pixel \(21, 9\).*Frame 3 .*opposite edge at pixel \(3, 9\).*settled board.*unconfirmed/);
+  assert.doesNotMatch(run(frames.filter((_,i)=>i!==1)),/opposite edge/);
+  assert.doesNotMatch(run([scene(18,6),...frames, ...frames]),/opposite edge/);
+  const obscured=structuredClone(frames);
+  obscured[2]![9]![1]=0;
+  assert.doesNotMatch(run(obscured),/opposite edge/);
+  for (const row of frames[1]!.slice(12,14)) row.fill(5,8,10);
+  assert.doesNotMatch(run(frames),/opposite edge|tracked square/);
+});

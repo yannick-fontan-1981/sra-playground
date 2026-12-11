@@ -18,6 +18,28 @@ function enclosed(rows: NativeRows, [l,t,r,b]: NativeBox) {
     && [l-1,r+1].every(x => stripe(rows.slice(t,b+1).map(row => row[x]!)));
 }
 
+// Both single and paired tracks must visit one measured edge, then the
+// opposite edge on the following frame, without a gap or a change of lane.
+export function measuredTrackEdge(before:NativeRows, rows:readonly NativeRows[], path:NativePoint[],
+  size:number, direction:NativePoint, anchor:NativePoint) {
+  const axis = direction[0] ? 0 : 1, lane = 1-axis;
+  if (!path.length || path.some(at => at[lane] !== path[0]![lane])) return;
+  const possible = supportParts(before).flatMap(({bbox: {left,top,right,bottom}}) => {
+    const bounds: NativeBox = [left,top,right,bottom];
+    const [x,y] = anchor;
+    if (x < left || y < top || x+size-1 > right || y+size-1 > bottom
+      || (x-left)%size || (y-top)%size || !enclosed(before,bounds)) return [];
+    const sample = measureSlideBoundarySample(path,bounds,size,size,direction);
+    if (!sample || !sample.beforeIndex || !rows.every(r => enclosed(r,bounds))) return [];
+    // Reject skipped frames, second crossings and displacements against the input.
+    if (path.some((at, i) => i > 0 && i !== sample.afterIndex && !same(path[i-1]!,at)
+      && at[axis] - path[i-1]![axis] !== size * direction[axis])) return [];
+    return [sample];
+  });
+  if (possible.length !== 1) return;
+  return possible[0];
+}
+
 export function pairedCrossing(previous: unknown, command: number, before: NativeRows, after: NativeRows, frames: readonly NativeRows[]) {
   const initial = measureCoupledPairs(before).find(p => JSON.stringify(p.boxes) === JSON.stringify(previous));
   const direction = directions[command-1];
@@ -40,20 +62,8 @@ export function pairedCrossing(previous: unknown, command: number, before: Nativ
   const path = tracks.find(t => t !== fixed);
   if (!fixed || !path || !same(path.at(-2)!,path.at(-1)!)) return;
   path.pop(); // The settled board is not an extra animation frame.
-  const possible = supportParts(before).flatMap(({bbox: {left,top,right,bottom}}) => {
-    const bounds: NativeBox = [left,top,right,bottom];
-    const [x,y] = fixed[0]!;
-    if (x < left || y < top || x+size-1 > right || y+size-1 > bottom
-      || (x-left)%size || (y-top)%size || !enclosed(before,bounds)) return [];
-    const sample = measureSlideBoundarySample(path,bounds,size,size,direction);
-    if (!sample || !sample.beforeIndex || !rows.every(r => enclosed(r,bounds))) return [];
-    // Reject skipped frames, second crossings and displacements against the input.
-    if (path.some((at, i) => i > 0 && i !== sample.afterIndex && !same(path[i-1]!,at)
-      && at[axis] - path[i-1]![axis] !== size * direction[axis])) return [];
-    return [sample];
-  });
-  if (possible.length !== 1) return;
-  const edge = possible[0]!;
+  const edge = measuredTrackEdge(before,rows,path,size,direction,fixed[0]!);
+  if (!edge) return;
   return sentences(
     action('stay', { subject: noun('piece',{location:xy(fixed[0]!)}), manner:'in place', tense:'past' }),
     action('show', { subject: reference('frame',edge.beforeIndex), object: noun('piece',{modifier:'other'}), location:xy(edge.departure) }),

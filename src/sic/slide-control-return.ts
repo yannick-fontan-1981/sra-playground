@@ -1,3 +1,4 @@
+import { measuredTrackEdge } from './slide-pair-return.ts';
 import { commandTerm } from './choice-input-rationale.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
@@ -151,7 +152,16 @@ function trackedStep(pairs: Pairs, choice: CapturedChoiceRationale, boards: Boar
     || JSON.stringify(path.at(-2))!==JSON.stringify(target.end)) return;
   const step=path[index]!, dx=step[0]-x,dy=step[1]-y;
   if ((!dx)===(!dy) || Math.abs(dx||dy)>width) return;
-  return {target, step, report:action('show',{subject:reference('frame',index),content:action('move',{
+  // Exclude the duplicate settled board when numbering the animation.
+  const edge = Math.abs(dx||dy) === width ? measuredTrackEdge(boards.before,[...boards.frames,boards.after],
+    path.slice(0,-1).map(([x,y])=>[x,y]),width,[Math.sign(dx),Math.sign(dy)],[x,y]) : undefined;
+  const crossing = edge ? [
+    action('show',{subject:reference('frame',edge.beforeIndex),object:noun('square',{modifier:'tracked'}),
+      location:noun('edge',{location:center(path[edge.beforeIndex]!)})}),
+    action('show',{subject:reference('frame',edge.afterIndex),object:noun('square',{modifier:'same'}),
+      location:noun('edge',{modifier:'opposite',location:center(path[edge.afterIndex]!)})}),
+  ] : [];
+  return {target, step, crossing, report:action('show',{subject:reference('frame',index),content:action('move',{
     subject:noun('square',{modifier:'tracked',ink:target.ink,contrast:true}),tense:'past',
     manner:dx?dx>0?'right':'left':dy>0?'down':'up',origin:center(target.start),
     destination:{preposition:'to',term:center(step)}})})};
@@ -197,6 +207,6 @@ export function controlFinding(receipt: DirectionalReturn, choice: CapturedChoic
   const settled=tracked && JSON.stringify(tracked.step)!==JSON.stringify(tracked.target.end)
     ? [action('show',{subject:noun('board',{modifier:'settled'}),object:noun('square',{
         modifier:'tracked',location:center(tracked.target.end)})})] : [];
-  return sentences(...(tracked?[tracked.report]:[]),...settled,...shifts,
+  return sentences(...(tracked?[tracked.report,...tracked.crossing]:[]),...settled,...shifts,
     action('remain',{subject:noun('effect',{modifier:'direct',of:commandTerm(input)!}),state:'unconfirmed'}));
 }

@@ -150,8 +150,11 @@ function projectedGain(display: DisplayWitness, projection: NonNullable<ReturnTy
       ? action('exclude', { subject: input(projection.direction === 'left' ? 4 : 3), tense: 'may',
         object: count('arrangement', projection.oppositeGain), destination: { preposition: 'for', term: noun('cost', {
           modifier: 'same', of: count('command', projection.commandCost) }) } })
-      : action('compare', { subject: such('SIC'), object: noun('reduction', { modifier: 'projected' }),
-      instrument: noun('cost', { of: count('command', projection.commandCost) }) }),
+      : projection.selectionCommands
+        ? action('include', { subject: noun('cost', { of: count('command', projection.commandCost) }),
+          object: termList(count('selection', projection.selectionCommands), count('shift', projection.shifts)) })
+        : action('compare', { subject: such('SIC'), object: noun('reduction', { modifier: 'projected' }),
+          instrument: noun('cost', { of: count('command', projection.commandCost) }) }),
     ...(projection.strideBasis === 'shape_scale_hypothesis'
       ? [action('use', { subject: noun('view', { modifier: 'projected' }), object: count('pixel', projection.stride),
           destination: { preposition: 'for', term: count('shift', 1) } }),
@@ -190,6 +193,7 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
       why = sentences(
         action('require', { subject: noun('shift', { modifier: projection.direction === 'left' ? 'leftward' : 'rightward', of: subject }), object: noun('selection', { of: selector(control) }) }),
         action('be', { subject: cards(scene.palette), state: 'visible' }),
+        action('open', { subject: noun('click', { article: 'this' }), object: cards(choice.palette), tense: 'should' }),
         ...projectedGain(display, projection));
     } else if (known) {
       criterion = 'select_before_submission';
