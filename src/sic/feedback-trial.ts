@@ -23,7 +23,7 @@ const configuration: FeedbackConfiguration = { stages: [], allocation_orders: ['
 type TrialPlan = { values: number[]; candidates: number; revealed: (number | null)[]; worstResidual?: number };
 type State = { layout: FeedbackLayout; active: FeedbackSlotRow | null; repeatable: boolean | null; submission: string | null;
   history: FeedbackHistoryRow[]; blocked: string[]; evidence: string[]; stopped: boolean; plan?: TrialPlan;
-  submissionEvidence?: FeedbackSubmissionEvidence };
+  submissionProjection?: TrialPlan; submissionEvidence?: FeedbackSubmissionEvidence };
 type EntryEvidence = { completed: number; size: FeedbackLayout['size']; pitch: number; rowOffsets: number[];
   activeOffset: number; submit: string; proof: string[]; submissionEvidence?: FeedbackSubmissionEvidence };
 type Choice = { action: NativeCommand; value: number | null; prefix: number[]; candidates: number | null; trial: number[] | null;
@@ -169,11 +169,20 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
         ...(submissionEvidence ? [submissionEvidence.beforeRef, submissionEvidence.afterRef] : [])])];
       const slotPoints: NativePoint[] | undefined = local.active ? layout.xs.slice(0, layout.count)
         .map(x => [x + Math.floor(w / 2), local.active!.y + Math.floor(h / 2)] as NativePoint) : undefined;
+      let projection = choice.plan;
+      if (submitting && local.active && local.submissionProjection &&
+          equal(local.submissionProjection.values, choice.prefix)) {
+        const other = layout.slot_rows.find(row => row.y !== local.active!.y);
+        const raw = other && feedbackValues(rows,layout,other.y,layout.count);
+        const revealed = other && raw?.map(color => color === other.empty ? null : layout.alphabet.indexOf(color));
+        if (revealed && !revealed.includes(-1) && equal(revealed,local.submissionProjection.revealed))
+          projection = local.submissionProjection;
+      }
       const rationale = feedbackChoiceRationale({
         command: choice.action.action_ref, value: choice.value, slots: layout.count, prefix: choice.prefix,
-        candidates: choice.candidates, active: !!local.active, knownSubmission,
-        worstResidual: choice.plan?.worstResidual, evaluatedTrials: choice.evaluatedTrials,
-        continuedPlan: choice.continuedPlan, trial: choice.trial, revealed: choice.plan?.revealed,
+        candidates: projection?.candidates ?? choice.candidates, active: !!local.active, knownSubmission,
+        worstResidual: projection?.worstResidual, evaluatedTrials: choice.evaluatedTrials,
+        continuedPlan: choice.continuedPlan, trial: choice.trial, revealed: projection?.revealed,
         ...(choice.submissionControls ? { submissionControls: choice.submissionControls } : {}),
         ...(choice.feedbackRuleCount !== undefined ? { feedbackRuleCount: choice.feedbackRuleCount } : {}),
         feedbackRows: local.history, ...(point ? { palettePoint: point } : {}),
@@ -245,6 +254,7 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = { ...local, evidence: [...local.evidence.slice(-5), after.observation_ref] };
       delete next.plan;
+      delete next.submissionProjection;
       let reviewEvidence: string | undefined;
       if (choice.value === null) {
         const matches = await feedbackMatches(second, after, layout, choice.prefix);
@@ -270,6 +280,11 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
             values: activePrefix(second, layout, next.active) };
           next.repeatable = mode;
           if (mode && choice.plan) next.plan = choice.plan;
+          // This one-step witness is for the explanation on submission. It
+          // cannot seed another entry, including when colors are single-use.
+          if (choice.plan && choice.prefix.length + 1 === layout.count &&
+              issued.action_ref === choice.action.action_ref && equal(choice.plan.values,[...choice.prefix,choice.value]))
+            next.submissionProjection = choice.plan;
           reviewEvidence = `The tile appeared in slot ${choice.prefix.length + 1}, with earlier entries preserved.`
             + (local.repeatable === null && mode ? ' The palette kept this color available for another selection.' : '');
         } else next.blocked = [...local.blocked, JSON.stringify([before.frame_hash, choice.action])];

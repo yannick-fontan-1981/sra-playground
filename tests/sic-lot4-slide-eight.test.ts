@@ -38,7 +38,7 @@ test('remaining commands come only from the complete direct comparison',()=>{
   const render = (depth:number,otherInputs:number) => cavityAccessChoice({strategy:'compare_access_to_slot',command,
     slots:2,openings:boxes,frontier:{comparison:{...comparison,otherInputs},depth}} as never,['a']);
   const direct=render(0,2);
-  assert.match(renderSentence(direct.clause),/Right, Down, and Left are the untested commands in this arrangement.*Right and Down have 1 recorded test each.*ranks Right first/);
+  assert.match(renderSentence(direct.clause),/Right, Down, and Left are the untested commands in this arrangement.*Right and Down have 1 recorded test each in earlier arrangements.*ranks Right first/);
   assert.match(renderSentence(direct.expected!),/pixel \(2, 13\) and pixel \(2, 16\).*during the animation.*stays outside/);
   for (const other of [render(1,2),render(0,3)]) assert.doesNotMatch(renderSentence(other.clause),/are the untested commands/);
 });

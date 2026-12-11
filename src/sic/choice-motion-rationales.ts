@@ -62,16 +62,21 @@ function directOpeningComparison(facts: CavityAccessChoiceFacts, control: Cavity
   const selected = commandTerm(c.probe)!, next = commandTerm(c.alternative)!;
   const options = action('be', {subject:termList(...keys.map(k=>commandTerm(k)!)),
     object:noun('command',{modifier:'untested',plural:true}), destination:{preposition:'in',term:noun('arrangement',{article:'this'})}});
+  // Each recorded transition is keyed by its starting board. A command
+  // untried on the current board can only have counts on other boards.
+  const scope = (tests: number) => ({preposition:'in' as const, term:tests
+    ? noun('arrangement',{modifier:'earlier',plural:true,article:undefined})
+    : noun('comparison',{article:'this'})});
   if (c.criterion === 'encounter_order' && c.witnessedReturns === c.alternativeReturns) {
     return sentences(options,
-      action('have',{subject:pair(selected,next),object:count('test',c.witnessedReturns,undefined,'recorded'),manner:'each'}),
+      action('have',{subject:pair(selected,next),object:count('test',c.witnessedReturns,undefined,'recorded'),manner:'each',destination:scope(c.witnessedReturns)}),
       action('rank',{subject:n('testOrder'),object:selected,state:'first',purpose:action('resolve',{object:n('tie')})}));
   }
   if (c.criterion === 'fewer_returns' && c.witnessedReturns < c.alternativeReturns) {
     return sentences(options,
       relate('because',action('rank',{subject:selected,state:'first',destination:{preposition:'before',term:next}}),
-        relate('while',action('have',{subject:selected,object:count('test',c.witnessedReturns,undefined,'recorded')}),
-          action('have',{subject:next,object:count('test',c.alternativeReturns,undefined,'recorded')}))));
+        relate('while',action('have',{subject:selected,object:count('test',c.witnessedReturns,undefined,'recorded'),destination:scope(c.witnessedReturns)}),
+          action('have',{subject:next,object:count('test',c.alternativeReturns,undefined,'recorded'),destination:scope(c.alternativeReturns)}))));
   }
 }
 

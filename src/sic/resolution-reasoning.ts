@@ -352,14 +352,15 @@ function observedFieldReturn(plan: NativeResolution | null, receipt: Directional
     ...(completion ? [completedLevel(receipt.fromLevel)] : []));
 }
 
-// The native verdict concerns the joint forecast. The changed region alone
-// cannot distinguish an incorrect stop from a different obstacle phase.
+// For a timed slide the native check compares the origin of the single
+// observed box against the predicted stop. It does not decide the phase
+// of the obstacle. The independent pixel count only localizes the changes.
 export function timedSlideRefutation(receipt: DirectionalReturn, choice: NonNullable<Evidence['choice']>,
   before: NativeRows, after: NativeRows): Clause | undefined {
   const check = receipt.nativeCheck, at = choice.capturedAt;
   if (choice.criterion !== 'cavity-access.measured-stop-or-contrasting-control.v1'
     || choice.facts.strategy !== 'follow_timed_slide' || choice.facts.command !== 'ACTION'+receipt.command
-    || check?.family !== 'sic_cavity_access' || check.reason !== 'slide_projection_refuted' || check.matched !== false
+    || check?.family !== 'sic_cavity_access' || check.reason !== 'observed_return_contradicts_timing_forecast' || check.matched !== false
     || (check.experimentVerdict != null && check.experimentVerdict !== 'refuted')
     || !check.observationRef || !at || !choice.evidence.includes(at.observationRef)
     || at.level !== receipt.fromLevel || receipt.toLevel !== at.level || at.sequence !== receipt.sequence - 1
@@ -368,20 +369,20 @@ export function timedSlideRefutation(receipt: DirectionalReturn, choice: NonNull
     || receipt.translation || receipt.restart || receipt.gameOver || receipt.publicResponse?.transient
     || !before[0]?.length || before.length !== after.length
     || ![...before,...after].every(row=>row.length===before[0]!.length)) return;
-  const rev = /:revision:(\d+):frame:[\da-f]+$/;
+  const rev = /:revision:(\d+):frame:([\da-f]+)$/;
   const from = rev.exec(at.observationRef), to = rev.exec(check.observationRef);
-  if (!from || !to || Number(from[1])+1 !== Number(to[1])) return;
+  if (!from || !to || Number(from[1])+1 !== Number(to[1]) || (check.boardFingerprint && check.boardFingerprint !== to[2])) return;
   const expected = choice.expected;
   if (expected?.kind !== 'sentences') return;
-  const [stop, obstacle] = expected.clauses;
+  const [stop] = expected.clauses;
   if (stop?.kind !== 'test' || stop.prediction.kind !== 'action' || stop.prediction.verb !== 'stop'
-      || stop.prediction.destination?.preposition !== 'at' || obstacle?.kind !== 'action' || obstacle.verb !== 'compare'
-      || obstacle.object?.kind !== 'noun' || obstacle.object.head !== 'position' || obstacle.object.modifier !== 'next'
-      || obstacle.object.of?.kind !== 'noun' || obstacle.object.of.head !== 'obstacle') return;
+      || stop.prediction.destination?.preposition !== 'at') return;
   const target = stop.prediction.destination.term;
   if (target.kind !== 'site' || target.unit !== 'pixel' || !Number.isSafeInteger(target.row)
     || !Number.isSafeInteger(target.column) || after[target.row-1]?.[target.column-1] === undefined) return;
-  const origin = (choice.facts.temporal as {stop?:unknown} | null)?.stop;
+  const temporal = choice.facts.temporal as {action?:unknown;stop?:unknown} | null;
+  if (!temporal || temporal.action !== choice.facts.command || choice.facts.replayFrame) return;
+  const origin = temporal.stop;
   const box = (choice.facts.tracked as {box?:unknown} | null)?.box;
   if (!Array.isArray(origin) || origin.length !== 2 || !origin.every(Number.isSafeInteger)
       || !Array.isArray(box) || box.length !== 4 || !box.every(Number.isSafeInteger)
@@ -394,7 +395,7 @@ export function timedSlideRefutation(receipt: DirectionalReturn, choice: NonNull
   const patch = changedRegionFinding(receipt.changes);
   if (!patch) return;
   return sentences(patch, action('contradict', {subject:noun('return'),tense:'past',
-    object:noun('forecast',{modifier:'combined',of:pair(noun('stop',{location:target}),obstacle.object)}),
+    object:noun('stop',{modifier:'projected',location:target}),
     destination:{preposition:'after',term:input(receipt.command)}}));
 }
 

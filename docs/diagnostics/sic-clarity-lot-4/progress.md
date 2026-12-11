@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## 3bf3fed936de0af3297cb5f8621afeedab5c5754
+
+Premier arrêt du [groupe WA30](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48710004527/job/149730965871) après A609, huit niveaux, limite de temps au neuvième niveau. Aucune extension du budget. Dans la série AS66, A21 porte le motif observed_return_contradicts_timing_forecast. La lecture de la prévision est corrigée sur les observations réelles. La borne de MIND existe lors de la dernière pose puis manque à la soumission. La copie dédiée à la preuve exige que la ligne et les indices concordent encore.
+
+Prochaine action · Vérifier AS66 A21 et MIND A75, puis relancer les dix groupes et la continuité sur le même nouveau SHA. Comparer les 609 gestes WA30 aux archives. Ne pas incorporer les verdicts partiels du premier gel.
+
 ## f5f09302d13af5dfd10bbb264a9ccfc2b50b5cfc
 
 Les 143 budgets et empreintes de campagne F concordent avec les dix reçus P7. Les deux premiers groupes terminés couvrent SS02, CN04 et PORT. A542 restitue le décalage de trois pixels avant les plaques. Les 21 mesures modifiées de CN04 conservent les positions des marqueurs. A39 et A52 restent hérités.

@@ -95,14 +95,17 @@ test('the real accepted L5 trial remains the submission proof after L6 entries e
     const raw = proposal.steps[0]!.resolutionExplanation!.choice!;
     if (sequence === 75) {
       assert.deepEqual(raw.facts.submissionEvidence, witness);
+      assert.match(renderSentence(raw.clause), /7776 possible answers remain.*at most 155 remaining answers if/i);
       assert.ok(!proposal.local.evidence.includes(witness.beforeRef), 'the old rolling list has already evicted the required before-frame');
       assert.ok(raw.evidence.includes(witness.beforeRef) && raw.evidence.includes(witness.afterRef));
       assert.match(renderSentence(raw.clause), /completed the earlier level/);
       assert.doesNotMatch(renderSentence(raw.clause), /produced.*feedback/);
       const state = structuredClone(family.state()), stripped = structuredClone(state);
+      delete stripped.state.submissionProjection;
       delete stripped.state.submissionEvidence; delete stripped.retained.submissionEvidence;
       family.restore(stripped);
       const missing = await family.propose(before, entry.before.frame, [], entry.remaining); assert.ok(missing);
+      assert.doesNotMatch(renderSentence(missing.steps[0]!.resolutionExplanation!.choice!.clause), /at most/);
       assert.deepEqual(missing.actions, proposal.actions, 'proof-only state cannot choose a different command');
       assert.doesNotMatch(renderSentence(missing.steps[0]!.resolutionExplanation!.choice!.clause), /produced|completed/);
       family.restore(state);
