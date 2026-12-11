@@ -66,3 +66,26 @@ test('Incomplete or contradictory pixels fail closed independently of the decisi
     assert.equal(ordinaryPresentation(copy,captured(x)).status,'prewritten');
   }
 });
+
+test('Each reviewed terrain check uses only the pending layout and its cursor, gains and losses',()=>{
+  const pairs=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-1/ordinary-pairs.json'));
+  const evidence=unpack('DC22-source-proof').examples;
+  const selected=pairs.filter(row=>row.criterion==='remote.prepare_measured_support');
+  assert.equal(selected.length,36);
+  for (const row of selected) {
+    const x=evidence[row.action-1];
+    const args=input(x,row.field);
+    const earlier=captureReading(x.choice,x.receipt,x.publicBefore.frame);
+    const actual=ordinaryPresentation(args,earlier);
+    assert.equal(actual.text,row.text);
+    assert.equal(actual.variant,'reading-'+row.digest);
+    assert.deepEqual(ordinaryPresentation(args,captured(x)),actual);
+    assert.equal(ordinaryPresentation({...args,knownEvidence:new Set()},earlier).status,'prewritten');
+    if(row.field==='expectation'){
+      const coords=Array.from(row.review.matchAll(/pixel \((\d+), (\d+)\)/g),m=>[m[1],m[2]]);
+      const projected=Array.from(row.text.matchAll(/row (\d+), column (\d+)/g),m=>[m[2],m[1]]);
+      assert.deepEqual(projected,coords);
+      assert.equal(row.text.includes('support stays unchanged'),row.review.includes('without a change in support'));
+    }
+  }
+});

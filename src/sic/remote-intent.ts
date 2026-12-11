@@ -36,16 +36,26 @@ function direction(cmd: Command, a: Point, b: Point, pitch: number) {
   const delta = directions[cmd.id-1];
   return !!delta && pitch > 0 && valid(pitch) && b[0]-a[0]===delta[0]*pitch && b[1]-a[1]===delta[1]*pitch;
 }
-function terrainChecks(changes?: readonly Change[]) {
+function terrainChecks(changes?: readonly Change[], showBoth = false) {
   if (!changes?.length || changes.some(c=>!point(c.at)||typeof c.isSupported!=='boolean'||typeof c.wasSupported!=='boolean') ||
       new Set(changes.map(c=>c.at.join())).size!==changes.length) return;
   const effects=[true,false].flatMap(gain=>{
     const sites = changes.filter(c=>c.isSupported===gain && c.wasSupported!==gain);
     if (!sites.length) return [];
     const first=noun('cell',{location:at(sites[0]!.at)});
-    const subject=sites.length===1 ? first : pair(first,count('cell',sites.length-1,undefined,'other'));
+    const subject=sites.length===1 ? first : showBoth && sites.length===2
+      ? pair(first,noun('cell',{location:at(sites[1]!.at)}))
+      : pair(first,count('cell',sites.length-1,undefined,'other'));
     return [action(gain?'have':'lose',{subject,object:gain?noun('support',{modifier:'new',article:'a'}):noun('support',{article:sites.length===1?'its':'their'}),tense:'should'})];
   });
+  const stable = changes.filter(c=>c.isSupported===c.wasSupported);
+  if (showBoth && stable.length && effects.length) {
+    let where=at(stable[0]!.at);
+    if(stable.length>1)where=pair(where,at(stable[1]!.at));
+    if(stable.length>2)where=pair(where,count('cell',stable.length-2,undefined,'other'));
+    return [...effects,relate('while',action('change',{subject:noun('terrain'),location:where,tense:'should'}),
+      action('stay',{subject:support,state:'unchanged'}))];
+  }
   if(effects.length)return effects;
   const start=noun('cell',{location:at(changes[0]!.at)});
   return [action('change',{subject:changes.length===1?start:pair(start,count('cell',changes.length-1,undefined,'other')),tense:'should'})];
@@ -365,7 +375,7 @@ function phased(choice:CapturedChoiceRationale,cmd:Command):Intent|undefined {
       expectation:sentences(check(stationary),action('compare',{object:noun('layout',{modifier:'next',of:press}),destination:{preposition:'with',term:noun('layout',{modifier:'initial'})}}),
         action('close',{subject:noun('match',{article:'a'}),object:noun('cycle')}),relate('if',action('record',{object:noun('cell',{modifier:'changed',plural:true})}),action('differ',{subject:noun('layout',{modifier:'both'})})))};
   }
-  const changes=terrainChecks(f.changes), from=m.position.phases[s.control], to=s.next.phases[s.control];
+  const changes=terrainChecks(f.changes,true), from=m.position.phases[s.control], to=s.next.phases[s.control];
   if(!changes ||!valid(from)||!valid(to))return;
   const repeated=(leg:PhaseStep)=>'control'in leg&&leg.control===s.control;
   const first=route.findIndex(leg=>!repeated(leg)), n=first<0?route.length:first;

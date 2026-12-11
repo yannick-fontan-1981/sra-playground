@@ -23,7 +23,7 @@
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "368181f8d65bdc88e033b7a8d85dcddd3677eab0d3712fb5812d35693643e8b0"
+      "sha256": "deeb1247b98ac8d7e2541651efdcfde0b198262382e1af07dcc605606ebc53f6"
     },
     {
       "path": "src/sic/resolution-reasoning.ts",
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/sic/resolution-summary.ts",
-      "sha256": "6cc2303813273a78eb773d8f77accb1854857cefac585fa5f8745470597aae36"
+      "sha256": "97836c2f4ce5c2df1665efd986271acd6e2e34dc08963257a885866864bbd7b6"
     },
     {
       "path": "src/sic/completion-evidence.ts",

@@ -1,6 +1,6 @@
 /** Verify the exact F reset and post-chronology G admissions after the five lots.
  * Run after build-sic-choice-rationale-registry.mjs. No engine, no new approvals.
- * --refresh is a one-time migration from 966661d1 with its browser registry loaded.
+ * --refresh is a one-time migration from the pinned lot 1 catalogues with its browser registry loaded.
  * The historical candidate catalogues and all human decisions stay immutable.
  */
 import assert from 'node:assert/strict';
@@ -149,12 +149,14 @@ const originals = {
 };
 const replacements = {
   'src/sic/resolution-summary.ts': ['0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda',
+    '97836c2f4ce5c2df1665efd986271acd6e2e34dc08963257a885866864bbd7b6',
     '6cc2303813273a78eb773d8f77accb1854857cefac585fa5f8745470597aae36'],
   'src/sic/test-prepared-effects.ts': ['47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d',
     'd0338660b922df8e4e3ebabb92fafaa298b14643e50427c95a5498ef24848ce5'],
   'src/sic/choice-prepared-rationale.ts': ['c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890',
     '6a641d3cf9197d6e250a4ad3d7ee381873fd0438c4a08e1dccf43297287244ec'],
   'src/sic/reasoning-english.ts': ['d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7',
+    'deeb1247b98ac8d7e2541651efdcfde0b198262382e1af07dcc605606ebc53f6',
     '368181f8d65bdc88e033b7a8d85dcddd3677eab0d3712fb5812d35693643e8b0'],
   'src/sic/resolution-reasoning.ts': ['759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f',
     '380b1767a13433d6390527d2aaeea6203e2a38f4077198c36ca547d46b5772de'],
@@ -166,11 +168,11 @@ for (const [key, original] of Object.entries(originals)) {
   for (const source of JSON.parse(raw).sourceFingerprints) {
     const pair = replacements[source.path], actual = digest(bytes(source.path));
     if (!pair) { assert.equal(actual, source.sha256, source.path); continue; }
-    const [from, to] = pair;
+    const [from, to, prior = to] = pair;
     assert.equal(actual, to, source.path);
-    assert.equal(source.sha256, refresh ? from : to, name);
-    previous = previous.replace(to, from);
-    current = current.replace(from, to);
+    assert.equal(source.sha256, refresh ? prior : to, name);
+    previous = previous.replace(source.sha256, from);
+    current = current.replace(source.sha256, to);
   }
   assert.equal(digest(previous), original, name + ' historical catalogue');
   updates.set(name, current);

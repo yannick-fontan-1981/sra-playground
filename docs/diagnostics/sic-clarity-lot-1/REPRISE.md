@@ -1,15 +1,11 @@
-# Livraison du lot 1
+# Lot 1 · Résumé ordinaire
 
-Branche `codex/sic-clarity-lot-1`, départ `896fcb059a5b87857af369eb8b44da7099c21717`. Main `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`, 114 commits en avance et zéro retard. Pas de PR ouverte au départ. Site privé v382, publication à faire.
+[PR 321](https://github.com/yannick-fontan-1981/sra-playground/pull/321) sur `codex/sic-clarity-lot-1`. Départ 896fcb059a5b87857af369eb8b44da7099c21717, main 1e48ce6c03513fe87ef14be3f751fe5031a7fd01, site privé v382 avant publication. Arbre de v382 identique à GitHub 8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65.
 
-C10 `2a34ae3d8807745c662b56210017210ca002c83f`, [8 jobs réussis](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48788148139), audit 16524064309 et sept archives Chromium. [Bilan](campaign-10/BILAN-21.md). Les 47 révisions ne valent pas admission.
+[C10](campaign-10/BILAN-21.md) 2a34ae3d8807745c662b56210017210ca002c83f, run 48788148139, 8 jobs réussis, audit 16524064309. [Main](main-1e48ce6c.json) sur ces reçus, 929 composés et 10 732 orange. La branche en avait 1 146 et 10 515. Les 47 corrections de revue ne sont pas des autorisations de production.
 
-[Mesure de main](main-1e48ce6c.json) sur les timelines conservées, mêmes palettes, clauses et preuves. 268 Why, 650 Check et 11 Observed blancs, 10 732 orange, 0 absent. La branche donne 269, 866 et 11 avec les 217 revalidations. Ces mesures ne sont pas un rejeu en direct.
+Pilote da304c67, run 48814954993. Reconstruction 25fe0851, run 48815695945. Qualification e11fbd5c, run 48816493771, contrôles 16538424421. Le test initial confondait la miniature du bouton et l’échantillon de changement conservé après 96 retours. Correction 8d013b98, preuve dcb0f44a, run 48818700931, archive 16542980154. Les trois liens et les deux comparaisons DC22 sont vérifiés dans Chromium.
 
-[PR 321](https://github.com/yannick-fontan-1981/sra-playground/pull/321) ouverte. Mesure poussée à aebb1862. [Pilote](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48814954993) à da304c67. 262 tests, 26 fichiers de continuité et rapprochement des traces réussis. Première compilation sur les preuves conservées, 6 029 composés potentiels et 5 632 replis. 
-[Reconstruction 25fe0851](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48815695945) réussie. 265 tests. [Admissions sur reçus](ordinary-admissions.json) avec 1 146 champs conservés, 2 774 identités, 2 103 compositions concordantes et 551 variantes relues. 6 574 composés et 5 087 orange avant rejeu en navigateur. Le registre embarque les 5 428 empreintes supplémentaires, sans texte. SHA-256 `098499e9896236d410cae0285afb3546f291cc1998580b77ea972ac60bcb4338`.
+Demande 5. La reconstruction initiale perdait la validation du reset de SS04 (archive 16540153265). Les 4 catalogues actifs sont à nouveau liés aux producteurs vérifiés. Le registre navigateur retrouve exactement 838d5d8b… et les 957 décisions G et F sont inchangées. [45 rapprochements](ordinary-pairs.json) ajoutés aux 5 428 empreintes. [Décompte](ordinary-admissions.json) sur reçus, 6 619 composés et [5 042 orange](ordinary-unresolved.json). Requalifier le build corrigé, vérifier les contrôles de PR, fusionner, publier et relever les SHA.
 
-Validation sur 21 jeux lancée par ordinary-request.json, demande 2. Contrôler les erreurs, comparer chaque canal à Chromium et vérifier main avant fusion. Site v382 au départ. Publication encore à effectuer.
-`node scripts/audit-sic-lot1-circuit.mjs /tmp/circuit.json && CIRCUITS=/tmp/circuit.json node scripts/sign-sic-lot1-ordinary.mjs`
-
-[Qualification e11fbd5c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48816493771). Le premier pilote a montré WIN, les six phrases blanches et deux liens arrière. L’assertion comparait à tort la zone 7 × 7 du bouton du viewer à la zone changée 5 × 2 du résumé ordinaire au-delà des 96 retours. Les deux empreintes observées concordent exactement avec le premier échantillon natif du reçu. Demande 3 pour contrôler en plus les plateaux complets et le lien avant. Code de production inchangé.
+`node scripts/build-sic-choice-rationale-registry.mjs && node scripts/verify-sic-integration-retained.mjs && node --expose-gc scripts/audit-sic-lot1-unresolved.mjs /tmp/orange.json`

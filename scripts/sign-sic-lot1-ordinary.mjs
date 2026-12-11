@@ -15,6 +15,9 @@ const load=path=>JSON.parse(readFileSync(path)),hash=x=>createHash('sha256').upd
 const unzip=path=>gunzipSync(readFileSync(p+path+'.json.gz'));
 const canonical=text=>text?.trim().replace(/\s+/g,' ');
 const references = [...load(d+'../dc-variants.json'),...(process.env.CIRCUITS?load(process.env.CIRCUITS):[])];
+const pairs = load(d+'../ordinary-pairs.json');
+const extras = new Map(pairs.map(row=>[[row.game,row.action,row.field].join('/'),row]));
+assert.equal(extras.size,45);
 const decisions = new Map(references.map(row=>[[row.game,row.action,row.field].join('/'),row]));
 const samples=[],total={signed:0,reset:0,potential:0,other:0};
 for(const {game:g} of load(d+'counts.json')){
@@ -75,7 +78,22 @@ for(const {game:g} of load(d+'counts.json')){
         }else{
           const fresh=!i && readingCandidate(inputs[0],reading);
           const alternative=decisions.get([g,step.action,field].join('/'));
-          if(fresh && canonical(fresh.text)===canonical(b.candidate)){
+          const key=[g,step.action,field].join('/'), pair=extras.get(key);
+          if(pair){
+            assert.ok(!i && x.machineChecks.capturedBeforeCommand && x.machineChecks.evidenceAvailableBeforeCommand);
+            assert.ok(pair.justification && pair.review===b.candidate && pair.field!=='result');
+            if(pair.source==='exact'){
+              const match=inputs.find(q=>exactFieldDigest(q)===pair.digest);
+              assert.ok(match && resolutionSentence(match.clause,v.palette,choice)===pair.text);
+            }else{
+              assert.equal(pair.source,'reading');
+              assert.equal(fresh?.digest,pair.digest);
+              assert.equal(fresh.text,pair.text);
+              assert.equal(choice.criterion,pair.criterion);
+            }
+            extras.delete(key);
+            certificates.add(pair.digest); counts.variant[j]++;
+          }else if(fresh && canonical(fresh.text)===canonical(b.candidate)){
             certificates.add(fresh.digest); counts.reading[j]++;
           }else if(fresh && alternative && alternative.text===fresh.text && alternative.review===b.candidate && alternative.justification){
             if(process.argv.includes('--write')) console.log('VARIANT',JSON.stringify([g,step.action,field,fresh.text,b.candidate,fresh.digest]));
@@ -100,6 +118,8 @@ for(const {game:g} of load(d+'counts.json')){
 }
 console.log(JSON.stringify(total));
 assert.deepEqual(total,{signed:1143,reset:3,potential:2774,other:7741});
+assert.equal(extras.size,0);
+assert.equal(certificates.size,5473);
 const result={total,samples};
 assert.deepEqual(result,load(d.replace('campaign-10','campaign-9')+'concordances.json'));
 assert.deepEqual(result,load(d+'concordances.json'));

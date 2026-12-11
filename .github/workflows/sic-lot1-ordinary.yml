@@ -86,12 +86,17 @@ jobs:
             cp src/sic/decision-reading-reviews.json "$out/"
           fi
           npm run build > "$RUNNER_TEMP/report/build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/report/build.log" | cut -c1-260; exit 1; }
+          node scripts/verify-sic-integration-retained.mjs | tee "$out/retained.json"
+          git diff --exit-code --stat -- src/sic/choice-rationale-reviewed.json scripts/sic-choice-rationale-reviewed.json
+          node --expose-gc scripts/audit-sic-lot1-unresolved.mjs "$out/unresolved.json" --details > "$out/unresolved.jsonl"
+          cmp "$out/unresolved.json" docs/diagnostics/sic-clarity-lot-1/ordinary-unresolved.json
           sha256sum dist/index.html dist/assets/*js > "$RUNNER_TEMP/report/bundle.sha256"
           git diff --exit-code --stat -- src/sic/decision-reading-reviews.json src/sic/exact-field-reviews.json
           sha256sum src/sic/decision-reading-reviews.json
           mapfile -t suite < <(jq -r '.unitTests[]' "$D/series.json")
           suite+=(tests/sic-{measurement-context,path-detail,observation-limit}-reading.test.mjs tests/sic-lot1-tenth.test.mjs)
           shopt -s nullglob
+          suite+=(tests/sic-{choice-rationale-review,explanation-editorial-review,spor-g-context-admission,esct-g-escort-admission}.test.mjs)
           suite+=(tests/sic-*ordinary*.test.* tests/sic-*lot1*production*.test.* tests/sic-lot1-grip.test.* tests/sic-lot1-circuit.test.*)
           node --test --test-concurrency=1 "${suite[@]}" > "$RUNNER_TEMP/report/tests.log" 2>&1 || { tail -90 "$RUNNER_TEMP/report/tests.log" | cut -c1-240; exit 1; }
           tail -10 "$RUNNER_TEMP/report/tests.log"

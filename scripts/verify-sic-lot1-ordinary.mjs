@@ -231,14 +231,29 @@ async function inspect(page, game, report) {
         assert.equal(ref.verdict,'approved',at);
         if (normalize(span.text)!==normalize(ref.candidate)) {
           report.variants.push({at,variant:span.variant,text:span.text,review:ref.candidate});
-          assert.match(span.variant??'',/^reading-[0-9a-f]{64}$/,at);
-          assert.ok(reviewedDigests.has(span.variant.slice(8)),at);
+          assert.match(span.variant??'',/^(reading|exact)-[0-9a-f]{64}$/,at);
+          const [kind,digest]=span.variant.split('-');
+          assert.ok(reviewedDigests.has(digest),at);
+          if(kind==='exact') {
+            const native=read(root+'ordinary-pairs.json').find(x=>x.source===kind && x.digest===digest);
+            assert.deepEqual([native.game,native.action,native.field,native.text,native.review],
+              [game,row.sequence,channel,span.text,ref.candidate],at);
+          }
         }
       }
     }
   }
   assert.deepEqual(coverage,channels.map(k=>[k,...counts[k]]));
-  if (game==='SS04') assert.ok(report.reset);
+  const expectedCounts=read(root+'ordinary-admissions.json').find(x=>x.game===game);
+  for (const [j,field] of channels.entries()) {
+    const sum=['prior','exact','reading','variant'].reduce((s,k)=>s+expectedCounts[k][j],0);
+    assert.deepEqual(counts[field],[sum,expectedCounts.orange[j],0],game+' '+field);
+  }
+  if (game==='SS04') {
+    assert.ok(report.reset);
+    const recovery=report.rows[129].fields.filter(x=>x.recovery);
+    assert.deepEqual(recovery.map(x=>x.status),Array(3).fill('composed_qualified'));
+  }
   if (game==='DC22') {
     const [confirmed,uncertain]=report.links;
     for (const x of [confirmed,uncertain]) assert.deepEqual(x.states,Array(3).fill('composed_qualified'));
@@ -318,6 +333,7 @@ if (task==='plan') {
   for (const [,d] of events.sort(([a],[b])=>a-b)) peak=Math.max(peak,running+=d);
   assert.deepEqual([total.levels,total.actions,total.reset,total.composed+total.orange,total.absent],
     request.mode==='pilot'?[6,630,0,1890,0]:[136,3886,1,11661,0]);
+  if(request.mode==='all') assert.deepEqual([total.composed,total.orange],[6619,5042]);
   const output={sha,request,total,peak,replayMs,wallMs:Math.max(...results.map(x=>x.end))-Math.min(...results.map(x=>x.start)),results};
   writeFileSync(join(directory,'ordinary.json'),JSON.stringify(output,null,2));
   console.log('LOT1_TOTAL '+JSON.stringify({...output,results:undefined}));
