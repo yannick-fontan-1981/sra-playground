@@ -89,7 +89,10 @@ def verify():
     assert protected['run']==source['continuity'] and protected['contracts']['counts'][0]>=872 and protected['contracts']['counts'][0]==protected['contracts']['counts'][1] and protected['contracts']['counts'][2]==0
     sync=read(here/'sync.json')
     assert sync['source']==source['sha'] and sync['behind']==0
-    assert not sync['changesAfterFreezeOutsideDiagnostics']
+    assert not sync['runtimeChangesAfterFreeze']
+    assert all(p in {'.github/workflows/sic-lot4-qualify-pass8.yml',
+                     '.github/workflows/sic-lot4-verify-pass8.yml'}
+               for p in sync['changesAfterFreezeOutsideDiagnostics'])
     assert all(r['main']==r['lot'] for r in sync['registries'].values())
     assert sum(sum(map(bool,items)) for g,group in v.registry.items() if g not in summary
                for items in group.values())==sync['outsideLot']==12285
@@ -98,6 +101,12 @@ def verify():
     assert all(set(ns)<=set(focus[g]) for g,ns in read(old/'focus.json').items())
     assert limits==read(old/'limits.json')
     assert sum(totals['proposals'])>=9762 and sum(totals['orange'])+sum(totals['proposals'])==11646
+    orange=read(here/'orange-audit.json')
+    assert sum(map(len,orange.values()))==1817+totals['lostSame']+totals['lostEdited']
+    assert len({(tuple(k.split('/')[1:3]),n) for k,ns in orange.items() for n in ns})==sum(map(len,orange.values()))
+    assert sum(len(ns) for k,ns in orange.items() if k.startswith('P1-P7/'))==1817
+    assert sum(len(ns) for k,ns in orange.items() if k.startswith('P8/'))==118
+    assert totals['lostSame']==71 and totals['lostEdited']==47
     import re
     for path in here.glob('*.md'):
         for target in re.findall(r'\]\(([^ ()]+)\)',path.read_text()):

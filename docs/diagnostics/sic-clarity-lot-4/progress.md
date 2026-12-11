@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## 1f51c50344a091f593af5e99200c09055b598259
+
+La [qualification](pass-8/admissions.md) est complète. L’archive téléchargée retrouve l’empreinte b07a8853caa6d46202892396e6fd035d731d427705fece95437d5b22df4eeab2. Chromium lit 1 739 blancs et 9 907 orange, dont 1 704 réserves. Le recalcul relie les 54 Why WA30 identiques à leur Check capturé modifié. Les 872 tests de contrat passent. Les parcours de continuité se terminent.
+
+Prochaine action · Contrôler les 175 lignes de continuité et les effets physiques, synchroniser main, puis lancer l’intégrité de la remise.
+
 ## eac49e24e8d4c8610da413b9a711b708c9f6aff8
 
 [Qualification 48713889079](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48713889079) réussie, 9 942 propositions liées sans refus. Les 9 762 positions P7 gardent les mêmes images, avec 9 402 signatures identiques et 360 renouvelées. Recalcul des 1 817 pertes antérieures et 118 nouvelles, soit 1 935 positions distinctes. Registres inchangés.
