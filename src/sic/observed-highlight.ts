@@ -3,7 +3,7 @@ import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { MarkerChoiceFacts } from './choice-structure-rationales.ts';
 import type { MarkerPlacementDisplay } from './choice-marker-placement-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, count, input, noun, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
+import { action, color, count, input, noun, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 
 type Boards = {before: Rows; after: Rows; frames?: readonly Rows[]};
 type Facts = MarkerChoiceFacts & {display?: MarkerPlacementDisplay};
@@ -24,7 +24,7 @@ function support(before: Rows, after: Rows, from: Point, to: Point, highlight: n
       map.get(ink)!.add(j*w+i);
     }));
   }
-  const matches=[];
+  const matches=[], edges=[];
   for(const [ink,a] of src){
     const b=dst.get(ink);
     if(!b || ink===highlight || a.size*2>=w*before.length || b.size*2>=w*before.length)continue;
@@ -42,11 +42,19 @@ function support(before: Rows, after: Rows, from: Point, to: Point, highlight: n
       && ps.some(p=>Math.floor(p/w)<y)&&ps.some(p=>Math.floor(p/w)>y);
     const complete=a.size===b.size && fixed.every(p=>b.has(p) && !common.some(k=>k+dx+dy*w===p))
       && common.some(p=>!b.has(p)) && surrounds(common);
-    if(!complete && !surrounds(pairs))continue;
-    matches.push({ink,number:complete?common.length:pairs.length,
+    if(!complete && !surrounds(pairs)){
+      // A long horizontal or vertical bar may have no visible interior
+      // changes. Only report endpoint pairs on both sides of the cursor.
+      const across=pairs.map(p=>dx?Math.floor(p/w)-y:p%w-x);
+      if(across.some(n=>n<0) && across.some(n=>n>0))
+        edges.push({ink,number:pairs.length,fixed:[],partial:true});
+      continue;
+    }
+    matches.push({ink,partial:false,number:complete?common.length:pairs.length,
       fixed:complete?fixed.map(p=>[p%w,Math.floor(p/w)] as Point):[]});
   }
-  return matches.length===1 ? matches[0] : undefined;
+  if(matches.length)return matches.length===1 ? matches[0] : undefined;
+  return edges.length===1 ? edges[0] : undefined;
 }
 
 export function observedHighlight(choice:CapturedChoiceRationale, r:DirectionalReturn,
@@ -70,6 +78,21 @@ export function observedHighlight(choice:CapturedChoiceRationale, r:DirectionalR
     if(!['marker_placement.test_selector','marker_placement.reuse_selector'].includes(choice.criterion)
       || f.active===null || !valid(f.active) || !same(f.cursor,f.from) || f.acquisitionProjection)return;
     const changes=before.reduce((n,row,j)=>n+row.filter((k,i)=>k!==after[j]![i]).length,0);
+    if(changes===3 && choice.criterion==='marker_placement.reuse_selector' && f.knownSelector
+      && !f.unmeasured.includes(f.command)){
+      // Separate *locations*, not causes. The third change must be outside
+      // both neighbourhoods and share neither endpoint colour. No HUD mask.
+      const extra=before.flatMap((row,j)=>row.flatMap((a,i)=>{
+        const b=after[j]![i]!;
+        return a!==b && a!==ink && b!==ink ? [{i,j,a,b}] : [];
+      }));
+      const z=extra[0], endpoints=[after[y]![x],before[v]![u]];
+      if(extra.length!==1 || !z || endpoints.includes(z.a) || endpoints.includes(z.b)
+        || Math.max(Math.abs(z.i-x),Math.abs(z.j-y))<=1 || Math.max(Math.abs(z.i-u),Math.abs(z.j-v))<=1)return;
+      return sentences(moved,action('change',{subject:pixel([z.i,z.j]),tense:'past',
+        origin:color(z.a),destination:{preposition:'to',term:color(z.b)}}),
+        action('mark',{subject:mark,tense:'may',object:noun('piece',{modifier:'selected',location:pixel(to)})}));
+    }
     if(changes!==2)return;
     return sentences(moved,action('change',{subject:{...count('pixel',changes),quantity:'exactly'},tense:'past'}),
       action('mark',{subject:mark,tense:'may',object:noun('piece',{modifier:'selected',location:pixel(to)})}));
@@ -92,7 +115,8 @@ export function observedHighlight(choice:CapturedChoiceRationale, r:DirectionalR
   const clauses:Clause[]=[moved];
   if(projected)clauses.push(action('match',{subject:noun('position',{modifier:'new'}),tense:'past',object:noun('prediction')}));
   clauses.push(motion);
-  if(acquiring)clauses.push(action('mark',{subject:noun('pattern',{ink:evidence.ink}),tense:'may',
+  if(evidence.partial)clauses.push(action('be',{subject:noun('movement',{of:noun('piece')}),state:'unconfirmed'}));
+  else if(acquiring)clauses.push(action('mark',{subject:noun('pattern',{ink:evidence.ink}),tense:'may',
     object:noun('piece',{modifier:'controlled'})}));
   return sentences(...clauses);
 }

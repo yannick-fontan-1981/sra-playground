@@ -71,12 +71,6 @@ for(const [game,window] of Object.entries(scope)){
       console.log('DELTA',n,JSON.stringify(deltas));
     }
   }
-  if(false){
-    const detail={...item,receipt:undefined,guard:[r.nativeCheck?.reason,r.nativeCheck?.matched],deltas:deltas.length<6?deltas:undefined,
-      facts:game==='RE86'&&![8,15,74,135].includes(n)?[f.mode,f.display?.pieceInk,f.cursor,f.to,f.from,f.knownSelector]:[8,15,74,135,113,114,5,6,52,93,94].includes(n)?f:undefined};
-    if(game==='RE86'&&n>=263)continue;
-    console.log('WINDOW',game,JSON.stringify(detail));
-  }
  }
  assert.deepEqual(results.map(r=>r.n),window);
  writeFileSync(join(out,game+'.json'),JSON.stringify(results));
