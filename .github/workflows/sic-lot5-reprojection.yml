@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      RENDER_RUN: '48803174819'
-      RENDERER: 'b33f2c669287e643155cdbfa082fb233d9c54fec'
-      SOURCE: '84e5335d62363673d99ff2bf841f147b1d3ad16e'
+      RENDER_RUN: '48815224516'
+      RENDERER: '00753456cbd47c47a9a2257e20cc30fd9a589e65'
+      SOURCE: '8cb573a00d84ff78d026c197ac3d396958070533'
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
           import assert from 'node:assert/strict';
           const old=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/native-registry.json'));
           const current=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
-          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-8-signatures.json'));
+          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-9-signatures.json'));
           assert.equal(delta.source,process.env.SOURCE);
           const prior=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/preceding.json')).entries;
           const entries=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/reader-admissions.json')).entries;
@@ -46,7 +46,7 @@ jobs:
           assert.equal(approved.size,delta.changes.length);
           const priorIds=new Set(prior.map(key));
           assert.equal(priorIds.size,prior.length);
-          assert.equal(priorIds.size,2504);
+          assert.equal(priorIds.size,2698);
           assert.ok(delta.changes.every(c=>!['SS01','SS05','SS07'].includes(c.game)));
           const additions=delta.changes.filter(e=>!priorIds.has(key(e)));
           assert.equal(entries.length,prior.length+additions.length);
@@ -99,9 +99,9 @@ jobs:
           NODE
       - name: Rebuild reviewed signatures from the merged native source
         run: |
-          gh run download 48789687992 --pattern 'verified-*-1' -D before
-          # The previous audit is read only through its rendered snapshots.
-          find before -type f ! -name '*-browser.json' -delete
+          gh run download 48803174819 --pattern 'verified-*-1' -D before
+          # The previous audit is read only through its rendered snapshots and field comparisons.
+          find before -type f ! -name '*-browser.json' ! -name 'fields.json' -delete
           for i in $(seq 1 80); do
             status=$(gh run view "$RENDER_RUN" --json status --jq .status)
             [[ "$status" == completed ]] && break
@@ -127,9 +127,17 @@ jobs:
           python "$D/verify-c7-c.py" native/LS20,LS19,TR87 > report/series-c.json
           python "$D/verify-c8-a.py" native/SS09 --rendered > report/revisions.json
           python "$D/verify-c8-b.py" native --rendered native --out report/relay8.json
-          python "$D/verify-c8-c.py" native/LS20,LS19,TR87 --rendered native/LS20,LS19,TR87 > report/reserve8.json
-          python "$D/verify-c8-d.py" native --rendered native > report/series-d.json
+          python "$D/verify-c8-c.py" native/LS20,LS19,TR87 > report/reserve8.json
+          python "$D/verify-c9-a.py" native/SS09 --rendered > report/premises9.json
+          python "$D/verify-c9-b.py" native --rendered native --out report/relay9.json
+          python "$D/verify-c9-c.py" native/LS20,LS19,TR87 --rendered native/LS20,LS19,TR87 > report/reserve9.json
+          python "$D/verify-c9-d.py" native --rendered native > report/series-d9.json
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RENDER_RUN/jobs?per_page=100" > report/renderer-jobs.json
+      - name: Reconstruct the 21-game register and verify all navigation receipts
+        run: |
+          git fetch --no-tags --depth=1 origin 34f49d5bd391e9d053b7c048dc2fff901a763a55
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16537799991/zip" > qualification.zip
+          python docs/diagnostics/sic-clarity-lot-5/collect-c9-receipts.py "$SOURCE" "$RENDERER" "$RENDER_RUN"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
