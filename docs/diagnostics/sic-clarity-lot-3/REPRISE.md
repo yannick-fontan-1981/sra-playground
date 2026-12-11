@@ -1,9 +1,9 @@
 # Reprise — SIC explicabilité, lot 3
-## Série 25 · En cours · 21 jeux
+## Série 25 · En cours · Ouvertures et piles
 
-Départ commun de `main` et `codex/sic-clarity-lot-3` à `a892ea9f7bde40ee8f3b8d13615660591a5d0441`. Site 383, accès personnalisés inchangés. Le manifeste S24, les neuf archives de lecture et les huit archives complètes ont été rapprochés par SHA-256 avant rejeu. [Reconstruction](baseline-25.py) sur les archives strictes S24 (dossier des ZIP nommés par groupe), 955 Why, 1 197 Check, 905 Observed. Protéger 141 niveaux, 3 909 gestes et 2 546 reprises.
+Départ commun `a892ea9f7bde40ee8f3b8d13615660591a5d0441`, Site 383. Le [socle S24](series-25-baseline.json) a été reconstruit et vérifié avant rejeu avec le [contrôle 48860368343](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48860368343). 955 Why, 1 197 Check, 905 Observed à conserver, sur 141 niveaux, 3 909 gestes et 2 546 reprises.
 
-En cours de relecture, séparer la libération et le réalignement des marques, le mouvement et le retrait des piles, l'ouverture et son maintien. Aucun changement de note ou de couleur à ce stade.
+Les producteurs distinguent désormais la charge maintenue, le passage masqué et la disparition stable des piles. Contrôler A84, A90, A92, A102–103 et A107 de PRTL et A16, A28, A38–39 de STCK. En attente du rejeu, aucune admission ni note modifiée.
 
 ## Série 24 · Terminée · 21 jeux
 
