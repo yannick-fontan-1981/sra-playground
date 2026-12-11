@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08101e">
+  <title>Prismes · Le fil de lumière</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./play.mjs"></script>
+</head>
+<body data-phase="play" data-level="1">
+  <main>
+    <header>
+      <div id="brand">
+        <svg viewBox="0 0 58 45" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M27 4 6 40h42Z" stroke="#83f3dc" stroke-width="3"/>
+          <path d="M2 28h15l11-7" stroke="#e8f6ff" stroke-width="3"/>
+          <path d="M28 21 55 12" stroke="#63efd4" stroke-width="2.6"/>
+          <path d="M28 21h27" stroke="#85abff" stroke-width="2.6"/>
+          <path d="M28 21 55 30" stroke="#ffc178" stroke-width="2.6"/>
+        </svg>Prismes
+      </div>
+      <nav id="levels" aria-label="Niveaux"></nav>
+      <div class="settings">
+        <button id="motion" type="button" class="iconbtn" aria-label="Réduire les animations" title="Réduire les animations" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="m4 6 8 6-8 6zm10 0 8 6-8 6z"/></svg>
+        </button>
+        <button id="reset" type="button" title="Recommencer ce niveau" aria-label="Recommencer ce niveau">
+          <svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span>Recommencer</span>
+        </button>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="intro" aria-labelledby="title">
+        <div class="eyebrow" id="level"></div>
+        <h1 id="title"></h1>
+        <p id="mission">Découvre le signe caché de chaque côté. Donne ensuite tes réponses de gauche à droite.</p>
+      </section>
+      <section class="instrument" aria-label="Circuit de lecture">
+        <div class="board">
+          <svg id="wires" viewBox="0 0 560 420" aria-hidden="true">
+            <defs>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r="1.1" fill="#6589ad" opacity=".26"/>
+              </pattern>
+              <linearGradient id="slot" x2="0" y2="1">
+                <stop stop-color="#293f5a"/><stop offset="1" stop-color="#102237"/>
+              </linearGradient>
+              <radialGradient id="glass" cy=".35">
+                <stop stop-color="#253e5a"/><stop offset="1" stop-color="#091522"/>
+              </radialGradient>
+              <radialGradient id="flare">
+                <stop stop-color="white" stop-opacity=".82"/><stop offset="1" stop-color="#b9fffa" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="560" height="420" fill="url(#grid)"/>
+            <path d="M18 37V18h19m486 0h19v19m0 346v19h-19M37 402H18v-19" fill="none" stroke="#658db4" opacity=".5" stroke-width="2.5"/>
+            <g id="routes"></g>
+            <g id="sockets"></g>
+            <g transform="translate(280 316)">
+              <circle r="70" fill="#0b1525" stroke="#354e67" stroke-width="2"/>
+              <circle r="64" fill="none" stroke="#597795" stroke-dasharray="2 7.57" stroke-width="5"/>
+              <circle r="56" fill="url(#glass)" id="ring" stroke-width="2.5" stroke="#6482a5"/>
+              <path d="M-40-23A46 46 0 0 1 26-38" fill="none" stroke="#ccf6ff" opacity=".16" stroke-width="3" stroke-linecap="round"/>
+              <g id="glyph"></g>
+            </g>
+            <text id="lensLabel" x="280" y="403" text-anchor="middle"></text>
+            <g id="light" opacity="0">
+              <circle r="29" fill="url(#flare)"/><circle r="9" fill="white" stroke-width="3"/>
+            </g>
+          </svg>
+          <button id="probe0" type="button" class="probe" aria-keyshortcuts="1"></button>
+          <button id="probe1" type="button" class="probe" aria-keyshortcuts="2"></button>
+        </div>
+        <div class="tools">
+          <button type="button" id="replay" disabled>
+            <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/><path d="m11 9 5 3-5 3z"/></svg>
+            Revoir le trajet
+          </button>
+          <button type="button" id="help" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M9 18v-2c0-2-4-3-4-8a7 7 0 0 1 14 0c0 5-4 6-4 8v2zm1 4h4"/></svg>
+            <span>Un indice</span>
+          </button>
+        </div>
+      </section>
+      <section class="lesson">
+        <div id="guide" role="status" aria-live="polite" aria-atomic="true">
+          <div class="eyebrow"><i></i><span id="stage"></span></div>
+          <h2 id="prompt"></h2>
+          <p id="tip"></p>
+        </div>
+        <div id="action">
+          <div id="question" hidden>
+            <div class="choices" aria-label="Réponse">
+              <button type="button" id="choice0" disabled aria-keyshortcuts="Q"></button>
+              <button type="button" id="choice1" disabled aria-keyshortcuts="S"></button>
+            </div>
+          </div>
+          <div id="quiet">
+            <svg viewBox="0 0 24 24"><path d="M20 9a8 8 0 1 0-8 8h5a5 5 0 1 0 0-10h-5a2 2 0 0 0 0 4h2"/></svg>
+            <span>Tu peux relire les signes autant de fois que tu veux.</span>
+          </div>
+          <button id="next" type="button" hidden></button>
+        </div>
+      </section>
+    </div>
+    <noscript>Active JavaScript pour jouer à Prismes.</noscript>
+  </main>
+</body>
+</html>

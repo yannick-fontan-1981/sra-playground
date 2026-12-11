@@ -21,8 +21,12 @@ export function readProbe(level, round, button) {
   const repeat = seen[side] !== null && !fault;
   if (value !== null) seen[side] = value;
   const last = { button, side, value, fault, independent, repeat, opens };
-  return { ...round, seen, split: round.split || opens,
-    cursor: independent ? 1-round.cursor : round.cursor, last };
+  // On a fault the independent cable visibly departs for the other side
+  // first. After each trustworthy reading it switches to the opposite side.
+  let cursor = round.cursor;
+  if (opens && fault) cursor = 1-level.origin;
+  if (independent) cursor = 1-round.cursor;
+  return { ...round, seen, split: round.split || opens, cursor, last };
 }
 
 // Wrong answers return to this board's initial state. The UI briefly shows why.

@@ -21,6 +21,8 @@ for (const [index, level] of campaign.entries()) {
       assert.equal(t.last.side,route(level,s,i));
       assert.equal(t.split,s.split || i===level.fork);
       assert.equal(JSON.stringify(s),before);
+      if (t.last.opens) assert.notEqual(route(level,t,0),route(level,t,1));
+      if (t.last.independent) assert.notEqual(route(level,t,i),t.last.side);
       if (t.last.fault) {
         assert.equal(t.last.value,null);
         assert.deepEqual(t.seen,s.seen);
