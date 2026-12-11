@@ -13,3 +13,11 @@ L’extraction de travail 48808020724 et la lecture directe des reçus ont préc
 La liste des actions sert à naviguer et recueillir les candidats. Elle ne vaut aucune admission. Chaque nouvelle lecture est comparée à la version activée de campagne 8. Les certificats déjà admis doivent rester reconstructibles. Les signatures modifiées sont revues individuellement. Une différence de texte visible sans décision explicite invalide la comparaison.
 
 Le premier rejeu prend les quinze mêmes groupes depuis le niveau 1. Le lecteur réutilise ensuite les reçus de cette source et contrôle le seul changement de registre. Typage, tests, continuité, consommateurs des autres lots et comparaison exhaustive sont vérifiés séparément.
+
+## Gel de production
+
+`68b7bc06ba80aa1145373b313fa53c4e5d2b61bb` · [quinze groupes depuis L1](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48809675855) · [tests ciblés et consommateurs](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48809675814). Le typage local et 115 tests locaux ont réussi avant le gel. Le contrôle initial manquait un fichier de preuve dans la copie partielle. Il a réussi une fois la copie complétée.
+
+Les empreintes des sept archives natives C8 utilisées pour la relecture initiale correspondent au registre. L’archive de reconstruction retrouve les 283 différences de C8, sans élément manquant, et les 31 positions blanches protégées. Les vérificateurs des séries A à D sont conservés avec le nouveau contrôle des positions, des prévisions et des retours.
+
+La comparaison des champs utilise le rendu C8 effectivement activé. La source native seule contient aussi des candidats qui n’ont pas été admis. Les deux instantanés remplissent des fonctions différentes. Pour LS20 et le dernier groupe, les vérificateurs C8 restent la référence physique. Le contrôle du texte activé passe par les vérificateurs C9 car les versions C8 exigent le maintien de certains champs orange ou d’une ancienne tournure.
