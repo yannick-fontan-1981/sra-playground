@@ -17,3 +17,7 @@ Le ZIP d’audit C9 a été rapproché de son empreinte. Reconstruction indépen
 ## Série 2 · SP80, TU93 et SB26
 
 439 commandes, 105 ancrages. Treize propositions. A100 rend vérifiable le détour de la forme entière après la pose du premier coude. Les quatre attentes de patrouilles conservent départ, arrivée et incertitude sous recouvrement. Les huit sélections distinguent lien creux et jeton plein. Les 13 tests passent.
+
+## Série 3 · GIGO, HOLE, EVAS, REGN et THER
+
+413 commandes, 141 ancrages. Six propositions. Pour EVAS la numérotation des images est conditionnée à une première image de départ. A36 reste exclu. Pour REGN, les neuf pixels des trois autres contours sont contrôlés séparément de la silhouette de départ. Les 17 tests passent. Les preuves de GIGO, HOLE et THER restent inchangées.
