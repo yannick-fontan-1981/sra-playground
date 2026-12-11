@@ -27,3 +27,9 @@ Les 28 tests ciblés passent localement. Le rapprochement ajoute A84 aux 37 mome
 La reconstruction locale compare chaque champ au texte C5 affiché sur la même commande. Les 11 230 champs admis le restent, dont 168 révisions et 11 062 textes conservés. Les 431 nouvelles admissions portent le total à 11 661. Le registre garde les 917 variantes écartées. Les comparaisons exhaustives sont confiées à l’archive du workflow.
 
 Le résumé ordinaire contient 1 146 champs composés sans conflit. Les 413 ancrages de commande et le reset correspondent à 108 compositions et 1 134 formulations préécrites. L’égalité de texte sans signature passe de 2 787 à 2 774, avec une différence sur un champ de SS03 et douze de THER. Le contrôle de rendu et le contrôle de continuité doivent valider le gel.
+
+## Contrôles de la série 4
+
+Le gel `ebb7990d9a434558da051afc0319f4d99c31ac41` a passé les 424 tests du job d’audit de [48700033343](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48700033343). Les 21 fichiers de comparaison de l’archive 16479879927 sont identiques octet par octet aux fichiers locaux. Les 81 champs témoins protégés ont le même texte qu’en C5, récupération comprise. La vérification de continuité sur 26 fichiers sources conserve les 27 jeux du contrat, 175 niveaux et 8 551 commandes.
+
+Le comparatif sur 126 lignes et les cinq sous-notes de chaque campagne sont disponibles dans [comparaison-C1-C6.csv](comparaison-C1-C6.csv). Le [bilan](BILAN-21.md) détaille les 21 lectures. Le [rapprochement du résumé](../../sic-clarity-integration/lot-1-campaign-6.md) isole les treize textes sans signature dont la nouvelle rédaction diffère désormais des clauses communes.
