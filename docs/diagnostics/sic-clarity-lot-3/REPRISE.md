@@ -1,4 +1,10 @@
 # Reprise — SIC explicabilité, lot 3
+## Série 25 · En cours · 21 jeux
+
+Départ commun de `main` et `codex/sic-clarity-lot-3` à `a892ea9f7bde40ee8f3b8d13615660591a5d0441`. Site 383, accès personnalisés inchangés. Le manifeste S24, les neuf archives de lecture et les huit archives complètes ont été rapprochés par SHA-256 avant rejeu. [Reconstruction](baseline-25.py) sur les archives strictes S24 (dossier des ZIP nommés par groupe), 955 Why, 1 197 Check, 905 Observed. Protéger 141 niveaux, 3 909 gestes et 2 546 reprises.
+
+En cours de relecture, séparer la libération et le réalignement des marques, le mouvement et le retrait des piles, l'ouverture et son maintien. Aucun changement de note ou de couleur à ce stade.
+
 ## Série 24 · Terminée · 21 jeux
 
 Branche `codex/sic-clarity-lot-3` reprise à `45e36e7fcc40d9e3b5325ddc00a6dd606791727a`. Les sources et les preuves de la série 23 ont été reprises avant les rejeux. Le [manifeste](series-24-manifest.json) identifie les deux relectures, le [second contrôle du panel](series-24-panel-contrast.json) et les 45 archives strictes. La production qualifiée est `7b44decb1b85317c1c0a2ebad02f95e69a4fc78c`. Après qualification, `origin/main` à `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` est déjà inclus. Le périmètre demandé pour la livraison comprend l’ensemble du lot 3 accumulé sur cette branche depuis la dernière intégration.
