@@ -33,19 +33,21 @@ const stockText = (colors: Palette, state: WorkshopState, forecast: boolean): Cl
     const contents = amounts.flatMap((n, i) => n ? [piece(colors.materials[i]!, n)] : []);
     const inventory = contents.length ? action('contain', { subject: room(colors, r), object: termList(...contents), tense })
       : action('be', { subject: room(colors, r), state: 'empty', tense });
-    const receiver = noun('receiver', { article: 'its' });
-    if (contents.length > 1) {
-      // Make the readiness test visible, separately from the list of materials.
-      const pattern = noun('pattern', { modifier: state.hot[r] ? 'changed' : 'initial', article: state.hot[r] ? 'a' : 'its' });
-      result.push(inventory, forecast
-        ? action('be', { subject: receiver, state: state.hot[r] ? 'cooling' : 'ready', tense,
-          destination: { preposition: 'with', term: pattern } })
-        : action('show', { subject: receiver, object: pattern, tense }));
+    // hot is measured against the full initial receiver tile, independently
+    // of stock. Only the forecast uses a projected state.
+    const hot = state.hot[r]!;
+    const pattern = noun('pattern', { modifier: hot ? 'changed' : 'initial', article: hot ? 'a' : 'its' });
+    if (!forecast) {
+      result.push(inventory, action('indicate', {
+        subject: noun('pattern', { modifier: hot ? 'changed' : 'initial', article: hot ? 'a' : 'the' }),
+        object: noun('receiver', { article: 'a', modifier: hot ? 'cooling' : 'ready' }), tense
+      }));
       continue;
     }
-    result.push(relate('and', inventory, forecast
-      ? action('be', { subject: receiver, state: state.hot[r] ? 'cooling' : 'ready', tense })
-      : action('show', { subject: receiver, object: noun('pattern', { modifier: state.hot[r] ? 'changed' : 'initial', article: state.hot[r] ? 'a' : 'its' }), tense })));
+    const readiness = action('be', { subject: noun('receiver', { article: 'its' }),
+      state: hot ? 'cooling' : 'ready', tense, destination: { preposition: 'with', term: pattern } });
+    if (contents.length > 1) result.push(inventory, readiness);
+    else result.push(relate('and', inventory, readiness));
   }
   return result;
 };
@@ -217,8 +219,16 @@ export function observedServiceOrView(choice: CapturedChoiceRationale, facts: un
     if (!edit.pause && edit.col > 0 && (!operation || !job || !state.stock[r]![job.input]
       || job.kind === 'burn' && state.hot[r])) return;
     const after = state.stock[r]!.flatMap((n, i) => n ? [piece(colors.materials[i]!, n)] : []);
-    return sentences(action(edit.pause ? 'stop' : 'select', { subject: panel(edit.panel), tense: 'past',
-      ...(edit.pause ? {} : { object: selectedSetting(edit, job, colors) }), location: pixel(click) }),
+    if (edit.pause) {
+      if (job !== null) return;
+      return sentences(action('select', { subject: panel(edit.panel), object: noun('pause', { article: undefined }),
+        location: pixel(click), tense: 'past' }),
+        action('remain', { subject: termList(noun('stock'), noun('workerLocation', { plural: true }),
+          noun('receiverState', { plural: true })), state: 'unchanged', tense: 'past' }),
+        ...(after.length ? [action('contain', { subject: room(colors, r), object: termList(...after), tense: 'past' })] : []));
+    }
+    return sentences(action('select', { subject: panel(edit.panel), tense: 'past',
+      object: selectedSetting(edit, job, colors), location: pixel(click) }),
       action('remain', { subject: noun('stock'), state: 'unchanged', tense: 'past' }),
       ...(after.length ? [action('contain', { subject: room(colors, r), object: termList(...after), tense: 'past' })] : []),
       ...(operation ? [operation] : []));

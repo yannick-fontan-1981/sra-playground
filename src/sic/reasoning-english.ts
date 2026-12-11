@@ -3,7 +3,8 @@ import { publicActionLabels } from './public-command-label.ts';
 
 const nouns = {
   corner: 'corner', levelCounter: 'level counter', completionCount: 'number of completed levels', estimatedDuration: 'estimated number of turns',
-  winningCondition: 'winning condition',
+  winningCondition: 'winning condition', singleTriggerHypothesis: 'single-trigger hypothesis',
+  workerLocation: 'worker location', receiverState: 'receiver state',
   coordinate: 'coordinate', marker: 'marker', midpoint: 'midpoint', averagePosition: 'average position', quarter: 'quarter',
   cursor: 'cursor', hold: 'hold', threat: 'threat', revision: 'revision', check: 'check',
   relationship: 'relationship', colorReference: 'color reference', rest: 'rest', type: 'type', reuse: 'reuse', batch: 'batch',
@@ -122,6 +123,7 @@ const verbs = {
   record: ['record', 'records', 'recorded'], repeat: ['repeat', 'repeats', 'repeated'],
   require: ['require', 'requires', 'required'], issue: ['issue', 'issues', 'issued'],
   support: ['support', 'supports', 'supported'], contradict: ['contradict', 'contradicts', 'contradicted'],
+  retry: ['retry', 'retries', 'retried'], prompt: ['prompt', 'prompts', 'prompted'],
   revise: ['revise', 'revises', 'revised'],
   stop: ['stop', 'stops', 'stopped'], restore: ['restore', 'restores', 'restored'],
   verify: ['verify', 'verifies', 'verified'], show: ['show', 'shows', 'showed'],

@@ -1,5 +1,5 @@
 import type { ActorChoiceFacts } from './choice-actor-rationales.ts';
-import { action, check, count, input, noun, pair, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 
 type Cell = readonly [number, number];
@@ -121,10 +121,49 @@ function releasePrediction(choice: ChoiceRationale, forecast: ActorRouteForecast
       purpose: action('reach', { object: noun('destination', { modifier: 'marked', location: at(end.goal) }) }) }));
 }
 
+/** The current guard must independently predict both bodies and precisely
+ * one load change. A later contact, a newly built support or two loads
+ * changing at once cannot establish these endpoints. */
+function loadContact(choice: ChoiceRationale, forecast: ActorRouteForecast) {
+  const exchange = choice.criterion === 'actors.exchange_for_access';
+  if (!exchange && choice.criterion !== 'actors.prepare_object_placement') return;
+  const f = choice.facts as unknown as ActorChoiceFacts, route = f.relay, future = route?.future;
+  if (!route || f.kind !== 'compose_reflection_and_support_access' || f.select !== undefined
+    || !f.to || !/^ACTION[1-4]$/.test(f.command) || future?.kind !== 'contact' || future.remaining !== 0
+    || future.command !== f.command || !future.target || !same(future.at, f.from) || !same(future.target, f.to)
+    || future.objectFrom?.length !== 1 || !same(future.objectFrom[0]!, f.to) || future.objectTo?.length !== 1
+    || route.addedSupports.length || route.movedLoads.length !== 1 || !same(route.movedLoads[0]!, future.objectTo[0]!)
+    || forecast.kind !== 'pose' || forecast.guard !== 'relay_pose' || forecast.selection
+    || forecast.actors.length !== 2 || forecast.fields.some(field => field.before !== field.after)
+    || !actorRouteExpectedClause(forecast)) return;
+  const arrival = future.objectTo[0]!;
+  if (same(f.to, arrival) || same(f.from, f.to) || same(f.from, arrival) !== exchange
+    || (exchange ? route.swap !== 'object' : route.swap !== undefined)) return;
+  const current = forecast.actors.find(a => a.ink === f.actor), peer = forecast.actors.find(a => a.ink !== f.actor);
+  if (!current || !peer || !same(current.from, f.from) || !same(current.to, f.to)
+    || !same(peer.from, peer.to) || [f.from, f.to, arrival].some(c => same(c, peer.from))) return;
+  const groups = forecast.groups.filter(g => g.kind === 'load');
+  if (groups.length !== 1 || forecast.groups.some(g => g.kind !== 'load'
+    && (g.before.length !== g.after.length || g.before.some(c => !g.after.some(d => same(c, d)))))) return;
+  const loads = groups[0]!;
+  const lost = loads.before.filter(c => !loads.after.some(d => same(c, d)));
+  const gained = loads.after.filter(c => !loads.before.some(d => same(c, d)));
+  if (lost.length !== 1 || gained.length !== 1 || !same(lost[0]!, f.to) || !same(gained[0]!, arrival)) return;
+  const move = (subject: Term, from: Cell, to: Cell) => action('move', {
+    subject, origin: at(from), destination: { preposition: 'to', term: at(to) } });
+  const expected = sentences(check(relate('while', move(noun('piece', {ink:f.actor}), f.from, f.to),
+    move(noun('load'), f.to, arrival))),
+    check(action('stay', {subject:noun('piece',{ink:peer.ink}),location:at(peer.to)})));
+  return choiceRationale(choice.criterion, choice.clause, { ...choice.facts, forecast }, choice.evidence,
+    { ...(choice.goal ? {goal:choice.goal} : {}), expected });
+}
+
 /** Keep the original clause unless the guard clarifies the revised plan. */
 export function withActorRouteExpectation(choice: ChoiceRationale | undefined, forecast: ActorRouteForecast | undefined): ChoiceRationale | undefined {
-  if (!choice || choice.invalid || !forecast || choice.expected
-    || choice.criterion !== 'actors.follow_required_route' && !(choice.criterion.startsWith('actors.relay_')
+  if (!choice || choice.invalid || !forecast || choice.expected) return choice;
+  const contact = loadContact(choice, forecast);
+  if (contact) return contact;
+  if (choice.criterion !== 'actors.follow_required_route' && !(choice.criterion.startsWith('actors.relay_')
       && forecast.kind === 'pose' && (forecast.guard === 'relay_pose' || forecast.guard === 'platform_pose'))) return choice;
   const expected = actorRouteExpectedClause(forecast);
   return expected ? choiceRationale(choice.criterion, revisedCrossing(choice, forecast) ?? releasePrediction(choice, forecast) ?? choice.clause, { ...choice.facts, forecast }, choice.evidence,

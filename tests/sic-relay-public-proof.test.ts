@@ -290,3 +290,35 @@ test('An approach names the next square and distinguishes a projected landing fr
   assert.match(why({...touch,next:undefined,from:b,to:undefined,index:1}), /beside.*Check whether Right moves.*or the piece enters/);
   assert.doesNotMatch(why({...touch,next:undefined}), /SIC can test/);
 });
+
+test('Displacement checks need a single load and both pieces. An exchange additionally needs the complete returned tile.', () => {
+  const base: ActorChoiceFacts = {
+    kind:'compose_reflection_and_support_access', command:'ACTION4', actor:8, from:a, to:c, index:0, planned:2,
+    actors:[{ink:8, cell:a}, {ink:2, cell:b}], goals:[b,c], unoccupied:[c], directions:[],
+    role:{moved:true, contact:true, capacity:1},
+    relay:{goals:[b,c], finalActors:[b,c], remaining:2, addedSupports:[], movedLoads:[a], swap:'object',
+      future:{kind:'contact', at:a, target:c, remaining:0, command:'ACTION4', objectFrom:[c], objectTo:[a]}},
+  };
+  const choice = actorChoiceRationale(base,[beforeRef])!;
+  const fc = {kind:'pose', guard:'relay_pose', actors:pieces, fields:[],
+    groups:[{kind:'load', before:[c], after:[a]}]} as const;
+  const bind = withActorRouteExpectation(choice, fc)!;
+  assert.match(renderSentence(bind.expected!), /while the load moves from row 1, column 3 to row 1, column 1/);
+  assert.equal(withActorRouteExpectation(choice,{...fc,groups:[{kind:'load', before:[c,b], after:[a]}]}), choice);
+  assert.equal(withActorRouteExpectation(choice,{...fc,actors:pieces.slice(0,1)}), choice);
+  const before = row(0,2,7), after = row(7,2,8);
+  before.forEach(r => r.fill(7,6,9));
+  before[1]![7] = 4;
+  after.forEach(r => r.fill(7,0,3));
+  after[1]![1] = 4;
+  after[0]![7] = 0;
+  const sample = {before, after, frames:[after]};
+  const read = () => measureRelayReturn(bind,grid,beforeRef,afterRef,sample,false);
+  const raw = read();
+  assert.ok(raw);
+  const finding = actorRelayFinding({...bind,capturedAt:captured.capturedAt},
+    {...receipt,command:4,nativeCheck:{...receipt.nativeCheck!,observationFacts:raw}},false,sample)!;
+  assert.match(renderSentence(finding), /matched the earlier pattern.*exchange did not confirm that a passage opened/);
+  after[0]![0] = 6;
+  assert.equal(read(),undefined);
+});

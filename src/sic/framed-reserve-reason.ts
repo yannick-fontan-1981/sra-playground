@@ -2,7 +2,8 @@ import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 import type { FramedChoiceFacts } from './choice-route-rationales.ts';
 import type { ManagedFramedPlan } from './managed-framed-access.ts';
 import type { GlyphWorkshopState, GlyphWorkshopStep } from './managed-glyph-workshop.ts';
-import { action, count, input, noun, pair, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import type { GlyphRouteState, GlyphRouteStep } from './managed-glyph-access.ts';
+import { action, check, count, input, noun, pair, relate, sentences, site, type Clause } from './reasoning-english.ts';
 
 const point = (v: unknown): v is NativePoint =>
   Array.isArray(v) && v.length === 2 && v.every(n => Number.isSafeInteger(n) && n >= 0);
@@ -104,4 +105,69 @@ export function workshopApproach(f: FramedChoiceFacts, evidence: readonly string
   return sentences(move(f.input, from), fit, relate(cost > stock ? 'but' : 'and',
     action('require', { subject: noun('route', { modifier: 'planned' }), object: moves(cost) }),
     action('cover', { subject: noun('reserve'), object: moves(stock) }), 'comma'));
+}
+
+
+/** A route can end at a station test, well before the exit. The cost per
+ * move is itself a prediction, particularly on the first step of a new map.
+ * Test it against the gauge rather than treating the balance as observed. */
+export function stationReading(f: FramedChoiceFacts, evidence: readonly string[]): { expected: Clause; why?: Clause } | undefined {
+  if (f.kind !== 'cycle' || !evidence.length || !f.budget || f.tracking
+    || !['test_shape', 'test_color', 'recharge'].includes(f.purpose)) return;
+  const state = f.model as GlyphRouteState | undefined, step = f.step as GlyphRouteStep | undefined;
+  const layout = state?.layout, budget = step?.budget, i = f.index;
+  if (!state || !layout || !step || !budget || !same(state.at, f.current) || !same(step.entry, step.step)
+    || !same(step.target, f.target) || step.purpose !== f.purpose || step.units !== f.reserve || step.distance !== f.distance
+    || !Array.isArray(budget.refills) || !Array.isArray(f.budget.refills)
+    || budget.refills.length !== f.budget.refills.length
+    || budget.nextSteps !== f.budget.nextSteps || budget.end !== f.budget.end || !layout.reserve
+    || ![step.units, step.distance, budget.nextSteps, layout.reserve.cost, i].every(Number.isSafeInteger)
+    || layout.reserve.cost < 1 || i < 0 || i >= budget.nextSteps || budget.nextSteps > step.distance
+    || budget.nextSteps > step.units || (budget.end !== 'station_test' && budget.end !== 'exit')
+    || (budget.end === 'exit' && !same(budget.endAt, layout.exit))) return;
+  const role = f.purpose === 'test_shape' ? 'shape' : f.purpose === 'test_color' ? 'color' : 'charge';
+  if (role === 'charge' ? !layout.charges?.some(at => same(at, step.target)) : !same(layout[role], step.target)) return;
+  const contact = budget.nextSteps === i + 1;
+  if (contact !== f.contact || (contact ? step.effect !== role || i !== 0 : step.effect !== null)) return;
+  let to = state.at;
+  for (let j = 0; j <= i; ++j) {
+    const leg = step.walk?.[j] ?? (j === 0 && !step.walk?.length ? step : undefined);
+    if (!leg || !ordinaryMove(leg.action, to, leg.step, layout.pitch)
+      || j === 0 && (leg.action !== step.action || !same(leg.step, step.step))
+      || j === i && leg.action !== f.input || same(leg.step, step.target) !== (contact && j === i)) return;
+    to = leg.step;
+  }
+  const changes = contact && role !== 'charge';
+  const motif = changes
+    ? relate('while', check(action('change', { subject: noun(role) })),
+      action('remain', { subject: noun(role === 'color' ? 'shape' : 'color'), state: 'unchanged' }))
+    : check(action('remain', { subject: noun('motif', { modifier: 'displayed' }), state: 'unchanged' }));
+  const stock = step.units - i, cost = step.distance - i;
+  let projected = stock - 1, why: Clause | undefined;
+  if (role === 'charge') {
+    const stop = budget.refills?.[0];
+    if (!stop || budget.refills.length !== 1 || f.budget.refills[0]?.steps !== stop.steps
+      || f.budget.refills[0]?.before !== stop.before || f.budget.refills[0]?.after !== stop.after || !same(stop.at, step.target) || stop.steps !== budget.nextSteps
+      || stop.before !== step.units - stop.steps + 1 || !Number.isSafeInteger(stop.after)
+      || stop.after <= stop.before || stop.after < step.distance - stop.steps || stop.steps >= step.distance) return;
+    if (contact) projected = stop.after;
+    // A refill along a short path need not be necessary for that path.
+    if (stock < cost) {
+      const goal = budget.end === 'exit' ? action('reach', { object: noun('exit', { location: pixel(layout.exit) }) })
+        : action('test', { object: noun('effect', { modifier: 'unverified', of: noun('station') }) });
+      const refill = noun('refill', { location: pixel(stop.at) });
+      why = sentences(
+        relate('but', action('require', { subject: noun('route'), object: moves(cost), purpose: goal }),
+          action('cover', { subject: noun('reserve'), object: moves(stock) }), 'comma'),
+        contact ? action('reach', { subject: input(Number(f.input.slice(6))), object: refill, tense: 'should' })
+          : sentences(move(f.input, to), action('reach', { subject: noun('piece'), object: refill, tense: 'should',
+            destination: { preposition: 'in', term: moves(stop.steps - i) } })),
+        action('increase', { subject: noun('contact'), tense: 'should', object: noun('reserve'),
+          origin: moves(stop.before), destination: { preposition: 'to', term: moves(stop.after) } }));
+    }
+  }
+  const landing = action('verify', { object: noun('position', { of: noun('piece') }), location: pixel(to) });
+  const reserve = action('compare', { object: noun('gauge'),
+    destination: { preposition: 'with', term: noun('forecast', { of: count('move', projected, undefined, 'remaining') }) } });
+  return { expected: sentences(landing, motif, reserve), ...(why ? { why } : {}) };
 }

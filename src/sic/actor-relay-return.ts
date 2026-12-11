@@ -17,7 +17,8 @@ const cell = (p: unknown): p is NativePoint => Array.isArray(p) && p.length === 
  * pre-transition board witness, never the board of the next level. */
 export function measureRelayReturn(choice: ChoiceRationale | undefined, grid: Grid | undefined,
   beforeRef: string, afterRef: string, boards: Boards, won: boolean, completion?: number | null) {
-  const route = choice?.criterion === 'actors.follow_required_route' && !won
+  const exchange = choice?.criterion === 'actors.exchange_for_access';
+  const route = (choice?.criterion === 'actors.follow_required_route' || exchange) && !won
     && choice.facts.select === undefined && /^ACTION[1-4]$/.test(String(choice.facts.command));
   if (!choice || (!route && !choice.criterion.startsWith('actors.relay_')) || !grid || !beforeRef || !afterRef || beforeRef === afterRef
     || !boards.frames?.length || won && !natural(completion)) return;
@@ -56,6 +57,24 @@ export function measureRelayReturn(choice: ChoiceRationale | undefined, grid: Gr
       && (same(p.from, p.to) || read(rows, p.from, p.ink) === undefined));
   const index = boards.frames.findIndex(matches);
   if (index < 0 || (won ? index !== completion : !matches(boards.after))) return;
+  if (exchange) {
+    // Neither the guard nor a changed-pixel count proves an exchange.
+    // Match the full load tile where the active piece used to stand, in
+    // the same animation frame as both bodies and on the final board.
+    const future = f.relay?.future;
+    if (f.relay?.swap !== 'object' || future?.kind !== 'contact' || future.remaining !== 0
+      || future.command !== f.command || future.objectFrom?.length !== 1 || future.objectTo?.length !== 1
+      || !same(future.objectFrom[0]!, active.to) || !same(future.objectTo[0]!, active.from)
+      || forecast?.kind !== 'pose' || forecast.fields.length || forecast.guard !== 'relay_pose') return;
+    const tile = (rows: NativeRows, at: NativePoint) => Array.from({length:pitch*pitch},
+      (_,i) => rows[phase[1]+pitch*at[1]+Math.floor(i/pitch)]?.[phase[0]+pitch*at[0]+i%pitch]);
+    const pattern = tile(start,active.to);
+    if (!pattern.every(natural) || new Set(pattern).size < 2
+      || ![boards.frames[index]!,boards.after].every(rows => {
+        const dest = tile(rows,active.from), origin = tile(rows,active.to);
+        return pattern.every((v,i) => dest[i] === v) && pattern.some((v,i) => origin[i] !== v);
+      })) return;
+  }
   // A change elsewhere must not be summarized as a pure selection.
   let other: NativePoint | undefined;
   if (selecting) {
@@ -370,6 +389,12 @@ export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: Dire
       clauses.push(same(p.from, p.to) ? action('stay', { subject, location: point(p.from), tense: 'past' })
         : action('show', { subject: frame, content: action('move', { subject, origin: point(p.from),
           destination: { preposition: 'to', term: point(p.to) }, tense: 'past' }) }));
+    }
+    if (choice.criterion === 'actors.exchange_for_access') {
+      clauses.push(action('match', { subject:noun('pattern', { location:point(f.from) }),
+        object:noun('pattern', { modifier:'earlier', location:point(f.to!) }), tense:'past' }),
+        action('confirm', { subject:noun('exchange', { article:'this' }), negative:true, tense:'past',
+          content:action('open', {subject:noun('passage', { article:'a' }), tense:'past'}) }));
     }
     if (mismatch) clauses.push(...mismatch);
     if (!won && !mismatch) {

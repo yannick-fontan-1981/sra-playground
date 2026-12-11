@@ -46,3 +46,45 @@ test('a conflicting goal, an unexpected transfer or a missing prefix leg preclud
   assert.doesNotMatch(read({ ...exit, step: { ...step, walk: [leg] }, index: 1 }), /Left should/);
   assert.doesNotMatch(read({ ...exit, target: [6, 6] }), /Left should/);
 });
+
+const stationBudget = { nextSteps: 2, end: 'exit', endAt: [8, 4], refills: [{ at: [4, 4], before: 2, after: 7, steps: 2 }] };
+const stationStep = { purpose: 'recharge', action: 'ACTION4', step: [4, 2], entry: [4, 2], target: [4, 4], effect: null,
+  budget: stationBudget, units: 3, distance: 6 };
+const stationModel = { at: [2, 2], layout: { pitch: 2, reserve: { cost: 3 }, charges: [[4, 4]], exit: [8, 4], color: [6, 2], shape: [2, 4] } };
+const station: FramedChoiceFacts = { kind: 'cycle', purpose: 'recharge', input: 'ACTION4', contact: false, known,
+  current: [2, 2], target: [4, 4], step: stationStep, model: stationModel, distance: 6, reserve: 3, budget: stationBudget, index: 0 };
+const expected = (facts: FramedChoiceFacts) => {
+  const clause = framedChoiceRationale(facts, [ref]).expected;
+  return clause && renderSentence(clause);
+};
+test('station approach separates current stock, next reading, projected contact and route cost', () => {
+  assert.match(read(station), /6 moves to reach the exit at pixel \(9, 5\), but the reserve covers 3 moves.*Right.*from 2 moves to 7 moves/);
+  assert.equal(expected(station), 'Verify the position of the piece at pixel (5, 3). Check whether the displayed motif remains unchanged. Compare the gauge with the forecast of 2 remaining moves.');
+  assert.equal(expected({ ...station, step: { ...stationStep, entry: [6, 2] } }), undefined);
+  assert.equal(expected({ ...station, step: { ...stationStep, effect: 'transport' } }), undefined);
+  assert.equal(expected({ ...station, input: 'ACTION3' }), undefined);
+  assert.equal(expected({ ...station, index: 1 }), undefined);
+  assert.equal(expected({ ...station, step: { ...stationStep, budget: { ...stationBudget, refills: [] } } }), undefined);
+  assert.equal(framedChoiceRationale(station, []).expected, undefined);
+});
+test('station contact uses the projected refill value and never calls a test an exit', () => {
+  const budget = { nextSteps: 1, end: 'station_test', refills: [{ at: [4, 4], before: 2, after: 7, steps: 1 }] };
+  const step = { ...stationStep, step: [4, 4], entry: [4, 4], effect: 'charge', action: 'ACTION2', units: 2, budget };
+  const touch = { ...station, model: { ...stationModel, at: [4, 2] }, current: [4, 2], contact: true, input: 'ACTION2', reserve: 2, step, budget };
+  assert.match(expected(touch)!, /forecast of 7 remaining moves/);
+  assert.match(read(touch), /unverified effect.*Down should reach the refill/);
+  assert.doesNotMatch(read(touch), /exit/);
+  assert.equal(expected({ ...touch, contact: false }), undefined);
+  const short = { ...touch, distance: 2, step: { ...step, distance: 2 } };
+  assert.doesNotMatch(read(short), /Down should reach/);
+});
+test('a change of shape and a change of color require separate checks on contact', () => {
+  const budget = { ...stationBudget, nextSteps: 1, refills: [] };
+  for (const [role, target, input, preserve] of [['color', [6, 2], 'ACTION4', 'shape'], ['shape', [2, 4], 'ACTION2', 'color']] as const) {
+    const purpose = 'test_' + role, at = role === 'color' ? [4, 2] : [2, 2];
+    const step = { ...stationStep, step: target, entry: target, target, action: input, purpose, effect: role, budget };
+    const touch = { ...station, current: at, model: { ...stationModel, at }, contact: true, input, target, purpose, budget, step };
+    assert.match(expected(touch)!, new RegExp('the ' + role + ' changes while the ' + preserve + ' remains unchanged'));
+    assert.equal(expected({ ...touch, step: { ...step, effect: preserve } }), undefined);
+  }
+});

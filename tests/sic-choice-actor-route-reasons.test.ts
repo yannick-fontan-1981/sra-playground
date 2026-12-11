@@ -56,3 +56,25 @@ test('An alternative alignment needs three distinct return references to justify
   assert.match(reason(f),/3 earlier returns.*SIC revised the plan.*Right should move/);
   assert.doesNotMatch(reason(f,refs.slice(0,2)),/revised/);
 });
+test('Only the two measured versions of the same pattern justify cancelling the old test',()=>{
+  const prior={at:[2,3] as const,command:'ACTION1',evidence:refs.slice(1),previousPattern:'1,2',currentPattern:'2,1'};
+  const f={...contact,replacedContact:prior};
+  assert.match(reason(f),/pattern changed, so SIC cancelled the planned test/);
+  assert.doesNotMatch(reason({...f,replacedContact:{...prior,currentPattern:'1,2'}}),/cancelled/);
+  assert.doesNotMatch(reason(f,refs.slice(0,2)),/cancelled/);
+});
+test('A renewed route requires the return of the predicted pattern, not just another visit',()=>{
+  const f: ActorChoiceFacts = {...base,kind:'approach_a_visible_transfer_alignment',planned:1,
+    relay:undefined,relayStep:undefined,alignment:{stance:[3,4],mirror:[3,3],destination:[4,3],gain:2},
+    routeChange:{retry:true,at:[3,4],expected:'5,4',observed:'4,5',current:'5,4',evidence:refs}};
+  assert.match(reason(f),/matches the earlier prediction, so SIC can retry/);
+  assert.doesNotMatch(reason({...f,routeChange:{...f.routeChange!,current:'4,5'}}),/retry/);
+  assert.doesNotMatch(reason(f,refs.slice(0,2)),/retry/);
+});
+test('Moving away and using Space pose distinct questions about an identified neighbour',()=>{
+  const f:ActorChoiceFacts={...contact,index:1,from:[3,4],to:undefined,next:undefined,
+    actors:[{ink:2,cell:[3,4]},{ink:5,cell:[4,4]}],command:'ACTION3',directions:[{action:'ACTION3',axis:[-1,0],evidence:refs[0]!}]};
+  assert.match(reason(f),/away.*follows/);
+  assert.doesNotMatch(reason(f,[]),/follows/);
+  assert.match(reason({...f,command:'ACTION5'}),/Space moves.*Space moves/);
+});

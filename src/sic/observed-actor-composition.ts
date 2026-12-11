@@ -247,7 +247,10 @@ type History = {
   transfer?: RoleTransfer;
   incompleteRosterReturns?: {state:string; reference:string}[];
   // Read only by the explanation. A proposal expires with its return frame.
-  proposedContact?: { actor: number; from: Cell; target: Cell; command: string; before: string; after: string };
+  // Retained only for the explanation. Neither record filters offers or changes a guard.
+  approachChange?: { actor: number; start: Cell; mirror: Cell; stance: Cell; destination: Cell;
+    square: Cell; expected: string; observed: string; before: string; after: string };
+  proposedContact?: { tile?: string; actor: number; from: Cell; target: Cell; command: string; before: string; after: string };
   rosterReviewAt?:string;
   guarded: string[];
   goals: Cell[];
@@ -4612,7 +4615,24 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
   if (!index && offer.kind === 'test_observed_object_interaction' && facts.contact && step.to
       && proposal?.after === o.observation_ref && proposal.actor === step.actor && proposal.from === step.from
       && proposal.command !== step.action.action_ref && proposal.target !== target)
-    facts.replacedContact = { command: proposal.command, at: point(proposal.target), evidence: [proposal.before, proposal.after] };
+    facts.replacedContact = { command: proposal.command, at: point(proposal.target),
+      ...(proposal.tile && scene.tiles.has(proposal.target) && proposal.tile !== tileKey(scene.tiles.get(proposal.target))
+        ? { previousPattern: proposal.tile, currentPattern: tileKey(scene.tiles.get(proposal.target)) } : {}),
+      evidence: [proposal.before, proposal.after] };
+  const interruptedRoute = h.approachChange;
+  if (interruptedRoute && ink === interruptedRoute.actor && scene.active.ink === ink && !index
+      && scene.active.cell === step.from && scene.tiles.has(interruptedRoute.square)) {
+    const now = tileKey(scene.tiles.get(interruptedRoute.square));
+    const retry = alignment && offer.kind === 'approach_a_visible_transfer_alignment'
+      && interruptedRoute.start === step.from && interruptedRoute.stance === alignment.stance
+      && interruptedRoute.mirror === alignment.mirror && interruptedRoute.destination === alignment.destination
+      && now === interruptedRoute.expected && offer.steps.some(s => s.to === interruptedRoute.square && s.tile === now);
+    const redirect = o.observation_ref === interruptedRoute.after && now === interruptedRoute.observed
+      && step.to && step.to !== interruptedRoute.square && (alignment || facts.contact);
+    if (retry || redirect) facts.routeChange = { retry: !!retry, at: point(interruptedRoute.square),
+      expected: interruptedRoute.expected, observed: interruptedRoute.observed, current: now,
+      evidence: [interruptedRoute.before, interruptedRoute.after, o.observation_ref] };
+  }
   if (alignment) facts.alignment = { mirror: point(alignment.mirror), stance: point(alignment.stance), destination: point(alignment.destination),
     ...(alignment.placement ? { placement: point(alignment.placement) } : {}), ...(alignment.gain === undefined ? {} : { gain: alignment.gain }),
     ...(alignment.distanceToMarks === undefined ? {} : { distanceToMarks: alignment.distanceToMarks }),
@@ -4903,7 +4923,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     const why = [topology, deferredWhy, revised].filter(Boolean).join(' ');
     const facts = actorChoiceFacts(o,offer,step,index,h,scene);
     const references = [...new Set([...evidence, ...(facts.control?.evidence ?? []), ...(facts.revision?.evidence ?? []),
-      ...(facts.exchangeTrial ? [facts.exchangeTrial.evidence] : []), ...(facts.replacedContact?.evidence ?? []), ...(facts.battery?.evidence ?? []),
+      ...(facts.exchangeTrial ? [facts.exchangeTrial.evidence] : []), ...(facts.replacedContact?.evidence ?? []), ...(facts.routeChange?.evidence ?? []), ...(facts.battery?.evidence ?? []),
       ...(facts.relay?.future?.evidence ? [facts.relay.future.evidence] : []),
       ...(facts.relayStep?.laterTransfer ? [facts.relayStep.laterTransfer.evidence] : []),
       ...(facts.pressure?.evidence ?? []), ...(facts.hydraulic?.supportEvidence ? [facts.hydraulic.supportEvidence] : []),
@@ -7457,7 +7477,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if (proposed?.contact && proposed.actor === step.actor && proposed.from === step.to
             && after.active.cell === step.to && after.active.ink === step.actor)
           h.proposedContact = { actor: step.actor, from: step.to, command: proposed.action.action_ref,
-            target: proposed.contact, before: b.observation_ref, after: a.observation_ref };
+            target: proposed.contact, tile: proposed.tile, before: b.observation_ref, after: a.observation_ref };
         const prior=h.incompleteRosterReturns;
         const visits=prior?.at(-1)?.reference===b.observation_ref ? prior.slice(-18) : [{state:batteryState(b),reference:b.observation_ref}];
         visits.push({state:batteryState(a),reference:a.observation_ref});
@@ -7486,6 +7506,15 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(p.offer.kind==='test_gate_response_after_repeated_route'&&step.select===after.active.ink&&h.revisionCause)
         h.revisionCause={...h.revisionCause,signature:a.frame_hash};
       keepMotionEvidence(h,b,a,before,after);
+      const upcoming = p.steps[index + 1];
+      const approach = p.offer.alignment;
+      if (approach && p.offer.kind === 'approach_a_visible_transfer_alignment' && upcoming?.to && upcoming.tile
+          && after.active.ink === step.actor && after.active.cell === step.to && upcoming.from === step.to
+          && after.tiles.has(upcoming.to) && tileKey(after.tiles.get(upcoming.to)) !== upcoming.tile) {
+        h.approachChange = { actor: step.actor, start: p.steps[0]!.from, mirror: approach.mirror,
+          stance: approach.stance, destination: approach.destination, square: upcoming.to, expected: upcoming.tile,
+          observed: tileKey(after.tiles.get(upcoming.to)), before: p.binding.observation_ref, after: a.observation_ref };
+      }
       const interruption = changedApproach(p, index, after, a);
       if (interruption) {
         h.interruptedApproach = interruption;

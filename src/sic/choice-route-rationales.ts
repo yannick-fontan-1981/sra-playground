@@ -1,4 +1,4 @@
-import { refillApproach, workshopApproach } from './framed-reserve-reason.ts';
+import { refillApproach, stationReading, workshopApproach } from './framed-reserve-reason.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, input, noun, pair, reference, relate, sentences, site, type Clause } from './reasoning-english.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
@@ -679,6 +679,8 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
       : relate('so', compareTerms(count('move', needed, undefined, 'required'), 'exceeds', count('move', available, undefined, 'available')),
         action('require', { subject: noun('route', { modifier: 'complete' }), object: noun('refill') })));
   }
+  const station = stationReading(facts, evidence);
+  if (station) return choiceRationale(criterion, station.why ?? clause, { ...facts }, evidence, { expected: station.expected });
   const expected = facts.kind === 'initial' && purpose === 'control'
     ? probeExpectation(facts.input, (facts.model as { pair?: { sites?: unknown } } | null)?.pair?.sites, false) : undefined;
   return choiceRationale(criterion, clause, { ...facts }, evidence, { expected });

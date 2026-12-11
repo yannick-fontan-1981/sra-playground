@@ -26,7 +26,8 @@ export interface ActorChoiceFacts {
   calibration?: { mark: number | null; firstEligible: boolean; reversal?: { command: string; from: ActorCell; evidence: string } };
   role: { moved: boolean; contact: boolean; capacity: number; push?: string; pull?: string; exchange?: string; joint?: string };
   preserved?: ActorCell; selectionTargets?: readonly ActorCell[]; next?: { from: ActorCell; to?: ActorCell; contact?: ActorCell; command: string; actor: number };
-  replacedContact?: { command: string; at: ActorCell; evidence: readonly string[] };
+  routeChange?: { retry: boolean; at: ActorCell; expected: string; observed: string; current: string; evidence: readonly string[] };
+  replacedContact?: { previousPattern?: string; currentPattern?: string; command: string; at: ActorCell; evidence: readonly string[] };
   contact?: { at: ActorCell; stance: ActorCell; rowLength: number; unknownCommand: boolean; observedCapacity: number; withdrawal: boolean;
     exchangeEvidence?: string; contrastEvidence?: string; repeatsPush?: boolean };
   alignment?: { mirror: ActorCell; stance: ActorCell; destination: ActorCell; placement?: ActorCell; gain?: number; distanceToMarks?: number; clear?: readonly ActorCell[] };
@@ -258,8 +259,22 @@ function routeProgress(f: ActorChoiceFacts, evidence: readonly string[]) {
     } else if (future.kind === 'contact' && future.remaining === 1 && sameCell(end, future.at)
         && f.next?.actor === f.actor && f.next.command === future.command && sameCell(f.next.from, end)
         && future.objectFrom?.length === 1 && future.objectTo?.length === 1) {
-      why.push(action('move', { subject: command(f.next.command), object: noun('load'), origin: at(future.objectFrom[0]!),
-        destination: { preposition: 'to', term: at(future.objectTo[0]!) }, tense: 'may' }));
+      const source = future.objectFrom[0]!, arrival = future.objectTo[0]!;
+      if (!future.target || !f.next.to || !sameCell(future.target, source) || !sameCell(f.next.to, source)
+          || sameCell(source, end) || sameCell(source, arrival)) return;
+      // Name both participants only when their two projected displacements
+      // are exact inverses. Keep a repeated command distinct from this step.
+      const next = command(f.next.command);
+      if (sameCell(arrival, end)) {
+        why.push(action('exchange', { subject: pair(active, noun('load', { location: at(source) })),
+          object: noun('position', { article:'their', plural: true }), instrument: next, tense: 'may' }));
+      } else {
+        const displacement = { object: noun('load'), origin: at(source),
+          destination: { preposition: 'to' as const, term: at(arrival) } };
+        why.push(f.next.command === f.command
+          ? action('repeat', { subject:such('SIC'), object:next, tense:'may', purpose:action('move', displacement) })
+          : action('move', { subject: next, ...displacement, tense: 'may' }));
+      }
     } else return;
   } else return;
   return choiceRationale(held ? 'actors.preserve_conditional_access' : 'actors.follow_required_route',
@@ -268,6 +283,21 @@ function routeProgress(f: ActorChoiceFacts, evidence: readonly string[]) {
 
 /** Only structured decision premises enter these clauses. An unknown mechanism
  * deliberately leaves a gap; legacy purpose/why strings are never read. */
+// A change of pattern invalidates a forecast, not the measured direction or the move just completed.
+function approachUpdate(f: ActorChoiceFacts, evidence: readonly string[]): Clause[] {
+  const r = f.routeChange;
+  if (!r || f.index || !r.expected || !r.observed || r.expected === r.observed || r.evidence.length !== 3
+      || !r.evidence.every(ref => evidence.includes(ref)) || r.evidence[0] === r.evidence[1]) return [];
+  const pattern = noun('pattern',{location:at(r.at)});
+  if (r.retry && r.expected === r.current && r.evidence[1] !== r.evidence[2])
+    return [relate('so',action('match',{subject:pattern,object:noun('prediction',{modifier:'earlier'})}),
+      action('retry',{subject:such('SIC'),object:noun('approach'),tense:'can'}),'comma')];
+  if (!r.retry && r.current === r.observed && r.evidence[1] === r.evidence[2])
+    return [relate('so',action('change',{subject:pattern,tense:'past'}),
+      action('revise',{subject:such('SIC'),object:noun('route'),tense:'past'}),'comma')];
+  return [];
+}
+
 export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly string[]) {
   // Keep this projection local to its Why. Unrelated choices must retain
   // their own premises even when a later part of the plan changes.
@@ -577,13 +607,14 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
       const progress = action('remain', {subject:count('command',left),
         purpose:action('reach',{object:noun('position',{modifier:'required',location:at(alignment.stance)})})});
       const selected = facts.selection;
-      const reason: Clause[] = [];
+      const reason: Clause[] = approachUpdate(facts,evidence);
       // The memory may contain additional causes besides the three returns.
       // Require the complete set, and do not attribute failure to this step.
       if (selected?.method === 'revise_repeated_return' && selected.selectedRank > 0
           && selected.alternatives[selected.selectedRank]?.kind === facts.kind
           && selected.cause && new Set(selected.cause).size >= 3 && selected.cause.every(ref => evidence.includes(ref)))
-        reason.push(relate('so', action('repeat', { subject: count('return',3,undefined,'earlier'),
+        reason.push(facts.index ? action('prompt',{subject:count('observation',3,undefined,'identical'),
+          object:noun('revision',{article:'this'}),tense:'past'}) : relate('so', action('repeat', { subject: count('return',3,undefined,'earlier'),
           object: noun('observation',{modifier:'same'}), tense:'past' }),
           action('revise', { subject:such('SIC'), object:noun('plan'), tense:'past' }), 'comma'));
       return choiceRationale(criterion, here ? sentences(...reason,relate('so',walk,aim,'comma'),gain)
@@ -628,9 +659,13 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
             const prior = facts.replacedContact;
             const reason: Clause[] = [];
             if (prior && prior.command !== facts.command && !sameCell(prior.at, contact.at)
-                && prior.evidence.length === 2 && prior.evidence.every(ref => evidence.includes(ref)))
+                && prior.evidence.length === 2 && prior.evidence.every(ref => evidence.includes(ref))) {
               reason.push(action('include', {subject:noun('plan',{modifier:'earlier'}), object:command(prior.command),
                 purpose:action('test',{object:noun('pattern',{location:at(prior.at)})}), tense:'past'}));
+              if (prior.previousPattern && prior.currentPattern && prior.previousPattern !== prior.currentPattern)
+                reason.push(relate('so',action('change',{subject:noun('pattern',{article:'this'}),tense:'past'}),
+                  action('cancel',{subject:such('SIC'),object:noun('test',{modifier:'planned'}),tense:'past'}),'comma'));
+            }
             reason.push(walk, action('test',{subject:command(facts.next.command),
               object:noun('response',{of:noun('pattern',{location:at(contact.at)})}), tense:'may'}));
             return choiceRationale(criterion,sentences(...reason),{...facts},evidence);
@@ -639,7 +674,7 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
             action('test',{subject:such('SIC'),object:noun('response',{of:target}),instrument:command(facts.next.command),tense:'can'})),
             {...facts},evidence);
         }
-        if (!sameCell(end,contact.stance)) return choiceRationale(criterion,sentences(walk,
+        if (!sameCell(end,contact.stance)) return choiceRationale(criterion,sentences(...approachUpdate(facts,evidence),walk,
           action('need',{subject:noun('piece'),object:noun('position',{location:at(contact.stance)}),
             purpose:action('test',{object:noun('contact',{with:target})})})),{...facts},evidence);
       }
@@ -651,6 +686,17 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
           check(action('move',{subject:chosen,object:noun('piece',{ink:peer.ink})})),
           check(action('enter',{subject:body,object:noun('square',{location:at(contact.at)})}))),
           {...facts},evidence);
+      if (!end && peer && sameCell(facts.from,contact.stance) && facts.index + 1 === facts.planned) {
+        const away = facts.directions.some(d => d.action === facts.command && evidence.includes(d.evidence)
+          && d.axis[0] === facts.from[0] - contact.at[0] && d.axis[1] === facts.from[1] - contact.at[1]);
+        if (away || facts.command === 'ACTION5')
+          return choiceRationale(criterion,sentences(
+            action('be',{subject:noun('piece',{ink:facts.actor,location:at(facts.from)}),destination:{preposition:'beside',term:target}}),
+            away ? action('move',{subject:chosen,object:body,manner:'away',tense:'should'})
+              : check(action('move',{subject:chosen,object:body})),
+            check(away ? action('follow',{subject:noun('piece',{ink:peer.ink}),object:body})
+              : action('move',{subject:chosen,object:noun('piece',{ink:peer.ink})}))),{...facts},evidence);
+      }
       if (!end && sameCell(facts.from,contact.stance) && facts.index + 1 === facts.planned)
         return choiceRationale(criterion,sentences(
           action('be',{subject:noun('piece',{ink:facts.actor,location:at(facts.from)}),destination:{preposition:'beside',term:target}}),

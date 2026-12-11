@@ -48,7 +48,7 @@ test('a composite inventory is distinct from its receiver, in both forecast and 
   assert.match(renderSentence(choice.expected!, palette),
     /2 orange pieces\. Its receiver should be ready with its initial pattern.*1 brown piece\. Its receiver should be cooling with a changed pattern/);
   const result = observedServiceOrView(choice, { ...ret, measured:turn.expected }, ref(9), false, 5)!;
-  assert.match(renderSentence(result, palette), /2 orange pieces\. Its receiver showed its initial pattern.*1 brown piece\. Its receiver showed a changed pattern/);
+  assert.match(renderSentence(result, palette), /2 orange pieces\. The initial pattern indicated a ready receiver.*1 brown piece\. A changed pattern indicated a cooling receiver/);
 });
 
 test('simultaneous transfers count destination slots once and only with visible capacity', () => {
@@ -60,4 +60,25 @@ test('simultaneous transfers count destination slots once and only with visible 
   const reason=(l:WorkshopLayout) => renderSentence(explainWorkshopChoice(l,state,plan,null,[ref(8)]).clause,palette);
   assert.equal(reason({...layout,rooms} as WorkshopLayout).match(/would use 3 of 4 slots after the turn/g)?.length,1);
   assert.doesNotMatch(reason(layout),/slots/);
+});
+
+test('a pause preserves worker locations, stock and receiver states without starting a turn', () => {
+  const paused: WorkshopTurn = { ...turn, jobs: [turn.jobs[0]!, null] };
+  const edit = { panel: 1, col: 1, pause: true, point };
+  const choose = (plan: WorkshopTurn) => captureChoiceRationale(explainWorkshopChoice(layout, stock, plan, edit, [ref(8)]), at)!;
+  const choice = choose(paused);
+  const result = observedServiceOrView(choice, ret, ref(9), false, 6, point)!;
+  assert.match(renderSentence(result, palette), /Panel 2 selected pause at pixel \(13, 6\).*worker locations.*receiver states remained unchanged/);
+  assert.equal(observedServiceOrView(choose(turn), ret, ref(9), false, 6, point), undefined);
+  assert.equal(observedServiceOrView(choice, { ...ret, measured: { ...stock, hot: [true, false] } }, ref(9), false, 6, point), undefined);
+});
+
+test('a receiver can be cooling in an empty room after a simultaneous turn', () => {
+  const state = { ...stock, stock: [[1,0,0],[0,0,1]] };
+  const plan = { ...turn, expected: { ...turn.expected, stock: [[0,1,0],[0,0,0]] } };
+  const choice = captureChoiceRationale(explainWorkshopChoice(layout, state, plan, null, [ref(8)]), at)!;
+  assert.match(renderSentence(choice.expected!, palette), /empty and its receiver should be cooling with a changed pattern/);
+  const result = observedServiceOrView(choice, { ...ret, measured: plan.expected }, ref(9), false, 5)!;
+  assert.match(renderSentence(result, palette), /yellow room was empty\. A changed pattern indicated a cooling receiver/);
+  assert.equal(observedServiceOrView(choice, { ...ret, measured: { ...plan.expected, hot: [false, false] } }, ref(9), false, 5), undefined);
 });
