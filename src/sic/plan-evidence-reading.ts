@@ -44,8 +44,8 @@ function compareTrials(x:Row,prev:Row):Reading{
   const a=scanTrial(prev),b=scanTrial(x);
   ensure(a.area===b.area&&a.color===b.color&&a.spot!==b.spot&&same(a.changes,b.changes));
   const detail=b.changes.map(([pair,n])=>n+' from '+pair).join(' and ');
-  return {result:prose('as at '+a.spot+', the clicked pixel ended as it began, '+ink(b.color,x.palette)+
-    ' and the same counts recurred inside the box ('+detail+')',
+  return {result:prose('the clicked pixel at '+b.spot+' ended as it began, '+ink(b.color,x.palette),
+    'the changes inside the box matched the counts at '+a.spot+' ('+detail+')',
     'outside the box, '+units(b.outside,'pixel')+' changed, '+(a.outside===b.outside?'as before':'versus '+a.outside+' before'),
     'the same '+units(x.publicAfter.availableActionIds.length,'command')+' remained available')};
 }
@@ -56,7 +56,7 @@ function overlap(x:Before):Reading{
   ensure(q&&peers&&peers.filter(p=>same(p.at,q)).length===1&&f.remaining>1);
   return {expectation:prose('check whether '+name(f.input)+' takes the piece from '+pixel(f.current)+' to '+pixel(q),
     'the recording also predicts an outline there on step '+natural(f.replayTick!)+', so one outline alone cannot distinguish the two',
-    units(f.remaining-1,'move')+' would remain before contact')};
+    units(f.remaining-1,'move')+' would remain before contact at '+pixel(f.destination!))};
 }
 
 function slot(x:Before):Reading{

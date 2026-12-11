@@ -46,3 +46,15 @@ Les propositions ci-dessous partent des observations antérieures et des dépend
 | SWCH | À A96 et A157 la commande conduit vers la commande murale. A158 établit l’ouverture après l’essai. A165 la réserve gagne six unités nettes. | 4,7 / 4,5 / 4,6 / 4,6 / 5 | La hausse de la réserve ne démontre pas à elle seule que le retour empruntera le chemin envisagé. |
 
 Les contrôles de la série 2 et le premier diagnostic isolé ont réussi dans le run 48709073759. La comparaison de C8 réutilise les preuves natives depuis le niveau 1.
+
+## Arbitrage des trois séries
+
+Les trois séries ont été reconstruites sur le même lot de preuves. Chacune conserve tous les champs admis. Les sous-notes ci-dessus sont des pistes de lecture antérieures à l’arbitrage. Le registre reviews.json et les notes vérifiées font foi.
+
+| Série | Jeux | Why | Check | Observed | Refus |
+|---|---:|---:|---:|---:|---:|
+| Prise, dégagement, position et attente | 4 | 72 | 7 | 47 | 15 |
+| Poursuite du plan | 7 | 8 | 3 | 14 | 22 |
+| Autres parcours | 10 | 24 | 5 | 0 | 40 |
+
+Les 77 refus comprennent 32 concordances signées, 26 empreintes potentielles et 19 variantes moins utiles à la lecture. Les tests comprennent les hypothèses contradictoires et ambiguës. Les registres conservent aussi les preuves négatives. La comparaison des 11 661 champs a réussi, tout comme les 20 tests spécifiques. La validation complète sur source figée reste à lancer.

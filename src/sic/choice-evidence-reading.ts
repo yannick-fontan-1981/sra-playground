@@ -52,7 +52,8 @@ function crossing({choice,command}:Before){
     position=s.focus.cell;
   }
   const entry=steps.at(-2)!.focus.cell;
-  return {reason:prose(name(key(command))+' takes the piece from '+at(from.cell)+' to '+at(f.expected.cell),
+  return {reason:prose('similar crossings with known floor beyond them led onward',
+    name(key(command))+' takes the piece from '+at(from.cell)+' to '+at(f.expected.cell),
     'the only reachable untested opening is at '+at(p.focus.cell),
     'approach it from '+at(entry)+' to test the crossing in '+units(n,'move')+' including this one')};
 }
