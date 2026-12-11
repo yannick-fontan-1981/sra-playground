@@ -893,6 +893,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
       // Only the previous settled scene can justify linking a control test to a rule edit.
       const prior = !plan && !managed && visiblePair && execution?.readPriorDirectionalScene?.(before => {
         const edits = visiblePair.sites.map(([l,t,r,b]) => {
+          if (l == null || t == null || r == null || b == null || l > r || t > b) return 0;
           let changed = 0;
           for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) {
             if (before[y]?.[x] == null || rows[y]?.[x] == null) return 0;
