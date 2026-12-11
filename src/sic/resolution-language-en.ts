@@ -1,3 +1,4 @@
+import { pairResultText } from './gravity-pair-reading.ts';
 import { passageResultText } from './passage-count-reading.ts';
 import { squareResultText } from './repeated-square-reading.ts';
 import { supportResultText } from './support-transfer-reading.ts';
@@ -16,6 +17,7 @@ export function resolutionSentence(clause: Clause | undefined, palette: readonly
   if (choice && clause.kind === 'sentences') {
     const measured = squareResultText(choice,clause,palette) ?? supportResultText(choice,clause,palette)
       ?? passageResultText(choice,clause,palette)
+      ?? pairResultText(choice,clause,palette)
       ?? isolatedResultText(choice,clause,palette);
     if (measured) return measured;
   }

@@ -1,0 +1,30 @@
+{
+  "COLM": {
+    "axes": [
+      4.3,
+      4.6,
+      4.2,
+      4.6
+    ],
+    "comments": [
+      "Les coins et la taille des deux carrés précisent le test. La répétition des repères reste marquée.",
+      "La dernière direction est motivée par les essais sans mouvement. Le rapprochement reste hypothétique.",
+      "Les trois essais se suivent. Le passage au groupe de trois cases à A59 reste abrupt.",
+      "Les carrés restent en place, même si la partie supérieure change. Le texte ne prétend pas que rien ne bouge."
+    ]
+  },
+  "BP35": {
+    "axes": [
+      4.2,
+      4.6,
+      4.3,
+      4.7
+    ],
+    "comments": [
+      "Le support sert de repère pendant le déplacement du cadre.",
+      "Le clic réemploie une inversion connue. La nouvelle direction de chute reste à établir.",
+      "Le déplacement latéral place la pièce avant le clic, puis vient une intervention sur son support.",
+      "Les repères de la pièce et du support permettent de distinguer le changement de vue du déplacement physique."
+    ]
+  }
+}
