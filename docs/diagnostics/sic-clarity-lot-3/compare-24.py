@@ -58,7 +58,9 @@ def check(base,now,game):
     if game.startswith('SS'):
      kept=a['options'][k][0]['signature']==b['options'][k][0]['signature']
     else:
-     kept=any(v['status']=='composed_qualified' for v in b['options'][k])
+     approved=[v for v in a['options'][k] if v['status']=='composed_qualified']
+     assert len(approved)==1 and approved[0].get('signature')
+     kept=any(v.get('signature')==approved[0]['signature'] and v.get('text')==approved[0]['text'] for v in b['options'][k])
     if not kept:
      review.append(i)
      if not any(v.get('signature') for v in b['options'][k]): lost.append(i)
@@ -73,4 +75,4 @@ if __name__=='__main__':
  for g in games:
   out[g]=check(base,now,g)
   print(g,'changed / restored / long / review / lost',*(k+':'+str([len(r[x]) for x in ['changedVsS23','recovered','over45Words','signatureReview','noSignatureForPrior']]) for k,r in out[g].items()))
- write(dest,dict(source=read(directory(now,games[0])/'report.json')['sourceSha'],reference=read(here/'series-23-manifest.json')['strictSource'],games=out))
+ write(dest,dict(source=read(directory(now,games[0])/'report.json')['sourceSha'],reference=read(here/'series-23-manifest.json')['strictSource'],sources={g:read(directory(now,g)/'report.json')['sourceSha'] for g in games},games=out))
