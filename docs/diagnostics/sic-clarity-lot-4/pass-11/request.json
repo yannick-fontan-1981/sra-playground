@@ -132,5 +132,6 @@
     "tests/sic-choice-catalogue-rationale.test.ts"
   ],
   "combinedWith": "a892ea9f7bde40ee8f3b8d13615660591a5d0441",
-  "qualifiedLot4": "b42bed089986aa8dce8de93d372d5d1921c8e292"
+  "qualifiedLot4": "b42bed089986aa8dce8de93d372d5d1921c8e292",
+  "integration": "ffcac89e62ced8568899c50eda501659ce521da4"
 }
