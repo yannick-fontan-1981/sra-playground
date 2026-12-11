@@ -23,3 +23,11 @@ Sur 1 951 commandes en 79 niveaux, 29 contrôles natifs négatifs orientent la l
 Gel GitHub `f4bce99884a4ac1e225b6dc2998ff67909b2a50f`, run [48705036947](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48705036947). Les contrôles locaux confirment 208 révisions et 27 refus, une couverture de 1 306 moments sur 1 306 et l’identité des 81 champs protégés. Les mesures ne dépendent pas du nombre de propositions. Le second contrôle, chronologique, retrouve les 1 143 signatures des commandes et les 2 774 correspondances potentielles une à une. L’expérience sur treize clauses en reproduit treize, sans admission. Le contrat de continuité vérifié localement réunit 27 jeux, 175 niveaux et 8 551 commandes. Le lot protégé utilise les tickets historiques.
 
 La note de GIGO précise après contre-lecture que la salle de 42 × 25 déplace quatre autres salles. Les textes du viewer et les cinq sous-notes sont inchangés. Le comparatif C1 à C7 accompagne le bilan.
+
+## Clôture
+
+Les huit jobs du run 48705036947 ont réussi. Les 448 tests, les 42 comparaisons C6/C7 et les sept archives de lecture ont été contrôlés. Les 452 captures correspondent aux empreintes. Les deux modes relisent chacun 3 887 opérations. Le résumé ordinaire s’ouvre à tous les ancrages. [Rapport complet](CONTROLES.md) et [horloges](controles.json).
+
+Après le run, GitHub a confirmé main à `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`, déjà intégré au lot à `cec1792195f622c9bc487257ce1fea7fcce19189` avec zéro commit de retard. Le [relevé des autres lots](synchronisation.json) signale les changements de signatures sur les branches 2 et 5. La comparaison des arbres a confirmé l’identité du code avec le gel et l’identité des grammaires et catalogues communs avec C6. TypeScript, 26 tests ciblés, les six contrôles documentaires, la continuité et la comparaison des témoins avec l’artefact 16483650960 ont de nouveau réussi. La synchronisation n’exigeait aucune fusion. Aucune publication.
+
+Le [bilan](BILAN-21.md) donne 4,69/5 de moyenne, quatre jeux à 4,6, quinze à 4,7 et deux à 4,8. Le [comparatif](comparaison-C1-C7.csv) comporte 147 lignes de données. La [reprise](REPRISE.md) propose KEYD A43–44 puis A99.
