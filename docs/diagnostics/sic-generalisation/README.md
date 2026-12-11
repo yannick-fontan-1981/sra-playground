@@ -2,7 +2,15 @@
 
 **Plan G01–G06 · 11 décembre 2026 · Branche `docs/sic-generalisation-composition-20261209`**
 
-**G01 clos** · [Bilan](G01/README.md) · [20 hypothèses](G01/INDEX.md) · [98 épreuves proposées](G01/epreuves.csv) · [Reprise G02](REPRISE.md)
+**G02 · R04 clos sur le banc P09** · [Bilan](G02/README.md) · [Registre des qualifications](registre.json) · [Première sonde sur main](G02/MAIN.md) · [Reprise G03](REPRISE.md)
+
+**G01** · [Bilan initial](G01/README.md) · [20 hypothèses](G01/INDEX.md) · [98 épreuves proposées](G01/epreuves.csv)
+
+| Règle examinée | Preuve | Décision |
+| --- | --- | --- |
+| R04 · Décider de répéter un essai | Sur le banc P09, plan distinct à A4, première lecture à A5, répétition stérile à A6. Sur main, écart à A1 avant l’occasion de décider. | Observation historique de degré 1. Préférence contredite pour ce composeur. Règle générale au degré 0, indéterminée sur main. [Construire le contraste L1 indépendant](G02/G03.md). |
+
+Le registre complète les fichiers générés de G01 sans changer leur provenance. Les qualifications restent propres à la version, aux observations accessibles et à l’obligation. Les deux modèles de préparation de G03 ne comptent aucun essai moteur.
 
 La question directrice est de savoir si, avant d’exécuter le moteur, on peut prévoir ses réussites, ses échecs et ses incertitudes à partir des raisonnements qu’un jeu exige. Chaque prévision doit préciser **quels faits le SRA saura acquérir, quelle décision ils justifieront et comment l’effet sera utilisé**. Une victoire par raccourci peut contredire notre explication du jeu tout en restant une victoire.
 
