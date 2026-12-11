@@ -7,6 +7,7 @@ import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-
 import { sicNeedId } from './need-identity.ts';
 import { checkLinkedSupport, chooseLinkedSupport, measureLinkedSupports, type LinkedSupports } from './linked-support-route.ts';
 import { linkedOpeningChoiceRationale } from './choice-linked-opening-rationale.ts';
+import { loadLinkChoiceRationale } from './choice-load-link-rationale.ts';
 import { supportLinkChoiceRationale } from './choice-support-link-rationale.ts';
 import { basicLinkChoiceRationale } from './choice-basic-link-rationale.ts';
 import { relayLinkChoiceRationale } from './choice-relay-link-rationale.ts';
@@ -945,6 +946,30 @@ function openingReport(proposal: Proposal, first: NativeRows, second: NativeRows
   return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
+function transitChoice(local: State, choice: Choice, actor: NativeBox, rows: NativeRows, parts: Part[],
+  support: ReturnType<typeof chooseLinkedSupport>, evidence: readonly string[]) {
+  const { scene } = local, { supports, load, flight, plateLink, footGap } = scene;
+  if (!(supports || load || flight || plateLink) || !footGap || (supports && (!support || support.choice.linkPlan))) return;
+  const single = load?.plate ?? plateLink?.exitPlate;
+  const plates = supports?.plates ?? (single ? [single] : []);
+  const occupied = support?.occupied ?? plates.map(() => !!local.stationed);
+  const cargo = load ?? plateLink;
+  return loadLinkChoiceRationale({
+    kind: choice.kind, command: Number(choice.input.slice(6)), point: choice.point, actor, target: choice.target,
+    goal: scene.goal, held: support?.carried ?? !!local.held, crossed: local.crossed, footGap,
+    use: supports?.use ?? cargo?.button, rooms: supports?.rooms, landing: flight?.landing,
+    firingPlate: plateLink?.firingPlate, passage: supports?.gate ?? load?.gate ?? plateLink?.exitGate,
+    open: support?.open ?? (load ? gateClear(rows, load.gate, load.passage)
+      : plateLink ? visibleExitPassage(rows, plateLink, actor) : undefined),
+    needsLoad: plates.filter((_, i) => !occupied[i]), occupied: plates.filter((_, i) => occupied[i]),
+    loads: support?.cubes ?? (cargo && choice.kind === 'take' ? loadAt(parts, rows, cargo) : []),
+    selectedIndex: local.selected, chosenIndex: choice.index,
+    openings: supports ? [] : scene.endpoints.map(end => ({ box: end.box, point: end.point, button: end.button,
+      ink: end.color, active: endpointKey(rows, end), present: placed(rows, end),
+      symbolPixels: region(rows, end.box).flat().filter(ink => ink === end.color).length })),
+  }, evidence);
+}
+
 export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Proposal> {
   const learns = family === learnLinkOpeningsId;
   let state: State | null = null;
@@ -1037,7 +1062,8 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
           ? linkedOpeningChoiceRationale({ kind: 'supported_exit', actor: controlled, target: choice.target,
             command: Number(choice.input.slice(6)), plates: scene.supports.plates, occupied: support.occupied,
             passage: scene.supports.gate, passageOpen: support.open }, evidence)
-          : basicChoice ?? supportLinkChoice ?? relayChoiceFacts;
+          : basicChoice ?? supportLinkChoice ?? relayChoiceFacts
+            ?? transitChoice(local, choice, controlled, rows, parts, support, evidence);
       return {
         status: 'proposed', kind: family, local, choice, actor: controlled, needId: need.id, attempt,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
@@ -1125,7 +1151,14 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
         ...(loadEffect?.stationed ? { held: false, stationed: loadEffect.stationed } : {}),
         refs: reason ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         rejected: reason ? local.rejected : [...local.rejected, proposal.attempt] };
-      return reason ? openingReport(proposal, first, second, frames, reason, support, redirection, loadEffect?.stationed) : { events: [] };
+      if (!reason) return { events: [] };
+      const report = openingReport(proposal, first, second, frames, reason, support, redirection, loadEffect?.stationed);
+      const scene = local.scene.supports;
+      if (!scene || !support || (choice.kind !== 'drop' && choice.kind !== 'walk')) return report;
+      const { actor: movedPiece, carried, cubes, open } = support.after;
+      return { ...report, resolutionObservation: { schema: 'sic.support-return.v1', actor: movedPiece, carried, cubes, open,
+        plates: scene.plates, floor: scene.floorInk, ink: scene.plateInk,
+        beforeRef: before.observation_ref, afterRef: after.observation_ref } };
     },
     state: () => ({ state, retained }),
     restore(value: NativeRecord) {

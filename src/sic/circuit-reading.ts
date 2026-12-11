@@ -50,8 +50,13 @@ function clickTest(choice: CapturedChoiceRationale, command: Command, rows: Nati
   const shape = identify(target, c.probe);
   identify(peer, c.alternative);
   ensure(!same(target.box, peer.box));
-  verify(choice, inputChoiceRationale(c, depth, previousChange, new Map([[c.probe, target], [c.alternative, peer]]),
-    [choice.capturedAt.observationRef]));
+  // Historical receipts use the original vocabulary. Rebuild both from the
+  // very same decision, requiring the entire clause and evidence in either case.
+  const candidates = new Map([[c.probe, target], [c.alternative, peer]]);
+  const refs = [choice.capturedAt.observationRef];
+  const current = inputChoiceRationale(c, depth, previousChange, candidates, refs);
+  verify(choice, same(choice.clause, current?.clause) ? current :
+    inputChoiceRationale(c, depth, previousChange, candidates, refs, 'original'));
   return { expectation: sentences(
     action('watch', { object: pair(shape, noun('shape', { modifier: 'nearby', plural: true })), destination: { preposition: 'during', term: noun('click') } }),
     action('compare', { object: noun('animation'), destination: { preposition: 'with', term: noun('board', { modifier: 'settled' }) } }),

@@ -3,7 +3,7 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { measureInputReturn, readInputReturn, composeInputReturn } from '../src/sic/input-return.ts';
-import { renderSentence } from '../src/sic/reasoning-english.ts';
+import { color, renderSentence, renderTerm, tint } from '../src/sic/reasoning-english.ts';
 import { measureNativeObservation, publicFrameHash } from '../src/logos-engine/v6-native-observer.ts';
 import type { NativeObservation } from '../src/logos-engine/v6-native-types.ts';
 
@@ -41,9 +41,10 @@ test('the twelve public input trials distinguish unchanged responses and named g
     } else {
       assert.equal(facts.changedPixels, 0);
       assert.equal(facts.changedFrames, 0);
-      assert.match(text, /selected.*shape.*stayed unchanged.*settled board stayed unchanged after.*board stayed unchanged in 1 observed frame.*All 3 available commands stayed unchanged/);
+      assert.match(text, /selected.*shape.*showed no visible response in 1 observed frame.*settled board and all 3 available commands stayed unchanged after the click/);
+      assert.equal(text.match(/unchanged/g)?.length, 1);
       assert.doesNotMatch(text, /initial board/, 'The comparison is with the board before this command, not level entry.');
-      assert.match(text, /did not show a visible response in this arrangement.*other inputs have no recorded test in this arrangement/);
+      assert.match(text, /other inputs have no recorded test in this arrangement/);
     }
   }
 });
@@ -73,4 +74,30 @@ test('missing animation and unlocalized changes remain explicit limits', () => {
   const generic = readInputReturn({ ...base, changedPixels: 12, changedRegions: 1 }, ref(1), ref(2));
   assert.ok(generic);
   assert.equal(composeInputReturn(generic), undefined, 'A changed-pixel total alone cannot replace the legacy field');
+});
+
+test('visible tints distinguish targets, while transient effects prevent the stable click summary', () => {
+  for (const [index, target] of [[12, 'lavender shape at pixel (13, 4)'], [13, 'dark gray shape at pixel (44, 22)'],
+    [17, 'mint green shape at pixel (60, 39)']] as const) {
+    const path = '../docs/diagnostics/sic-clarity-lot-3/evidence-7bd42b/SMLP/action-' + index + '.json.gz';
+    const row = JSON.parse(gunzipSync(readFileSync(new URL(path, import.meta.url))).toString());
+    const check = row.receipt.nativeCheck;
+    const f = readInputReturn(check.observationFacts, row.decisionRef, check.observationRef);
+    assert.ok(f);
+    const text = renderSentence(composeInputReturn(f)!, row.palette);
+    assert.ok(text.includes(target));
+    assert.equal(text.match(/unchanged/g)?.length, 1);
+    assert.match(text, /no visible response in 1 observed frame.*settled board and all 3 available commands/);
+    const transient = renderSentence(composeInputReturn({ ...f, frames: 2, changedFrames: 1 })!, row.palette);
+    assert.match(transient, /changed in 1 of 2 observed frames/);
+    assert.doesNotMatch(transient, /no visible response/);
+  }
+});
+
+test('ordinary color terms retain their archived names and only opted-in terms distinguish tints', () => {
+  const palette = ['#BAA0E8', '#8CCDAB', '#72ADEF', '#79D8D1', '#E8B4A1', '#cfcfcf'];
+  assert.deepEqual(palette.map((_, index) => renderTerm(color(index), palette)),
+    ['light gray', 'light gray', 'cyan', 'cyan', 'pink', 'light gray']);
+  assert.deepEqual(palette.map((_, index) => renderTerm(tint(index), palette)),
+    ['lavender', 'mint green', 'light blue', 'cyan', 'peach', 'light gray']);
 });

@@ -1,7 +1,16 @@
 import { measureChoiceReturn, type ObservedBoards } from './measure-choice-return.ts';
-import { observedCarryContact } from './carry-contact-return.ts';
-import { preparedPhysicalReturn } from './prepared-physical-return.ts';
+import { completionReading } from './completion-reading.ts';
+import { travelReading } from './travel-reading.ts';
 import { measuredFinding } from './measured-finding.ts';
+import { observedCarryContact } from './carry-contact-return.ts';
+import { observedSharedArrivalReturn } from './shared-arrival-return.ts';
+import { observedInputPatternReturn } from './input-pattern-return.ts';
+import { observedMaterialReturn } from './material-return.ts';
+import { observedMarkedReturn } from './marked-collection-return.ts';
+import { observedPoleAdjustment, readPoleTurnReturn, composePoleTurnReturn } from './pole-turn-return.ts';
+import { fieldRepairReturn } from './field-repair-return.ts';
+import { observedCodeReturn } from './code-route-return.ts';
+import { composeCrossingReturn, readCrossingReturn } from './crossing-return.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
 import { measureContactMotion, type ContactMotion } from './contact-motion.ts';
@@ -13,9 +22,10 @@ import { readObservedRouteReturn, observedRouteReturnClause } from './choice-obs
 import { fieldChangeClause, fieldChangesClauses, type FieldChoiceFacts } from './choice-field-rationale.ts';
 import { followsBinaryEffect, type FieldChange } from './binary-field-effects.ts';
 import { composeCompartmentReturn, readCompartmentReturn } from './compartment-return.ts';
+import { preparedPhysicalReturn } from './prepared-physical-return.ts';
 import { composePreparedReturn, readPreparedReturn } from './prepared-return.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
-import { composeInputReturn, readInputReturn } from './input-return.ts';
+import { composeInputReturn, distinguishesTint, readInputReturn } from './input-return.ts';
 
 type Evidence = NonNullable<NativeResolution['resolutionEvidence']>;
 type NativeOutcome = NonNullable<NativeResolution['outcome']>;
@@ -347,11 +357,33 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const routeFinding = routeReturn ? observedRouteReturnClause(routeReturn) : undefined;
   const inputReturn = choice.criterion.startsWith('input.') && readInputReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
-  const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
-  const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
+  const inputFinding = inputReturn ? observedInputPatternReturn(inputReturn, choice, receipt, won, boards)
+    ?? composeInputReturn(inputReturn, distinguishesTint(choice.clause)) : undefined;
+  const markedFinding = observedMarkedReturn(choice, receipt, won);
+  const carryFinding = observedCarryContact(choice, receipt, won, boards);
+  const arrivalFinding = receipt.nativeCheck?.family === plan?.family
+    ? observedSharedArrivalReturn(choice, receipt, won, boards) : undefined;
+  const materialFinding = observedMaterialReturn(choice, receipt, won, boards);
+  const codeFinding = observedCodeReturn(choice, receipt, won, boards);
+  const crossing = choice.criterion.startsWith('crossings.') && receipt.nativeCheck?.family === plan?.family
+    && readCrossingReturn(receipt.nativeCheck?.observationFacts, choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
+  const crossingFinding = crossing && (won
+    ? crossing.completion?.level === receipt.fromLevel && !!boards?.frames?.[crossing.completion.frameIndex]
+    : !crossing.completion) ? composeCrossingReturn(crossing) : undefined;
+  const pole = choice.criterion.startsWith('poles.') && receipt.nativeCheck?.family === plan?.family
+    && receipt.nativeCheck?.matched === true && readPoleTurnReturn(receipt.nativeCheck.observationFacts,
+      choice.capturedAt.observationRef, receipt.nativeCheck.observationRef ?? '');
+  const adjustment = !won && choice.criterion.startsWith('poles.') && receipt.nativeCheck?.family === plan?.family
+    && receipt.nativeCheck?.matched === true && receipt.nativeCheck.reason === 'expected_orientation_and_motion_confirmed'
+    && receipt.sequence === choice.capturedAt.sequence + 1 && receipt.fromLevel === receipt.toLevel && boards?.frames
+    && observedPoleAdjustment(receipt.nativeCheck.observationFacts, choice.capturedAt.observationRef,
+      receipt.nativeCheck.observationRef ?? '', boards.frames.length, receipt.command === 6);
+  const poleFinding = adjustment || (pole && pole.end === boards?.frames?.length && (won
+    ? pole.completion?.level === receipt.fromLevel : !pole.completion) ? composePoleTurnReturn(pole) : undefined);
+  const fieldFinding = observedFieldReturn(plan, receipt, won, boards) ?? fieldRepairReturn(receipt, choice, won, boards);
+  const completion = won && receipt.nativeCheck?.family === plan?.family
+    ? completionReading(choice, receipt, completedLevel(receipt.fromLevel), boards) : undefined;
   const physical = plan?.family === receipt.nativeCheck?.family ? measureChoiceReturn(receipt, choice, won, boards) : undefined;
-  const measured = physical?.clause ?? preparedPhysicalReturn(receipt, choice, won, boards)
-    ?? observedCarryContact(choice, receipt, won, boards) ?? measuredFinding(receipt, plan, won, boards);
   // A stationary preview is a statement about the settled board. Keep the
   // intervening animation separate from the measured position of the piece.
   const preview = prepared && prepared.schema === 'sic.preview-return.v1' && prepared.status === 'contradicted' &&
@@ -359,17 +391,22 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     receipt.publicResponse?.transient && boards?.frames?.length &&
     JSON.stringify(boards.before)===JSON.stringify(boards.after)
     ? receipt.publicResponse.transient : undefined;
-  const finding = compartment ? composeCompartmentReturn(compartment) : prepared && preview ? sentences(
+  const preparedFinding = prepared && preview ? sentences(
     action('show',{subject:reference('frame',preview.frame),object:noun('change',{article:'a',modifier:'temporary'}),tense:'past'}),
     action('match',{subject:noun('board',{modifier:'settled'}),object:noun('board',{modifier:'initial'}),tense:'past'}),
-    composePreparedReturn(prepared)) : prepared ? composePreparedReturn(prepared)
-    : physical?.clause ?? inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
+    composePreparedReturn(prepared)) : prepared ? composePreparedReturn(prepared) : undefined;
+  const measured = compartment ? composeCompartmentReturn(compartment)
+    : preparedFinding ?? physical?.clause ?? preparedPhysicalReturn(receipt, choice, won, boards)
+      ?? travelReading(choice, receipt, won, boards) ?? inputFinding ?? routeFinding ?? markedFinding
+      ?? carryFinding ?? materialFinding ?? codeFinding ?? arrivalFinding ?? crossingFinding
+      ?? poleFinding ?? fieldFinding ?? completion ?? measuredFinding(receipt, plan, won, boards);
+  const finding = measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
     why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,
     ...(physical && finding === physical.clause ? { physicalEvidence: physical.facts } : {}),
     finding, evidenceRef: receipt.nativeCheck?.observationRef ?? choice.capturedAt.observationRef,
-    ...(compartment || prepared || inputFinding || routeFinding || fieldFinding || measured ? { findingCoversObservation: true as const } : {}),
+    ...(measured ? { findingCoversObservation: true as const } : {}),
     ...(legacy?.decision ? { decision: legacy.decision } : {}),
   };
 }

@@ -1,3 +1,5 @@
+import { priorInputForm } from './choice-input-rationale.ts';
+import recoveryReviews from './recovery-budget-reviews.json' with { type: 'json' };
 import { circuitReading } from './circuit-reading.ts';
 import { sha256Bytes, symbolicDigest } from '../logos-engine/v6-hash.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -77,13 +79,46 @@ export function readingCandidate(input: FieldInput, reading?: DecisionReading) {
   return { digest: sha256Bytes(new TextEncoder().encode(payload)), text };
 }
 
-export function ordinaryPresentation(input: FieldInput, reading?: DecisionReading): ExplanationPresentation {
+// The reference campaign and Run have separate action caps. Bind the exact
+// remaining action count. Time influences the choice only by being positive.
+// A reset result or a later board never enters this signature.
+export function recoveryBudgetDigest(input: FieldInput): string | undefined {
+  const choice = input.choice;
+  if (input.field !== 'reason' || choice?.criterion !== 'recovery.reset.official_loss'
+      || !choice.capturedAt || choice.facts.automatic !== true || choice.facts.canUndo !== false
+      || choice.facts.canReset !== true || choice.facts.method !== 'reset') return;
+  const cause = choice.facts.cause as Record<string,unknown> | undefined;
+  if (!cause || cause.sequence !== choice.capturedAt.sequence || cause.state !== 'GAME_OVER'
+      || cause.newFatalChoice !== true || !Number.isSafeInteger(cause.remaining) || Number(cause.remaining) <= 0
+      || typeof cause.remainingMs !== 'number' || !Number.isFinite(cause.remainingMs) || cause.remainingMs <= 0) return;
+  const facts = { ...choice.facts, cause: { ...cause, remainingMs: 1 } };
+  return exactFieldDigest({ ...input, choice: { ...choice, facts } });
+}
+
+function presentCaptured(input: FieldInput, reading?: DecisionReading): ExplanationPresentation {
   const first = explanationPresentation(input);
   if (first.status === 'composed_qualified' || input.criteria) return first;
+  const reset = recoveryBudgetDigest(input);
+  if (reset && recoveryReviews.includes(reset)) return { status: 'composed_qualified',
+    text: renderSentence(input.clause!, input.palette ?? []), variant: 'recovery-' + reset };
   const digest = exactFieldDigest(input);
   if (digest && signed.has(digest)) return { status: 'composed_qualified', text: renderSentence(input.clause!, input.palette ?? []),
     variant: 'exact-' + digest };
   const candidate = readingCandidate(input, reading);
   return candidate && signed.has(candidate.digest)
     ? { status: 'composed_qualified', text: candidate.text, variant: 'reading-' + candidate.digest } : first;
+}
+
+// Prefer every current admission. For an equivalent formulation, repeat the
+// signed check over the original typed choice. No fallback prose can qualify.
+export function ordinaryPresentation(input: FieldInput, reading?: DecisionReading): ExplanationPresentation {
+  const first = presentCaptured(input,reading), choice = input.choice;
+  if (first.status === 'composed_qualified' || !choice || input.criteria || !choice.capturedAt ||
+    !captureChoiceRationale(choice,choice.capturedAt,choice.continuation)) return first;
+  const prior = priorInputForm(choice);
+  if (!prior) return first;
+  const key = input.field==='reason' ? 'clause' : input.field==='expectation' ? 'expected' : undefined;
+  if (key && !same(input.clause,choice[key])) return first;
+  const second = presentCaptured({...input,choice:prior,clause:key ? prior[key] : input.clause},reading);
+  return second.status==='composed_qualified' && /^(exact|reading)-[0-9a-f]{64}$/.test(second.variant ?? '') ? second : first;
 }

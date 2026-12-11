@@ -1,0 +1,746 @@
+{
+  "source": "2868b7ed1355731d882b7761a592b6ab7c89b621",
+  "run": 48657135928,
+  "coverage": "26 cohortes et deux campagnes complémentaires. Les durées ne comprennent pas la réconciliation séparée. Source des temps, journaux des 29 tâches visibles de continuité. Le contrôle final a été réexécuté sur les archives téléchargées.",
+  "wallSecondsThroughLastReplay": 1040.78,
+  "cohorts": {
+    "jobs": 26,
+    "peak": 7,
+    "replaySeconds": 2824.465
+  },
+  "includingSupplements": {
+    "jobs": 28,
+    "peak": 8,
+    "replaySeconds": 3192.33
+  },
+  "jobs": [
+    {
+      "job": 149547907320,
+      "name": "continuity / TypeScript and continuity contracts",
+      "started": "2026-12-10T21:59:53.870Z",
+      "ended": "2026-12-10T22:07:00.892Z"
+    },
+    {
+      "job": 149547907348,
+      "name": "continuity / Continuity / observed-openings",
+      "started": "2026-12-10T22:05:02.292Z",
+      "ended": "2026-12-10T22:07:54.149Z",
+      "replayStart": "2026-12-10T22:06:38.271Z",
+      "replayEnd": "2026-12-10T22:07:52.081Z"
+    },
+    {
+      "job": 149547907371,
+      "name": "continuity / Continuity / l-axe-violet",
+      "started": "2026-12-10T22:00:01.791Z",
+      "ended": "2026-12-10T22:02:24.972Z",
+      "replayStart": "2026-12-10T22:01:06.308Z",
+      "replayEnd": "2026-12-10T22:02:23.595Z"
+    },
+    {
+      "job": 149547907417,
+      "name": "continuity / Continuity / marked-field",
+      "started": "2026-12-10T22:02:47.673Z",
+      "ended": "2026-12-10T22:05:02.379Z",
+      "replayStart": "2026-12-10T22:03:56.568Z",
+      "replayEnd": "2026-12-10T22:05:00.337Z"
+    },
+    {
+      "job": 149547907438,
+      "name": "continuity / Continuity / population-preparation",
+      "started": "2026-12-10T22:05:12.046Z",
+      "ended": "2026-12-10T22:07:32.542Z",
+      "replayStart": "2026-12-10T22:06:32.537Z",
+      "replayEnd": "2026-12-10T22:07:30.550Z"
+    },
+    {
+      "job": 149547907440,
+      "name": "continuity / Continuity / cargo-transport",
+      "started": "2026-12-10T22:03:31.757Z",
+      "ended": "2026-12-10T22:05:39.812Z",
+      "replayStart": "2026-12-10T22:04:32.299Z",
+      "replayEnd": "2026-12-10T22:05:38.314Z"
+    },
+    {
+      "job": 149547907453,
+      "name": "continuity / Continuity / actor-composition",
+      "started": "2026-12-10T22:00:18.751Z",
+      "ended": "2026-12-10T22:03:27.540Z",
+      "replayStart": "2026-12-10T22:01:27.089Z",
+      "replayEnd": "2026-12-10T22:03:26.041Z"
+    },
+    {
+      "job": 149547907461,
+      "name": "continuity / Continuity / mirror-isles",
+      "started": "2026-12-10T22:01:58.083Z",
+      "ended": "2026-12-10T22:04:57.551Z",
+      "replayStart": "2026-12-10T22:03:05.637Z",
+      "replayEnd": "2026-12-10T22:04:56.066Z"
+    },
+    {
+      "job": 149547907491,
+      "name": "continuity / Continuity / matching-edges",
+      "started": "2026-12-10T22:07:07.417Z",
+      "ended": "2026-12-10T22:08:46.446Z",
+      "replayStart": "2026-12-10T22:08:18.436Z",
+      "replayEnd": "2026-12-10T22:08:44.988Z"
+    },
+    {
+      "job": 149547907511,
+      "name": "continuity / Continuity / local-carry",
+      "started": "2026-12-10T22:00:56.903Z",
+      "ended": "2026-12-10T22:02:40.204Z",
+      "replayStart": "2026-12-10T22:01:58.644Z",
+      "replayEnd": "2026-12-10T22:02:38.564Z"
+    },
+    {
+      "job": 149547907524,
+      "name": "continuity / Continuity / la-force-rouge",
+      "started": "2026-12-10T22:00:46.827Z",
+      "ended": "2026-12-10T22:03:38.116Z",
+      "replayStart": "2026-12-10T22:01:43.627Z",
+      "replayEnd": "2026-12-10T22:03:36.689Z"
+    },
+    {
+      "job": 149547907528,
+      "name": "continuity / Continuity / oriented-delivery",
+      "started": "2026-12-10T22:00:22.328Z",
+      "ended": "2026-12-10T22:06:47.229Z",
+      "replayStart": "2026-12-10T22:01:27.519Z",
+      "replayEnd": "2026-12-10T22:06:45.542Z"
+    },
+    {
+      "job": 149547907559,
+      "name": "continuity / Continuity / pressure-transfer",
+      "started": "2026-12-10T22:02:41.912Z",
+      "ended": "2026-12-10T22:05:13.553Z",
+      "replayStart": "2026-12-10T22:04:10.504Z",
+      "replayEnd": "2026-12-10T22:05:11.350Z"
+    },
+    {
+      "job": 149547907570,
+      "name": "continuity / Continuity / profile-preparation",
+      "started": "2026-12-10T22:03:34.580Z",
+      "ended": "2026-12-10T22:05:36.272Z",
+      "replayStart": "2026-12-10T22:04:53.708Z",
+      "replayEnd": "2026-12-10T22:05:34.244Z"
+    },
+    {
+      "job": 149547907589,
+      "name": "continuity / Continuity / passage-walking",
+      "started": "2026-12-10T22:06:40.669Z",
+      "ended": "2026-12-10T22:08:35.634Z",
+      "replayStart": "2026-12-10T22:07:44.701Z",
+      "replayEnd": "2026-12-10T22:08:33.928Z"
+    },
+    {
+      "job": 149547907611,
+      "name": "continuity / Continuity / workshop-phase",
+      "started": "2026-12-10T22:06:52.123Z",
+      "ended": "2026-12-10T22:11:14.447Z",
+      "replayStart": "2026-12-10T22:08:17.425Z",
+      "replayEnd": "2026-12-10T22:11:12.499Z"
+    },
+    {
+      "job": 149547907618,
+      "name": "continuity / Continuity / la-ruse-verte",
+      "started": "2026-12-10T22:00:56.888Z",
+      "ended": "2026-12-10T22:03:28.302Z",
+      "replayStart": "2026-12-10T22:02:05.729Z",
+      "replayEnd": "2026-12-10T22:03:26.071Z"
+    },
+    {
+      "job": 149547907655,
+      "name": "continuity / Continuity / destination-set",
+      "started": "2026-12-10T22:00:57.803Z",
+      "ended": "2026-12-10T22:05:05.776Z",
+      "replayStart": "2026-12-10T22:02:05.546Z",
+      "replayEnd": "2026-12-10T22:05:03.585Z"
+    },
+    {
+      "job": 149547907748,
+      "name": "continuity / Continuity / queue-receipts",
+      "started": "2026-12-10T22:03:43.824Z",
+      "ended": "2026-12-10T22:05:33.118Z",
+      "replayStart": "2026-12-10T22:05:03.456Z",
+      "replayEnd": "2026-12-10T22:05:30.982Z"
+    },
+    {
+      "job": 149547908048,
+      "name": "continuity / Complete actor campaign / SS09",
+      "started": "2026-12-10T22:01:27.341Z",
+      "ended": "2026-12-10T22:06:35.311Z",
+      "replayStart": "2026-12-10T22:02:36.158Z",
+      "replayEnd": "2026-12-10T22:06:33.670Z"
+    },
+    {
+      "job": 149547908055,
+      "name": "continuity / Complete actor campaign / SS08",
+      "started": "2026-12-10T22:01:02.171Z",
+      "ended": "2026-12-10T22:04:07.842Z",
+      "replayStart": "2026-12-10T22:01:56.305Z",
+      "replayEnd": "2026-12-10T22:04:06.658Z"
+    },
+    {
+      "job": 149547910769,
+      "name": "continuity / Continuity / public-panel",
+      "started": "2026-12-10T22:07:23.541Z",
+      "ended": "2026-12-10T22:14:26.694Z",
+      "replayStart": "2026-12-10T22:08:32.985Z",
+      "replayEnd": "2026-12-10T22:14:25.114Z"
+    },
+    {
+      "job": 149547910818,
+      "name": "continuity / Continuity / guarded-passengers",
+      "started": "2026-12-10T22:07:59.819Z",
+      "ended": "2026-12-10T22:09:43.726Z",
+      "replayStart": "2026-12-10T22:08:53.807Z",
+      "replayEnd": "2026-12-10T22:09:41.892Z"
+    },
+    {
+      "job": 149547910849,
+      "name": "continuity / Continuity / surface-routes",
+      "started": "2026-12-10T22:08:46.611Z",
+      "ended": "2026-12-10T22:10:41.856Z",
+      "replayStart": "2026-12-10T22:09:46.675Z",
+      "replayEnd": "2026-12-10T22:10:40.235Z"
+    },
+    {
+      "job": 149547910853,
+      "name": "continuity / Continuity / native-sources",
+      "started": "2026-12-10T22:09:49.137Z",
+      "ended": "2026-12-10T22:11:08.449Z",
+      "replayStart": "2026-12-10T22:10:57.097Z",
+      "replayEnd": "2026-12-10T22:11:06.649Z"
+    },
+    {
+      "job": 149547911013,
+      "name": "continuity / Continuity / grid-navigation",
+      "started": "2026-12-10T22:08:52.434Z",
+      "ended": "2026-12-10T22:11:29.922Z",
+      "replayStart": "2026-12-10T22:10:20.228Z",
+      "replayEnd": "2026-12-10T22:11:27.638Z"
+    },
+    {
+      "job": 149547911127,
+      "name": "continuity / Continuity / support-selection",
+      "started": "2026-12-10T22:08:41.317Z",
+      "ended": "2026-12-10T22:11:15.703Z",
+      "replayStart": "2026-12-10T22:09:52.838Z",
+      "replayEnd": "2026-12-10T22:11:13.681Z"
+    },
+    {
+      "job": 149547911135,
+      "name": "continuity / Continuity / crossing-rows",
+      "started": "2026-12-10T22:08:31.580Z",
+      "ended": "2026-12-10T22:10:52.580Z",
+      "replayStart": "2026-12-10T22:09:32.905Z",
+      "replayEnd": "2026-12-10T22:10:50.931Z"
+    },
+    {
+      "job": 149547911255,
+      "name": "continuity / Continuity / carrier-preparation",
+      "started": "2026-12-10T22:08:33.445Z",
+      "ended": "2026-12-10T22:17:14.650Z",
+      "replayStart": "2026-12-10T22:09:35.750Z",
+      "replayEnd": "2026-12-10T22:17:13.188Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16462577567,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-public-panel",
+      "digest": "sha256:2234faa004e7b0a0491abd62a4c226de0cd089850848ce0b1f2253190e36fb71"
+    },
+    {
+      "id": 16462540970,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-observed-openings",
+      "digest": "sha256:c30d8c774424a695d8a427afc17d7cee1494897ec3a5a243f5afd478857750fc"
+    },
+    {
+      "id": 16462500356,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-queue-receipts",
+      "digest": "sha256:1c442523cc62afaca1ae392fd0ce066b5ee7413d83b94e348b05be070fd1b352"
+    },
+    {
+      "id": 16462396505,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-matching-edges",
+      "digest": "sha256:cf1d2a1ce4642414894c5710cb61dd6fa8a6b421e3dbcc6498b6d015bfbbac70"
+    },
+    {
+      "id": 16462348222,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-workshop-phase",
+      "digest": "sha256:d18661027633847ce9a76444a1ccebd11747c0e281e6aa8437b07e335f956c09"
+    },
+    {
+      "id": 16462336492,
+      "name": "observed-actor-2868b7ed1355731d882b7761a592b6ab7c89b621-SS08",
+      "digest": "sha256:92f3b456cb56943e85c6bea378d3181247904cd868640475db1cef8b709d95ae"
+    },
+    {
+      "id": 16462321487,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-la-ruse-verte",
+      "digest": "sha256:449fc76240a4a3bab09c5f3c11e97c548425f41481ae851bdcdef44c6626137d"
+    },
+    {
+      "id": 16462226387,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-local-carry",
+      "digest": "sha256:8de9722e438c0421619420c3c7cec7bbbb7ff3259d2fa33b3cc060a81e8750b8"
+    },
+    {
+      "id": 16462217475,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-population-preparation",
+      "digest": "sha256:67f915767d5ca14fe202a6df3038742ba4a1c6e63c4bb69505aa3d96eb1495b8"
+    },
+    {
+      "id": 16462198300,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-crossing-rows",
+      "digest": "sha256:5242f36bd8fcca9439cfc87b234f440c74fe6c429bc226f916d38deb853e7b7c"
+    },
+    {
+      "id": 16462097257,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-profile-preparation",
+      "digest": "sha256:1b7b9bf5dbf338d40f311d412f6fa3b6fdf33fb18e5a1d10dc59329f5e674be4"
+    },
+    {
+      "id": 16462001725,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-native-sources",
+      "digest": "sha256:12a776a735bc22b3cb73225e36d8c0e636f19f3f374ff75e08b6494f8580fb8b"
+    },
+    {
+      "id": 16461931028,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-actor-composition",
+      "digest": "sha256:c0b1fc198bbeea6c40830c23050bd9d3e51e8e7bead7ee62db2adb392203b975"
+    },
+    {
+      "id": 16461905870,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-l-axe-violet",
+      "digest": "sha256:b40475ed4f1d680569a8b0d2e922e35d463d3c350ee9ef344b3b43d865a70a4f"
+    },
+    {
+      "id": 16461687176,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-pressure-transfer",
+      "digest": "sha256:a9001d2f6fcf190a458866c4d408a8e641c58e7e266286cad5740e397cf1e44a"
+    },
+    {
+      "id": 16461652418,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-surface-routes",
+      "digest": "sha256:311ffd1a8ed8bb8db949e2cca681ca69f4ea9de83c34b77e0b32a873de38083b"
+    },
+    {
+      "id": 16461627286,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-mirror-isles",
+      "digest": "sha256:65566f8ce91f74757537e75ccfaa65f674bedd5fe0e1f011dc3557e79e862ab4"
+    },
+    {
+      "id": 16461488352,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-guarded-passengers",
+      "digest": "sha256:0e755632d7292f0a18a5bb736090f04235e148c0a7d054336acf5e5b581eabf1"
+    },
+    {
+      "id": 16461484181,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-carrier-preparation",
+      "digest": "sha256:4531458a3d2e54664b8050e519b5c62e873e50e803a6e06254841c6021ae5ee8"
+    },
+    {
+      "id": 16461238734,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-support-selection",
+      "digest": "sha256:c4d09313270d1382d45dc4c14bf997510580dbe6b4945a62c560cb238b743e22"
+    },
+    {
+      "id": 16461232467,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-destination-set",
+      "digest": "sha256:2b06c1120073f57a676d6100cb0aa26cfc1ee21cc1b771c59988722cea3dd29b"
+    },
+    {
+      "id": 16461157522,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-cargo-transport",
+      "digest": "sha256:2dc5387c6b0c135bdbab09eac898c739de7534f54cd51cdfce2cc8521d2acb2e"
+    },
+    {
+      "id": 16461068015,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-passage-walking",
+      "digest": "sha256:566ae89f9a837dd9581f42c130a8dee2b6443b88ab3cfb30f54a629bc61f6ea6"
+    },
+    {
+      "id": 16461057537,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-la-force-rouge",
+      "digest": "sha256:651077e0b80babab48b5b430b5113b8fd38ad73a1004a0db6ab0b54ca68d0f15"
+    },
+    {
+      "id": 16460982782,
+      "name": "observed-actor-2868b7ed1355731d882b7761a592b6ab7c89b621-SS09",
+      "digest": "sha256:1beee4595c7ee3770188c8f2409f7fe3b0ca7d4673152b568cdd866ef3e32ac3"
+    },
+    {
+      "id": 16460792555,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-marked-field",
+      "digest": "sha256:b8d7658e91d4e3af4a7c0c9bd91aacfb1c35f9440425b9bfd998b298efe51312"
+    },
+    {
+      "id": 16460388535,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-grid-navigation",
+      "digest": "sha256:c924813b7841bce0179e00a47aa6b2d4b4dac76b47cace29a0315502324eec60"
+    },
+    {
+      "id": 16460033628,
+      "name": "sic-continuity-2868b7ed1355731d882b7761a592b6ab7c89b621-oriented-delivery",
+      "digest": "sha256:d26952261da829fdee701a46ac25083c566808fc5438f3eebd5a52cc95ac26ec"
+    }
+  ],
+  "protected": {
+    "games": 27,
+    "levels": 175,
+    "actions": 8551,
+    "continued": 4945,
+    "series": 866
+  },
+  "runs": {
+    "AR25": {
+      "commands": [
+        17
+      ],
+      "continued": 12,
+      "series": 2
+    },
+    "CGWL": {
+      "commands": [
+        15,
+        16,
+        15,
+        18,
+        61,
+        42
+      ],
+      "continued": 45,
+      "series": 16
+    },
+    "COLM": {
+      "commands": [
+        17,
+        17,
+        20,
+        23,
+        10,
+        16
+      ],
+      "continued": 57,
+      "series": 29
+    },
+    "DC22": {
+      "commands": [
+        22,
+        44,
+        45,
+        76,
+        185,
+        258
+      ],
+      "continued": 131,
+      "series": 49
+    },
+    "ESCT": {
+      "commands": [
+        16,
+        17,
+        21,
+        22,
+        17,
+        25
+      ],
+      "continued": 9,
+      "series": 3
+    },
+    "ETAG": {
+      "commands": [
+        7,
+        35,
+        40,
+        46,
+        66,
+        80
+      ],
+      "continued": 223,
+      "series": 37
+    },
+    "GABA": {
+      "commands": [
+        47,
+        37,
+        67,
+        88,
+        106,
+        102
+      ],
+      "continued": 408,
+      "series": 32
+    },
+    "GRAV": {
+      "commands": [
+        11,
+        32,
+        6,
+        8,
+        13,
+        10
+      ],
+      "continued": 15,
+      "series": 2
+    },
+    "HANO": {
+      "commands": [
+        6
+      ],
+      "continued": 3,
+      "series": 3
+    },
+    "LF52": {
+      "commands": [
+        8,
+        40,
+        46,
+        54,
+        99,
+        91,
+        148,
+        68,
+        112,
+        47
+      ],
+      "continued": 177,
+      "series": 36
+    },
+    "LKEY": {
+      "commands": [
+        8,
+        8,
+        20,
+        29,
+        24,
+        30
+      ],
+      "continued": 78,
+      "series": 12
+    },
+    "LS20": {
+      "commands": [
+        15,
+        45,
+        41,
+        43,
+        48,
+        94,
+        107
+      ],
+      "continued": 127,
+      "series": 31
+    },
+    "PORT": {
+      "commands": [
+        16,
+        18,
+        26,
+        19,
+        19,
+        18
+      ],
+      "continued": 65,
+      "series": 19
+    },
+    "SIGN": {
+      "commands": [
+        15,
+        44,
+        56,
+        22,
+        53,
+        81
+      ],
+      "continued": 117,
+      "series": 39
+    },
+    "SK48": {
+      "commands": [
+        19,
+        39,
+        33,
+        33,
+        33,
+        69,
+        80,
+        42
+      ],
+      "continued": 297,
+      "series": 27
+    },
+    "SNAR": {
+      "commands": [
+        16,
+        24,
+        23,
+        36,
+        35,
+        29
+      ],
+      "continued": 42,
+      "series": 16
+    },
+    "SS01": {
+      "commands": [
+        36,
+        32,
+        42,
+        79,
+        61,
+        116,
+        37,
+        41
+      ],
+      "continued": 243,
+      "series": 48
+    },
+    "SS02": {
+      "commands": [
+        40,
+        27,
+        39,
+        80,
+        126,
+        96,
+        54,
+        84
+      ],
+      "continued": 439,
+      "series": 90
+    },
+    "SS03": {
+      "commands": [
+        47,
+        27,
+        63,
+        40,
+        38,
+        56,
+        60,
+        160
+      ],
+      "continued": 424,
+      "series": 44
+    },
+    "SS04": {
+      "commands": [
+        51,
+        54,
+        14,
+        47,
+        79,
+        35,
+        82,
+        81
+      ],
+      "continued": 374,
+      "series": 32
+    },
+    "SS05": {
+      "commands": [
+        36,
+        65,
+        51,
+        87,
+        31,
+        26,
+        59,
+        38
+      ],
+      "continued": 351,
+      "series": 33
+    },
+    "SS06": {
+      "commands": [
+        36,
+        41,
+        89,
+        37,
+        45,
+        33,
+        63,
+        61
+      ],
+      "continued": 287,
+      "series": 55
+    },
+    "SS07": {
+      "commands": [
+        54,
+        59,
+        28,
+        73,
+        69,
+        45,
+        87,
+        134
+      ],
+      "continued": 437,
+      "series": 71
+    },
+    "SS10": {
+      "commands": [
+        73,
+        114,
+        62,
+        40,
+        18
+      ],
+      "continued": 192,
+      "series": 42
+    },
+    "VOIS": {
+      "commands": [
+        14,
+        18,
+        34,
+        23,
+        36,
+        71
+      ],
+      "continued": 130,
+      "series": 37
+    },
+    "WA30": {
+      "commands": [
+        26,
+        59,
+        76,
+        48,
+        113,
+        48,
+        42,
+        135,
+        66
+      ],
+      "continued": 252,
+      "series": 55
+    },
+    "WEAV": {
+      "commands": [
+        27,
+        28,
+        24,
+        40,
+        40,
+        40
+      ],
+      "continued": 10,
+      "series": 6
+    }
+  },
+  "additional": {
+    "SS08": {
+      "actions": 463,
+      "levels": 8
+    },
+    "SS09": {
+      "actions": 739,
+      "levels": 8
+    }
+  }
+}

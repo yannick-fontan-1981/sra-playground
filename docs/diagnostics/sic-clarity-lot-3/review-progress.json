@@ -1,0 +1,394 @@
+{
+  "from07": {
+    "baseline": {
+      "actions": 577,
+      "proposed": {
+        "Why": 194,
+        "Check": 283,
+        "Observed": 2
+      },
+      "count": 479,
+      "orange": 1252
+    },
+    "sameActions": {
+      "actions": 577,
+      "proposed": {
+        "Why": 235,
+        "Check": 432,
+        "Observed": 243
+      },
+      "count": 910,
+      "orange": 821
+    },
+    "expanded": {
+      "actions": 1570,
+      "proposed": {
+        "Why": 323,
+        "Check": 1141,
+        "Observed": 399
+      },
+      "count": 1863,
+      "orange": 2847
+    }
+  },
+  "games": [
+    {
+      "game": "POLA",
+      "current": "14",
+      "previous": "b6a4e4",
+      "oldActions": 40,
+      "additionalActions": 0,
+      "newProposals": {
+        "Why": 2,
+        "Check": 30,
+        "Observed": 31
+      },
+      "withdrawn": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 2,
+        "Check": 30,
+        "Observed": 31
+      },
+      "proposedInAdditionalActions": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      }
+    },
+    {
+      "game": "SMLP",
+      "current": "14",
+      "previous": "7bd42b",
+      "oldActions": 59,
+      "additionalActions": 0,
+      "newProposals": {
+        "Why": 10,
+        "Check": 3,
+        "Observed": 59
+      },
+      "withdrawn": {
+        "Why": 16,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 28,
+        "Check": 3,
+        "Observed": 59
+      },
+      "proposedInAdditionalActions": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      }
+    },
+    {
+      "game": "SS01",
+      "current": "16",
+      "previous": "804e4e",
+      "oldActions": 44,
+      "additionalActions": 400,
+      "newProposals": {
+        "Why": 11,
+        "Check": 30,
+        "Observed": 7
+      },
+      "withdrawn": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 11,
+        "Check": 30,
+        "Observed": 8
+      },
+      "proposedInAdditionalActions": {
+        "Why": 5,
+        "Check": 250,
+        "Observed": 2
+      }
+    },
+    {
+      "game": "SS05",
+      "current": "16",
+      "previous": "8618ee",
+      "oldActions": 55,
+      "additionalActions": 338,
+      "newProposals": {
+        "Why": 0,
+        "Check": 4,
+        "Observed": 12
+      },
+      "withdrawn": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 0,
+        "Check": 4,
+        "Observed": 12
+      },
+      "proposedInAdditionalActions": {
+        "Why": 3,
+        "Check": 236,
+        "Observed": 0
+      }
+    },
+    {
+      "game": "STCK",
+      "current": "11",
+      "previous": "7aa72b",
+      "oldActions": 52,
+      "additionalActions": 0,
+      "newProposals": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 21
+      },
+      "withdrawn": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 21
+      },
+      "proposedInAdditionalActions": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      }
+    },
+    {
+      "game": "SU15",
+      "current": "15",
+      "previous": "8618ee",
+      "oldActions": 35,
+      "additionalActions": 87,
+      "newProposals": {
+        "Why": 2,
+        "Check": 20,
+        "Observed": 26
+      },
+      "withdrawn": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 3,
+        "Check": 20,
+        "Observed": 26
+      },
+      "proposedInAdditionalActions": {
+        "Why": 0,
+        "Check": 64,
+        "Observed": 4
+      }
+    },
+    {
+      "game": "SYME",
+      "current": "13",
+      "previous": "e88dfd",
+      "oldActions": 20,
+      "additionalActions": 58,
+      "newProposals": {
+        "Why": 20,
+        "Check": 20,
+        "Observed": 20
+      },
+      "withdrawn": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 20,
+        "Check": 20,
+        "Observed": 20
+      },
+      "proposedInAdditionalActions": {
+        "Why": 58,
+        "Check": 58,
+        "Observed": 58
+      }
+    },
+    {
+      "game": "TN36",
+      "current": "16",
+      "previous": "e88dfd",
+      "oldActions": 48,
+      "additionalActions": 90,
+      "newProposals": {
+        "Why": 10,
+        "Check": 42,
+        "Observed": 36
+      },
+      "withdrawn": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 10,
+        "Check": 42,
+        "Observed": 36
+      },
+      "proposedInAdditionalActions": {
+        "Why": 11,
+        "Check": 85,
+        "Observed": 72
+      }
+    },
+    {
+      "game": "WEAV",
+      "current": "08",
+      "previous": "e88dfd",
+      "oldActions": 30,
+      "additionalActions": 20,
+      "newProposals": {
+        "Why": 2,
+        "Check": 0,
+        "Observed": 29
+      },
+      "withdrawn": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 2,
+        "Check": 0,
+        "Observed": 29
+      },
+      "proposedInAdditionalActions": {
+        "Why": 11,
+        "Check": 16,
+        "Observed": 20
+      }
+    }
+  ],
+  "from15": {
+    "baseline": {
+      "actions": 748,
+      "proposed": {
+        "Why": 305,
+        "Check": 524,
+        "Observed": 325
+      },
+      "count": 1154,
+      "orange": 1090
+    },
+    "sameActions": {
+      "actions": 748,
+      "proposed": {
+        "Why": 305,
+        "Check": 571,
+        "Observed": 325
+      },
+      "count": 1201,
+      "orange": 1043
+    },
+    "expanded": {
+      "actions": 1570,
+      "proposed": {
+        "Why": 323,
+        "Check": 1141,
+        "Observed": 399
+      },
+      "count": 1863,
+      "orange": 2847
+    }
+  },
+  "series16": [
+    {
+      "game": "SS05",
+      "current": "16",
+      "previous": "12",
+      "oldActions": 55,
+      "additionalActions": 338,
+      "newProposals": {
+        "Why": 0,
+        "Check": 4,
+        "Observed": 0
+      },
+      "withdrawn": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 0,
+        "Check": 4,
+        "Observed": 0
+      },
+      "proposedInAdditionalActions": {
+        "Why": 3,
+        "Check": 236,
+        "Observed": 0
+      }
+    },
+    {
+      "game": "SS01",
+      "current": "16",
+      "previous": "14",
+      "oldActions": 50,
+      "additionalActions": 394,
+      "newProposals": {
+        "Why": 0,
+        "Check": 19,
+        "Observed": 0
+      },
+      "withdrawn": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 0,
+        "Check": 19,
+        "Observed": 0
+      },
+      "proposedInAdditionalActions": {
+        "Why": 4,
+        "Check": 249,
+        "Observed": 2
+      }
+    },
+    {
+      "game": "TN36",
+      "current": "16",
+      "previous": "13",
+      "oldActions": 48,
+      "additionalActions": 90,
+      "newProposals": {
+        "Why": 0,
+        "Check": 24,
+        "Observed": 0
+      },
+      "withdrawn": {
+        "Why": 0,
+        "Check": 0,
+        "Observed": 0
+      },
+      "proposedWithChangedText": {
+        "Why": 0,
+        "Check": 24,
+        "Observed": 0
+      },
+      "proposedInAdditionalActions": {
+        "Why": 11,
+        "Check": 85,
+        "Observed": 72
+      }
+    }
+  ]
+}

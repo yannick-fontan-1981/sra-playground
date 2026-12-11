@@ -133,7 +133,7 @@ jobs:
           mkdir -p "$dir"
           npm ci > "$dir/install.log" 2>&1
           npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > "$dir/playwright.log" 2>&1
-          "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install --with-deps chromium >> "$dir/playwright.log" 2>&1
+          "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install chromium >> "$dir/playwright.log" 2>&1
           npm run build > "$dir/build.log" 2>&1 || { tail -32 "$dir/build.log" | cut -c1-260; exit 1; }
           sha256sum dist/index.html dist/assets/*js > "$dir/bundle.sha256"
           node scripts/verify-sic-lot1-ordinary.mjs browser "$dir" "$GAMES"

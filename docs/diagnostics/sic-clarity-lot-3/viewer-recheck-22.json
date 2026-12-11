@@ -1,0 +1,9 @@
+{
+  "series":22,
+  "source":"78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95",
+  "nativeRun":48717283885,
+  "nativeArtifact":16489425501,
+  "sha256":"4990f9c068d2bdc3cb10aaf877faf6182341d9424f483b2fbb82be07b61c9607",
+  "revision":1,
+  "purpose":"Retain every native replay and check the same production renderer after correcting an obsolete image-count assertion."
+}

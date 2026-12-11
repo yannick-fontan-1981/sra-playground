@@ -1,0 +1,1777 @@
+{
+  "game": "STCK",
+  "series": "11",
+  "source": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7",
+  "run": "48605302427",
+  "artifact": "16434745426",
+  "manifestSha256": "0d6eed41cf5f2f65c3e899a28fd05e9cba3f5311df5236792a492933d7473b28",
+  "whiteAdmissionsAdded": 0,
+  "scope": "Comparaison des champs des seules actions listées. Le paquet de chaque geste fournit le résumé, les faits du choix, le reçu et les images. Les deux versions anglaises sont dans la chronologie au même indice, à partir de 1.",
+  "proofPaths": {
+    "Why": [
+      "summary.choice.facts",
+      "summary.choice.evidence",
+      "before"
+    ],
+    "Check": [
+      "summary.choice.expected",
+      "summary.choice.facts",
+      "before"
+    ],
+    "Observed": [
+      "receipt.nativeCheck",
+      "before.frame",
+      "after.frame",
+      "after.frames",
+      "after.levelsCompleted"
+    ]
+  },
+  "rating": {
+    "overall": 3.5,
+    "dimensions": {
+      "clarity": 3.5,
+      "fidelity": 4,
+      "continuity": 3,
+      "evidence": 3.5,
+      "decisiveCoverage": 3.3
+    },
+    "coverage": {
+      "complete": 20,
+      "total": 30,
+      "scope": "Tous les moments repérés automatiquement sur le rejeu natif. Les quatre premiers axes portent sur les actions relues. Voir decisive-coverage.json."
+    }
+  },
+  "findings": [
+    "Sur les 52 actions des six niveaux et les 620 images de retour, les Why et Check sont inchangés depuis la revue 7aa72b. Seize insertions et cinq exécutions donnent désormais un résultat physique plus précis.",
+    "Aux A7 et A8 les deux rouges complètent le programme sans bouger la pile. La réduction est le but des deux lancements. A9 approche la voisine et lui laisse ses deux couches. A10 enlève la dernière à l’image 18. Le Why de A9 gagnerait à expliciter la fonction d’approche du premier lancement.",
+    "A50 distingue la prévision sur 20 couches et le compte de 17 au lancement. Trois couches en (35,19) sont lisibles à l’image 3 lorsque la pile contrôlée s’éloigne. Le retour au point d’édition à l’image 28 précède le total final de 16 à l’image 91. A51 laisse deux couches, A52 aucune.",
+    "Les retours de A3, A13, A28, A33 et A39 perdent encore le phénomène physique ou sa limite. Reprendre les retraits de A19–21 et les neuf éditions de A41–49 en distinguant le déplacement prévu, l’insertion visible et le rôle de chaque instruction dans le programme."
+  ],
+  "counts": {
+    "actions": 52,
+    "proposed": {
+      "Why": 17,
+      "Check": 29,
+      "Observed": 21
+    },
+    "orange": 89
+  },
+  "actions": {
+    "1": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 81759,
+        "summarySha256": "42353b4b348c8e57115878d8de8792db04a0fefe15dd83db45826c1531812ee7",
+        "beforeSha256": "ebd18186fed2c49ff7951adeba6a4574c4b463b20b350a64908749da1f6d9a4a",
+        "afterSha256": "7148f6a5ab99da1fe9af6b1fd92ac198e8e6540cf9bc537b997d9f20fb8871e5",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+      "criterion": "collection.remove_marked_member",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les marques sont localisées sur le cyan en (5,51) et le rouge en (47,57). Malgré la répétition du second repère, le lecteur peut distinguer le retrait à tester en premier de l’ajout encore hypothétique.",
+          "candidateSha256": "241d68119fce7ce265114c0f542a31424bff4a396c1528d05edcb49fd97e1d8d",
+          "legacySha256": "ec17b2e7eba0ef737321b119aaef1acc26ba26bc92eae2698ef5e816117fcab6"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle nomme les trois couleurs à retrouver après retrait, bleu, jaune et vert. La comparaison porte sur leur présence, sans imposer un ordre encore inconnu.",
+          "candidateSha256": "ef4e99c836f17b3f22ca829a01436fe52da37b7bd4da7e72dfc69b415d9cf0a3",
+          "legacySha256": "862ff282179ded21201ed6f5abb5dd8673e1d9bdaae1b189d89046eb29674b68"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 211 pixels ne disent pas que le cyan disparaît et qu’il reste trois couches aux couleurs prévues.",
+          "candidateSha256": "4bbf72bedbfd9d51f68219d85585588b9ef81154b2cf97378cf3a2cfeccd0cfd",
+          "legacySha256": "a66387e6732ef2733b2860e2a0221fbad453cc693aa6be7106896ae78646da70"
+        }
+      }
+    },
+    "2": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 81759,
+        "bytes": 87233,
+        "summarySha256": "e4199c8096d099e5c6fe84d11ee6951fa14d58881e83eeba6b6dda91df791666",
+        "beforeSha256": "7148f6a5ab99da1fe9af6b1fd92ac198e8e6540cf9bc537b997d9f20fb8871e5",
+        "afterSha256": "334ad5956178cb5f3e1656e61a10c418968aeebda0862548fee5aaa91694b6eb",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c13c243008345c25",
+      "criterion": "collection.insert_marked_contribution",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le retrait du cyan laisse trois couches sans marque. La seule commande marquée en (47,57) permet maintenant d’isoler l’hypothèse d’un ajout rouge.",
+          "candidateSha256": "b1166598c1c8d96b3c23fad5e546d4e256d9083de811d0b8ae0b7271852ca6e0",
+          "legacySha256": "3442ff013924f429c05f1faca08da1817ca2b83493f331d6e46d3c72fa42353d"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle ajoute le rouge aux trois couleurs déjà mesurées. Il donne les quatre couleurs à vérifier, sans promettre leur ordre dans la colonne.",
+          "candidateSha256": "9c41ae0334892e38f626ac9653caa782512f8fe2c41aad49850ef2cce4ef2e26",
+          "legacySha256": "c5beac6110f1e4ecc9d6d01bf54d3390518c04f136ee5d8d6137b1b91ebc852a"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 86 pixels ne montrent pas au lecteur que le rouge rejoint les trois couleurs conservées, ce qui prépare le test suivant.",
+          "candidateSha256": "b56577a8f58f8f5d03d3bdf013311be827506e0532414171263da310f2987b3b",
+          "legacySha256": "b7187af554c89949d183b96115b571289e19a683bbb75f53cfa931b1b56e21b6"
+        }
+      }
+    },
+    "3": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 168992,
+        "bytes": 260100,
+        "summarySha256": "166c4da2cb96b41bac7df741ff740eff7816cf2c233377eae3b31df70af3e9b1",
+        "beforeSha256": "334ad5956178cb5f3e1656e61a10c418968aeebda0862548fee5aaa91694b6eb",
+        "afterSha256": "e92f25baaee380ae4ef0433caaa1e34a3089121842c0ab6ae4a19e2074fe6fc2",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fd8a9f7309f0e2fd",
+      "criterion": "collection.run_edited_collection",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "A2 est explicitement reliée à la disparition des marques. Le nom Space permet de retrouver la commande d’exécution et la formulation maintient le statut de test.",
+          "candidateSha256": "7e354bdc4625537824484dc360b049c062f0065857b499a271d14ac9992b4c8f",
+          "legacySha256": "0e6486f0f527996078d17cc490b1c96bbcbf42305dab1c8928b4587e5a795741"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Un mouvement quelconque et la progression ne suffisent pas à vérifier l’action successive des couches. L’hérité garde la notion de succession.",
+          "candidateSha256": "40f3130edf06f1887805459d9c700aeaad88e9ae90f0d9373c4475c3664d0d3b",
+          "legacySha256": "171ba0c74e398c1293737b94cc69c15c9dd38761c29bb1a9bacfe040a71ba0ad"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "À l’image 9 la pile contrôlée est en (37,26). À l’image 14 elle y est encore et la voisine d’une couche a disparu. Le score seul perd ce résultat et la réserve sur les piles plus hautes.",
+          "candidateSha256": "fb26638db30cb79c5da199b1b8e3b10379fa465f1b6d4369c39ad77dd0397c82",
+          "legacySha256": "2591acbb6559bd7d69f98904710c16783829b9400f8c3c9926d1e7b21399fd94"
+        }
+      }
+    },
+    "4": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 429092,
+        "bytes": 267444,
+        "summarySha256": "5ff6adcaaa9cf7d6fbdb200925e0fd9cda273c3f92390fb6f4bba273d09448f7",
+        "beforeSha256": "e92f25baaee380ae4ef0433caaa1e34a3089121842c0ab6ae4a19e2074fe6fc2",
+        "afterSha256": "3959e3acab93a8a6737463ad0a3541c5dff75b950df720c366403ef2440d3e88",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:fed2f15409370124",
+      "criterion": "program.identify_bearer",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La séquence vide de L2 ne permet pas de reconnaître la pile contrôlée. Le composé situe le bouton en (17,57) et donne au motif déjà mesuré le rôle de repère.",
+          "candidateSha256": "08f8d54f2ec2afc03563c13d1fcaba949f030a44ab875f10a54a9283e0148d8d",
+          "legacySha256": "907443d98b92409cbb4aa1b4f80f31af647e8425c6e21779c357b840fbced67f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle reformule seulement le passage de zéro à une couche. Indiquer le bleu attendu aiderait à retrouver la marque de la pile.",
+          "candidateSha256": "1889d4de2f26b6d20643e57054073093b58adb0c41e132cf9d93a5706dc0efac",
+          "legacySha256": "cfdc7b6a729aa1d85255a540245a69e1fa0df7bad0329d4c0b74beb36f81eac8"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 64 pixels ne confirment pas au lecteur la présence de la première couche dans la colonne jusque-là vide.",
+          "candidateSha256": "1429b2cf974c93a3068646234fa9eb4707918a6548d9fbd15bd6efe059180e86",
+          "legacySha256": "2702de1242b88cbb5f84853e5425f4b0d9407a64b559fac75422e3fecba4e54c"
+        }
+      }
+    },
+    "5": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 696536,
+        "bytes": 124071,
+        "summarySha256": "82e433383004ad4ffe86a3c1faa3a35ea9e9ca150019786bb2161f43a3dcf73c",
+        "beforeSha256": "3959e3acab93a8a6737463ad0a3541c5dff75b950df720c366403ef2440d3e88",
+        "afterSha256": "8af2e80a58419384588ae51daa98206262d61ccd015fa4afcca4313905d68d60",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:8c0018c2dba659bf",
+      "criterion": "program.prepare_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La nouvelle insertion en (17,57) prépare le déplacement vers le haut et la droite. Le texte distingue la mesure du trajet prévu et précise que les cinq autres départs testés ne donnent pas de réduction complète en plus du coût de quatre éditions et deux exécutions.",
+          "candidateSha256": "c16ecfd8c0aac37354722581e24488f606d4bfe71092e4408321b67ad15af2a0",
+          "legacySha256": "260fced9ede05abccbdbf8644a9b058d70e2025d6c72bde882f60c6609c476c8"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 2 couches dans la colonne et vérifier que la pile reste en (33,24) pendant cette édition.",
+          "candidateSha256": "8b76b42912bf70e3c80139400b88dfceff37e73c90222d6ed6f7fae3f81046e0",
+          "legacySha256": "9195decd27fce5ad5299deaeaa4403cb2a014671f7252cd77c8e4a473011c368"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le nouvel élément bleu est visible en (5,45) au-dessus du premier. Deux instructions sont prêtes et la pile reste en (33,24).",
+          "candidateSha256": "e46852ba76dab5bf781edf02f898c1209470c5b977259a4c3734da03b1e0866b",
+          "legacySha256": "b5d191dd83d39ba76a352084b737eaf6ed13876e41762b24e361c742bd0b2175"
+        }
+      }
+    },
+    "6": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 820607,
+        "bytes": 134592,
+        "summarySha256": "ade126db3c1f9045264fa22a21e689376386beee7e0c5201e355144553c97c9e",
+        "beforeSha256": "8af2e80a58419384588ae51daa98206262d61ccd015fa4afcca4313905d68d60",
+        "afterSha256": "d31eba9805b1628fe7c03ae4d9462e4ac24f55859590ee2e87319f8dd956c1ba",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:c99f9625844f399c",
+      "criterion": "program.prepare_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le bouton change pour (27,57) et le déplacement prévu descend maintenant vers la droite. Le coût passe à trois éditions et deux exécutions. Le bilan des cinq autres options précise la limite de la recherche.",
+          "candidateSha256": "abca8fbe08b35e1d25b860606f84f5cc405f2b45e8e48e014d9997e624ee3704",
+          "legacySha256": "7de5066bb1f289f74a70c904f5a19fb2c46ee1cf7ab4925411156d52aab41536"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 3 couches dans la colonne et vérifier que la pile reste en (33,24) pendant cette édition.",
+          "candidateSha256": "c9f84da80e396b6b04242a0bb263a53a073c587e47bec73e8fe6d73fa1c98ad9",
+          "legacySha256": "105d1c0eb31cfb1f7f2cb3f225c21162655b0004f1a3e1cda6a5efa644925fa1"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le vert en (5,39) porte la colonne à trois couches. L’absence de déplacement en (33,24) distingue le clic de la future exécution.",
+          "candidateSha256": "1b6859f6c4ee335e869dd6fd1d7b987ffce69e4fdbd852d49cab0c7a1bb6ff5a",
+          "legacySha256": "59245f1fd087f6bf3288bdf03d21ef8b91eb53a9c25f4a933fc12b21580a75ff"
+        }
+      }
+    },
+    "7": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 955199,
+        "bytes": 147335,
+        "summarySha256": "5a3f09c8750a3617d7a8387b360a80e1668f174a03df695a17e26b23bcc84db7",
+        "beforeSha256": "d31eba9805b1628fe7c03ae4d9462e4ac24f55859590ee2e87319f8dd956c1ba",
+        "afterSha256": "6ab7f9ac240666596b51f774d9d009d60ea23ea05255852f378da270dbf0bfa2",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:427573260180e0a2",
+      "criterion": "program.prepare_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le bouton en (47,57) ajoute l’instruction de contact à la séquence. La mention du prochain lancement évite de faire attendre une réduction immédiate. Deux éditions et deux exécutions sont prévues. Aucun des cinq autres départs testés ne donne de réduction complète.",
+          "candidateSha256": "17198b9bbde3b7395fef0efedd2164711c805df16f3dc8bc11fa3579ae797beb",
+          "legacySha256": "8e68ca64716bd496700b10a79329dc921afa6d0a0cdc81c6323e3e551668b7de"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 4 couches dans la colonne et vérifier que la pile reste en (33,24) pendant cette édition.",
+          "candidateSha256": "3a850778e66b0398f2dfafbbbf0db509f554b5cdefea56f73d2458acf8f0b16a",
+          "legacySha256": "efe23e5d75e358144d8738554564ace8d00311f97288925395da887d03707828"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le clic sur le bouton rouge en (47,57) ajoute le premier rouge en (5,33). La séquence passe de trois à quatre instructions et la pile garde son pied en (33,24). Il reste à insérer le second rouge.",
+          "candidateSha256": "c2e62b377fd460fda65cbb3a09241772600d773b492982833da5b099eab5852b",
+          "legacySha256": "7db23d4b68f3bb01a2b55b3757e67c8cdd06aab0eaf347c4a8fd8b1439ca442c"
+        }
+      }
+    },
+    "8": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 1102534,
+        "bytes": 156991,
+        "summarySha256": "aa74aaf3e644bf2619d8cc858a174afb0c3b1ecc5c77002cbd64d4fd027c57b7",
+        "beforeSha256": "6ab7f9ac240666596b51f774d9d009d60ea23ea05255852f378da270dbf0bfa2",
+        "afterSha256": "1b1e072b6436447af95630468ae39f99d0ae31324dc2d3a3fc716b08f5ae1351",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:cd03e840ad6fd031",
+      "criterion": "program.prepare_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La colonne contient quatre instructions après A7. Il reste une insertion en (47,57) pour préparer les deux exécutions. La formulation conserve le moment du contact et précise les cinq autres départs sans solution complète dans cette recherche.",
+          "candidateSha256": "a2c04c521ace2ea7336957dfaedb075f784b7338975027fe85e962209149b39c",
+          "legacySha256": "ef185eb5b1c9ac291a420ef962f9284ae0f8c8fc6f09048d17b178b888a6daab"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 5 couches dans la colonne et vérifier que la pile reste en (33,24) pendant cette édition.",
+          "candidateSha256": "1a4e82c2598e863b1706f5fb7e1d3198e46254d38c3180335cb3303528473750",
+          "legacySha256": "a9d4e42d8c38374cb5bd1caa3d4e50f4dcb3dda6a41046244e37810243512da1"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La nouvelle couche rouge est distincte de celle de A7. Elle apparaît en (5,27), au-dessus de celle en (5,33). La cinquième instruction complète la séquence sans encore déplacer la pile.",
+          "candidateSha256": "feb02ec19067bd7953e2f63e0d0f8c7e5b12a341f2257de4617e9b13da4c7b73",
+          "legacySha256": "499ca6cd9ba9f0e8e28ab6738c3f232d7564363386c349d8ddaad76ed21a31c0"
+        }
+      }
+    },
+    "9": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 1259525,
+        "bytes": 370631,
+        "summarySha256": "f746b7e710bf8bf33960384648f09166afea41fb3bb222930ded4f7e75da8ea2",
+        "beforeSha256": "1b1e072b6436447af95630468ae39f99d0ae31324dc2d3a3fc716b08f5ae1351",
+        "afterSha256": "57d513ce1bf8f7481445ea3cf5592ad9b64855e1e83caac79d31d78489609534",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:5c38822d7bdf8dc0",
+      "criterion": "program.run_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La cinquième instruction est visible après A8. Les deux lancements prévus n’exigent plus de clic. Le composé nomme Space et situe la voisine visée en (49,28) en conservant le critère de coût.",
+          "candidateSha256": "d4cac03242ef350f40eb580958917a6bc591eff96bc4bc4d879b3a95f08ee820",
+          "legacySha256": "eb185190076b117757ea8a626b9ca2e9d0c9eb5d1e87e42987b3a11e3a8a9178"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La projection distingue le pied du porteur en (45,22) et les deux couches attendues en (49,28). L’hérité ne situait aucun des deux points.",
+          "candidateSha256": "e2a49f78f916de67d58d3cc06531e139b21c3b9a722c6f24aea1440f608e9432",
+          "legacySha256": "4a86dd22123c4b15a318746d041400e064644abd5d2512e688b104e3abcf5819"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "À l’image 26 la pile contrôlée est en (45,22) et les deux couches en (49,28) sont encore présentes. L’image 27 confirme cet arrêt. Ce constat explique la seconde exécution sans modification.",
+          "candidateSha256": "5bfd609e0dc7878063c6d37ce609ac9cb9e87e8de57e0fb329987b1b2b5d9965",
+          "legacySha256": "a4a636750c83058e00118239e7aecd942e31639df467cd3b3395bafe4d35c193"
+        }
+      }
+    },
+    "10": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 1630156,
+        "bytes": 580800,
+        "summarySha256": "ffa7cb7fb2989963c013d3a3ca0ef65803e510891545eae03b1aff65f26a77e3",
+        "beforeSha256": "57d513ce1bf8f7481445ea3cf5592ad9b64855e1e83caac79d31d78489609534",
+        "afterSha256": "bec6d68845fe67c228e6513bc0c0aba6703472312973c843a475c7a9251a9e01",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:aac5e17b9b1c4e5b",
+      "criterion": "program.run_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Après le retour de A9, deux couches sont encore visibles en (49,28). Les cinq instructions n’ont pas changé. Il suffit désormais d’un seul lancement sans nouvelle édition. Le texte lie la cible, Space et le nombre de commandes.",
+          "candidateSha256": "5e782fdfb45b0c45419be3fc2c7f808be1a9fe09f1f8d654d155538fa1a6390b",
+          "legacySha256": "851b36f95c561bb539952fb84c2ad317b1f1f50319aa8d4263adb24daf2034e6"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle donne les deux emplacements à comparer avant le nouveau plateau. Le pied doit arriver en (49,24) et il ne doit rester aucune couche en (49,28).",
+          "candidateSha256": "96d139c2329cde39fcd3404ef4c72917ef1e67dc5d7cddeccb354fd69814f0d9",
+          "legacySha256": "79024292acf5aa9b67e17cd159c8c5a46e02139701ddf8a798d63a236d6f67dc"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La voisine en (49,28) n’a plus qu’une couche à l’image 14, puis disparaît à l’image 18. La pile contrôlée est alors en (49,24). La progression officielle est distinguée de ces observations.",
+          "candidateSha256": "ebdb28eb1cbc99ad92a1c2ef1b13e28e6c2110b02c4f20ba4cd01e9bdf22c7ff",
+          "legacySha256": "766b3e76152b61504f8cbf241b712ae7480a8fab3efa390b646771376124681a"
+        }
+      }
+    },
+    "11": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 2210956,
+        "bytes": 365806,
+        "summarySha256": "93136032c9eea9cc66974c63dd70919fd5fbae7f148ba103a28d9d3177683a4e",
+        "beforeSha256": "bec6d68845fe67c228e6513bc0c0aba6703472312973c843a475c7a9251a9e01",
+        "afterSha256": "0e50d32851fa608f16c8dfda76d1e80ad0f06545a38f38ce984f508d93e76254",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:e880aa3b42a8e8c1",
+      "criterion": "program.identify_bearer",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Sur le nouveau plateau vide d’instructions, le bouton en (17,57) donne un repère connu pour retrouver la pile à commander. La localisation manque dans l’hérité.",
+          "candidateSha256": "08f8d54f2ec2afc03563c13d1fcaba949f030a44ab875f10a54a9283e0148d8d",
+          "legacySha256": "907443d98b92409cbb4aa1b4f80f31af647e8425c6e21779c357b840fbced67f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle reformule seulement le passage de zéro à une couche. Indiquer le bleu attendu aiderait à retrouver la marque de la pile.",
+          "candidateSha256": "1889d4de2f26b6d20643e57054073093b58adb0c41e132cf9d93a5706dc0efac",
+          "legacySha256": "cfdc7b6a729aa1d85255a540245a69e1fa0df7bad0329d4c0b74beb36f81eac8"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 64 pixels ne confirment pas au lecteur la présence de la première couche dans la colonne jusque-là vide.",
+          "candidateSha256": "1429b2cf974c93a3068646234fa9eb4707918a6548d9fbd15bd6efe059180e86",
+          "legacySha256": "2702de1242b88cbb5f84853e5425f4b0d9407a64b559fac75422e3fecba4e54c"
+        }
+      }
+    },
+    "12": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 2576762,
+        "bytes": 183215,
+        "summarySha256": "e70f6f169beaebc4a6d97c871bc4a9f09a1587329e1273ab9895f1ba5af83d2c",
+        "beforeSha256": "0e50d32851fa608f16c8dfda76d1e80ad0f06545a38f38ce984f508d93e76254",
+        "afterSha256": "c7c8062e97f35d3a1acfebfdb3a501d4deb5c41368b477f3fa58b5bc6afc3b23",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:589201c44be8a581",
+      "criterion": "program.prepare_return_probe",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Ajouter le mouvement inverse prépare une expérience. Le candidat énonce déjà l’annulation comme pour A13, sans distinguer l’insertion de l’exécution. « Preserve the access of the edits » est peu intelligible.",
+          "candidateSha256": "170f09bbb0164cf31ceeba5da8844474920a060fda3a5a35cfa9001d2b03e6a0",
+          "legacySha256": "e800ef76a8762ca3df56b91bdfe6bdd9675ff8358824522ee2e4f6a499aefc60"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 2 couches dans la colonne et vérifier que la pile reste en (39,38) pendant cette édition.",
+          "candidateSha256": "be65739c9c6bbc32e74e5b9cf84ca22d56ef2818e51c13d5142a46da9cfb99db",
+          "legacySha256": "ff71cf7b7a632ce79832f864189d12b5e5fa669f180752a3d5ac99be17989b69"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "L’instruction jaune en (5,45) complète la paire de mouvements opposés. La colonne passe à deux couches sans déplacer la pile en (39,38). Le retour au point de départ reste à tester par Space.",
+          "candidateSha256": "9ef518d91e1b60bd960ebc9f109132268b95f0ee603c8c209459187cc40becd8",
+          "legacySha256": "a413c94d8324db0dae5943b12a109ac4b430989909e6acc05f80f791ab59015b"
+        }
+      }
+    },
+    "13": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 2759977,
+        "bytes": 397808,
+        "summarySha256": "8d1ed744e14c4a54f865e631dd880e1fe2780fc39d6921f4f7f5b87744bd2080",
+        "beforeSha256": "c7c8062e97f35d3a1acfebfdb3a501d4deb5c41368b477f3fa58b5bc6afc3b23",
+        "afterSha256": "11ac03e797ff16a2c84ee0b6982460a357ca7f51b50bc39f86175472a4ae193b",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:13:frame:aa62536000b6ce88",
+      "criterion": "program.run_return_probe",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Les deux mouvements sont maintenant prêts. L’hérité relie le retour au point d’édition à l’observation des autres piles. Le candidat répète A12 et réduit la lecture à une autre pile.",
+          "candidateSha256": "170f09bbb0164cf31ceeba5da8844474920a060fda3a5a35cfa9001d2b03e6a0",
+          "legacySha256": "35e1ea8664fb66c328cfc456c508116eadcbdaa24a0d515e8f091d09dc57effd"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Vérifier le retour au point d’édition et comparer les positions et les séquences des autres piles.",
+          "candidateSha256": null,
+          "legacySha256": "37557dfc2c6941e64d175e514936561983a0417174dd041354933b9339760850"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La pile passe par (43,36) à l’image 3 et revient en (39,38) à l’image 6. Les réponses suivantes sont visibles aux images 13 et 24. Le nombre de pixels efface ce retour et l’ordre des réactions.",
+          "candidateSha256": "579387968a8121e311dacd4adfe509a31a94c89b284464f5981064b83a58245b",
+          "legacySha256": "b004596aae61f9f95b25061d0896a7ea500cbb6de5125fcfced808804d16cd2c"
+        }
+      }
+    },
+    "14": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 3157785,
+        "bytes": 417361,
+        "summarySha256": "72346607f453140ca46cf2627206689d4eb186140668aac061b0e803700669db",
+        "beforeSha256": "11ac03e797ff16a2c84ee0b6982460a357ca7f51b50bc39f86175472a4ae193b",
+        "afterSha256": "5b334e07d2a4ad0a6394512b9daf096eb1125d49ed4986e2fca8cac59b46bab7",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:14:frame:d39afa7ef3d6789d",
+      "criterion": "program.prepare_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le nombre de modifications restantes ne remplace pas le bouton (7,57) ni la direction vers le haut à gauche. Les mouvements opposés de l’essai ont déjà ramené la pile en (39,38).",
+          "candidateSha256": "75f784a845876a6801366e2b52079d9af0b8e06e3646a1425b5101805af36ff2",
+          "legacySha256": "0711115b9fec95cf912a7984953d69abf53f91da088cee93a3ad84215e4722c9"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 3 couches dans la colonne et vérifier que la pile reste en (39,38) pendant cette édition.",
+          "candidateSha256": "cbd1c8ee39a7c91c60970650ed53f265f6626a847acb8dcd91880739f5494bb8",
+          "legacySha256": "280df82639c923d18042f35cb687eef18a420e9a1462a90c1c54fd1743862995"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le cyan en (5,39) ajoute la troisième couche. La pile garde sa position en (39,38), ce qui permet la seconde insertion.",
+          "candidateSha256": "6ab723c98b10881ee4d0386a9481187c0612bba999230c8975e904204b2205a8",
+          "legacySha256": "5dc1cc54722b25ea8d01e622eb403843b635612a5fccfd9867c330b6b853047f"
+        }
+      }
+    },
+    "15": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 3575146,
+        "bytes": 216866,
+        "summarySha256": "89b7e5af749331e62daac6c4c8a9b1ec46f1035f309fa8fd34ed1fb5e8f3cefc",
+        "beforeSha256": "5b334e07d2a4ad0a6394512b9daf096eb1125d49ed4986e2fca8cac59b46bab7",
+        "afterSha256": "e686cb3b10281158dfa9156789b8c3c05a63d7b906188c505a132a7e8045ba9e",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:d03e9aadfed5a8ff",
+      "criterion": "program.prepare_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "C’est le dernier ajout avant Space. Le composé omet la deuxième commande vers le haut à gauche en (7,57) et n’explique pas pourquoi la répéter.",
+          "candidateSha256": "08d66f2c1823c1b67ebdaa9162beedd368b9bcc78bce9e7f23893218dfeeebe7",
+          "legacySha256": "0711115b9fec95cf912a7984953d69abf53f91da088cee93a3ad84215e4722c9"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 4 couches dans la colonne et vérifier que la pile reste en (39,38) pendant cette édition.",
+          "candidateSha256": "8cf0b5f3550d5ce6938dcadf14a25fd51d3fa74f831009c56ee3d275806e96c6",
+          "legacySha256": "47e8b26bac06d241572ad4a5a7fa2856eba54b97bf7256b805d9389f2db93d67"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le nouveau cyan en (5,33) se distingue de celui en (5,39). La quatrième instruction est visible et la pile reste en (39,38).",
+          "candidateSha256": "ecb35b96b57a9f3d5faac0f9d873d7084e6023f6c1bc7da91dc722eacfa6c6fd",
+          "legacySha256": "c6f235231c3438998e08cd27b25acba7a32efbfd8dd280089b623ec20d0c8f30"
+        }
+      }
+    },
+    "16": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 3792012,
+        "bytes": 483157,
+        "summarySha256": "f04b5730a9b358885a6848b753c2ac40ad19a614632a6e773de1f9df70f2b842",
+        "beforeSha256": "e686cb3b10281158dfa9156789b8c3c05a63d7b906188c505a132a7e8045ba9e",
+        "afterSha256": "4d62e90767073df52a753ab5a28e7e07b926273865ce26812d35ed4a60f103a8",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:09f4a46d7c1c9245",
+      "criterion": "program.run_supported_respondent_forecast",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le texte ne dit pas ce que prédit l’unique configuration, ni comment la réponse des autres piles mesurée en A13 permet de préparer la traversée.",
+          "candidateSha256": "c66e2c8d4af50cb651b53ae155aa17bc64e3312a87f23374ef652b61be22bb06",
+          "legacySha256": "b9eee8d2c6a484ecfb4cde8f848482149ffaabdae620775eb0caca290630a885"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. L’hérité demande de comparer la position d’arrêt et la disposition des voisines. Un repère pour l’arrêt attendu en (31,34) reste souhaitable.",
+          "candidateSha256": null,
+          "legacySha256": "8255f7d2d2d68026dc74757c6457024bbf9280fe5515470bb8fde075c05a3492"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le retour situe la pile contrôlée en (31,34) et les voisines en (31,18) et (55,22), avec deux et trois couches. Les 309 pixels ne donnent aucun de ces repères.",
+          "candidateSha256": "0226eeb70621abcb1fcd5662fe9805502a84961dd3b909c23acbdd67c1bbc1e7",
+          "legacySha256": "07d3e3d5d33f8c35e6c7413012a740865e86920b7390c3f4a448aa38568581c9"
+        }
+      }
+    },
+    "17": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 4275169,
+        "bytes": 754228,
+        "summarySha256": "31c3b697aab49e71504ec50db8092077a2a13cb061450886d48e7adc2225665d",
+        "beforeSha256": "4d62e90767073df52a753ab5a28e7e07b926273865ce26812d35ed4a60f103a8",
+        "afterSha256": "e1aead9654f579f4eb774aea24449c4ebc1bfe0fd3a76be5b6183c1c53c24332",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:17:frame:8298186f30decd99",
+      "criterion": "program.run_supported_respondent_forecast",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La même prévision abstraite que pour A16 ne rappelle pas l’arrivée en (31,34) et ne distingue pas cette deuxième marche du premier départ.",
+          "candidateSha256": "c66e2c8d4af50cb651b53ae155aa17bc64e3312a87f23374ef652b61be22bb06",
+          "legacySha256": "b9eee8d2c6a484ecfb4cde8f848482149ffaabdae620775eb0caca290630a885"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. L’hérité demande de comparer la position d’arrêt et la disposition des voisines. Un repère pour l’arrêt attendu en (23,30) reste souhaitable.",
+          "candidateSha256": null,
+          "legacySha256": "8255f7d2d2d68026dc74757c6457024bbf9280fe5515470bb8fde075c05a3492"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "L’arrêt en (23,30) et les deux voisines en (27,20) et (51,20) expliquent la poursuite. Le composé réduit ces déplacements à 84 pixels.",
+          "candidateSha256": "7ba4a37b04d880db229e635bb1f3f7609278183c2e0f39bd89e0fd0019180f05",
+          "legacySha256": "5c4617d6dfe0daf0906af349b599abe8f55670841c9a610d97e4f56f2394fee9"
+        }
+      }
+    },
+    "18": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 5029397,
+        "bytes": 764986,
+        "summarySha256": "3b1f921095d90039e71cc9f271dfb103a975881453ef48b2d61d0eb5cdd8b5fc",
+        "beforeSha256": "e1aead9654f579f4eb774aea24449c4ebc1bfe0fd3a76be5b6183c1c53c24332",
+        "afterSha256": "b64665416d8cc8854678f7af85b93ce463cb6cd6de48cdd9af540a57d61069cd",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:663d0d3504f3fb88",
+      "criterion": "program.run_supported_respondent_forecast",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’unique prévision ne situe ni le départ en (23,30) ni la poursuite vers la zone d’édition à gauche. Le lecteur ne sait toujours pas pourquoi réexécuter.",
+          "candidateSha256": "c66e2c8d4af50cb651b53ae155aa17bc64e3312a87f23374ef652b61be22bb06",
+          "legacySha256": "b9eee8d2c6a484ecfb4cde8f848482149ffaabdae620775eb0caca290630a885"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. L’hérité demande de comparer la position d’arrêt et la disposition des voisines. Un repère pour l’arrêt attendu en (15,26) reste souhaitable.",
+          "candidateSha256": null,
+          "legacySha256": "8255f7d2d2d68026dc74757c6457024bbf9280fe5515470bb8fde075c05a3492"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La pile atteint (15,26). Les voisines sont en (23,22) et (47,18), avec deux et trois couches. Les 309 pixels ne situent pas la nouvelle édition.",
+          "candidateSha256": "0226eeb70621abcb1fcd5662fe9805502a84961dd3b909c23acbdd67c1bbc1e7",
+          "legacySha256": "ba1b305ce36fd8a989a33f4433cd32293105f5a9aeb919c4703dfb2c8d2763ff"
+        }
+      }
+    },
+    "19": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 5794383,
+        "bytes": 510648,
+        "summarySha256": "a9c66ba56520285c6351cca602aae63f7754c09d11facc93a88d5bef36ee2497",
+        "beforeSha256": "b64665416d8cc8854678f7af85b93ce463cb6cd6de48cdd9af540a57d61069cd",
+        "afterSha256": "4a8012619bfe2507be61ae36b77b52f235a9f5949d2998fea54bb6d92027929d",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:19:frame:6fde499c0534d0fa",
+      "criterion": "program.preserve_shared_suffix",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le nombre de sept modifications donne une durée, mais le composé perd le repère sous la couche supérieure et ne distingue pas les trois retraits des quatre insertions à venir.",
+          "candidateSha256": "b39b8b96a4fe887c0af027ff3f4f20d593ba887421301601f2206059efdce1bf",
+          "legacySha256": "52b64c2a43a8fc1f13734ec6e3f95160774a86544df5038ccfda83160fd3b085"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 3 couches dans la colonne et vérifier que la pile reste en (15,26) pendant cette édition.",
+          "candidateSha256": "ac5e62f86a7fad4406d2e122b779adf95621a3b256c565fb643fdd45ad9239f1",
+          "legacySha256": "397a5ade68626353e1e4a4bcbb85d48fa2f3dd89cf6458d50929ec3f7a9e0356"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 52 pixels changés ne restituent ni le passage de 4 à 3 dans la colonne, ni le maintien en (15,26) avant exécution.",
+          "candidateSha256": "d4d5ce9b5d127970e4ff58a42a7ff18f249a1f362fcdd2fd70af2b6e52246b9a",
+          "legacySha256": "1383be4a54b26e7a6e6bb906695d3c86255e85bb28b68a8ccf6d9a0efc96aef5"
+        }
+      }
+    },
+    "20": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 6305031,
+        "bytes": 252590,
+        "summarySha256": "71c6e0e6612b159c862c757fbc9b75ab2be5c1bb2213e0bf6a2b5f4368110790",
+        "beforeSha256": "4a8012619bfe2507be61ae36b77b52f235a9f5949d2998fea54bb6d92027929d",
+        "afterSha256": "a8536bdef29614de91d3025313b16f12bac50f9688397790b2d557cce50d0fa0",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:20:frame:23de0ccbaf01e034",
+      "criterion": "program.preserve_shared_suffix",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La deuxième couche cyan doit aussi partir. Le décompte de six éditions ne montre pas quelle partie basse conserver et le texte ne distingue pas ce clic de A19.",
+          "candidateSha256": "0487dfd9dd73f86a6912d8bcd16dff0a3fa85375678a974c3b81a88e0c89fe67",
+          "legacySha256": "52b64c2a43a8fc1f13734ec6e3f95160774a86544df5038ccfda83160fd3b085"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 2 couches dans la colonne et vérifier que la pile reste en (15,26) pendant cette édition.",
+          "candidateSha256": "77526edcdbec4cf428f780121d59e17d7c76e25f0e638719e908f00934655112",
+          "legacySha256": "d16de3346f5c664a78d3c530107053d60618c57fdda88c8f1e43b316992e9183"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 54 pixels changés ne restituent ni le passage de 3 à 2 dans la colonne, ni le maintien en (15,26) avant exécution.",
+          "candidateSha256": "27996e4cb97f7249714de96fe588291860b0a266a2c17f30f1780b084cfc58e8",
+          "legacySha256": "a4a0e757a9da441fc1e087628fb52de2bf9d86ce1bc9865870537996b67ddb07"
+        }
+      }
+    },
+    "21": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 6557621,
+        "bytes": 255310,
+        "summarySha256": "07de0e0c2858f10980b4bb5a0751c1fa44c94aedd4e56369f187c1f114421f71",
+        "beforeSha256": "a8536bdef29614de91d3025313b16f12bac50f9688397790b2d557cce50d0fa0",
+        "afterSha256": "0121da119be18d5c20e65de724e8bc8b6efdc96e561ec63033e6eb03762890ca",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:21:frame:4170d0e1fe39232d",
+      "criterion": "program.preserve_shared_suffix",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Après ce troisième retrait il ne reste que le bleu. Le pluriel des instructions communes et les cinq éditions ne disent pas où s’arrêter pour conserver cette couche.",
+          "candidateSha256": "ad9040060063c5e8a15c69f588277636a306e9e51178fc588ffb3e5b16e05874",
+          "legacySha256": "52b64c2a43a8fc1f13734ec6e3f95160774a86544df5038ccfda83160fd3b085"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 1 couche dans la colonne et vérifier que la pile reste en (15,26) pendant cette édition.",
+          "candidateSha256": "2d8431755efb586169a2b801b520380e7ab6b8a313a65ee15be8dea5526b426a",
+          "legacySha256": "c6be3531326f454422195d7fe6c2e33fdbe3df2b6c4fcb2bc804f0c689452866"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 54 pixels changés ne restituent ni le passage de 2 à 1 dans la colonne, ni le maintien en (15,26) avant exécution.",
+          "candidateSha256": "27996e4cb97f7249714de96fe588291860b0a266a2c17f30f1780b084cfc58e8",
+          "legacySha256": "b6d0f000255eb65d06ad464a61ed74dc79382890e406999d189bc978d08dfb1c"
+        }
+      }
+    },
+    "22": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 6812931,
+        "bytes": 260594,
+        "summarySha256": "9b9cc3259e10e2ec18262eda2da02ab3f0997435628dc7b0b865af1e85ce2b98",
+        "beforeSha256": "0121da119be18d5c20e65de724e8bc8b6efdc96e561ec63033e6eb03762890ca",
+        "afterSha256": "5bc50cb1f6bf2475f00904b0e3eb620a7e077321b25c8db13c097ee1d9f9406c",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:22:frame:f9538053e704a89b",
+      "criterion": "program.prepare_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’ajout d’un second bleu en (17,57) prépare la montée à droite. Le composé donne le nombre de piles à réduire mais perd le repère et le sens du mouvement.",
+          "candidateSha256": "95f8e734aecbd635bbc906e7ac315fb1f69814f9217cd04d4c53556e367a3baf",
+          "legacySha256": "740574ba8f57e9478de96511a5fcc7c8aa0c34eb05397b151e999ce4edb2f3ac"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 2 couches dans la colonne et vérifier que la pile reste en (15,26) pendant cette édition.",
+          "candidateSha256": "77526edcdbec4cf428f780121d59e17d7c76e25f0e638719e908f00934655112",
+          "legacySha256": "d16de3346f5c664a78d3c530107053d60618c57fdda88c8f1e43b316992e9183"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Après les retraits, le nouvel élément bleu en (5,45) porte la colonne à deux couches sans déplacer le pied en (15,26).",
+          "candidateSha256": "cc522960afac34a667cd983ca2bcdf49b1469f4e5a4223e4f471d101404edf51",
+          "legacySha256": "a4a0e757a9da441fc1e087628fb52de2bf9d86ce1bc9865870537996b67ddb07"
+        }
+      }
+    },
+    "23": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 7073525,
+        "bytes": 270921,
+        "summarySha256": "574baff2d50003042dd8505ebca1b3b597883af58fa2a203575d9e2b0282b1fd",
+        "beforeSha256": "5bc50cb1f6bf2475f00904b0e3eb620a7e077321b25c8db13c097ee1d9f9406c",
+        "afterSha256": "719836b468fa94e6235d5d803314ecfc94a416f057232834341f054ea9ad5c3d",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4e611a0c044af6fb",
+      "criterion": "program.prepare_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La commande passe au rouge en (47,57). Le composé ne localise pas cette première insertion de contact et « on the contact » obscurcit l’effet à attendre lors de Space.",
+          "candidateSha256": "542cb656ffeaa00ab99f1fe0cb8e1ca4ec6c98b8887968ebcfc1951bab326ede",
+          "legacySha256": "0976c36163b626b9c30d922c2aa1d0ca6b4f261ed2be2fe463acfa7e08f76178"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 3 couches dans la colonne et vérifier que la pile reste en (15,26) pendant cette édition.",
+          "candidateSha256": "ac5e62f86a7fad4406d2e122b779adf95621a3b256c565fb643fdd45ad9239f1",
+          "legacySha256": "397a5ade68626353e1e4a4bcbb85d48fa2f3dd89cf6458d50929ec3f7a9e0356"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le premier rouge en (5,39) s’ajoute aux deux couches bleues. La pile en (15,26) n’a pas encore exécuté le contact.",
+          "candidateSha256": "a8883d5d5c3af0c11fe7eb0ea5d748357a769c1c05cc72864816c45f40e69bda",
+          "legacySha256": "1383be4a54b26e7a6e6bb906695d3c86255e85bb28b68a8ccf6d9a0efc96aef5"
+        }
+      }
+    },
+    "24": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 7344446,
+        "bytes": 271705,
+        "summarySha256": "59f7e364c366af7c96caef093425cb73fa0e83884809487a4d6a41793eaaf580",
+        "beforeSha256": "719836b468fa94e6235d5d803314ecfc94a416f057232834341f054ea9ad5c3d",
+        "afterSha256": "412bfca1cfaa3ed983e63d4ec7e2121dfaffbb12d5ac432c69787c5279097f26",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:fc2a8ce5e759f461",
+      "criterion": "program.prepare_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le nombre d’éditions restantes ne situe pas la répétition du rouge en (47,57) et ne distingue pas l’ajout immédiat de l’effet futur au contact.",
+          "candidateSha256": "f24162646f1ce6a8741904bbc9392b3436009eb9060447ed1b0daba61e0279b6",
+          "legacySha256": "0976c36163b626b9c30d922c2aa1d0ca6b4f261ed2be2fe463acfa7e08f76178"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 4 couches dans la colonne et vérifier que la pile reste en (15,26) pendant cette édition.",
+          "candidateSha256": "49135a773198244774a4e30092b4a0518a01ba6caf7bd8fd190afeeb515bc01e",
+          "legacySha256": "fea05978ed0fd78b516417b868beacd4a754721c42973ff7eb2215b4e23ae085"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La position (5,33) distingue la deuxième insertion rouge de la première. Quatre couches sont visibles et le pied reste en (15,26).",
+          "candidateSha256": "886d789d091ddb3b0858b1c05ccc4767c1dc81aa04fe1248af917927c81609fa",
+          "legacySha256": "152ca5b7582bc413a7a573c2abf9be557b6b5c9f2d034163e302b7b944c7181c"
+        }
+      }
+    },
+    "25": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 7616151,
+        "bytes": 273089,
+        "summarySha256": "0f5ff0154e2a2b3a59647933b0bf70be9c6b27e43095504333e9eb27491d9294",
+        "beforeSha256": "412bfca1cfaa3ed983e63d4ec7e2121dfaffbb12d5ac432c69787c5279097f26",
+        "afterSha256": "b3cd3747ee7181af9eb9f1f6f108fd3e9d79b1dd549f27648aec690b5894fd4d",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:98c8ab9fc4f54b9f",
+      "criterion": "program.prepare_stack_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le dernier ajout rouge en (47,57) complète la série. La phrase répétée de A23 ne précise ni le bouton ni le passage de l’édition à l’exécution.",
+          "candidateSha256": "f5062a35d5cc73690cbc8235bcafbe95858d9d35c6d808aca456f3e7943a1ffe",
+          "legacySha256": "0976c36163b626b9c30d922c2aa1d0ca6b4f261ed2be2fe463acfa7e08f76178"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 5 couches dans la colonne et vérifier que la pile reste en (15,26) pendant cette édition.",
+          "candidateSha256": "3e143b831d1de79121e756c00fd235ec720c71639aacfb67b1f076434fc6de9d",
+          "legacySha256": "346ff0849d013bfb028bcbcbad2af185316a1b2373a009250ffe15af94cb3f70"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le troisième rouge en (5,27) termine la séquence de cinq couches. La pile reste en (15,26) avant la prochaine exécution.",
+          "candidateSha256": "51b45cbb302d07993c92879a2d0c823b06a344326f7509d03918459f2bf1c784",
+          "legacySha256": "1d6971db6b04184b811c72c70ecd717e0cab3fe5047468300bf7ca6c44a36789"
+        }
+      }
+    },
+    "26": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 7889240,
+        "bytes": 516030,
+        "summarySha256": "3d68f60f011d2604339abc0fd6227cdaad45f670f3cd39c687a707e21c56f761",
+        "beforeSha256": "b3cd3747ee7181af9eb9f1f6f108fd3e9d79b1dd549f27648aec690b5894fd4d",
+        "afterSha256": "58b8ad773ec89e157f7a2f8c5b0f064e31a6c0b84a95f21b583476ad60e687fa",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:26:frame:1153e387cc32f99e",
+      "criterion": "program.run_supported_respondent_forecast",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La seule prévision citée ne montre pas ce que les deux déplacements et les trois instructions de contact préparent contre les deux piles voisines.",
+          "candidateSha256": "c66e2c8d4af50cb651b53ae155aa17bc64e3312a87f23374ef652b61be22bb06",
+          "legacySha256": "b9eee8d2c6a484ecfb4cde8f848482149ffaabdae620775eb0caca290630a885"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. L’hérité demande de comparer la position d’arrêt et la disposition des voisines. Un repère pour l’arrêt attendu en (19,24) reste souhaitable.",
+          "candidateSha256": null,
+          "legacySha256": "8255f7d2d2d68026dc74757c6457024bbf9280fe5515470bb8fde075c05a3492"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "L’arrêt en (19,24) et la réduction de cinq à trois couches, toutes en (43,16), disparaissent dans le décompte de pixels.",
+          "candidateSha256": "a28961594fde937a4eab65b641075fe84e178e3faf2b022b3130210369cf617c",
+          "legacySha256": "1323a8da23728f95002ff5467fd665001fccad439794c5536b42cb2130646d60"
+        }
+      }
+    },
+    "27": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 8405270,
+        "bytes": 765919,
+        "summarySha256": "3a3afb1e747eee1a95f202ed820c3fb6c6a381efaf3ab570d32e72c99cda007a",
+        "beforeSha256": "58b8ad773ec89e157f7a2f8c5b0f064e31a6c0b84a95f21b583476ad60e687fa",
+        "afterSha256": "bd19584f631fc8d7a4323cd15ecf5ac6dd0300aea1e8ad28fbfeb689dce9681e",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:59e4a3330741b66c",
+      "criterion": "program.run_supported_respondent_forecast",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Après la réduction de cinq à trois couches en A26, il reste une pile à atteindre. La phrase identique à A26 ne tire aucune conséquence de ce retour.",
+          "candidateSha256": "c66e2c8d4af50cb651b53ae155aa17bc64e3312a87f23374ef652b61be22bb06",
+          "legacySha256": "b9eee8d2c6a484ecfb4cde8f848482149ffaabdae620775eb0caca290630a885"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. L’hérité demande de comparer la position d’arrêt et la disposition des voisines. Un repère pour l’arrêt attendu en (27,20) reste souhaitable.",
+          "candidateSha256": null,
+          "legacySha256": "8255f7d2d2d68026dc74757c6457024bbf9280fe5515470bb8fde075c05a3492"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les trois couches passent de (43,16) à (39,14). La pile contrôlée est en (27,20). Le changement de 68 pixels ne distingue pas déplacement et réduction.",
+          "candidateSha256": "886b24fbc00032278c46e636a5731da8fac6a2a488a87394ca9371d534cf57b4",
+          "legacySha256": "cba319a1104d7b656136e8cdb1e512844d713346cc94cf80aadde7fdf9ce6ac0"
+        }
+      }
+    },
+    "28": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 9171189,
+        "bytes": 722148,
+        "summarySha256": "9eeef16e674f674c7f4796ba20cee51d3a5db569d0557c0206c5c859fc93ef94",
+        "beforeSha256": "bd19584f631fc8d7a4323cd15ecf5ac6dd0300aea1e8ad28fbfeb689dce9681e",
+        "afterSha256": "91033dadf285e14860f4503f6314a08f5913413a120cc34faf93c2ac9ea3253d",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:ad9c9c87900a696d",
+      "criterion": "program.run_supported_respondent_forecast",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La pile de trois couches est maintenant en (39,14). La mention d’une prévision unique ne permet pas de comprendre pourquoi le prochain contact est possible.",
+          "candidateSha256": "c66e2c8d4af50cb651b53ae155aa17bc64e3312a87f23374ef652b61be22bb06",
+          "legacySha256": "b9eee8d2c6a484ecfb4cde8f848482149ffaabdae620775eb0caca290630a885"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. L’hérité demande de comparer la position d’arrêt et la disposition des voisines. Un repère pour l’arrêt attendu en (35,16) reste souhaitable.",
+          "candidateSha256": null,
+          "legacySha256": "8255f7d2d2d68026dc74757c6457024bbf9280fe5515470bb8fde075c05a3492"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "En (39,14), trois couches deviennent deux à l’image 10, puis une à l’image 14 et aucune à l’image 18. La pile contrôlée est en (35,16). Le score seul efface la réduction.",
+          "candidateSha256": "1a469091450073cfac3459796d3ad281d29dd899099bf324eaf658fc92d0acdc",
+          "legacySha256": "c26b470c8a6b5861e1fefae951b04b020f7edb718a4e0fb2430c2fa77cafee36"
+        }
+      }
+    },
+    "29": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 9893337,
+        "bytes": 475734,
+        "summarySha256": "9e89ca8ab6749526219e8bec05725ac51078df4490c231193fc081ae7573257d",
+        "beforeSha256": "91033dadf285e14860f4503f6314a08f5913413a120cc34faf93c2ac9ea3253d",
+        "afterSha256": "486debb0bf166c8ef28463e401095123db38723b520e94f29019ee4e7dc79b01",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:3b8d133341f69e8e",
+      "criterion": "program.identify_bearer",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "À l’entrée en L4, le bouton mesuré en (17,57) permet d’identifier la pile concernée avant le test d’un autre bouton. Le composé ajoute le point exact.",
+          "candidateSha256": "08f8d54f2ec2afc03563c13d1fcaba949f030a44ab875f10a54a9283e0148d8d",
+          "legacySha256": "907443d98b92409cbb4aa1b4f80f31af647e8425c6e21779c357b840fbced67f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle reformule seulement le passage de zéro à une couche. Indiquer le bleu attendu aiderait à retrouver la marque de la pile.",
+          "candidateSha256": "1889d4de2f26b6d20643e57054073093b58adb0c41e132cf9d93a5706dc0efac",
+          "legacySha256": "cfdc7b6a729aa1d85255a540245a69e1fa0df7bad0329d4c0b74beb36f81eac8"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 64 pixels ne confirment pas au lecteur la présence de la première couche dans la colonne jusque-là vide.",
+          "candidateSha256": "1429b2cf974c93a3068646234fa9eb4707918a6548d9fbd15bd6efe059180e86",
+          "legacySha256": "2702de1242b88cbb5f84853e5425f4b0d9407a64b559fac75422e3fecba4e54c"
+        }
+      }
+    },
+    "30": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 10369071,
+        "bytes": 281280,
+        "summarySha256": "047b449fa49b060238ea7935ca0648c699fe51d85a7d062bcf3b5bd7f60b4fc9",
+        "beforeSha256": "486debb0bf166c8ef28463e401095123db38723b520e94f29019ee4e7dc79b01",
+        "afterSha256": "ee08d12f7ebf6ff78f2cd7340aac8ec128909f1cd32016eb79c04b0c093d3ae1",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:30:frame:0cc68f4612038591",
+      "criterion": "program.prepare_unfamiliar_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le candidat répète la tuile (50,29), perd le nouveau bouton (57,57) et brouille la différence entre ajouter une instruction et essayer son effet plus tard.",
+          "candidateSha256": "e97bdc37f4f2f65f2cf89a4c06bbf3d7a9cdc67ee6da01f526e190b784d3c98b",
+          "legacySha256": "f88d162e9bc531240a80484678dddaf16c299052dc938b5a2a2791452ce45928"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Vérifier 2 couches dans la colonne et le maintien de la pile en (31,23) après le clic.",
+          "candidateSha256": null,
+          "legacySha256": "1134cc9a46c8d23c65b856056a6190bc41cef0921cc5e51c7fdd728212b38176"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 54 pixels changés ne restituent ni le passage de 1 à 2 dans la colonne, ni le maintien en (31,23) avant exécution.",
+          "candidateSha256": "27996e4cb97f7249714de96fe588291860b0a266a2c17f30f1780b084cfc58e8",
+          "legacySha256": "5c053ba4bc58b3177e867dfbfaf0a2c891daf56fb135f721fc473946d929ea2e"
+        }
+      }
+    },
+    "31": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 10650351,
+        "bytes": 278687,
+        "summarySha256": "faa369751a1c5d36674930619e81e70a6df408a8af76bb08287d8cd50337cda0",
+        "beforeSha256": "ee08d12f7ebf6ff78f2cd7340aac8ec128909f1cd32016eb79c04b0c093d3ae1",
+        "afterSha256": "881ec5e1eb8cb0be7c12f9113f691d2f57db5f19daa6bf02c8ee880afa23dd02",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:e3d95afbdf6dab45",
+      "criterion": "program.prepare_unfamiliar_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le bouton en (27,57) doit déplacer la pile contrôlée vers le bas et la droite. Le composé suggère que cette même instruction agit sur la voisine, ce que le test ne démontre pas.",
+          "candidateSha256": "e78dbb5e847fdcda86c45daa9feb537892f1a897c210ddfd722b47c4fd077747",
+          "legacySha256": "c6efe1f5926734a19d23f357928415f26e2ab0bd2bf11b4296d75f176cffdd3d"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Vérifier 3 couches dans la colonne et le maintien de la pile en (31,23) après le clic.",
+          "candidateSha256": null,
+          "legacySha256": "65dff19d76d6363f25e0b1c660eeab46e900ee70ce84c05dff7564a35a3b4301"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 54 pixels changés ne restituent ni le passage de 2 à 3 dans la colonne, ni le maintien en (31,23) avant exécution.",
+          "candidateSha256": "27996e4cb97f7249714de96fe588291860b0a266a2c17f30f1780b084cfc58e8",
+          "legacySha256": "ea347b7bc495bc2e19e658c93b13eb2bd355a3200c7f6519be990f78371a3dab"
+        }
+      }
+    },
+    "32": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 10929038,
+        "bytes": 287090,
+        "summarySha256": "1d2e55e1f89235bb554fb07cdaf590a0f934130ac66fece935b91e2157e79526",
+        "beforeSha256": "881ec5e1eb8cb0be7c12f9113f691d2f57db5f19daa6bf02c8ee880afa23dd02",
+        "afterSha256": "8a9e0d7babfc34a23280177baaef30914ae5f0a234b2c517b85e32987965a220",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:7041e38f1e865289",
+      "criterion": "program.prepare_unfamiliar_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La préparation finit par un autre ajout en (57,57). La phrase identique à A31 ne donne plus l’emplacement du bouton et le distingue mal de la tuile à tester.",
+          "candidateSha256": "e78dbb5e847fdcda86c45daa9feb537892f1a897c210ddfd722b47c4fd077747",
+          "legacySha256": "94fa1e1878edef8271e80a8d615fc45cdce82a64ce3668b6b962b43e61094210"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Vérifier 4 couches dans la colonne et le maintien de la pile en (31,23) après le clic.",
+          "candidateSha256": null,
+          "legacySha256": "2a77119dae4853f33efb8e6e4fe9e0f5bdc4103ffc4552c202d753ddbf9cfa0d"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 54 pixels changés ne restituent ni le passage de 3 à 4 dans la colonne, ni le maintien en (31,23) avant exécution.",
+          "candidateSha256": "27996e4cb97f7249714de96fe588291860b0a266a2c17f30f1780b084cfc58e8",
+          "legacySha256": "a083172823aded4255526894b5b1b7ed72330075272ba45ef953e3b48d19d405"
+        }
+      }
+    },
+    "33": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 11216128,
+        "bytes": 452736,
+        "summarySha256": "8a7097d82f37a90ca18d858c53ee18398e1c2284e8c8b8e848eb0765579726e0",
+        "beforeSha256": "8a9e0d7babfc34a23280177baaef30914ae5f0a234b2c517b85e32987965a220",
+        "afterSha256": "d53a4771c5d98950fa6f560a39cb404e8524195d8de012066559565ce7ce40fa",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:33:frame:e14dcee53042574a",
+      "criterion": "program.test_unfamiliar_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "C’est maintenant l’exécution qui teste l’action inconnue. La formulation héritée nomme ce passage au test et la destination, le composé ne distingue plus l’instruction inconnue.",
+          "candidateSha256": "3f94209da17dd3a562c374eb9d22cf3b8e6954b9ac77d756e9641fcd3c44a0c9",
+          "legacySha256": "4d816c226006a1bfa68807f150624a682036b61d48f38b7fff20f10be6810695"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Il faut surveiller la voisine vers la tuile (50,29) sans tenir l’effet de la tuile pour acquis.",
+          "candidateSha256": null,
+          "legacySha256": "88e199f0af2eeead90cc0b9665bfa1eb9fb18cb54d6b3d71ed20c98250fd133c"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La voisine passe de (39,23) à (43,25) à l’image 8 et n’est plus décelable à l’image 15. Le score ne décrit ni la disparition du motif ni l’incertitude sur le rôle exact de la tuile.",
+          "candidateSha256": "6b476e7a593597de443b77b34307032cf3d184f929395cdb7be7ec0875c5737f",
+          "legacySha256": "cdd8a58174e1d60d9578c07e884962c383096015fb1a1a811ff17750bfbfaea9"
+        }
+      }
+    },
+    "34": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 11668864,
+        "bytes": 455042,
+        "summarySha256": "3c19896e2f45884e4e4baffb9dc84c5cf136b60db4fc1a041e9f719518149b0c",
+        "beforeSha256": "d53a4771c5d98950fa6f560a39cb404e8524195d8de012066559565ce7ce40fa",
+        "afterSha256": "4cd142976dff58f28553324d25486f6bf6193d46ec789965442f0c84890e27e8",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:832834cb21d500fe",
+      "criterion": "program.identify_bearer",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le nouveau plateau ne porte aucune instruction. Le composé situe en (17,57) le repère connu qui permet d’identifier la pile avant toute programmation.",
+          "candidateSha256": "08f8d54f2ec2afc03563c13d1fcaba949f030a44ab875f10a54a9283e0148d8d",
+          "legacySha256": "907443d98b92409cbb4aa1b4f80f31af647e8425c6e21779c357b840fbced67f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle reformule seulement le passage de zéro à une couche. Indiquer le bleu attendu aiderait à retrouver la marque de la pile.",
+          "candidateSha256": "1889d4de2f26b6d20643e57054073093b58adb0c41e132cf9d93a5706dc0efac",
+          "legacySha256": "cfdc7b6a729aa1d85255a540245a69e1fa0df7bad0329d4c0b74beb36f81eac8"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 64 pixels ne confirment pas au lecteur la présence de la première couche dans la colonne jusque-là vide.",
+          "candidateSha256": "1429b2cf974c93a3068646234fa9eb4707918a6548d9fbd15bd6efe059180e86",
+          "legacySha256": "2702de1242b88cbb5f84853e5425f4b0d9407a64b559fac75422e3fecba4e54c"
+        }
+      }
+    },
+    "35": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 12123906,
+        "bytes": 285021,
+        "summarySha256": "6e72411ac31d48b29efd01bd7f6b4adef2a084320d80d1829689f225d9ea811c",
+        "beforeSha256": "4cd142976dff58f28553324d25486f6bf6193d46ec789965442f0c84890e27e8",
+        "afterSha256": "d8792d2369de356b430f944beddf84296692b41d922d50c9f2e5dfa6bfbf4df2",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:9c045d5e2dbdd99e",
+      "criterion": "program.prepare_supported_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Les deux tuiles et les trois éditions n’expliquent pas pourquoi retirer la seule marque bleue qui vient de servir à reconnaître la pile.",
+          "candidateSha256": "d97b5cd891058524e2b3e1abbeccb85d1ec0ee8648a813125ad8d9f3edea2e12",
+          "legacySha256": "a8deabccccb41f9976be87dc2fffd49691edcdc0ffe91ae43af93d31373c430e"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Le retrait du seul repère bleu doit vider la colonne.",
+          "candidateSha256": null,
+          "legacySha256": "bc358bd36dcdf11a66e9a69a94895cad8558c701f9c870dd3791a1645b4a002d"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 64 pixels ne précisent pas que le retrait de la seule instruction laisse la colonne vide.",
+          "candidateSha256": "1429b2cf974c93a3068646234fa9eb4707918a6548d9fbd15bd6efe059180e86",
+          "legacySha256": "7a438794f97549229f6f9ebe7bf077db778d18acc6f34c20e34c7bc7fbe24063"
+        }
+      }
+    },
+    "36": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 12408927,
+        "bytes": 286449,
+        "summarySha256": "91c99f92dd215f27efbcc518e948e367d5904235e032f0157f50cab19a82c145",
+        "beforeSha256": "d8792d2369de356b430f944beddf84296692b41d922d50c9f2e5dfa6bfbf4df2",
+        "afterSha256": "9cda15ad3f32a21129eaeac82318d22207bc24317c90921fa0e3b6c6b61ff4c5",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:832834cb21d500fe",
+      "criterion": "program.prepare_supported_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Sur l’affichage vide, le premier ajout vert prépare une descente à droite. Le nombre de tuiles ne montre pas quel mouvement préserve le support ni où cliquer.",
+          "candidateSha256": "047bb85995cdbd7368cb1151e6c0bb9af2fa8172f56529482637fd660654bb98",
+          "legacySha256": "a8deabccccb41f9976be87dc2fffd49691edcdc0ffe91ae43af93d31373c430e"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Vérifier 1 couche dans la colonne et le maintien de la pile en (33,22) après le clic.",
+          "candidateSha256": null,
+          "legacySha256": "2a201429a9969b1dd5bb94b152ad2e4c91d2c74a8c4f501dd2f0f9aa22606f24"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 64 pixels changés ne restituent ni le passage de 0 à 1 dans la colonne, ni le maintien en (33,22) avant exécution.",
+          "candidateSha256": "1429b2cf974c93a3068646234fa9eb4707918a6548d9fbd15bd6efe059180e86",
+          "legacySha256": "18306439cf911ce5baad8c4b489d0ce0ba3bd5a1604c6fcc466da426f50dcc3d"
+        }
+      }
+    },
+    "37": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 12695376,
+        "bytes": 294805,
+        "summarySha256": "ac1ef1ebea7d94df5cfb517ea806ca075bf69db11d278bbdb7c2f0d37a0ea3b7",
+        "beforeSha256": "9cda15ad3f32a21129eaeac82318d22207bc24317c90921fa0e3b6c6b61ff4c5",
+        "afterSha256": "2f4eb7d77eb043b40f1b36ec240efded9c6eaee16888cdef07d9bfcb759c0b94",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:9cb1e3ab5235e3d7",
+      "criterion": "program.prepare_supported_contact",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La deuxième insertion verte termine la préparation. Le décompte restant n’indique pas le lien entre cette répétition, le maintien sur le support et le départ de A38.",
+          "candidateSha256": "7d58f71744ac3e33988a00d233b3e3fa89e88f15aeeff9b86fd283920ad0dbd8",
+          "legacySha256": "a8deabccccb41f9976be87dc2fffd49691edcdc0ffe91ae43af93d31373c430e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 2 couches dans la colonne et vérifier que la pile reste en (33,22) pendant cette édition.",
+          "candidateSha256": "9919396593e4a6acca3e7a6d60b7b78b80d03cb6da79de586bd593831116fed4",
+          "legacySha256": "e2f1860c9af6e76ba62877805e92b16436bdd80a9c07266ed7708f0be35540f6"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le vert en (5,45) porte la séquence à deux couches. La position en (33,22) reste vérifiable sans prêter d’effet aux surfaces encore inconnues.",
+          "candidateSha256": "49430c4b823010c4c84d59ba45b82ffab6198c68a839fb64ebd05049d99241d8",
+          "legacySha256": "7880aee9eea6d0232e25e2e1a0036086bb4bdb8cb3347e9e2e277fa944989831"
+        }
+      }
+    },
+    "38": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 12990181,
+        "bytes": 645999,
+        "summarySha256": "0499ce29a5bb1de7e3c5853a938acc877914ac1b7bfee4b6751942677063069b",
+        "beforeSha256": "2f4eb7d77eb043b40f1b36ec240efded9c6eaee16888cdef07d9bfcb759c0b94",
+        "afterSha256": "9a2350318bcc04d135031fc97db03e431d8ba2c4b9b620b05fbc4dc9d5b9afab",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:18e1dde7ad61edc4",
+      "criterion": "program.compare_unmeasured_surfaces",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Les deux tuiles sont bien relevées. Le composé perd toutefois la consigne de comparer les réactions prévues au moment de lancer le programme.",
+          "candidateSha256": "ccf169312d7a1d9584e233b92374aa962fb66629dc3ed5fe0e0187fd46a08e7e",
+          "legacySha256": "1e455c376aac9d3e139a2dd10b706e0bc16a9e13204249e52e4bcfe456bdafb1"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. L’hérité demande de comparer la position d’arrêt et la disposition des voisines. Un repère pour l’arrêt attendu en (41,26) reste souhaitable.",
+          "candidateSha256": null,
+          "legacySha256": "8255f7d2d2d68026dc74757c6457024bbf9280fe5515470bb8fde075c05a3492"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La pile contrôlée est en (41,26) et les dix couches de la voisine sont maintenant en (37,28). Le changement de 362 pixels ne montre pas que le nombre de couches est conservé.",
+          "candidateSha256": "f746c58685c0aa53f249ad18ecc658da0b6d2a758e53ebced89019f64acaf2ca",
+          "legacySha256": "9af46cb86fe8b75d1180b972f7e2df2ead4ad2d3ec8cc313a1d5515cd5ab8d22"
+        }
+      }
+    },
+    "39": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 13636180,
+        "bytes": 1044441,
+        "summarySha256": "36f773cbea1fd85c90b9505a5a0ba663990e5ab76ca76404f7dd67132f4288bd",
+        "beforeSha256": "9a2350318bcc04d135031fc97db03e431d8ba2c4b9b620b05fbc4dc9d5b9afab",
+        "afterSha256": "0de8fccc0def5404a89b353015af9a2a02226eaec087f86d3e9a8a6b9b46a881",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:7cf360b010cbc907",
+      "criterion": "program.compare_unmeasured_surfaces",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La première exécution a déplacé la pile voisine de dix couches jusqu’en (37,28). Aucun fait de ce retour ne distingue la deuxième exécution de A38.",
+          "candidateSha256": "ccf169312d7a1d9584e233b92374aa962fb66629dc3ed5fe0e0187fd46a08e7e",
+          "legacySha256": "1e455c376aac9d3e139a2dd10b706e0bc16a9e13204249e52e4bcfe456bdafb1"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. L’hérité demande de comparer la position d’arrêt et la disposition des voisines. Un repère pour l’arrêt attendu en (49,30) reste souhaitable.",
+          "candidateSha256": null,
+          "legacySha256": "8255f7d2d2d68026dc74757c6457024bbf9280fe5515470bb8fde075c05a3492"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "À l’image 38 les dix couches sont encore en (29,28). À l’image 40 la pile contrôlée reste en (49,30) et la voisine disparaît, avant le niveau suivant à l’image 48. Le score perd cette distinction.",
+          "candidateSha256": "971c12f401cf93d8169d002c168a4684bc51ef290435201f44bc25441d773df3",
+          "legacySha256": "6236a4b885d7fac7330d7736e7d4364a53520c36a817161a83fd9cd7c936538f"
+        }
+      }
+    },
+    "40": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 14680621,
+        "bytes": 690639,
+        "summarySha256": "594cc29e0ce3dc096203642eea5dc35d43cb1de1d8cadf7e25d802a6afb2b349",
+        "beforeSha256": "0de8fccc0def5404a89b353015af9a2a02226eaec087f86d3e9a8a6b9b46a881",
+        "afterSha256": "b88308bfe713f10cd951792f93c8ed7198db24d24948023bab54a2ae3ee4c0f7",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:99f2ab90ff0fc52a",
+      "criterion": "program.identify_bearer",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "En L6, la séquence vide exige un repère. Le bouton en (17,57) permet de repérer la pile qui reçoit la marque déjà mesurée avant de choisir le trajet.",
+          "candidateSha256": "08f8d54f2ec2afc03563c13d1fcaba949f030a44ab875f10a54a9283e0148d8d",
+          "legacySha256": "907443d98b92409cbb4aa1b4f80f31af647e8425c6e21779c357b840fbced67f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle reformule seulement le passage de zéro à une couche. Indiquer le bleu attendu aiderait à retrouver la marque de la pile.",
+          "candidateSha256": "1889d4de2f26b6d20643e57054073093b58adb0c41e132cf9d93a5706dc0efac",
+          "legacySha256": "cfdc7b6a729aa1d85255a540245a69e1fa0df7bad0329d4c0b74beb36f81eac8"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 64 pixels ne confirment pas au lecteur la présence de la première couche dans la colonne jusque-là vide.",
+          "candidateSha256": "1429b2cf974c93a3068646234fa9eb4707918a6548d9fbd15bd6efe059180e86",
+          "legacySha256": "2702de1242b88cbb5f84853e5425f4b0d9407a64b559fac75422e3fecba4e54c"
+        }
+      }
+    },
+    "41": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 15371260,
+        "bytes": 302732,
+        "summarySha256": "ccdb9f89f186b8b51876fa31bfddb1a5ef0b8f6fc87375d484a8d71c50c9f8d8",
+        "beforeSha256": "b88308bfe713f10cd951792f93c8ed7198db24d24948023bab54a2ae3ee4c0f7",
+        "afterSha256": "cca82ee6e7dca2d487d097f1c68fbd9b26a0d73fae548476abb3997da227348c",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:33fc334e84086664",
+      "criterion": "program.prepare_maximum_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le calcul de 16 sur 20 est pertinent mais le candidat perd le premier geste des neuf modifications, retirer le bleu de repérage, pour préparer une autre séquence.",
+          "candidateSha256": "be263b4ac8366f56d5005bd1ee849b5fa2df415dee0f38a4eb7c5cd50f69670c",
+          "legacySha256": "ba26b32d3fe19423182d767ec2b366e1070996e76e540a93fb1916276befa58b"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Vérifier que le retrait du repère bleu laisse la colonne vide.",
+          "candidateSha256": null,
+          "legacySha256": "bc358bd36dcdf11a66e9a69a94895cad8558c701f9c870dd3791a1645b4a002d"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 64 pixels ne précisent pas que le retrait de la seule instruction laisse la colonne vide.",
+          "candidateSha256": "1429b2cf974c93a3068646234fa9eb4707918a6548d9fbd15bd6efe059180e86",
+          "legacySha256": "7a438794f97549229f6f9ebe7bf077db778d18acc6f34c20e34c7bc7fbe24063"
+        }
+      }
+    },
+    "42": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 15673992,
+        "bytes": 299371,
+        "summarySha256": "ac5a630061c67865a92f4abfe0c2041af363cfbeb424e3192b2bee5596d2cbc8",
+        "beforeSha256": "cca82ee6e7dca2d487d097f1c68fbd9b26a0d73fae548476abb3997da227348c",
+        "afterSha256": "0ce9f035b037fb6aca4d3d37789cadcb760a6c3955553bdf85f2b4cc371fc875",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:99f2ab90ff0fc52a",
+      "criterion": "program.prepare_maximum_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La première instruction du trajet doit monter à gauche. Le candidat répète la borne de 16 couches et ne distingue pas cet ajout du retrait précédent.",
+          "candidateSha256": "5852e956759761e900c5c94c8cfdedab3aced5006f1f095a35933a1c57f96aea",
+          "legacySha256": "24da2ee2c4b6f21c84142c6d8456b75402d46979009eeb2bf5177a9adeaefaff"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Vérifier 1 couche dans la colonne et le maintien de la pile en (35,27) après le clic.",
+          "candidateSha256": null,
+          "legacySha256": "3b5a2f72cdecef9b4888c8704754e54b48af08e507247edbff964bc87193f779"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 64 pixels changés ne restituent ni le passage de 0 à 1 dans la colonne, ni le maintien en (35,27) avant exécution.",
+          "candidateSha256": "1429b2cf974c93a3068646234fa9eb4707918a6548d9fbd15bd6efe059180e86",
+          "legacySha256": "34d9be8bc2657159e2d103c698b46ab6fe31a28c3c48233ac5e327f1717c0d18"
+        }
+      }
+    },
+    "43": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 15973363,
+        "bytes": 314219,
+        "summarySha256": "27835aa89548ea0a459d12d68fe5719a2474a4eb486281960ca39d2c339a416f",
+        "beforeSha256": "0ce9f035b037fb6aca4d3d37789cadcb760a6c3955553bdf85f2b4cc371fc875",
+        "afterSha256": "e17ae9b56ff725256f874ad87f6dcc801d101138df493b647862162b47e84892",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:de476cfe346998be",
+      "criterion": "program.prepare_maximum_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La deuxième instruction doit descendre à gauche. La répétition du pire cas ne montre pas ce changement de direction ni le rang de cette édition.",
+          "candidateSha256": "dfcd097d629d8164ef51ca7cd2bb9e9ccdaebeff90153d67ce7de4c241883fe7",
+          "legacySha256": "ccf1d0c4ed99dd277638591c99ed1085af82e8e79f2fe93e0e2aaf771bcee8e7"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 2 couches dans la colonne et vérifier que la pile reste en (35,27) pendant cette édition.",
+          "candidateSha256": "ae86c7fe3d8832e70d5dba8d70d6cc17440796d9bbafe70f2fa16ad2e282c12a",
+          "legacySha256": "779617b004c6b7589316a8f2a3c1cdf287b80a4cd7dd90c575203b8904773301"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le jaune en (5,45) complète la deuxième couche. La position du pied en (35,27) permet de distinguer insertion et exécution.",
+          "candidateSha256": "531ff54bfb1353f883fdbd73d219a03e3daa9641411b9761e35a6553667244ae",
+          "legacySha256": "2b1fb0ac9479effddba1ab84f721ce5defd38b578f09f757e17d5fd28b3f800a"
+        }
+      }
+    },
+    "44": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 16287582,
+        "bytes": 319403,
+        "summarySha256": "004684fa3e8b934210ecd53d1baf1a7e561f77bd3b769cc622e16cf340cd9b05",
+        "beforeSha256": "e17ae9b56ff725256f874ad87f6dcc801d101138df493b647862162b47e84892",
+        "afterSha256": "96e52f8ba25d240faa6382c4bd9d1b44787eb392205b45d38e0632a98a33c575",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:04b36c5024a142b0",
+      "criterion": "program.prepare_maximum_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le bouton (47,57) marque le passage du déplacement à la réduction au contact. Le candidat ne repère plus le premier ajout rouge ni le rang de cette édition.",
+          "candidateSha256": "404bab192c6f6bd63d5121bb1b06d99a3e2e1e2952c394f215b433ae22c726c3",
+          "legacySha256": "ba67d5cde1ff618aa628749f02da239151ed7f568cbf4fd43d125bbc05a670c5"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 3 couches dans la colonne et vérifier que la pile reste en (35,27) pendant cette édition.",
+          "candidateSha256": "490120faa9be672b85ea9740c5c1013144e3b1de334ed990e6997eea64920f2a",
+          "legacySha256": "97aa87e35fa1a141666ac9d76dc6ef250f0b7f704035ba5a78a0e6a9fcfa36ba"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le rouge apparaît en (5,39). La colonne passe de deux à trois couches et la pile garde son pied en (35,27).",
+          "candidateSha256": "ea08e92035ef4bb819b45f9481da168b04b6e069dde4a9e5bb648472ea32deb5",
+          "legacySha256": "8685978ee4ffba96e161fe1075d0527103289013d60c5152d5b5254100eec0b8"
+        }
+      }
+    },
+    "45": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 16606985,
+        "bytes": 321678,
+        "summarySha256": "f9cdd3c996aefef4ae447e36b08c7d478452896b871944d4049b299e6c6e15f5",
+        "beforeSha256": "96e52f8ba25d240faa6382c4bd9d1b44787eb392205b45d38e0632a98a33c575",
+        "afterSha256": "bfabc1b63601be200e81b689ed2b6c8c4bf9a9427eb7c9ee24c207c82738154c",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:45:frame:d5cf61770328d0d5",
+      "criterion": "program.prepare_maximum_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le deuxième ajout rouge en (47,57) disparaît derrière la prévision globale. L’hérité situe l’édition 5 sur 9 et le bouton.",
+          "candidateSha256": "9158993986857fcb786335ac06213b29ae7f066d5d23d8a192e479865ff6581a",
+          "legacySha256": "e5e2ca94c91158727851126a6d2b3af728a34c921b6f3aa5cad302b4ce9ea454"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 4 couches dans la colonne et vérifier que la pile reste en (35,27) pendant cette édition.",
+          "candidateSha256": "8f617370e2d30e2b1e4813414e9d004a164672ecb2a76af76517591b49c4c244",
+          "legacySha256": "5eaa8d5630aef1028f795e3451f2d46c2cd882cfa8934b66c1d2a9c8a8aabcf3"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le rouge en (5,33) s’ajoute au précédent. La quatrième couche est visible sans déplacement du pied en (35,27).",
+          "candidateSha256": "66d1cb305d509a0f1a5ad5e89cee19ba4934f4767adc5275d8a5a73351777d88",
+          "legacySha256": "dbac7cfa5380433c32945c914ad9d913743fbf55fdef8fc4f97b0989529465a4"
+        }
+      }
+    },
+    "46": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 16928663,
+        "bytes": 324035,
+        "summarySha256": "653dd5a3c09b12ac403c31819969addd0719e4b3a952f0378c9411de0b831d62",
+        "beforeSha256": "bfabc1b63601be200e81b689ed2b6c8c4bf9a9427eb7c9ee24c207c82738154c",
+        "afterSha256": "d7d2ee07cf72b5b9d53411a78f5337c4eabec97d386a078c26cb8cc32a4cda3d",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:46:frame:7e27dba69a4e9bf4",
+      "criterion": "program.prepare_maximum_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’hérité indique le troisième ajout rouge en (47,57), édition 6 sur 9. Le candidat ne distingue cette action de A45 que par le décompte restant.",
+          "candidateSha256": "b178c3ba1414823e120bb658a1323fa3298df7bc2133134d16b626af8ce45e78",
+          "legacySha256": "8ca41bb241816e1eff3a1d0406b128b39ba1adcb80f06ae8d31e80785e6bb5b4"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 5 couches dans la colonne et vérifier que la pile reste en (35,27) pendant cette édition.",
+          "candidateSha256": "b09852da23afb0081fd79024a7a44d49168a6ca5e70ca3c652e89c3a0ebd0606",
+          "legacySha256": "ec6a15c92a185894c9e491b3b43bc2d4d508cb741ba17d5168ee220a64adeba3"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La cinquième couche apparaît en rouge en (5,27). Le résultat distingue ce clic de A45 et conserve la position de la pile en (35,27).",
+          "candidateSha256": "f3ffd519f5b0f1f421bee15d5598644978f1204d0727b4adb48fe829194079b6",
+          "legacySha256": "1c4a8dcfbf1bf6772ec45d36785bb57fcb47623f94924980f75f0ecb9322d4b4"
+        }
+      }
+    },
+    "47": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 17252698,
+        "bytes": 325299,
+        "summarySha256": "a3ff2df5788159d9c7dcc2ed3fa5cbd763990185bef22f0d9532f3b78f6abc5f",
+        "beforeSha256": "d7d2ee07cf72b5b9d53411a78f5337c4eabec97d386a078c26cb8cc32a4cda3d",
+        "afterSha256": "3558f5e23cb50e6a79b114b198b7f5eddc1ed00cfb668a9c5a502115a812ed57",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:47:frame:09cf98fe22e3eb07",
+      "criterion": "program.prepare_maximum_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le quatrième et dernier ajout rouge en (47,57) précède le retour. Le composé perd le bouton et le rang de l’édition, deux repères pour compter les répétitions.",
+          "candidateSha256": "2167829b37cfcea27961582873e3557eb718fe05e55f2378f0b27514db0fdb22",
+          "legacySha256": "3e5f34ab506a2b4e77494ba4c83e2c15b921c475040debf4bfae1ddc151cf6aa"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 6 couches dans la colonne et vérifier que la pile reste en (35,27) pendant cette édition.",
+          "candidateSha256": "900c84011c226a8dc41935d2168c5890e514143ce8b6201db0116f386d8c8ff4",
+          "legacySha256": "2f12b11f4c1b876601ef7c6733df634eabc9fc6ece0d01f1d276ce054fe318be"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 52 pixels changés ne restituent ni le passage de 5 à 6 dans la colonne, ni le maintien en (35,27) avant exécution.",
+          "candidateSha256": "d4d5ce9b5d127970e4ff58a42a7ff18f249a1f362fcdd2fd70af2b6e52246b9a",
+          "legacySha256": "b195281c4b321f9d4acf74838aa5ac706c3d368d489d50349ad8f73ee24ee6f6"
+        }
+      }
+    },
+    "48": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 17577997,
+        "bytes": 324000,
+        "summarySha256": "239c026e00d5cb963bff5d4a23f1776d264aea64a793f522172b948e1dbe67cf",
+        "beforeSha256": "3558f5e23cb50e6a79b114b198b7f5eddc1ed00cfb668a9c5a502115a812ed57",
+        "afterSha256": "4c97c5c664abce899b45417bf82963fb6c46dc54b588b51e8a2d7b89fc279a4a",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:48:frame:afe77406d3429de1",
+      "criterion": "program.prepare_maximum_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le bleu remplace le rouge pour amorcer le retour vers le haut et la droite. Le composé ne donne plus cette direction ni le rang 8 sur 9.",
+          "candidateSha256": "bff583b701ae916129ce49e5ab7c8e0db44b2fc7aca0cab2b5b191ff572b56fb",
+          "legacySha256": "d4fc58cda8ed34f39125fa623f67ed3d95dda640c685d1e17673d98f045efc67"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 7 couches dans la colonne et vérifier que la pile reste en (35,27) pendant cette édition.",
+          "candidateSha256": "2e90d47361f6ddd8b5b308e14da750dc04f7e1b8a6bea898facb1dcec7bc1803",
+          "legacySha256": "535e339c7a95da746d83baa8e5dd2ceb882fca8118a753831d72e8c4601975cf"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 54 pixels changés ne restituent ni le passage de 6 à 7 dans la colonne, ni le maintien en (35,27) avant exécution.",
+          "candidateSha256": "27996e4cb97f7249714de96fe588291860b0a266a2c17f30f1780b084cfc58e8",
+          "legacySha256": "0fa8b533944952accef2d22a010a9c8d6ddc5528bf3f2c70d2f00fc4ab3d080e"
+        }
+      }
+    },
+    "49": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 17901997,
+        "bytes": 326877,
+        "summarySha256": "24340e32e1a9a8603fdb83ad8a8da1c86b02f24ba23ce41c9dcc682058740fd4",
+        "beforeSha256": "4c97c5c664abce899b45417bf82963fb6c46dc54b588b51e8a2d7b89fc279a4a",
+        "afterSha256": "98455baa9d9571f40408ca53ddbc122c010cd0a5ed126e193e79dc2152ac55ab",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:49:frame:a5bc82a6c9b6fb84",
+      "criterion": "program.prepare_maximum_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le mouvement vers le bas à droite ferme la boucle. Le candidat ne donne pas cette direction et ne dit pas aussi clairement que cette neuvième édition est la dernière.",
+          "candidateSha256": "a02c2e26f43a5091808d1b4c051cb6bf626073fc929395ecba860000be806fe5",
+          "legacySha256": "76232de2638f61fb6af4866b342975fdfbdfc7ff056fdf6ba7f4d45f6754e6d6"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les deux vérifications sont explicites et plus courtes. Compter 8 couches dans la colonne et vérifier que la pile reste en (35,27) pendant cette édition.",
+          "candidateSha256": "4d5c6362a9484732920f626074ff4162a8c535c91bd05e91849698b104780051",
+          "legacySha256": "acba192337b96f68d0f4918f3359e5105df44584fff59ac7d9d178f769aa03f5"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 54 pixels changés ne restituent ni le passage de 7 à 8 dans la colonne, ni le maintien en (35,27) avant exécution.",
+          "candidateSha256": "27996e4cb97f7249714de96fe588291860b0a266a2c17f30f1780b084cfc58e8",
+          "legacySha256": "b280e29185f52570d8126b5d6bbc3b30343bd89d95cb75a53372e1304728cd22"
+        }
+      }
+    },
+    "50": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 18228874,
+        "bytes": 1111402,
+        "summarySha256": "a18749335b845588fad90a1e71071d66f8d856aff5aba161f763056fe093c3ea",
+        "beforeSha256": "98455baa9d9571f40408ca53ddbc122c010cd0a5ed126e193e79dc2152ac55ab",
+        "afterSha256": "8b85bc1e180c23373b4c78a671a57a02d70e7471d08726bdf5c56dbbcbae3651",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:50:frame:75a87e96a591d4c3",
+      "criterion": "program.run_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La phrase date le compte de 20 avant la première des neuf éditions, conformément à la projection de A41. Elle ne suppose plus que les 20 sont encore discernables au lancement. Les huit instructions sont en place et le choix limite le pire résultat prévu à 16 avec un retour en (35,27).",
+          "candidateSha256": "619df53fcf7dc426c323a60ca6d0a80f2bf2e41cf7c352bea618f23bca8f5a39",
+          "legacySha256": "6516333c797740bff37a20e13bf02094caf728705ba632c6c3346c6e1fbaaaa7"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle sépare le retour en (35,27) du plafond de 16 couches sur les autres piles. La seule configuration projetée justifie les deux attentes sans supposer que 20 sont encore visibles.",
+          "candidateSha256": "ba10473ab3afeb7a2548e0c0ccfe6e41272f7e0cca4dc737d4d12df28cc82915",
+          "legacySha256": "44007d637dec96219546d3a5166781789405fff00ac81087998cf5d1cbf62973"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La prévision portait sur 20 couches avant édition. Le compte lisible juste avant Space est de 17. Les huit instructions sont de retour en (35,27) à l’image 28. À l’image 91, 16 couches sont visibles sur les autres piles, dont six au lieu de dix en (19,27). La différence des deux comptes initiaux ne prouve aucune perte pendant l’édition.",
+          "candidateSha256": "8d9717cb87a07d96a383012fdb91a4e1546253b50c0ba19adcf9ff543ca96a7c",
+          "legacySha256": "f713a2b7f3dc9e1aa8a701ce6fb1e8de8fa2016eefefc4f5e190cab6b7d95587"
+        }
+      }
+    },
+    "51": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 19340276,
+        "bytes": 1639133,
+        "summarySha256": "f7cb0bba6b21556399e5591147a07db831c13f6db38c1cac3e0e86dce3e1e1d1",
+        "beforeSha256": "8b85bc1e180c23373b4c78a671a57a02d70e7471d08726bdf5c56dbbcbae3651",
+        "afterSha256": "15c5d543f4b4834fea61572e49b16251e909ae6168ae07d1f426b2862cda7355",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:35d1fb54d43819dd",
+      "criterion": "program.run_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les 16 couches au retour de A50 correspondent au nouveau calcul. Le composé précise que les huit instructions sont prêtes et explique le choix par le minimum du pire cas. Les 27 prévisions laissent au plus 12 couches avec retour en (35,27).",
+          "candidateSha256": "3c29492901244967b9a73a668b848a9ac66b036ec6b46d3a05eeb8b617b4a65e",
+          "legacySha256": "5b1710bd5ef6396c9b378933db0ab71fc3abf1f2505bd972a72d9ff40c6d0522"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Les 27 configurations ramènent la pile en (35,27) et aucune ne dépasse 12 couches restantes. Les deux vérifications sont isolées et la borne est conservée.",
+          "candidateSha256": "aa0a9da8e4def29ef7e5f8004761cbd7b9442b1d8a274875fe8cfbd4df68551e",
+          "legacySha256": "bc6ddace5d08ede93ab7b496a5b05f0db0ab435675ef61a563b017ead2ecfa7a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les 27 prévisions laissaient au plus 12 couches. Les 16 couches de départ se réduisent à deux à l’image 61, toutes deux en (19,27) où il y en avait six. Le retour de la pile en (35,27) est visible plus tôt, à l’image 28.",
+          "candidateSha256": "56bcbb184c27aafafd648a5c2217319e5a78e0dbce151f235fe60195c0739c14",
+          "legacySha256": "ddc55f10c0b05b0c4a594207a473e7c7a45a5ff0f74478a49c53f0939ca621cb"
+        }
+      }
+    },
+    "52": {
+      "proof": {
+        "file": "STCK/native.jsonl.audit.jsonl",
+        "byteOffset": 20979409,
+        "bytes": 1148659,
+        "summarySha256": "793c6489f84f2fcdc9f4dca5228e0f020dcff78dfca6aafdbcc33763921e71fa",
+        "beforeSha256": "15c5d543f4b4834fea61572e49b16251e909ae6168ae07d1f426b2862cda7355",
+        "afterSha256": "0ddc2dba5a520474946456f88ad154c856cb83e5d69aa390ceb918eeab4d6e71",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:710db49387c99417",
+      "criterion": "program.run_guaranteed_reduction",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Après A51 il reste une seule pile de deux couches. Le composé lie les huit instructions déjà visibles, la comparaison des trajets et la possibilité de ne laisser aucune couche tout en revenant en (35,27).",
+          "candidateSha256": "9fdd27db912781a4bbbafef75b3f7681cbda05bc919c70dd88db007b5046c9ac",
+          "legacySha256": "28bb755dd7929855bf0e8ac471832eb385d5023d1a008bfe669f9317428d3a1d"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le retour en (35,27) et la disparition des deux dernières couches sont distincts. « No layers » remplace le peu naturel « at most 0 layers » et la pile restante est au singulier.",
+          "candidateSha256": "d4d7db9c5ea266ab0ad61609101a7216eae0e6bf16daef9f3d2d5ecd3f26b321",
+          "legacySha256": "4fedc7a57929bc8318677c0ea154de9ce33fcb8f3109785bb779c05e829b937d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "À l’image 11 une seule couche subsiste en (19,27). Elle disparaît à l’image 15. À l’image 28 la pile contrôlée est revenue en (35,27). Le constat conserve la disparition des autres piles puis la validation du niveau.",
+          "candidateSha256": "d430ffa8d07037e62aa1c29210ecb7564e8359949b3e75026867707cea702316",
+          "legacySha256": "e38b8e4da3d0166d52d1b62efab64144515b26239a30a9060129b90d2cb02558"
+        }
+      }
+    }
+  }
+}

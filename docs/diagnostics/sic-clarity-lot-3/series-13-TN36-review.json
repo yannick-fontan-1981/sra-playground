@@ -1,0 +1,1645 @@
+{
+  "game": "TN36",
+  "series": "13",
+  "source": "e3ecfceb95a5eed06def446f3023a67901b7178a",
+  "run": "48609832821",
+  "artifact": "16435549550",
+  "manifestSha256": "c0f0d2201c57b6a61f930b87211c6d73470fcb42bd47b21459815f8375add430",
+  "whiteAdmissionsAdded": 0,
+  "scope": "Comparaison des champs des seules actions listées. Le paquet de chaque geste fournit le résumé, les faits du choix, le reçu et les images. Les deux versions anglaises sont dans la chronologie au même indice, à partir de 1.",
+  "proofPaths": {
+    "Why": [
+      "summary.choice.facts",
+      "summary.choice.evidence",
+      "before"
+    ],
+    "Check": [
+      "summary.choice.expected",
+      "summary.choice.facts",
+      "before"
+    ],
+    "Observed": [
+      "receipt.nativeCheck",
+      "before.frame",
+      "after.frame",
+      "after.frames",
+      "after.levelsCompleted"
+    ]
+  },
+  "rating": {
+    "overall": 3.7,
+    "dimensions": {
+      "clarity": 3.8,
+      "fidelity": 4.2,
+      "continuity": 3.8,
+      "evidence": 4.2,
+      "decisiveCoverage": 2.5
+    },
+    "coverage": {
+      "complete": 27,
+      "total": 53,
+      "scope": "Tous les moments repérés automatiquement sur le rejeu natif. Les quatre premiers axes portent sur les actions relues. Voir decisive-coverage.json."
+    }
+  },
+  "findings": [
+    "A50 et A98. La position antérieure du clic et celle du bouton actuellement indiqué sont identifiées sans répéter la destination. À A98, le clic en (36,59) était au niveau 6. Le nouvel essai se fait en (16,59). Les symboles ne bougent pas.",
+    "A65–70. Les rangs deux à cinq sont comptés depuis le haut. Les six activations préparent la future transformation violette. A103 vérifie que la pièce immobile permet une pause.",
+    "A114 montre la bande aux étapes 3 à 6. A115 ouvre le détour en trois trajets. A124 garde le relais et le programme. A125 part du relais, franchit la bande prévue avant la fermeture et prépare la montée avec les interrupteurs 1 et 6. A132 établit le dernier départ. A138 montre la pièce à l’image 7 avant le succès.",
+    "Les Why intermédiaires A134–137 perdent le rappel des étapes bloquées. Les transformations des démonstrateurs et les premières instructions restent insuffisamment détaillées."
+  ],
+  "counts": {
+    "actions": 48,
+    "proposed": {
+      "Why": 17,
+      "Check": 21,
+      "Observed": 36
+    },
+    "orange": 70
+  },
+  "actions": {
+    "1": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 117337,
+        "summarySha256": "814b44aa220bd93fe7ab1a061ef78eaf484d1d8b985c328666fa725738382934",
+        "beforeSha256": "dc6ac43b183e6c94a393c7406f4f65bb03fb00e8b0de47fd1680a3829e2ea535",
+        "afterSha256": "bf5d0442842feb89648bc09b2ca36a90a1142494fe79c65ef55d7ad3d347ae8a",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e8702e648bb9755",
+      "criterion": "code.unmeasured_sequence",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’objectif de la mesure ou les propriétés de la cible restent plus concrets dans la version héritée.",
+          "candidateSha256": "d2e0c6dbf8c68727265177b7061d16cb4d497bc1fb3bfcaf3527c9242b511479",
+          "legacySha256": "4f45b7c763dbf951a6e95c8911f95716da69a111a585348f969d481ecf349966"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "756920583ba2088982290ae4ceb043bb035aaef1400036e54f4f2d015e0bb919"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels ou le succès officiel ne permettent pas de retrouver la trajectoire ou le motif vu dans l’animation.",
+          "candidateSha256": "b8a3061ca2e6e1dbc69f4208bce2ae92970aff742c923ceae0d06b915486efd9",
+          "legacySha256": "ee6ae5dc42d4f7d4802af93d27a2e9385de55a8e755245ef3cf10248e68ef7af"
+        }
+      }
+    },
+    "2": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 117337,
+        "bytes": 129856,
+        "summarySha256": "5db83184e65c20e5622966fa3682ce0103331dc726d408e8783c1aac73d2e10c",
+        "beforeSha256": "bf5d0442842feb89648bc09b2ca36a90a1142494fe79c65ef55d7ad3d347ae8a",
+        "afterSha256": "b3606d270894024f674153e2f00a2bfb8d124014b9a7be92f5de5035078e84d0",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:f24a3446b02c98c2",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "be4ecf8b3618a1160526c294f11cc65541dfc74e2eae67dcbb176e79c1336478",
+          "legacySha256": "84dcb87f1b0ca3a18cda3203c1400c394224c3d49d2c96ef6e1d2fc5c5fc58a3"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "d07096c793e048f1c939e4fc5086ef3af36a7a8575de2521885233cbf1a7c64a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "7fad9d238823eae7ea75b234bd3fd1be3ee69f087cb1e0cf14ea7a8f0efc4ba6",
+          "legacySha256": "e5c2db6e74aecd1545cac4ae212a291784d204542a9f937d12031b46434855ff"
+        }
+      }
+    },
+    "3": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 247193,
+        "bytes": 114437,
+        "summarySha256": "98850ba9115a41a2e9b364590bf732143efb188ef8f45ae3efc4a7fca37eabfd",
+        "beforeSha256": "b3606d270894024f674153e2f00a2bfb8d124014b9a7be92f5de5035078e84d0",
+        "afterSha256": "d0465fc520787f86b5a52a84456275c8288665d3c8c579f14a033a9ed2d05089",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:9a003d53322a81be",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "6af6b328fafccad34aa51bf81633505105870a7ba9d154695462eda04581c133",
+          "legacySha256": "6bd953113f271a0fd44c8b0a1098f6b156d0c43dbc405b0d2016a73a06095df6"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "c8286d6863c8364a9613434e5f566ab284324dae6f95d35aa20f8de815cc6da8"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "895c6bce5f7d0ebbb6ba1d7bb986c0dcc05a289edd65f591b7f2ae4c7d522799",
+          "legacySha256": "30bc4524dfcaedc4f8ae424c8e98bd9a23cab477b506ca631934093a89fb31d6"
+        }
+      }
+    },
+    "4": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 361630,
+        "bytes": 117511,
+        "summarySha256": "0da5602a320db7ad244cb2eb8ae019c3b942af48cd535c2aeab80f19f5b87722",
+        "beforeSha256": "d0465fc520787f86b5a52a84456275c8288665d3c8c579f14a033a9ed2d05089",
+        "afterSha256": "0b50fc28d7d8d29bf108989b1a70e1f4db95805a463fb4f365505d368e340f87",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:894958c948d18e69",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "941e6eff58724d99f2ae2eb30eb6eb3f0b829f7227a1b65404bf77a9c8ac03d0",
+          "legacySha256": "73f7ca1175136e0767434f97a30cd9a5095a8470bddcd16a632914c10bae4fba"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "be504f537b22571c88d9a4c9f3e57831ad35a8c11bf9076d5c7d7c1d57bc911b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "3413f5cc62e66f27d31edfc30ed859dada208f260001839db3228762f91d2c1a",
+          "legacySha256": "60feeb1b0f2799793558fbef880a265ac72ef054108e030af58fe66a89132c50"
+        }
+      }
+    },
+    "5": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 479141,
+        "bytes": 119390,
+        "summarySha256": "94f8431c0c8c78ce7beef0f0d1c042e720abfbab6e99657a469b23e2c6dceb4b",
+        "beforeSha256": "0b50fc28d7d8d29bf108989b1a70e1f4db95805a463fb4f365505d368e340f87",
+        "afterSha256": "88cb36b7750daaf46b06313193028a4272f703d1228eacb92edae075eb0821cd",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:e944f03fcf763a3f",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "53e3bcde3d5285d622fccd54ecc296db5b72629172c71e74ce546ff672f5f306",
+          "legacySha256": "c73233e2ab8a62048a593d408989d37c3ae5559f1e1195ea757df64a39a4600b"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "937d8ed02448cd56b8cc7a4d3fcd822d2eee9a3c0718f4cce305153b1feca080"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "062669393b87b0699cdbd0bdb9baf6851925e1f267c9629ccae3a037a4c28b69",
+          "legacySha256": "5c514350a0eb80db77e57528bc4759739e6272a46e1043868077b0bcd4f1fd44"
+        }
+      }
+    },
+    "6": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 598531,
+        "bytes": 121831,
+        "summarySha256": "5e305bad6b7c9a373cf934d271250c1abe4e0e8f4472a9fe632ca63b065dfc52",
+        "beforeSha256": "88cb36b7750daaf46b06313193028a4272f703d1228eacb92edae075eb0821cd",
+        "afterSha256": "a7c06e1568807613b0872e40e432c9f0995f25eb6b87d503191d1aab0ab201c2",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:ac78ec7d85e66d3b",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "011507db22d614018770f21fa58b31e97537d44b03161e802c3ab958266e52a6",
+          "legacySha256": "d663e48dda397e8c4b5d3697e678ae5ddb3053a779ad4b33e7cacb15539d9160"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "1f0bf41622deef6f3dbc8754aefff98e6574a9c08df86246932b08ed13f9053d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "64784f9c342af75b03235858e22315bc652cb6a1e3cc484ed52016c3da9325f5",
+          "legacySha256": "8e8b37bddb6e502934b67a871a6b155ba5ef2bba5a5c4ed74b7d4e300c7cf27f"
+        }
+      }
+    },
+    "7": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 720362,
+        "bytes": 123787,
+        "summarySha256": "6ad6f3d9671cbca030e876031e8d672aafc3fe9629119dc727ddee3f04a31c52",
+        "beforeSha256": "a7c06e1568807613b0872e40e432c9f0995f25eb6b87d503191d1aab0ab201c2",
+        "afterSha256": "1cce5c05b1684a525acc81aab01b5e69f8e8564a13f2ca1c1c7a3525a45f9c09",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:39f02c997771cebc",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "e25dec5743eea15736184debe2f8de70625702df40f3c9ed77e81389347c2322",
+          "legacySha256": "c3ccbc3552090f173a556f8e7523ba868d204424c6f59c2defc8ec9efe8a5857"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "be934e50b6bdda4e4c276b97f3205001aac6dc9e920b27c1a5cd021dfd13a301"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "a40813d6fd9e4fd47e03a7f804ed259728131ab69190f15a1a0978f2955bc9e5",
+          "legacySha256": "7741f137d72c60b0efae29965082d876df86573547b8c39b97526f86336b6603"
+        }
+      }
+    },
+    "8": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 844149,
+        "bytes": 212619,
+        "summarySha256": "e13cf869a3bd677ff0dfe14e108c85ceda144fab94b248a403a8f25d1caed5fd",
+        "beforeSha256": "1cce5c05b1684a525acc81aab01b5e69f8e8564a13f2ca1c1c7a3525a45f9c09",
+        "afterSha256": "febd702d4a8225ee5d382f4cf6386ce513fd3d3db64827425e581de6e4bd0ea9",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:01c704d4edd645ec",
+      "criterion": "code.run_matching_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’objectif de la mesure ou les propriétés de la cible restent plus concrets dans la version héritée.",
+          "candidateSha256": "f584cd6c7cdd3ea315d078c39f3d2871a36c5ec13eb85b08ec87046aa75e416b",
+          "legacySha256": "8fb0698621346647e78d5be032e9f1bb34d677f69beb3da9d8c981c40244cbef"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "63f007c518f6c5c33545120e60f2fecd41ed526d9b4bcdc0060fe50fd1f76b8e"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels ou le succès officiel ne permettent pas de retrouver la trajectoire ou le motif vu dans l’animation.",
+          "candidateSha256": "fb26638db30cb79c5da199b1b8e3b10379fa465f1b6d4369c39ad77dd0397c82",
+          "legacySha256": "751008c35db9a264329e056135f744ff97a8857d18f26c4868ffe009319c7f3a"
+        }
+      }
+    },
+    "50": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 12886980,
+        "bytes": 400124,
+        "summarySha256": "bcc9d41c9fb5a4017d8e6d1ffc88efa641faf4db8e0da5569ed129a6c32b2972",
+        "beforeSha256": "5891e84fbb0d316f62a54f4525adb96288926c0529f69d4d5fe36b290959168f",
+        "afterSha256": "eb214446cf4f4953625b3612e2236e0fa063400b46110bf51672e3a28733107d",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:28bf4364db51d9ca",
+      "criterion": "prepared.recheck_witnessed_preview",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le témoin antérieur porte sur le contour de sélection. L’indicateur analogue situe le bouton du nouvel essai sans attribuer le déplacement à la pièce.",
+          "candidateSha256": "edf63130fdb361b1a697a99c066208e1ef1b6863dfa467a45ead1c69ac51cc1a",
+          "legacySha256": "2e2cbec5cf6582c54598fbd0a4e58052e0f85e127daad6dc358812fd89054755"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle sépare le déplacement attendu du contour bleu des symboles à retrouver immobiles.",
+          "candidateSha256": "687033344f46dedc53893da619b8c8757fe7b6e34ed528342abee8960882e4e9",
+          "legacySha256": "f9993bf37808c7127d5e46e739475f6c38f14c86077ad10e3593cb512b6c5021"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les deux contours changent de couleur tandis que les symboles restent intacts. Le lecteur peut distinguer sélection et transport.",
+          "candidateSha256": "6fb28c221fd8322c4f2f2e9c6a5fffb3ca9bdc562d7e3f82246f040de713de24",
+          "legacySha256": "dd30fa9075943cd0aee51c59c7461d44b59557368b6da4afc454fb77e4bfc4be"
+        }
+      }
+    },
+    "51": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 13287104,
+        "bytes": 353169,
+        "summarySha256": "c29e947700a45ddb45cf63538a6ebac48b4f42d92fb385f07d87acfe745b78e2",
+        "beforeSha256": "eb214446cf4f4953625b3612e2236e0fa063400b46110bf51672e3a28733107d",
+        "afterSha256": "7898884b35d237261d868fd7c8557778d39f9d27957ea4e562956982fe8b6dbd",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:af77019d9ad3b01e",
+      "criterion": "code.first_separate_measurement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier exemple est désigné sans décrire le motif visible au repos, nécessaire pour interpréter la démonstration.",
+          "candidateSha256": "4507e9cd1976642f23c06990e6809076bc198755ffaafbeee2977a919e2f27f0",
+          "legacySha256": "01ded59c2f313ce5eddc17d6555c5bfa2bc49ab6802fcd5bc2060baf633d6c94"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "2cdcf00c8bbeff335242707a55fe70acbaf6c151c62c3758e82f972c521fc6aa"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un volume de pixels modifiés ne décrit ni l’instruction mise en évidence ni l’effet physique du démonstrateur.",
+          "candidateSha256": "57baeaf1b2dac77a49e7d344e82b8702c539173686522e1e75b364958fbf25e0",
+          "legacySha256": "969fd206a1c44ae9d949df180d2a286fb3e53a58fb43d0eaad989b46986b6157"
+        }
+      }
+    },
+    "52": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 13640273,
+        "bytes": 347684,
+        "summarySha256": "eed7c8039b83311d89a1e53f6db2e18713d388bee127b8c231fc0104d014933e",
+        "beforeSha256": "7898884b35d237261d868fd7c8557778d39f9d27957ea4e562956982fe8b6dbd",
+        "afterSha256": "5711d8b70302b12a652c7ffe8e016e67c7d2dd805dd3541b68b63b6a2daafc56",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+      "criterion": "code.first_separate_measurement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier exemple est désigné sans décrire le motif visible au repos, nécessaire pour interpréter la démonstration.",
+          "candidateSha256": "c79a6f8bc6527ec98c0ab8ff4756e4b45d6d01307cb73975868fd215fa1d2cc4",
+          "legacySha256": "4930bff93f354b71ec47eeb97635ccfc4f007754ccdf442bef5fe890c5adb160"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "2cdcf00c8bbeff335242707a55fe70acbaf6c151c62c3758e82f972c521fc6aa"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un volume de pixels modifiés ne décrit ni l’instruction mise en évidence ni l’effet physique du démonstrateur.",
+          "candidateSha256": "26242a7095ad06de9c4b40ab4b427b1fa81325c7469f03c3634f00df900541ba",
+          "legacySha256": "767457854c71e9083086791346366bdb106c7be1900a22580a7bb5153a8f9135"
+        }
+      }
+    },
+    "53": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 13987957,
+        "bytes": 346228,
+        "summarySha256": "cb840cbd41aac7bd946525b8118f496fcafc74f9bd2e92f0331f5a3816f189bb",
+        "beforeSha256": "5711d8b70302b12a652c7ffe8e016e67c7d2dd805dd3541b68b63b6a2daafc56",
+        "afterSha256": "fb53ee0900cf2e725beac4e85c09e86fcef19df9958cfea587301584e17868f4",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+      "criterion": "code.first_separate_measurement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier exemple est désigné sans décrire le motif visible au repos, nécessaire pour interpréter la démonstration.",
+          "candidateSha256": "fdd2931c1398949e1d6fa1c21df3511c8299246317a75fd6eff629d9128a286a",
+          "legacySha256": "590fecc55d6992af2899d6c652bcd8bc98aba4fe5fa3a400a7a6945f9072c876"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "2cdcf00c8bbeff335242707a55fe70acbaf6c151c62c3758e82f972c521fc6aa"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un volume de pixels modifiés ne décrit ni l’instruction mise en évidence ni l’effet physique du démonstrateur.",
+          "candidateSha256": "a99f4396407e2b032f440355a658359b99ad01166fd496e9fd5c8037b2dd25ab",
+          "legacySha256": "f3dbc2044bd5a64508b7a561b507e36557e99a1642c57b661785ecc43b2f7c2b"
+        }
+      }
+    },
+    "54": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 14334185,
+        "bytes": 346689,
+        "summarySha256": "0c89edceef5f122c4e2c7ef80f7489bfd707576622bb861b66fbde3f81fb773f",
+        "beforeSha256": "fb53ee0900cf2e725beac4e85c09e86fcef19df9958cfea587301584e17868f4",
+        "afterSha256": "7228e25d2fb8490212f8bf5bbc37ceccf8ce35dcf36db19535e5fb48300229d8",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+      "criterion": "code.first_separate_measurement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier exemple est désigné sans décrire le motif visible au repos, nécessaire pour interpréter la démonstration.",
+          "candidateSha256": "93286bda7f1703aa558cd712fb27dcc340096a341705e1f253ae8f2d035f7db8",
+          "legacySha256": "9a497c0ec8360fe01ab5236a7baad7cd5e1f6f1a99958722c735d60b84c5b6cf"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "2cdcf00c8bbeff335242707a55fe70acbaf6c151c62c3758e82f972c521fc6aa"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un volume de pixels modifiés ne décrit ni l’instruction mise en évidence ni l’effet physique du démonstrateur.",
+          "candidateSha256": "57baeaf1b2dac77a49e7d344e82b8702c539173686522e1e75b364958fbf25e0",
+          "legacySha256": "ce328c86f8fd5aa73f6329df03270cf1e5b3f9bf64cdf1692db428ff8b883f17"
+        }
+      }
+    },
+    "55": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 14680874,
+        "bytes": 349500,
+        "summarySha256": "e16b82f0cf4b24a9995660eb4c91fdcc603c1518f3e1657d99e64b57028d39d0",
+        "beforeSha256": "7228e25d2fb8490212f8bf5bbc37ceccf8ce35dcf36db19535e5fb48300229d8",
+        "afterSha256": "f5596222c26a73786f0392be54a21ae08340040c740053783852ff512f2a1612",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+      "criterion": "code.first_separate_measurement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier exemple est désigné sans décrire le motif visible au repos, nécessaire pour interpréter la démonstration.",
+          "candidateSha256": "d11276056dc45a1a56ab63a1f1f98a559b0c582738b7e4395d79e7f5c9b9cac7",
+          "legacySha256": "52aa9bac7166148be8de547537d1ae8b870eb2f0976398560500af5cbd720918"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "2cdcf00c8bbeff335242707a55fe70acbaf6c151c62c3758e82f972c521fc6aa"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un volume de pixels modifiés ne décrit ni l’instruction mise en évidence ni l’effet physique du démonstrateur.",
+          "candidateSha256": "1833e7fcc01b462bfb85ca4f05385f158fe35616ab6ef4a32f0fe39b56d7fd21",
+          "legacySha256": "0e4ca41f28bf1b401e0ac04e5a968a791d37053e53c28dec824f3bc8f53dfab6"
+        }
+      }
+    },
+    "56": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 15030374,
+        "bytes": 310722,
+        "summarySha256": "46da62f7b54f1540b18ce473bd0828144dd8d7405d673d3adf9cb5efb619d37e",
+        "beforeSha256": "f5596222c26a73786f0392be54a21ae08340040c740053783852ff512f2a1612",
+        "afterSha256": "cb126eb5805b5d461931fcdc473b70a095eb4205eb9f34f24563209b0b5edbb9",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "a42e5f17c21ed19bab0562ac503e97d8cf43534172f3e8c5d5673b7870547bf3",
+          "legacySha256": "5bac8b7bf170886e07f61d3765f7209c8f8b7232a595933c36e3225a61061157"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "ed49cfdcf88b5982af1b05c4a08d5d26d92859cb7ea79b2b066190083fae0604"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "bda43d77ca379172ea17c444b8c454eb6f65dc886b20bd3cee6909cd39dd7617",
+          "legacySha256": "332af0828b2fbc3ef96b548a07b9762ede9c8e2211d16cf2ab974fe157063517"
+        }
+      }
+    },
+    "57": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 15341096,
+        "bytes": 382645,
+        "summarySha256": "d97c02199de0838e6126f05f433e3a320e68d66f4ab0c974e678b0082b7764b5",
+        "beforeSha256": "cb126eb5805b5d461931fcdc473b70a095eb4205eb9f34f24563209b0b5edbb9",
+        "afterSha256": "59e1bf932cf6be164173f070dd57da69d9b850dcff398c39836e7f932baf0394",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:88cfd64b6bcdfcd6",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "2df01d770ebc929b82e3bdbcdd19e04e6b125de51ac6e3b4179313c53055678c",
+          "legacySha256": "548fa85e71f1acaa482a838480444a1f480cc2dfacd7ce9211385171f95d08d5"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "caad023e8c3344d51ead4cfb33da99c3a59d6237087ba0981a73e9def22d58f0"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "50e35072867a65363286ebf1ad9e26e52e9bcfbeaa0bb5b3735fde2b11512969",
+          "legacySha256": "4e644d630a633ef0c2e0210e9294f3cf9c09b3dc7a35994a4a6a08518c0955fe"
+        }
+      }
+    },
+    "58": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 15723741,
+        "bytes": 381205,
+        "summarySha256": "a79e8354d4970a5aa999dd3ffc857fbab800f1184ee3346587ee6166293c3697",
+        "beforeSha256": "59e1bf932cf6be164173f070dd57da69d9b850dcff398c39836e7f932baf0394",
+        "afterSha256": "7abc7ad72e7a6900f09795b01c14ea99d8f194e20a90eadf385f8c7cff1dbd90",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:36c04b3083064247",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "e3601a06824cc1514ff07fd16f4ed5afe97f6ed077388af8cdfc15eb52549965",
+          "legacySha256": "cd806fb4a5e80d64dfa60f298890a194d7eed61c1be58635a94fc7a290d4f96d"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "d07096c793e048f1c939e4fc5086ef3af36a7a8575de2521885233cbf1a7c64a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "f1a040964dd5e245feb3d69fa3b4643cc7afd062c12fcce05efd4baf1645f0de",
+          "legacySha256": "77f6aa6ee794420bc9002ce6f3b9f844575b228928d565a3641414baa347ec8b"
+        }
+      }
+    },
+    "59": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 16104946,
+        "bytes": 379744,
+        "summarySha256": "06995f3007ce07df4b3cc535585be01bd526b5b392e15c4183391e7601018109",
+        "beforeSha256": "7abc7ad72e7a6900f09795b01c14ea99d8f194e20a90eadf385f8c7cff1dbd90",
+        "afterSha256": "37aa9675bd24585810c725a2d793df2f6ba2663c28e6038b566e0c787c5129b7",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:0e7ee39a6eea4be5",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "49827fad89c4c45e082c327dc6d5134a8246f483d41f97df9acec809d9376c75",
+          "legacySha256": "2d07d4863b98ea09e9865c89152372231810e6e9878ee8f64b3d3ace00a187dd"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "c8286d6863c8364a9613434e5f566ab284324dae6f95d35aa20f8de815cc6da8"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "d5c96d3865f40c91a3c194745106b79025310a67d6844ebb517e2d7d96ff0a3f",
+          "legacySha256": "80de460791c4598bb30de863a9d245776741b3f89ec8cf16752f0bb452c5a9b8"
+        }
+      }
+    },
+    "60": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 16484690,
+        "bytes": 378306,
+        "summarySha256": "5eebc646dd6df734849d10599866c9b8ced3c1a7edabc8d37412106db9a79812",
+        "beforeSha256": "37aa9675bd24585810c725a2d793df2f6ba2663c28e6038b566e0c787c5129b7",
+        "afterSha256": "9b42d584937e14362c74a681d21de568f7dc17efc672dd233edef055963a1122",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:7c45c22fcfc6927e",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "fc67ba7828843ebe46f724087df9874104e0fa0da079b0a5947de163f6592e08",
+          "legacySha256": "52bc1d8e99806acd7245bf9bafaca8f36cf158137b892a8aaca6acfb7f4b6488"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "b74b50ff7ee9e94c160d13f71bc57bf3da03fa35918a64beda7feda1270f612a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "4686e157b2be863df8143cffe24af16d07b76ef0e44ad8a42a2da57ed1ab7cda",
+          "legacySha256": "b0907272e22bc37c59f6b3c0287d23d92799c72c35b44560b8d939e44026e0b5"
+        }
+      }
+    },
+    "61": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 16862996,
+        "bytes": 376522,
+        "summarySha256": "cc33253056eb93baffb7f475b6bd05bbf4986dadd438b10bbb861aa046a305b6",
+        "beforeSha256": "9b42d584937e14362c74a681d21de568f7dc17efc672dd233edef055963a1122",
+        "afterSha256": "c925fadc2e86e1a416d59042af5ff50b17f4fafc04416e4c5453d7ae6f7c44bb",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:538b497975a4ac74",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "03f691cb782dd1f6ee2095bc3dc0c70caaa7069d44de6f5089fdb4e3442cdc0a",
+          "legacySha256": "23ae5286d8f4bcde6cc48df72940dccc12907b61af1cffb0a1a784e9817ea82d"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "33c174740734f13f8aaaa5b812976dec7647c32aeba658aba03128ee1c4730a2"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "3aa6a29dd99b846d6425b23f90118168f476056af5e4924092d226175ab928cf",
+          "legacySha256": "1e31a4b9f16d0e483eda883041df7b8d882a64ddde84dd6603f47a3d3eb79d61"
+        }
+      }
+    },
+    "62": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 17239518,
+        "bytes": 374317,
+        "summarySha256": "c35809e9da9a44341ca698838983127a81a52f9cc3d1309a44c342c8f20c939d",
+        "beforeSha256": "c925fadc2e86e1a416d59042af5ff50b17f4fafc04416e4c5453d7ae6f7c44bb",
+        "afterSha256": "00d92974a91de032445737de92d6931e43186864575b92fd1c5c07a0a6b2fbd7",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:1952438519c07449",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "f6a87b35d2296473861428aba2d0a21630f078177bc0298ee83519a38cfb4a19",
+          "legacySha256": "a3af5a546b6d59e3cd3a8173d9f660fa2823e0f948b632aad77f0a4da917dc0a"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "be504f537b22571c88d9a4c9f3e57831ad35a8c11bf9076d5c7d7c1d57bc911b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "ce7403b02de622f0f9d3f081a93c7bafdbe89ec51d4cc874807d66002c59c516",
+          "legacySha256": "5dc72affb9e32959130ad3816778cb0d11131b1cc48b9f4cc4abf7ad1bb42212"
+        }
+      }
+    },
+    "63": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 17613835,
+        "bytes": 374233,
+        "summarySha256": "64467430e548d69ebe866a9d7cbba658dd754d62674034fe348449e9323159e4",
+        "beforeSha256": "00d92974a91de032445737de92d6931e43186864575b92fd1c5c07a0a6b2fbd7",
+        "afterSha256": "59efd5449639b96a88da3813760563591aa8c0d7a4f9008aa7673f977bb0f120",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:e8fed4fbc90de1c2",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "07938cb8f9dd1d368f773cca4a6aa74fc403a2007923cc8f1c17442f19326aba",
+          "legacySha256": "81f006c0038eca4e234b7bc3f138d78e76009fc4a578963a4eb1e96ace44597d"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "937d8ed02448cd56b8cc7a4d3fcd822d2eee9a3c0718f4cce305153b1feca080"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "de9cadea99567599360fd756ce517e0c31ef6ad5e98573ceea9664dd3334d26f",
+          "legacySha256": "246fdbaadfa173991b868e466810f0828495e981c63a22252457b0c9c1a6770d"
+        }
+      }
+    },
+    "64": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 17988068,
+        "bytes": 375049,
+        "summarySha256": "d33000527fa1bc02c94a2ddb91aadb3f243168fc6274fc301e2c48320457c27d",
+        "beforeSha256": "59efd5449639b96a88da3813760563591aa8c0d7a4f9008aa7673f977bb0f120",
+        "afterSha256": "5e3fe7521f4fc0034465cc68deea8136e56f9018c22d2a30912b029392936555",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:5b45b67c5e221771",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le point est situé mais le motif de réglages nécessaire ou la direction exacte de la transformation reste à reconstituer.",
+          "candidateSha256": "2c194fe752b0b8df65771a873998d55448ecc151e218221d2b5cc0035a008832",
+          "legacySha256": "93daaa405c87f65d9821d5153a1293eb8a078c9b24adcb7d48e025c66738b07b"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "3b165860b3ed2f8331532e6d5945f1e9bff4eaa994dfe50376594e642dee087e"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "726b2b45184e98510e243c92f1e244161fdf8859e4ba15fef0507cde9ce5f911",
+          "legacySha256": "337e82e669c27e904a93e6b6d971009bba6304d005fed818362390904a851e45"
+        }
+      }
+    },
+    "65": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 18363117,
+        "bytes": 370965,
+        "summarySha256": "d46e80885d4ae3363bfc5afdf4725b02447a6af2530234e19d9ab1864cc24ce0",
+        "beforeSha256": "5e3fe7521f4fc0034465cc68deea8136e56f9018c22d2a30912b029392936555",
+        "afterSha256": "35e706f99f4c2124ddb6b5821bf51864782d4c2d1f235968e27982d0e4fb72da",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:1eb17d3b3365952e",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le plan distingue le motif complet de changement de couleur de l’activation courante. La progression vers la cible violette est explicite.",
+          "candidateSha256": "79882fd7d55bfaeb7a04168372273ffb26551a3b595b02e0f1a8160e72c9b04c",
+          "legacySha256": "6a0e24c7150435f43a4acaba7b8316f4eae47bb0ec0d672509e0a5e852711978"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère vertical et la position du commutateur se complètent. Les autres états et la pièce servent de témoins.",
+          "candidateSha256": "58bd2fed06014b5d542499068158eda85a775e2ba6c18e6c165a99db5013a97c",
+          "legacySha256": "19cd2fc6759b62d8bfc9ea6f8eb855d174ac8693dc0541d63b483f343edf4193"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "ee8c4c7a9dc103fbed350b0321427975e84503a8ed4a6ded2d683025252c0ead",
+          "legacySha256": "d76d8cfb46cd225e09d804b314e4bf5b42ae8be5a5ac9758ace0761ab5af2859"
+        }
+      }
+    },
+    "66": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 18734082,
+        "bytes": 370699,
+        "summarySha256": "d6ace52b4777056da2e6e3e7d87599bfd170343e1600cd36d8e47625a04df176",
+        "beforeSha256": "35e706f99f4c2124ddb6b5821bf51864782d4c2d1f235968e27982d0e4fb72da",
+        "afterSha256": "36f2d61b5c9be9ab535d495f2f848380331ebebbc56e077c0bf801b86e2ed3f7",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:66:frame:b5a5b28ded86fe68",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le plan distingue le motif complet de changement de couleur de l’activation courante. La progression vers la cible violette est explicite.",
+          "candidateSha256": "a5c19a61dbbba9522a3ec5aa79c7d064c36c1b4012dec5fd9390d26bc3bd4108",
+          "legacySha256": "64e5c68c3140aafa4d60613257485742c84491d97adb01fc7229539ac9fc88a0"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère vertical et la position du commutateur se complètent. Les autres états et la pièce servent de témoins.",
+          "candidateSha256": "2e04c7920afb38250cec59d2bd6b3bcf7d88cc6f23049a854bb831144b3b1355",
+          "legacySha256": "8a9fdb649f9c5e21558e21bf52819075cb60c2c94eca95b79e47dab50c45f40e"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "642e88113c7575ae3455302c470844388cbbc3b3f45a88b30d1707011c306b71",
+          "legacySha256": "c2871ffaa6b75b8c0c6ea732f4109bd06b2a0c48d0b8cc1c124ba89e41bfc157"
+        }
+      }
+    },
+    "67": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 19104781,
+        "bytes": 370841,
+        "summarySha256": "e73e14b0555c9148273f6294ade883ad1ac9c604c485a44eb2454d4c4183d6d1",
+        "beforeSha256": "36f2d61b5c9be9ab535d495f2f848380331ebebbc56e077c0bf801b86e2ed3f7",
+        "afterSha256": "e656d14590cb0c9594b61086e96b6fa6f55327e8dc3410188241a40c55d1485e",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:0105ddb553ba37f4",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le plan distingue le motif complet de changement de couleur de l’activation courante. La progression vers la cible violette est explicite.",
+          "candidateSha256": "626e543b177d0efbc75cf2bb6ad0310bd19dc59b247bb3c0f81f44f025ec33b0",
+          "legacySha256": "a18113e91e44e194565db1870378491e239f3db7dcf869881e5c832b6769dc95"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère vertical et la position du commutateur se complètent. Les autres états et la pièce servent de témoins.",
+          "candidateSha256": "c0e8aa986e25f6a051d0f41071b34b4256dac4707bb4f0b8ff71db42d1392a74",
+          "legacySha256": "46bbf65f7d237792ecad668bd9e77a49e812a32e6f30cd2c7c4d98006334ffa1"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "1efb74d78d64edc7e82e3427b39fbc0276704a78b4342a0eefe1dbcbb3d0876e",
+          "legacySha256": "c478c41a840c0bf72321fe53a46ea164c4ba0dab76d7275c63c726290b1004b8"
+        }
+      }
+    },
+    "68": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 19475622,
+        "bytes": 370466,
+        "summarySha256": "3d4972f0f70906c3cec3ec836f5d43c5639552c9cd50f1ee05af809942ce239b",
+        "beforeSha256": "e656d14590cb0c9594b61086e96b6fa6f55327e8dc3410188241a40c55d1485e",
+        "afterSha256": "ee673b031f136518e341ef4667c7d129f31491bce73d756eed8e08ae097b95af",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:f7d3bf0e96c8069e",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le plan distingue le motif complet de changement de couleur de l’activation courante. La progression vers la cible violette est explicite.",
+          "candidateSha256": "741fe7e98a86b6e841f04ecd831025318a9059528d597bd869c9343d2b070531",
+          "legacySha256": "3c7e04a12141fdfe54fcd3dcd9464fbe834d9e7cd906b84a7f2d2dbad7406976"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère vertical et la position du commutateur se complètent. Les autres états et la pièce servent de témoins.",
+          "candidateSha256": "8f5867a8c2e09f60b6e5e0096b8183969c9d21ade261733dd1c705cec6765240",
+          "legacySha256": "8b031eb83db1effd92eb6f06ce0398d4736d1622eb8794cfd75139d02c3b93b7"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "6104068815513b6685dedbef45db3f7ff7f2b12b63e6e8f6102e596fd80caf78",
+          "legacySha256": "04a4a434152cdd4c393f40197e34b480b5cc98e5f0d4408c4acf0053551b21c1"
+        }
+      }
+    },
+    "69": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 19846088,
+        "bytes": 370194,
+        "summarySha256": "e47db78e4e3e573dcd7e47f5703edcda9c3e5343e9c1d6ced2c705722b7c5597",
+        "beforeSha256": "ee673b031f136518e341ef4667c7d129f31491bce73d756eed8e08ae097b95af",
+        "afterSha256": "e2a342ea3264f7d27802b11a9f9193877222a242572beb92955b510487f86877",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:b22917a8b9279ac0",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le plan distingue le motif complet de changement de couleur de l’activation courante. La progression vers la cible violette est explicite.",
+          "candidateSha256": "e7ef742902ef9c46745e91f8fb6a328c64bfc6e9bb77332f24f4c4f2bdebdbff",
+          "legacySha256": "05f5f1f62a2652f6ca99d1aa5e3eaa9e2edb48dbef07f4f8f556c5477897b08f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère vertical et la position du commutateur se complètent. Les autres états et la pièce servent de témoins.",
+          "candidateSha256": "4128ad16fece4fb40a93d90c3085bc134e342252ac208a2493b1cf808e254816",
+          "legacySha256": "9a99124e8a7b0d3d29a78c788b505003e00e9a16c20101703a6962332fde8286"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "e85b823735bef136dcc242033bce1b6fdc0b4c68fd6df54a786aa998af31b722",
+          "legacySha256": "cff522fe17175f01ec735c0e7ffbaf5a6ba64c1dbc4b83cbeea0f54555a82a09"
+        }
+      }
+    },
+    "70": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 20216282,
+        "bytes": 365199,
+        "summarySha256": "7e4fb944764bf9a123dec5924d4edfbd78ef656a02e2d0429aced6bf0b274ff8",
+        "beforeSha256": "e2a342ea3264f7d27802b11a9f9193877222a242572beb92955b510487f86877",
+        "afterSha256": "935b9fd5f1d40fa55b464ff035de455ad7c566c3b3eb83008a7934ca560dcc07",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:87b60c1e9df5738c",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le plan distingue le motif complet de changement de couleur de l’activation courante. La progression vers la cible violette est explicite.",
+          "candidateSha256": "6fd9d5ec6b23be14b913eea240c6b3c87364d6ec9ffaf7fe0b14c829662ad487",
+          "legacySha256": "dd498a4b99446c5b5bff6d34634ff437b04d2d4f74d8d135caef925f3d1c708a"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère vertical et la position du commutateur se complètent. Les autres états et la pièce servent de témoins.",
+          "candidateSha256": "1f56b7b70a84ad92719798fdecfe36c348c56f41a851fa1ade2f733488856dda",
+          "legacySha256": "72be07c2712022a4da759b202520c8da679f3e56a45f4a5fd9dc42f0bdf09dbb"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "8abde68153e1d1ef26047bdc4e6cdf8bdb7c9ad17d2d3c4e55dff48b248a21ec",
+          "legacySha256": "978b22bd9b198222a8ff8070cbfbfc98df7ed2c786a73443d628b85388253b85"
+        }
+      }
+    },
+    "71": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 20581481,
+        "bytes": 469037,
+        "summarySha256": "c6f2f79509f63f91bf10dab969cd212ee24007c91627ab37f51bdf4e9f94f5d9",
+        "beforeSha256": "935b9fd5f1d40fa55b464ff035de455ad7c566c3b3eb83008a7934ca560dcc07",
+        "afterSha256": "69c29a21b3bf80842f47a66d63b0d39d7358a97686903a471cb0153f31079db4",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:71:frame:2d3eae40416291c6",
+      "criterion": "code.run_matching_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’objectif de la mesure ou les propriétés de la cible restent plus concrets dans la version héritée.",
+          "candidateSha256": "0d3cabdb5715cbe89c52931a77907bdd9593cf2192baff95b289446ce7b12aa3",
+          "legacySha256": "900410d324a585354a175fee52c93693956f8dc61ddb879c5ecf401a75ef6daf"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "c3ad4e7efc6336e479b8d3fdc29d98d0d13f0bf99ac317b712c83c66f342dda0"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels ou le succès officiel ne permettent pas de retrouver la trajectoire ou le motif vu dans l’animation.",
+          "candidateSha256": "971c12f401cf93d8169d002c168a4684bc51ef290435201f44bc25441d773df3",
+          "legacySha256": "6b2ab64f537c72d42d263fbcffc20efacc88c8d34ba4cf55e2862d99564b8429"
+        }
+      }
+    },
+    "98": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 29915245,
+        "bytes": 411495,
+        "summarySha256": "12858dac631ee5c6d1d2a2c20346445930d02c61e52f11c2e64b52f5960a3af1",
+        "beforeSha256": "56022a8bc00c8ec130c4c34c88b15db460d07f94cdf965b5eac2f7d18111469c",
+        "afterSha256": "af8282c673b8dffe400dabceb574ad40c8140ed3bf9cc9ca44e67bad94ec9795",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:98:frame:184f6ef3e74efb2e",
+      "criterion": "prepared.recheck_witnessed_preview",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le témoin antérieur porte sur le contour de sélection. L’indicateur analogue situe le bouton du nouvel essai sans attribuer le déplacement à la pièce.",
+          "candidateSha256": "bf7bf6b16f0e0624ae6904a803913b3bf303f3f70e73f70af6ae5d31bb04956e",
+          "legacySha256": "a7e137bee3156fee2d81d47835a97923106c990987cdffb9b1250435c49a5f7f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle sépare le déplacement attendu du contour bleu des symboles à retrouver immobiles.",
+          "candidateSha256": "25d3bafbd2d012aa64418be0a9c85e4c298b491d154f0c929ca4906a45485423",
+          "legacySha256": "4dac33e3da514534ea6508d2d1167dc18f24267a475260565a6e02ba57d1f4bb"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les deux contours changent de couleur tandis que les symboles restent intacts. Le lecteur peut distinguer sélection et transport.",
+          "candidateSha256": "7149507a71b0a36d269d6a51176157df1bcbc5c90800f39067eac977724b6a46",
+          "legacySha256": "4625de9834de9efe4c8ba00558aa227cc7a7dcef94cb1a1b985d1e178a8e146d"
+        }
+      }
+    },
+    "99": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 30326740,
+        "bytes": 354638,
+        "summarySha256": "c206781f0b1f962c7be61a679018d96aed1fd0e06457c5f210318e07f68d2bd3",
+        "beforeSha256": "af8282c673b8dffe400dabceb574ad40c8140ed3bf9cc9ca44e67bad94ec9795",
+        "afterSha256": "78af108b8b25237f773a6ba6137bddafc873190cff2167ebba5bb05f5dcf2846",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:99:frame:ff7a5b1718ce2cae",
+      "criterion": "code.first_separate_measurement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier exemple est désigné sans décrire le motif visible au repos, nécessaire pour interpréter la démonstration.",
+          "candidateSha256": "5dc408cc3be23d297c65f5cfe840c7a2ff2ab17854b0ae44dbc278872d40e909",
+          "legacySha256": "9fe81f5d02bef6fca60476b50861e42f7a4a41bcc093cf2257ad6735636b57a9"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "2cdcf00c8bbeff335242707a55fe70acbaf6c151c62c3758e82f972c521fc6aa"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un volume de pixels modifiés ne décrit ni l’instruction mise en évidence ni l’effet physique du démonstrateur.",
+          "candidateSha256": "57baeaf1b2dac77a49e7d344e82b8702c539173686522e1e75b364958fbf25e0",
+          "legacySha256": "d5b619fdd34ac99687d242ef519335043ca2d0e8910f06facc830da07b0c0538"
+        }
+      }
+    },
+    "100": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 30681378,
+        "bytes": 355848,
+        "summarySha256": "2f3195b1b5dc365c36cf0523cd880e0e0b3c94516cbaa1224dd8a3c195c25b04",
+        "beforeSha256": "78af108b8b25237f773a6ba6137bddafc873190cff2167ebba5bb05f5dcf2846",
+        "afterSha256": "3203ec1ad50402ec7d35acec4107794aec42673cd4f7c5b38bfe07f8af1b8cd9",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:100:frame:67e0c11911a05962",
+      "criterion": "code.first_separate_measurement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier exemple est désigné sans décrire le motif visible au repos, nécessaire pour interpréter la démonstration.",
+          "candidateSha256": "fdd2931c1398949e1d6fa1c21df3511c8299246317a75fd6eff629d9128a286a",
+          "legacySha256": "b6082239ebc29642743c7d6447e77cc9ed1b709bcb8d75f2643b25fad9d141c3"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "2cdcf00c8bbeff335242707a55fe70acbaf6c151c62c3758e82f972c521fc6aa"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un volume de pixels modifiés ne décrit ni l’instruction mise en évidence ni l’effet physique du démonstrateur.",
+          "candidateSha256": "f3a3c3cf22f56887cdc174e30421fb5894482012436530b6a346f640800156ef",
+          "legacySha256": "417fe2f7dc7cb4b6938403f7488ae6e2e2974061dcfac8c7761dfd67a4bf0099"
+        }
+      }
+    },
+    "101": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 31037226,
+        "bytes": 357780,
+        "summarySha256": "0b62b78e2f58952de8b94da2143f224964672da245f2325ebec8147a2ae809ae",
+        "beforeSha256": "3203ec1ad50402ec7d35acec4107794aec42673cd4f7c5b38bfe07f8af1b8cd9",
+        "afterSha256": "c17f2a147fb3d08038314ff1b1dc3b1a0690ee7ee9df0984ef1b8263358aef03",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:101:frame:6dda4f7973cb764f",
+      "criterion": "code.first_separate_measurement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier exemple est désigné sans décrire le motif visible au repos, nécessaire pour interpréter la démonstration.",
+          "candidateSha256": "93286bda7f1703aa558cd712fb27dcc340096a341705e1f253ae8f2d035f7db8",
+          "legacySha256": "045a7216f5af638dd5223775040f1322abb34d3997b75af0afc5e22838b37bac"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "2cdcf00c8bbeff335242707a55fe70acbaf6c151c62c3758e82f972c521fc6aa"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un volume de pixels modifiés ne décrit ni l’instruction mise en évidence ni l’effet physique du démonstrateur.",
+          "candidateSha256": "44ddd8afc39606f1c7b8ad3547461a236ad0812402ed46b9ad69bab90ec27059",
+          "legacySha256": "c9e351f4cb76ee0bfabff211f739e9a71750c4c1571f4c4283d5b6f50b0ea55a"
+        }
+      }
+    },
+    "102": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 31395006,
+        "bytes": 360020,
+        "summarySha256": "dccfc2abe05ccc4a963ed1bd5d72a093e980b8f455c2206af002c69e52b181e6",
+        "beforeSha256": "c17f2a147fb3d08038314ff1b1dc3b1a0690ee7ee9df0984ef1b8263358aef03",
+        "afterSha256": "4fc4b7a4c8f72169b0ea85b5e0573c597557765d66408cbe2f9a31f1192f1348",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:102:frame:8cc290506a06ff6c",
+      "criterion": "code.first_separate_measurement",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le premier exemple est désigné sans décrire le motif visible au repos, nécessaire pour interpréter la démonstration.",
+          "candidateSha256": "d11276056dc45a1a56ab63a1f1f98a559b0c582738b7e4395d79e7f5c9b9cac7",
+          "legacySha256": "5cb7d238a482e3f7b35ccc13e43e2262ffa799104d259d540eb5dcab0b867328"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Pas de Check dynamique vérifiable pour cette décision.",
+          "candidateSha256": null,
+          "legacySha256": "2cdcf00c8bbeff335242707a55fe70acbaf6c151c62c3758e82f972c521fc6aa"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un volume de pixels modifiés ne décrit ni l’instruction mise en évidence ni l’effet physique du démonstrateur.",
+          "candidateSha256": "f3a3c3cf22f56887cdc174e30421fb5894482012436530b6a346f640800156ef",
+          "legacySha256": "c376e26f9efbb935b031b41247c4e423e26b2e265795fa8e344cb12e5816a17b"
+        }
+      }
+    },
+    "103": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 31755026,
+        "bytes": 371962,
+        "summarySha256": "88ae8b8947026545cee0cb02ac3b82caa9a9377bff702325f1af858db3859494",
+        "beforeSha256": "4fc4b7a4c8f72169b0ea85b5e0573c597557765d66408cbe2f9a31f1192f1348",
+        "afterSha256": "1ba494562a01f1076f82ebddbbf5e0c8491cfcbc4b46f6ad0dd4facc3e24337f",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+      "criterion": "code.unmeasured_sequence",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les six colonnes sont identiques. Leur effet est inconnu et le bouton de mesure est localisé avant la première édition.",
+          "candidateSha256": "c8784937e61f7581d7c38e190472e543628850e63abee469b614ac39dea8e89c",
+          "legacySha256": "75e359eb78026b527bc56ea104ff586dc6ed4622519a6975eea83e5abbc154d8"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Contrôler la position et la forme à chaque mise en évidence rend l’hypothèse de pause testable.",
+          "candidateSha256": "cb761fd9dbde8ac2d3f3ab65a1efb902d4baa3b91d8dc3c45a3937c1b6e5d95d",
+          "legacySha256": "756920583ba2088982290ae4ceb043bb035aaef1400036e54f4f2d015e0bb919"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La pièce reste au même endroit pendant les six étapes. La pause est désormais mesurée.",
+          "candidateSha256": "3e6de602fe812facae2631364fab6523371ff56e36506ddc95bc3d7f09c78fef",
+          "legacySha256": "874bb93b3d4e53ba9aa02ea4b7b63777ba13a93cf963ec1a6f6fcc332efffeb2"
+        }
+      }
+    },
+    "104": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 32126988,
+        "bytes": 327543,
+        "summarySha256": "60f3bfd6401723cac598be63cda81c37d88da5606b28fffd35d68e6f0a5a1987",
+        "beforeSha256": "1ba494562a01f1076f82ebddbbf5e0c8491cfcbc4b46f6ad0dd4facc3e24337f",
+        "afterSha256": "9fd59e63a99b9c643a13a303a6ffc2bf7366db8512f8d6ad3b0bf693f2a73b74",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:104:frame:fdc523abdc1d2c88",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les rangs 1 et 6 expliquent l’instruction de montée. Le point de réglage et la destination sont distincts.",
+          "candidateSha256": "bb50b2d074a76eb56f766a8ba2e08da3d0c266177b8452ae65a35c24f7841118",
+          "legacySha256": "e41f931475ed715fa3eb52327cb9565698faf4adfb3fd62df38d5d0b624b8d53"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère vertical et la position du commutateur se complètent. Les autres états et la pièce servent de témoins.",
+          "candidateSha256": "a80e99724496779757180fb86fe909f7adfd93dc0334ac7c78970bd015ea7a76",
+          "legacySha256": "d07096c793e048f1c939e4fc5086ef3af36a7a8575de2521885233cbf1a7c64a"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "f1a040964dd5e245feb3d69fa3b4643cc7afd062c12fcce05efd4baf1645f0de",
+          "legacySha256": "77f6aa6ee794420bc9002ce6f3b9f844575b228928d565a3641414baa347ec8b"
+        }
+      }
+    },
+    "114": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 35433641,
+        "bytes": 406657,
+        "summarySha256": "2180e22f055372b38d9c6123ee854c04cf945ed86f4b335643a8fb80bd1bc41c",
+        "beforeSha256": "b88b2c6e7fed1935e925d29610e67b21a8c302f70bb707248f413f489601e1ff",
+        "afterSha256": "ba8a0d697b40e7adc66f1e433c4fc147cd3de02093475f31b482dbf0a34fb479",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:114:frame:b2098fbf5d1a7e95",
+      "criterion": "code.run_matching_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix du trajet, le moment de la pause et la cible précisent la fonction du lancement. Le dernier trajet tient compte des étapes bloquées.",
+          "candidateSha256": "14949076bd7776201b64c3b20c19721fcd5c2a91117a5ad63b0145865b4dedb5",
+          "legacySha256": "8fb0698621346647e78d5be032e9f1bb34d677f69beb3da9d8c981c40244cbef"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La séquence ordonnée et la position d’arrivée sont vérifiables séparément de la validation officielle.",
+          "candidateSha256": "292557bdd2248f0569351c33e314d40854909db9bb4b55f92eea5a8071576a5c",
+          "legacySha256": "546b792d2356c0a9e9f3c09907cca94a7c217f9a5c72faedf0b94755d9da2340"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "L’arrêt après deux montées, la case masquée, la durée du blocage et le retour au départ expliquent pourquoi le trajet change.",
+          "candidateSha256": "76bde574db541febec09f3d3d20bb8115832da078ae475f3852e88e2ce3348b9",
+          "legacySha256": "48c7249784ee8a49f1804e3b59f45e3a91d8a6df5db2a0d5ade7edfb7212bba4"
+        }
+      }
+    },
+    "115": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 35840298,
+        "bytes": 413625,
+        "summarySha256": "9804782b7578aa40fda71db616a435018fd14c97c5dc3c06062f65caecd0fcae",
+        "beforeSha256": "ba8a0d697b40e7adc66f1e433c4fc147cd3de02093475f31b482dbf0a34fb479",
+        "afterSha256": "ea764f761f7d6c5d5f1e4a2b405ceca32adbd9a75a4c8e009f79400cbbd442bb",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:115:frame:b2098fbf5d1a7e95",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La bande mesurée justifie les trois trajets. Le rang 2 et la position du réglage amorcent le mouvement vers le premier relais.",
+          "candidateSha256": "be8269ce3b6b9ceccaf185f9a68857b09f03802e47f718e02b31a4f62d5b2782",
+          "legacySha256": "57010d539a0f6d3c0b0d2e5f8bcb724e083aacb9e04109e421d557172349fac3"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère vertical et la position du commutateur se complètent. Les autres états et la pièce servent de témoins.",
+          "candidateSha256": "0bf8009139802f7a84e19c51c4750552a21ce0d12115b56fde2812f3084a4b06",
+          "legacySha256": "7aad682acbc2ea5e483d6496ac730903679d7fd5ac350f71ade9c1af2535956d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "44381ea28f49e9d211e4c900629166360e304448c2b2f19cac9874faa857472e",
+          "legacySha256": "e1fede528c414426b57f4a0d70d9b5d35f7c4128f7bc211119a880adc699b5b2"
+        }
+      }
+    },
+    "124": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 39027228,
+        "bytes": 424693,
+        "summarySha256": "1e8c5819f25a6cacfac9fcdd31ee57abe387453f2c121a695da81fc03feb4c29",
+        "beforeSha256": "34a4d6c6ea9c16a794747d71a8c5d91334e29cf1baea9272188eba3cc2c32b35",
+        "afterSha256": "c95a1eeffa3f659acf37c01cbbfef8cc1954ee223b14c6a549a27a3fcbcdcf39",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:124:frame:3b140c1d5c860790",
+      "criterion": "code.run_matching_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le lancement réunit les effets déjà mesurés, le calendrier des obstacles, le nombre de trajets et la fonction du relais suivant.",
+          "candidateSha256": "31a784fd9f6e161911a7a6e133a5888704ee204beaa2fc0743173e85a8c91e13",
+          "legacySha256": "fc218e45fd2220d0c50a772933811a41239813d9bb610068e0e17d99bae3e365"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La séquence ordonnée est suivie de deux contrôles distincts sur le relais et le programme conservé.",
+          "candidateSha256": "c5e6820770d7acb1ed25dec80a31022ec3f62bec035e95fae4e65f9d7a78711f",
+          "legacySha256": "8553918c398d44348a1f4b0eff9fa1cc7ef5b4735e4eb7d600d7d43b8caff3ec"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le relais conservé et le programme inchangé autorisent explicitement le prochain départ.",
+          "candidateSha256": "072b26aacd5cd10145a233e51c89131e510bbd94fc1596c6b4be58f8d9538746",
+          "legacySha256": "d13a31aa8fdbbf7eb3826562d82cdb28eb694790972e6d4ef4a72c5bbe338443"
+        }
+      }
+    },
+    "125": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 39451921,
+        "bytes": 396212,
+        "summarySha256": "cfe9b87e10e0a06d758774e42665d8fa50dd642b15012fe007f6cb2d5ee63e31",
+        "beforeSha256": "c95a1eeffa3f659acf37c01cbbfef8cc1954ee223b14c6a549a27a3fcbcdcf39",
+        "afterSha256": "44e6f101a9beaebcb5a548f2791e35ec1324a428098b74035f198fcde8cd0cca",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:125:frame:453f7c3df322f1d3",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le départ conservé, la traversée à l’étape 2 avant le blocage aux étapes 3 à 6, les deux trajets et la combinaison 1 et 6 justifient le réglage.",
+          "candidateSha256": "6de2fff0cad521ad99ae1eaa8f02dcfb0d257ebd86d8ed9448c501d9628e7287",
+          "legacySha256": "4fdbf3851c51d6ee9113e5e41443438a81bc2e12075e51d410b08c9e81ebea9d"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère vertical et la position du commutateur se complètent. Les autres états et la pièce servent de témoins.",
+          "candidateSha256": "a246c21cdbce625c5ee5235712a461c703eee07fb6dbd1040c5cba3a7f3fcb74",
+          "legacySha256": "ed49cfdcf88b5982af1b05c4a08d5d26d92859cb7ea79b2b066190083fae0604"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "bda43d77ca379172ea17c444b8c454eb6f65dc886b20bd3cee6909cd39dd7617",
+          "legacySha256": "332af0828b2fbc3ef96b548a07b9762ede9c8e2211d16cf2ab974fe157063517"
+        }
+      }
+    },
+    "132": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 41822868,
+        "bytes": 407419,
+        "summarySha256": "78da438aaab794b650b7a3847ae71b0cec56b31eb828ac228a0006efc0488134",
+        "beforeSha256": "41dc491c55891a9d706d3b8aa73c09b26527ac7b5feaf2182a08954d1627f296",
+        "afterSha256": "ada9bd33b4e7040399cfc4414daaabea1aa387e2b72d1cde3faf6e1242328b03",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:132:frame:4d11ddf74aebff2a",
+      "criterion": "code.run_matching_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le lancement réunit les effets déjà mesurés, le calendrier des obstacles, le nombre de trajets et la fonction du relais suivant.",
+          "candidateSha256": "d985bff1890bd5dc789c49eb006b99bb759f78a612e5281ad88ed46b9fcccce7",
+          "legacySha256": "fc218e45fd2220d0c50a772933811a41239813d9bb610068e0e17d99bae3e365"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La séquence ordonnée est suivie de deux contrôles distincts sur le relais et le programme conservé.",
+          "candidateSha256": "b75cf75e5b1ac6b2c3d871b57f1daee0657639b81e5004fe37e52fbb142c0a6c",
+          "legacySha256": "1ba9fb07dbad6fa8cd8db3ee084a3d1096e363c2a11e7ff0c82335fdbb4c5351"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le relais conservé et le programme inchangé autorisent explicitement le prochain départ.",
+          "candidateSha256": "c71511f07f3e1e2098ac8f8b63cf9d5bf238c22b457de66a17d238da0ccbf45c",
+          "legacySha256": "d13a31aa8fdbbf7eb3826562d82cdb28eb694790972e6d4ef4a72c5bbe338443"
+        }
+      }
+    },
+    "133": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 42230287,
+        "bytes": 395067,
+        "summarySha256": "c44f23ca65dcd2d01415dabb02a5fd45e80e784a8d46f8c5706e2ee1e504ef2a",
+        "beforeSha256": "ada9bd33b4e7040399cfc4414daaabea1aa387e2b72d1cde3faf6e1242328b03",
+        "afterSha256": "fb1973ce46534ee9cee38d55d6f8921b28bc0c898ae2508448d7d97930f175b9",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:133:frame:6ca26c983a857be0",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le deuxième relais est le nouveau départ. Le trajet évite la bande et le réglage demandé désactive un interrupteur inutile pour aller à gauche.",
+          "candidateSha256": "5142c72614cdfe9198bcaa2f822050b3122917d822e065c54393c9357646fb29",
+          "legacySha256": "8105012d4319575265e5557c53c17377d75c00492f2944452673bbdcee46174e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le rang depuis le haut, la position, le passage à l’état inactif et les témoins inchangés sont vérifiables séparément.",
+          "candidateSha256": "6dde0501de8021811eefd3771274e2015d020df9e44570dfc68ace86d1e816ef",
+          "legacySha256": "fb8947b1ece73c2dfd7adbc250a59b2574e1f9b113fc91890b1412d2e71262db"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La comparaison des deux images établit la désactivation, les autres réglages et la pièce restent en place.",
+          "candidateSha256": "893abf367a52248fd8f9c321ee125457eafbc9c51d1c15d26727e78efb038e38",
+          "legacySha256": "b0b3cd62477c5175cbd083f5d54efd5ec284d46979129dc4a2446dccd7d0c173"
+        }
+      }
+    },
+    "134": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 42625354,
+        "bytes": 332147,
+        "summarySha256": "a9aa2ee7bb37084a31bb56358337a22b075ec1df8bb27d18b60a8edfcf11a359",
+        "beforeSha256": "fb1973ce46534ee9cee38d55d6f8921b28bc0c898ae2508448d7d97930f175b9",
+        "afterSha256": "60983b5ec7796a9f5816ce42e5999e38b4435990f899f0a9f9e2595aeede9e7b",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:134:frame:64c91d82bca4cf28",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Les réglages sont nommés mais le rappel du trajet évitant les obstacles mesurés est perdu.",
+          "candidateSha256": "aa25661c0f989322c15707a5ad20b85f8733e4c77e4eb9b4abd240f23e3768cc",
+          "legacySha256": "5fbc38309ceb5c378bb05186286bfafa25fdfcc1c63826b661fbc30e869e78c4"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère vertical et la position du commutateur se complètent. Les autres états et la pièce servent de témoins.",
+          "candidateSha256": "5594d9678fb629a540f89b74bcda508213588f1f1314d72a5a74ef7de5d835c9",
+          "legacySha256": "c8286d6863c8364a9613434e5f566ab284324dae6f95d35aa20f8de815cc6da8"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "d5c96d3865f40c91a3c194745106b79025310a67d6844ebb517e2d7d96ff0a3f",
+          "legacySha256": "80de460791c4598bb30de863a9d245776741b3f89ec8cf16752f0bb452c5a9b8"
+        }
+      }
+    },
+    "135": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 42957501,
+        "bytes": 332650,
+        "summarySha256": "822bc65cb49dccc3141b86e5cc582fa637df9fa87a9c351d7de2c2e2b2b6cf90",
+        "beforeSha256": "60983b5ec7796a9f5816ce42e5999e38b4435990f899f0a9f9e2595aeede9e7b",
+        "afterSha256": "84cb68fecf134c421f04eb4276eec0ff2eefbd7d84a6272cd501062249345649",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:135:frame:78179909078dfd71",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Les réglages sont nommés mais le rappel du trajet évitant les obstacles mesurés est perdu.",
+          "candidateSha256": "b2dda502e3df5fcc1a2d1840a92faedbfa2fbfd1a2e49e7200fafdedad616758",
+          "legacySha256": "100360ce067841e894ca0f50e71ae9bf38a35508b5cda6fd573fd25904592f71"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le rang depuis le haut, la position, le passage à l’état inactif et les témoins inchangés sont vérifiables séparément.",
+          "candidateSha256": "ede9b4deef892ff6a2a1415c2badc251aeb616c5fb4696e40b3a9b77002e36bc",
+          "legacySha256": "9284e3bb4fef52ea3468d6a83f1290137e768c365c9010d2662e56bd223bb73e"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La comparaison des deux images établit la désactivation, les autres réglages et la pièce restent en place.",
+          "candidateSha256": "af023a24bc5ce6c251c478487d257dbb12f7a3ce0733b7f2a12c0ff0fcc0fd42",
+          "legacySha256": "a6dcc68a82c833820b4180d13e869c2ac90d181326eacef88fbd48c248e12011"
+        }
+      }
+    },
+    "136": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 43290151,
+        "bytes": 324970,
+        "summarySha256": "4a4d2faba827a6758d4406dcac11bd369df69db0b14da2ccb54f00f3614f5e46",
+        "beforeSha256": "84cb68fecf134c421f04eb4276eec0ff2eefbd7d84a6272cd501062249345649",
+        "afterSha256": "e154cc9b91834b2cd21e29a36880b12afa9bd0cda1cd445900bf581408e01038",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:136:frame:031a1da9e60c4274",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Les réglages sont nommés mais le rappel du trajet évitant les obstacles mesurés est perdu.",
+          "candidateSha256": "8fbab8bf956694b1a9f9941e31d647578de7a90acb1adc4e09a3203de37c14dd",
+          "legacySha256": "910e0e4be51d3e59b57509541e4318f1e2be95c9a24b37b7a7afef0b075bc274"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le rang depuis le haut, la position, le passage à l’état inactif et les témoins inchangés sont vérifiables séparément.",
+          "candidateSha256": "23175ae08e8c333af3ed2f19220e0f8c30111d8eb588e30aa5c67015876abff2",
+          "legacySha256": "1e503722225783810e6e2fd210e33106f69bc0b349502c0b41f75fe91dd7ee5b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La comparaison des deux images établit la désactivation, les autres réglages et la pièce restent en place.",
+          "candidateSha256": "6b9cd7c2a042f6491e444d3611dfb966879cb2fd52fbf78c7026daebde1a811e",
+          "legacySha256": "afbf99e5bdf49add930259e13393ca473b1740c86040f53f9ef08a3b92e55978"
+        }
+      }
+    },
+    "137": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 43615121,
+        "bytes": 317383,
+        "summarySha256": "309f587b3a719e63b2ac6bd32e48874b5e7ec20d53574ecaa8979c772c28431e",
+        "beforeSha256": "e154cc9b91834b2cd21e29a36880b12afa9bd0cda1cd445900bf581408e01038",
+        "afterSha256": "2ec31b4c1883c2184452fe1bdb1a8f2927d092c3dcce87c88115b0b58636fd18",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:137:frame:2ffe6d2bdd61ebda",
+      "criterion": "code.prepare_measured_route",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Les réglages sont nommés mais le rappel du trajet évitant les obstacles mesurés est perdu.",
+          "candidateSha256": "d6229d7ca2183994464a546043a973cb9320dd358adb46093ac29b53b62fe4bc",
+          "legacySha256": "2063a0610b96189e997d5d280747f5027ea4a8f1b6ca74485d6d8a1f4ae6ee08"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère vertical et la position du commutateur se complètent. Les autres états et la pièce servent de témoins.",
+          "candidateSha256": "b2c3d0e2ef641f561a2c5dfc486bf16b53c2bd6d007872004b2551b11fd20112",
+          "legacySha256": "1f0bf41622deef6f3dbc8754aefff98e6574a9c08df86246932b08ed13f9053d"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le commutateur est localisé, devient actif et les autres réglages et la pièce restent inchangés. La formulation élimine la répétition sans anticiper l’exécution.",
+          "candidateSha256": "82250cd2170c418598128ac57db5c2d3e9c39f137d202eb9207bf5e6da239233",
+          "legacySha256": "e1735a6268a0ccb841808c553b4e556360c6c13fb89cf2c79fcb6f47bf585dd5"
+        }
+      }
+    },
+    "138": {
+      "proof": {
+        "file": "TN36/native.jsonl.audit.jsonl",
+        "byteOffset": 43932504,
+        "bytes": 407247,
+        "summarySha256": "7fa282e906a73d26f1bf23762ce3c9614b3ac4f6bf062d6a06498f39f78d46e1",
+        "beforeSha256": "2ec31b4c1883c2184452fe1bdb1a8f2927d092c3dcce87c88115b0b58636fd18",
+        "afterSha256": "b6c0c40d3fef445aaa2b71e8e6a79882ef4238c66b10747d90e311d5a158987e",
+        "sourceSha": "e3ecfceb95a5eed06def446f3023a67901b7178a"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:138:frame:6a40152f9cbd7697",
+      "criterion": "code.run_matching_route",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le choix du trajet, le moment de la pause et la cible précisent la fonction du lancement. Le dernier trajet tient compte des étapes bloquées.",
+          "candidateSha256": "f1b431eddf0787d3082d3e3987377fc11995482d3aa920f448c08357fe4903e0",
+          "legacySha256": "23570840bc12e9fc98383bf25f2fd7e9cfc982777e77175d396096f575b5dd46"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La séquence ordonnée et la position d’arrivée sont vérifiables séparément de la validation officielle.",
+          "candidateSha256": "c1269bc28290f0a075579eefc3dc8a7a1dc303d40609e4efebb9d44fa7d42781",
+          "legacySha256": "85e2731d298d7bcb9a6bda4d9d01db4ad7f06b6802723202b1aba78b26a1699b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La couleur, la case et l’image où la pièce est présente sont distinguées du succès officiel.",
+          "candidateSha256": "4a1d41615e73cf530cdb5549f61539da693bcb453a653994a3ce4b3d810e8c5f",
+          "legacySha256": "751008c35db9a264329e056135f744ff97a8857d18f26c4868ffe009319c7f3a"
+        }
+      }
+    }
+  }
+}

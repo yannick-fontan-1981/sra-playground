@@ -1,0 +1,852 @@
+{
+  "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+  "live": 3057,
+  "dormant": [
+    [
+      "SMLP",
+      5,
+      "reason"
+    ],
+    [
+      "SMLP",
+      6,
+      "reason"
+    ],
+    [
+      "SMLP",
+      7,
+      "reason"
+    ],
+    [
+      "SMLP",
+      8,
+      "reason"
+    ],
+    [
+      "SMLP",
+      9,
+      "reason"
+    ],
+    [
+      "SMLP",
+      10,
+      "reason"
+    ],
+    [
+      "SMLP",
+      13,
+      "reason"
+    ],
+    [
+      "SMLP",
+      14,
+      "reason"
+    ],
+    [
+      "SMLP",
+      15,
+      "reason"
+    ],
+    [
+      "SMLP",
+      20,
+      "reason"
+    ],
+    [
+      "SMLP",
+      21,
+      "reason"
+    ],
+    [
+      "SMLP",
+      22,
+      "reason"
+    ],
+    [
+      "SMLP",
+      23,
+      "reason"
+    ],
+    [
+      "SMLP",
+      24,
+      "reason"
+    ],
+    [
+      "SMLP",
+      25,
+      "reason"
+    ],
+    [
+      "SMLP",
+      26,
+      "reason"
+    ],
+    [
+      "SMLP",
+      27,
+      "reason"
+    ],
+    [
+      "SMLP",
+      28,
+      "reason"
+    ],
+    [
+      "SMLP",
+      1,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      5,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      6,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      7,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      8,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      9,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      10,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      11,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      13,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      14,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      15,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      16,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      18,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      20,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      21,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      22,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      23,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      24,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      25,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      26,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      27,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      28,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      29,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      30,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      31,
+      "expectation"
+    ]
+  ],
+  "actual": {
+    "SS01": {
+      "Why": 383,
+      "Check": 440,
+      "Observed": 393
+    },
+    "SS05": {
+      "Why": 344,
+      "Check": 392,
+      "Observed": 363
+    },
+    "LF52": {
+      "Why": 9,
+      "Check": 46,
+      "Observed": 138
+    },
+    "KA59": {
+      "Why": 2,
+      "Check": 42,
+      "Observed": 0
+    },
+    "ELAS": {
+      "Why": 1,
+      "Check": 17,
+      "Observed": 0
+    },
+    "SYME": {
+      "Why": 0,
+      "Check": 0,
+      "Observed": 0
+    },
+    "SIGN": {
+      "Why": 18,
+      "Check": 32,
+      "Observed": 0
+    },
+    "TN36": {
+      "Why": 0,
+      "Check": 0,
+      "Observed": 0
+    },
+    "POLA": {
+      "Why": 4,
+      "Check": 4,
+      "Observed": 0
+    },
+    "WEAV": {
+      "Why": 0,
+      "Check": 0,
+      "Observed": 0
+    },
+    "LKEY": {
+      "Why": 13,
+      "Check": 19,
+      "Observed": 0
+    },
+    "AMZE": {
+      "Why": 34,
+      "Check": 6,
+      "Observed": 0
+    },
+    "PRTL": {
+      "Why": 24,
+      "Check": 39,
+      "Observed": 6
+    },
+    "CAVA": {
+      "Why": 0,
+      "Check": 11,
+      "Observed": 0
+    },
+    "STCK": {
+      "Why": 0,
+      "Check": 15,
+      "Observed": 5
+    },
+    "LIFE": {
+      "Why": 19,
+      "Check": 18,
+      "Observed": 0
+    },
+    "LP85": {
+      "Why": 20,
+      "Check": 23,
+      "Observed": 0
+    },
+    "CLRS": {
+      "Why": 72,
+      "Check": 72,
+      "Observed": 0
+    },
+    "SMLP": {
+      "Why": 9,
+      "Check": 10,
+      "Observed": 0
+    },
+    "SU15": {
+      "Why": 0,
+      "Check": 0,
+      "Observed": 0
+    },
+    "DAME": {
+      "Why": 3,
+      "Check": 11,
+      "Observed": 0
+    }
+  },
+  "prior": {
+    "Why": 943,
+    "Check": 1188,
+    "Observed": 742
+  },
+  "withdrawn": {
+    "reason": 3909,
+    "expectation": 3909,
+    "result": 5793
+  },
+  "games": {
+    "SS01": {
+      "actions": 444,
+      "negative": 1334
+    },
+    "SS05": {
+      "actions": 393,
+      "negative": 1179
+    },
+    "LF52": {
+      "actions": 713,
+      "negative": 2414
+    },
+    "KA59": {
+      "actions": 311,
+      "negative": 1221
+    },
+    "ELAS": {
+      "actions": 268,
+      "negative": 1069
+    },
+    "SYME": {
+      "actions": 78,
+      "negative": 234
+    },
+    "SIGN": {
+      "actions": 271,
+      "negative": 1057
+    },
+    "TN36": {
+      "actions": 138,
+      "negative": 437
+    },
+    "POLA": {
+      "actions": 40,
+      "negative": 124
+    },
+    "WEAV": {
+      "actions": 199,
+      "negative": 601
+    },
+    "LKEY": {
+      "actions": 119,
+      "negative": 467
+    },
+    "AMZE": {
+      "actions": 34,
+      "negative": 130
+    },
+    "PRTL": {
+      "actions": 108,
+      "negative": 411
+    },
+    "CAVA": {
+      "actions": 83,
+      "negative": 324
+    },
+    "STCK": {
+      "actions": 52,
+      "negative": 177
+    },
+    "LIFE": {
+      "actions": 139,
+      "negative": 550
+    },
+    "LP85": {
+      "actions": 189,
+      "negative": 674
+    },
+    "CLRS": {
+      "actions": 84,
+      "negative": 330
+    },
+    "SMLP": {
+      "actions": 59,
+      "negative": 177
+    },
+    "SU15": {
+      "actions": 122,
+      "negative": 447
+    },
+    "DAME": {
+      "actions": 65,
+      "negative": 254
+    }
+  },
+  "projected": {
+    "actions": 3909,
+    "reviewedAddresses": 19763,
+    "qualified": {
+      "reason": 955,
+      "expectation": 1222,
+      "result": 905
+    },
+    "historical": {
+      "reason": 0,
+      "expectation": 0,
+      "result": 0
+    },
+    "exactMatches": {
+      "reason": 955,
+      "expectation": 1222,
+      "result": 905
+    },
+    "additional": {
+      "reason": 955,
+      "expectation": 1222,
+      "result": 905
+    },
+    "unavailable": {
+      "reason": 0,
+      "expectation": 0,
+      "result": 0
+    },
+    "prewritten": {
+      "reason": 2954,
+      "expectation": 2687,
+      "result": 3004
+    },
+    "rejections": {
+      "changed or missing composed wording": 25
+    }
+  },
+  "uninstalled": [
+    [
+      "SMLP",
+      1,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      5,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      6,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      7,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      8,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      9,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      10,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      11,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      13,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      14,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      15,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      16,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      18,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      20,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      21,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      22,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      23,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      24,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      25,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      26,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      27,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      28,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      29,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      30,
+      "expectation"
+    ],
+    [
+      "SMLP",
+      31,
+      "expectation"
+    ]
+  ],
+  "rejected": [
+    {
+      "game": "CLRS",
+      "sequence": 48,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/clrs-native-review-86c99.json"
+      ]
+    },
+    {
+      "game": "CLRS",
+      "sequence": 49,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/clrs-native-review-86c99.json"
+      ]
+    },
+    {
+      "game": "CLRS",
+      "sequence": 50,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/clrs-native-review-86c99.json"
+      ]
+    },
+    {
+      "game": "CLRS",
+      "sequence": 60,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/clrs-native-review-86c99.json"
+      ]
+    },
+    {
+      "game": "CLRS",
+      "sequence": 62,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/clrs-native-review-86c99.json"
+      ]
+    },
+    {
+      "game": "CLRS",
+      "sequence": 63,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/clrs-native-review-86c99.json"
+      ]
+    },
+    {
+      "game": "CLRS",
+      "sequence": 64,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/clrs-native-review-86c99.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 5,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 6,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 7,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 8,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 9,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 10,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 13,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 14,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 15,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 20,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 21,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 22,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 23,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 24,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 25,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 26,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 27,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    },
+    {
+      "game": "SMLP",
+      "sequence": 28,
+      "field": "reason",
+      "reason": "changed or missing composed wording",
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/smlp-native-review-804e4e.json"
+      ]
+    }
+  ],
+  "unregistered": [
+    [
+      "CLRS",
+      48,
+      "reason"
+    ],
+    [
+      "CLRS",
+      49,
+      "reason"
+    ],
+    [
+      "CLRS",
+      50,
+      "reason"
+    ],
+    [
+      "CLRS",
+      60,
+      "reason"
+    ],
+    [
+      "CLRS",
+      62,
+      "reason"
+    ],
+    [
+      "CLRS",
+      63,
+      "reason"
+    ],
+    [
+      "CLRS",
+      64,
+      "reason"
+    ]
+  ]
+}

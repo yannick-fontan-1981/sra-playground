@@ -15,15 +15,15 @@
     },
     {
       "path": "src/sic/choice-rationale.ts",
-      "sha256": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db"
+      "sha256": "b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293"
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "deeb1247b98ac8d7e2541651efdcfde0b198262382e1af07dcc605606ebc53f6"
+      "sha256": "5136b5f24f56d0fcd083c9ee87b75c49f7777c836da610c572ee1848e5600c62"
     },
     {
       "path": "src/sic/resolution-reasoning.ts",
-      "sha256": "380b1767a13433d6390527d2aaeea6203e2a38f4077198c36ca547d46b5772de"
+      "sha256": "dcd1a6894d12972c22b52f1df8d402a94944ba405fc93abecd64a7b3d4ffcf1c"
     },
     {
       "path": "src/sic/resolution-language-en.ts",

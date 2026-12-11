@@ -1,0 +1,2903 @@
+{
+  "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+  "cases": [
+    {
+      "action": 24,
+      "level": 2,
+      "preserved": false,
+      "source": [
+        16,
+        18
+      ],
+      "landing": [
+        28,
+        18
+      ],
+      "midpoint": [
+        22,
+        18
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 26,
+      "level": 2,
+      "preserved": false,
+      "source": [
+        28,
+        18
+      ],
+      "landing": [
+        40,
+        18
+      ],
+      "midpoint": [
+        34,
+        18
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 28,
+      "level": 2,
+      "preserved": false,
+      "source": [
+        40,
+        18
+      ],
+      "landing": [
+        52,
+        18
+      ],
+      "midpoint": [
+        46,
+        18
+      ],
+      "patchHash": "7f052c20c49f6b6dab7a7373bf36098123e8180a6e52e83c8b00c5cb77b451e2"
+    },
+    {
+      "action": 51,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        15,
+        15
+      ],
+      "landing": [
+        15,
+        27
+      ],
+      "midpoint": [
+        15,
+        21
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 53,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        15,
+        27
+      ],
+      "landing": [
+        27,
+        27
+      ],
+      "midpoint": [
+        21,
+        27
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 55,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        27,
+        27
+      ],
+      "landing": [
+        27,
+        15
+      ],
+      "midpoint": [
+        27,
+        21
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 57,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        27,
+        15
+      ],
+      "landing": [
+        39,
+        15
+      ],
+      "midpoint": [
+        33,
+        15
+      ],
+      "patchHash": "7f052c20c49f6b6dab7a7373bf36098123e8180a6e52e83c8b00c5cb77b451e2"
+    },
+    {
+      "action": 69,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        33,
+        15
+      ],
+      "landing": [
+        45,
+        15
+      ],
+      "midpoint": [
+        39,
+        15
+      ],
+      "patchHash": "d811b017d6d049df44e294e79e7c1f7c44e8143b88aece0cba62be233b0656b5"
+    },
+    {
+      "action": 71,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        57,
+        21
+      ],
+      "landing": [
+        45,
+        21
+      ],
+      "midpoint": [
+        51,
+        21
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 73,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        45,
+        15
+      ],
+      "landing": [
+        45,
+        27
+      ],
+      "midpoint": [
+        45,
+        21
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 75,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        57,
+        33
+      ],
+      "landing": [
+        45,
+        33
+      ],
+      "midpoint": [
+        51,
+        33
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 77,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        45,
+        27
+      ],
+      "landing": [
+        45,
+        39
+      ],
+      "midpoint": [
+        45,
+        33
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 79,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        45,
+        39
+      ],
+      "landing": [
+        45,
+        51
+      ],
+      "midpoint": [
+        45,
+        45
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 81,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        51,
+        51
+      ],
+      "landing": [
+        39,
+        51
+      ],
+      "midpoint": [
+        45,
+        51
+      ],
+      "patchHash": "7f052c20c49f6b6dab7a7373bf36098123e8180a6e52e83c8b00c5cb77b451e2"
+    },
+    {
+      "action": 92,
+      "level": 3,
+      "preserved": false,
+      "source": [
+        33,
+        51
+      ],
+      "landing": [
+        21,
+        51
+      ],
+      "midpoint": [
+        27,
+        51
+      ],
+      "patchHash": "d811b017d6d049df44e294e79e7c1f7c44e8143b88aece0cba62be233b0656b5"
+    },
+    {
+      "action": 101,
+      "level": 4,
+      "preserved": true,
+      "source": [
+        15,
+        27
+      ],
+      "landing": [
+        27,
+        27
+      ],
+      "midpoint": [
+        21,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 103,
+      "level": 4,
+      "preserved": true,
+      "source": [
+        27,
+        27
+      ],
+      "landing": [
+        39,
+        27
+      ],
+      "midpoint": [
+        33,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 111,
+      "level": 4,
+      "preserved": false,
+      "source": [
+        21,
+        27
+      ],
+      "landing": [
+        33,
+        27
+      ],
+      "midpoint": [
+        27,
+        27
+      ],
+      "patchHash": "d811b017d6d049df44e294e79e7c1f7c44e8143b88aece0cba62be233b0656b5"
+    },
+    {
+      "action": 113,
+      "level": 4,
+      "preserved": true,
+      "source": [
+        33,
+        27
+      ],
+      "landing": [
+        33,
+        39
+      ],
+      "midpoint": [
+        33,
+        33
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 115,
+      "level": 4,
+      "preserved": true,
+      "source": [
+        33,
+        39
+      ],
+      "landing": [
+        33,
+        51
+      ],
+      "midpoint": [
+        33,
+        45
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 117,
+      "level": 4,
+      "preserved": true,
+      "source": [
+        51,
+        27
+      ],
+      "landing": [
+        51,
+        39
+      ],
+      "midpoint": [
+        51,
+        33
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 119,
+      "level": 4,
+      "preserved": true,
+      "source": [
+        51,
+        39
+      ],
+      "landing": [
+        51,
+        51
+      ],
+      "midpoint": [
+        51,
+        45
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 121,
+      "level": 4,
+      "preserved": true,
+      "source": [
+        51,
+        51
+      ],
+      "landing": [
+        39,
+        51
+      ],
+      "midpoint": [
+        45,
+        51
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 134,
+      "level": 4,
+      "preserved": true,
+      "source": [
+        42,
+        21
+      ],
+      "landing": [
+        42,
+        33
+      ],
+      "midpoint": [
+        42,
+        27
+      ],
+      "patchHash": "d13d413afb4343a650ad0914cc72f2aca1795794b945a399b409ecf261df8cd5"
+    },
+    {
+      "action": 138,
+      "level": 4,
+      "preserved": true,
+      "source": [
+        30,
+        33
+      ],
+      "landing": [
+        30,
+        45
+      ],
+      "midpoint": [
+        30,
+        39
+      ],
+      "patchHash": "20e989621c457d2efe562290278ed9a0eea5aea319e620bf887a265274817112"
+    },
+    {
+      "action": 142,
+      "level": 4,
+      "preserved": false,
+      "source": [
+        30,
+        45
+      ],
+      "landing": [
+        18,
+        45
+      ],
+      "midpoint": [
+        24,
+        45
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 144,
+      "level": 4,
+      "preserved": true,
+      "source": [
+        18,
+        45
+      ],
+      "landing": [
+        18,
+        33
+      ],
+      "midpoint": [
+        18,
+        39
+      ],
+      "patchHash": "7d4120cd74982b59c68f042ba76019f8fc0e64c0ff2d6c6eb17d1c81fbc56726"
+    },
+    {
+      "action": 146,
+      "level": 4,
+      "preserved": true,
+      "source": [
+        18,
+        33
+      ],
+      "landing": [
+        18,
+        21
+      ],
+      "midpoint": [
+        18,
+        27
+      ],
+      "patchHash": "20e989621c457d2efe562290278ed9a0eea5aea319e620bf887a265274817112"
+    },
+    {
+      "action": 158,
+      "level": 5,
+      "preserved": true,
+      "source": [
+        15,
+        27
+      ],
+      "landing": [
+        27,
+        27
+      ],
+      "midpoint": [
+        21,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 160,
+      "level": 5,
+      "preserved": true,
+      "source": [
+        27,
+        27
+      ],
+      "landing": [
+        39,
+        27
+      ],
+      "midpoint": [
+        33,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 163,
+      "level": 5,
+      "preserved": false,
+      "source": [
+        45,
+        27
+      ],
+      "landing": [
+        33,
+        27
+      ],
+      "midpoint": [
+        39,
+        27
+      ],
+      "patchHash": "7f052c20c49f6b6dab7a7373bf36098123e8180a6e52e83c8b00c5cb77b451e2"
+    },
+    {
+      "action": 203,
+      "level": 5,
+      "preserved": true,
+      "source": [
+        12,
+        27
+      ],
+      "landing": [
+        24,
+        27
+      ],
+      "midpoint": [
+        18,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 213,
+      "level": 5,
+      "preserved": true,
+      "source": [
+        24,
+        27
+      ],
+      "landing": [
+        36,
+        27
+      ],
+      "midpoint": [
+        30,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 215,
+      "level": 5,
+      "preserved": true,
+      "source": [
+        36,
+        27
+      ],
+      "landing": [
+        48,
+        27
+      ],
+      "midpoint": [
+        42,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 217,
+      "level": 5,
+      "preserved": false,
+      "source": [
+        48,
+        33
+      ],
+      "landing": [
+        48,
+        21
+      ],
+      "midpoint": [
+        48,
+        27
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 222,
+      "level": 5,
+      "preserved": true,
+      "source": [
+        48,
+        21
+      ],
+      "landing": [
+        48,
+        9
+      ],
+      "midpoint": [
+        48,
+        15
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 224,
+      "level": 5,
+      "preserved": false,
+      "source": [
+        54,
+        9
+      ],
+      "landing": [
+        42,
+        9
+      ],
+      "midpoint": [
+        48,
+        9
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 229,
+      "level": 5,
+      "preserved": true,
+      "source": [
+        42,
+        9
+      ],
+      "landing": [
+        30,
+        9
+      ],
+      "midpoint": [
+        36,
+        9
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 231,
+      "level": 5,
+      "preserved": true,
+      "source": [
+        30,
+        9
+      ],
+      "landing": [
+        30,
+        21
+      ],
+      "midpoint": [
+        30,
+        15
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 241,
+      "level": 5,
+      "preserved": true,
+      "source": [
+        30,
+        21
+      ],
+      "landing": [
+        30,
+        33
+      ],
+      "midpoint": [
+        30,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 243,
+      "level": 5,
+      "preserved": true,
+      "source": [
+        30,
+        33
+      ],
+      "landing": [
+        30,
+        45
+      ],
+      "midpoint": [
+        30,
+        39
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 245,
+      "level": 5,
+      "preserved": true,
+      "source": [
+        30,
+        45
+      ],
+      "landing": [
+        30,
+        57
+      ],
+      "midpoint": [
+        30,
+        51
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 249,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        21,
+        21
+      ],
+      "landing": [
+        21,
+        33
+      ],
+      "midpoint": [
+        21,
+        27
+      ],
+      "patchHash": "8af7844b672cefca5e5edb0c1448af758d7640c834897aadf752813b633d1ca5"
+    },
+    {
+      "action": 251,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        21,
+        27
+      ],
+      "landing": [
+        21,
+        39
+      ],
+      "midpoint": [
+        21,
+        33
+      ],
+      "patchHash": "dc4e959e09794cf1f93402fd0061fbb813658ed62469a094586ba8ce5f5a71dd"
+    },
+    {
+      "action": 253,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        21,
+        33
+      ],
+      "landing": [
+        21,
+        45
+      ],
+      "midpoint": [
+        21,
+        39
+      ],
+      "patchHash": "8af7844b672cefca5e5edb0c1448af758d7640c834897aadf752813b633d1ca5"
+    },
+    {
+      "action": 255,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        21,
+        39
+      ],
+      "landing": [
+        21,
+        51
+      ],
+      "midpoint": [
+        21,
+        45
+      ],
+      "patchHash": "dc4e959e09794cf1f93402fd0061fbb813658ed62469a094586ba8ce5f5a71dd"
+    },
+    {
+      "action": 257,
+      "level": 6,
+      "preserved": false,
+      "source": [
+        15,
+        51
+      ],
+      "landing": [
+        27,
+        51
+      ],
+      "midpoint": [
+        21,
+        51
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 259,
+      "level": 6,
+      "preserved": false,
+      "source": [
+        27,
+        57
+      ],
+      "landing": [
+        27,
+        45
+      ],
+      "midpoint": [
+        27,
+        51
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 261,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        21,
+        45
+      ],
+      "landing": [
+        33,
+        45
+      ],
+      "midpoint": [
+        27,
+        45
+      ],
+      "patchHash": "8af7844b672cefca5e5edb0c1448af758d7640c834897aadf752813b633d1ca5"
+    },
+    {
+      "action": 263,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        27,
+        45
+      ],
+      "landing": [
+        39,
+        45
+      ],
+      "midpoint": [
+        33,
+        45
+      ],
+      "patchHash": "dc4e959e09794cf1f93402fd0061fbb813658ed62469a094586ba8ce5f5a71dd"
+    },
+    {
+      "action": 265,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        33,
+        45
+      ],
+      "landing": [
+        45,
+        45
+      ],
+      "midpoint": [
+        39,
+        45
+      ],
+      "patchHash": "8af7844b672cefca5e5edb0c1448af758d7640c834897aadf752813b633d1ca5"
+    },
+    {
+      "action": 269,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        25,
+        45
+      ],
+      "landing": [
+        37,
+        45
+      ],
+      "midpoint": [
+        31,
+        45
+      ],
+      "patchHash": "b18e065a9b96793fa38bcd796aaa0c2eed05ae3bc4c1baf09e7e7d6ed316c749"
+    },
+    {
+      "action": 280,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        31,
+        33
+      ],
+      "landing": [
+        31,
+        21
+      ],
+      "midpoint": [
+        31,
+        27
+      ],
+      "patchHash": "20e989621c457d2efe562290278ed9a0eea5aea319e620bf887a265274817112"
+    },
+    {
+      "action": 282,
+      "level": 6,
+      "preserved": false,
+      "source": [
+        31,
+        21
+      ],
+      "landing": [
+        43,
+        21
+      ],
+      "midpoint": [
+        37,
+        21
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 288,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        49,
+        33
+      ],
+      "landing": [
+        49,
+        21
+      ],
+      "midpoint": [
+        49,
+        27
+      ],
+      "patchHash": "b5552a463f8cd9285d4d0c5556d0c7c4ee19dbe47b19fd678c684a02e55522a3"
+    },
+    {
+      "action": 300,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        5,
+        21
+      ],
+      "landing": [
+        17,
+        21
+      ],
+      "midpoint": [
+        11,
+        21
+      ],
+      "patchHash": "8af7844b672cefca5e5edb0c1448af758d7640c834897aadf752813b633d1ca5"
+    },
+    {
+      "action": 302,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        11,
+        21
+      ],
+      "landing": [
+        23,
+        21
+      ],
+      "midpoint": [
+        17,
+        21
+      ],
+      "patchHash": "dc4e959e09794cf1f93402fd0061fbb813658ed62469a094586ba8ce5f5a71dd"
+    },
+    {
+      "action": 304,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        17,
+        21
+      ],
+      "landing": [
+        29,
+        21
+      ],
+      "midpoint": [
+        23,
+        21
+      ],
+      "patchHash": "8af7844b672cefca5e5edb0c1448af758d7640c834897aadf752813b633d1ca5"
+    },
+    {
+      "action": 306,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        23,
+        21
+      ],
+      "landing": [
+        35,
+        21
+      ],
+      "midpoint": [
+        29,
+        21
+      ],
+      "patchHash": "dc4e959e09794cf1f93402fd0061fbb813658ed62469a094586ba8ce5f5a71dd"
+    },
+    {
+      "action": 308,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        29,
+        21
+      ],
+      "landing": [
+        41,
+        21
+      ],
+      "midpoint": [
+        35,
+        21
+      ],
+      "patchHash": "8af7844b672cefca5e5edb0c1448af758d7640c834897aadf752813b633d1ca5"
+    },
+    {
+      "action": 310,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        35,
+        21
+      ],
+      "landing": [
+        47,
+        21
+      ],
+      "midpoint": [
+        41,
+        21
+      ],
+      "patchHash": "dc4e959e09794cf1f93402fd0061fbb813658ed62469a094586ba8ce5f5a71dd"
+    },
+    {
+      "action": 312,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        41,
+        21
+      ],
+      "landing": [
+        53,
+        21
+      ],
+      "midpoint": [
+        47,
+        21
+      ],
+      "patchHash": "b27a4ff2192d1d97c99bf0f61c7243ccebef32436bef89801b261a286f69095f"
+    },
+    {
+      "action": 314,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        47,
+        21
+      ],
+      "landing": [
+        59,
+        21
+      ],
+      "midpoint": [
+        53,
+        21
+      ],
+      "patchHash": "7bed22ea9e9cb170204d7e8616539224fdaeb868160e19b8844498ff6195d6e2"
+    },
+    {
+      "action": 318,
+      "level": 6,
+      "preserved": false,
+      "source": [
+        59,
+        21
+      ],
+      "landing": [
+        59,
+        33
+      ],
+      "midpoint": [
+        59,
+        27
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 320,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        59,
+        33
+      ],
+      "landing": [
+        47,
+        33
+      ],
+      "midpoint": [
+        53,
+        33
+      ],
+      "patchHash": "7bed22ea9e9cb170204d7e8616539224fdaeb868160e19b8844498ff6195d6e2"
+    },
+    {
+      "action": 328,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        47,
+        33
+      ],
+      "landing": [
+        35,
+        33
+      ],
+      "midpoint": [
+        41,
+        33
+      ],
+      "patchHash": "7bed22ea9e9cb170204d7e8616539224fdaeb868160e19b8844498ff6195d6e2"
+    },
+    {
+      "action": 332,
+      "level": 6,
+      "preserved": false,
+      "source": [
+        35,
+        33
+      ],
+      "landing": [
+        35,
+        45
+      ],
+      "midpoint": [
+        35,
+        39
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 334,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        41,
+        45
+      ],
+      "landing": [
+        29,
+        45
+      ],
+      "midpoint": [
+        35,
+        45
+      ],
+      "patchHash": "438da32235172407c9fa694664ea353a59afaccd6001e7e796822de844f9f729"
+    },
+    {
+      "action": 336,
+      "level": 6,
+      "preserved": true,
+      "source": [
+        35,
+        45
+      ],
+      "landing": [
+        23,
+        45
+      ],
+      "midpoint": [
+        29,
+        45
+      ],
+      "patchHash": "dc4e959e09794cf1f93402fd0061fbb813658ed62469a094586ba8ce5f5a71dd"
+    },
+    {
+      "action": 347,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        9,
+        15
+      ],
+      "landing": [
+        9,
+        27
+      ],
+      "midpoint": [
+        9,
+        21
+      ],
+      "patchHash": "7d4120cd74982b59c68f042ba76019f8fc0e64c0ff2d6c6eb17d1c81fbc56726"
+    },
+    {
+      "action": 357,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        15,
+        45
+      ],
+      "landing": [
+        15,
+        57
+      ],
+      "midpoint": [
+        15,
+        51
+      ],
+      "patchHash": "20e989621c457d2efe562290278ed9a0eea5aea319e620bf887a265274817112"
+    },
+    {
+      "action": 367,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        45,
+        15
+      ],
+      "landing": [
+        45,
+        27
+      ],
+      "midpoint": [
+        45,
+        21
+      ],
+      "patchHash": "54bf1e3212362de23e09c76a6db799cc3d5e8fca6ed3ca3aa72775dcbcbc7691"
+    },
+    {
+      "action": 378,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        15,
+        57
+      ],
+      "landing": [
+        27,
+        57
+      ],
+      "midpoint": [
+        21,
+        57
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 380,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        27,
+        57
+      ],
+      "landing": [
+        39,
+        57
+      ],
+      "midpoint": [
+        33,
+        57
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 382,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        45,
+        45
+      ],
+      "landing": [
+        45,
+        57
+      ],
+      "midpoint": [
+        45,
+        51
+      ],
+      "patchHash": "b5552a463f8cd9285d4d0c5556d0c7c4ee19dbe47b19fd678c684a02e55522a3"
+    },
+    {
+      "action": 384,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        39,
+        57
+      ],
+      "landing": [
+        51,
+        57
+      ],
+      "midpoint": [
+        45,
+        57
+      ],
+      "patchHash": "dc4e959e09794cf1f93402fd0061fbb813658ed62469a094586ba8ce5f5a71dd"
+    },
+    {
+      "action": 399,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        7,
+        57
+      ],
+      "landing": [
+        19,
+        57
+      ],
+      "midpoint": [
+        13,
+        57
+      ],
+      "patchHash": "dc4e959e09794cf1f93402fd0061fbb813658ed62469a094586ba8ce5f5a71dd"
+    },
+    {
+      "action": 401,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        13,
+        57
+      ],
+      "landing": [
+        25,
+        57
+      ],
+      "midpoint": [
+        19,
+        57
+      ],
+      "patchHash": "b27a4ff2192d1d97c99bf0f61c7243ccebef32436bef89801b261a286f69095f"
+    },
+    {
+      "action": 403,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        19,
+        57
+      ],
+      "landing": [
+        31,
+        57
+      ],
+      "midpoint": [
+        25,
+        57
+      ],
+      "patchHash": "7bed22ea9e9cb170204d7e8616539224fdaeb868160e19b8844498ff6195d6e2"
+    },
+    {
+      "action": 416,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        37,
+        27
+      ],
+      "landing": [
+        49,
+        27
+      ],
+      "midpoint": [
+        43,
+        27
+      ],
+      "patchHash": "b5552a463f8cd9285d4d0c5556d0c7c4ee19dbe47b19fd678c684a02e55522a3"
+    },
+    {
+      "action": 426,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        31,
+        57
+      ],
+      "landing": [
+        31,
+        45
+      ],
+      "midpoint": [
+        31,
+        51
+      ],
+      "patchHash": "7d4120cd74982b59c68f042ba76019f8fc0e64c0ff2d6c6eb17d1c81fbc56726"
+    },
+    {
+      "action": 441,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        49,
+        21
+      ],
+      "landing": [
+        49,
+        33
+      ],
+      "midpoint": [
+        49,
+        27
+      ],
+      "patchHash": "f6c18d77dd669c6acebde0695c6d3fed67b042f3fc514bbd3986eaaf10af97be"
+    },
+    {
+      "action": 443,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        49,
+        27
+      ],
+      "landing": [
+        49,
+        39
+      ],
+      "midpoint": [
+        49,
+        33
+      ],
+      "patchHash": "8af7844b672cefca5e5edb0c1448af758d7640c834897aadf752813b633d1ca5"
+    },
+    {
+      "action": 447,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        21,
+        39
+      ],
+      "landing": [
+        9,
+        39
+      ],
+      "midpoint": [
+        15,
+        39
+      ],
+      "patchHash": "d84005978683cd6601f5277142dc32af119c9cbbc522a360c04eb44393d7b926"
+    },
+    {
+      "action": 449,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        9,
+        33
+      ],
+      "landing": [
+        9,
+        45
+      ],
+      "midpoint": [
+        9,
+        39
+      ],
+      "patchHash": "dc4e959e09794cf1f93402fd0061fbb813658ed62469a094586ba8ce5f5a71dd"
+    },
+    {
+      "action": 451,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        9,
+        45
+      ],
+      "landing": [
+        21,
+        45
+      ],
+      "midpoint": [
+        15,
+        45
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 453,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        21,
+        45
+      ],
+      "landing": [
+        33,
+        45
+      ],
+      "midpoint": [
+        27,
+        45
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 461,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        9,
+        39
+      ],
+      "landing": [
+        21,
+        39
+      ],
+      "midpoint": [
+        15,
+        39
+      ],
+      "patchHash": "d84005978683cd6601f5277142dc32af119c9cbbc522a360c04eb44393d7b926"
+    },
+    {
+      "action": 463,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        21,
+        39
+      ],
+      "landing": [
+        33,
+        39
+      ],
+      "midpoint": [
+        27,
+        39
+      ],
+      "patchHash": "d84005978683cd6601f5277142dc32af119c9cbbc522a360c04eb44393d7b926"
+    },
+    {
+      "action": 465,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        33,
+        45
+      ],
+      "landing": [
+        33,
+        33
+      ],
+      "midpoint": [
+        33,
+        39
+      ],
+      "patchHash": "aa1c1ea101f91aa922e3df9aa1f71288f25b2f98b8a6956192f3ee824be6a9df"
+    },
+    {
+      "action": 475,
+      "level": 7,
+      "preserved": true,
+      "source": [
+        57,
+        27
+      ],
+      "landing": [
+        57,
+        39
+      ],
+      "midpoint": [
+        57,
+        33
+      ],
+      "patchHash": "20e989621c457d2efe562290278ed9a0eea5aea319e620bf887a265274817112"
+    },
+    {
+      "action": 495,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        15,
+        27
+      ],
+      "landing": [
+        27,
+        27
+      ],
+      "midpoint": [
+        21,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 499,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        33,
+        45
+      ],
+      "landing": [
+        33,
+        33
+      ],
+      "midpoint": [
+        33,
+        39
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 501,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        33,
+        39
+      ],
+      "landing": [
+        33,
+        27
+      ],
+      "midpoint": [
+        33,
+        33
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 503,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        27,
+        27
+      ],
+      "landing": [
+        39,
+        27
+      ],
+      "midpoint": [
+        33,
+        27
+      ],
+      "patchHash": "52fc9029f5be5f85ee2be4d518b0f39df465d511ed4a1082908ecb6e6fdc6a00"
+    },
+    {
+      "action": 505,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        39,
+        27
+      ],
+      "landing": [
+        51,
+        27
+      ],
+      "midpoint": [
+        45,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 507,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        51,
+        27
+      ],
+      "landing": [
+        51,
+        39
+      ],
+      "midpoint": [
+        51,
+        33
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 509,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        51,
+        39
+      ],
+      "landing": [
+        39,
+        39
+      ],
+      "midpoint": [
+        45,
+        39
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 511,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        33,
+        27
+      ],
+      "landing": [
+        33,
+        39
+      ],
+      "midpoint": [
+        33,
+        33
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 513,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        39,
+        39
+      ],
+      "landing": [
+        27,
+        39
+      ],
+      "midpoint": [
+        33,
+        39
+      ],
+      "patchHash": "52fc9029f5be5f85ee2be4d518b0f39df465d511ed4a1082908ecb6e6fdc6a00"
+    },
+    {
+      "action": 515,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        27,
+        39
+      ],
+      "landing": [
+        15,
+        39
+      ],
+      "midpoint": [
+        21,
+        39
+      ],
+      "patchHash": "7d4120cd74982b59c68f042ba76019f8fc0e64c0ff2d6c6eb17d1c81fbc56726"
+    },
+    {
+      "action": 529,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        57,
+        45
+      ],
+      "landing": [
+        45,
+        45
+      ],
+      "midpoint": [
+        51,
+        45
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 531,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        51,
+        45
+      ],
+      "landing": [
+        39,
+        45
+      ],
+      "midpoint": [
+        45,
+        45
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 533,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        45,
+        45
+      ],
+      "landing": [
+        33,
+        45
+      ],
+      "midpoint": [
+        39,
+        45
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 535,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        39,
+        45
+      ],
+      "landing": [
+        27,
+        45
+      ],
+      "midpoint": [
+        33,
+        45
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 537,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        27,
+        39
+      ],
+      "landing": [
+        27,
+        51
+      ],
+      "midpoint": [
+        27,
+        45
+      ],
+      "patchHash": "d11e35113847b561e86eec1a03c0dfa8c6d87c2989921cf8479fee1a584753d3"
+    },
+    {
+      "action": 543,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        27,
+        45
+      ],
+      "landing": [
+        39,
+        45
+      ],
+      "midpoint": [
+        33,
+        45
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 545,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        33,
+        45
+      ],
+      "landing": [
+        45,
+        45
+      ],
+      "midpoint": [
+        39,
+        45
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 547,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        39,
+        45
+      ],
+      "landing": [
+        51,
+        45
+      ],
+      "midpoint": [
+        45,
+        45
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 549,
+      "level": 8,
+      "preserved": true,
+      "source": [
+        51,
+        51
+      ],
+      "landing": [
+        51,
+        39
+      ],
+      "midpoint": [
+        51,
+        45
+      ],
+      "patchHash": "d11e35113847b561e86eec1a03c0dfa8c6d87c2989921cf8479fee1a584753d3"
+    },
+    {
+      "action": 556,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        21,
+        45
+      ],
+      "landing": [
+        33,
+        45
+      ],
+      "midpoint": [
+        27,
+        45
+      ],
+      "patchHash": "52fc9029f5be5f85ee2be4d518b0f39df465d511ed4a1082908ecb6e6fdc6a00"
+    },
+    {
+      "action": 558,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        27,
+        51
+      ],
+      "landing": [
+        27,
+        39
+      ],
+      "midpoint": [
+        27,
+        45
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 560,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        27,
+        45
+      ],
+      "landing": [
+        27,
+        33
+      ],
+      "midpoint": [
+        27,
+        39
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 562,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        27,
+        39
+      ],
+      "landing": [
+        27,
+        27
+      ],
+      "midpoint": [
+        27,
+        33
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 564,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        27,
+        33
+      ],
+      "landing": [
+        27,
+        21
+      ],
+      "midpoint": [
+        27,
+        27
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 566,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        27,
+        21
+      ],
+      "landing": [
+        39,
+        21
+      ],
+      "midpoint": [
+        33,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 568,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        39,
+        21
+      ],
+      "landing": [
+        39,
+        33
+      ],
+      "midpoint": [
+        39,
+        27
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 570,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        39,
+        27
+      ],
+      "landing": [
+        39,
+        39
+      ],
+      "midpoint": [
+        39,
+        33
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 572,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        39,
+        33
+      ],
+      "landing": [
+        39,
+        45
+      ],
+      "midpoint": [
+        39,
+        39
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 574,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        39,
+        39
+      ],
+      "landing": [
+        39,
+        51
+      ],
+      "midpoint": [
+        39,
+        45
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 576,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        45,
+        51
+      ],
+      "landing": [
+        33,
+        51
+      ],
+      "midpoint": [
+        39,
+        51
+      ],
+      "patchHash": "52fc9029f5be5f85ee2be4d518b0f39df465d511ed4a1082908ecb6e6fdc6a00"
+    },
+    {
+      "action": 578,
+      "level": 9,
+      "preserved": false,
+      "source": [
+        33,
+        51
+      ],
+      "landing": [
+        33,
+        39
+      ],
+      "midpoint": [
+        33,
+        45
+      ],
+      "patchHash": "49cfc62e656da61488c41c3f9e4d02253e69eae3b053a00ec4a9385c97a6407a"
+    },
+    {
+      "action": 580,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        39,
+        51
+      ],
+      "landing": [
+        39,
+        39
+      ],
+      "midpoint": [
+        39,
+        45
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 598,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        31,
+        21
+      ],
+      "landing": [
+        19,
+        21
+      ],
+      "midpoint": [
+        25,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 600,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        25,
+        21
+      ],
+      "landing": [
+        13,
+        21
+      ],
+      "midpoint": [
+        19,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 602,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        19,
+        21
+      ],
+      "landing": [
+        7,
+        21
+      ],
+      "midpoint": [
+        13,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 605,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        19,
+        21
+      ],
+      "landing": [
+        7,
+        21
+      ],
+      "midpoint": [
+        13,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 608,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        19,
+        21
+      ],
+      "landing": [
+        7,
+        21
+      ],
+      "midpoint": [
+        13,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 611,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        19,
+        21
+      ],
+      "landing": [
+        7,
+        21
+      ],
+      "midpoint": [
+        13,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 614,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        19,
+        21
+      ],
+      "landing": [
+        7,
+        21
+      ],
+      "midpoint": [
+        13,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 617,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        19,
+        21
+      ],
+      "landing": [
+        7,
+        21
+      ],
+      "midpoint": [
+        13,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 620,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        19,
+        21
+      ],
+      "landing": [
+        7,
+        21
+      ],
+      "midpoint": [
+        13,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 622,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        7,
+        15
+      ],
+      "landing": [
+        7,
+        27
+      ],
+      "midpoint": [
+        7,
+        21
+      ],
+      "patchHash": "52fc9029f5be5f85ee2be4d518b0f39df465d511ed4a1082908ecb6e6fdc6a00"
+    },
+    {
+      "action": 624,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        7,
+        27
+      ],
+      "landing": [
+        19,
+        27
+      ],
+      "midpoint": [
+        13,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 626,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        7,
+        21
+      ],
+      "landing": [
+        19,
+        21
+      ],
+      "midpoint": [
+        13,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 628,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        19,
+        27
+      ],
+      "landing": [
+        19,
+        15
+      ],
+      "midpoint": [
+        19,
+        21
+      ],
+      "patchHash": "52fc9029f5be5f85ee2be4d518b0f39df465d511ed4a1082908ecb6e6fdc6a00"
+    },
+    {
+      "action": 630,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        19,
+        15
+      ],
+      "landing": [
+        31,
+        15
+      ],
+      "midpoint": [
+        25,
+        15
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 632,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        31,
+        15
+      ],
+      "landing": [
+        43,
+        15
+      ],
+      "midpoint": [
+        37,
+        15
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 634,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        13,
+        21
+      ],
+      "landing": [
+        25,
+        21
+      ],
+      "midpoint": [
+        19,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 636,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        19,
+        21
+      ],
+      "landing": [
+        31,
+        21
+      ],
+      "midpoint": [
+        25,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 638,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        25,
+        21
+      ],
+      "landing": [
+        37,
+        21
+      ],
+      "midpoint": [
+        31,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 640,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        31,
+        21
+      ],
+      "landing": [
+        43,
+        21
+      ],
+      "midpoint": [
+        37,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 642,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        43,
+        15
+      ],
+      "landing": [
+        43,
+        27
+      ],
+      "midpoint": [
+        43,
+        21
+      ],
+      "patchHash": "52fc9029f5be5f85ee2be4d518b0f39df465d511ed4a1082908ecb6e6fdc6a00"
+    },
+    {
+      "action": 644,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        43,
+        27
+      ],
+      "landing": [
+        55,
+        27
+      ],
+      "midpoint": [
+        49,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 647,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        49,
+        27
+      ],
+      "landing": [
+        61,
+        27
+      ],
+      "midpoint": [
+        55,
+        27
+      ],
+      "patchHash": "1c69b8d19e906e68998dcca67582f35c8601fcc8e554e645467de3a03878641a"
+    },
+    {
+      "action": 649,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        31,
+        21
+      ],
+      "landing": [
+        43,
+        21
+      ],
+      "midpoint": [
+        37,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 651,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        37,
+        21
+      ],
+      "landing": [
+        49,
+        21
+      ],
+      "midpoint": [
+        43,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 653,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        43,
+        21
+      ],
+      "landing": [
+        55,
+        21
+      ],
+      "midpoint": [
+        49,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 655,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        49,
+        21
+      ],
+      "landing": [
+        61,
+        21
+      ],
+      "midpoint": [
+        55,
+        21
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 657,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        61,
+        21
+      ],
+      "landing": [
+        61,
+        33
+      ],
+      "midpoint": [
+        61,
+        27
+      ],
+      "patchHash": "e6f731e51a743316b56633d513129f1c5a6b37d85ef1b13459c422e51fc8bc02"
+    },
+    {
+      "action": 659,
+      "level": 9,
+      "preserved": true,
+      "source": [
+        61,
+        27
+      ],
+      "landing": [
+        61,
+        39
+      ],
+      "midpoint": [
+        61,
+        33
+      ],
+      "patchHash": "52fc9029f5be5f85ee2be4d518b0f39df465d511ed4a1082908ecb6e6fdc6a00"
+    },
+    {
+      "action": 682,
+      "level": 10,
+      "preserved": true,
+      "source": [
+        33,
+        7
+      ],
+      "landing": [
+        33,
+        19
+      ],
+      "midpoint": [
+        33,
+        13
+      ],
+      "patchHash": "75cb0701fd4df5b84e3a41ddab840b911da9c90b1fd60087d21482c4ab8baba4"
+    },
+    {
+      "action": 688,
+      "level": 10,
+      "preserved": true,
+      "source": [
+        27,
+        13
+      ],
+      "landing": [
+        15,
+        13
+      ],
+      "midpoint": [
+        21,
+        13
+      ],
+      "patchHash": "fe95d39ac8df788a266a9737d5a5f1fe0168403bea874f565429a820616cf159"
+    },
+    {
+      "action": 690,
+      "level": 10,
+      "preserved": true,
+      "source": [
+        21,
+        13
+      ],
+      "landing": [
+        9,
+        13
+      ],
+      "midpoint": [
+        15,
+        13
+      ],
+      "patchHash": "c71eb0179c0c83beb2422e5e797faabbc721489501d91f6d37b40a5f229a8346"
+    },
+    {
+      "action": 699,
+      "level": 10,
+      "preserved": true,
+      "source": [
+        21,
+        43
+      ],
+      "landing": [
+        33,
+        43
+      ],
+      "midpoint": [
+        27,
+        43
+      ],
+      "patchHash": "335d72c80fe187ce8fb3ad24a4b41e0fb63c4c5d67511cdb1218ed7087b45fc9"
+    },
+    {
+      "action": 701,
+      "level": 10,
+      "preserved": true,
+      "source": [
+        27,
+        43
+      ],
+      "landing": [
+        39,
+        43
+      ],
+      "midpoint": [
+        33,
+        43
+      ],
+      "patchHash": "e6f731e51a743316b56633d513129f1c5a6b37d85ef1b13459c422e51fc8bc02"
+    },
+    {
+      "action": 703,
+      "level": 10,
+      "preserved": true,
+      "source": [
+        33,
+        43
+      ],
+      "landing": [
+        45,
+        43
+      ],
+      "midpoint": [
+        39,
+        43
+      ],
+      "patchHash": "52fc9029f5be5f85ee2be4d518b0f39df465d511ed4a1082908ecb6e6fdc6a00"
+    },
+    {
+      "action": 705,
+      "level": 10,
+      "preserved": true,
+      "source": [
+        39,
+        37
+      ],
+      "landing": [
+        39,
+        49
+      ],
+      "midpoint": [
+        39,
+        43
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 707,
+      "level": 10,
+      "preserved": true,
+      "source": [
+        33,
+        49
+      ],
+      "landing": [
+        45,
+        49
+      ],
+      "midpoint": [
+        39,
+        49
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    },
+    {
+      "action": 709,
+      "level": 10,
+      "preserved": true,
+      "source": [
+        45,
+        43
+      ],
+      "landing": [
+        45,
+        55
+      ],
+      "midpoint": [
+        45,
+        49
+      ],
+      "patchHash": "52fc9029f5be5f85ee2be4d518b0f39df465d511ed4a1082908ecb6e6fdc6a00"
+    },
+    {
+      "action": 711,
+      "level": 10,
+      "preserved": true,
+      "source": [
+        45,
+        49
+      ],
+      "landing": [
+        33,
+        49
+      ],
+      "midpoint": [
+        39,
+        49
+      ],
+      "patchHash": "639427b79aa3a0150ecf63d89d309f6b6aa105d7a5a231bc98b2a296e3bdef58"
+    }
+  ]
+}

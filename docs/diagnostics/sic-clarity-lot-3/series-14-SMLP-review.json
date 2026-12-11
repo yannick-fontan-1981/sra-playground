@@ -1,0 +1,2010 @@
+{
+  "game": "SMLP",
+  "series": "14",
+  "source": "1249f74029d292a097deafbcc928b8224fb77ed6",
+  "run": "48612403068",
+  "artifact": "16436722416",
+  "manifestSha256": "9c7d59c4ec3d710c39e87e66c7358f24dcb73336daf66c46dbe174a25e3ad1f2",
+  "whiteAdmissionsAdded": 0,
+  "scope": "Comparaison des champs des seules actions listées. Le paquet de chaque geste fournit le résumé, les faits du choix, le reçu et les images. Les deux versions anglaises sont dans la chronologie au même indice, à partir de 1.",
+  "proofPaths": {
+    "Why": [
+      "summary.choice.facts",
+      "summary.choice.evidence",
+      "before"
+    ],
+    "Check": [
+      "summary.choice.expected",
+      "summary.choice.facts",
+      "before"
+    ],
+    "Observed": [
+      "receipt.nativeCheck",
+      "before.frame",
+      "after.frame",
+      "after.frames",
+      "after.levelsCompleted"
+    ]
+  },
+  "rating": {
+    "overall": 4.4,
+    "dimensions": {
+      "clarity": 4,
+      "fidelity": 4.5,
+      "continuity": 4,
+      "evidence": 4.5,
+      "decisiveCoverage": 5
+    },
+    "coverage": {
+      "complete": 27,
+      "total": 27,
+      "scope": "Tous les moments repérés automatiquement sur le rejeu natif. Les quatre premiers axes portent sur les actions relues. Voir decisive-coverage.json."
+    }
+  },
+  "findings": [
+    "Sur 59 gestes et 1 128 images de retour, les commandes, les faits du choix, les observations et les reçus concordent avec la série 12. Les seuls textes modifiés sont les 27 Why de A5 à A31. Les 59 Check et les 59 Observed conservent leurs propositions.",
+    "A1 situe les deux approches aux images 49 et 65. A2 reste en orange. Le motif composé ne dit toujours pas que le premier trajet passerait de 13 à 17 pas et que le second en compte déjà 17. Il suggère aussi deux approches simultanées aux deux images.",
+    "De A5 à A30, les 26 motifs distinguent de nouveau une réaction du point cliqué d’un changement ailleurs. Les surfaces des 52 formes comparées sont vérifiées sur les images avant le geste. Douze choix privilégient la forme la plus grande et quatorze départagent des tailles égales. Le mauve de A12 et le vert menthe de A17 et A19 corrigent les gris hérités.",
+    "La lecture reste répétitive de A5 à A27 malgré la diminution du nombre de possibilités. A28 transforme la bande supérieure et le carré cliqué. A29 et A30 ne modifient que leur carré. Les références aux changements de disposition permettent de suivre les nouveaux décomptes de 29, 26 puis 23 autres entrées. A31 départage Space et le clic en (32,8) sur les essais de A4 et A5. L’effet à cette étape reste à tester.",
+    "Après comparaison séparée avec le Why hérité, 16 propositions inchangées de la série 12 sont révisées en orange. A34–36, A40–43, A47–49 et A53–58 perdent les pauses mesurées. Les neuf derniers de ces gestes perdent aussi les ouvertures périodiques. Pour douze des seize, la priorité aux prévisions concordantes puis au moindre coût disparaît également.",
+    "Les vingt clics de réglage produisent vingt-trois changements de passage. A42, A48 et A56 établissent chacun une ouverture et une fermeture. Les six arrivées finales situent les couleurs ensemble puis absentes autour du récepteur avant de donner le résultat officiel. À A59 le pas prévu 24 est distinct des images 72 et 73."
+  ],
+  "counts": {
+    "actions": 59,
+    "proposed": {
+      "Why": 42,
+      "Check": 59,
+      "Observed": 59
+    },
+    "orange": 17
+  },
+  "actions": {
+    "1": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 698843,
+        "summarySha256": "ae3f529942f2390e6f1641be2144a7f91bcb8a238a4e58753fdbfe3ba0ec9567",
+        "beforeSha256": "91c968c35cb773c5c3184a69a443c468d5cdb692a339e756387e510e7b6ef03e",
+        "afterSha256": "1cddaf9cd9cb12cf2bfe5c5ac79a1c3daf2a8a7cce9ce0cf622e0ff51115270f",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+      "criterion": "shared-arrival.measure",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le bleu clair en (13,27) et l’orange en (13,43) sont distincts. Les longueurs inégales justifient un lancement de référence sans changement de trajet. Les temps d’approche restent à mesurer.",
+          "candidateSha256": "251e8e675e4079f78a365906375a0d077836cf7b88eea9d0542cb90948dbcf3e",
+          "legacySha256": "bdee7c933f55d7c722777ca1fed7086c09de68b35003b7dc14209dc4e1fe3673"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère (57, 35) permet de comparer les images où chaque pièce atteint la case voisine. L’arrivée simultanée et la progression officielle restent deux questions distinctes.",
+          "candidateSha256": "f7579011d0710a6c2f47ed82bf867eecfaf88368f8cda0e0f9df14c624f2b309",
+          "legacySha256": "31d009f900501f0c8155050bd1d4745d80bf625ceddd6fae2f8202c7abb1ed10"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La pièce bleu clair approche du récepteur en (57,35) à l’image 49 et l’orange à l’image 65. Le décalage est attribué à chacune et donne une raison de comparer les deux trajets avant A2.",
+          "candidateSha256": "0ca2d9b2cbf84cada91bc06cb823cb742084b182dc1eb4e79f6c02199f25fbef",
+          "legacySha256": "d993de9bdc2090b3b745facac5b078efeee4417f4ed36255fc0ddaae130164d6"
+        }
+      }
+    },
+    "2": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 698843,
+        "bytes": 714222,
+        "summarySha256": "e57d626fa2b2ad14e1beafcbb116ec8df43dd274c9f9827a6fbe672a23a02096",
+        "beforeSha256": "1cddaf9cd9cb12cf2bfe5c5ac79a1c3daf2a8a7cce9ce0cf622e0ff51115270f",
+        "afterSha256": "72bd1c144c176460a2586d8c918c820f8ec711d74c3533d7e630075813895264",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a69e9c93c4ca3988",
+      "criterion": "shared-arrival.equalize",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Les images 49 et 65 de A1 sont antérieures au clic. La formulation laisse entendre que les deux pièces approchent aux deux dates et omet les longueurs initiales de 13 et 17 pas. Le seul retrait admissible en (33, 27) mérite de préciser quelle route s’allonge.",
+          "candidateSha256": "d3073e5fd570cf4c922e80e4fe235315f7f65e45dfef8c89204fa7bfa596668f",
+          "legacySha256": "35eaccda51d2b98fe7d17106d18b64abec6bd63cee86968ecfd8d91695673940"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La case marquée en (33, 27) repère le même pixel que la position brute (32, 26). Le retrait et les deux longueurs modélisées de 17 pas se vérifient séparément.",
+          "candidateSha256": "200f411f0c9deb54fe1ecac1f89939ca1d261bd422d9641500809402dbd5bd4c",
+          "legacySha256": "853f668abde9ade30f087c55bcbe1c04ad092ffd0b120b2da32f9c06e8f7bedf"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La case en (33,27) quitte le trajet. Les deux longueurs de 17 pas sont celles du modèle. La simultanéité à l’arrivée reste à vérifier par A3.",
+          "candidateSha256": "98c1b67436cbf2f62f0cc6a9fcb68380744843e634fc2a6a76114c1a25894272",
+          "legacySha256": "2bad0535596686f5c4a548632655f0160bf831a304799dc20dbe351b37d0e1b5"
+        }
+      }
+    },
+    "3": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 1413065,
+        "bytes": 744463,
+        "summarySha256": "85b39a1b64dd81eea2334ed0803d09b77833c6996d2ece299eb8b2aa8a2926ab",
+        "beforeSha256": "72bd1c144c176460a2586d8c918c820f8ec711d74c3533d7e630075813895264",
+        "afterSha256": "0148f5622436db55f2b12138ead9066b3945523d9759e665e326984ab69e5c8c",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:bce8c883896b59f4",
+      "criterion": "shared-arrival.test-lengths",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les deux longueurs de 17 pas sont établies par A2. Relancer teste encore si les deux pièces atteignent ensemble le récepteur en (57, 35).",
+          "candidateSha256": "9f8facab66f8786eb45392c5a579c10bb8f713c854b9cff1f61a125cb9d20cc1",
+          "legacySha256": "72f5e77e1f33fd9814e4726c411939d1be8f67a4404d6dc978da8da76e349422"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Comparer les deux approches près de (57, 35) laisse ouvertes la simultanéité et la progression.",
+          "candidateSha256": "f7579011d0710a6c2f47ed82bf867eecfaf88368f8cda0e0f9df14c624f2b309",
+          "legacySha256": "31d009f900501f0c8155050bd1d4745d80bf625ceddd6fae2f8202c7abb1ed10"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les deux couleurs sont réunies à un pas de grille au plus de (57,35) à l’image 68 puis absentes de cette zone à la 69. Le compteur valide le niveau, sans prétendre que les centres coïncident.",
+          "candidateSha256": "b1197587ff7cf6f7e1006f92220a011b3f4b3f2c83e8ba1f658ffdb2ce1b9631",
+          "legacySha256": "8ffa282902458ff3853d9fed70e27b33b0d6abafee9c39aa11a2acfafeadd3b0"
+        }
+      }
+    },
+    "4": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 2157528,
+        "bytes": 2047994,
+        "summarySha256": "55b65714c8d695e9c73b2c4ccede48b054432ae7439cd4ec373f5eb6148f7168",
+        "beforeSha256": "0148f5622436db55f2b12138ead9066b3945523d9759e665e326984ab69e5c8c",
+        "afterSha256": "3dccace056bc0ba9b7beff22dd9b14f68f3fa59720161fd8146b07139118ab4d",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:e5988dd7f87420f6",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Space est répété pour distinguer son effet inconnu, l’absence de test face au clic en (32, 8) et sa priorité dans l’ordre des entrées. Le candidat reste plus court que l’hérité et garde les 30 autres possibilités.",
+          "candidateSha256": "af43bcb2b936ee73133aca7ad1085b38f0025bddf32a5766065b57b702a11039",
+          "legacySha256": "883dc0db69d36334b4b3e74551d2dc2081e0c9eb0174bb81c88ef0e6d6a0d918"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La commande Space est nommée. La comparaison de l’animation avec le plateau stabilisé recherche une réponse même transitoire et distingue les commandes disponibles.",
+          "candidateSha256": "049f7fabbf114a4b2fde21a7ad63c92a4ab81857a8c31753f7cf4f470aa1a545",
+          "legacySha256": "cedba266bb5e580de70cbcae9d12c29e8a1840b7b35f60c3a9598f9c634987fa"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les bornes du changement de 177 pixels sont conservées. Le contour de 126 pixels devient rouge et 51 pixels intérieurs deviennent mauves. Les commandes restent les mêmes. La fonction de cet indicateur n’est pas déduite de sa couleur.",
+          "candidateSha256": "d323b8763d8ed9fc5fb081599b96c71d6d06b12c74939cf01db1fb1ffd79f876",
+          "legacySha256": "99628b40e62f1afbe69fbfa615fba59eb38bc09d328307a9e09ebf961b5304f3"
+        }
+      }
+    },
+    "5": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 4205522,
+        "bytes": 1422256,
+        "summarySha256": "ee59b38d2a4149506abdd14a7597bcdd68279bf0b73e6b1af49a1c5e50824bea",
+        "beforeSha256": "3dccace056bc0ba9b7beff22dd9b14f68f3fa59720161fd8146b07139118ab4d",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le changement après Space situe le premier essai dans la nouvelle disposition. La forme noire de 652 pixels en (32,8) précède celle de 141 en (40,36). La réponse du point ou du reste du plateau est à vérifier.",
+          "candidateSha256": "3eb7acc7cde7cf1da06746a61ef0a90af44f0671d5ac6ad8c7be2ba94cddf9ec",
+          "legacySha256": "b2ebbb0a159928abfef22a17de233df4819277dfbac013083c864b5771133188"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (32, 8) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "dc4d47d1b34150ae812c78e008d559120a14c656f70b89be00e749f7a6f8e798",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme noire en (32,8) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 30 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "7c8260fec7234b9b8aaaca0831b7f67318b23af9b1a7461c87f321ab5d036427",
+          "legacySha256": "fb600806d5ca6177ab1c3501fa6c21b646ef3c63429e31ad5577799e9c0d7d0f"
+        }
+      }
+    },
+    "6": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 5627778,
+        "bytes": 137501,
+        "summarySha256": "64df5e0ba74dfa0be3a4b4d744f893c148a291d52d201723af8d76f6a52b8abe",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le clic en (40,36), second choix au geste précédent, passe devant (24,44). Les deux formes gris foncé comptent 141 pixels. L’ordre des essais départage les points encore non testés et la question locale ou distante est explicite.",
+          "candidateSha256": "705f3091a00c7bd706b3867f942e3fe145a13ee21db8481e2995386d86bb7604",
+          "legacySha256": "b913c97aff2e3810fb04948f2c1680fe4554fce88637ca85b7d0a10b641e431c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (40, 36) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "76cd257db8e2064ee09c62ca847e51793f01e896bc89a58f367b556627dfba4e",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (40,36) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 29 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "88663e079d39e012f92078c4a34869ae65fc9f0b17f902105ed0a6aa66bbd281",
+          "legacySha256": "d31d9b88130bcf9bef4d902b13cd50839dc6795d4bad755f91ee99df9cbed555"
+        }
+      }
+    },
+    "7": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 5765279,
+        "bytes": 143854,
+        "summarySha256": "9c3128e7ae13d70de5cb59811285085501ab04e00a5f67103a492cd11218a841",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le point en (24,44) est maintenant comparé au contour rouge en (32,2). Les 141 pixels contre 126 expliquent la priorité. La phrase demande où se manifesterait une réponse et évite de répéter les coordonnées.",
+          "candidateSha256": "94798696b2234ff47e4f0d7e648665aee9bc13d90929f46ffd401957482effb0",
+          "legacySha256": "ee629f971c6f7f4bb9dd07d5fff071cd53a2571611c433ba8e4216af34e5b6e8"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (24, 44) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "3f55ade41795a2741533b6ea877498d649277ef8f35a14f50666802838354744",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (24,44) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 28 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "6a377b6cdbda05ae086823e3c3259bb582e4c627c0d802c36c763df726b6b67e",
+          "legacySha256": "18cdbc1cb2abfa7b4e884ae0345ca00ca6955c0ca22b22b6a07655f9d9db4ffe"
+        }
+      }
+    },
+    "8": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 5909133,
+        "bytes": 149973,
+        "summarySha256": "b92892a9532c0c14e832668dc10e3c601b0e107a689579eb77fb7b7448b2d88c",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le rouge en (32,2) est un repère précis après le changement de A4. Ses 126 pixels le placent devant les 110 en (32,20). Le clic peut agir sur le rouge ou ailleurs. Aucune fonction ne lui est encore attribuée.",
+          "candidateSha256": "33d43961f7c83d2441d541b0bbce286e4d27deb272596268a09036bf807d85f9",
+          "legacySha256": "79b7fd8dc5e8392fc6126490dfa2c0a8dcd7994ebf1402a3a8807592e98e4bde"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (32, 2) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "698f39170c5ab3b85d2e9dea7e35d47ca126f1cc84bbf79588d5448a6911070d",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme rouge en (32,2) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 27 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "b99f223c64383a287841c69b2558c825eff3846d587878f7322bc27ad4d0c45d",
+          "legacySha256": "77590c409caa275070e89648debfccef005d5bd8125327f6ac87876ffac81e5e"
+        }
+      }
+    },
+    "9": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 6059106,
+        "bytes": 157616,
+        "summarySha256": "509d16a1d2ab40ca35d636edb9c1e9a392d178d302be8a5caa37ea1a0a8e4b25",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les deux formes gris foncé se distinguent par leur position et leur taille. Les 110 pixels en (32,20) passent avant les 54 en (31,4). Les deux réponses possibles sont de nouveau présentes dans le motif.",
+          "candidateSha256": "415f01726cfa9773fb719c476294215f4778d951bfa2bcdb14291f03db6563e9",
+          "legacySha256": "c2cb9ec88551e57de32f7bf8963f5daaf00586eab211ff0b29f68d2394109ccf"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (32, 20) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "e6bbb4d093a2ee74ef533bb4d50833fc0c6341847a8e3634375302ce6b87531c",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (32,20) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 26 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "44b336f9177c09c130efb6da5e979ac3f833570c370ef10c389ef9823019d851",
+          "legacySha256": "c38852cfd2e321e08b2a7879465e41168808384e9e94b0c2ad6776407fb6b832"
+        }
+      }
+    },
+    "10": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 6216722,
+        "bytes": 163704,
+        "summarySha256": "f00622f3dc8bcc7d44a9b5d0de7b951a511a728f0220d6156bac4923bc3c3b3c",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La paire en (31,4) et (50,4) compte 54 pixels par forme. Cette égalité rend le recours à l’ordre des essais compréhensible. Le lecteur sait quelle forme observer et pourquoi regarder aussi ailleurs.",
+          "candidateSha256": "85a435bd999a01ff45a3119934318bc578e58f03b2d0d7d2d309f98d06df3067",
+          "legacySha256": "907c697ac40b3eac91ce9173da0dfbfccaece7a0ae9f9013a41390ad8ef1aea6"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (31, 4) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "fb4c01c52672d11e44adab2d3eb13fdd2be692515d521176cf77a51410eef854",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (31,4) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 25 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "141fba7022743df357eece338662ff3dd098c5b373a6ff5b299dd93f92398752",
+          "legacySha256": "7cbf7f1502aa24dc31862e6690c3bafe5f1ffa5722d086501cf660c9753ffb93"
+        }
+      }
+    },
+    "11": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 6380426,
+        "bytes": 170122,
+        "summarySha256": "cca0dfbb1956b858dc94808c108e0c9b8da518694f0e17f874ffe15dd4bae4c2",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La question porte sur un changement local en (50,4) ou ailleurs. La comparaison avec le mauve en (13,4) conserve les surfaces de 54 et 51 pixels et donne une seule fois chaque position.",
+          "candidateSha256": "5c09a231f5e8865faf76f5efbd6fac22d3e96b1331b65745e0c7aff577b669ec",
+          "legacySha256": "721d7a594191c75ad4c0743eb2b88cbb08fff46ead4b4e0cd4e3359c5c35f65a"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (50, 4) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "e0f46c4dcbf4ad11860722518165eb705fe34d5da4637fa10d3cd3866fe9274a",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (50,4) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 24 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "3f9923725583fb0ba791905f412e640c21ed0805c09e6a935c646f6439a5b7b9",
+          "legacySha256": "7075d7641a40d36519bbb7c0610ae36adfdb94ca638130e5085985a3652101b8"
+        }
+      }
+    },
+    "12": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 6550548,
+        "bytes": 177026,
+        "summarySha256": "1ebb88f9b020b767c4b8fc467cde50a3c5fc06167af7a6caf04baa0013511a6b",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le mauve en (13,4) corrige le gris clair hérité. La priorité sur la forme gris foncé en (44,22) tient aux 51 pixels contre 47. La réaction locale ou distante reste une hypothèse.",
+          "candidateSha256": "66a846b54a9c7b9f84815a06bf7c0f93049e36e2feb43f8627728a492c9e1fff",
+          "legacySha256": "fa8602e2bcd8486e3ab5e130dc55cc37ed332a9a2b63366acc8926dcb7622a03"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La teinte mauve en (13,4) concorde avec les 51 pixels. Le contrôle distingue une modification locale ou distante, un effet transitoire et un changement des commandes.",
+          "candidateSha256": "3e05f29c4ae61ae9b9648f31315ba2f955fad485ab54606e1fc23f9a4fcab477",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme mauve en (13,4) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 23 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "587b80069e8332b51b2c166f34970321d06f5878496387e8ee3dd53742e89a0b",
+          "legacySha256": "fac0893079f405e40f99bb6bbe8ba63934cd1fde1f8f006015e79fd8c8d3f24f"
+        }
+      }
+    },
+    "13": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 6727574,
+        "bytes": 183550,
+        "summarySha256": "bf7dd0238fafc21ad7543327b93c4f445b9d89b7c00c93ff6365d690ccfa5192",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le clic en (44,22) est mis en regard de (52,18) avant tout retour. Les surfaces de 47 et 16 pixels et le lieu possible de la réaction expliquent le choix sans répéter celui-ci.",
+          "candidateSha256": "eb1b76061ca63aa81ca08044b0909eb31c36cb8b5594c6a77d3ded3c7cae9dd2",
+          "legacySha256": "a442d7b1c72024455ece064374740892461e544079de51aae17ed1d1643108ff"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (44, 22) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "e3e11ab9e2a8be5e7711e03e045809b1531b92271e7e01d790db0a3b6ee1e274",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (44,22) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 22 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "00f755aa059e136da9d4dc2abb301c2443d1f8c9a0d4086beb52177b4732d6f2",
+          "legacySha256": "6771eecea2e5eb840f3b4aebdd5209dfc9ce20c1c6a96bd1711747a7a1bdaeb0"
+        }
+      }
+    },
+    "14": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 6911124,
+        "bytes": 190000,
+        "summarySha256": "7a9c413225783473d8db4397ae9b3f191a903fc62e40d8574624c4fecb8a6800",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les deux formes de 16 pixels sont sur la même verticale, en (52,18) et (52,26). L’ordre départage les points non testés. Le premier sert à chercher une réponse sur place ou ailleurs.",
+          "candidateSha256": "cfde6d79948fdbd5c25511455e8f41ff1aaee09b9dee409ffd1f1da99b8ae89d",
+          "legacySha256": "92ece5f792ba415c892f346b18c3aff9bfff91d00764f76f6894bebd61eac91c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (52, 18) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "ae1c8aaa6df2f5a943595b936d3aa22bde1903eb9ac1883026b5a554585e4b88",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (52,18) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 21 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "a61df3f268cc561172cf17861605f6cf7954ec6c20660efe277a73c813c1d2de",
+          "legacySha256": "742a3d2758642470b4d4692a28b64f19c787368ff536d1398bfa8956a8453120"
+        }
+      }
+    },
+    "15": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 7101124,
+        "bytes": 196272,
+        "summarySha256": "335d1cbb38576dafb14f7a6e2eb3b340e90cbf2360f6a0f22fece686f221a7c3",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le second point de la comparaison précédente, en (52,26), précède maintenant (12,50). L’écart de 16 à 15 pixels suffit à expliquer cet ordre. Le test conserve les deux lieux possibles de réponse.",
+          "candidateSha256": "54ee9078f5173b64f2a05385c5fc1b9ba1d508446a5e4d363248f9a85b8efe12",
+          "legacySha256": "ff8aa764d07ef0c3d4c952cd039c9b5473a2896876e4130f65ce91b7e0a4309f"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (52, 26) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "c2c8fda4c31a4bcc8f3e9a4b83ce155a7087764a5074c0e56cf58958c33d5a41",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (52,26) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 20 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "081585cc63c6925365631c8c84c87bdacc42873b9e65bea4f999c8d8b8c04e81",
+          "legacySha256": "c4288a76ac26ca2037693b34c4a375b2bfb34f0fc091948d21ae76a19593a683"
+        }
+      }
+    },
+    "16": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 7297396,
+        "bytes": 202798,
+        "summarySha256": "5f81ba9c499376524faef8e0853698d11674745cab26aeffe929e9fbd9530886",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La forme de 15 pixels en (12,50) précède la forme vert menthe de huit pixels en (60,39). Cette teinte identifie la seconde possibilité. La phrase compare de nouveau effet local et effet distant.",
+          "candidateSha256": "9836ebf648877d6823b1455efd8d93860e42b8837cfea72e38e964959395f17a",
+          "legacySha256": "b012f48c1b20ffce533c973aeedd43ab5193710161a555e50c0d2df1f13062c9"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (12, 50) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "d246439c169bbbbdbde0ee90fab0485045ad32a2eb97ce0318f166b9b829d78a",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (12,50) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 19 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "46afd87957b1ece37e4e88fdc0db7115c2e2bf42cd43e1151f30e94a60b5d400",
+          "legacySha256": "a2fe9072134709a42e3bff241912a79d986f2e4733fd0a940c493807a5fb9ff9"
+        }
+      }
+    },
+    "17": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 7500194,
+        "bytes": 209281,
+        "summarySha256": "257b14b84517b3544d0ad1fae4e7d759f8f5dd27cf6ac26643c4d467c8a9c3d5",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:17:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le vert menthe en (60,39) corrige le gris clair de l’hérité. Huit pixels contre six pour le noir en (60,4) expliquent l’ordre. L’effet sur place ou ailleurs est encore à découvrir.",
+          "candidateSha256": "56f7b56a043d84c7b98425834de710faca7dde1ee2372f17e02d7996031a4ed7",
+          "legacySha256": "75d2089c872dd6abcd39b5b65085481a74506d93e8bcb574659c561b2a432822"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La forme vert menthe en (60,39) est localisée. Le contrôle conserve la comparaison du clic avec les autres zones et les commandes, en ajoutant la comparaison avec les images de retour.",
+          "candidateSha256": "3c05ab820efc7fa6b856f54019d85fbffe409382c65b05c87a9e8f297c7abc0d",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme vert menthe en (60,39) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 18 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "6e8ade212e321203afc2823cb23ffaf7ce15c2959c0cdaeabd50074f0bf8b68b",
+          "legacySha256": "cc5f56f3a19607ed769b3949323c4c1a0c891c76363ecd82e16b828c9d3f14d5"
+        }
+      }
+    },
+    "18": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 7709475,
+        "bytes": 215643,
+        "summarySha256": "b2c843e510717bd26e28135042cf4b53336c744e71fa783f2a18c3a2db70fdde",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:18:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le noir en (60,4) et le vert menthe en (4,63) ont respectivement six et quatre pixels. Le texte garde les deux positions et explique ce que SIC cherche à distinguer en cliquant sur la première.",
+          "candidateSha256": "bedcf660ae6c438c6b45eb7b920399dccaad116614d9d85f75ed6339675e2674",
+          "legacySha256": "4278c60691f10975ef2cf7ae7b4a37babfc6295bd975896cb52c17f92742a0ad"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (60, 4) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "504b5c3894f9b8a8052f3302709974a62d6a2209942cb832b38c312484da1548",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme noire en (60,4) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 17 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "8aad017ecce9052bdd1474b41fb90918d3915ce84faba63f137765ead5ba8c71",
+          "legacySha256": "0dcd33a21a7b7b072529dbc3b38b07ed17c679305d11bfeadcbbd513e936e2f9"
+        }
+      }
+    },
+    "19": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 7925118,
+        "bytes": 219058,
+        "summarySha256": "fa0de0662e87af2a537b5344802603b975ec27bd87092a6dfdee1aaefbc0b1a8",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:19:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le petit repère en (4,63) est vert menthe. Ses quatre pixels et les quatre de son voisin en (9,63) justifient le départage par l’ordre des essais. La réaction sur ce repère ou ailleurs reste ouverte.",
+          "candidateSha256": "76ec37be76d364c996603135c4a8b1f7458b5de163ea997342d31f213dbe8c3a",
+          "legacySha256": "6ee990a10c07666634575154ca74efc436b113cb06b2986d1f8e5c2a01b8cd11"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le vert menthe en (4,63) distingue le petit segment de ses voisins. La comparaison porte explicitement sur la cible, les autres zones, l’animation et les commandes.",
+          "candidateSha256": "51ce0114e65c1c5a94822c5612d00baf4dd58c7e91a15348f594a8d17d5b7c13",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme vert menthe en (4,63) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 16 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "73da315742b5b14e835954a586148ffdd5bba64553f17fc10deb7c1a4259e67e",
+          "legacySha256": "ec25b36ced038511b57d8f6a2b70080b9e998bfb7680bd6b23f02c8375f2d3c8"
+        }
+      }
+    },
+    "20": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 8144176,
+        "bytes": 217714,
+        "summarySha256": "286a12126fd70a9d04a91fbb3fe217388e1a34aba2bc4a77dcbccba2130fd774",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les deux repères gris foncé en (9,63) et (14,63) font quatre pixels. L’ordre des essais explique le premier choix et la question sur le lieu de la réponse reste visible. Quinze autres entrées sont comptées.",
+          "candidateSha256": "0c8455b59083ef07e4cbc8ededab87fa7963db6ac4bf918fcad47c061923dff5",
+          "legacySha256": "a1390866ed4f762e831ce0ff833c3b03e15c63841acf6195fec39a33cb5268b5"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (9, 63) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "93f357b6a3c5e39a65ff26f3df37fd8652c0ba03492d318466b425d01b08fac9",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (9,63) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 15 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "2099b1f4ba90ce8130cadec51e606979a8fcec467e36fea1be6e6ed3314113b4",
+          "legacySha256": "bcfe96eaa7df924b1f20869b2f45dcbd0ac99fca5259c88d95980946a4816f68"
+        }
+      }
+    },
+    "21": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 8361890,
+        "bytes": 215926,
+        "summarySha256": "1ed9593ab15859ab4fe99b2d06f5c8af5dbbff947fa113a2218a6ec46ddbb001",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le point en (14,63) est opposé à celui en (19,63). La même surface de quatre pixels impose un départage par l’ordre. Le test local ou distant est préservé et le nombre des autres entrées descend à quatorze.",
+          "candidateSha256": "7098de1f37e571dbb6cc1d0bbed0810967b7d244687579298165a104be398a8c",
+          "legacySha256": "ff1f41781a80863da49470add2ad76fb311ca96a7b651889c626275bed5d223c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (14, 63) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "abe6e0e297aa117c47b4c099eb7f1d6c7b2347c64367c183efec61b48166af4a",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (14,63) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 14 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "e1b7d707233d19e1cc840e3f1bacb6cd86ace6afae26e952f1c9ff43f28b2ca6",
+          "legacySha256": "2bb84fa7770a5eef134a32c8310abe562520f3b936e29150cf6cf6601a006689"
+        }
+      }
+    },
+    "22": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 8577816,
+        "bytes": 214828,
+        "summarySha256": "00065c95f145ef78fd705f0558419fc7caac47bb1434ffe9bb3ecd413b71f5c2",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La comparaison avance le long de la rangée inférieure, de (19,63) à (24,63). Le motif indique les quatre pixels de chaque forme, la priorité du premier point et les deux effets à rechercher.",
+          "candidateSha256": "80afaa30414e88d109c49e63c5a4794c9bc131f69a8b41a683444038fe4093f1",
+          "legacySha256": "2e2207d3ceb461a9302286c79fc61e702a9be9226a6683b9c7d379249e919039"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (19, 63) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "66a08d0517e6f765610c7e563049635d88824d3be79a18e7c33c8d4ea4c222cb",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (19,63) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 13 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "1d6191065f6fa9db9958656d67095fcf30b08c4fc5d720e853e3fdaedeb9706c",
+          "legacySha256": "4824346c06e011cabe55d4f5d3efbce83c8e9fc583dc9bb2a3c81c2686ce0e10"
+        }
+      }
+    },
+    "23": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 8792644,
+        "bytes": 215049,
+        "summarySha256": "57c958721e5b63c3761ca326356de734eb9e8fd2be49d412503f3b79ae9301f6",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les repères en (24,63) et (29,63) restent à tester. L’égalité à quatre pixels explique le recours à l’ordre, sans supposer que le premier repère répondra. Le lecteur sait aussi regarder hors de la cible.",
+          "candidateSha256": "b4afb1f8d664ca2bc627243216475f0798c4110c0b1db68d28c73b56b32f3465",
+          "legacySha256": "dd1edec05aca4942e555aa3be6673f17d4e16401bc9e0fa690aab79786de3ec4"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (24, 63) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "06c4f10eb9367844c9fd2b457a1011aa229f4f5c39afd8ea3394adb69000e637",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (24,63) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 12 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "b8f0ff4a89e0bf24e083160c2be8cebe5477e84103ce481fed7d0f139ea315b1",
+          "legacySha256": "5a81e9b034c52c81f8198f2332569d3eb2349777c95d43f63ea399c6d41bc348"
+        }
+      }
+    },
+    "24": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 9007693,
+        "bytes": 214766,
+        "summarySha256": "b0017c800771b2ced4dabd557693ba19279dfdb36e261fee773165a1df244fae",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:24:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.larger_shape",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le dernier repère de cette rangée en (29,63) précède le point noir en (4,4). Quatre pixels contre trois rétablissent une priorité de taille. L’effet local ou distant est formulé comme un test.",
+          "candidateSha256": "09a5d69fd0da28842b5edc3b17613a8aa4f2d5a22d42c07d99c875755ed59b93",
+          "legacySha256": "68e7249cbd92121095b45f6ad775a62673105c1ce5ad2d4e6ae2aa6f1aa0be47"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (29, 63) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "c092458f3af1298d298586d7fc7b0358e304774e53a26fc5198cf2b3f51d6850",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme gris foncé en (29,63) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 11 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "4bd3ebbad151afdb569b2a4047d9e67ee0f64bd5f8c9bd5aa961a9c5de6e2546",
+          "legacySha256": "65712ebcd2babeef7b3a9726b5d88d131c649e2269f6bae7242e229e51e2df4e"
+        }
+      }
+    },
+    "25": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 9222459,
+        "bytes": 214983,
+        "summarySha256": "b77d6fc58561230a14bec8bd47cabff48a5774177838a1b0772424489f2187ca",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les deux points noirs en (4,4) et (22,4) font trois pixels. À taille égale, l’ordre donne la priorité au premier pour rechercher une réponse sur place ou ailleurs. Dix autres entrées sont distinguées.",
+          "candidateSha256": "a08338bed7d5ad91ae2cb67d32ab80d477726db499b6332b1c6983f8686154d2",
+          "legacySha256": "486089f92bdee872ad828165a433bb5b8699abe8885653280183c60d9438ab20"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (4, 4) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "305a38d2f723203cb8e5243f96271c591d922bf971d5448ad61dd9e8ef4ee272",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme noire en (4,4) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 10 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "7c874bde2433393056887105df339fd73e3c663a0fafbfabb1657d1510815705",
+          "legacySha256": "15325494eab937dd864d393a2a67a0806e7e8702eb94085a379916bd7962165c"
+        }
+      }
+    },
+    "26": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 9437442,
+        "bytes": 215063,
+        "summarySha256": "aa9900984ba4651b6569d3b03314c01ca27dd34999453f27ee2e4926e1d5b0c4",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:26:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les deux formes noires en (22,4) et (41,4) sont à égalité avec trois pixels chacune. Le motif situe la première dans l’ordre et garde la réponse locale ou distante à vérifier.",
+          "candidateSha256": "5c94e0595f5fa66bf6ee7690088a5a4f1a28d69b8de8e5531f35eb92ffadf7cf",
+          "legacySha256": "51d92ca11cf90902f76ba95ba4e677a01325f110ba73beaf83c823cb9b1929f2"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (22, 4) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "38503eb70265181d9fd03ba87ebdc92a97ca130f36a035868cfe81e234da44fa",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme noire en (22,4) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 9 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "ea53287b79a8009ab77bfe243a9efad2a07bc26dce0f6cc2a759acc20912f0f1",
+          "legacySha256": "2a65b097b299ffe63702de66d2fb2a4d781cfce9e4a35e4df5bdb1a77877704b"
+        }
+      }
+    },
+    "27": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 9652505,
+        "bytes": 215110,
+        "summarySha256": "3b0be05de8e25e1d9441e56538fd62acff3257ff940e4353e6010c0e7325dae8",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:27:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le noir en (41,4) et l’orange en (52,31) comptent trois pixels chacun. Le choix du noir s’explique par l’ordre des essais. L’orange devient repérable sans que son effet soit anticipé.",
+          "candidateSha256": "a496c811c03e911a656491d4bb018aa43fe48fe6ebbc7eeb7ef9fc7001feb0e4",
+          "legacySha256": "22703bc1d9a8e6131b5eb03239d8ddbf438b061e16b91d451e57519a593c01c9"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (41, 4) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "ecf009ff0b52e030cc775b10f1d2d37ae63fa9b37268c2f585a6edacf413a9b8",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La forme noire en (41,4) reste identique dans l’unique image. Le plateau et les trois commandes sont inchangés. Les 8 autres essais concernent cette disposition seulement. Le constat évite les quatre répétitions du rendu précédent.",
+          "candidateSha256": "f66f748ecb299a69aa039dd6f46eb388e13ff6ab7c95b123b62fdafe88baeeb3",
+          "legacySha256": "101fa24f2f002f89291e55af3ec1ef32f6f1ee036821244e8a1a36a85e24fb68"
+        }
+      }
+    },
+    "28": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 9867615,
+        "bytes": 228799,
+        "summarySha256": "313c8aa87f8330db1b60b7108825510c707a0b36e413922ce8b5fd95b46ec15e",
+        "beforeSha256": "ed3d640512daa52df5fb686a2afb0ea23e6033f588cb0d438a0b4c4ade4fa1a9",
+        "afterSha256": "2f7a3d463ea2fa226d64655cc7b4636fb3ad7fe576f147f0fdaa7336f66fd144",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:25d648e87fb8f86a",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les deux choix voisins en (52,31) et (53,31) ont trois pixels chacun. L’ordre privilégie la colonne orange face à la noire. La question locale ou distante reste ouverte. Le motif ne suppose encore aucun changement de la bande supérieure.",
+          "candidateSha256": "77f7fda4da09474dbe1cc38d7267ac363adb96c01ae5738a2f0cfa8358d72c4a",
+          "legacySha256": "42189387fce6cf05d6ed82d97f4561225070f22f62de54256e835ae3794c7181"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (52, 31) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "6920c1167c07dc8ca94092a1a03a3614f5d2f67b122e697cfb2e62a3a5013cbc",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les deux zones sont distinguées. La bande supérieure de 177 pixels retrouve ses teintes sombres. Dans le carré de neuf pixels autour du clic, les deux colonnes orange s’effacent et deux points orange apparaissent en (53,30) et (53,32). Aucune fonction de commande n’est déduite du seul changement.",
+          "candidateSha256": "0b405b8b160093a8334e26e6c1b140ad9b8c1b23e79948171ef7dd5a1bead2ef",
+          "legacySha256": "63b17654cb47171c3946e113819dee874ae13ac06502abe969ce8f96da068e68"
+        }
+      }
+    },
+    "29": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 10096414,
+        "bytes": 237808,
+        "summarySha256": "cda7476ceebdb1a01fa1f449beca435ba3da5263c3b8ca741e7a07d0ddbe91b6",
+        "beforeSha256": "2f7a3d463ea2fa226d64655cc7b4636fb3ad7fe576f147f0fdaa7336f66fd144",
+        "afterSha256": "c7cdf90fef6f5630c18b7bf4d9a22bf581a93dcefdf288a5fb9e4a2731164081",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:c7c50079a5ba445c",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le changement après le clic en (52,31) situe les 29 autres entrées dans une nouvelle disposition. Les points en (36,39) et (37,39) sont départagés à trois pixels chacun. Le test envisage à nouveau une réaction locale ou ailleurs.",
+          "candidateSha256": "1bdefbb2f7005c3efb7a303c0937b3db93bb790defb55a4c9fff275a6e1272cd",
+          "legacySha256": "28a1c9263c884d01711d77d44928ebf5516d3c81424e00e48bcc0038c9b667ce"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (36, 39) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "1adb06efc7f3382827fc2e49b5e960d27e817ae356985ba141af032d941163b7",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les bornes du carré de neuf pixels sont conservées. Les deux colonnes orange deviennent gris foncé et les points en (37,38) et (37,40) deviennent orange. Les trois commandes restent disponibles.",
+          "candidateSha256": "20f64fae06a61984e66bee690605b6f2d9f95cdaf9e41b7c4313daf0cdebb114",
+          "legacySha256": "a0eb3490d095fd66ca2c3f651042fb4f8c28211a7a3fce73b491d6a4caff758b"
+        }
+      }
+    },
+    "30": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 10334222,
+        "bytes": 237531,
+        "summarySha256": "174fd5ae28576c8340e7bedbecadba4ccd0361a6b0762160f3fb79c17b93e38c",
+        "beforeSha256": "c7cdf90fef6f5630c18b7bf4d9a22bf581a93dcefdf288a5fb9e4a2731164081",
+        "afterSha256": "78edc5113e049e05a44baebbf5d64c01c487c7991a78be20b79607e0ee0948d5",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:30:frame:0a218e4b627b2c3b",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le changement après le clic en (36,39) précède la comparaison de (44,39) et (45,39). Les deux formes ont trois pixels. La question locale ou distante et les 26 autres entrées sont conservées sans préjuger du résultat.",
+          "candidateSha256": "a6caead901567f580033e84ec52c771d47b6a06e4c28b9b3c82f74f1639ab540",
+          "legacySha256": "677195dfe286c873ac6ad220a6ff81a53a7dbf862a66b8d3c2e4c1dc2a034a52"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La cible en (44, 39) donne un point de départ précis pour distinguer effet local, autre région, effet transitoire et changement de commande.",
+          "candidateSha256": "312c9d6c20ba2ecebade1fb6a2a69b06e815acb3cbb0036dc54873e5e23be553",
+          "legacySha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le même changement de motif est établi cette fois entre (44,38) et (46,40), avec de l’orange en (45,38) et (45,40). Les coordonnées distinguent ce geste de A29. La réaction à Space reste à tester.",
+          "candidateSha256": "04f4c66b32c9486a22b33dcb1f791edddf17cc9a5af7da5cd169c0d42b5cfea7",
+          "legacySha256": "098669c19f216e651ace1bc4c87d555ae0ebeb1e65e311d30adfcf0361ef10bf"
+        }
+      }
+    },
+    "31": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 10571753,
+        "bytes": 864766,
+        "summarySha256": "ae37263a00023b2b2358999e6dfe211c0fd1076cf52e3ac149524cacfbba8f48",
+        "beforeSha256": "78edc5113e049e05a44baebbf5d64c01c487c7991a78be20b79607e0ee0948d5",
+        "afterSha256": "09ea1c5726cf1a9450351d92cc9534bf637a35852a85b4e44b89ea9c0d0e492b",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:31:frame:e3549caaf8847d38",
+      "criterion": "input.encounter_order.input_order",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le retour de A30 en (44,39) a changé la disposition. Space est comparé au clic en (32,8), avec un essai antérieur chacun attesté par A4 et A5. Le texte nomme les deux commandes et leur départage. La réponse de Space sur cette disposition reste à vérifier.",
+          "candidateSha256": "086cf573ef8898b74dc90de4a25f5f65908d7c33afa102b29c60749cb690701c",
+          "legacySha256": "bd304b632944bd2f453bffb5fe53ad119ead010fcf0f7f7bc703d4701d75968c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La commande Space est nommée. La comparaison de l’animation avec le plateau stabilisé recherche une réponse même transitoire et distingue les commandes disponibles.",
+          "candidateSha256": "049f7fabbf114a4b2fde21a7ad63c92a4ab81857a8c31753f7cf4f470aa1a545",
+          "legacySha256": "cedba266bb5e580de70cbcae9d12c29e8a1840b7b35f60c3a9598f9c634987fa"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le mauve, le bleu clair et l’orange sont visibles autour du récepteur en (61,39) à l’image 68. Ils disparaissent de la zone à l’image 69. Le résultat officiel est séparé de ces deux constats.",
+          "candidateSha256": "e465771b6222cebb4fb5c071a700e3e29d01114ccdd04fef3461be7c275eb5e7",
+          "legacySha256": "f2fc1dbfd9b54cb98acb00e03e8ecdf2c14bbd0d4c9333275aa8a7b49d0ecba1"
+        }
+      }
+    },
+    "32": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 11436519,
+        "bytes": 1292239,
+        "summarySha256": "1c23fbad89e181a21a09019762cfe1a7c706b1f109b3f3c764371740afd1cc8c",
+        "beforeSha256": "09ea1c5726cf1a9450351d92cc9534bf637a35852a85b4e44b89ea9c0d0e492b",
+        "afterSha256": "f6d490169afe88479e1c63bb3df0c6e426d3586445052e8566ea83d55104aa9f",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:fface9e1e28549fd",
+      "criterion": "shared-arrival.measure",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les 3 pièces visent le récepteur (35, 16). Lancer sur les réglages présents permet de mesurer leurs décalages avant toute modification de ce niveau. Aucun temps du retour ne sert de motif.",
+          "candidateSha256": "65436f27d609f7838c7cf333a47656a180164a98911e25653bbe4014a867be0c",
+          "legacySha256": "bdee7c933f55d7c722777ca1fed7086c09de68b35003b7dc14209dc4e1fe3673"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère (35, 16) permet de comparer les images où chaque pièce atteint la case voisine. L’arrivée simultanée et la progression officielle restent deux questions distinctes.",
+          "candidateSha256": "34e4681f1879cbca83ab0c209a745ff98f66e1923382fc7b44b3e951b1b754b7",
+          "legacySha256": "31d009f900501f0c8155050bd1d4745d80bf625ceddd6fae2f8202c7abb1ed10"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "L’orange, le bleu clair et le mauve approchent de (35,16) aux images 22, 40 et 46 respectivement. Cette attribution explique les écarts à corriger et conserve les trois mesures de l’hérité.",
+          "candidateSha256": "553939c832dae5d03370c3eac5be9c7f4c7262e50b5f4049f1ec3dd9742b7fa4",
+          "legacySha256": "3c033154261b9b8f2f9d9e768dd0a03407dce3d0180a8355a1dc5eb9df4005eb"
+        }
+      }
+    },
+    "33": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 12728758,
+        "bytes": 672753,
+        "summarySha256": "71ca7beb481e51bf154379d7bedfd840a3b6dde4a8f04726c74aedbb3ba808d3",
+        "beforeSha256": "f6d490169afe88479e1c63bb3df0c6e426d3586445052e8566ea83d55104aa9f",
+        "afterSha256": "8468956b9d3eff8c6f12ad98d9476a1efe3495165fe1b777a97cc36c9d4ba834",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:b45bcd1c39abbb3d",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "A32 a montré trois approches aux images 22, 40 et 46. Aucun des douze modèles compatibles ne prévoit une arrivée commune avec ces réglages. Fermer en (50, 19) engage le meilleur plan de quatre clics, avec huit prévisions concordantes au pas 18. Le texte situe la première intervention et garde le désaccord visible.",
+          "candidateSha256": "90b5ee7238e7e8a96b9dea2aa74a45e9579f05a0c8e85cea34ddf1f0e6d6e41a",
+          "legacySha256": "0bd144613fa44c1d5c17d3854c528d00eea5ab4ac7e4ebc8b3fe6caeadf1e766"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible la fermeture en (50, 19). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 3 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "d4478796e732c71f61cd113f0b209941a2fe11d9173e31b201fe0d308f4cacfc",
+          "legacySha256": "f62a36ba00f3a7752ecabd7401bbcf33e0a69ce385374315ec1cf7ac80dd0399"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, fermeture en (50,19). Les 3 pièces gardent leur position de départ.",
+          "candidateSha256": "ff535e3636b8661ec3458db09aed29c50ef02276804f224312437ae364d9dec7",
+          "legacySha256": "718c514f3d75bbb720802494216b68a58b0e055524dfafa5f1c060076193c16b"
+        }
+      }
+    },
+    "34": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 13401511,
+        "bytes": 229358,
+        "summarySha256": "048171fcacdb19204e4f9673f34276858419cce4018217ad08c0e57d8a8da952",
+        "beforeSha256": "8468956b9d3eff8c6f12ad98d9476a1efe3495165fe1b777a97cc36c9d4ba834",
+        "afterSha256": "37a1110c1c84d136aad05135960102515a9847393a2271e7613dda6b192d6314",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:04f5ea450e956b37",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A33 et le passage en (23,22) est exact. Le calcul du pas 18 intègre les pauses mesurées. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "92f2667758a984f17e3db8b5a1ae2d7cdcf3cac0688769e1c7354fcd187e3d49",
+          "legacySha256": "dc02fb3daa5e39573d4655e49ad8404aa700777ded3c98ad86f8dd5c6f9386e0"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible la fermeture en (23, 22). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 3 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "8fcafa5bfbbe2beca47ee884c136569b12f4c84ebec7303ad5607f2dcfe3b1d1",
+          "legacySha256": "986a1a8c49d1a7dcb3535051f2022b888db4e23764a1a54bc585afe88aa6376b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, fermeture en (23,22). Les 3 pièces gardent leur position de départ.",
+          "candidateSha256": "9b0c06ed681f29285a089c83eae736b3b185d2134304a6f40f724276f8dcac73",
+          "legacySha256": "953e56f8a067f173c8c02720e08404f7fe84bb28a1d0c289423f9ab35d22ce9d"
+        }
+      }
+    },
+    "35": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 13630869,
+        "bytes": 231339,
+        "summarySha256": "d1097321b10a6ded26395da64a384c64f23febfb71f74c6ccc863add9fd1adb9",
+        "beforeSha256": "37a1110c1c84d136aad05135960102515a9847393a2271e7613dda6b192d6314",
+        "afterSha256": "87cb8f456bb77232b6b751bebb0c95aec55de9d1e8d8ae77ca1daca88b31d090",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:82408f7888a3803a",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A34 et le passage en (44,25) est exact. Le calcul du pas 18 intègre les pauses mesurées. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "1eb02f49597796bdb2aee42af338eba0b6f9a2a69021d849af5bb4f6c84318b2",
+          "legacySha256": "f794fb25794493b3c4c390a275c137de0146d8a495b73ba7339f2df4fd800f1b"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible l’ouverture en (44, 25). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 3 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "659d94e3faf5c7261038b7b92c18a97ffbaca37c012ad3ce850b770c9c823db7",
+          "legacySha256": "b5c59db98b0ceae6bd3e99e7d6f48d923bda13efba17ce10a7b0cf90ac02107f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (44,25). Les 3 pièces gardent leur position de départ.",
+          "candidateSha256": "ac865122750dda3691313b4b5fe37762c6c96a5429a3525ca3a527ec93dc950f",
+          "legacySha256": "b0fc40f11362e32b66d6d23abf14a06306d1376ff634e98baafa4d98f68806a7"
+        }
+      }
+    },
+    "36": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 13862208,
+        "bytes": 234720,
+        "summarySha256": "f8f84bbff5c1e278c049499f2d0efd2b4e571b4ab74d9e82c5a75daf4c38c954",
+        "beforeSha256": "87cb8f456bb77232b6b751bebb0c95aec55de9d1e8d8ae77ca1daca88b31d090",
+        "afterSha256": "5b81ba46d38c21767aaddfd841997dc67acd3a62e2421d3dddebb390180524ef",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:91019840fd61d57a",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A35 et le passage en (35,46) est exact. Le calcul du pas 18 intègre les pauses mesurées. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. Le coût du plan à égalité est utile, mais ne restitue pas ces conditions de déplacement.",
+          "candidateSha256": "082f485b34f51036f069b97087302d88a1a246dd3c43d836208e0c63596cb2fb",
+          "legacySha256": "50c0aeb563ac8505e15e9235e62842d4bf37b46aa8dd7a78b46c78c975955111"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible la fermeture en (35, 46). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 3 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "8b6fed16e90bb15d8a570d3196d4308161ee5e504f574f9db4281348ee1d3d57",
+          "legacySha256": "313649b318a4da0c8d373b11e9f18920c726fdca3c7153eb16285915143ac5fb"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, fermeture en (35,46). Les 3 pièces gardent leur position de départ.",
+          "candidateSha256": "73b89655c98ad59741e4adf7e6490c170793ad9b463d6a038b1fb44b42722062",
+          "legacySha256": "88e63cc6c8cfa9bce32b05580a786a8d402f7dcf62e5516b53e0d94dd10e3710"
+        }
+      }
+    },
+    "37": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 14096928,
+        "bytes": 754459,
+        "summarySha256": "fc1105a6d866842a469a652fc81ca8aefedfdc248468406add3499cbe187d86d",
+        "beforeSha256": "5b81ba46d38c21767aaddfd841997dc67acd3a62e2421d3dddebb390180524ef",
+        "afterSha256": "e9e0ce27ed1728e882cbdc6be0d85aae77981553b8bac26de62059dbc9fffbf6",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:f8b1fede3bd25976",
+      "criterion": "shared-arrival.test-tied-timing",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "A36 a fermé le passage en (35, 46). Avec ces réglages, huit des douze modèles compatibles prévoient une arrivée commune au pas 18. Les autres configurations à égalité demandent un clic. Tester maintenant avec Space évite ce coût et laisse quatre modèles en désaccord.",
+          "candidateSha256": "df7569d336fc801f7408c229c0865b01d5a5c3723b7b8c63855229f029a72a0c",
+          "legacySha256": "f1709f300060f9cecfcde1c4a3d8773121d469937ed3e680cccce30efca6c298"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Comparer les approches près du récepteur en (35, 16) puis vérifier le regroupement et la progression. Le pas 18 de la prévision et les images de l’animation restent distincts.",
+          "candidateSha256": "69ffaa1e8e3f19146568019bd1ec4e2d5cb07ad793281ca5452353296e751926",
+          "legacySha256": "31d009f900501f0c8155050bd1d4745d80bf625ceddd6fae2f8202c7abb1ed10"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "À l’image 54, les trois couleurs sont réunies près de (35,16). Elles ont disparu de la zone à l’image 55. Le résultat officiel est donné sans confondre l’image 54 avec le pas prédit 18.",
+          "candidateSha256": "5dde343c026f9205fb7b796ad7409d5d54f90f19daac05412aea30eee0da379d",
+          "legacySha256": "f2fc1dbfd9b54cb98acb00e03e8ecdf2c14bbd0d4c9333275aa8a7b49d0ecba1"
+        }
+      }
+    },
+    "38": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 14851387,
+        "bytes": 1446317,
+        "summarySha256": "b81bf0a8645336159ee168950386e7a9c7f9a6d6ae11259963db6a976893bbd4",
+        "beforeSha256": "e9e0ce27ed1728e882cbdc6be0d85aae77981553b8bac26de62059dbc9fffbf6",
+        "afterSha256": "33b433eaf62e985f3aa50c8ab611a4b7d03177a0f8c50f5a12dfcbd469e7f1b7",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:6d43ed5dd243fea3",
+      "criterion": "shared-arrival.measure",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les 4 pièces visent le récepteur (8, 34). Lancer sur les réglages présents permet de mesurer leurs décalages avant toute modification de ce niveau. Aucun temps du retour ne sert de motif.",
+          "candidateSha256": "e26d8e1f8ad25333f2fef45af2d9ff7e721abb542276b114551411a4c69ede28",
+          "legacySha256": "bdee7c933f55d7c722777ca1fed7086c09de68b35003b7dc14209dc4e1fe3673"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère (8, 34) permet de comparer les images où chaque pièce atteint la case voisine. L’arrivée simultanée et la progression officielle restent deux questions distinctes.",
+          "candidateSha256": "1893e7fab54f8b7701c6abd568c4ab6c237fb3a9c9c38e4ee653d3a8893d8aaf",
+          "legacySha256": "31d009f900501f0c8155050bd1d4745d80bf625ceddd6fae2f8202c7abb1ed10"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les deux approches visibles sur quatre sont attribuées à l’orange à l’image 49 et au cyan à l’image 61. Les temps du bleu clair et du mauve restent distinctement non confirmés.",
+          "candidateSha256": "c7966e5aa253e9aefe7e975e50ef50133decabfb8888c3d6a2cb13453506e386",
+          "legacySha256": "350382cf3b328e57b57835271d6a312481094a7232b2f30fdc6cfde7109e2747"
+        }
+      }
+    },
+    "39": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 16297704,
+        "bytes": 942876,
+        "summarySha256": "3bfbc48fb095e2f5d0b6735de60253329b41a8f759bd44a54837ceb0e8c20450",
+        "beforeSha256": "33b433eaf62e985f3aa50c8ab611a4b7d03177a0f8c50f5a12dfcbd469e7f1b7",
+        "afterSha256": "796a8eb6b63905c3bb8d6ddfded458c0b9f2df286e079649b20fed25eb061f00",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:39:frame:ee0df3f1db14bf92",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "À A38, deux trajectoires sur quatre ont pu être suivies jusqu’au voisinage du récepteur. Aucun des huit modèles compatibles ne prévoit encore le regroupement. Le texte situe en (38, 16) la fermeture qui engage les cinq clics donnant huit prévisions au pas 26, pauses comprises.",
+          "candidateSha256": "a5f5bb444c74a0f9772126cb21a2dec47e78d11159a0217e894779957decc3ab",
+          "legacySha256": "c708c263ea80dd1a8cbefedbe24bc5682491ce42e87276ff3532f3c38fea0af0"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible la fermeture en (38, 16). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 4 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "ec1e6215c0a292ad9878428f7ccc88ddf63810675e288bb1d8a9de2cd2521a74",
+          "legacySha256": "12a43dc0a168c28848919f6ce653ab69087bd0381aa199f2b3ea00fc1509bde0"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, fermeture en (38,16). Les 4 pièces gardent leur position de départ.",
+          "candidateSha256": "5a5ab3f88066251e393b20c8f078ba55c5ff2033f7b33f7f3450612b3307f342",
+          "legacySha256": "caa1ca29a7da67236a17145062fcdc09b7bee2330dc995f0a48fec5e72182715"
+        }
+      }
+    },
+    "40": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 17240580,
+        "bytes": 247563,
+        "summarySha256": "0072e284d27a210f36c5542459509343ddc558ce0158cc6d5ebbdd8d5aa3756b",
+        "beforeSha256": "796a8eb6b63905c3bb8d6ddfded458c0b9f2df286e079649b20fed25eb061f00",
+        "afterSha256": "e819b7faa243e919c53b73a52bf59b1c3a65ae403c7a480b6791289317531cdb",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:40:frame:e921562608805ecd",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A39 et le passage en (41,25) est exact. Le calcul du pas 26 intègre les pauses mesurées. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "bb4e7df1c6a4167ca8ffddae15a6a2f9feae89ba9a0d44aec6e652ca396b4f79",
+          "legacySha256": "cff81817b0801713797cabb93adaa5e32478ad4c2806c2f4ee6221eb57e66a18"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible la fermeture en (41, 25). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 4 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "9debe91f94a9416e06eac8ea8bf4c698e40ca3209a2c95fa6267fc43d0a8629f",
+          "legacySha256": "a6bcf029f5520c1b5891ee756804273aba6bea3c64cb794988e32edbee0823b1"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, fermeture en (41,25). Les 4 pièces gardent leur position de départ.",
+          "candidateSha256": "6025e6411f794ead8d95964c78210c91b4a6d2c83185134b7e1affdb0835655a",
+          "legacySha256": "565523a693f0d07109753d0c688abe21ad37a10181a3538487976f9fb2397f0e"
+        }
+      }
+    },
+    "41": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 17488143,
+        "bytes": 249146,
+        "summarySha256": "58f61ac9b4e5cfe604566e3ea89e6c8d094d4e1a7d1f747e2ae6efa5ea0988d5",
+        "beforeSha256": "e819b7faa243e919c53b73a52bf59b1c3a65ae403c7a480b6791289317531cdb",
+        "afterSha256": "2eb218749a10ff71b5c174a6689c81c18d9b7beea97d0938238342e862cb7d44",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:54a3967678c8abc3",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A40 et le passage en (47,37) est exact. Le calcul du pas 26 intègre les pauses mesurées. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "ead9e1f3e0effe7e66f7dc6dccfce5bd0ccf440404d52039c65f86422f5729a2",
+          "legacySha256": "b88f13223978b85fbc34c7c2d506f45213dd3160fb18b8b98be84124d85a1248"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible l’ouverture en (47, 37). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 4 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "2a089fc8560c8115442fe9e633b985617568f168dc20198a6774f1976ab4a2e4",
+          "legacySha256": "f62af9dfb74c97e12786fb42ea55bd64156992a64cc49724a3b735f9644431e1"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (47,37). Les 4 pièces gardent leur position de départ.",
+          "candidateSha256": "3d5a08f5ef054ae7c7bd2464e9677ed5e98ca4fbc3faa2c8ae4f206f87a68052",
+          "legacySha256": "2e69f3a442e409836869391618e568d01c4b47ad05dc2f21189e9155832e1e23"
+        }
+      }
+    },
+    "42": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 17737289,
+        "bytes": 256887,
+        "summarySha256": "4bdfacc274e5c355a3962478d328b6f725bd6f1e3ed060c627f4e566c469623d",
+        "beforeSha256": "2eb218749a10ff71b5c174a6689c81c18d9b7beea97d0938238342e862cb7d44",
+        "afterSha256": "afcfa9568e30a2250e5287ef3048b3320cecd00c890df25180722800b0f75575",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:5c870f614d0ac4f8",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A41 et le passage en (35,49) est exact. Le calcul du pas 26 intègre les pauses mesurées. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "9701ac065246b9508e3bfa081aeedc755de794d2225942f41fabaa93e1db6cdd",
+          "legacySha256": "f92e2f5b808a6b041dad6e1fde4943b5e73e4a49d4ae01e20388774be8629324"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible la fermeture en (41, 31) et l’ouverture en (35, 49). Les deux effets du même clic sont distingués. Les coordonnées des 4 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "7be37c7c67f80e33dd70bccea16c79f6e103f35fd71dfefe516db2bc9c9dc416",
+          "legacySha256": "5fe51c5de9cc8aac05a516d6e5d350edc82c643475196a34c16d6fdda3971495"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (35,49) et fermeture en (41,31). Les 4 pièces gardent leur position de départ. Le clic unique explique les deux changements repris dans le motif suivant.",
+          "candidateSha256": "606f0ea4ce1634dc08f7e18db9715cdd6365075034c0dedd6c2eda5f670c7245",
+          "legacySha256": "d30be1b396cf2b3881708e326ad7802411ffedf0314604590e7c9ffc36656b56"
+        }
+      }
+    },
+    "43": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 17994176,
+        "bytes": 258876,
+        "summarySha256": "45e36d72127fde96cc478905eb4e7d1d8a4d8507cf9d5855decc484557c16c1e",
+        "beforeSha256": "afcfa9568e30a2250e5287ef3048b3320cecd00c890df25180722800b0f75575",
+        "afterSha256": "ac0e3ec3cd5bbb84b1ac3472a5ca65c0d94da5496ced05eb586a7cfd80c96d04",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:62c2a0a15135c709",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A42 et le passage en (38,52) est exact. Le calcul du pas 26 intègre les pauses mesurées. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. Le coût du plan à égalité est utile, mais ne restitue pas ces conditions de déplacement.",
+          "candidateSha256": "8ce470f8423bb54c0cbe418575e03708b951c18647734800cc4a8017e7c6ce46",
+          "legacySha256": "8b363e40eca3863a2d84500e5bc513c956e798ad1ea903abbd7a1868902826aa"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible la fermeture en (38, 52). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 4 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "fd77d06c1ed1e40213000561baae85f33944c07e087c1fee0a56ba5b33c7f37a",
+          "legacySha256": "d529ef0b552ad8268d65b6a9b7eb5b3a1b5833183fb77b669720d629d9754148"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, fermeture en (38,52). Les 4 pièces gardent leur position de départ.",
+          "candidateSha256": "640bbcfe439a5d673c671424cd640a68a573ec5460b8a9cb591c98a8610463af",
+          "legacySha256": "06ace73c5208f905fefd270b85443e2d8bfb0c446197fdea5f8bdbd0b1c19341"
+        }
+      }
+    },
+    "44": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 18253052,
+        "bytes": 973475,
+        "summarySha256": "7ede07dacfa4531fa2c555bf3092578db45bf132fdd7816b239e853ca535dcb4",
+        "beforeSha256": "ac0e3ec3cd5bbb84b1ac3472a5ca65c0d94da5496ced05eb586a7cfd80c96d04",
+        "afterSha256": "a072e16d503aa41113210eb33f582454923bd32368660bba6b3d0797c3ff3c12",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:42b4aeb73aef275e",
+      "criterion": "shared-arrival.test-timing",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Après A43, les 8 modèles compatibles prévoient les 4 pièces ensemble en (8, 34) au pas de mouvement 26. Le calcul intègre les pauses mesurées. Tester maintenant évite une modification sans bénéfice prévu. Les trajectoires incomplètes de A38 restent des mesures partielles.",
+          "candidateSha256": "b2a455b5f512bfa0ca76df91b582e305aeb52c3a801e7b66e152e8dffd9973ae",
+          "legacySha256": "91723f64961186bbb4124eacfb4c888576a4ac2aa76dce843c13dc73c144442c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le lecteur compare les approches autour de (8, 34), teste le regroupement des 4 pièces au pas 26 du mouvement et vérifie ensuite le score. Le texte ne donne aucun numéro d’image équivalent à ce pas.",
+          "candidateSha256": "6c846b8fb4dc214d75b5f87b6f7b75062b0eb9cc3772ebe1ed4f78b44a639741",
+          "legacySha256": "31d009f900501f0c8155050bd1d4745d80bf625ceddd6fae2f8202c7abb1ed10"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les quatre teintes, dont le cyan et le bleu clair désormais distincts, se trouvent près de (8,34) à l’image 78. Leur absence à la 79 et la validation officielle complètent le constat.",
+          "candidateSha256": "a1b4727b35535812e5d5a9c6deb708e79fd9f69160883197d37e4cd986046024",
+          "legacySha256": "0812bc9fb1473a5b0d515b8e85443f40bdfdc18f0361fcd5505ae7313ee3a06e"
+        }
+      }
+    },
+    "45": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 19226527,
+        "bytes": 1999205,
+        "summarySha256": "f7907187be6d037b21dcd5cf58f25f3aaeea6ae1268f9d6f8446776aa642a216",
+        "beforeSha256": "a072e16d503aa41113210eb33f582454923bd32368660bba6b3d0797c3ff3c12",
+        "afterSha256": "c2953f2df260c452aea34b24b4edbc6038cfd94ba1eb70670ca227cd2168c046",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:5279bff89ab2cbbd",
+      "criterion": "shared-arrival.measure",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les 4 pièces visent le récepteur (59, 52). Lancer sur les réglages présents permet de mesurer leurs décalages avant toute modification de ce niveau. Aucun temps du retour ne sert de motif.",
+          "candidateSha256": "7d39e95773abdffa4548fe335a8fa0d652dd5d5eb007ee5fadbe77d6100d8589",
+          "legacySha256": "bdee7c933f55d7c722777ca1fed7086c09de68b35003b7dc14209dc4e1fe3673"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère (59, 52) permet de comparer les images où chaque pièce atteint la case voisine. L’arrivée simultanée et la progression officielle restent deux questions distinctes.",
+          "candidateSha256": "39e75a056c3dab177a8fc8980d8a302841d488f649b685c25375800749a4b9b4",
+          "legacySha256": "31d009f900501f0c8155050bd1d4745d80bf625ceddd6fae2f8202c7abb1ed10"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Seules deux trajectoires sur quatre sont suivies jusqu’au voisinage de (59,52). Le texte distingue l’orange à l’image 100 du mauve à la 115 et réserve le jugement sur le cyan et le bleu clair.",
+          "candidateSha256": "e298f727b599253dd8c84fdd403fdbb041112cb59222a6740c77175bc310095e",
+          "legacySha256": "350382cf3b328e57b57835271d6a312481094a7232b2f30fdc6cfde7109e2747"
+        }
+      }
+    },
+    "46": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 21225732,
+        "bytes": 1295097,
+        "summarySha256": "d9d46e0d026c988f226e3ccf25cd7bf5d041d482b809e4281227dfa79149745a",
+        "beforeSha256": "c2953f2df260c452aea34b24b4edbc6038cfd94ba1eb70670ca227cd2168c046",
+        "afterSha256": "f76546148f87f766660436d17bae3bb66ef599e48ea05ecf6c827beface14e51",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:46:frame:eb97875385374710",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Deux approches ont été suivies à A45. La prévision intègre les pauses et les ouvertures périodiques. Aucun des trois modèles ne prévoit de regroupement immédiat. Le texte situe en (44, 25) la première des quatre interventions donnant trois prévisions concordantes au pas 26.",
+          "candidateSha256": "7a623646014f20ac91bd9c46e6da29943987ae0ecc17410f91ed429b2b20e86c",
+          "legacySha256": "968e9e68963489399c22a89c91c7f53ca7eefeadc96a62067c873287787b98dc"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible l’ouverture en (44, 25). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 4 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "215275bee7e55a86605b0af3fcc5dfc6d2bef535e53c0a5fde2d542841ba9a6a",
+          "legacySha256": "b5c59db98b0ceae6bd3e99e7d6f48d923bda13efba17ce10a7b0cf90ac02107f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (44,25). Les 4 pièces gardent leur position de départ.",
+          "candidateSha256": "e214bfab2a893bc8804aef096efa81384b0d95b77a45d97e720bd4fd9bde7aef",
+          "legacySha256": "b0fc40f11362e32b66d6d23abf14a06306d1376ff634e98baafa4d98f68806a7"
+        }
+      }
+    },
+    "47": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 22520829,
+        "bytes": 268811,
+        "summarySha256": "91f98394bf25289bd3922f9e42544dd1d7297d7d476d7d2dc0d6cf4e0614debf",
+        "beforeSha256": "f76546148f87f766660436d17bae3bb66ef599e48ea05ecf6c827beface14e51",
+        "afterSha256": "fb061a66e8efc66ebb324b6dfa75e2e2c9b35d979f9c165ee93504c45a810227",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:db7bd5791bdf20b1",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A46 et le passage en (56,31) est exact. Le calcul du pas 26 intègre les pauses mesurées et les ouvertures périodiques. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "aaca1a5d0ebe8964c94e02ae084fd0730bc19d4431efa9445e046f576fdf285a",
+          "legacySha256": "91620d16b91da589cc91d149343cdf36084b1c5c5737e15610e055971c9764a8"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible l’ouverture en (56, 31). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 4 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "0b15924c260cfd47481298553cf9922b52069c3e8b22ea31cc325fcc0f1061d6",
+          "legacySha256": "9a7a5230eda7bd7a54422de83fe1b3c109a4a00303884411065af7e06629b8fc"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (56,31). Les 4 pièces gardent leur position de départ.",
+          "candidateSha256": "9c8b6a3d1a2be3e6563d009f5e014c54b5bae6a526d9bc28a405af2a3828aa24",
+          "legacySha256": "c0cd5c10bf54bce498d6c9605ecd717443c500a57e8373944e20b7fc5bb0e8fb"
+        }
+      }
+    },
+    "48": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 22789640,
+        "bytes": 275742,
+        "summarySha256": "a8b873a86133f536548efa76d26494ca6325d3405116dca3be87f4ffd9ed5935",
+        "beforeSha256": "fb061a66e8efc66ebb324b6dfa75e2e2c9b35d979f9c165ee93504c45a810227",
+        "afterSha256": "f62aa4d77d9004db1b249a527361107e0461f297a6b6f6e963d77aa45a86b5af",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:8e555784c9bac34f",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A47 et le passage en (29,34) est exact. Le calcul du pas 26 intègre les pauses mesurées et les ouvertures périodiques. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "dcac26c15014d42626f34f4b64d147c8cbd71fd43c4fc73a58736ced06248dd2",
+          "legacySha256": "a15943ef6e16b4432e0275f8df33ec02e50df6e08b7a01057a65176cc291752a"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible la fermeture en (41, 22) et l’ouverture en (29, 34). Les deux effets du même clic sont distingués. Les coordonnées des 4 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "a2d3d06d753e3c3103b6e458a307b2e4215a81afc6fb57a4edd32650e0acf669",
+          "legacySha256": "9e5766e1f4f89f2e42790c9e136a753f8152cba86db15f31ba56e7e361030ad7"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (29,34) et fermeture en (41,22). Les 4 pièces gardent leur position de départ. Le clic unique explique les deux changements repris dans le motif suivant.",
+          "candidateSha256": "6402589e25e6ff2cf7152c6aec21f8cecb1dfc86f2b6fad3a40ec684d44bb7f4",
+          "legacySha256": "0b1a1b21853291025d173555bb7af9756f298f9083e81d4756f75e639b3bfa02"
+        }
+      }
+    },
+    "49": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 23065382,
+        "bytes": 276127,
+        "summarySha256": "7dfb1b24399fba04a6b2130f424f0cfeabb821b3e589019c7209ada0748f8b58",
+        "beforeSha256": "f62aa4d77d9004db1b249a527361107e0461f297a6b6f6e963d77aa45a86b5af",
+        "afterSha256": "94ae08eed8f2d407d0827d101538bf23b89ee20fa2004dc60380ec94f3bed12d",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:1fe9ea180da1187b",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A48 et le passage en (47,46) est exact. Le calcul du pas 26 intègre les pauses mesurées et les ouvertures périodiques. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "cd7f5fcf4a99238b82ee7a20bf422e963f836c1243b29b6d588d14140b0edc7d",
+          "legacySha256": "667b632706bf7ef41ee4ec6c454552b89e0ba3eb9b68d484c47b41bc4b41ff9c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible l’ouverture en (47, 46). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 4 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "b6099adbca740ffd5f7ed774328f66c3fd47a6670561ee6b8223aab15e14566d",
+          "legacySha256": "777c0aa8a6dd816f931f4f8c6fb4a7038cab774af79bc63c2093126fe415629e"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (47,46). Les 4 pièces gardent leur position de départ.",
+          "candidateSha256": "7c3ea6c3153c01223abad2233bc0df610e87fe34da51fba10ff0e8876db5910f",
+          "legacySha256": "5adbcb705113e28be43810752ac6ebb2fee2d92e2d023e376e0da1dbeadbfd17"
+        }
+      }
+    },
+    "50": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 23341509,
+        "bytes": 990442,
+        "summarySha256": "8642295e85339a058e71cf632e342124bd0edd42b962d491377028453271acc4",
+        "beforeSha256": "94ae08eed8f2d407d0827d101538bf23b89ee20fa2004dc60380ec94f3bed12d",
+        "afterSha256": "17397619237ea05645d796397156a41acd73e50812864992fbc37715800fba35",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:a773f33128d1d744",
+      "criterion": "shared-arrival.test-timing",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Après A49, les 3 modèles compatibles prévoient les 4 pièces ensemble en (59, 52) au pas de mouvement 26. Le calcul intègre les pauses et les ouvertures périodiques. Tester maintenant évite une modification sans bénéfice prévu. Les trajectoires incomplètes de A45 restent des mesures partielles.",
+          "candidateSha256": "4e68160125b6fe13f60d785be8f33dbdd192985805d857b81aed650cc9db90d8",
+          "legacySha256": "f67dde6db590afa2080786e6b007926477ab981de29fbaf606127a83976e6770"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le lecteur compare les approches autour de (59, 52), teste le regroupement des 4 pièces au pas 26 du mouvement et vérifie ensuite le score. Le texte ne donne aucun numéro d’image équivalent à ce pas.",
+          "candidateSha256": "33f99f42af646ec2453a62835c216f87cca7794fcccc4b55c6819d5992f9d37f",
+          "legacySha256": "31d009f900501f0c8155050bd1d4745d80bf625ceddd6fae2f8202c7abb1ed10"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "L’image 78 montre les quatre couleurs autour du récepteur en (59,52). La 79 confirme leur disparition locale. Ces images ne sont pas présentées comme les pas du modèle.",
+          "candidateSha256": "b4ff46d461d6d19f7a24d34f8311df229c73fdf53f53767fd346555eb265e2d9",
+          "legacySha256": "0812bc9fb1473a5b0d515b8e85443f40bdfdc18f0361fcd5505ae7313ee3a06e"
+        }
+      }
+    },
+    "51": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 24331951,
+        "bytes": 1740766,
+        "summarySha256": "f61f7ece1b72efffb2aa75da367dff9e5f0daee26d1e5a9265782e38d9e3afe4",
+        "beforeSha256": "17397619237ea05645d796397156a41acd73e50812864992fbc37715800fba35",
+        "afterSha256": "9af3ad40572501df32d06b54a423978d7de813256fccc62e468094f267fae6f5",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:ebdea767051f06e4",
+      "criterion": "shared-arrival.measure",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Les 5 pièces visent le récepteur (32, 10). Lancer sur les réglages présents permet de mesurer leurs décalages avant toute modification de ce niveau. Aucun temps du retour ne sert de motif.",
+          "candidateSha256": "ac42520bbf108c77498effdb3c505734d77335a8ef1e44b2c4273e75aaf4f8ae",
+          "legacySha256": "bdee7c933f55d7c722777ca1fed7086c09de68b35003b7dc14209dc4e1fe3673"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le repère (32, 10) permet de comparer les images où chaque pièce atteint la case voisine. L’arrivée simultanée et la progression officielle restent deux questions distinctes.",
+          "candidateSha256": "9b1268ccd8a1cff715f538ef54fe01044f7404f6ebe3bb19b1d008bef41e21a2",
+          "legacySha256": "31d009f900501f0c8155050bd1d4745d80bf625ceddd6fae2f8202c7abb1ed10"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les trois mesures sont remises dans l’ordre temporel, bleu clair à l’image 64, pêche à la 67 et orange à la 82. Deux temps sur cinq restent inconnus. Le cyan et le mauve sont explicitement désignés.",
+          "candidateSha256": "f54efbfdb3adf7d6bb6861d0d8d311582bb99e4191b968f92e757f73b62b6658",
+          "legacySha256": "4ec2315e15ff768f07cff23a274c28a27f841169ed93f66d0f982659d1c37f31"
+        }
+      }
+    },
+    "52": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 26072717,
+        "bytes": 1037009,
+        "summarySha256": "e58d01605aa284e369dfb8918ae4922448af0b4fe8dc5c5d94fc8df9329fc93c",
+        "beforeSha256": "9af3ad40572501df32d06b54a423978d7de813256fccc62e468094f267fae6f5",
+        "afterSha256": "ce23cf112db074a941f02f7339936e1646d51eeb16fa8ca979e7076a5767dd6a",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:312f5ad88b815ad3",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Après trois approches suivies à A51, les huit modèles compatibles n’annoncent aucun regroupement avec les réglages actuels. La phrase situe en (11, 19) l’ouverture qui engage le plan de sept clics. Les huit modèles prévoient alors le pas 24, en tenant compte des pauses et des ouvertures périodiques.",
+          "candidateSha256": "9b0b0e486afa62032bc8e489154fe4577e8bc24ba1de15f3bc4f2fa1effe7fe7",
+          "legacySha256": "3d0861b2df9209218fb462ecc66bb9cc8de0f2b31c077df50f56f94c171b90ed"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible l’ouverture en (11, 19). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 5 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "13ba7df08c659f571dadd123c1a49e264a30d4568d24568715cb735f1daead34",
+          "legacySha256": "18a97ff4a3be0af5f8ba986f14045467dacd7f977b8ad005a4ee85c866c2c82f"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (11,19). Les 5 pièces gardent leur position de départ.",
+          "candidateSha256": "cd16e0a905b030fb42a7deca70277a29dc7d2025e62e5f54d9598b9dcb10a90e",
+          "legacySha256": "759ed28e368508d1bf3d252737aca439f8055db1ea46d0d0e0b60bbfcbb0d091"
+        }
+      }
+    },
+    "53": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 27109726,
+        "bytes": 282619,
+        "summarySha256": "e4bf25c761b670a2409b12d00ac2d1d8b6af26e805fe526f4e8cc0bac74a1608",
+        "beforeSha256": "ce23cf112db074a941f02f7339936e1646d51eeb16fa8ca979e7076a5767dd6a",
+        "afterSha256": "18399db1f8f4d214b5b8afff3768fab97ed8465b27ecbb66622346c7138dcc09",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:0019081e5b6b47aa",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A52 et le passage en (56,22) est exact. Le calcul du pas 24 intègre les pauses mesurées et les ouvertures périodiques. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "555f43b74c2b321d11c497fa9d4b63c76bcec868771a3d9f432c85dbcef01af7",
+          "legacySha256": "71e380f82fffea8db4a58ec8eab3d62dc83521ca56868ca4da0ebc285c7da280"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible l’ouverture en (56, 22). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 5 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "a76c03f7684db72fba33ac62b3feb9bd3d2b020e5333891cea2ed973b6c0a383",
+          "legacySha256": "fea2d9a459dc9bb6ebb13410d8d36859057da7ceea73693874ee8e3a3a9877ff"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (56,22). Les 5 pièces gardent leur position de départ.",
+          "candidateSha256": "fa9dfca8975318c0b88f56ef60d7a90e952a2e61953548adae7ce72666208644",
+          "legacySha256": "82d53c3b325176e894d3aae225f3bc29169877d9c1b2bafc52489d5e92b1908c"
+        }
+      }
+    },
+    "54": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 27392345,
+        "bytes": 283112,
+        "summarySha256": "0e060b7ea26e87a9398c1ad369c21ec170aad664239bbba481123be645ef4edd",
+        "beforeSha256": "18399db1f8f4d214b5b8afff3768fab97ed8465b27ecbb66622346c7138dcc09",
+        "afterSha256": "79ca8e88c8b4ce9b898fcfb400b28911b37f2a35e746592abcb32f8e20bc9570",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:9f08837ec4254cad",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A53 et le passage en (8,34) est exact. Le calcul du pas 24 intègre les pauses mesurées et les ouvertures périodiques. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "ef648b50006c6c4980b976c9efa86ed2c9b815abc419faa3956f4847a3007c30",
+          "legacySha256": "6161c31cb9c58b20961b9bd719693b9aab03d9134440b583aefc6b8d3f67e774"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible l’ouverture en (8, 34). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 5 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "4b168c4a199a4c0240824e485cefbec763b27f9312f58c0c6ae67f3934d28811",
+          "legacySha256": "0ed7f7506798424ec0ac46be0b1da2665659992a7dd5760c4cb6bc6e9a3eaa0b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (8,34). Les 5 pièces gardent leur position de départ.",
+          "candidateSha256": "6ddd7a7a235a2b44b62fe34503f603f6c03721ddce349b5c34d4fe41d2ab483d",
+          "legacySha256": "eec7d9900ef6ded13d6059566f03f0103ad2abda9c55b4bcac59e292a047ab2e"
+        }
+      }
+    },
+    "55": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 27675457,
+        "bytes": 283779,
+        "summarySha256": "8ee1c7a97c7e20054a031441483fac377944d7da556ffa2fc6cc8fe932abf065",
+        "beforeSha256": "79ca8e88c8b4ce9b898fcfb400b28911b37f2a35e746592abcb32f8e20bc9570",
+        "afterSha256": "10498a772470d7bda4c3aa41a30cbdf7a79ffd793d7de635f834bc0c803946f1",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:ad7d96ab9f262b42",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A54 et le passage en (29,37) est exact. Le calcul du pas 24 intègre les pauses mesurées et les ouvertures périodiques. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "114b91b085aa3eb0666b0ed867ca69f76ec5eb4f7676f8d8d940c1a9f680166f",
+          "legacySha256": "8b5eb34bf50a1a6b470bac6dda4ea6fe2cc40108644118ba9e27736d12fe29d2"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible l’ouverture en (29, 37). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 5 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "0e9c4932379974850f9a05a16f9dbd53f3ad717b572d423d53921fe0a5b34f43",
+          "legacySha256": "058b77c2ae739f585efdcaaf2f146a314a4eabd350c5925ccf3854e6a4c3d82b"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (29,37). Les 5 pièces gardent leur position de départ.",
+          "candidateSha256": "a97ad9e22f1538aafd964528dbc60e39d1ee15b0d05eed39583f0bf71fa8cbb9",
+          "legacySha256": "be15f1c38742a6e9582efad4b85cdbaa43d6af67ad786c6b347d72df4680872f"
+        }
+      }
+    },
+    "56": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 27959236,
+        "bytes": 288575,
+        "summarySha256": "138b271c3965451138a676bd2212d8ed8914268897cde07b74fba7b8f7d24a99",
+        "beforeSha256": "10498a772470d7bda4c3aa41a30cbdf7a79ffd793d7de635f834bc0c803946f1",
+        "afterSha256": "0945ece9db4df991031a09aef19feb9ef1d76a4ccd955236824813c5cb9e88f7",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:c1ae649b24dec211",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A55 et le passage en (44,40) est exact. Le calcul du pas 24 intègre les pauses mesurées et les ouvertures périodiques. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. La priorité donnée au nombre de prévisions concordantes puis au moindre coût disparaît également.",
+          "candidateSha256": "e1560849804d18e812975a61f99a4a7e0e7737e8c6601c42500f492ed2cd5273",
+          "legacySha256": "fcc3d58972bf1d1a90bef80817412518010fdf9c85fbb232c4ec3894a1e9b0b4"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible la fermeture en (32, 34) et l’ouverture en (44, 40). Les deux effets du même clic sont distingués. Les coordonnées des 5 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "9f2b7a810133cba6fabd1d2a14a80908780615537f44c88caf3a79ad1a948a63",
+          "legacySha256": "8b37f27eddaf2a99cca2a81e5201d1583aa899ead6e5835ed88b2b39d4102ea9"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (44,40) et fermeture en (32,34). Les 5 pièces gardent leur position de départ. Le clic unique explique les deux changements repris dans le motif suivant.",
+          "candidateSha256": "eac9acb996f1abe876a1842b1684b402c68578ee2a146cbc9b300c1f82595a03",
+          "legacySha256": "7d3c2b542e210cdd0720cf036d5059f5659cc8731c49cf02d73989cb3e6f4299"
+        }
+      }
+    },
+    "57": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 28247811,
+        "bytes": 288657,
+        "summarySha256": "90038d27a94961d5bf7d3ba915c726c66a4fa73c26a126c196afb4e921290cb2",
+        "beforeSha256": "0945ece9db4df991031a09aef19feb9ef1d76a4ccd955236824813c5cb9e88f7",
+        "afterSha256": "dadea7135b1233adc6b720426475cb85a96e3976a4ee5b74a995ab0cecbee91e",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:e1c221a1893ca1d1",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A56 et le passage en (50,40) est exact. Le calcul du pas 24 intègre les pauses mesurées et les ouvertures périodiques. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. Le coût du plan à égalité est utile, mais ne restitue pas ces conditions de déplacement.",
+          "candidateSha256": "8b6b197b0767ce8c0ca3382fe9ffcc590239a50a1a0bf4e6dbd364b4e68abdb4",
+          "legacySha256": "7601f2541d5be3a5eddace6006a6c38cb938880b0c213e6399bc0c59f1002a90"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible l’ouverture en (50, 40). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 5 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "ddd4d46b4ceb044a111f3ebcf4a3d4b0ca373ad793b0388f51966704eb51a055",
+          "legacySha256": "9feb17e97d00448e1fd6bbf3b6a237766ce052250a80f97083861d03ec02c316"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, ouverture en (50,40). Les 5 pièces gardent leur position de départ.",
+          "candidateSha256": "22b9dc4f2f83138da9894937eccca9d6988ceaac52c80aad49163569997a840d",
+          "legacySha256": "26a2633ea0941e07d3ad3b4a2ba4a5e2833fd1230ecc04ee53d9d6bd1eaeb898"
+        }
+      }
+    },
+    "58": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 28536468,
+        "bytes": 286509,
+        "summarySha256": "c78cee3d28714da5c7f676855dfff6b0f3066bd557d1f517a1bae37021245561",
+        "beforeSha256": "dadea7135b1233adc6b720426475cb85a96e3976a4ee5b74a995ab0cecbee91e",
+        "afterSha256": "83af36eea3b5f805eef93681f0cdf20fef956d2967f88feabe7dba8c9d4dfd7c",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:58:frame:e4bf9463659ff58d",
+      "criterion": "shared-arrival.prepare-timing",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le lien avec A57 et le passage en (41,43) est exact. Le calcul du pas 24 intègre les pauses mesurées et les ouvertures périodiques. Le motif hérité le dit, le composé le laisse à déduire des gestes voisins. Le coût du plan à égalité est utile, mais ne restitue pas ces conditions de déplacement.",
+          "candidateSha256": "176b0424aba715106a4b059496ed0af3fc3d117fb3521d943c35dfb0c298b33d",
+          "legacySha256": "dd4099fc81e63ea494965b7d23da92f68bb2c19c6e3ed7ed61424c37cd5c97bc"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle cible la fermeture en (41, 43). L’hérité indiquait seulement qu’un passage devait changer. Les coordonnées des 5 pièces permettent de vérifier qu’elles restent à leur point de départ.",
+          "candidateSha256": "5a068bc3f58bca9e9f37b04a22792f325796c8504a3c99d2a61ed0b6ee724fb9",
+          "legacySha256": "7b19022dec1f667b6446fb5cce6d32cd92937de4f1a3231b64e49f5214c70ca1"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Le sens de la bascule est vérifiable, fermeture en (41,43). Les 5 pièces gardent leur position de départ.",
+          "candidateSha256": "89b1f2d2479fc0a18d88bc6e0dffa30ddaad844051b1800c727ef21e79897468",
+          "legacySha256": "ac10bbd1554f3fe48edcf22244410539295a1df783eda34ac4939d8d951f9efd"
+        }
+      }
+    },
+    "59": {
+      "proof": {
+        "file": "SMLP/native.jsonl.audit.jsonl",
+        "byteOffset": 28822977,
+        "bytes": 950462,
+        "summarySha256": "c34beded5c2ba7b7e8bc9e6c00efe28a9fab4acdd401ae289237576418f351b6",
+        "beforeSha256": "83af36eea3b5f805eef93681f0cdf20fef956d2967f88feabe7dba8c9d4dfd7c",
+        "afterSha256": "90625ea827df883cf95ba03c98c909f8850efc87ed620e9f955006a47179f00e",
+        "sourceSha": "1249f74029d292a097deafbcc928b8224fb77ed6"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:62389517bd2f2676",
+      "criterion": "shared-arrival.test-timing",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Après A58, les 8 modèles compatibles prévoient les 5 pièces ensemble en (32, 10) au pas de mouvement 24. Le calcul intègre les pauses et les ouvertures périodiques. Tester maintenant évite une modification sans bénéfice prévu. Les trajectoires incomplètes de A51 restent des mesures partielles.",
+          "candidateSha256": "eb526603995e353c96d193690c10c6c764fdb3a9a70875ddb7bcd0740e5a7772",
+          "legacySha256": "72f1a20ab02b7363ab13274e8a385191437c0072d448ce4a7123172f7196c163"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le lecteur compare les approches autour de (32, 10), teste le regroupement des 5 pièces au pas 24 du mouvement et vérifie ensuite le score. Le texte ne donne aucun numéro d’image équivalent à ce pas.",
+          "candidateSha256": "988a96cd02d158c9b0e565bb694252a9ae393823d221b1b8e00652fdee157969",
+          "legacySha256": "31d009f900501f0c8155050bd1d4745d80bf625ceddd6fae2f8202c7abb1ed10"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "Les cinq couleurs sont visibles ensemble autour de (32,10) à l’image 72 puis absentes de cette zone à la 73. Le résultat officiel est distinct de l’observation. Rien ne confond le pas projeté 24 et le numéro d’image.",
+          "candidateSha256": "318cae07d64915b5cdd279ec9960b86b243b8b12176dc436b764c2169c745083",
+          "legacySha256": "52bd974361cfcdd18d8e1351371c52a8549b19e1f3de6792618a0f0b4ea12ea4"
+        }
+      }
+    }
+  }
+}
