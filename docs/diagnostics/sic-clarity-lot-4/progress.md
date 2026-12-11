@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## eac49e24e8d4c8610da413b9a711b708c9f6aff8
+
+[Qualification 48713889079](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48713889079) réussie, 9 942 propositions liées sans refus. Les 9 762 positions P7 gardent les mêmes images, avec 9 402 signatures identiques et 360 renouvelées. Recalcul des 1 817 pertes antérieures et 118 nouvelles, soit 1 935 positions distinctes. Registres inchangés.
+
+Prochaine action · Attendre les derniers contrôles de continuité et son agrégat. Vérifier main, les quatre fichiers d’admission et les 12 285 signatures hors lot. Clore le dossier et son contrôle d’intégrité sans fusion vers main.
+
 ## b6d0459a95f480ee4f681d4b50983f548c20115b
 
 Les [comparaisons](pass-8/examples.md) rassemblent 619 gestes, dont les 554 du contrôle Chromium. Les [21 notes](pass-8/review.md) conservent les mêmes critères que P7. Les 446 textes modifiés portent sur 379 gestes. Sur 118 pertes de blanc, WA30 en compte 108, SC25 huit et MIND deux. La qualification 48713889079 est en cours.
