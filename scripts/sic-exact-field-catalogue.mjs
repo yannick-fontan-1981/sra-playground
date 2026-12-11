@@ -170,6 +170,7 @@ export function readFieldReviews() {
   if (existsSync(join(three,'series-20-review.json'))) rounds.push('series-20-review.json');
   if (existsSync(join(three,'series-21-review.json'))) rounds.push('series-21-review.json');
   if (existsSync(join(three,'series-22-review.json'))) rounds.push('series-22-review.json');
+  if (existsSync(join(three,'series-23-review.json'))) rounds.push('series-23-review.json');
   for (const filename of rounds) {
     const positions=join(three,filename);
     const physical=read(positions);
@@ -185,13 +186,13 @@ export function readFieldReviews() {
 
   // Complementary lot-three decisions only grant individually reviewed new fields.
   // A reserve here leaves the existing historical vote in place.
-  const panel22 = join(three,'series-22-panel-review.json');
-  if (existsSync(panel22)) for (const row of read(panel22).decisions) {
+  for (const panel of ['series-22-panel-review.json','series-23-panel-review.json'].map(name=>join(three,name)))
+  if (existsSync(panel)) for (const row of read(panel).decisions) {
     if (!row.approved) continue;
     assert.ok(!['SS01','SS05'].includes(row.game));
     const key = names.find(k=>display[k]===row.channel);
     assert.ok(key);
-    put(3,panel22,row.game,row,row.source,key,true,row.legacy,row.text,
+    put(3,panel,row.game,row,row.source,key,true,row.legacy,row.text,
       {digest:hash(row.text)});
   }
 

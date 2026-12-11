@@ -13,7 +13,7 @@ import { resolutionSentence, resultClauses } from '../../../src/sic/resolution-l
 
 const root = process.argv[2], read = path => JSON.parse(readFileSync(join(root,path)));
 const report = read('report.json'), source = report.sourceSha;
-assert.ok(report.verified && ['series-18','series-19','series-20','series-21','series-22'].includes(report.series));
+assert.ok(report.verified && ['series-18','series-19','series-20','series-21','series-22','series-23'].includes(report.series));
 const series = report.series.slice('series-'.length);
 const revision = Number(series) >= 19;
 assert.deepEqual(report.games.map(g=>g.code),['SS01','SS05']);
@@ -31,7 +31,10 @@ const fields={Why:'reason',Check:'expectation',Observed:'result'}, coverage={};
 // are compared to the S20 review, the command timeline to both replays.
 // S21 signed decisions (review ZIP) were reconciled against strict artifact 16482769258.
 // Keep their exact wording and anchors. S16 independently pins commands and completions.
-const reference = series === '22' ? {
+const reference = series === '23' ? {
+  number:22, source:'78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95', approved:{SS01:1201,SS05:1061},
+  reviewSha256:'a57a6169ebda9e0c59ca20da972499784ef8d0cbb2525de83dd872056af62899',
+} : series === '22' ? {
   number:21, source:'7fd52f2c6e063591594bdfb0bec5f39f1f8ffee5', approved:{SS01:1139,SS05:988},
   reviewSha256:'06515c1150c6a119b69c9517455ed8f1cdc247515d975e3402a59cc4d8cbaf2c',
 } : series === '21' ? {
@@ -204,6 +207,7 @@ for(const {code:game,actions,verified,comparison} of report.games) {
       missing:absent,lost:absent.filter(id=>!fixed.missing.some(m=>m.id===id))};
   }
   writeFileSync(join(root,game+'-fields.json'),JSON.stringify(decisions));
+  if(series==='23') assert.deepEqual(coverage[game].series22Panel.lost,[]);
   if(series==='22') {
     assert.deepEqual(coverage[game].series21Panel.lost,[]);
     console.log('S22_COVER '+JSON.stringify(coverage[game]));

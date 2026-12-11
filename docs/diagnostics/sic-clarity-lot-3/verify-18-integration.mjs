@@ -23,7 +23,7 @@ const counts = { SS01: [36,32,42,79,61,116,37,41], SS05: [36,65,51,87,31,26,59,3
 const previous = local('series-17-review.json');
 const rounds = [[...previous.decisions, { ...previous.witness, approved: ['Check', 'Observed'] }],
   local('series-18-review.json').decisions];
-assert.ok(['series-18', 'series-19', 'series-20', 'series-21', 'series-22'].includes(request.series));
+assert.ok(['series-18', 'series-19', 'series-20', 'series-21', 'series-22', 'series-23'].includes(request.series));
 const series = Number(request.series.slice('series-'.length));
 const revision = series >= 19;
 if (revision) {
@@ -73,7 +73,11 @@ if (revision) {
     assert.equal(inherited, minimum);
   }
 }
-if (series === 22) {
+if (series >= 23) {
+  for (const [game, total] of [['SS01',1201], ['SS05',1061]])
+    assert.equal(rounds[5].filter(r=>r.game===game).reduce((n,r)=>n+r.approved.length,0), total);
+}
+if (series >= 22) {
   for (const [game, total] of [['SS01',1139], ['SS05',988]]) {
     const prior = rounds[4].filter(r=>r.game===game);
     assert.equal(prior.reduce((n,r)=>n+r.approved.length,0),total);
@@ -142,6 +146,15 @@ function project() {
       if (row.summary.completed && row.receipt.toLevel === row.receipt.fromLevel + 1
         && row.publicAfter.frames.length === 1 && row.publicAfter.levelsCompleted > row.publicBefore.levelsCompleted)
         transitions.add(address(code, row.sequence));
+      if (series >= 23 && code === 'SS01' && [191,269,298].includes(sequence)) {
+        const crop = row.summary.proof;
+        assert.equal(crop?.label,'Unchanged board');
+        assert.deepEqual(crop.before,row.publicBefore.frame);
+        assert.deepEqual(crop.after,crop.before);
+        assert.equal(row.receipt.frameCount,1);
+        assert.deepEqual(row.publicAfter.frames,[row.publicBefore.frame]);
+        assert.equal(row.receipt.publicResponse.commandsUnchanged,true);
+      }
       if (revision && !row.summary.proof && row.publicBefore && row.publicAfter) {
         const { frames: prior, frameDurationsMs: priorTimes, ...before } = row.publicBefore;
         const { frames, frameDurationsMs: times, ...after } = row.publicAfter;

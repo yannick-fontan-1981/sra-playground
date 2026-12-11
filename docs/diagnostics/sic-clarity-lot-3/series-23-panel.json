@@ -1,0 +1,42 @@
+{
+  "phase": "review",
+  "series": 23,
+  "groups": [
+    [
+      "LF52"
+    ],
+    [
+      "KA59"
+    ],
+    [
+      "ELAS",
+      "SYME"
+    ],
+    [
+      "SIGN",
+      "TN36",
+      "POLA"
+    ],
+    [
+      "WEAV",
+      "LKEY",
+      "AMZE"
+    ],
+    [
+      "PRTL",
+      "CAVA",
+      "STCK"
+    ],
+    [
+      "LIFE",
+      "LP85",
+      "CLRS"
+    ],
+    [
+      "SMLP",
+      "SU15",
+      "DAME"
+    ]
+  ],
+  "reviewRevision": 1
+}

@@ -2,7 +2,7 @@ name: SIC lot 3 complementary panel
 on:
   push:
     branches: [codex/sic-clarity-lot-3]
-    paths: [docs/diagnostics/sic-clarity-lot-3/series-22-panel.json]
+    paths: [docs/diagnostics/sic-clarity-lot-3/series-23-panel.json]
 permissions:
   contents: read
 jobs:
@@ -31,7 +31,7 @@ jobs:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/sic-browser/node_modules/playwright/index.mjs
         run: |
           dir="$RUNNER_TEMP/panel"
-          node docs/diagnostics/sic-clarity-lot-3/panel-browser-22.mjs "$dir"
+          node docs/diagnostics/sic-clarity-lot-3/panel-browser-23.mjs "$dir"
           npm install --prefix "$RUNNER_TEMP/sic-browser" --no-save --package-lock=false playwright@1.56.1
           "$RUNNER_TEMP/sic-browser/node_modules/.bin/playwright" install chromium
           node scripts/verify-sic-joint-viewer.mjs "$dir/projection" "$dir/viewer" --lot3-panel
