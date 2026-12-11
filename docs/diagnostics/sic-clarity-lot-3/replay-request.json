@@ -7,7 +7,7 @@
     "SS05"
   ],
   "witnessGames": [],
-  "priorVerifiedSha": "950e802615dab9161286c4c0b68449b9631a465b",
+  "priorVerifiedSha": "b40332f12fa5b5cbfd7888a288b610dfa390752e",
   "priorityActions": {
     "SS01": [
       1,
@@ -72,5 +72,5 @@
       390
     ]
   },
-  "phase": "review"
+  "phase": "strict"
 }

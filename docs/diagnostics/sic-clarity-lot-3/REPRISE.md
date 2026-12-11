@@ -2,7 +2,7 @@
 
 ## Série 19 · Revue terminée, contrôle final en cours · SS01 et SS05
 
-Branche `codex/sic-clarity-lot-3`. Base `a3adb7ff`. Corrections `6d9e16d3`, `280cd116` et `950e8026`. [Première passe](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48675689261), puis [rejeu intégral](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48677156228) sur `b40332f1`, artefact `16470279669`. 16 niveaux et 837 gestes identiques, [1 336 admissions](series-19.md) dont les 891 précédentes. [Notes](SCORES.md) SS01 4,0 et SS05 3,9. Synchroniser le dernier main vers le lot, contrôler le registre, Chromium et la continuité sur le SHA combiné. Aucune fusion vers main ni publication.
+Branche `codex/sic-clarity-lot-3`. Base `a3adb7ff`. Corrections `6d9e16d3`, `280cd116` et `950e8026`. [Première passe](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48675689261), puis [rejeu intégral](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48677156228) sur `b40332f1`, artefact `16470279669`. 16 niveaux et 837 gestes identiques, [1 336 admissions](series-19.md) dont les 891 précédentes. [Notes](SCORES.md) SS01 4,0 et SS05 3,9. Revue et registre `caa73fcb`. Synchronisation après campagne, `git merge --ff-only origin/main` confirme que `1e48ce6c` est déjà intégré. Contrôle strict lancé sur ce contenu. Aucune fusion vers main ni publication.
 
 ## Série 18 · Terminée · SS01 et SS05
 
