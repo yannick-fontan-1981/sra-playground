@@ -1,9 +1,9 @@
 # Reprise — SIC explicabilité, lot 3
-## Série 25 · En cours · Ouvertures et piles
+## Série 25 · En cours · Relecture des 21 jeux
 
-Départ commun `a892ea9f7bde40ee8f3b8d13615660591a5d0441`, Site 383. Le [socle S24](series-25-baseline.json) a été reconstruit et vérifié avant rejeu avec le [contrôle 48860368343](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48860368343). 955 Why, 1 197 Check, 905 Observed à conserver, sur 141 niveaux, 3 909 gestes et 2 546 reprises.
+Référence commune `a892ea9f7bde40ee8f3b8d13615660591a5d0441`. Site 383 inchangé. [Socle reconstruit](series-25-baseline.json) par le [contrôle 48860368343](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48860368343) après vérification des archives S24. 955 Why, 1 197 Check et 905 Observed à préserver sur 141 niveaux, 3 909 gestes et 2 546 reprises.
 
-Les producteurs distinguent désormais la charge maintenue, le passage masqué et la disparition stable des piles. Contrôler A84, A90, A92, A102–103 et A107 de PRTL et A16, A28, A38–39 de STCK. En attente du rejeu, aucune admission ni note modifiée.
+Producteurs de retours de supports, piles, rails, marques centrales, réserve et déplacements. Relecture distincte des candidats et de l’hérité. Isoler les éventuelles régressions avant de voter, notamment les relais et les cas masqués. La mesure seule ne vaut pas admission.
 
 ## Série 24 · Terminée · 21 jeux
 
