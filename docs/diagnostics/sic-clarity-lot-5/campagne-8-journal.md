@@ -18,3 +18,13 @@ La source 6ea1d0b56f2730cd9d5fe4c7935e193174418af0 a été poussée et relue à 
 Le rapprochement avec le rendu de campagne 7 refuse SS06 A189. Down doit préparer Left. La pièce rouge avance de la colonne 15 à la colonne 14 au second geste tandis que la charge avance de la colonne 13 à la colonne 12. La première version exigeait pour tout mouvement de charge que la pièce arrive sur la case de départ de la charge. Cette exigence appartient à la preuve d’un échange. Elle faisait perdre le texte blanc qui explique la poussée. La correction conserve le mouvement de la charge quand les deux sites divergent et ne reconnaît un échange que sur deux déplacements exactement inverses. Un test reconstruit le cas avec des coordonnées différentes.
 
 La branche de contact isolé réutilise également la preuve de changement de la case suivante quand elle justifie l’abandon d’un alignement. Le second gel reprend les quinze groupes sans mélange de sources. Aucune admission issue du premier gel.
+
+## Source corrigée et séries vérifiées
+
+La source `84e5335d62363673d99ff2bf841f147b1d3ad16e` est publiée sur la branche du lot. [Rejeux](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48799627269), [consommateurs communs](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48799627218), [rapprochement intégral](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48800301678). Les 899 tests principaux, le typage, la continuité, les 213 tests ciblés et les consommateurs communs ont réussi. L’audit 48798778229 du premier gel a refusé SS06 A189, comme prévu.
+
+Série B. Un seul geste de SS06 change entre les deux gels, A189. Les trois champs, les options de présentation et les signatures de ce geste retrouvent la référence de campagne 7. Les 58 gestes de SS06 et SS08 passent le contrôle indépendant des deux masques sur la source corrigée. La liste éditoriale distingue les 21 Why, les 37 Check et les 33 Observed. Les retours sur l’ouverture des passages à A310–313 restent hérités. Les six champs voisins des trois Why corrigés conservent leurs mots.
+
+Série D. Les groupes de GMAP, CASC et RSWP et leurs témoins gardent les mêmes champs entre les deux gels. Les 28 Check unitaires de DICO sont désormais individualisés, contre sept textes distincts auparavant. La longueur moyenne de la proposition passe de 199,2 à 207,5 caractères, sans compter la mention orange. L’amélioration porte sur l’identification de l’essai, pas sur la longueur. La visibilité reste à valider dans Chromium.
+
+La comparaison de campagne 7 avec la source corrigée est impérative avant la clôture. Les gestes ciblés pour la navigation ne sont pas tous des décisions évaluées.
