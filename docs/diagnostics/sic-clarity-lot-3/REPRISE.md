@@ -2,7 +2,7 @@
 
 ## Série 20 · Revue en cours · SS01 et SS05
 
-Départ `3d239957`. Artefacts de série 19 vérifiés avant tout rejeu. Les premiers producteurs sont sur `af963e24` et `2bc0b941`. Lancement de la revue depuis L1 avec le témoin de série 19. Comparer chaque champ aux deux versions, conserver les 1 336 admissions, puis synchroniser main et contrôler le registre, la continuité et Chromium. Aucun déploiement.
+Départ `3d239957`. Artefacts de série 19 vérifiés avant tout rejeu. Les premiers producteurs sont sur `af963e24` et `2bc0b941`. Premier rejeu depuis L1 réussi sur `a5f67b85` (run 48690750190, artefact 16477940693). Sur les 837 gestes, 58 Check restaurés et 276 comptages remplacés. Empreintes historiques réconciliées sur `4beda3a6`. La seconde lecture resserre les marches sans charge et les séries de marques tenues. La première synchronisation après rejeu confirme `1e48ce6c` déjà intégré. Comparer chaque champ aux deux versions, conserver les 1 336 admissions, puis synchroniser main et contrôler le registre, la continuité et Chromium. Aucun déploiement.
 
 ## Série 19 · Terminée · SS01 et SS05
 

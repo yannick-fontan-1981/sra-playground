@@ -84,7 +84,8 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
     if (access && shift) {
       why.push(action('carry', { subject: op, object: group('piece',[shift.from]), tense: 'can',
         destination: { preposition: shift.to === target ? 'onto' : 'to', term: shift.to === target ? destination : at(shift.to) } }));
-    } else if (!last) why.push(move);
+    } else if (!last) why.push(index && !shift && !held.length
+      ? action('use', { object: op, purpose: action('reach', { object: at(after.actor) }) }) : move);
     if (access && composition.at === index) {
       if (shift?.to !== target) return;
       const opening = action('open', { subject: group('passage',gates) });
@@ -96,7 +97,21 @@ export function carryPath(plan: FieldCarryPlan, index: number, base: ChoiceRatio
       if (shift && marks[shift.from]) why.push(action('leave', { subject: group('piece',[shift.from]),
         object: noun('mark'), tense: 'may' }));
     } else {
-      why.push(action('remain', { subject: count('command',search.commands-index), purpose: goal }));
+      // In a long access search the outline is often repositioned without
+      // moving the weight. Describe that constraint instead of repeating the
+      // full distance at every intermediate step.
+      if (access && index && !shift && before.bodies.length === 1 && !held.length) {
+        const weight = before.bodies[0]!;
+        const inside = (pos: string) => point(weight).every((v,i) => Math.abs(v-point(pos)[i]!) <= radius*pitch);
+        if (!inside(before.actor) && inside(after.actor))
+          why.push(action('reach', { subject: noun('outline'), object: group('piece',[weight]), tense:'would' }));
+        else if (!inside(after.actor))
+          why.push(action('stay', { subject: noun('piece',{modifier:'movable'}), tense:'should',
+            destination:{preposition:'outside',term:noun('outline')} }));
+        else why.push(action('remain', { subject: count('command',search.commands-index), purpose: goal }));
+      } else if (access && index && shift && shift.to !== target) {
+        why.push(action('be',{subject:noun('target'), object:destination}));
+      } else why.push(action('remain', { subject: count('command',search.commands-index), purpose: goal }));
       if (held.length) why.push(action('remain', { subject: group('mark',held), state: 'occupied', tense: 'should' }));
     }
   } else if (plan.reflectiveRoute && !localRoute && !bridge && !composition && exit && target === exit) {

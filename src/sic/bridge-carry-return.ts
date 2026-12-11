@@ -94,6 +94,12 @@ export function observedBridge(choice: CapturedChoiceRationale, receipt: Directi
     result.push(action('remain', { subject: count('move', bridge.probeAt - index),
       purpose: action('test', { object: group('mark', [bridge.controls[0]!]) }) }));
   }
-  if (held.length) result.push(stayed(held));
+  // The Check already locates each stationary mark. Summarise the
+  // verified group only when it covers the entire initial occupation.
+  // Keep new occupations, openings and any individual release explicit.
+  const initial = Object.keys(marks).filter(k => occupants(start).includes(k));
+  if (held.length > 1 && new Set(held).size === held.length && same(initial, held))
+    result.push(action('remain', { subject: count('mark',held.length,held.length,'held'), state:'occupied', tense:'past' }));
+  else if (held.length) result.push(stayed(held));
   return sentences(...result);
 }

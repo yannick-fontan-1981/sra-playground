@@ -103,7 +103,7 @@ export function travelReading(q:CapturedChoiceRationale,r:DirectionalReturn,won:
     const newlyOpen=[...a.cells].filter(([k,p])=>!a.pieces.includes(k)&&!b.pieces.includes(k)&&changed(k)
       && !p.includes(g.floor)&&b.cells.get(k)?.every(v=>v===g.floor));
     if (newlyOpen.length===1) result.push(action('appear',{subject:noun('color',{of:noun('floor')}),location:cell(g,newlyOpen[0]![0]),tense:'past'}));
-    result.push(action('require',{subject:noun('access',{modifier:'new'}),object:noun('test',{article:'a'})}));
+    result.push(action('confirm',{subject:noun('result',{article:'this'}),object:noun('access',{modifier:'new'}),negative:true}));
   } else if (arrival!==target) result.push(action('require',{subject:noun('route'),
     object:noun('move',{article:'a'}),destination:{preposition:'toward',term:to}}));
   else result.push(action('test',{object:noun('access'),origin:where}));
