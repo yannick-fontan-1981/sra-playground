@@ -5,11 +5,11 @@ Le jeu commence directement au premier des six tableaux. Tout tient dans une ima
 Pour produire le fichier autonome depuis la racine de la branche `experiment/sic-g03-r04-prismes-arc3-v3`, puis vérifier la version avec Node 24, exécuter ces deux commandes.
 
 ```sh
-node experiments/sic-g03-r04/arc3-v3/offline.mjs > Prismes.html
+node experiments/sic-g03-r04/arc3-v3/offline.mjs > Prismes-ARC3-64x64.html
 node experiments/sic-g03-r04/arc3-v3/test.mjs
 ```
 
-Ouvrir le fichier dans un navigateur. Aucun serveur ni accès réseau nécessaire. La progression reste en mémoire dans la page.
+Ouvrir le nouveau fichier `Prismes-ARC3-64x64.html` dans un navigateur. Il démarre à la taille native de 64 × 64 pixels CSS. Les quatre coins blancs entre les deux volets permettent de basculer entre cette taille et un agrandissement entier sans lissage. Ce geste conserve le puzzle et les lectures. Sur la vue du trophée, le même bouton se trouve en bas à gauche. Aucun serveur ni accès réseau nécessaire. La progression reste en mémoire dans la page.
 
 ## Comment le plateau enseigne le jeu
 
@@ -23,6 +23,7 @@ Une erreur de réponse montre la tentative, signale le refus en rouge puis rouvr
 | --- | --- |
 | Coins supérieurs | Recommencer le tableau, changer la vitesse |
 | Six voyants | Revenir aux tableaux déjà terminés |
+| Entre les volets | Agrandir ou revenir à la taille native |
 | Milieu | Deux lecteurs de part et d’autre du viseur |
 | Coins inférieurs | Revoir le dernier trajet, éclairer un fil |
 | Bas, au centre | Choisir une forme, puis l’autre réponse lorsque le chemin se déplace |
@@ -32,9 +33,12 @@ Une erreur de réponse montre la tentative, signale le refus en rouge puis rouvr
 
 Le moteur JavaScript émet des matrices d’indices 0 à 15 suivant la [palette de référence ARC-AGI](https://github.com/arcprize/ARC-AGI/blob/f2e6fee26aba92243cf768a01c8e9f08b8579a31/arc_agi/rendering.py). Le canevas restitue ces matrices opaques à échelle entière sans lissage. Les images intermédiaires appartiennent au retour du geste, sans évolution autonome du puzzle. La dernière image reste affichée jusqu’au prochain geste.
 
-- Source jouable poussée et relue à `78f2fe199da0fbd5a8c22bff4f97d42460c65fb4`. Export reproduit à l’octet près depuis GitHub, 20 453 octets, SHA-256 `0a4bf0f3697d6066f85cb7996f65f2317655181dccef191b4f682bed833361e0`.
-- Clics réels dans QtWebEngine à 800 × 600 et 390 × 844. Dans les deux fenêtres, un seul canevas visible, aucun texte, six tableaux terminés depuis L1, état final `WIN`. Le parcours sans erreur compte 4, 4, 4, 4, 5 et 5 gestes, soit 26. Les essais d’erreur et de clics neutres sont séparés de ce compte.
-- Le test Node vérifie la projection publique et sa validation par les fonctions V6 du dépôt. Il contrôle 1 054 images sur le parcours nominal et 1 787 au total avec les autres essais. Il vérifie les 4 096 positions avant et après activation des réponses, les deux rangs d’erreur sur chacun des six tableaux, les relectures et la vitesse.
-- Ces tests établissent la conformité de l’affichage et la possibilité de jouer. La facilité de découverte sans consignes reste à évaluer avec un nouveau joueur.
+Le corps de la page autonome contient exactement un canevas vide de texte. Le script se trouve dans l’en-tête. Une image PNG indexée sur 4 bits, produite par le même moteur, reproduit le premier écran en l’absence de JavaScript. Les interactions demandent un navigateur avec JavaScript actif.
+
+- Source jouable poussée et relue à `aa9e2ba00471d8d55d42d3f69d996791943f729b`. Export reproduit à l’octet près depuis GitHub, 22 029 octets, SHA-256 `a1e02cb811962bf4c6da07b7049e77c11c7e0d76e8c03365d84153cb51f00dd0`.
+- Clics réels dans QtWebEngine à 64 × 64, 390 × 844 et 800 × 600. Six tableaux terminés depuis L1, état final `WIN` puis redémarrage. Le parcours compte 4, 4, 4, 4, 5 et 5 gestes, soit 26 hors zoom et essais de reprise. Vérification du corps de page sans texte et sans autre élément visible.
+- Comparaison entre le rendu de la fenêtre et les 4 096 valeurs RGBA du canevas. Aucun écart observé à l’ouverture, après activation du zoom ×6 et ×9 ni au retour à ×1. Le reste de la fenêtre est uni, couleur 4.
+- Le test Node vérifie la projection publique V6, la palette complète de chacune des 1 788 images contrôlées dont 1 054 sur le parcours nominal, les 4 096 positions avant et après activation des réponses et les deux rangs d’erreur sur les six niveaux. Il décode aussi le PNG embarqué et compare sa palette et chacune de ses cases avec la grille du jeu.
+- La facilité de découverte sans consignes reste à évaluer avec un nouveau joueur.
 
 La version reprend [les six tableaux](../tableaux.mjs) et [les règles humaines](../humain-v2/logic.mjs). Les indices et les lectures libres changent les conditions du [contraste expérimental G03](../PROTOCOLE.md). Conserver ces niveaux en développement public. Aucune qualification de SIC, intégration à main ou publication sur le site.
