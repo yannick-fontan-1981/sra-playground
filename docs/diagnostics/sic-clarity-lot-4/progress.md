@@ -15,3 +15,4 @@ Branche codex/sic-clarity-lot-4, départ fa8709a3 sur main 1e48ce6c, 81 commits 
 ## Gel
 
 Producteurs assemblés sur f044f603f69fee071d05c5ce7a94e07e46779a78. Le commit du [plan de rejeu](pass-6/request.json) lance les deux validations sur son propre SHA. Dix groupes selon les temps actifs des reçus précédents, 394 décisions ciblées et 46 fichiers de tests. Les trois plus longs jeux sont isolés. Aucun seuil ni signature modifiés. Contrôle sémantique local des 38 producteurs réussi. Les attestations finales proviendront de GitHub Actions.
+- Gel [863b86ea](pass-6/source.json) · [rejeux](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48691148926) et [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48691148503). Le comparateur relit les 3 882 gestes de référence et les 1 169 pertes des campagnes précédentes. En attente des reçus complets.
