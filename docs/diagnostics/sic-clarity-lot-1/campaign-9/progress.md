@@ -13,3 +13,7 @@
 ## Contrat
 
 Conserver 11 661 champs, 3 887 triplets, 81 champs témoins, 1 306 moments couverts et les signatures. Aucun changement du solveur, des budgets ou de la physique. Les notes C8 restent la référence tant que la réévaluation C9 n'est pas qualifiée. Validation complète Actions puis synchronisation main vers lot 1 et vérification directe du retard nul. Aucune fusion du lot dans main, aucune publication.
+
+## Série 1 · prise, dépôt et reprise
+
+Les 592 commandes de KEYD, SP80, TU93 et SB26 ont été rapprochées du lecteur C8. Le producteur de chaîne d’inventaire propose 16 Why dans KEYD. Il distingue le dépôt, la place unique, la traversée qui vide le slot et la reprise du même objet. A8, A43–44, A51, A57, A99, A105 et A118 restent inchangés. Dix tests synthétiques passent, dont deux transferts et un dépôt postérieur à une ancienne traversée. Les notes proposées attendent le filtrage des signatures. SP80, TU93 et SB26 conservent leurs textes et leurs limites : `series-1.json`.
