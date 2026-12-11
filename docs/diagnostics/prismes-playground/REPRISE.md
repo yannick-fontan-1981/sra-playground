@@ -7,7 +7,7 @@
 
 ## Étape suivante
 
-Relever les contrôles manuels et un seul Solve All dans une nouvelle session depuis L1 sur le site publié. Les [traces de qualification](BILAN.md) ci-dessous ne remplacent pas cette mesure.
+[Contrôle manuel publié](site-manuel.json) réussi. L1 résolu en quatre actions. Voyants testés en L2 sur les six centres, six retours avec zéro pixel modifié. Reste un seul Solve All dans une nouvelle session depuis L1 sur le site publié. Les [traces de qualification](BILAN.md) ci-dessous ne remplacent pas cette mesure.
 
 # Prismes et G03 — point de reprise du 11 décembre 2026
 

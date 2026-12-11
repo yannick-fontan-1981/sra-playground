@@ -1,0 +1,127 @@
+{
+  "site": 385,
+  "source": "a1f943ad21608134999014bb5728e04099567b76",
+  "github": "7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6",
+  "url": "https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM#playground",
+  "catalogue": [
+    "Experimental",
+    "PRSM — Prismes"
+  ],
+  "mode": "Manual",
+  "basis": "Relevé de l’interface publiée. Coordonnées du plateau à origine zéro, points visés au centre des cases. Les compteurs sont ceux du sélecteur Return.",
+  "levelAtEntry": 1,
+  "actions": [
+    {
+      "action": 1,
+      "point": [
+        12,
+        36
+      ],
+      "levelBefore": 1,
+      "visibleChanges": 231,
+      "regions": 33,
+      "levelAfter": 1
+    },
+    {
+      "action": 2,
+      "point": [
+        51,
+        36
+      ],
+      "levelBefore": 1,
+      "visibleChanges": 518,
+      "regions": 57,
+      "levelAfter": 1
+    },
+    {
+      "action": 3,
+      "point": [
+        41,
+        54
+      ],
+      "levelBefore": 1,
+      "visibleChanges": 323,
+      "regions": 44,
+      "levelAfter": 1
+    },
+    {
+      "action": 4,
+      "point": [
+        22,
+        54
+      ],
+      "levelBefore": 1,
+      "return": "Level 1 · Action 4 · Click · Boundary",
+      "levelAfter": 2
+    }
+  ],
+  "indicatorChecks": [
+    {
+      "action": 5,
+      "point": [
+        12,
+        3
+      ],
+      "levelBefore": 2,
+      "levelAfter": 2,
+      "visibleChanges": 0,
+      "regions": 0
+    },
+    {
+      "action": 6,
+      "point": [
+        20,
+        3
+      ],
+      "levelBefore": 2,
+      "levelAfter": 2,
+      "visibleChanges": 0,
+      "regions": 0
+    },
+    {
+      "action": 7,
+      "point": [
+        28,
+        3
+      ],
+      "levelBefore": 2,
+      "levelAfter": 2,
+      "visibleChanges": 0,
+      "regions": 0
+    },
+    {
+      "action": 8,
+      "point": [
+        36,
+        3
+      ],
+      "levelBefore": 2,
+      "levelAfter": 2,
+      "visibleChanges": 0,
+      "regions": 0
+    },
+    {
+      "action": 9,
+      "point": [
+        44,
+        3
+      ],
+      "levelBefore": 2,
+      "levelAfter": 2,
+      "visibleChanges": 0,
+      "regions": 0
+    },
+    {
+      "action": 10,
+      "point": [
+        52,
+        3
+      ],
+      "levelBefore": 2,
+      "levelAfter": 2,
+      "visibleChanges": 0,
+      "regions": 0
+    }
+  ],
+  "remarks": "Les essais initiaux du pointeur n'avaient pas produit de retour. Le jeu inscrit la lecture gauche comme action 1. L'objectif est le vrai passage L1 → L2, puis les six clics en L2. Aucun geste transmis à SIC."
+}
