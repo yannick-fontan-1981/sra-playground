@@ -164,6 +164,47 @@ function preference(facts: RailChoiceFacts): { criterion: string; clause: Clause
     action('select', { subject: noun('search'), object: noun('alignment', { modifier: 'earlier' }), instrument: noun('order', { of: noun('search') }) })) };
 }
 
+/** A long relay can have several independent arrivals. Lead with the slot,
+ * then the step feeding it. A projected arrival at the same position is
+ * not evidence that a particular copy travelled across both shifts. */
+function cascadePurpose(facts: RailChoiceFacts, trace: RailTransferEffect[], shift: Clause, reason: Clause, criterion: string) {
+  const { grid, continuation: route, prediction, move } = facts;
+  const next = route?.nextTransfers ?? [];
+  const horizon = route?.moves.length ?? 0;
+  const waves = horizon === 2 ? next : trace;
+  const paths = transferPaths(waves);
+  if (paths.length < 3 || paths.length === waves.length) return;
+  if (!route && criterion === 'prefer_shorter_shift') {
+    const other = facts.alternatives[0];
+    const fills = paths.filter(p => p.at(-1)!.fills);
+    if (!other || !fills.length || fills.length !== prediction.filled || prediction.transfers !== trace.length
+      || move.travel >= other.move.travel
+      || waves.some(e => e.exposes && e.fills)) return;
+    // Only the counts are tied. The other alignment need not deliver to the
+    // same positions. Retain the distance tie-break and every exposed slot.
+    return sentences(...fills.flatMap(path => transferClauses(grid, path)),
+      action('project', { subject: noun('alignment', { modifier: 'both', plural: true }),
+        object: termList(count('slot', prediction.filled, undefined, 'filled'),
+          count('slot', prediction.exposed, undefined, 'exposed'), count('transfer', prediction.transfers)) }),
+      relate('while', action('require', { subject: noun('shift', { article: 'this' }), object: count('cell', move.travel) }),
+        action('require', { subject: noun('shift', { modifier: 'other' }), object: count('cell', other.move.travel) }), 'comma'),
+      ...waves.filter(e => e.exposes).map(e => transferProjection(grid, e)));
+  }
+  const goal = route?.terminalEffect;
+  if (!route || !goal?.fills || goal.exposes || route.purpose !== 'fill' || route.firstRetainedReception
+    || route.moves.at(-1)?.rail.row === goal.source.row
+    || waves.some(e => e.fills || e.exposes) || !(horizon === 2 && !trace.length
+      || horizon === 1 && next.some(e => sameTransfer(e, goal)))) return;
+  const feeds = paths.filter(p => p.at(-1)!.destination.row === goal.source.row
+    && p.at(-1)!.destination.col === goal.source.col);
+  if (feeds.length !== 1 || feeds[0]![0]!.load !== goal.load) return;
+  const origin = feeds[0]![0]!.source;
+  return sentences(shift, reason, ...transferClauses(grid, [goal], horizon),
+    action('bring', { subject: horizon === 1 ? noun('shift', { article: 'this' }) : noun('move', { modifier: 'next' }),
+      tense: 'should', object: noun('load', { article: 'a' }), origin: position(grid, origin),
+      destination: { preposition: 'to', term: position(grid, goal.source) } }));
+}
+
 /** The selector passes its exact ranking and retained route. No outcome or
  * inherited prose is used to construct this pre-command certificate. */
 export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly string[]) {
@@ -262,7 +303,7 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
   }
   // The selected rail and landing are the immediate purpose. Keep
   // the earlier confirmation attached, then explain the projected chain.
-  const why = sentences(...(facts.selection!=='immediate' ? [shift,selectedBecause] : [selectedBecause,shift]),
+  const why = cascadePurpose(facts, trace, shift, selectedBecause, criterion) ?? sentences(...(facts.selection!=='immediate' ? [shift,selectedBecause] : [selectedBecause,shift]),
     ...(trace.length > 1 && trace.length !== transferPaths(trace).length ? [action('predict', { subject: noun('model'), object: count('transfer', prediction.transfers),
       destination: { preposition: 'after', term: noun('shift', { modifier: 'current' }) } })] : []),
     ...transferClauses(grid, trace),
@@ -272,8 +313,20 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       destination: { preposition: 'with', term: noun('transferArm', { location: position(grid, preparedReception.effect.arm) }) } })] : []),
     ...routeClauses);
   const paired = slotAndRefill(grid, trace);
+  const paths = transferPaths(trace);
+  const ends = paths.map(p => p.at(-1)!);
+  // Once several paths share a shift, test the settled receivers as a
+  // group. The matching slot and any newly exposed slot keep separate tests.
+  const receivers = ends.filter(e => !e.fills);
+  const grouped = paths.length >= 3 && receivers.length > 1
+    && new Set(ends.map(e => e.destination.col + ',' + e.destination.row)).size === paths.length
+    ? [check(action('be', { subject: noun('receiver', { plural: true,
+        location: termList(...receivers.map(e => position(grid, e.destination))) }), state: 'occupied' })),
+      ...ends.filter(e => e.fills).map(e => check(action('occupy', {
+        subject: noun('load', { modifier: 'transferred' }), object: receiverAt(grid, e),
+      })))] : undefined;
   const returnedLoad = trace.length ? sentences(
-    ...(paired ? [check(paired.arrive), check(paired.refill)] : transferPaths(trace).map(path => check(trace.length>1 ? action('move',{
+    ...(paired ? [check(paired.arrive), check(paired.refill)] : grouped ?? paths.map(path => check(trace.length>1 ? action('move',{
       // Test each projected source and receiver. A matching endpoint
       // by itself cannot establish identity on the returned board.
       subject:noun('load'),origin:position(grid,path[0]!.source),

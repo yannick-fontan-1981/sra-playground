@@ -35,9 +35,9 @@ test('public A22 unloads T before the same empty carrier returns at A23', async 
   assert.ok(first);
   assert.deepEqual(first.move, row.move);
   const before = text(first);
-  assert.match(before.why, /from pixel \(15, 44\) to the receiving position at pixel \(15, 34\)/);
+  assert.match(before.why, /from pixel \(15, 44\) to the receiver at pixel \(15, 34\)/);
   assert.match(before.why, /train at pixel \(15, 44\) should be empty/);
-  assert.match(before.check, /transferred load occupies the receiving position at pixel \(15, 34\)/);
+  assert.match(before.check, /transferred load occupies the receiver at pixel \(15, 34\)/);
   assert.match(before.check, /train at pixel \(15, 44\) is empty/);
   assert.doesNotMatch(before.why, /to expose the slot at pixel \(15, 44\)/);
 
@@ -50,7 +50,7 @@ test('public A22 unloads T before the same empty carrier returns at A23', async 
   const after = text(following);
   assert.equal(after.facts.retainedReturn, returned.observation_ref);
   assert.match(after.why, /move the empty train at pixel \(15, 44\) to pixel \(25, 44\)/);
-  assert.match(after.why, /from pixel \(25, 54\) to the receiving position at pixel \(25, 44\)/);
+  assert.match(after.why, /from pixel \(25, 54\) to the receiver at pixel \(25, 44\)/);
   assert.match(after.why, /when the next move is complete/);
 });
 
@@ -70,11 +70,11 @@ test('public A25–A27 names the intermediate T handoff before the final fill', 
       observed = returned;
     }
   }
-  assert.match(texts[0]!.why, /from pixel \(45, 34\) to the receiving position at pixel \(45, 44\)/);
+  assert.match(texts[0]!.why, /from pixel \(45, 34\) to the receiver at pixel \(45, 44\)/);
   assert.match(texts[0]!.why, /when the next move is complete/);
   assert.match(texts[0]!.why, /2 moves after this shift, .*matching slot at pixel \(45, 54\)/);
-  assert.match(texts[1]!.why, /from pixel \(45, 34\) to the receiving position at pixel \(45, 44\)/);
-  assert.match(texts[1]!.check, /receiving position at pixel \(45, 44\)/);
+  assert.match(texts[1]!.why, /from pixel \(45, 34\) to the receiver at pixel \(45, 44\)/);
+  assert.match(texts[1]!.check, /receiver at pixel \(45, 44\)/);
   assert.match(texts[2]!.why, /from pixel \(45, 44\) to the matching slot at pixel \(45, 54\)/);
   assert.ok(texts[2]!.facts.retainedReturn);
 });
@@ -88,7 +88,7 @@ test('public A51 explains both the C cascade and the L removal that exposes T', 
   assert.equal(result.facts.transferTrace.length, 7);
   assert.deepEqual(result.facts.exposedSites, [{ row: 8, col: 6 }]);
   assert.match(result.why, /load at pixel \(40, 4\) should reach the matching slot at pixel \(40, 44\) through the transfer arms/);
-  assert.match(result.why, /from pixel \(35, 44\) to the receiving position at pixel \(35, 34\) to expose the slot at pixel \(35, 44\)/);
+  assert.match(result.why, /from pixel \(35, 44\) to the receiver at pixel \(35, 34\) to expose the slot at pixel \(35, 44\)/);
   assert.match(result.check, /slot at pixel \(35, 44\) is visible/);
   assert.match(result.check, /transferred load occupies the matching slot at pixel \(40, 44\)/);
 });
@@ -100,9 +100,9 @@ test('public A53 states the T pickup before reversing to deliver it', async () =
   assert.deepEqual(proposal.move, row.move);
   const result = text(proposal);
   assert.equal(result.facts.transferTrace.length, 2);
-  assert.match(result.why, /from pixel \(20, 24\) to the receiving position at pixel \(20, 34\)/);
-  assert.match(result.why, /from pixel \(35, 44\) to the receiving position at pixel \(35, 34\)/);
-  assert.match(result.why, /from pixel \(40, 34\) to the matching slot at pixel \(40, 44\).*when the next move is complete/);
+  assert.match(result.why, /from pixel \(20, 24\) to the receiver at pixel \(20, 34\)/);
+  assert.match(result.why, /from pixel \(35, 44\) to the receiver at pixel \(35, 34\)/);
+  assert.match(result.why, /next move should shift .*to bring the load at pixel \(20, 34\) to pixel \(40, 34\).*arm at pixel \(40, 39\) should move the same load to the matching slot at pixel \(40, 44\)/);
 });
 
 for (const sampleCase of [
@@ -123,8 +123,8 @@ for (const sampleCase of [
   assert.deepEqual(route.firstRetainedReception.effect.destination,
     { col: sampleCase.destination[0], row: sampleCase.destination[1] });
   assert.equal(route.firstRetainedReception.effect.fills, false);
-  assert.ok(result.why.includes(`The current shift aligns the receiving position at pixel ${sampleCase.receiving} with the transfer arm at pixel ${sampleCase.arm}.`));
-  assert.ok(result.why.split(". ").some(line=>line.startsWith(`${sampleCase.horizon} moves after this shift, `) && line.includes(`to the receiving position at pixel ${sampleCase.receiving}`)));
+  assert.ok(result.why.includes(`The current shift aligns the receiver at pixel ${sampleCase.receiving} with the transfer arm at pixel ${sampleCase.arm}.`));
+  assert.ok(result.why.split(". ").some(line=>line.startsWith(`${sampleCase.horizon} moves after this shift, `) && line.includes(`to the receiver at pixel ${sampleCase.receiving}`)));
   assert.ok(result.why.split(". ").some(line=>line.startsWith(`${sampleCase.remaining} moves after this shift, `) && line.includes("to the matching slot at pixel (40, 44)")));
   assert.doesNotMatch(result.check, /transferred load occupies/,
     'a later reception must not become an immediate Check');

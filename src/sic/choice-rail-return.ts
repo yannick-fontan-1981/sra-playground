@@ -3,7 +3,7 @@ import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import { readRailReturnBoard } from './observed-rail-transfers.ts';
 import { point, position, trainCenter, type RailChoiceFacts } from './choice-rail-transfer-rationale.ts';
-import { action, noun, reference, sentences, such, type Clause } from './reasoning-english.ts';
+import { action, noun, reference, sentences, such, termList, type Clause, type Term } from './reasoning-english.ts';
 
 type Boards = { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] };
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -70,6 +70,7 @@ export function railFinding(r: DirectionalReturn, choice: CapturedChoiceRational
       if (bay.box) arrivals.push(bay.box);
     });
   }
+  const occupied: Term[] = [];
   let changed = false;
   for (const [i, train] of measured.trains.entries()) {
     const prior = origin.trains[i]!;
@@ -81,6 +82,7 @@ export function railFinding(r: DirectionalReturn, choice: CapturedChoiceRational
       if (bay.box) {
         const filled = old.slot === bay.box && bay.alreadyFilled;
         const source = unambiguousRailOrigin(departures, arrivals, measured.trains, bay.box, train.row, train.col + j + 1);
+        if (!source && !filled) { occupied.push(location); continue; }
         const receiver = filled ? noun('slot', { modifier: 'matching', location })
           : noun('position', { modifier: 'receiving', location });
         const load = noun('load', { article: 'a' });
@@ -93,6 +95,14 @@ export function railFinding(r: DirectionalReturn, choice: CapturedChoiceRational
         result.push(action('be', { subject: noun('position', { location }), state: 'empty', tense: 'past' }));
       }
     }
+  }
+  if (occupied.length) {
+    // A list of occupied bays proves neither the origin of each copy nor
+    // the number of transfers through intermediate bays.
+    result.push(action('be', { subject: noun('receiver', {
+      ...(occupied.length > 1 ? { plural: true as const } : {}),
+      location: occupied.length > 1 ? termList(...occupied) : occupied[0],
+    }), state: 'occupied', tense: 'past' }));
   }
   if (!changed) {
     if (!same(origin.stock, measured.stock)) return;
