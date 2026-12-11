@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## 5394df045ceaad20694c337ffde78e5e7f2a5bae
+
+Le second gel a terminé quatorze jeux et LS20. MIND A4 garde 27 possibles puis une borne de deux. A75 garde 7 776 puis au plus 155 si l’essai est rejeté. Ces bornes ne sont pas des observations du retour. Les quinze Why modifiés restent liés à leurs propres Check et Observed. Deux anciens blancs MIND et huit SC25 sont à rapprocher au bilan.
+
+Prochaine action · Terminer WA30, AS66 et LS19 puis vérifier les propositions avec les lignes natives. Conserver les réserves des gestes à plusieurs effets et les explications héritées plus précises.
+
 ## e0c97021dd0fabcbca847458fc90c253f2dbac7d
 
 [356 tests et TypeScript](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48712053364) réussis sur le dernier code de production. [Parcours et Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48712242669) et [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48712242631) sur e0c97021. Les neuf groupes complets du premier essai restent des comparaisons, exclus de l’agrégat final.
