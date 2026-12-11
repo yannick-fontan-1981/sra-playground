@@ -15,8 +15,8 @@ oldrows={(x['game'],x['action']):x for x in old['actions']}
 editorial=load(here/'campagne-9-evaluation.json')
 evaluated=editorial['evaluated']
 validation=load(here/'final-validation.json')
-assert validation['source']=='68b7bc06ba80aa1145373b313fa53c4e5d2b61bb'
-assert validation['runs']['native']==48809675855
+assert validation['source']=='8cb573a00d84ff78d026c197ac3d396958070533'
+assert validation['runs']['native']==48811631160
 proofs={}
 for p in final_dir.rglob('review.log'):
     for line in p.read_text().splitlines():
@@ -120,7 +120,7 @@ for r in rows:
             assert f['previousDisplay']=='prewritten' and f['status']=='composed_qualified'
         elif f['verdict'] in ('renewed','improved'):
             assert (f['previous']==f['displayed'])==(f['verdict']=='renewed')
-summary=dict(source=source,run=48809675855,renderer=renderer,renderRun=validation['runs']['render'],campaign=coverage(study),cumulative=coverage(keys),
+summary=dict(source=source,run=48811631160,renderer=renderer,renderRun=validation['runs']['render'],campaign=coverage(study),cumulative=coverage(keys),
     newDecisions=len(study-set(oldrows)),newTexts=sum(gains.values()),changedWhite=sum(improved.values()),renewedIdentical=sum(renewed.values()),
     fieldGains=gains,fieldImprovements=improved,fieldRenewals=renewed,visibleChanges=sum(gains.values())+sum(improved.values()),
     average=round(sum(x['score'] for x in scores.values())/21,4),scores=scores,

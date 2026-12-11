@@ -31,3 +31,9 @@ La correction réemploie la sérialisation commune de la décision et vérifie l
 ## Livraison demandée
 
 La consigne de livraison reçue pendant la campagne remplace l’interdiction initiale de fusion et de publication pour le lot 5. Après qualification, intégrer le lot entier sur main et livrer SRA Playground en conservant son accès privé. Les autres branches ne sont pas intégrées individuellement.
+
+## Reprise du contrôle
+
+Second gel `8cb573a00d84ff78d026c197ac3d396958070533`. Le [rejeu intégral](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48811631160) et le [contrôle des consommateurs](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48811631307) portent désormais sur cette même source. La lecture de référence reste celle de la campagne 8.
+
+Le Site privé avant livraison est la version 382. Son commit `3112a97183db247187a8cf1dbb65662104ef13fd` a exactement le même arbre Git `e5c3ac31afffcd7af8c17c7ba2e74334d80528f8` que le commit GitHub `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. La comparaison avec main inclut donc également les intégrations déjà validées depuis cette version. Le contrôle de publication devra comparer l’arbre entier avant l’envoi.
