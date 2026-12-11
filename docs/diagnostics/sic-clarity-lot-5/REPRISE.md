@@ -1,6 +1,10 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
-## Campagne 3 · Relecture avant admission
+## Campagne 3 · Vérifier le rendu des champs
+
+Les 32 parcours de 48676247688 ont été comparés sur `91c260a3`. Les décisions individuelles sont rattachées aux signatures réelles dans [le delta](campagne-3-signatures.json). Prochaine étape, contrôler les 15 groupes Chromium et régénérer le catalogue depuis les reçus. La comparaison visuelle de référence est 48658245285.
+
+### Origine des mesures
 
 [Séries A, B et C](campagne-3-relecture.md) · [Verdicts provisoires](campagne-3-relecture.json). Gel corrigé `91c260a387b31300f6b25927bf0e4d8e0075cc1e`. Rejeu 48676247688, consommateurs 48676247632. Typage, 822 tests et continuité réussis. Vérifier chaque signature sur le rejeu corrigé avant activation.
 

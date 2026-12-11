@@ -1,6 +1,6 @@
 # Campagne 3 · Décisions de lecture
 
-La première lecture porte sur les reçus du gel `024fed82`. Son contrôle commun a échoué sur une comparaison partielle. Les jeux de travail ont produit leurs parcours et leurs vues Chromium. Les choix de lecture restent conditionnés au nouveau rejeu `91c260a3` et à la reconstruction des signatures. Le [registre par champ](campagne-3-relecture.json) code l’action, l’indice du champ (0 Why, 1 Check, 2 Observed), le motif et la signature. Une signature renouvelée sans changement de texte est distinguée d’une réécriture. Les textes retenus et écartés sont rapprochés dans la revue finale.
+La première lecture porte sur les reçus du gel `024fed82`. Son contrôle commun a échoué sur une comparaison partielle. Les jeux de travail ont produit leurs parcours et leurs vues Chromium. Le second gel `91c260a3` a reproduit chaque signature retenue. Le contrôle final reconstruit ces signatures depuis les reçus. Le [registre par champ](campagne-3-relecture.json) code l’action, l’indice du champ (0 Why, 1 Check, 2 Observed), le motif et la signature. Une signature renouvelée sans changement de texte est distinguée d’une réécriture. Les textes retenus et écartés sont rapprochés dans la revue finale.
 
 ## A · Distinguer une mesure d’une hypothèse
 
@@ -22,3 +22,9 @@ La première lecture porte sur les reçus du gel `024fed82`. Son contrôle commu
 - DICO A27 et A32. La recherche individuelle et le choix d’un groupe ne reposent pas sur la même comparaison. Garder le Why hérité pour l’essai individuel. Le nouveau retour situe la première réponse, la diffusion à tout le plateau et les possibilités restantes sous l’hypothèse d’une seule cellule déclenchante.
 - KATA A21–28. Après Down, l’ancre prévue est (33, 8), la place attribuée reste (3, 13). Sept entrées restent après ce geste. Vérifier la cible depuis les cellules attribuées et la décroissance du compteur. Conserver l’Observed hérité tant que le mouvement d’une forme stable se réduit à un compte de pixels.
 - CASC A67–68. Le déplacement vers la ligne 10, colonne 9 prépare le contact. Le retour en colonne 8 ne prouve aucun déplacement de la pièce vers la colonne 7. Garder la formulation héritée dans les six champs.
+
+## Contrôles reproductibles
+
+Télécharger les ZIP reader du run 48676247688 dans un répertoire et créer un second répertoire vide. Exécuter les deux vérificateurs avec le chemin des ZIP puis celui de sortie. Comparer les fichiers produits au [registre des positions](campagne-3-positions.json). Les indicateurs de contrôle et de mesure servent à la vérification. L’admission est toujours individuelle et se trouve dans le [delta](campagne-3-signatures.json).
+
+Les changements de critère sont limités aux dix gestes SS09 A466–475. Leur certificat passe de `actors.preserve_conditional_access` à `actors.follow_required_route`. Le plan, la garde, les commandes, les références et le nombre de pas restants sont identiques. Le champ supplémentaire `relayStep` indique l’étape courante du relais. Aucun changement dans les séquences résolues.
