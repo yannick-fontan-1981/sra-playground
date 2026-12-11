@@ -34,3 +34,26 @@ test('the test order breaks an identified tie',()=>{
     criterion:'encounter_order',otherInputs:2,nearestAlternatives:[]},0,null,undefined,['a'])!;
   assert.match(renderSentence(draft.clause),/Up and Left have 1 recorded test each.*ranks Up first/);
 });
+
+test('opening receipts survive a native JSON round trip without inventing a temporary box',()=>{
+  const scattered=blank();
+  scattered[0]![1]=3;
+  scattered[5]![8]=4;
+  for (const [after, frames, changed] of [
+    [blank(), [], -1],
+    [scattered, [scattered], -1],
+    [blank(), [scattered, blank()], 0],
+    [blank(), [mark, blank()], 0],
+  ] as const) {
+    const boards={before:blank(),after,frames};
+    const sample=openingSample('ACTION1','a','b',boards,[[2,2,6,2]]);
+    assert.ok(sample);
+    assert.deepEqual(JSON.parse(JSON.stringify(sample)),sample);
+    assert.equal(sample.changed,changed);
+    assert.deepEqual(sample.temporary,frames[0]===mark ? [2,2,6,2] : undefined);
+    const compare={...choice,facts:{...choice.facts,strategy:'compare_access_to_slot'}};
+    const text=renderSentence(controlFinding(receipt(sample),compare as never,boards)!);
+    assert.match(text,/entry.*unconfirmed/i);
+    assert.equal(text.includes('temporary'),changed>=0);
+  }
+});

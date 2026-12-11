@@ -143,7 +143,7 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
     ...(removed ? [action('exclude',{subject:noun('view',{modifier:'new'}),object:termList(...affected),tense:'past'})] : [action('fit',{subject:noun('arrangement',{modifier:'all',plural:true}),
       object:noun('view',{modifier:'new'}),tense:'past'}),...pending]),
     ...(remaining.length && (affected.length>1 || !resolved.length)
-      ? [action('fit',{subject:termList(...remaining),object:noun('view',{modifier:'new'})})] : []),
+      ? [action('fit',{subject:remaining.length===1 ? remaining[0]! : termList(...remaining),object:noun('view',{modifier:'new'})})] : []),
     ...resolved);
 }
 

@@ -62,7 +62,7 @@ export function openingSample(input:string,beforeRef:string,afterRef:string,{bef
     ? frames.findIndex(f=>f.some((row,y)=>row.some((p,x)=>p!==before[y]![x]))) : -1;
   const pairs=controlSample(input,beforeRef,afterRef,{before,after,frames})?.pairs ?? [];
   const patch = changed<0 ? undefined : controlSample(input,beforeRef,afterRef,{before,after:frames![changed]!});
-  return { family, schema:openingSchema, input, beforeRef, afterRef, boxes, same, changed, pairs, temporary:patch?.box };
+  return { family, schema:openingSchema, input, beforeRef, afterRef, boxes, same, changed, pairs, ...(patch?.box ? {temporary:patch.box} : {}) };
 }
 
 function correspondences(pairs: NonNullable<ReturnType<typeof controlSample>>['pairs']) {

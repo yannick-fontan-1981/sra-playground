@@ -20,6 +20,10 @@ test('Exclusions by shape sum the actual lost options, ignoring a forecast for a
   const read=()=>catalogueFinding({command:4,nativeCheck:{observationRef:'b',observationFacts:f}},choice);
   assert.ok(isReasoningClause(read()));
   assert.match(renderSentence(read(),palette),/3 possible arrangements for 2 shapes.*2 red cards and 1 green card/);
+  f.afterCandidates=[make(1,4,3),make(2,5,3)];
+  assert.match(renderSentence(read(),palette),/3 red cards fit the new view/);
+  f.afterCandidates[0]=make(1,4,1);
+  assert.match(renderSentence(read(),palette),/1 red card fits the new view/);
   f.afterCandidates[1].options[1].card=0;
   assert.equal(read(),undefined);
 });

@@ -1,5 +1,9 @@
 # SIC · lot 4 · campagne 7 en cours
 
+## Demande 48 · 69478c025f7807fc963c1c806ea59395c6b9a4bd
+
+Rejeu 48700841641, 19 jeux et LS20 terminés. Deux arrêts de sérialisation sur Up, WA30 L2 A74 et AS66 L4 A30. Continuité 48700841635, 28/30, même exception sur oriented-delivery puis rejet de l’agrégat. 343 tests locaux après correction du reçu et de l’accord des cartes GRIL A51 et A55. Prochaine action de la demande 49, vérifier en premier les deux préfixes interrompus et les deux accords, puis les 21 parcours, LS20, les 447 décisions Chromium et la continuité sur le nouveau gel.
+
 [Suivi et contrôles](pass-7/journal.md). Le dernier état qualifié reste celui de la sixième campagne.
 
 # SIC · lot 4 · sixième campagne terminée

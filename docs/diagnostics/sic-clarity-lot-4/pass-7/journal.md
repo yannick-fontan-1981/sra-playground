@@ -9,3 +9,13 @@ Sur les 873 retours réservés, SS02 en concentre 249, dont 238 qui commencent p
 ### Contrôle avant gel
 
 La première tentative 43881f6640d1aaab3e50b72008418f55e74cbf40 a rencontré une régression de ponctuation avant le rejeu natif. Le [test de position relative](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48700108695/job/149697799692) impose de garder la position sur grille et son repère ensemble. La virgule des mesures en pixels a été limitée à cette unité. Le test a été conservé. Les 342 tests de 55 fichiers passent localement sur la correction. Les contrôles de cette première tentative, y compris la continuité 48700108656, sont exclus des résultats. La demande 48 relance tous les contrôles sur une seule source corrigée.
+
+### Demande 48 · diagnostic des reçus sur 69478c025f7807fc963c1c806ea59395c6b9a4bd
+
+[Parcours](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48700841641) · 10 archives vérifiées par SHA-256. Le premier champ sans composition intervient sur WA30 L2 A74 (48e geste du niveau, archive 16482361032) et AS66 L4 A30 (1er geste, 16481711978). Les deux décisions comparent deux ouvertures par Up. Leurs vues publiques donnent un plateau final différent, aucune zone temporaire localisable et respectivement quatre et zéro correspondance de forme. Le reçu portait une propriété temporaire indéfinie. Le moteur exige des valeurs JSON explicites. La comparaison ne démontre aucune entrée. Les autres 19 jeux et le témoin terminent le parcours. SKBN et ZIPP partagent le lot interrompu avant Chromium.
+
+[Continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48700841635) · 28 tâches réussies sur 30. [oriented-delivery](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48700841635/job/149699738858) remonte exactement la même exception sur WA30 dans 16481769437. La consolidation refuse cette série incomplète. Aucun plafond atteint à ces deux arrêts.
+
+### Demande 49 · contrôles avant gel
+
+Omettre uniquement la propriété temporaire en l’absence de rectangle démontré. Le test échoue avant correction, puis passe sur quatre cas incluant un changement dispersé et une région localisée. GRIL A51 et A55 comportaient aussi un défaut d’accord quand trois cartes d’une seule couleur restaient possibles. Reproduit et corrigé au moment de composer le sujet compté. Le singulier, le pluriel et les listes de plusieurs couleurs sont vérifiés. Aucun changement du choix, du registre ou des budgets. Réutiliser la demande 48 pour confronter les textes et les préfixes. Une source exécutable modifiée impose une nouvelle empreinte commune aux 21 parcours, au témoin et à la continuité.
