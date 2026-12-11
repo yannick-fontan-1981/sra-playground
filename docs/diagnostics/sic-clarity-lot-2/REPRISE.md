@@ -1,3 +1,7 @@
+# SIC · Lot 2 · Campagne 13 ouverte
+
+Départ vérifié `7c44bdf516a9bcf2ede881da4afa28128ef09bbd`. Main inchangé, retard nul. Les trois reçus C12 ont été vérifiés avec les dix archives natives. Les [candidats](campaign-13/checks/c12-candidates.mjs) ont été extraits avant modification des lecteurs, 92 présents et 97 absents. Les [53 gestes décisifs](campaign-12/checks/proofs.json) incluent cinq UPST et deux des trois COLM. Préserver A26 et A43 comme témoins. A27 ouvre le passage sans diminuer le nombre de ressources visibles. Poursuivre par COLM A56–58 et BP35 A311. C12 reste la production qualifiée.
+
 # SIC · Lot 2 · Campagne 12 close
 
 Branche `codex/sic-clarity-lot-2`. Vérifier la dernière tête documentaire distante. Production qualifiée `24dac89a1085a61895925e26fd35749ae5360801`. Synchronisation depuis main `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` après qualification, même SHA de production avant et après. Le registre combiné comprend les intégrations présentes dans main. Aucune fusion vers main ni publication du site.
