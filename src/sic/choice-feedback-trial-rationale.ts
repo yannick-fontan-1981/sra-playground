@@ -6,6 +6,11 @@ export interface FeedbackSubmissionEvidence {
   command: string; beforeRef: string; afterRef: string; values: readonly number[];
   outcome: 'feedback' | 'accepted';
 }
+/** The first rejected trial can expose marks that admit more than one
+ * interpretation. Its original forecast must stay tied to that trial. */
+export interface OpeningForecast {
+  beforeRef: string; afterRef: string; values: readonly number[]; bound: number;
+}
 export interface FeedbackChoiceFacts {
   command: string; value: number | null; slots: number; prefix: readonly number[]; candidates: number | null;
   active: boolean; knownSubmission: boolean; worstResidual?: number; evaluatedTrials?: number; continuedPlan?: boolean;
@@ -13,6 +18,7 @@ export interface FeedbackChoiceFacts {
   palettePoint?: NativePoint; slotPoints?: readonly NativePoint[]; entryRows?: readonly NativePoint[];
   submissionEvidence?: FeedbackSubmissionEvidence;
   submissionControls?: readonly string[]; feedbackRuleCount?: number;
+  openingForecast?: OpeningForecast;
 }
 export const feedbackPixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 
@@ -102,6 +108,17 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
         clauses.push(openingRule());
       } else if (facts.feedbackRows.length && facts.feedbackRows.every(row =>
         row && typeof row.ref === 'string' && evidence.includes(row.ref) && Array.isArray(row.marks) && row.marks.length === facts.slots)) {
+        const previous = facts.openingForecast, first = facts.feedbackRows[0];
+        if (previous && ruleCount > 1 && facts.feedbackRows.length === 1
+          && previous.beforeRef !== previous.afterRef && first.before === previous.beforeRef
+          && first.ref === previous.afterRef && evidence.includes(previous.beforeRef)
+          && previous.values.length === facts.slots && Array.isArray(first.values) && first.values.length === facts.slots
+          && previous.values.every((value, i) => value === first.values[i])
+          && Number.isSafeInteger(previous.bound) && previous.bound >= 0 && facts.candidates! > previous.bound) {
+          clauses.push(action('predict', { subject: noun('model'), tense: 'past',
+            object: { ...count('answer', previous.bound, undefined, 'remaining'), quantity: 'at most' },
+            destination: { preposition: 'with', term: count('rule', 1) } }));
+        }
         clauses.push(action('fit', { subject: count('rule', ruleCount, undefined, 'possible'),
           object: noun('mark', { modifier: 'observed', plural: true }) }));
         // The finite solver keeps each code once if at least one compatible

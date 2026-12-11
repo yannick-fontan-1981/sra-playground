@@ -13,3 +13,7 @@ WA30 L9 a épuisé les 51 000 ms à A608, puis a terminé en 41 351 ms avec une 
 ## Série 2 · ouvertures et réceptions
 
 Après fc5a000db25f3146d12e0fb08a3a239c8c00eabe, les Check de sept essais WA30 et de 29 essais AS66 passent de 188 à 162 caractères en conservant les deux centres pendant l’animation et les trois issues. A327 et A338 de WA30 appartiennent à L6. A381 est en L7. Le retrait observé ne donne aucune identité persistante au porteur. Le Check de GARE A51 distingue la réception et la case libérée en 195 caractères contre 434. L’hérité en 159 caractères omet ces deux repères. Dix tests locaux réussis. Suite immédiate, vérifier les acquis de SS02 et la portée des prévisions de MIND.
+
+## Série 3 · appuis et marques
+
+Après 677b027cfbdada17a30fb0370fcfe11d0762d9b6, SS02 rappelle deux observations distinctes, l’appui formé à A11 et l’entrée de A13. Les 18 choix candidats incluent A83, A129, A390, A392 et A490. Le franchissement complet reste à établir. 52 tests locaux réussis. Sur MIND, le Why qui suit la première soumission cite la prévision seulement quand les lectures concurrentes la dépassent. A13 et A37 sont concernés, A76 ne l’est pas. Onze tests réussis. Suite, comparer les recharges LS19 et vérifier les traces AS66 avant le gel.

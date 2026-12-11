@@ -64,6 +64,7 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
   const left = selection.commands - index;
   const moves = selection.firstPush - index;
   const why: Clause[] = [];
+  let supportProof: PushAccessPlan['supportProof'];
   let criterion = base.criterion;
   if (!contact && moves > 0 && projectedContact && moves < left) {
     const { stance, step: push } = projectedContact;
@@ -96,9 +97,23 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
       why.push(action('reach',{subject:actor,object:goal,tense:'can',negative:true,
         destination:{preposition:'without',term:noun('push',{article:'a'})}}));
     why.push(push);
-    if (contact.foothold) why.push(action('form', { subject: noun('block', { location: at(contact.last) }),
-      object: target, tense: 'can', destination: { preposition: 'on', term: noun('water') } }));
-    else if (target) why.push(relate('while', action('hold', { subject: contact.size === 1 ? noun('block', { article: 'this' }) : block(contact.last),
+    if (contact.foothold) {
+      const proof = plan.supportProof;
+      if (proof?.ref && proof.crossingRef && proof.ref !== proof.crossingRef
+        && base.evidence.includes(proof.ref) && base.evidence.includes(proof.crossingRef)
+        && field.water?.includes(contact.landing) && base.facts.newSupport === contact.landing) {
+        supportProof = proof;
+        // Entering a compatible support is evidence for this use, not
+        // proof that the actor will traverse the entire stretch of water.
+        why.push(relate('and',
+          action('form', { subject: noun('push', { article: 'a', modifier: 'earlier' }),
+            object: noun('foothold', { article: 'a' }), tense: 'past' }),
+          action('move', { subject: actor, tense: 'past',
+            destination: { preposition: 'onto', term: noun('foothold', { article: 'a', modifier: 'matching' }) } })));
+      }
+      why.push(action('form', { subject: block(contact.last),
+        object: target, tense: 'can', destination: { preposition: 'on', term: noun('water') } }));
+    } else if (target) why.push(relate('while', action('hold', { subject: contact.size === 1 ? noun('block', { article: 'this' }) : block(contact.last),
       object: contact.size === 1 ? noun('plate') : target,
       tense: 'can' }), action('move', { subject: actor, manner: 'away' })), action('need', {
       subject: noun('route'), object: noun('passage', { modifier: 'open' }) }));
@@ -143,6 +158,7 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
   if (control) for (const key of field.gates) checks.push(check(action('open', {
     subject: noun('passage', { location: at(key) }) })));
   return choiceRationale(criterion, sentences(...why), { ...base.facts, marks: field.marks, gates: field.gates,
+    ...(supportProof ? { supportProof } : {}),
     ...(moves > 0 ? { projectedContact, movesToPush: moves } : {}), remainingCommands: left },
     base.evidence, { goal: base.goal, expected: sentences(...checks) });
 }

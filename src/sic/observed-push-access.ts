@@ -39,6 +39,7 @@ export type PushAccessPlan = {
   evidence: string[];
   selection: { commands: number; firstPush: number; basis: 'regular' | 'support_guided' | 'retained'; initialWalkingAccess?: boolean };
   plannedSupport?: Cell;
+  supportProof?: { ref: string; crossingRef: string };
   projectedContact?: { stance: Cell; step: Step };
   blocked?: GateProof;
   guidedRoute?: Step[];
@@ -457,6 +458,10 @@ export function choosePushAccess(knowledge: PushAccessKnowledge | undefined, tra
     selection: { commands: route.length, firstPush, basis: resumed ? 'retained' : standard?.route ? 'regular' : 'support_guided', ...(standard?.initialWalkingAccess !== undefined ? { initialWalkingAccess: standard.initialWalkingAccess } : {}) },
     ...(firstPush > 0 ? { projectedContact: { stance: route[firstPush - 1]!.after.actor, step: route[firstPush]! } } : {}),
     ...(plannedSupport ? { plannedSupport } : {}),
+    // Keep the roles of the two existing witnesses for the explanation.
+    // The flat evidence list also contains walk, gate and transfer references.
+    ...(plannedSupport && knowledge.conversion?.crossingRef && knowledge.conversion.water !== knowledge.conversion.support
+      ? { supportProof: { ref: knowledge.conversion.ref, crossingRef: knowledge.conversion.crossingRef } } : {}),
     ...(guidedRoute ? { guidedRoute } : {}),
     evidence: [transfer.ref, knowledge.push.ref, knowledge.wall.ref, ...moves.map(move => travel.moves[move.command.action_ref]!.ref),
       ...(field.water.length && knowledge.conversion?.crossingRef ? [knowledge.conversion.ref, knowledge.conversion.crossingRef] : []),

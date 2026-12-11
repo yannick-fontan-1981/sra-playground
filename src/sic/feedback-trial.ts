@@ -7,7 +7,8 @@ import { chooseFromFeedback, feedbackChoiceFacts, feedbackChoiceModule } from '.
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
-import { feedbackChoiceRationale, type FeedbackSubmissionEvidence } from './choice-feedback-trial-rationale.ts';
+import type { ChoiceRationale } from './choice-rationale.ts';
+import { feedbackChoiceRationale, type FeedbackSubmissionEvidence, type OpeningForecast } from './choice-feedback-trial-rationale.ts';
 
 export const feedbackTrialId = 'sic_feedback_trial';
 export const verifyOrderedFeedbackId = 'sic_verify_ordered_feedback';
@@ -23,7 +24,7 @@ const configuration: FeedbackConfiguration = { stages: [], allocation_orders: ['
 type TrialPlan = { values: number[]; candidates: number; revealed: (number | null)[]; worstResidual?: number };
 type State = { layout: FeedbackLayout; active: FeedbackSlotRow | null; repeatable: boolean | null; submission: string | null;
   history: FeedbackHistoryRow[]; blocked: string[]; evidence: string[]; stopped: boolean; plan?: TrialPlan;
-  submissionProjection?: TrialPlan; submissionEvidence?: FeedbackSubmissionEvidence };
+  openingForecast?: OpeningForecast; submissionProjection?: TrialPlan; submissionEvidence?: FeedbackSubmissionEvidence };
 type EntryEvidence = { completed: number; size: FeedbackLayout['size']; pitch: number; rowOffsets: number[];
   activeOffset: number; submit: string; proof: string[]; submissionEvidence?: FeedbackSubmissionEvidence };
 type Choice = { action: NativeCommand; value: number | null; prefix: number[]; candidates: number | null; trial: number[] | null;
@@ -185,6 +186,9 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
         continuedPlan: choice.continuedPlan, trial: choice.trial, revealed: projection?.revealed,
         ...(choice.submissionControls ? { submissionControls: choice.submissionControls } : {}),
         ...(choice.feedbackRuleCount !== undefined ? { feedbackRuleCount: choice.feedbackRuleCount } : {}),
+        ...(local.openingForecast && !prefix.length && local.openingForecast.afterRef === ref
+          && (choice.feedbackRuleCount ?? 0) > 1 && (choice.candidates ?? 0) > local.openingForecast.bound
+          ? { openingForecast: local.openingForecast } : {}),
         feedbackRows: local.history, ...(point ? { palettePoint: point } : {}),
         ...(slotPoints ? { slotPoints } : {}),
         entryRows: layout.slot_rows.map(row => [layout.xs[0]! + Math.floor(w / 2), row.y + Math.floor(h / 2)] as NativePoint),
@@ -255,6 +259,7 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
       const next = { ...local, evidence: [...local.evidence.slice(-5), after.observation_ref] };
       delete next.plan;
       delete next.submissionProjection;
+      delete next.openingForecast;
       let reviewEvidence: string | undefined;
       if (choice.value === null) {
         const matches = await feedbackMatches(second, after, layout, choice.prefix);
@@ -264,6 +269,20 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
             entryY: local.active.y, empty: local.active.empty };
           next.history = [...local.history, { ...matches[0]!, ref: after.observation_ref, before: before.observation_ref }];
           next.submission = issued.action_ref;
+          // Keep only the opening estimate actually attached to this submission.
+          // This witness expires on the next command and never feeds the solver.
+          const explanation = (proposal.steps?.[0]?.resolutionExplanation as { choice?: ChoiceRationale } | undefined)?.choice;
+          const forecast = explanation?.facts;
+          if (completeSubmission && !local.history.length && explanation?.evidence?.includes(before.observation_ref)
+            && forecast?.command === issued.action_ref && forecast.value === null && forecast.active === true
+            && forecast.slots === layout.count && (forecast.feedbackRuleCount === undefined || forecast.feedbackRuleCount === 1)
+            && equal(forecast.feedbackRows, []) && equal(forecast.trial, choice.prefix) && equal(forecast.prefix, choice.prefix)
+            && typeof forecast.candidates === 'number' && Number.isSafeInteger(forecast.candidates) && forecast.candidates > 1
+            && typeof forecast.worstResidual === 'number' && Number.isSafeInteger(forecast.worstResidual)
+            && forecast.worstResidual >= 0 && forecast.worstResidual < forecast.candidates) {
+            next.openingForecast = { beforeRef: before.observation_ref, afterRef: after.observation_ref,
+              values: [...choice.prefix], bound: forecast.worstResidual };
+          }
           if (completeSubmission) next.submissionEvidence = { command: issued.action_ref, beforeRef: before.observation_ref,
             afterRef: after.observation_ref, values: [...choice.prefix], outcome: 'feedback' };
           reviewEvidence = `The submitted trial appeared in a feedback row with ${matches[0]!.marks.length} marks. The entry row cleared for the next trial.`;
