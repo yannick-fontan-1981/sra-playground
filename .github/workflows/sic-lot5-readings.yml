@@ -1,4 +1,4 @@
-name: SIC lot 5 retained readings
+name: SIC lot 5 campaign 6 receipt validation
 on:
   push:
     branches: [codex/sic-clarity-lot-5]
@@ -7,35 +7,76 @@ permissions:
   contents: read
   actions: read
 jobs:
-  facts:
+  audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 40
     env:
       GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
+      SOURCE: '2c26eef61de36a482495b4e143317d7f056ac7aa'
+      RUN_ID: '48710417075'
+      D: docs/diagnostics/sic-clarity-lot-5
     steps:
-      - name: Inspect prior decision premises before extending the selection
+      - uses: actions/checkout@v4
+      - name: Check all 15 archived groups on the exact production tree
         run: |
-          for game in SS06 SS08 SS09; do
-            gh run download 48700193413 --name "reader-$game-1" -D "$game"
-            test "$(cat "$game/source.sha")" = 817d3b1ba8c21b86c501dad71ad486b0b0e6d5db
+          set -euo pipefail
+          mkdir old receipts proof
+          git fetch --depth=1 --no-tags origin "$SOURCE"
+          git diff --quiet "$SOURCE" HEAD -- src package.json package-lock.json
+          for wait in $(seq 1 70); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" --jq '.total_count')
+            [[ "$count" -eq 15 ]] && break
+            sleep 20
           done
+          for run in "$RUN_ID" 48704951002; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > "$run.json"
+            while read -r id name; do
+              if [[ "$run" == "$RUN_ID" ]]; then
+                dir=receipts
+                case "$name" in
+                  reader-*-1) ;;
+                  *) continue ;;
+                esac
+              else
+                dir=old
+                [[ "$name" == verified-*-1 ]] || continue
+              fi
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$dir/$name.zip"
+            done < <(jq -r '.artifacts[]|[.id,.name]|@tsv' "$run.json")
+          done
+          test "$(ls receipts/*.zip | wc -l)" -eq 15
+          test "$(ls old/*.zip | wc -l)" -eq 10
+          python "$D/audit-c6-native.py" receipts old --out proof/native.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" > proof/jobs.json
           python - <<'PY'
-          import json,collections
-          for g in ['SS06','SS08','SS09']:
-              counts=collections.Counter()
-              for line in open(g+'/run.jsonl.audit.jsonl'):
-                  a=json.loads(line)
-                  if a['kind']!='action':continue
-                  q=a['summary'].get('choice') or {}
-                  c=q.get('criterion','').split('.')[-1]
-                  if c not in ['test_reachable_object_response','prepare_transfer_alignment','preserve_conditional_access','follow_required_route']:continue
-                  f=q['facts']
-                  n=a['sequence']
-                  if 'relayStep' in f:continue
-                  group=f['kind']
-                  counts[group]+=1
-                  fact={k:f[k] for k in ('kind','command','actor','index','planned','from','to','target','contact','alignment','next','relay','revision') if k in f}
-                  if counts[group]<=2 or c in ['test_reachable_object_response','prepare_transfer_alignment']:print('READING',g,n,c,json.dumps(fact,separators=(',',':')))
-              print('GROUPS',g,dict(counts))
+          import json
+          jobs=json.load(open('proof/jobs.json'))['jobs']
+          assert len(jobs)==16
+          for job in jobs:
+              for step in job['steps']:
+                  if step['conclusion'] not in ['success','skipped']:
+                      assert step['name']=='Record the separate candidates for editorial review',(job['name'],step)
+          print('All native, Chromium, typecheck, unit and continuity steps succeeded.')
           PY
+          mkdir ss ls
+          for g in SS06 SS08 SS09; do
+            unzip -q "receipts/reader-$g-1.zip" -d "ss/$g"
+            unzip -q "old/verified-$(case "$g" in SS06) echo links;; SS08) echo gates;; SS09) echo relay;; esac)-1.zip" "$g/fields.json" -d old
+            python "$D/compare-c6.py" "ss/$g" "old/$g" > "proof/$g.jsonl"
+          done
+          python "$D/verify-c6-a.py" receipts/reader-SS0{6,8,9}-1.zip --out proof/revision.json
+          python "$D/verify-c5-b.py" receipts/reader-SS0{6,8,9}-1.zip --campaign6 --extend --out proof/transfers.json
+          python "$D/verify-c6-b.py" receipts/reader-SS0{6,8,9}-1.zip --out proof/approach.json
+          for name in LS20 GLOB CASC RSWP; do
+            unzip -q receipts/reader-"$name",*-*.zip 'source.sha' 'fields.json' 'run.jsonl.audit.jsonl' -d "ls/$name"
+          done
+          unzip -q old/verified-route-1.zip '*/LS20-browser.json' -d old
+          python "$D/verify-c6-c.py" ls/LS20 old/LS20,LS19,TR87 > proof/ls20.json
+          python "$D/verify-c6-d.py" ls > proof/others.json
+          sha256sum receipts/*.zip > proof/sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-lot5-c6-receipts-${{ github.run_attempt }}
+          path: proof/
+          retention-days: 60
