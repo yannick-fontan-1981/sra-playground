@@ -123,7 +123,7 @@
     },
     "action": 3,
     "plus": "La sélection est localisée au départ et à l’arrivée, en conservant l’immobilité.",
-    "limite": "Les mouvements des deux participants restent difficiles à suivre dans les retours."
+    "limite": "Le Check de A1 reste absent, avec 31 moments décisifs complets sur 32. Les mouvements des deux participants restent difficiles à suivre dans les retours."
   },
   "LF52": {
     "axes": [
@@ -144,7 +144,7 @@
     },
     "action": 155,
     "plus": "Le Check localise le départ et l’arrivée attendue du contour.",
-    "limite": "A155–156 conserve une contradiction inexpliquée. Les décomptes de supports chargés identifient mal les objets."
+    "limite": "A155–156 conserve une contradiction inexpliquée. Les décomptes de supports chargés identifient mal les objets. À A23, les deux vignettes identiques ne montrent pas le changement de sélection."
   },
   "LIFE": {
     "axes": [
@@ -249,7 +249,7 @@
     },
     "action": 28,
     "plus": "Les acquis précédents sont préservés.",
-    "limite": "58 Why et Check restent absents à partir de A28 dans les candidats composés."
+    "limite": "58 Why et 58 Check restent absents à partir de A28, soit 116 champs sur 58 gestes dans les candidats composés."
   },
   "SIGN": {
     "axes": [
@@ -354,7 +354,7 @@
     },
     "action": 33,
     "plus": "Le contrôle suit maintenant la pile voisine vers la tuile.",
-    "limite": "Ce contrôle reste orange. Le résultat ne suffit pas à décrire toute la trajectoire."
+    "limite": "A33 reste orange. 15 Check sont absents, dont huit moments décisifs incomplets sur 30. Le résultat ne suffit pas à décrire toute la trajectoire."
   },
   "SU15": {
     "axes": [

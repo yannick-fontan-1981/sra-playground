@@ -222,6 +222,18 @@
   "strict": {
     "targetedRun": 48717283885,
     "panelRun": 48717283891,
-    "status": "running"
+    "status": "native-and-continuity-verified-browser-running",
+    "targetedConclusion": "failure",
+    "targetedFailure": "The former image assertion rejected seven conservative completion statements before Chromium. The native games, exact fields, historical catalogue and all continuity jobs succeeded.",
+    "panelConclusion": "success",
+    "nativeArtifact": 16489425501,
+    "nativeArtifactSha256": "4990f9c068d2bdc3cb10aaf877faf6182341d9424f483b2fbb82be07b61c9607",
+    "browserRecheck": {
+      "run": 48719564472,
+      "validator": "b9a276aac2aa6e1a1d994b8f630beb51b88bb9ad",
+      "source": "78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95",
+      "productionTreesEqual": true,
+      "status": "running"
+    }
   }
 }
