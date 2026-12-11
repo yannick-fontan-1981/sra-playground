@@ -1,6 +1,6 @@
-import { carrierExpectation } from './choice-carrier-expectation.ts';
+import { carrierExpectation, projectedCarrierPair } from './choice-carrier-expectation.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 
 const all = (clauses: readonly Clause[]): Clause => clauses.slice(1).reduce((a, b) => relate('and', a, b), clauses[0]!);
@@ -376,6 +376,25 @@ export function carrierChoiceRationale(facts: CarrierChoiceFacts, evidence: read
         : revision.learnedVacancy ? action('confirm', { subject: noun('return', { modifier: 'earlier' }), object: noun('motion', { of: noun('support', { modifier: 'following' }) }), tense: 'past' })
           : action('change', { subject: noun('return', { modifier: 'earlier' }), object: noun('group', { of: noun('support', { modifier: 'visible', plural: true }) }), tense: 'past' });
     clause = relate('and', observed, clause);
+  }
+  const motion = projectedCarrierPair(facts), jump = facts.pendingJump;
+  if (motion && jump && jump.railMoves > 0 && facts.purpose === 'solve' && evidence.length) {
+    const prepare = action('prepare', { object: noun('jump'), origin: cell(jump.source),
+      destination: { preposition: 'to', term: cell(jump.landing) } });
+    if (!motion.follows && facts.retained && !facts.revision && !facts.comparison) {
+      clause = sentences(action('move', { subject: command(facts.command), object: noun('outline', { modifier: 'loaded' }),
+        origin: motion.from.center, destination: { preposition: 'to', term: motion.to.center }, tense: 'can' }),
+      action('require', { subject: noun('plan', { modifier: 'retained' }), object: count('move', jump.railMoves), purpose: prepare }));
+    } else if (motion.follows && facts.revision?.learnedVacancy && jump.railMoves === 1
+      && facts.comparison?.ordering === 'command_cost') {
+      clause = sentences(relate('so', action('enter', { subject: noun('outline', { modifier: 'following' }),
+        object: noun('position', { modifier: 'vacated' }), tense: 'past' }),
+      action('revise', { subject: such('SIC'), object: noun('plan'), tense: 'past' }), 'comma'),
+      action('move', { subject: command(facts.command), object: noun('outline', { modifier: 'both' }),
+        state: 'together', tense: 'can', purpose: prepare }),
+      action('be', { subject: noun('cost', { modifier: 'lowest', of: noun('route', { modifier: 'compared', plural: true }) }),
+        object: count('command', facts.comparison.commandCost) }));
+    }
   }
   return choiceRationale(criterion, clause, { ...facts }, evidence, { expected: carrierExpectation(facts, evidence), goal: check(action('reduce', { object: noun('group', { of: noun('piece', { plural: true }) }), tense: 'can' })) });
 }
