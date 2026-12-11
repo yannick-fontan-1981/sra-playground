@@ -86,8 +86,22 @@ export function explainWorkshopChoice(layout: WorkshopLayout, stock: WorkshopSta
       why.push(action('move', { subject, object, tense, origin: room(colors, r), destination: { preposition: 'to', term: room(colors, job.target) } }));
     }
   }
+  // All transfers in one turn compete for the same visible places. Use the
+  // scheduler's joint projection, including simultaneous departures.
+  const moves = turn.jobs.flatMap(job => job?.kind === 'move' ? [job.target] : []);
+  const capacities: { room: number; slots: number; occupied: number }[] = [];
+  if (!edit && turn.search && moves.length > 1) for (const target of new Set(moves)) {
+    const slots = layout.rooms[target]?.places?.length;
+    const amounts = turn.expected.stock[target];
+    if (!slots || !amounts?.length || !amounts.every(n => Number.isSafeInteger(n) && n>=0)) continue;
+    const occupied = amounts.reduce((a,b) => a+b,0);
+    if (occupied > slots) continue;
+    capacities.push({room:target,slots,occupied});
+    why.push(action('use',{subject:room(colors,target),object:count('slot',occupied,slots),tense:'would',
+      destination:{preposition:'after',term:noun('turn')}}));
+  }
   return choiceRationale(edit ? 'workshop.prepare_setting' : 'workshop.execute_turn', sentences(...why),
-    { colors, edit, search: turn.search, requirements: { stock, jobs: turn.jobs, projectedStock: turn.expected } },
+    { colors, edit, search: turn.search, ...(capacities.length ? { capacities } : {}), requirements: { stock, jobs: turn.jobs, projectedStock: turn.expected } },
     evidence, { expected: sentences(...expected) });
 }
 

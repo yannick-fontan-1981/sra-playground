@@ -49,3 +49,20 @@ test('direction comparison cites the untested direction and retains the board ch
   assert.match(renderSentence(why.clause), /Left has 2 recorded tests.*Right has no recorded test.*moves a visible shape/);
   assert.match(renderSentence(why.expected!), /appearance.*animation.*settled board.*available commands change/);
 });
+
+test('a single settled frame cannot prove entry even when two opposing axes identify the site', () => {
+  const choice = { criterion:'cavity-access.measured-stop-or-contrasting-control.v1', capturedAt,
+    facts:{ command:'ACTION1', strategy:'compare_access_to_slot', slots:3, openings:[[0,0,0,0],[2,0,2,0],[2,0,2,0]] } } as unknown as CapturedChoiceRationale;
+  const read = (sameBoard:boolean, repeated:boolean, after:number[][], frames?:number[][][]) =>
+    comparisonFinding({ command:1, sequence:3, fromLevel:1, toLevel:1, nativeCheck:{ family:'sic_cavity_access',
+      experimentVerdict:'undecided', observationRef:afterRef, observationFacts:{ schema:'sic.opening-comparison.v1',
+        beforeRef, afterRef, command:'ACTION1', repeated, sameBoard } } } as unknown as DirectionalReturn,
+      choice,false,{ before:[[1,2,3]],after,frames });
+  const changed = [[1,2,4]], unchanged = [[1,2,3]];
+  assert.match(renderSentence(read(false,false,changed,[changed])!), /1 candidate opening changed.*1 candidate opening stayed unchanged.*single frame did not confirm/);
+  assert.match(renderSentence(read(true,true,unchanged,[unchanged])!), /2 candidate openings stayed unchanged.*earlier arrangement.*single frame did not confirm/);
+  assert.equal(read(true,true,changed,[changed]), undefined);
+  assert.equal(read(false,false,changed), undefined);
+  assert.equal(read(false,false,changed,[unchanged]), undefined);
+  assert.equal(read(false,false,changed,[unchanged,changed]), undefined);
+});

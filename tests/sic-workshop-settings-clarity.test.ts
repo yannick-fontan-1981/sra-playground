@@ -50,3 +50,14 @@ test('a composite inventory is distinct from its receiver, in both forecast and 
   const result = observedServiceOrView(choice, { ...ret, measured:turn.expected }, ref(9), false, 5)!;
   assert.match(renderSentence(result, palette), /2 orange pieces\. Its receiver showed its initial pattern.*1 brown piece\. Its receiver showed a changed pattern/);
 });
+
+test('simultaneous transfers count destination slots once and only with visible capacity', () => {
+  const rooms = layout.rooms.map(r=>({...r,places:[point,[2,2],[3,3],[4,4]]}));
+  const plan={jobs:[{kind:'move',input:0,target:1},{kind:'move',input:1,target:1}],
+    search:{turns:2,favoredRemainingWork:false},
+    expected:{workers:[1,1],hot:[false,false],stock:[[0,0,0],[1,2,0]]}} as WorkshopTurn;
+  const state={workers:[0,0],hot:[false,false],stock:[[1,1,0],[0,1,0]]};
+  const reason=(l:WorkshopLayout) => renderSentence(explainWorkshopChoice(l,state,plan,null,[ref(8)]).clause,palette);
+  assert.equal(reason({...layout,rooms} as WorkshopLayout).match(/would use 3 of 4 slots after the turn/g)?.length,1);
+  assert.doesNotMatch(reason(layout),/slots/);
+});

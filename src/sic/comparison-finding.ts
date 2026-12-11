@@ -2,7 +2,7 @@ import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import { observeFinalInputReaction } from './completion-evidence.ts';
-import { action, color, count, input, noun, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, color, count, input, noun, reference, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 
 /** Only the current return can distinguish two trials or establish a visible change. */
 export function comparisonFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale, won: boolean,
@@ -38,8 +38,8 @@ export function comparisonFinding(receipt: DirectionalReturn, choice: CapturedCh
       action('complete', { subject: such('SIC'), object: reference('level', receipt.fromLevel), tense: 'past' }),
       action('remain', { subject: noun('winningCondition'), state: 'unknown' }));
   }
-  if (!bound || data.schema !== 'sic.opening-comparison.v1' || data.command !== command || data.repeated !== true
-    || data.sameBoard !== false || check.experimentVerdict !== 'undecided' || receipt.fromLevel !== receipt.toLevel) return;
+  if (!bound || data.schema !== 'sic.opening-comparison.v1' || data.command !== command || typeof data.repeated !== 'boolean'
+    || typeof data.sameBoard !== 'boolean' || check.experimentVerdict !== 'undecided' || receipt.fromLevel !== receipt.toLevel) return;
   const openings = facts.openings;
   if (!Array.isArray(openings) || !openings.length || openings.length !== facts.slots
     || before.length !== after.length || before.some((row, y) => row.length !== after[y]?.length)) return;
@@ -55,13 +55,27 @@ export function comparisonFinding(receipt: DirectionalReturn, choice: CapturedCh
     sites.add(id);
     if (before.slice(t, b + 1).some((row, y) => row.slice(l, r + 1).some((v, x) => v !== after[t+y]![l+x]))) changed.push(box);
   }
-  if (!changed.length || changed.length === sites.size) return;
-  const [l,t,r,b] = changed[0]!;
-  return sentences(action('change', { subject: count('opening', changed.length, undefined, 'candidate'),
-      object: noun('appearance', { article:changed.length === 1 ? 'its' : 'their' }), tense: 'past' }),
-    action('include', { subject: noun('change', { plural:true }), tense:'past',
-      object: noun('opening', { location: site((l+r)/2+1,(t+b)/2+1,'pixel') }) }),
-    action('stay', { subject: count('opening', sites.size - changed.length, undefined, 'candidate'), state:'unchanged', tense:'past' }),
-    action('match', { subject: noun('board', { modifier:'settled' }), object: noun('arrangement', { modifier:'earlier', article:'a' }), tense:'past' }),
-    action('remain', { subject: noun('entry', { of: noun('piece', { article:'a' }) }), state:'unconfirmed' }));
+  const same = (grid: NativeRows) => grid.length === after.length && grid.every((row,y) =>
+    row.length === after[y]!.length && row.every((ink,x) => after[y]![x] === ink));
+  if (same(before) !== data.sameBoard || changed.length === sites.size) return;
+  // A single public frame equal to the settled board cannot establish the
+  // path of a piece. Never substitute the settled image for missing frames.
+  const single = frames?.length === 1 && same(frames[0]!);
+  if ((!data.repeated || data.sameBoard) && !single) return;
+  if (!changed.length && !(data.sameBoard && data.repeated)) return;
+  const findings: Clause[] = [];
+  if (changed.length) {
+    findings.push(action('change', { subject: count('opening', changed.length, undefined, 'candidate'),
+      object: noun('appearance', { article:changed.length === 1 ? 'its' : 'their' }), tense: 'past' }));
+    findings.push(action('include', { subject: noun('change', { plural:true }), tense:'past',
+      object: termList(...changed.slice(0,2).map(([l,t,r,b]) =>
+        noun('opening', { location: site(Math.floor((l+r)/2)+1,Math.floor((t+b)/2)+1,'pixel') }))) }));
+  }
+  findings.push(action('stay', { subject: count('opening', sites.size - changed.length, undefined, 'candidate'), state:'unchanged', tense:'past' }));
+  if (data.repeated) findings.push(action('match', { subject: noun('board', { modifier:'settled' }),
+    object: noun('arrangement', { modifier:'earlier', article:'a' }), tense:'past' }));
+  const entry = noun('entry', { of: noun('piece', { article:'a' }) });
+  findings.push(single ? action('confirm', { subject: noun('frame', { modifier:'single' }), object: entry, tense:'past', negative:true })
+    : action('remain', { subject: entry, state:'unconfirmed' }));
+  return sentences(...findings);
 }
