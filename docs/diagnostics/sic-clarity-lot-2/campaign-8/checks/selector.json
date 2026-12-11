@@ -1,0 +1,159 @@
+{
+  "measurements": [
+    {
+      "sequence": 5,
+      "level": 1,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "criterion": "marker_placement.test_selector",
+      "known": false,
+      "command": "ACTION5",
+      "highlightInk": 0,
+      "old": [
+        37,
+        46
+      ],
+      "new": [
+        22,
+        28
+      ],
+      "extra": [],
+      "changed": 2,
+      "beforeHash": "335af69e78600545",
+      "afterHash": "ca60ee4bc1525a32"
+    },
+    {
+      "sequence": 8,
+      "level": 1,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "criterion": "marker_placement.reuse_selector",
+      "known": true,
+      "command": "ACTION5",
+      "highlightInk": 0,
+      "old": [
+        19,
+        25
+      ],
+      "new": [
+        37,
+        46
+      ],
+      "extra": [
+        [
+          60,
+          64,
+          15,
+          1
+        ]
+      ],
+      "changed": 3,
+      "beforeHash": "6b1333b805591872",
+      "afterHash": "b43545371d5bc48f"
+    },
+    {
+      "sequence": 20,
+      "level": 1,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "criterion": "marker_placement.reuse_selector",
+      "known": true,
+      "command": "ACTION5",
+      "highlightInk": 0,
+      "old": [
+        49,
+        25
+      ],
+      "new": [
+        19,
+        25
+      ],
+      "extra": [
+        [
+          52,
+          64,
+          15,
+          1
+        ]
+      ],
+      "changed": 3,
+      "beforeHash": "6fe9ce068330d8ad",
+      "afterHash": "bcaafa79ba06df93"
+    },
+    {
+      "sequence": 31,
+      "level": 2,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "criterion": "marker_placement.test_selector",
+      "known": false,
+      "command": "ACTION5",
+      "highlightInk": 0,
+      "old": [
+        28,
+        19
+      ],
+      "new": [
+        40,
+        31
+      ],
+      "extra": [],
+      "changed": 2,
+      "beforeHash": "86fe383afe6194de",
+      "afterHash": "7e477705eceaca15"
+    },
+    {
+      "sequence": 34,
+      "level": 2,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "criterion": "marker_placement.reuse_selector",
+      "known": true,
+      "command": "ACTION5",
+      "highlightInk": 0,
+      "old": [
+        43,
+        28
+      ],
+      "new": [
+        49,
+        43
+      ],
+      "extra": [
+        [
+          60,
+          64,
+          15,
+          1
+        ]
+      ],
+      "changed": 3,
+      "beforeHash": "37081b6db72edc95",
+      "afterHash": "f5488cf7ce8679af"
+    },
+    {
+      "sequence": 37,
+      "level": 2,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "criterion": "marker_placement.reuse_selector",
+      "known": true,
+      "command": "ACTION5",
+      "highlightInk": 0,
+      "old": [
+        46,
+        40
+      ],
+      "new": [
+        28,
+        19
+      ],
+      "extra": [
+        [
+          58,
+          64,
+          15,
+          1
+        ]
+      ],
+      "changed": 3,
+      "beforeHash": "38c88ea75294e36f",
+      "afterHash": "bcab2d3aea3201e2"
+    }
+  ],
+  "newAdmissions": 0
+}
