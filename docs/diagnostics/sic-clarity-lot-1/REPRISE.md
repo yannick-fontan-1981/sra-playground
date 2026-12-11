@@ -132,3 +132,7 @@ DC22 a gagné dans la même session, en 630 actions. Le navigateur a d’abord c
 SS03 (491 actions, 1 285/188), TU93 (205, 251/364) et SB26 (124, 223/149) ont gagné avec les trois compteurs attendus. Les 54 lignes lues sur 18 jeux donnent 6 224 composés et 4 084 orange, zéro absent. Les six champs de DC22 ont toujours la couleur calculée rgb(227, 225, 223) après la victoire et les deux volets de comparaison ont bien des vues Before et After.
 
 Prochaine vérification sur le domaine privé, terminer EVAS, FITE et G50T, puis comparer les 63 lignes de couverture et relire la version courante. Aucune autre publication nécessaire pour #321.
+
+## Dernier parcours à contrôler
+
+EVAS a gagné en 86 actions, 40 composés et 218 orange. FITE a gagné en 64 actions, 71 composés et 121 orange. Les 60 lignes observées donnent 6 335 composés et 4 423 orange. G50T a redémarré au L1 en SIC. Vérifier la victoire au L7, les 301 actions et les trois lignes avant de clore. Dernières références relues, #321 fusionnée à a1be1762, main 7a2ff595 et v385 privée.
