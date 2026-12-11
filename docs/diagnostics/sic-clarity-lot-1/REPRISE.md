@@ -126,3 +126,9 @@ Avec CD82, KEYD, SP80, GIGO et ETAG, 12 jeux terminés et 36 lignes Why, Check e
 ## Quinze jeux rapprochés sur le domaine privé
 
 DC22 a gagné dans la même session, en 630 actions. Le navigateur a d’abord conservé les compteurs de 372 actions pendant « Resolution summary updates pending ». Attendre la disparition de cet état et lire la couverture de 630 actions. Why 559/71, Check 562/68 et Observed 388/242, soit 1 509 composés et 381 orange, aucun absent. REGN a gagné en 132 actions (35/361), SWCH en 198 (214/380). Sur les 45 lignes de ces quinze jeux, 4 465 composés et 3 383 orange, aucun écart. Prochain contrôle groupé sur les six restants, SS03, TU93, SB26, EVAS, FITE et G50T.
+
+## Contrôle des dix-huit premières victoires en ligne
+
+SS03 (491 actions, 1 285/188), TU93 (205, 251/364) et SB26 (124, 223/149) ont gagné avec les trois compteurs attendus. Les 54 lignes lues sur 18 jeux donnent 6 224 composés et 4 084 orange, zéro absent. Les six champs de DC22 ont toujours la couleur calculée rgb(227, 225, 223) après la victoire et les deux volets de comparaison ont bien des vues Before et After.
+
+Prochaine vérification sur le domaine privé, terminer EVAS, FITE et G50T, puis comparer les 63 lignes de couverture et relire la version courante. Aucune autre publication nécessaire pour #321.
