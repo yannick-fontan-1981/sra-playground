@@ -44,9 +44,10 @@ test('two recordings can coincide without proving that a crossing occurred',()=>
 });
 test('a different receipt, operation or duplicate decision invalidates a reviewed change',()=>{
   const h='a'.repeat(64), source={sourceSha:'s',code:'test',actions:[{sequence:1,fields:{reason:{id:'r',verdict:'rejected'}}}]};
-  const patch={schema:'sic.field-comparison.v3',sourceSha:'s',code:'test',viewerSha256:h,notes:['comparison'],fields:[[1,'reason','r','New.',0]]};
+  const patch={schema:'sic.field-comparison.v3',sourceSha:'s',code:'test',viewerSha256:h,proofSha256:'b'.repeat(64),notes:['comparison'],fields:[[1,'reason','r','New.',0]]};
   assert.equal(applyReading(source,patch,h).actions[0].fields.reason.verdict,'approved');
   assert.equal(source.actions[0].fields.reason.verdict,'rejected');
+  assert.throws(()=>applyReading(source,{...patch,proofSha256:undefined},h),/exact session/);
   assert.throws(()=>applyReading(source,patch,h+'0'));
   assert.throws(()=>applyReading(source,{...patch,fields:[[1,'reason','reset','New.',0]]},h));
   patch.fields.push(patch.fields[0]);assert.throws(()=>applyReading(source,patch,h));
