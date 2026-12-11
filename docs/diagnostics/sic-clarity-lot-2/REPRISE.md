@@ -1,5 +1,7 @@
 # SIC · Lot 2 · Campagne 13 ouverte
 
+Le contrôle de conservation sur 70ec5d7 a détecté que le vérificateur historique s’arrêtait à C12. La chaîne des empreintes inclut désormais le lecteur anglais de C13. Les 28 tests de conservation réussissent et les décisions sont identiques octet par octet à C12. Nouvelle qualification sur une même source. Après succès, intégrer le lot 2 complet sur main et livrer le site existant selon la nouvelle demande de Yannick.
+
 Projection commune · 130 gestes relus, 110 champs proposés dont 48 Why, 17 Check et 45 Observed. Registre attendu b8b658e4. [Lectures](campaign-13/readings.json) et [axes](campaign-13/axes.json). Contrôler les deux workflows du dernier commit de production avant clôture.
 
 Série 6 · [COMB A1](campaign-13/outline.md). Le contour initial change de couleur. L’identité du contour voisin reste indéterminée. Qualifier les 55 gestes ensemble.
