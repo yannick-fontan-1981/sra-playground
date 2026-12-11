@@ -29,3 +29,17 @@ Le navigateur parcourt chaque page du résumé natif. Il vérifie le libellé «
 Parmi les 629 pertes suivies depuis la passe 4, 0 ont retrouvé une correspondance et 629 restent orange. Les 323 textes alors inchangés ne bénéficient d’aucune dispense. Sur cette campagne, 234 pertes ont un texte modifié et 306 un texte identique. Le calcul de la signature inclut le choix entier, la clause, le texte et son héritage. Un Check peut donc changer de statut lorsque le Why de la même décision est corrigé.
 
 Le [détail par geste](summary.json) sépare les pertes historiques des nouvelles pertes. Les listes sont dans l’ordre Why, Check, Observed. La commande `python3 qualification.py --historical` rétablit les couples anglais correspondants.
+
+## Préparation de l’intégration
+
+Les [9 551 certificats](certificates/) proviennent de la [qualification en lecture seule](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48678889610). Le fichier de sortie d’origine est l’[artefact 16470342416](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48678889610/artifacts/16470342416). L’archive téléchargée et le paquet intérieur concordent avec les deux empreintes des [reçus](artifacts.json). Les parties permanentes dans le dépôt évitent de dépendre de sa durée de conservation.
+
+| Position du champ dans le registre | Propositions | Rendu |
+|---|---:|---|
+| Signature exacte toujours valide | 2 505 | Blanc |
+| Signature différente | 2 215 | Orange |
+| Aucune signature à cet emplacement | 4 831 | Orange |
+
+Les sept autres emplacements munis d’une signature ne font pas partie des propositions actuelles. Les 4 727 signatures installées restent intactes. Aux 7 046 propositions qui attendent l’intégration s’ajoutent les 2 095 réserves éditoriales, soit 9 141 champs orange visibles.
+
+Depuis ce dossier, exécuter `python3 qualification.py --certificates` pour rétablir le dossier complet et ajouter `--historical` pour les 629 positions. Chaque ligne inclut le texte hérité, le texte candidat, le jeu, le geste, le champ, les empreintes de la ligne et de la clause, les références et la signature proposée. Why et Check sont calculés avant l’ajout du retour. Seul Observed reçoit l’empreinte de l’observation postérieure. Recalculer sur la source d’intégration et examiner tout écart avant admission. Aucun de ces fichiers de diagnostic ne participe au rendu.

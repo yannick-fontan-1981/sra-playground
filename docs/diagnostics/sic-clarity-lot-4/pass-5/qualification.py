@@ -6,8 +6,9 @@ unchanged text with a different decision context. All numbers are global,
 1-based except evidence 0 (initial board). Join to the immutable journal by
 the SHA-256 of the full JSONL line, including its trailing newline.
 """
-import gzip, json, hashlib
-from verify import here,old,read,rebuild,previous
+import gzip, json, hashlib, re
+from collections import Counter
+from verify import here,old,read,rebuild,previous,v
 from argparse import ArgumentParser
 
 def digest(text):
@@ -39,8 +40,40 @@ def export(historical=False):
                     changedSincePass4=composed!=before[n-1][3][k][1],
                     legacy=legacy,composed=composed)
 
+def certificates():
+    for g in read(here/'decisions.json'):
+        for r in json.loads(gzip.decompress((here/'certificates'/(g+'.json.gz')).read_bytes())):
+            yield (g,r['sequence'],r['field']),r
+
+def validated():
+    # Join on exact location only after matching the frozen line, sentence
+    # and public observations in prepare.mjs. Do not apply any signature.
+    certs=dict(certificates())
+    signatures=set()
+    counts=Counter()
+    for r in export():
+        g,n,k=r['game'],r['sequence'],r['field']
+        c=certs.pop((g,n,k))
+        for h in ['signature','clauseShape','beforeHash']+(['afterHash'] if k=='result' else []):
+            assert re.fullmatch('[0-9a-f]{64}',c[h])
+        assert bool(c.get('after'))==(k=='result')
+        assert c['signature'] not in signatures
+        signatures.add(c['signature'])
+        records=v.registry.get(g,{}).get(k,[])
+        prior=records[n-1] if n<=len(records) else None
+        status='current' if prior==c['signature'] else 'different' if prior else 'missing'
+        assert r['prewritten']==(status!='current')
+        counts[status]+=1
+        counts['historical']+=bool(r['historicalLoss'])
+        yield {**r,**c,'registryStatus':status}
+    assert not certs and len(signatures)==read(here/'artifacts.json')['qualification']['linked']
+    assert counts==dict(current=2505,different=2215,missing=4831,historical=629)
+
 if __name__=='__main__':
     ap=ArgumentParser(description=__doc__)
     ap.add_argument('--historical',action='store_true')
-    for record in export(ap.parse_args().historical):
+    ap.add_argument('--certificates',action='store_true')
+    args=ap.parse_args()
+    for record in (validated() if args.certificates else export(args.historical)):
+        if args.historical and not record['historicalLoss']:continue
         print(json.dumps(record,ensure_ascii=False,separators=(',',':')))
