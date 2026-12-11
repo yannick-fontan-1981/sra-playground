@@ -4,7 +4,7 @@ Les couleurs sont celles des pages réelles avant qualification commune. Le cont
 
 | Jeu | Signatures | Blanc P6 | Blanc P7 | Orange P7 | Perdu, texte différent | Perdu, texte identique | Rétabli | Proposé encore orange |
 |---|---|---|---|---|---|---|---|---|
-| AS66 | 0 | 0 | 0 | 483 | 0 | 0 | 0 | 210 |
+| AS66 | 0 | 0 | 0 | 483 | 0 | 0 | 0 | 209 |
 | SS02 | 0 | 0 | 0 | 1638 | 0 | 0 | 0 | 1186 |
 | LS19 | 0 | 0 | 0 | 996 | 0 | 0 | 0 | 716 |
 | WA30 | 1115 | 415 | 415 | 1424 | 0 | 0 | 0 | 1172 |

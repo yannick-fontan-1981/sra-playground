@@ -4,7 +4,7 @@ Chaque ligne rapproche le texte hérité, le candidat de la passe 6 puis le cand
 
 | Jeu | Gestes revus |
 |---|---|
-| [AS66](examples/AS66.md) | 79 |
+| [AS66](examples/AS66.md) | 78 |
 | [SS02](examples/SS02.md) | 55 |
 | [LS19](examples/LS19.md) | 36 |
 | [WA30](examples/WA30.md) | 55 |

@@ -4,7 +4,7 @@ Les notes sont la moyenne arrondie au dixième de la clarté, de la fidélité, 
 
 | Jeu | Niveaux | Gestes | Modifiés | Proposés | Réservés | Cinq sous-notes | P6 → P7 |
 |---|---|---|---|---|---|---|---|
-| [AS66](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933122) | 9 | 161 | 33 / 53 / 84 | 31 / 102 / 77 | 130 / 59 / 84 | 3,6 / 4,1 / 3,5 / 4,5 / 5,0 | 4,0 → 4,1 |
+| [AS66](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933122) | 9 | 161 | 33 / 53 / 84 | 31 / 102 / 76 | 130 / 59 / 85 | 3,6 / 4,1 / 3,5 / 4,5 / 5,0 | 4,0 → 4,1 |
 | [SS02](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933166) | 8 | 546 | 2 / 0 / 261 | 335 / 541 / 310 | 211 / 5 / 236 | 4,2 / 4,3 / 4,4 / 4,6 / 5,0 | 4,4 → 4,5 |
 | [LS19](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933254) | 8 | 332 | 101 / 0 / 9 | 105 / 316 / 295 | 227 / 16 / 37 | 4,1 / 4,3 / 4,1 / 4,3 / 5,0 | 4,3 → 4,4 |
 | [WA30](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933061) | 9 | 613 | 98 / 13 / 174 | 523 / 595 / 469 | 90 / 18 / 144 | 4,1 / 4,4 / 4,4 / 4,6 / 5,0 | 4,4 → 4,5 |
@@ -28,9 +28,9 @@ Les notes sont la moyenne arrondie au dixième de la clarté, de la fidélité, 
 
 ## AS66
 
-A1 localise 48 pixels sans identifier le contrôle. A4 montre le recouvrement à l’image 5. A8 distingue les décalages opposés. A19 et A83 restent trop longs et dispersent les déplacements communs. A46 retrouve le plateau précédant A43, différent du départ du test. A137 retrouve le départ malgré un changement temporaire en colonne 50. Les 24 Check retenus localisent une ouverture et laissent trois issues. A65–75, préserver l’incertitude sur le contrôle direct même lorsque l’entrée reste indécise. Les Why répètent encore le rôle inconnu et l’égalité.
+A1 localise 48 pixels sans identifier le contrôle. A4 montre le recouvrement à l’image 5. A8 distingue les décalages opposés. A19 et A83 restent trop longs et dispersent les déplacements communs. A46 retrouve le plateau précédant A43, différent du départ du test. A137 retrouve le départ malgré un changement temporaire en colonne 50. Les 24 Check retenus localisent une ouverture et laissent trois issues. A65–75, préserver l’incertitude sur le contrôle direct même lorsque l’entrée reste indécise. Les Why répètent encore le rôle inconnu et l’égalité. A21, les pixels modifiés et la réfutation après Down sont deux constats distincts. Aucun ne couvre à lui seul le texte proposé. Conserver le retour hérité.
 
-Prochaine vérification · A19 et A83, regrouper les décalages communs. A35–60 et A65–75, distinguer la commande à départager, le contrôle direct et l’entrée dans l’ouverture. A91–110 et A126–127, garder la contradiction locale.
+Prochaine vérification · A21, lier le verdict à la prévision précise sans perdre la mesure de la zone. A19 et A83, regrouper les décalages communs. A35–60 et A65–75, distinguer la commande à départager, le contrôle direct et l’entrée dans l’ouverture. A91–110 et A126–127, garder la contradiction locale.
 
 ## SS02
 

@@ -4,7 +4,7 @@
 
 [Parcours](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495) et [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722507) lancés sur le [gel commun](pass-7/source.json). Les 343 tests locaux passent. Le contrôle P6 reconstruit les 11 646 champs.
 
-Les dix groupes ont un reçu complet. Les groupes ci-dessous retrouvent les traces, budgets et effets de référence. La comparaison de 3 605 gestes de la demande 48 confirme les préfixes. Le témoin LS20 conserve ses 393 gestes. Les 21 jeux retrouvent 136 niveaux et 3 882 gestes. Chromium vérifie 447 décisions et 8 renvois. La sélection par champ conserve les 9 634 positions P6 et en ajoute 129. Il reste 1 883 réserves et 9 789 champs orange visibles. Prochaine action, contrôler les 9 763 certificats contre leurs lignes natives, les 1 347 pertes historiques, les 470 nouvelles pertes et le verdict des 30 tâches de continuité avant la synchronisation depuis main.
+Les dix groupes ont un reçu complet. Les groupes ci-dessous retrouvent les traces, budgets et effets de référence. La comparaison de 3 605 gestes de la demande 48 confirme les préfixes. Le témoin LS20 conserve ses 393 gestes. Les 21 jeux retrouvent 136 niveaux et 3 882 gestes. Chromium vérifie 447 décisions et 8 renvois. La sélection par champ conserve les 9 634 positions P6 et en ajoute 128. Il reste 1 884 réserves et 9 789 champs orange visibles. Prochaine action, contrôler les 9 762 certificats contre leurs lignes natives, les 1 347 pertes historiques, les 470 nouvelles pertes et le verdict des 30 tâches de continuité avant la synchronisation depuis main.
 
 | Groupe | Jeux | Niveaux | Commandes | Décisions Chromium |
 |---|---|---|---|---|
@@ -18,6 +18,10 @@ Les dix groupes ont un reçu complet. Les groupes ci-dessous retrouvent les trac
 | [7](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933209) | CRAF, PIPE, MIND | 18 | 283 | 58 |
 | [8](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933205) | FOGW, HPDL, GARE | 18 | 283 | 56 |
 | [9](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933121) | LS20 | 7 | 393 | 0 |
+
+### Qualification 471a1db7d4b74a9f7c481edb04a47c7444f9aed5
+
+Le [premier rapprochement](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48706269156/job/149718153556) lie 9 762 propositions sur 9 763. Seul le nouvel Observed de AS66 A21 réunit deux clauses distinctes. Il revient en réserve. Prochaine action, relancer la qualification seule sur les dix archives de 388cb666 et vérifier la conservation des 9 634 positions de P6.
 
 ## Demande 48 · 69478c025f7807fc963c1c806ea59395c6b9a4bd
 
