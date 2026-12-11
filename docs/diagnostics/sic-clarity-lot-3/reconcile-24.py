@@ -36,3 +36,4 @@ check('compile-24.py',strict/'ss',*sorted(p for p in strict.glob('readings-?') i
 subprocess.run(['node',here/'project-24.mjs',strict,base],check=True)
 save(put('signatures'),read(strict/'projection-all/verified.json'))
 check('audit-24.py',strict)
+check('check-24-display.py',base,strict)
