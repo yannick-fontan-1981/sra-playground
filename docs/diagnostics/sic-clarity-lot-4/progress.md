@@ -37,3 +37,5 @@ Reprendre d’abord AS66 A1 et A4, A19 et A83, les ouvertures A35–60 et A65–
 - GRIL SERI et PORT · Situer la preuve intermédiaire et le coût du passage · 33 tests locaux · [transport-vues](pass-7/transport-vues.md) · parent 59026aae54
 
 - CRAF S5I5 et ZIPP · Distinguer copies direction et contraintes locales · 32 tests locaux · [contraintes](pass-7/contraintes.md) · parent b3555886a1
+
+- FOGW MIND HANO · Montrer la persistance et les étapes déjà réalisées · 23 tests locaux · [enchainement](pass-7/enchainement.md) · parent f792c8ae8b

@@ -4,7 +4,7 @@ import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
-import { action, count, noun, pair, reference, sentences, site, termList } from './reasoning-english.ts';
+import { action, count, noun, pair, reference, sentences, site, such, termList } from './reasoning-english.ts';
 
 const family = 'sic_cavity_access';
 const schema = 'sic.distinguish-slide-control.v1';
@@ -88,7 +88,7 @@ export function overlapFinding(receipt:DirectionalReturn, choice:CapturedChoiceR
   if(!changed) return;
   return sentences(action('show',{subject:reference('frame',Number(f.frameIndex)+1),content:action('overlap',{
     subject:noun('piece',{article:'a',modifier:'moving'}),object:noun('opening',{location:center(target)}),tense:'past'})}),
-    action('complete',{subject:noun('SIC'),object:reference('level',receipt.fromLevel),tense:'past'}));
+    action('complete',{subject:such('SIC'),object:reference('level',receipt.fromLevel),tense:'past'}));
 }
 
 export function controlFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale, boards: Boards) {

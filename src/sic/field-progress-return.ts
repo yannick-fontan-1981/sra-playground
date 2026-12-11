@@ -14,7 +14,7 @@ const corner = (v:unknown)=>Array.isArray(v)&&v.length===4&&point(v.slice(0,2))&
 /** Read exactly the field checked by this edit, the prefix checked on this leg,
  * or the badges carried by this reception. None needs the next choice. */
 export function progressFinding(r: DirectionalReturn,q: CapturedChoiceRationale,won:boolean,
-    boards:{frames?:readonly NativeRows[]}):Clause|undefined {
+    boards:{frames?:readonly NativeRows[];before?:NativeRows;after?:NativeRows}):Clause|undefined {
   const c=r.nativeCheck, f=c?.observationFacts, a=q.facts;
   if(!c||!f||f.beforeRef!==q.capturedAt.observationRef||f.afterRef!==c.observationRef)return;
   if(c.family==='sic_verify_trace_coverage' && f.schema==='sic.trace-extension.v1'
@@ -93,9 +93,24 @@ export function progressFinding(r: DirectionalReturn,q: CapturedChoiceRationale,
     return sentences(...observed);
   }
   if(!point(p)||!same(p,a.to)||c.matched!==true||!point(a.from)||a.projectedOrigin)return;
-  if(f.stage==='hold'&&same(a.target,p)&&same(a.from,p))observed.push(action('stay',{subject:piece,destination:{preposition:'on',term:noun('support',{location:pixel(p)})},extent:count('turn',1),tense:'past'}));
+  if(f.stage==='hold'&&same(a.target,p)&&same(a.from,p))observed.push(action('stay',{subject:piece,destination:{preposition:'on',term:noun('support',{location:pixel(p)})},tense:'past',extent:count('turn',1,undefined,'additional')}));
   else if(!same(a.from,p))observed.push(action('move',{subject:piece,origin:pixel(a.from),destination:{preposition:'to',term:pixel(p)},tense:'past'}));
   else return;
+  // Check every pending badge at arrival and during a hold. Silence in
+  // the receipt alone is insufficient evidence of an unchanged badge.
+  if (!f.badge && same(p,a.target) && Array.isArray(a.pendingRequests) && a.pendingRequests.length
+      && a.pendingRequests.length===a.remainingRequests && boards.before && boards.after) {
+    const {before,after}=boards;
+    const stable=a.pendingRequests.every(b=>{
+      if (!corner(b)) return false;
+      const [l,t,r,bottom]=b;
+      for(let y=t;y<=bottom;y++) for(let x=l;x<=r;x++) {
+        if (before[y]?.[x]===undefined || before[y]![x]!==after[y]?.[x]) return false;
+      }
+      return true;
+    });
+    if (stable) observed.push(action('remain',{subject:count('badge',a.pendingRequests.length,undefined,'pending'),state:'unchanged',tense:'past'}));
+  }
   if(f.badge){
     const anchor=corner(f.badge),list=f.confirmed?a.receiptRequests:a.pendingRequests;
     if(!anchor||typeof f.confirmed!=='boolean'||!Array.isArray(list)||!list.some(b=>same(b,f.badge))||(!f.confirmed&&!same(p,a.target)))return;

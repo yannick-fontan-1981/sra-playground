@@ -122,7 +122,13 @@ export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: read
   }
 
   // Keep the immediate hand-off next to the move that makes it possible.
-  clauses.push(...finalGoal);
+  if (facts.selection || !facts.supportPoints?.[facts.target]) clauses.push(...finalGoal);
+  else {
+    // The selection already identified the reference. Keep the destination
+    // and the cost at placement without describing that marker a second time.
+    clauses.push(action('have', { subject: noun('plan'), object: count('transfer',facts.route.length,undefined,'remaining'),
+      purpose:action('form',{object:noun('stack',{article:'a'}),destination:{preposition:'on',term:support(facts,facts.target)}}) }));
+  }
   const arrival = action('reach', { subject: selected, object: destination });
   const expected = facts.selection
     ? check(action('select', { subject: noun('click'), object: facts.memberInk === undefined ? selection
