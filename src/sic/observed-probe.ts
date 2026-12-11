@@ -59,7 +59,8 @@ export function observedProbe(choice: CapturedChoiceRationale, facts: Record<str
       return sentences(action('confirm', { subject: noun('return'), object: noun('correspondence', {
         article: 'a', modifier: 'unique' }), negative: true, tense: 'past' }),
         action('remain', { subject: noun('movement', { of: { kind: 'pair', left: pieces[0]!, right: pieces[1]! } }),
-          state: 'unknown' }));
+          state: 'unknown' }),
+        action('need', { subject: { kind: 'such', value: 'SIC' }, object: noun('test', { article: 'a', modifier: 'new' }), purpose: action('predict', { object: noun('meeting') }) }));
     }
     if (!reported || !same(match.boxes, reported.boxes) || !same(match.deltas, reported.deltas)) return;
     return sentences(...initial.boxes.map(([t,l], i) => {

@@ -3,7 +3,7 @@ import type { ChoiceRationale, CapturedChoiceRationale } from './choice-rational
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ActorChoiceFacts } from './choice-actor-rationales.ts';
 import type { ActorRouteForecast } from './choice-actor-expectation.ts';
-import { action, count, noun, pair, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, count, noun, pair, reference, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 type Grid = { pitch: number; phase: NativePoint; mask: readonly number[]; floor: number };
 type Boards = { before: NativeRows; after: NativeRows; frames?: readonly NativeRows[] };
@@ -143,6 +143,55 @@ function releaseMismatch(choice: CapturedChoiceRationale, boards: Boards, proof:
   ];
 }
 
+// Body locations can be right even when the native scene comparison fails.
+// Without a separate tile witness we cannot attribute a failure to a gate,
+// a partner or a missed landing. Keep only the two measured positions.
+function unmatchedScene(choice: CapturedChoiceRationale, proof: NonNullable<ReturnType<typeof measureRelayReturn>>) {
+  const fc = choice.facts.forecast as ActorRouteForecast | undefined;
+  if (choice.criterion !== 'actors.follow_required_route' || fc?.kind !== 'pose' || fc.guard !== 'relay_pose'
+    || fc.selection || !Array.isArray(fc.fields) || fc.fields.some(field => !field || field.before !== field.after)
+    || !Array.isArray(fc.groups) || !['load','reflector','support','subject'].every(kind =>
+      fc.groups.some(g => g?.kind === kind && Array.isArray(g.before) && Array.isArray(g.after)
+        && g.before.every(cell) && g.after.every(cell)))
+    || !Array.isArray(fc.actors) || fc.actors.length !== 2 || proof.positions.length !== 2
+    || !proof.positions.every(p => fc.actors.some(q => q?.ink === p.ink && cell(q.from) && cell(q.to)
+      && same(q.from, p.from) && same(q.to, p.to)))) return;
+  return [relate('but',
+    action('match', { subject:count('position', 2, 2), object:noun('prediction'), tense:'past' }),
+    action('confirm', { subject:such('SIC'), object:noun('board', { modifier:'predicted' }), negative:true, tense:'past' }), 'comma'),
+    action('revise', { subject:such('SIC'), object:noun('route'), tense:'must',
+      origin:noun('position', { modifier:'observed', plural:true }) })];
+}
+
+// Date each visible transition independently of the forecast. Even a
+// guard match alone cannot tell us in which frame the gate changed.
+function passageReturn(choice: CapturedChoiceRationale, proof: NonNullable<ReturnType<typeof measureRelayReturn>>, boards: Boards) {
+  const fc = choice.facts.forecast as ActorRouteForecast | undefined;
+  if (choice.criterion !== 'actors.follow_required_route' || fc?.kind !== 'pose' || !boards.frames
+    || !Array.isArray(fc.fields) || fc.guard !== 'relay_pose') return;
+  const changed = fc.fields.filter(f => f?.kind === 'passage' && f.before !== f.after);
+  if (changed.length !== 1) return;
+  const gate = changed[0]!, { phase, pitch } = proof.grid;
+  if (!cell(gate.at) || !cell(gate.control) || gate.heldAfter !== gate.after || gate.heldBefore !== gate.before
+    || !proof.positions.some(p => p.ink === choice.facts.actor && same(gate.control!, gate.after ? p.to : p.from))
+    || proof.positions.some(p => same(gate.at,p.from) || same(gate.at,p.to))) return;
+  const tile = (board: NativeRows) => {
+    const values = [];
+    for (let y = 0; y < pitch; y++) for (let x = 0; x < pitch; x++) {
+      const value = board[phase[1] + gate.at[1]*pitch + y]?.[phase[0] + gate.at[0]*pitch + x];
+      if (!natural(value)) return;
+      values.push(value);
+    }
+    return values.join(',');
+  };
+  const before = tile(boards.before), after = tile(boards.after);
+  if (!before || !after || before === after) return;
+  const frames = boards.frames.map(tile), index = frames.findIndex(frame => frame !== before);
+  if (index <= proof.index || !frames.slice(index).every(frame => frame === after)) return;
+  return action('show', { subject:reference('frame', index + 1), content:
+    action(gate.after ? 'open' : 'close', { subject:noun('passage', { location:point(gate.at) }), tense:'past' }) });
+}
+
 export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean, boards?: Boards): Clause | undefined {
   const raw = receipt.nativeCheck?.observationFacts as ReturnType<typeof measureRelayReturn>;
   if (receipt.nativeCheck?.family !== 'sic_observed_actor_composition' || !receipt.sessionId || receipt.gameOver || receipt.restart
@@ -165,7 +214,7 @@ export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: Dire
       || !same(p.from, proof.positions[i]!.from) || !same(p.to, proof.positions[i]!.to))) return;
   const f = choice.facts as unknown as ActorChoiceFacts;
   const mismatch = receipt.nativeCheck.matched === false && receipt.nativeCheck.reason === 'actor_outcome_contradicted' && !won
-    ? releaseMismatch(choice, boards, proof) : undefined;
+    ? releaseMismatch(choice, boards, proof) ?? unmatchedScene(choice, proof) : undefined;
   if (receipt.nativeCheck.matched !== true && !mismatch) return;
   const frame = reference('frame', proof.index + 1);
   const clauses: Clause[] = [];
@@ -186,6 +235,17 @@ export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: Dire
           destination: { preposition: 'to', term: point(p.to) }, tense: 'past' }) }));
     }
     if (mismatch) clauses.push(...mismatch);
+    if (!won && !mismatch) {
+      const gate = passageReturn(choice, proof, boards);
+      if (gate) clauses.push(gate);
+    }
+    const goals = f.relay?.goals;
+    if (won && choice.criterion === 'actors.relay_destination' && goals?.length === 2
+      && proof.positions.length === 2 && goals.every(cell) && !same(goals[0]!,goals[1]!)
+      && goals.every(g => proof.positions.some(p => same(g, p.to)))) {
+      clauses.push(action('show', { subject:frame, content:action('occupy', { subject:noun('piece',{ plural:true }),
+        object:count('destination',2,2,'marked'), state:'together', tense:'past' }) }));
+    }
     if (won) clauses.push(action('complete', { subject: such('SIC'), object: reference('level', receipt.fromLevel), tense: 'past' }));
   }
   return sentences(...clauses);

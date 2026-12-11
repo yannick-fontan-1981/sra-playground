@@ -359,10 +359,19 @@ export function renderClause(clause: Clause, palette: readonly string[] = [], de
     }
     return renderTerm(term, palette, describeInk);
   };
+  // Only shorten an inclusive strip when its count confirms the full span.
+  let strip: string | undefined;
+  if (subject?.kind === 'count' && subject.head === 'passage' && destination?.preposition === 'between'
+    && destination.term.kind === 'pair') {
+    const { left, right } = destination.term;
+    if (left.kind === 'site' && right.kind === 'site' && left.unit === 'cell' && right.unit === 'cell'
+      && left.column === right.column && right.row - left.row + 1 === subject.count && subject.count > 2)
+      strip = 'in column ' + left.column + ', rows ' + left.row + '–' + right.row;
+  }
   return [actor && renderTerm(actor, palette, describeInk), verb, complement, object && argument(object), state, manner,
     origin && `from ${argument(origin)}`,
     along && `along ${renderTerm(along, palette, describeInk)}`,
-    destination && `${destination.preposition} ${argument(singleStay && destination.term.kind === 'noun' ? { ...destination.term, plural: undefined } : destination.term)}`,
+    strip ?? (destination && `${destination.preposition} ${argument(singleStay && destination.term.kind === 'noun' ? { ...destination.term, plural: undefined } : destination.term)}`),
     extent && 'over ' + renderTerm(extent, palette, describeInk), location && 'at ' + argument(location), instrument && 'with ' + renderTerm(instrument, palette, describeInk),
     content && 'that ' + renderClause(content, palette, describeInk), aim].filter(Boolean).join(' ');
 }

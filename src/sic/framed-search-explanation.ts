@@ -35,9 +35,12 @@ export function framedSearchExplanation(facts: StableViewFacts & { point?: reado
     if (facts.repeat) clauses.push(relate('while', action('change', { subject: selected, object: noun('view', { modifier: 'larger' }), tense: 'past' }),
       action('remain', { subject: sample(), state: 'unchanged', tense: 'past' })));
     else if (facts.options.length > 1 && facts.options[0] === facts.command
-      && facts.options.every(c => /^ACTION[1-4]$/.test(c))) {
-      clauses.push(action('rank', { subject: noun('testOrder'), object: selected, state: 'first',
-        destination: { preposition: 'among', term: count('direction', facts.options.length, undefined, 'untried') } }));
+      && new Set(facts.options).size === facts.options.length && facts.options.every(c => /^ACTION[1-4]$/.test(c))) {
+      // A known useful direction takes precedence only on the repeat branch.
+      clauses.push(relate('so',
+        action('have', { subject: count('direction', facts.options.length, undefined, 'untried'),
+          object: noun('priority', { modifier: 'equal', article: undefined }) }),
+        action('rank', { subject: noun('testOrder'), object: selected, state: 'first' }), 'comma'));
     } else clauses.push(action('rank', { subject: selected, state: 'first',
       destination: { preposition: 'among', term: count('direction', facts.options.length, undefined, 'untried') } }));
     clauses.push(action(facts.repeat ? 'repeat' : 'test', { object: selected, purpose: action('search', {

@@ -356,8 +356,9 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
         destination: { preposition: 'without', term: first }, purpose: test }),
         { expected: experiment.expected ?? null, prepEffect: experiment.prepEffect ?? null },
         action('compare', { object: noun('effect', { of: second }) }), evidence,
-        check(relate('or', action('move', { subject: second, object: noun('piece', { article: 'a' }) }),
-          action('change', { subject: second, object: noun('mark', { article: 'a' }) }))));
+        action('use', { object: second, destination: { preposition: 'without', term: first },
+          purpose: check(relate('or', action('move', { subject: noun('piece', { article: 'a' }) }),
+            action('change', { subject: noun('mark', { article: 'a' }) }))) }));
     }
     const clause = control ? action('require', { subject: noun('comparison', { of: noun('effect', { of: second }) }),
       object: noun(repeat ? 'return' : 'measurement', { modifier: repeat ? 'repeated' : 'initial' }),

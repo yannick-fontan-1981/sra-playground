@@ -81,7 +81,7 @@ function contactFinding(choice: CapturedChoiceRationale, before: NativeRows, aft
 /** A planned crossing needs the same recorded entry, landing and observation.
  * A planned refill must still be available on the step being described. */
 function routeStop(local: FogGlyphRoute, step: FogGlyphStep) {
-  if (step.band || step.wait || step.distance <= 1 || !step.entry || !step.to || step.need !== 'rotation') return;
+  if (step.band || step.wait || step.distance <= 1 || !step.entry || !step.to || !['rotation', 'exit'].includes(step.need)) return;
   const key = pointKey(step.entry);
   const landing = local.landings?.[key];
   if (step.effect === 'transport' && step.transferEvidence && local.landingEvidence?.[key] === step.transferEvidence
@@ -129,10 +129,8 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
   const motif = noun('motif', { ink: glyph.ink });
   const why: Clause[] = [];
   if (need === 'rotation' && contacts) {
-    // The color belongs to both objects. Keep the next turn conditional on the witness.
-    why.push(action('need', { subject: motif, object: noun('rotation', { article: 'a' }),
-      purpose: action('match', { object: noun('exit', { ink: target.glyph.ink, location: pixel(target.at) }) }) }));
-    why.push(relate('if', action('align', { subject: count('contact', contacts), object: motif, tense: 'would' }),
+    why.push(relate('if', action('align', { subject: count('contact', contacts), object: motif, tense: 'would',
+      instrument: noun('exit', { ink: target.glyph.ink, location: pixel(target.at) }) }),
       action('repeat', { subject: noun('station'), object: noun('turn', { modifier: 'observed' }) })));
   } else if (need === 'color' && glyph.ink !== target.glyph.ink) {
     why.push(action('require', { subject: exit, object: noun('motif', { ink: target.glyph.ink }) }));
@@ -181,9 +179,11 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
   else if (contact && need === 'color') expected.push(check(relate('while',
     action('change', { subject: noun('color'), destination: { preposition: 'to', term: color(target.glyph.ink) } }),
     action('stay', { subject: noun('outline'), state: 'unchanged' }))));
-  else if (contact && need === 'rotation') expected.push(check(action('rotate', { subject: motif })));
+  else if (contact && need === 'rotation') expected.push(check(relate('while',
+    action('repeat', { subject: motif, object: noun('turn', { modifier: 'observed' }) }),
+    action('stay', { subject: pair(noun('color'), noun('shape')), state: 'unchanged' }))));
   else expected.push(check(action('stay', { subject: motif, state: 'unchanged' })));
-  if (need === 'rotation' && !contact && stop !== 'refill' && Number.isInteger(units) && units > 0) {
+  if ((need === 'rotation' || need === 'exit' && !finish) && stop !== 'refill' && Number.isInteger(units) && units > 0) {
     // A route consumes one unit per command, including a recorded transfer.
     // step.units is the projected reserve at the route endpoint, not after this step.
     expected.push(action('verify', { object: noun('map') }),
@@ -248,7 +248,23 @@ export function observedFogGlyphReturn(choice: CapturedChoiceRationale,
       origin: pixel(step.entry), destination: { preposition: 'to', term: noun('landing', { modifier: 'expected' }) }, tense: 'past' }));
     if (stop === 'refill' && after.units <= before.units) return;
     if (matches(before.glyph, after.glyph)) {
-      findings.push(action('stay', { subject: noun('motif', { ink: after.glyph.ink }), state: 'unchanged', tense: 'past' }));
+      const unchanged = action('stay', { subject: noun('motif', { ink: after.glyph.ink }), state: 'unchanged', tense: 'past' });
+      findings.push(step.effect === 'rotation' && step.need === 'rotation'
+        ? relate('but', action('expect', { subject: such('SIC'), object: noun('rotation', { article: 'a' }), tense: 'past' }), unchanged, 'comma')
+        : unchanged);
+    } else if (before.glyph.ink === after.glyph.ink && (step.need === 'rotation' || step.need === 'exit')
+      && fogGlyphAlignmentContacts({ ...local, target: { ...target, glyph: after.glyph } }) === 1) {
+      // Only credit a turn matching the witnessed transformation. The actor
+      // can reach the predicted site without encountering the moving station.
+      findings.push(action('repeat', { subject: noun('motif', { ink: after.glyph.ink }),
+        object: noun('turn', { modifier: 'observed' }), tense: 'past' }));
+      if (step.need === 'exit' && !matches(after.glyph, target.glyph)) {
+        findings.push(action('match', { subject: noun('motif'), object: noun('exit'), negative: true }));
+      } else if (!matches(after.glyph, target.glyph)) {
+        const remaining = fogGlyphAlignmentContacts({ ...local, glyph: after.glyph });
+        if (remaining) findings.push(action('align', { subject: count('turn', remaining, undefined, 'additional'),
+          object: noun('motif'), instrument: noun('exit'), tense: 'would' }));
+      }
     } else if (before.glyph.mask === after.glyph.mask && before.glyph.turn === after.glyph.turn) {
       findings.push(relate('while', action('change', { subject: noun('color'), origin: color(before.glyph.ink),
         destination: { preposition: 'to', term: color(after.glyph.ink) }, tense: 'past' }),

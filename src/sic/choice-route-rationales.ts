@@ -575,6 +575,7 @@ export function contactChoiceRationale(facts: ContactChoiceFacts, evidence: read
 }
 
 export interface FramedChoiceFacts {
+  priorEdit?: { beforeRef: string; afterRef: string; family?: string; command: string; scene: number[] };
   kind: 'initial' | 'managed' | 'cycle' | 'fog'; purpose: string; input: string; contact: boolean;
   inset?: boolean; trials?: readonly string[]; known: { shape: boolean; color: boolean; rotation: boolean };
   current: unknown; target: unknown; step: unknown; model: unknown; route?: unknown; reserve?: number; distance?: number;
@@ -622,6 +623,17 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
     clause = relate('so', action('remain', { subject: noun('control', { of: noun('piece') }), state: 'unclear' }),
       action('rank', { subject: command(facts.input), state: 'first', destination: { preposition: 'among', term: noun('command', { modifier: 'untested', plural: true }) },
         purpose: action('measure', { object: noun('translation') }) }));
+    const edit = facts.priorEdit;
+    if (edit?.family === 'sic_verify_sequence_edits' && edit.scene.length === 2 && edit.scene.filter(Boolean).length === 1
+      && edit.scene.every(n => Number.isSafeInteger(n) && n >= 0) && edit.beforeRef !== edit.afterRef
+      && evidence.includes(edit.beforeRef) && evidence.includes(edit.afterRef) && /^ACTION[1-4]$/.test(edit.command)) {
+      clause = sentences(
+        action('change', { subject: command(edit.command), object: noun('pattern', { article: 'a' }), tense: 'past',
+          destination: { preposition: 'during', term: noun('edit', { of: noun('rule') }) } }),
+        action('establish', { subject: noun('change', { article: 'this' }), object: noun('movement', { of: noun('piece', { article: 'a' }) }), negative: true, tense: 'past' }),
+        action('rank', { subject: command(facts.input), state: 'first', destination: { preposition: 'among', term: noun('command', { modifier: 'untested', plural: true }) },
+          purpose: check(action('move', { subject: noun('shape', { modifier: 'either', article: undefined }) })) }));
+    }
   } else {
     criterion = facts.inset ? 'frames.test_inset_fit' : facts.contact ? 'frames.test_matching_contact' : 'frames.test_contrasting_surface';
     clause = facts.inset || facts.contact ? relate('so', action('match', { subject: noun('motif', { modifier: 'visible' }), object: noun(facts.inset ? 'dimension' : 'shape', { ...(facts.inset ? { plural: true as const } : {}), of: noun('piece', { modifier: 'controlled' }) }) }),

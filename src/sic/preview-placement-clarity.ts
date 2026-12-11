@@ -1,5 +1,5 @@
 import type { PreviewPackingControl as Control, PreviewPackingPose as Pose } from '../logos-engine/v6-preview-packing-types.ts';
-import type { NativeBox } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { previewPackingTransform } from '../logos-engine/v6-preview-packing-calculus.ts';
 import type { previewPlacementChoice } from './choice-visual-rationales.ts';
 import { choiceRationale } from './choice-rationale.ts';
@@ -259,4 +259,41 @@ export function readPreviewPlacementReturn(value:unknown,beforeRef:string,afterR
     }
   }
   return candidate;
+}
+
+/** Check the entire silhouette, including every vacated and newly occupied
+ * cell. The preview can change ink over a slot. In either image all its inks
+ * must be exclusive to the mask and every cell must be solid. */
+export function measurePreviewTranslation(raw: unknown, id: number, before: NativeRows, after: NativeRows) {
+  const f = raw as PreviewPlacementClarityFacts;
+  if (f?.phase !== 'move_preview_into_partition' || f.input !== 'ACTION' + id || f.predictedFits !== false
+    || !pose(f.currentPose) || !pose(f.predictedPose) || !cell(f.offset) || !integer(f.pitch) || f.pitch <= 0
+    || f.measuredControl?.kind !== 'translation' || !cell(f.measuredControl.delta)
+    || !equal(f.currentPose.mask, f.predictedPose.mask) || !before.length || !before[0]?.length
+    || before.length !== after.length || before.some((row,i) => row.length !== before[0]!.length || row.length !== after[i]?.length)) return;
+  const [dr, dc] = f.measuredControl.delta;
+  const source = f.currentPose, target = f.predictedPose;
+  if (Math.abs(dr) + Math.abs(dc) !== 1 || target.anchor[0] !== source.anchor[0] + dr
+    || target.anchor[1] !== source.anchor[1] + dc || f.pitch > Math.min(before.length, before[0].length)) return;
+
+  function exclusive(board: NativeRows, outline: Pose) {
+    const inks = new Set<number>(), width = board[0]!.length;
+    const occupied = new Set<number>();
+    for (const [r,c] of cells(outline)) {
+      const top = f.offset[0] + r * f.pitch, left = f.offset[1] + c * f.pitch;
+      const ink = board[top]?.[left];
+      if (ink === undefined) return false;
+      inks.add(ink);
+      for (let y = top; y < top + f.pitch; y++) for (let x = left; x < left + f.pitch; x++) {
+        if (board[y]?.[x] !== ink || occupied.has(y * width + x)) return false;
+        occupied.add(y * width + x);
+      }
+    }
+    return board.every((row,y) => row.every((value,x) => !inks.has(value) || occupied.has(y * width + x)));
+  }
+  if (!exclusive(before, source) || !exclusive(after, target)) return;
+  return sentences(action('move', { subject: command(f), object: noun('outline', { modifier: 'selected' }),
+    manner: 'one cell', origin: at(f,source), destination: { preposition: 'to', term: at(f,target) }, tense: 'past' }),
+    action('stay', { subject: noun('shape'), state: 'unchanged', tense: 'past' }),
+    action('match', { subject: noun('movement'), object: noun('prediction'), tense: 'past' }));
 }

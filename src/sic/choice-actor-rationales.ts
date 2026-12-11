@@ -1,6 +1,6 @@
 import { choiceRationale } from './choice-rationale.ts';
 import type { BatteryDecision } from './element-test-battery.ts';
-import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
 
 export type ActorCell = readonly [number, number];
 type ActorOfferSummary = { kind: string; score: number; commands: number; actor: number; target?: string };
@@ -242,6 +242,38 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
         object: count('command', route.remaining, undefined, 'remaining'),
         purpose: action('reach', { object: destination(goal) }) })),
       { ...facts }, evidence, { expected: sentences(...checks) });
+  }
+  // Bind the next intermediate goal to the moving body, not to the
+  // recipient of a future command (a reflection may move its partner).
+  const step = facts.relayStep, remaining = step?.remaining, transfer = step?.transfer;
+  if (facts.kind === 'compose_group_destination_after_access' && route && step && motion && end
+      && facts.select === undefined && /^ACTION[1-4]$/.test(facts.command) && step.pieces.length === 2
+      && sameCell(facts.from, motion.from) && sameCell(motion.to, end) && !sameCell(facts.from, end)
+      && step.pieces.some(q => q.ink !== facts.actor && sameCell(q.from, q.to))
+      && !route.held && !route.passage && !route.swap && !route.addedSupports.length && !route.movedLoads.length
+      && !facts.contact && !facts.experiment && !facts.battery && !facts.unsupported && !facts.reflection
+      && !facts.objectMove && !facts.supportRoute && (!facts.revision || (facts.revision.kind === 'refuted_effect'
+        && facts.revision.evidence?.length && facts.revision.evidence.every(ref => evidence.includes(ref))))) {
+    const active = noun('piece', { ink:facts.actor });
+    const why: Clause[] = [];
+    if (facts.revision) why.push(relate('so',
+      action('match', { subject:noun('board'), object:noun('prediction', { modifier:'earlier' }), negative:true, tense:'past' }),
+      action('revise', { subject:such('SIC'), object:noun('route'), tense:'past' }), 'comma'));
+    why.push(action('move', { subject:command(facts.command), object:active,
+      destination:{ preposition:'to', term:at(end) }, tense:'should' }));
+    const arrival = transfer?.pieces.length === 1 ? transfer.pieces[0] : undefined;
+    if (arrival && transfer && arrival.ink === facts.actor && route.future?.kind === 'transfer'
+      && route.future.remaining > 0 && transfer.command === route.future.command
+      && !sameCell(arrival.from, arrival.to) && !sameCell(arrival.from,end)) {
+      why.push(action('require', { subject:noun('transfer', { modifier:'planned' }), object:noun('piece', { ink:facts.actor, location:at(arrival.from) }) }),
+        action('move', { subject:command(transfer.command), object:active, origin:at(arrival.from),
+          destination:{ preposition:'to', term:at(arrival.to) }, tense:'may' }));
+    } else if (remaining && !transfer && remaining.moves > 0 && !sameCell(end,remaining.goal)
+      && route.goals.some(g => sameCell(g,remaining.goal)) && route.finalActors.some(g => sameCell(g,remaining.goal))) {
+      why.push(action('need', { subject:active, object:count('move',remaining.moves,undefined,'remaining'),
+        purpose:action('reach', { object:destination(remaining.goal) }) }));
+    } else why.length = 0;
+    if (why.length) return choiceRationale('actors.follow_required_route', sentences(...why), { ...facts }, evidence);
   }
   // Do not change the recorded facts or evidence of unrelated route choices.
   // Their reviewed expectations are bound to the entire original certificate.

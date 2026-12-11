@@ -82,8 +82,8 @@ test('the expected reflector and passages come from the retained model, includin
   assert.match(reflected.text, /1 reflector moves from row 11, column 15 to row 10, column 15/);
   const row = corpus.evidence.find((entry: any) => entry.type === 'relay_pose_multiple_fields');
   const { text, raw } = await source(row);
-  assert.match(text, /7 passages open between row 8, column 13 and row 14, column 13/);
-  assert.match(text, /7 passages close between row 8, column 7 and row 14, column 7/);
+  assert.match(text, /7 passages open in column 13, rows 8–14/);
+  assert.match(text, /7 passages close in column 7, rows 8–14/);
   const forecast = structuredClone(raw.facts.forecast) as Extract<ActorRouteForecast, { kind: 'pose' }>;
   const opening = forecast.fields.find(field => !field.before && field.after)!;
   const reversed = { ...forecast, fields: forecast.fields.map(field => field === opening ? { ...field, before: true, after: false } : field) };

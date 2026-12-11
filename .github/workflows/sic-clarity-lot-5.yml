@@ -87,7 +87,7 @@ jobs:
             tests/sic-channel-projection-clarity.test.ts tests/sic-program-origin-clarity.test.ts tests/sic-choice-program-rationales.test.ts tests/sic-lot5-return-export.test.mjs
             tests/sic-choice-input-rationale.test.ts tests/sic-input-return.test.ts tests/sic-recheck-clarity.test.ts
             tests/sic-choice-prepared-rationale.test.ts tests/sic-composition-trials.test.ts
-            tests/sic-choice-composition-rationales.test.ts tests/sic-suffix-clarity.test.ts
+            tests/sic-choice-composition-rationales.test.ts tests/sic-suffix-clarity.test.ts tests/sic-framed-search-explanation.test.ts tests/sic-subset-experiment-clarity.test.ts
             tests/sic-cursor-mark-clarity.test.ts tests/sic-repeated-rectangle-clarity.test.ts)
           for test_file in "${test_files[@]}"; do test -f "$test_file"; done
           node --test "${test_files[@]}" 2>&1 | tee lot5-artifacts/tests.log

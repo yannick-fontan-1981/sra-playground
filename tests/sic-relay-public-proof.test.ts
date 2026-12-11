@@ -221,3 +221,36 @@ test('A retry separates the verified landing from one unmodeled change and the n
   assert.match(renderSentence(next.clause),/model predicts.*passage at row 2, column 2 opens.*2 remaining moves/);
   assert.deepEqual(withActorRouteExpectation(release,{ ...forecast, fields:fields.slice(0,1) })?.clause, release.clause);
 });
+
+test('A failed scene comparison keeps both measured positions without assigning blame to a passage', () => {
+  const fc = { kind:'pose', guard:'relay_pose', actors:pieces, fields:[],
+    groups:['load','reflector','support','subject'].map(kind => ({ kind, before:[], after:[] })) };
+  const base = { ...captured, criterion:'actors.follow_required_route', facts:{ actor:8, from:a, to:c, command:'ACTION4', forecast:fc } };
+  const end = row(3,2,8);
+  end[1]!.fill(3,0,3); end[2]![1]=3; end[0]![7]=0;
+  const animation = { before:start, after:end, frames:[start,end] };
+  const obs = measureRelayReturn(base, grid, beforeRef, afterRef, animation, false)!;
+  assert.ok(obs);
+  const check = { ...receipt, command:4, nativeCheck:{ ...receipt.nativeCheck!, matched:false,
+    reason:'actor_outcome_contradicted', observationFacts:obs } };
+  const result = actorRelayFinding(base, check, false, animation);
+  assert.ok(result);
+  assert.match(renderSentence(result), /Frame 2.*Both positions matched.*did not confirm.*revise the route/);
+  assert.doesNotMatch(renderSentence(result), /passage|support/);
+  assert.equal(actorRelayFinding(base, check, false, { ...animation, after:start }), undefined);
+  const final = { ...base, criterion:'actors.relay_destination', facts:{ ...base.facts, relayStep:{ pieces }, relay:{ goals:[b,c] } } };
+  const won = { ...check, nativeCheck:{ ...check.nativeCheck, matched:true, observationFacts:{ ...obs, won:true } } };
+  assert.match(renderSentence(actorRelayFinding(final, won, true, animation)!), /Frame 2 shows.*both marked destinations together/);
+  const duplicate = { ...final, facts:{ ...final.facts, relay:{ goals:[b,b] } } };
+  assert.doesNotMatch(renderSentence(actorRelayFinding(duplicate, won, true, animation)!), /together/);
+});
+
+test('A revised route counts future movements only for the body bound to its endpoint', () => {
+  const goal: ActorCell = [3,2];
+  const route = { ...facts, kind:'compose_group_destination_after_access', command:'ACTION4', select:undefined, to:c,
+    reflection:undefined, relay:{ ...facts.relay!, goals:[goal,b], finalActors:[b,goal], future:undefined },
+    relayStep:{ pieces, remaining:{ moves:4, goal } }, revision:{ kind:'refuted_effect' as const, evidence:[beforeRef] } };
+  const choice = actorChoiceRationale(route,[beforeRef])!;
+  assert.match(renderSentence(choice.clause), /revised the route.*Right should move.*4 remaining moves.*row 3, column 4/);
+  assert.doesNotMatch(renderSentence(actorChoiceRationale(route,[afterRef])!.clause), /4 remaining moves/);
+});

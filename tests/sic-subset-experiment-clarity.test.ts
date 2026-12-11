@@ -69,6 +69,7 @@ test('test order is read from the eligible cells, never inferred from one addres
     selected:compared[0]!, compared, possible:[0,1], focus:[0,1], totalSites:8, knownSplits:0
   }, [before])!.clause);
   assert.match(explain([option(1,0),option(0,1)]),/first untested cell at pixel \(2, 1\).*row-then-column order/);
+  assert.match(explain([option(1,0),option(0,1)]), /No available group tests divide the remaining candidates in the current view, so SIC tests/);
   assert.doesNotMatch(explain([option(0,1),option(1,0)]),/row-then-column/);
   assert.doesNotMatch(explain([option(1,0)]),/row-then-column/);
 });

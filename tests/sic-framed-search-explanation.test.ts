@@ -109,3 +109,15 @@ test('missing rasters and malformed equality certificates cannot create a matchi
   assert.equal(read({ ...result, uniqueRows: unequal }), undefined);
   assert.equal(read({ ...result, accepted: true }), undefined);
 });
+
+test('only an untried tie uses test order to choose the next view', () => {
+  const s = sample(2);
+  const reason = (repeat: boolean, options: string[]) => renderSentence(framedSearchExplanation({
+    ...s.facts, repeat, options, command: 'ACTION4', window: null,
+  }, s.locations.knownCitedEvidence)!.clause);
+  assert.match(reason(false, ['ACTION4', 'ACTION2']), /2 untried directions have equal priority, so the test order ranks Right first/);
+  for (const options of [['ACTION4'], ['ACTION4', 'ACTION4'], ['ACTION4', 'ACTION6']]) {
+    assert.doesNotMatch(reason(false, options), /equal priority/);
+  }
+  assert.doesNotMatch(reason(true, ['ACTION4', 'ACTION2']), /equal priority/);
+});

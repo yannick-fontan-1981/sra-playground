@@ -176,3 +176,25 @@ test('a refill on the current step needs a live tile and an actual rise in the r
   assert.equal(observedFogGlyphReturn(choice, { before, after: read(2, 1) }), undefined);
   assert.notEqual(fogGlyphChoice({ ...state, spent: ['2,0'] }, route, [ref(9)], false).criterion, plan.criterion);
 });
+
+test('a landing can miss the expected turn, or undo a match on the way out', () => {
+  const before = board(1,2,3), after = board(2,2,2);
+  const route = { ...step, need:'rotation', effect:'rotation' };
+  const station = { ...local, target:{...local.target,glyph:{ink:2,mask:'0,1;1,0;1,1'}} };
+  const choice = captureChoiceRationale(fogGlyphChoice(station,route,[ref(9)],true),now)!;
+  assert.match(renderSentence(choice.expected!), /repeat.*turn.*color and the shape.*2 remaining moves/);
+  assert.match(renderSentence(observedFogGlyphReturn(choice,{before,after})!), /expected a rotation, but .*motif stayed unchanged/);
+  const leaving = captureChoiceRationale(fogGlyphChoice(local,step,[ref(9)],false),now)!;
+  after[3][1] = 2;
+  after[2][0] = 0;
+  // A half turn does not match the witnessed quarter turn.
+  assert.equal(observedFogGlyphReturn(leaving,{before,after}),undefined);
+  const candidates = [[2,1],[3,0]].map(([r,c])=>{
+    const image = board(2,2,2);
+    image[3][1]=2;
+    image[r][c]=0;
+    return observedFogGlyphReturn(leaving,{before,after:image});
+  }).filter(Boolean);
+  assert.equal(candidates.length,1);
+  assert.match(renderSentence(candidates[0]!), /repeated the observed turn.*motif does not match the exit/);
+});

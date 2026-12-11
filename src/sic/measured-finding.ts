@@ -10,7 +10,7 @@ import { readProgramOriginReturn, composeProgramOriginReturn } from './program-o
 import { readCascadeReturn, composeCascadeReturn } from './gated-cascade-clarity.ts';
 import { readChartRouteReturn, composeChartRouteReturn } from './chart-route-explanation.ts';
 import { readMatchingEdgesReturn, composeMatchingEdgesReturn } from './settle-matching-edges-clarity.ts';
-import { readPreviewPlacementReturn, composePreviewPlacementReturn } from './preview-placement-clarity.ts';
+import { readPreviewPlacementReturn, composePreviewPlacementReturn, measurePreviewTranslation } from './preview-placement-clarity.ts';
 import { readPeriodicProfileReturn, composePeriodicProfileReturn } from './periodic-profile-explanation.ts';
 import { readStagedMarksReturn, composeStagedMarksReturn } from './staged-marks-clarity.ts';
 import { readGlyphReturn, composeGlyphReturn } from './glyph-editing-clarity.ts';
@@ -70,9 +70,9 @@ function inRange(data: RecordValue, receipt: DirectionalReturn, won: boolean, bo
 export function measuredFinding(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean, boards?: Boards): Clause | undefined {
   const check = receipt.nativeCheck, facts = check?.observationFacts;
   const choice = plan?.resolutionEvidence?.choice;
-  if (!plan || !choice || !check || !facts || !receipt.sessionId || receipt.restart || receipt.gameOver
+  if (!plan || !choice || !check || !receipt.sessionId || receipt.restart || receipt.gameOver
     || plan.family !== check.family || (receipt.decision && receipt.decision.family !== check.family)
-    || (facts.family !== undefined && facts.family !== check.family)) return;
+    || (facts?.family !== undefined && facts.family !== check.family)) return;
   const { capturedAt } = choice;
   const before = capturedAt?.observationRef, after = check.observationRef;
   if (!before || !after || capturedAt.sequence !== receipt.sequence - 1 || capturedAt.level !== receipt.fromLevel
@@ -84,6 +84,15 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
   if (!previous || !next || Number(previous[1]) + 1 !== Number(next[1])
     || (check.boardFingerprint && check.boardFingerprint !== next[2])) return;
   try {
+    // Intermediate commands in a verified prefix need not publish the closing
+    // observationFacts. Require an independent witness in both public boards.
+    if (!facts) {
+      if (!won && boards && check.family === 'sic_verify_preview_placement' && check.matched === true
+        && check.reason === 'preview_pose_confirmed' && choice.criterion === 'preview-placement.move_preview_into_partition.v2') {
+        return measurePreviewTranslation(choice.facts, receipt.command, boards.before, boards.after);
+      }
+      return;
+    }
     const report = reports.get(check.family);
     const finding = report ? inRange(facts, receipt, won, boards) && report(facts, before, after)
       : check.family === 'sic_catalogue_comparison' ? !won && catalogueFinding(receipt, choice)

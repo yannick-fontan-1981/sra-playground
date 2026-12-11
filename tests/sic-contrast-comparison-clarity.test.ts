@@ -14,7 +14,7 @@ test('the paired trial is compared only after the bound supported return', () =>
   const experiment = { a:'ACTION1', b:'ACTION2', phase:'control', refs:[], rule:'probe' } as unknown as Experiment;
   const why = preparedChoiceRationale(experiment, 0, [beforeRef])!;
   assert.match(renderSentence(why.clause), /Down without Up.*Up changes the effect of Down/);
-  assert.match(renderSentence(why.expected!), /Down moves a piece/);
+  assert.match(renderSentence(why.expected!), /Use Down without Up to check whether a piece moves or a mark changes/);
   const choice = { ...why, capturedAt } as CapturedChoiceRationale;
   const data = { schema:'sic.preparation-contrast.v1', outcome:'differential', beforeRef, afterRef, preparation:experiment.a, probe:experiment.b };
   const read = (facts: typeof data) => comparisonFinding({ command:2, sequence:3, fromLevel:1, toLevel:1,

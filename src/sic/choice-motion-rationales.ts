@@ -118,6 +118,28 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
           action('stay', { subject: piece, destination: { preposition: 'outside', term: opening } }))) })
           : action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: noun('position', { of: n('obstacle') }) } });
     }
+    // A complete comparison of four directions supplies the tie-break directly.
+    // Keep preparation, replay and tracked-piece explanations on their own paths.
+    const cmp = control?.comparison, rival = cmp?.alternative && commandTerm(cmp.alternative);
+    if (facts.strategy === 'compare_access_to_slot' && !facts.tracked && !facts.revised
+      && facts.slots > 1 && facts.openings?.length === facts.slots && control?.depth === 0
+      && cmp && cmp.probe === facts.command && rival && cmp.witnessedReturns > 0 && cmp.otherInputs === 3
+      && new Set([cmp.probe, ...(cmp.nearestAlternatives ?? []).map(a => a.action)].filter(k => /^ACTION[1-4]$/.test(k))).size === 4
+      && (cmp.criterion === 'encounter_order' && cmp.witnessedReturns === cmp.alternativeReturns
+        || cmp.criterion === 'fewer_returns' && cmp.witnessedReturns < cmp.alternativeReturns)) {
+      const trials = cmp.witnessedReturns === cmp.alternativeReturns
+        ? sentences(relate('and', action('have', { subject: direction, object: c('test', cmp.witnessedReturns, 'recorded') }),
+          action('have', { subject: rival, object: c('test', cmp.alternativeReturns) })),
+          action('rank', { subject: n('testOrder'), object: direction, state: 'first' }))
+        : relate('while', action('have', { subject: direction, object: c('test', cmp.witnessedReturns, 'recorded') }),
+          action('have', { subject: rival, object: c('test', cmp.alternativeReturns) }), 'comma');
+      why.splice(0, why.length,
+        action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'possible') }),
+        action('include', { subject: noun('opening', { article: 'these', plural: true }),
+          object: termList(...facts.openings.slice(0, 2).map(center)) }),
+        trials, check(action('move', { subject: direction, object: piece,
+          destination: { preposition: 'into', term: opening } })));
+    }
     return choiceRationale('cavity-access.measured-stop-or-contrasting-control.v1', sentences(...why),
       { ...facts, ...(frontier ? { frontier: frontier.facts } : {}) }, [...evidence, ...(frontier?.evidence ?? [])], { expected });
   }

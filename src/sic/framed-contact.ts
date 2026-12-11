@@ -890,6 +890,20 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
       const walk = (!recalled || managed) && plan?.walk && plan.walk.length > 1
         ? plan.walk.slice(0, Math.min(remaining, maximumCommittedActions)) : [];
       const actions = walk.length ? walk.map(step => ({ action_ref: step.command, data: {} })) : [command];
+      // Only the previous settled scene can justify linking a control test to a rule edit.
+      const prior = !plan && !managed && visiblePair && execution?.readPriorDirectionalScene?.(before => {
+        const edits = visiblePair.sites.map(([l,t,r,b]) => {
+          let changed = 0;
+          for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) {
+            if (before[y]?.[x] == null || rows[y]?.[x] == null) return 0;
+            if (before[y]![x] !== rows[y]![x]) changed++;
+          }
+          return changed;
+        });
+        return edits.filter(Boolean).length === 1 ? edits : null;
+      });
+      const priorEdit = prior && prior.family === 'sic_verify_sequence_edits' && prior.afterRef === ref
+        && prior.levelEpoch === observation.level_epoch ? prior : undefined;
       return { status: 'proposed', kind: family, actions, action, plan, target, surface, inset, needId: need.id, pair,
         ...(managed && rotation ? { managed, rotation } : {}),
         ...(fallback && body ? { adoptedBody: body } : {}),
@@ -901,7 +915,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
               input: action.action_ref, contact: !!plan?.contact, inset: !!inset, trials: local.trials,
               known: { rotation: !!rotation, shape: false, color: false }, current: body, target, step: walk[index] ?? plan,
               model: { pair, inset, surface, blocked: local.blocked, tested: local.tested }, route: managed ?? plan, reserve: managed?.reserve,
-              distance: managed?.steps, budget: managed?.budget, index }, evidence) } })),
+              distance: managed?.steps, budget: managed?.budget, index,
+              ...(priorEdit ? { priorEdit } : {}) }, priorEdit ? [...evidence, priorEdit.beforeRef] : evidence) } })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, mode: managed ? mode : plan?.contact ? 'solving' : 'exploration',
           need: managed ? transit ? 'Match the color and orientation and reach the exit within the reserve'
