@@ -48,8 +48,18 @@ export function progressFinding(r: DirectionalReturn,q: CapturedChoiceRationale,
     const setting=field==='capacity'?'capacity':field==='filter'?'filter':'recoloring';
     const value=(v:unknown):Term=>v===null?noun('color',{modifier:'all',plural:true}):
       field==='capacity'?count('slot',Number(v)):{kind:'color',ink:Number(v),contrast:'swatch'};
+    // Keep the checked value distinct from the desired color. The latter
+    // explains the remaining edits, never proves a successful launch.
+    const progress: Clause[]=[];
+    if(field==='second_field' && natural(edit.desired) && natural(edit.remainingAfter)) {
+      if (current===edit.desired && edit.remainingAfter===0)
+        progress.push(action('match',{subject:noun('color',{modifier:'new'}),object:noun('setting',{modifier:'planned'})}));
+      else if (current!==edit.desired && edit.remainingAfter>0)
+        progress.push(action('require',{subject:noun('plan'),object:count('change',edit.remainingAfter,undefined,'additional'),
+          purpose:action('reach',{object:value(edit.desired)})}));
+    }
     return sentences(action('change',{subject:noun(setting,{of:reference('receiver',receiver+1),location:pixel(p)}),
-      origin:value(previous),destination:{preposition:'to',term:value(current)},tense:'past'}),
+      origin:value(previous),destination:{preposition:'to',term:value(current)},tense:'past'}), ...progress,
       action('stay',{subject:pair(noun('sequence'),noun('setting',{modifier:'other',plural:true})),state:'unchanged',tense:'past'}));
   }
   if(c.family!=='sic_reception_access'||f.schema!=='sic.request-return.v1'||!q.criterion.startsWith('support.')

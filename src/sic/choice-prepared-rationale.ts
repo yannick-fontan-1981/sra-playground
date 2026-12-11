@@ -53,11 +53,22 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
           action('stay',{subject:count('piece',preview.peers.length,undefined,'matching'),manner:'in place'}))
           : action('cover',{subject:noun('piece',{location:point(preview.from),...body?.current}),object:destination})));
     }
+    // A learned subject click transfers to the current piece. The two
+    // coordinates may differ, even when the gesture itself is unchanged.
+    const old = preview.witness.fromBox;
+    const subjectClick = supported && preview.gesture?.point === 'subject' && preview.basis === 'observed_in_previous_level'
+      && earlier?.kind === 'input' && earlier.command === 6 && earlier.point && old?.length === 4
+      && earlier.point[0] >= old[0]! && earlier.point[0] <= old[2]! && earlier.point[1] >= old[1]! && earlier.point[1] <= old[3]!
+      && command.kind === 'input' && command.command === 6 && command.point
+      && command.point[0] === Math.floor(preview.from[0]/2) && command.point[1] === Math.floor(preview.from[1]/2);
     const mark = action('mark', { subject: noun('indicator', { modifier: 'current' }), object: destination });
     const probe = action('test', { object: command, purpose: check(action('cover', {
-      subject: noun('piece', { location: point(preview.from) }), object: noun('mark', { modifier: 'current' }) })) });
+      subject: noun('piece', { location: point(preview.from), ...(subjectClick ? {modifier:'matching' as const} : {}) }),
+      object: noun('mark', { modifier: 'current' }) })) });
     return emit('recheck_witnessed_preview', sentences(
-      ...(supported ? [action('produce', { subject: earlier, object: noun('arrival', { article:'a' }),
+      ...(subjectClick ? [action('move', {subject:earlier,object:noun('piece',{modifier:'earlier'}),
+        destination:{preposition:'to',term:point(preview.witness.arrived)},tense:'past'})]
+        : supported ? [action('produce', { subject: earlier, object: noun('arrival', { article:'a' }),
         destination:{preposition:'at',term:point(preview.witness.arrived)}, tense:'past' })] : []),
       action('predict', { subject: noun('indicator', { modifier: 'matching' }), object: noun('arrival', { article: 'a' }), tense: 'past',
         ...(preview.basis === 'observed_in_previous_level' ? { destination: { preposition: 'in' as const, term: noun('level', { article: 'a', modifier: 'earlier' }) } } : {}) }),

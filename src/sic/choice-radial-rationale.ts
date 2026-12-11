@@ -85,9 +85,17 @@ export function radialTurnChoiceRationale(facts: RadialTurnChoiceFacts, evidence
         purpose: action('identify', { object: noun('direction') }) }), 'comma'));
     clauses.push(action('need', { subject: noun('layout', { modifier: 'connected' }), object: radialOpenings(facts.target),
       destination: { preposition: 'on', term: thisTile() } }));
+    const right = equalPorts(clockwise,facts.target), left = equalPorts(counterclockwise,facts.target);
+    if (right !== left)
+      clauses.push(action('match', { subject: noun('turn',{article:'a',modifier:right?'clockwise':'counterclockwise'}),
+        object: noun('target'), tense:'would' }));
+    else if (equalPorts(clockwise,counterclockwise))
+      clauses.push(action('produce', {subject:noun('direction',{modifier:'both',plural:true}),
+        object:noun('opening',{modifier:'same',plural:true}),tense:'would'}));
   } else {
+    const locatedWitness = facts.witness && facts.witness.ref === facts.rotationProofRef && facts.witness.point.every(Number.isSafeInteger);
     clauses.push(relate('so', action('confirm', {
-      subject: facts.witness && facts.witness.ref === facts.rotationProofRef && facts.witness.point.every(Number.isSafeInteger)
+      subject: facts.witness && locatedWitness
         ? noun('click', {modifier:'earlier',location:site(facts.witness.point[0]+1,facts.witness.point[1]+1,'pixel')})
         : noun('return', { of: noun('action', { modifier: 'earlier', evidenceActionRef: facts.rotationProofRef }) }),
       object: noun('rotation', { article: 'a', modifier: facts.turn === 1 ? 'clockwise' : 'counterclockwise' }), tense: 'past',
@@ -103,7 +111,13 @@ export function radialTurnChoiceRationale(facts: RadialTurnChoiceFacts, evidence
       clauses.push(action('need', { subject: noun('layout', { modifier: 'planned' }), object: radialOpenings(facts.target),
         destination: { preposition: 'on', term: thisTile() } }));
       const clicks = clicksToTarget(facts);
-      if (clicks !== undefined) clauses.push(action('require', {
+      // A located witness plus a consistent one-turn projection lets us
+      // identify this click within the run without including it twice.
+      if (locatedWitness && clicks && clicks > 1 && facts.predicted &&
+          equalPorts(rotateRadialPorts(facts.before,facts.turn),facts.predicted))
+        clauses.push(action('be', {subject:noun('click',{article:'this'}),
+          object:noun('click',{modifier:'first',of:count('click',clicks,undefined,'required')})}));
+      else if (clicks !== undefined) clauses.push(action('require', {
         subject: noun('orientation', { modifier: 'planned', of: thisTile() }), object: count('click', clicks),
         origin: noun('orientation', { modifier: 'current', of: thisTile() }) }));
     }
