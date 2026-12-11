@@ -1,4 +1,4 @@
-name: SIC lot 5 campaign 9 public evidence
+name: SIC lot 5 campaign 9 panel comparison
 on:
   push:
     branches: [codex/sic-clarity-lot-5]
@@ -7,46 +7,40 @@ permissions:
   actions: read
   contents: read
 jobs:
-  inspect:
+  compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        group: ['SS09','SS06','SS08','LS20,LS19,TR87','GLOB,GMAP,TRIA,ONDE,DICO','CASC,GRAV,KATA,TRCP,MOTO','RSWP,REWI,UPST,CATR']
+    timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
-      GROUP: ${{ matrix.group }}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: docs/diagnostics/sic-clarity-lot-5
-      - name: Compare the two qualified C8 archives and isolate the dated public evidence
+      - name: Compare earlier unapproved alternatives with the new individual signatures
         run: |
-          gh run download 48799627269 --name "reader-$GROUP-1" -D snapshot
-          test "$(cat snapshot/source.sha)" = 84e5335d62363673d99ff2bf841f147b1d3ad16e
+          set -euo pipefail
+          for retry in $(seq 1 60); do
+            if gh run download 48811631160 --name reader-SS06-1 -D SS06; then break; fi
+            sleep 12
+          done
+          gh run download 48811631160 --name reader-SS08-1 -D SS08
+          gh run download 48803174819 --name verified-links-1 -D prior
+          gh run download 48803174819 --name verified-gates-1 -D prior
           python - <<'PY'
-          import json, re
-          targets={'SS09':[45,85,86,87,94,95,110,111,485,488,527,528,529,531,532,533,540,541,555],
-                   'SS08':[102,106,108,110,111,128,129],'SS06':[189,309,310,311,312,313,315],
-                   'LS20':[102,104,108,113,120,122,123,127,128,131,145,151,154,161,166,170],
-                   'GMAP':[17,18,19,20],'CASC':[67,68],'DICO':[4,5,12],'RSWP':[34,44,55,56,96,106]}
-          source='84e5335d62363673d99ff2bf841f147b1d3ad16e'
-          checked={(x['game'],x['action']):x for x in json.load(open('docs/diagnostics/sic-clarity-lot-5/reader-field-review.json'))['actions']}
-          for l in open('snapshot/run.jsonl.audit.jsonl','rb'):
-              if b'"kind":"action"' not in l[:500]: continue
-              a=json.loads(l)
-              n=a['sequence']
-              g=a.get('code') or a.get('game') or a.get('gameCode')
-              if not g: print(list(a));break
-              if n not in targets.get(g,[]):continue
-              assert a['sourceSha']==source
-              c=a['summary'].get('choice') or {}
-              p=(a.get('availableDecision') or {}).get('proposal') or {}
-              obs=a['receipt']['nativeCheck']
-              old=checked.get((g,n),{})
-              if old: assert old['decisionRef']==a['decisionRef'] and old['returnedRef']==obs['observationRef']
-              for k,v in dict(facts=c.get('facts'),steps=p.get('steps'),check=obs,criterion=old.get('criterion'),summary=list(a['summary']),proposal=list(p)).items():
-                  s=json.dumps(v,separators=(',',':'))
-                  if len(s)<15000:print("PROOF",g,n,k,s)
+          import json
+          from pathlib import Path
+          for game, selected in {'SS06':{0:[24,25,26,27,28,29,325,337],2:[310,311,312,313]},
+                                 'SS08':{0:[97,102,108,120,131,149],1:[102,117,119,122,139],2:[102,119,122]}}.items():
+              assert (Path(game)/'source.sha').read_text().strip()=='8cb573a00d84ff78d026c197ac3d396958070533'
+              def read(root):return json.loads((root/game/'fields.json').read_text())
+              base=read(Path('prior'))
+              current=read(Path('.'))
+              for i, ns in selected.items():
+                  for n in ns:
+                      a,b=base[n-1],current[n-1]
+                      assert all(a[k]==b[k] for k in ('game','level','n','command','before','after'))
+                      f,v=a['fields'][i],b['fields'][i]
+                      assert f['legacy']==v['legacy']
+                      entry=v['options'][0]
+                      print('PANEL9',json.dumps([game,n,a['level'],v['field'],b['criterion'],entry['key'],entry['text'],v['legacy'],f['display']['status'],f['display']['text']],separators=(',',':')))
           PY
