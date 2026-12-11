@@ -37770,11 +37770,11 @@
   "sourceFingerprints": [
     {
       "path": "src/sic/choice-route-rationales.ts",
-      "sha256": "892d837b0c251528bcba662aff78e4683d29386fccd05d7cb99fede203d716c3"
+      "sha256": "e906ceb243b49a71515f74808adee4888110633ec134d88ded6d6b08a490333d"
     },
     {
       "path": "src/sic/choice-structure-rationales.ts",
-      "sha256": "883ea9df5f43d3e5130f73759b5825b0a43f76eb60419e4c82c6144225c312ab"
+      "sha256": "1280ed6c02b94a06eac59bf314b92f5b9a8f9e7bf1857414070e92e9a074e5fd"
     },
     {
       "path": "src/sic/coupled-gauge-route.ts",
@@ -37878,7 +37878,7 @@
     },
     {
       "path": "src/sic/translate-coupled-pieces.ts",
-      "sha256": "55249830d60581fa9f59081a2cb9ca4473cc462f35255fb8eb1b21b8a186dfec"
+      "sha256": "17a59c37fa56cf68c40d70f32fea40b5c90ae1f49de1e336363103d743dd1d45"
     },
     {
       "path": "src/sic/turning-extensions.ts",

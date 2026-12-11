@@ -63,7 +63,14 @@ export function captureChoiceRationale(facts: CaptureChoiceFacts, evidence: read
   if (facts.planned && facts.index === 0 && facts.route) clause = sentences(clause,
     action('rank', { subject: noun('route', { modifier: 'selected' }), state: 'first', instrument: noun('count', { of: noun(facts.routeMethod === 'command_count' ? 'command' : 'capture', { plural: true }) }),
       destination: { preposition: 'among', term: noun('route', { modifier: 'searched', plural: true }) } }));
-  return choiceRationale(criterion, clause, { ...facts }, evidence);
+  const expected = !evidence.length || !evidence.every(Boolean) ? undefined
+    : facts.selection && same(facts.target, facts.focus) ? check(relate('and',
+      action('reveal', { subject: piece, object: noun('landing', { modifier: 'highlighted', plural: true }) }),
+      action('stay', { subject: noun('piece', { article: 'each' }), manner: 'in place' })))
+    : !facts.selection && facts.arrival && facts.victim ? check(relate('and',
+      action('reach', { subject: piece, object: cell(facts.arrival) }),
+      action('disappear', { subject: noun('piece', { location: cell(facts.victim) }) }))) : undefined;
+  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected });
 }
 
 export interface DescentChoiceFacts {
@@ -256,6 +263,35 @@ export interface MetricChoiceFacts {
   candidates: readonly { cost: number; anchor: unknown }[]; target: unknown; transition: unknown; route: readonly unknown[]; obligations: unknown;
   nextPrimitive: unknown; empty: string; cells: readonly { left: number; top: number; right: number; bottom: number }[];
 }
+// Metric cells are indexed by the model, not necessarily in screen order.
+// Derive row and column from the very same measured edges as the board.
+function metricCheck(f: MetricChoiceFacts): Clause | undefined {
+  if (!f.cells.length || f.cells.some(c => ![c.left,c.top].every(v => Number.isSafeInteger(v) && v >= 0))
+    || new Set(f.cells.map(c => c.left + ',' + c.top)).size !== f.cells.length
+    || !f.cells[f.origin] || f.before[f.origin] !== f.sourceColor || !/^\d+$/.test(f.sourceColor)) return;
+  const at = (index: number) => {
+    const p = f.cells[index]!;
+    const column = new Set(f.cells.filter(c => c.left < p.left).map(c => c.left)).size;
+    const row = new Set(f.cells.filter(c => c.top < p.top).map(c => c.top)).size;
+    return cell([column,row]);
+  };
+  const source = at(f.origin);
+  const piece = noun('piece', { ink: Number(f.sourceColor), location: source });
+  if (f.selection) {
+    if (f.after.length !== f.before.length || !f.before.every((ink,i) => f.after[i] === ink)) return;
+    return check(relate('while', action('appear', { subject: noun('outline', { modifier: 'selection' }),
+      destination: { preposition: 'around', term: piece } }),
+      action('stay', { subject: noun('piece', { modifier: 'all', plural: true }), manner: 'in place' })));
+  }
+  if (f.destination === null || f.destination === f.origin || !f.cells[f.destination]
+    || f.after[f.destination] !== f.sourceColor || f.after[f.origin] !== f.effectAfter[f.origin]) return;
+  const exposed = f.after[f.origin];
+  if (exposed === undefined || exposed !== f.empty && !/^\d+$/.test(exposed)) return;
+  return sentences(check(action('reach', { subject: piece, object: at(f.destination) })),
+    check(exposed === f.empty ? action('be', { subject: noun('cell', { location: source }), state: 'empty' })
+      : action('appear', { subject: noun('piece', { article: 'a', ink: Number(exposed) }), location: source })));
+}
+
 export function metricChoiceRationale(facts: MetricChoiceFacts, evidence: readonly string[]) {
   const source = facts.cells[facts.origin], sourceCell = source ? pixel([source.left, source.top]) : noun('cell', { modifier: 'unverified' });
   const destination = facts.destination === null ? undefined : facts.cells[facts.destination];
@@ -318,5 +354,6 @@ export function metricChoiceRationale(facts: MetricChoiceFacts, evidence: readon
         : action('use', { subject: noun('tie', { of: noun('cost') }), object: noun('order', { of: noun('anchor') }) })
         : action('find', { subject: noun('search'), object: count('route', 1, undefined, 'complete'), extent: count('command', facts.cost) }));
   }
-  return choiceRationale(criterion, clause, { ...facts }, evidence);
+  const expected = evidence.length && evidence.every(Boolean) ? metricCheck(facts) : undefined;
+  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected });
 }

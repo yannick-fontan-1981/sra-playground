@@ -1,3 +1,4 @@
+import { assemblyCheck } from './choice-preparation-checks.ts';
 import { materialAssemblyChoice } from './choice-access-rationales.ts';
 import { materialAssemblyRationale, type AssemblySelectionWitness } from './choice-material-assembly.ts';
 import { measureTypedCarriers, typedReplacementCandidate, typedMaterialDescendants, typedMaterialRequests,
@@ -481,7 +482,9 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
         ref, rows, scene, choice, marked: local.marked, replacement: local.replacement, selected: local.selected,
         ...(local.selectionWitness ? { selectionWitness: local.selectionWitness } : {}),
         requests: openFrames, filled: local.filled, deliveries: local.deliveries ?? [],
-      }) ?? materialAssemblyChoice(rationaleFacts, evidence);
+      }) ?? assemblyCheck(materialAssemblyChoice(rationaleFacts, evidence), {
+        click: choice.piece.point, child: choice.child?.point, frame: choice.request?.point,
+      });
       return { status: 'proposed', kind: family, local, scene, choice, strategy, actions, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, point_binding: pointBinding,
           resolutionExplanation: { ...explainAssemblyStep(strategy, choice, local),

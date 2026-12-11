@@ -2,7 +2,7 @@
 
 ## Série 22 · En cours · 21 jeux
 
-Départ `9b606026`, main `1e48ce6c` déjà intégré. ZIP strict S21 vérifié par SHA-256, comparaison des 837 gestes avec les décisions signées, 2 127 admissions. Pour les 19 autres jeux, les [huit groupes](series-22-panel.json) utilisent les durées murales de F. LF52 reste isolé. Le premier passage conserve tout l’arbre src de S21. Comparer séparément les trois champs avant d’admettre du texte. Ne pas publier ni fusionner.
+Départ `9b606026`, main `1e48ce6c` déjà intégré. ZIP strict S21 vérifié par SHA-256, comparaison des 837 gestes avec les décisions signées, 2 127 admissions. Pour les 19 autres jeux, les [huit groupes](series-22-panel.json) utilisent les durées murales de F. LF52 reste isolé. Le premier passage conserve tout l’arbre src de S21. Le [passage de référence](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48709071123) mesure les producteurs S21. Les changements des deux jeux principaux sont dans `704689bf` et `16bbd54c`. Les autres groupes relisent les questions de contact, de sélection, de transport, de programmation et de rotation. Sur le groupe isolé LF52, conserver le témoin de référence et attendre le contrôle strict sur la source finale. Ne pas publier ni fusionner.
 
 ## Série 21 · Terminée · SS01 et SS05
 
