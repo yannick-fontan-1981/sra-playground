@@ -1,5 +1,5 @@
 """Compile verified native receipts and the independent editorial decisions."""
-import json, sys, pathlib
+import json, sys, pathlib, hashlib
 from datetime import datetime
 here=pathlib.Path(__file__).resolve().parent
 def read(p): return json.loads(pathlib.Path(p).read_text())
@@ -19,9 +19,11 @@ assert manifest['strict']['status']=='verified'
 signed=read(here/'series-23-review.json')['decisions']
 previous=read(here/'series-22-review.json')['decisions']
 channels=['Why','Check','Observed']
-import hashlib
-reports_registry=hashlib.sha256(Path('src/sic/exact-field-reviews.json').read_bytes()).hexdigest()
+reports_registry=hashlib.sha256(pathlib.Path('src/sic/exact-field-reviews.json').read_bytes()).hexdigest()
 rows=[]; browsers=[]; timings=[]
+added={}
+for vote in read(here/'votes-23.json')['votes']:
+ added.setdefault((vote['game'],vote['channel']),set()).update(vote['actions'])
 for index,folder in enumerate(folders):
  report=reports[index]
  browser=read(folder/'viewer/viewer.json')
@@ -49,11 +51,13 @@ for index,folder in enumerate(folders):
     white=[r['action'] for r in coverage['fields'] if any(v['status']=='composed_qualified' for v in r['channels'][k])]
     old=baseline[game]['fields'][k]['white']
     assert set(old)<=set(white)
+    assert set(white)==set(old)|added.get((game,k),set())
     counts[k]=dict(before=len(old),white=len(white),orange=g['actions']-len(white))
   else:
    live=read(folder/(game+'-fields.json'))
    for k in channels:
     admitted=[r for r in signed if r['game']==game and k in r['approved']]
+    assert {r['action'] for r in admitted}==set(baseline[game]['fields'][k]['white'])|added.get((game,k),set())
     for r in admitted:
      assert r['text'][k]==live[r['action']-1]['text'][k]
      assert r['signatures'][k]==live[r['action']-1]['signatures'][k]
