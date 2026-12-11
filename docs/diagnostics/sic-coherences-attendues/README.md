@@ -1,6 +1,6 @@
 # Bibliothèque de cohérences attendues
 
-**BCA · Cadrage du 11 décembre 2026** · [Commencer le lot 01](REPRISE.md) · [Protocole et fiche](PROTOCOLE.md) · [14 familles candidates](familles.csv) · [109 jeux](corpus-109.csv) · [23 situations du pilote](pilote.csv)
+**BCA · Pilote clos le 11 décembre 2026** · [Bilan du lot 01](lot-01/BILAN.md) · [Reprendre le lot 02](REPRISE.md) · [Protocole et fiche](PROTOCOLE.md) · [14 familles candidates](familles.csv) · [109 jeux](corpus-109.csv) · [23 situations du pilote](pilote.csv)
 
 **Question.** Un agent peut-il remarquer qu’une relation reste à expliquer, choisir une expérience qui la départage d’une autre, puis utiliser le résultat dans un jeu inédit ? L’inventaire commence par les moments où cette question se pose, y compris les hésitations, les actions sans effet et les échecs.
 
@@ -35,7 +35,7 @@ La [trace native distincte](../sic-generalisation/G03/PRSM.md) rapporte 18 ouver
 | Ni démarche indexée ni test R11 dans ces deux extraits | 35 |
 | Total F | **109** |
 
-Les 35 jeux du dernier groupe ont aussi des traces F. Pour eux, partir des critères, des décisions et des retours archivés. La présence d’une piste dans 74 jeux ne mesure aucune compétence. **Aucune fiche BCA n’est encore qualifiée.** PRSM est un cas externe, hors dénominateur. Voir [les versions et empreintes](sources.json).
+Les 35 jeux du dernier groupe ont aussi des traces F. Pour eux, partir des critères, des décisions et des retours archivés. La présence d’une piste dans 74 jeux ne mesure aucune compétence. Les [23 fiches rétrospectives](lot-01/fiches.jsonl) sont vérifiées. Aucune qualification de compétence n’en découle. PRSM est un cas externe, hors dénominateur. Voir [les versions et empreintes](sources.json).
 
 ## Ordre du chantier
 
