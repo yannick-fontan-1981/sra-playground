@@ -1,5 +1,7 @@
 # Reprendre la généralisation à partir des explications
 
+**Priorité du 11 décembre** · [Inventaire et qualification G01–G06](../sic-generalisation/README.md). Le prompt EBG 08 ci-dessous reste une piste distincte, en attente.
+
 **Lot 07 clos le 11 décembre 2026.** [Bilan scientifique](lots/07-priorite/BILAN.md) · [Protocole initial](lots/07-priorite/PROTOCOLE.md) · [Complément exploratoire](lots/07-priorite/COMPLEMENT.md) · [Témoin](lots/07-priorite/TEMOIN.md) · [Six résultats](lots/07-priorite/validation.json) · [Reçus durables](lots/07-priorite/recus) · [Méthode](lots/07-priorite/METHODE.md).
 
 ## Références
