@@ -64,8 +64,16 @@ test('An open passage with a free mark starts a new route at the real outline an
   const gate = { at: '13,13', closed: false, marks: ['16,7','7,10'], occupied: ['16,7'] };
   const read = () => renderSentence(fieldCarryStepChoice(p, 0, { ...plain, movedSupport: true, supportAt: '10,4' },
     '22,16', 3, [gate]).clause);
-  assert.match(read(), /passage at row 5, column 5 is open although the mark at row 4, column 3 is empty/);
+  assert.match(read(), /passage at row 5, column 5 is open although the outline stays beside the mark at row 4, column 3/);
   assert.match(read(), /new route from row 3, column 3.*Right should move the support at row 2, column 3/);
+  gate.occupied.push('7,10');
+  assert.doesNotMatch(read(), /is open/);
+  const cover = { ...gate, at:'7,10', closed:true };
+  const fromBarrier = fieldCarryStepChoice(p, 0, { ...plain, movedSupport: true, supportAt: '10,4' },
+    '22,16', 3, [gate,cover]);
+  assert.match(renderSentence(fromBarrier.clause), /open although the outline stays beside the mark/);
+  assert.doesNotMatch(renderSentence(fromBarrier.clause), /is empty/);
+  gate.occupied.pop();
   gate.closed = true;
   assert.doesNotMatch(read(), /is open/);
   gate.closed = false;

@@ -109,15 +109,23 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
   const resolved = !index && !controls.length && !probe && supportShift && !bridge.linked
     && supportRef === evidence[0] && memory.supportAt && before.supports.includes(memory.supportAt)
     && memory.supportAt !== supportShift.from ? linked.filter(g => {
-      return !g.closed && g.occupied.length
-        && g.marks.length > g.occupied.length && g.occupied.every(k => held.includes(k))
-        && g.marks.every(k => g.occupied.includes(k) === occupants(before).includes(k));
+      // A mark can itself show a closed barrier. Its changed pixels count
+      // as coverage in the gate reader, but do not locate an actor there.
+      const filled = g.marks.filter(k => occupants(before).includes(k));
+      return !g.closed && filled.length > 0 && filled.length < g.marks.length
+        && filled.every(k => g.occupied.includes(k) && held.includes(k))
+        && g.occupied.every(k => filled.includes(k) || (g.marks.includes(k)
+          && linked.some(other => other.at === k && other.closed && other.marks.includes(k))));
     }) : [];
   const access = resolved.length === 1 ? resolved[0] : undefined;
   if (access) {
-    const empty = access.marks.filter(k => !access.occupied.includes(k));
-    why.push(relate('although', action('be', { subject: group('passage',[access.at]), state: 'open' }),
-      action('be', { subject: group('mark',empty), state: 'empty' })));
+    const empty = access.marks.filter(k => !occupants(before).includes(k));
+    const adjacent = empty.filter(k => point(k).reduce((sum,v,i) => sum + Math.abs(v-point(before.actor)[i]!),0) === pitch);
+    if (adjacent.length === 1) why.push(relate('although',
+      action('be', { subject: group('passage',[access.at]), state: 'open' }),
+      action('stay', { subject: noun('outline'), destination: { preposition: 'beside', term: group('mark',adjacent) } })));
+    else why.push(relate('although', action('be', { subject: group('passage',[access.at]), state: 'open' }),
+      action('occupy', { subject: noun('piece', { article: 'no' }), object: group('mark',empty) })));
     why.push(action('begin', { object: noun('route', { modifier: 'new' }), origin: at(before.actor),
       purpose: action('cross', { object: noun('gap') }) }));
   }

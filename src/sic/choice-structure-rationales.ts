@@ -1,3 +1,4 @@
+import { carrierExpectation } from './choice-carrier-expectation.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, type Clause } from './reasoning-english.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
@@ -313,6 +314,7 @@ export function coupledNetworkRationale(facts: CoupledNetworkFacts, evidence: re
 }
 
 export interface CarrierChoiceFacts {
+  grid?: { pitch: number; unit: number; phase: NativePoint; offset: NativePoint; width: number; height: number };
   stage: 'probe' | 'move' | 'select' | 'jump'; command: string; source: NativePoint | null; landing: NativePoint | null;
   intermediate?: NativePoint; dock: boolean; peerTrial: boolean; reframes: boolean; purpose: 'solve' | 'reduce' | 'reveal' | 'survey_ingress';
   beforePieces: number; afterPieces?: number; knownVector?: NativePoint; wantedVector?: NativePoint; pendingJump?: { source: NativePoint; landing: NativePoint; railMoves: number };
@@ -375,7 +377,7 @@ export function carrierChoiceRationale(facts: CarrierChoiceFacts, evidence: read
           : action('change', { subject: noun('return', { modifier: 'earlier' }), object: noun('group', { of: noun('support', { modifier: 'visible', plural: true }) }), tense: 'past' });
     clause = relate('and', observed, clause);
   }
-  return choiceRationale(criterion, clause, { ...facts }, evidence, { goal: check(action('reduce', { object: noun('group', { of: noun('piece', { plural: true }) }), tense: 'can' })) });
+  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected: carrierExpectation(facts, evidence), goal: check(action('reduce', { object: noun('group', { of: noun('piece', { plural: true }) }), tense: 'can' })) });
 }
 
 export interface MarkerChoiceFacts {
