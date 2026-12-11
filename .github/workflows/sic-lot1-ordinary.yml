@@ -82,11 +82,13 @@ jobs:
           if [[ -f scripts/audit-sic-lot1-circuit.mjs ]]; then
             node scripts/audit-sic-lot1-circuit.mjs "$out/circuit.json"
             node --test tests/sic-lot1-circuit.test.mjs
-            CIRCUITS="$out/circuit.json" COMPARISONS="$out/candidates.json" node scripts/sign-sic-lot1-ordinary.mjs --write
+            CIRCUITS="$out/circuit.json" COMPARISONS="$out/candidates.json" node scripts/sign-sic-lot1-ordinary.mjs
             cp src/sic/decision-reading-reviews.json "$out/"
           fi
           npm run build > "$RUNNER_TEMP/report/build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/report/build.log" | cut -c1-260; exit 1; }
           sha256sum dist/index.html dist/assets/*js > "$RUNNER_TEMP/report/bundle.sha256"
+          git diff --exit-code --stat -- src/sic/decision-reading-reviews.json src/sic/exact-field-reviews.json
+          sha256sum src/sic/decision-reading-reviews.json
           mapfile -t suite < <(jq -r '.unitTests[]' "$D/series.json")
           suite+=(tests/sic-{measurement-context,path-detail,observation-limit}-reading.test.mjs tests/sic-lot1-tenth.test.mjs)
           shopt -s nullglob

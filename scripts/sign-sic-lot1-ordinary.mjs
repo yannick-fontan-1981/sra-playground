@@ -78,7 +78,7 @@ for(const {game:g} of load(d+'counts.json')){
           if(fresh && canonical(fresh.text)===canonical(b.candidate)){
             certificates.add(fresh.digest); counts.reading[j]++;
           }else if(fresh && alternative && alternative.text===fresh.text && alternative.review===b.candidate && alternative.justification){
-            console.log('VARIANT',JSON.stringify([g,step.action,field,fresh.text,b.candidate,fresh.digest]));
+            if(process.argv.includes('--write')) console.log('VARIANT',JSON.stringify([g,step.action,field,fresh.text,b.candidate,fresh.digest]));
             certificates.add(fresh.digest); counts.variant[j]++;
           }else if(fresh && g==='DC22' && [195,196].includes(step.action) && reading.comparison){
             // Six hand-checked variants. The production code has no action lookup.
@@ -100,7 +100,7 @@ for(const {game:g} of load(d+'counts.json')){
 }
 console.log(JSON.stringify(total));
 assert.deepEqual(total,{signed:1143,reset:3,potential:2774,other:7741});
-const result={total,samples},file=d+'concordances.json';
+const result={total,samples};
 assert.deepEqual(result,load(d.replace('campaign-10','campaign-9')+'concordances.json'));
 assert.deepEqual(result,load(d+'concordances.json'));
 assert.ok(summary.find(x=>x.game==='DC22').variant.every(n=>n>=2));

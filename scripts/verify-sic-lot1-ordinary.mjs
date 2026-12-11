@@ -121,12 +121,14 @@ async function proof(page, data, report) {
     assert.deepEqual(link.comparison,[link.before,link.after]);
     await id(n).screenshot({path:join(directory,'DC22-'+n+'.png')});
   }
+  console.log('PROOFS',JSON.stringify(report.links));
   assert.equal(report.links[1].after,report.links[0].before);
   report.links.push({from:195,to:196,opened:'5:196:comparison'});
 }
 
 async function inspect(page, game, report) {
   const session=pinned(game), data=reference(game);
+  const reviewedDigests=new Set(read('src/sic/decision-reading-reviews.json'));
   assert.equal(data.sourceSha,session.sourceSha);
   report.start=Date.now();
   report.url='/?game='+game+'&runThrough='+session.target+'#playground';
@@ -157,6 +159,7 @@ async function inspect(page, game, report) {
   const coverage=await q('[data-sic-coverage-field]').evaluateAll(rows=>rows.map(row=>[row.dataset.sicCoverageField,
     ...Array.from(row.cells).slice(1).map(c=>Number(c.textContent))]));
   report.coverage=coverage;
+  console.log("VISIBLE",game,JSON.stringify(coverage));
   const controls=q('#sic-summary-pane .sic-resolution-controls').first();
   await controls.locator('select').nth(1).selectOption('full');
   for (const {level,actions} of session.levelStats) {
@@ -217,6 +220,7 @@ async function inspect(page, game, report) {
         if (normalize(span.text)!==normalize(ref.candidate)) {
           report.variants.push({at,variant:span.variant,text:span.text,review:ref.candidate});
           assert.match(span.variant??'',/^reading-[0-9a-f]{64}$/,at);
+          assert.ok(reviewedDigests.has(span.variant.slice(8)),at);
         }
       }
     }
@@ -234,6 +238,9 @@ async function inspect(page, game, report) {
     assert.match(confirmed.text[2],/confirms the grip/i);
   }
   assert.deepEqual(report.errors,[]);
+  const receipts=report.rows.filter(row=>row.fields.some(f=>f.status==='composed_qualified'));
+  const example=receipts.find(row=>row.fields.every(f=>f.status==='composed_qualified'))??receipts[0];
+  console.log('EXAMPLE',game,JSON.stringify(example));
   const stats={game,sha,start:report.start,replayEnd:report.replayEnd,end:Date.now(),
     chromium:report.chromium,verdict:report.verdict,levels:session.target,actions:session.actions,
     counts,variants:report.variants.length,links:report.links.length,reset:!!report.reset};
