@@ -1,12 +1,17 @@
 # Reprise — SIC explicabilité, lot 3
 
-## Série 20 · Revue terminée, contrôle strict en cours
+## Série 20 · Terminée · SS01 et SS05
 
-Branche `codex/sic-clarity-lot-3`, départ `3d239957`. Corrections `af963e24`, `2bc0b941`, `a5f67b85`. Premier rejeu depuis L1 réussi (run 48690750190, artefact 16477940693). Empreintes historiques réconciliées sur `4beda3a6`. Le second rejeu [48692480451](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48692480451) sur `e3ba159b` allège le guidage et les énumérations. Artefact 16478531080, SHA-256 `7197582acd9e313c196e22a0cb92ac98f472173088f6c1ec4c7d23deb1efdecf`. La validation locale retrouve les mêmes 837 décisions et preuves. [Revue](series-20.md) et [notes](SCORES.md). Synchronisation après campagne, `origin/main` à `1e48ce6c` déjà intégré. Aucun déploiement.
+Branche `codex/sic-clarity-lot-3`, départ `3d239957`. Corrections `af963e24`, `2bc0b941`, `a5f67b85`. Premier rejeu depuis L1 réussi (run 48690750190, artefact 16477940693). Empreintes historiques réconciliées sur `4beda3a6`. Le second rejeu [48692480451](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48692480451) sur `e3ba159b` allège le guidage et les énumérations. Artefact 16478531080, SHA-256 `7197582acd9e313c196e22a0cb92ac98f472173088f6c1ec4c7d23deb1efdecf`. La validation locale retrouve les mêmes 837 décisions et preuves. [Revue](series-20.md) et [notes](SCORES.md). Synchronisation après campagne, `origin/main` à `1e48ce6c` déjà intégré. Aucune fusion vers main ni publication.
 
-- SS01 obtient 4,3 sur 5, avec 1028 blancs et 304 orange. Les 26 Check absents sont composés, dont 26 admis. Les comptages en tête d’Observed passent de 199 à 29.
+- SS01 obtient 4,3 sur 5, avec 1 028 blancs et 304 orange. Les 26 Check absents sont composés, dont 26 admis. Les comptages en tête d’Observed passent de 199 à 29.
 - SS05 obtient 4,3 sur 5, avec 845 blancs et 334 orange. Les 32 Check absents sont composés, dont 28 admis. Les comptages en tête d’Observed passent de 106 à 0.
 - Préserver les 1 873 admissions, dont les 1 336 de série 19. La revue compare chaque champ à l’hérité. Le registre exact correspond à 566 Why, 767 Check et 540 Observed.
+
+Dernier code vérifié `215cb2d2278c97b539ae341c3d94620ef0a96b88`, [run 48693735847](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48693735847), [artefact 16479487415](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48693735847/artifacts/16479487415), SHA-256 `975f79eef61bf6bf89e3ccdb8206a8f50f5943fd44b4ddad4381682dbd5e4956`.
+La [validation](series-20-validation.json) confirme 16 niveaux et 837 gestes depuis L1 avec les budgets, les reprises et les preuves de référence. TypeScript, 223 tests ciblés, 2 418 contrôles négatifs et Chromium sur 135 décisions, 405 champs, 400 images et 1 110 liens. La [continuité](series-20-continuity.json) couvre 175 niveaux protégés et les parcours complémentaires de SS08 et SS09. Réutiliser ces reçus et [les comparaisons](series-20-review.json) avant tout rejeu. Les positions en octets de la revue se rapportent à l’artefact 16478531080.
+
+**Prochaine campagne.** SS01 conserve 29 Observed ouverts par un nombre de pixels. Distinguer les 31 gestes sans preuve visuelle exploitable des cas où la preuve existe mais le texte reste faible. Commencer par Up à A13, les entrées A4–7 et A193–197, les marches A42–44 et A57–60, puis Space à A49 et A66. Le reset L6 de séquence 279 reste distinct des gestes dans l’audit. Sur SS05, reprendre les Check redondants A261, A286, A288 et A294, les Why répétitifs A153–229 et les contrôles à plusieurs marques. Préserver les 1 873 admissions et la sélection effective avant de prolonger le plan.
 
 ## Série 19 · Terminée · SS01 et SS05
 

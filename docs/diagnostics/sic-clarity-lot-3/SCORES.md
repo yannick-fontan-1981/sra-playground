@@ -34,7 +34,7 @@ La [lecture des 837 gestes](series-20.md) évalue les formulations composées su
 
 | Jeu | Note sur 5 | Why blancs | Check blancs | Observed blancs | Blancs avant → après | Orange avant → après |
 |---|---:|---:|---:|---:|---:|---:|
-| SS01 | 4,0 → 4,3 | 337 | 379 | 312 | 710 (53,3 %) → 1028 (77,2 %) | 622 (46,7 %) → 304 (22,8 %) |
+| SS01 | 4,0 → 4,3 | 337 | 379 | 312 | 710 (53,3 %) → 1 028 (77,2 %) | 622 (46,7 %) → 304 (22,8 %) |
 | SS05 | 3,9 → 4,3 | 229 | 388 | 228 | 626 (53,1 %) → 845 (71,7 %) | 553 (46,9 %) → 334 (28,3 %) |
 
 ## Série 19
