@@ -58,3 +58,9 @@ Les trois séries ont été reconstruites sur le même lot de preuves. Chacune c
 | Autres parcours | 10 | 24 | 5 | 0 | 40 |
 
 Les 77 refus comprennent 32 concordances signées, 26 empreintes potentielles et 19 variantes moins utiles à la lecture. Les tests comprennent les hypothèses contradictoires et ambiguës. Les registres conservent aussi les preuves négatives. La comparaison des 11 661 champs a réussi, tout comme les 20 tests spécifiques. La validation complète sur source figée reste à lancer.
+
+## Gel et contrôles intermédiaires
+
+Le gel technique [0b42d552](https://github.com/yannick-fontan-1981/sra-playground/commit/0b42d55215b144f0ff29d485df2f6f305367c5a8) est évalué par le [run 48711166137](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48711166137). La comparaison avec les 21 fichiers d’audit de C7 est exacte, y compris les refus et les textes affichés. Deux reconstructions indépendantes de C8 donnent les mêmes fichiers. Les 81 témoins restent identiques. Le contrôle local des 27 jeux protégés et ses quatre recoupements sur tickets ont réussi.
+
+Les notes placent DC22, G50T et SS03 à 4,8. Les dix-huit autres jeux atteignent 4,7. Les 29 nouvelles correspondances de SS03, les 13 reproductions conservées et les textes préécrits du résumé ordinaire restent séparés. La qualification distante et la vérification finale de main restent à consigner.
