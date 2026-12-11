@@ -1,5 +1,7 @@
 # SIC · Lot 2 · Campagne 6 en cours
 
+[Série 4](campaign-6/serie4.md) · 34 retours de SS07 isolés pour la prochaine lecture, sans promotion automatique. [Projection sur les deux sources](campaign-6/checks/joint.json) conforme.
+
 Série 3, [56 reformulations de SK48 et LOGI](campaign-6/serie3.md). Contrôle commun en préparation.
 
 Série 2, [onze conditions immédiates](campaign-6/serie2.md) dont la première case du trajet préparatoire. Les onze retours hérités restent en orange.
