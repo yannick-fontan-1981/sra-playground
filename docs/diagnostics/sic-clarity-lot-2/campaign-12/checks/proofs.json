@@ -1,0 +1,2669 @@
+{
+  "coordinates": "one-based column, row",
+  "BP35": {
+    "archiveSha256": "c5128422c8329e19e9b4c9ba83294d86e2c89d3ad6e4b59e739fc8a61f5e6cb9",
+    "checks": {
+      "361": {
+        "pixelShift": -10,
+        "logicalRowsUp": 2,
+        "reversalConfirmed": false
+      }
+    }
+  },
+  "SS07": {
+    "archiveSha256": "7bf939e69a82644459a143087619783de15afd7f1e2fce28303f86f8af5ac96a",
+    "checks": {
+      "115": {
+        "actor": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "partner": [
+          [
+            12,
+            12
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "target": [
+          8,
+          16
+        ],
+        "gates": [
+          [
+            [
+              13,
+              6
+            ],
+            false,
+            false
+          ],
+          [
+            [
+              6,
+              9
+            ],
+            false,
+            false
+          ],
+          [
+            [
+              8,
+              15
+            ],
+            true,
+            true
+          ]
+        ],
+        "effect": "partner moved"
+      },
+      "162": {
+        "actor": [
+          [
+            14,
+            12
+          ],
+          [
+            14,
+            12
+          ]
+        ],
+        "partner": [
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "target": [
+          12,
+          11
+        ],
+        "gates": [],
+        "effect": "transferred pattern"
+      },
+      "174": {
+        "actor": [
+          [
+            13,
+            11
+          ],
+          [
+            13,
+            11
+          ]
+        ],
+        "partner": [
+          [
+            14,
+            12
+          ],
+          [
+            14,
+            12
+          ]
+        ],
+        "target": [
+          12,
+          11
+        ],
+        "gates": [],
+        "effect": "transferred pattern"
+      },
+      "180": {
+        "actor": [
+          [
+            14,
+            12
+          ],
+          [
+            14,
+            11
+          ]
+        ],
+        "partner": [
+          [
+            15,
+            11
+          ],
+          [
+            15,
+            11
+          ]
+        ],
+        "target": [
+          14,
+          10
+        ],
+        "gates": [],
+        "effect": "checkerboard, bearing capacity untested"
+      },
+      "182": {
+        "actor": [
+          [
+            14,
+            10
+          ],
+          [
+            15,
+            10
+          ]
+        ],
+        "partner": [
+          [
+            15,
+            11
+          ],
+          [
+            15,
+            11
+          ]
+        ],
+        "target": [
+          16,
+          10
+        ],
+        "gates": [],
+        "effect": "checkerboard, bearing capacity untested"
+      },
+      "204": {
+        "actor": [
+          [
+            18,
+            11
+          ],
+          [
+            18,
+            12
+          ]
+        ],
+        "partner": [
+          [
+            17,
+            11
+          ],
+          [
+            17,
+            11
+          ]
+        ],
+        "target": [
+          18,
+          13
+        ],
+        "gates": [],
+        "effect": "checkerboard, bearing capacity untested"
+      },
+      "249": {
+        "actor": [
+          [
+            7,
+            11
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "partner": [
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ]
+        ],
+        "target": [
+          9,
+          11
+        ],
+        "gates": [
+          [
+            [
+              6,
+              8
+            ],
+            true,
+            true
+          ]
+        ],
+        "effect": "checkerboard, bearing capacity untested"
+      },
+      "272": {
+        "actor": [
+          [
+            8,
+            11
+          ],
+          [
+            9,
+            11
+          ]
+        ],
+        "partner": [
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ]
+        ],
+        "target": [
+          10,
+          11
+        ],
+        "gates": [
+          [
+            [
+              6,
+              8
+            ],
+            true,
+            true
+          ]
+        ],
+        "effect": "checkerboard, bearing capacity untested"
+      },
+      "287": {
+        "actor": [
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            12
+          ]
+        ],
+        "partner": [
+          [
+            3,
+            10
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "target": [
+          13,
+          12
+        ],
+        "gates": [
+          [
+            [
+              10,
+              16
+            ],
+            false,
+            false
+          ]
+        ],
+        "effect": "still closed"
+      },
+      "293": {
+        "actor": [
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "partner": [
+          [
+            3,
+            10
+          ],
+          [
+            3,
+            10
+          ]
+        ],
+        "target": [
+          7,
+          6
+        ],
+        "gates": [
+          [
+            [
+              10,
+              16
+            ],
+            false,
+            true
+          ]
+        ],
+        "effect": "opened"
+      },
+      "331": {
+        "actor": [
+          [
+            7,
+            10
+          ],
+          [
+            8,
+            10
+          ]
+        ],
+        "partner": [
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "target": [
+          9,
+          10
+        ],
+        "gates": [
+          [
+            [
+              9,
+              6
+            ],
+            false,
+            false
+          ],
+          [
+            [
+              15,
+              10
+            ],
+            false,
+            false
+          ],
+          [
+            [
+              12,
+              16
+            ],
+            false,
+            false
+          ],
+          [
+            [
+              13,
+              16
+            ],
+            false,
+            false
+          ]
+        ],
+        "effect": "checkerboard, bearing capacity untested"
+      },
+      "392": {
+        "actor": [
+          [
+            19,
+            17
+          ],
+          [
+            19,
+            17
+          ]
+        ],
+        "partner": [
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            6
+          ]
+        ],
+        "target": [
+          13,
+          3
+        ],
+        "gates": [
+          [
+            [
+              12,
+              16
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              13,
+              16
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              15,
+              10
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              9,
+              6
+            ],
+            true,
+            true
+          ],
+          [
+            [
+              10,
+              13
+            ],
+            false,
+            false
+          ]
+        ],
+        "effect": "partner moved, reciprocal identity unknown"
+      }
+    }
+  },
+  "COLM": {
+    "archiveSha256": "944cf20c68647692034e2dfab1a3a5dc0580f31b12c855e8a682d3f38dd02522",
+    "checks": {
+      "39": {
+        "before": [
+          [
+            38,
+            3
+          ],
+          [
+            44,
+            3
+          ]
+        ],
+        "after": [
+          [
+            35,
+            9
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            47,
+            3
+          ]
+        ],
+        "unique": false
+      }
+    }
+  },
+  "CWSE": {
+    "archiveSha256": "950d0efbc346b4a6d79f500a9ed9b71b6fea3f5b770a2020e6cb12c0f4a080b9",
+    "checks": {
+      "10": {
+        "witness": 8,
+        "firstClick": [
+          62,
+          56
+        ],
+        "click": [
+          56,
+          50
+        ],
+        "exchangedPatches": true
+      }
+    }
+  },
+  "RECR": {
+    "archiveSha256": "80c3584de2d917bc890dec9450330bddf3a7cce239eca3909849f126f3656a5d",
+    "checks": {
+      "10": {
+        "click": [
+          57,
+          51
+        ],
+        "oppositeCorner": [
+          58,
+          52
+        ],
+        "nextClick": [
+          60,
+          51
+        ],
+        "otherArea": 4,
+        "unchanged": true
+      },
+      "11": {
+        "click": [
+          60,
+          51
+        ],
+        "oppositeCorner": [
+          61,
+          52
+        ],
+        "nextClick": [
+          57,
+          46
+        ],
+        "otherArea": 4,
+        "unchanged": true
+      },
+      "12": {
+        "click": [
+          57,
+          46
+        ],
+        "oppositeCorner": [
+          58,
+          47
+        ],
+        "nextClick": [
+          57,
+          56
+        ],
+        "otherArea": 4,
+        "unchanged": true
+      },
+      "13": {
+        "click": [
+          57,
+          56
+        ],
+        "oppositeCorner": [
+          58,
+          57
+        ],
+        "nextClick": [
+          14,
+          46
+        ],
+        "otherArea": 4,
+        "unchanged": true
+      },
+      "14": {
+        "click": [
+          14,
+          46
+        ],
+        "oppositeCorner": [
+          15,
+          47
+        ],
+        "nextClick": [
+          60,
+          46
+        ],
+        "otherArea": 4,
+        "unchanged": true
+      },
+      "15": {
+        "click": [
+          60,
+          46
+        ],
+        "oppositeCorner": [
+          61,
+          47
+        ],
+        "nextClick": [
+          32,
+          25
+        ],
+        "otherArea": 115,
+        "unchanged": true
+      },
+      "44": {
+        "click": [
+          57,
+          51
+        ],
+        "oppositeCorner": [
+          58,
+          52
+        ],
+        "nextClick": [
+          60,
+          51
+        ],
+        "otherArea": 4,
+        "unchanged": true
+      },
+      "45": {
+        "click": [
+          60,
+          51
+        ],
+        "oppositeCorner": [
+          61,
+          52
+        ],
+        "nextClick": [
+          57,
+          46
+        ],
+        "otherArea": 4,
+        "unchanged": true
+      },
+      "46": {
+        "click": [
+          57,
+          46
+        ],
+        "oppositeCorner": [
+          58,
+          47
+        ],
+        "nextClick": [
+          57,
+          56
+        ],
+        "otherArea": 4,
+        "unchanged": true
+      },
+      "47": {
+        "click": [
+          57,
+          56
+        ],
+        "oppositeCorner": [
+          58,
+          57
+        ],
+        "nextClick": [
+          14,
+          46
+        ],
+        "otherArea": 4,
+        "unchanged": true
+      },
+      "48": {
+        "click": [
+          14,
+          46
+        ],
+        "oppositeCorner": [
+          15,
+          47
+        ],
+        "nextClick": [
+          60,
+          46
+        ],
+        "otherArea": 4,
+        "unchanged": true
+      },
+      "49": {
+        "click": [
+          60,
+          46
+        ],
+        "oppositeCorner": [
+          61,
+          47
+        ],
+        "nextClick": [
+          53,
+          52
+        ],
+        "otherArea": 183,
+        "unchanged": true
+      }
+    }
+  },
+  "CATR": {
+    "archiveSha256": "90d652c547310ef71bc91f476b5fcb2fab46661c35f6993b3884a67b06bfac3f",
+    "checks": {
+      "110": {
+        "click": [
+          11,
+          48
+        ],
+        "targetRows": [
+          46,
+          50
+        ],
+        "lowerColumns": [
+          11,
+          32
+        ],
+        "verifiedFrames": 8
+      }
+    }
+  },
+  "display": {
+    "decisiveWhiteC11": 743,
+    "decisiveWhiteC12": 749,
+    "orangeFieldsPerAction": {
+      "0": 2673,
+      "1": 1025,
+      "2": 190,
+      "3": 0
+    },
+    "fullyOrange": {},
+    "doubleOrangeDecisive": 53,
+    "doubleOrange": [
+      {
+        "game": "BP35",
+        "sequence": 68,
+        "level": 3,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 75,
+        "level": 3,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 76,
+        "level": 3,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 84,
+        "level": 3,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 85,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 86,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 87,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 88,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 89,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 90,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 91,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 92,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 110,
+        "level": 4,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 126,
+        "level": 5,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 154,
+        "level": 6,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 195,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 197,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 203,
+        "level": 7,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 205,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 207,
+        "level": 7,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 209,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 211,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 212,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 215,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 219,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 223,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 224,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 226,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 228,
+        "level": 7,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 231,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 259,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 272,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 286,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 311,
+        "level": 9,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 318,
+        "level": 9,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 336,
+        "level": 9,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 350,
+        "level": 9,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 351,
+        "level": 9,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 352,
+        "level": 9,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "BP35",
+        "sequence": 353,
+        "level": 9,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 354,
+        "level": 9,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 355,
+        "level": 9,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 356,
+        "level": 9,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "BP35",
+        "sequence": 357,
+        "level": 9,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 22,
+        "level": 1,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "SS07",
+        "sequence": 23,
+        "level": 1,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 24,
+        "level": 1,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 26,
+        "level": 1,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "SS07",
+        "sequence": 56,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "SS07",
+        "sequence": 175,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "SS07",
+        "sequence": 176,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 178,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 181,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "SS07",
+        "sequence": 193,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "SS07",
+        "sequence": 194,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 197,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 203,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 205,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "SS07",
+        "sequence": 244,
+        "level": 5,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 245,
+        "level": 5,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 246,
+        "level": 5,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 257,
+        "level": 5,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 266,
+        "level": 5,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 267,
+        "level": 5,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 268,
+        "level": 5,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 271,
+        "level": 5,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 299,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 310,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 313,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 315,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "SS07",
+        "sequence": 329,
+        "level": 7,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "SS07",
+        "sequence": 330,
+        "level": 7,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 333,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 334,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 335,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 336,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 337,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 338,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 339,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 340,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 341,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 342,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 343,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 344,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 345,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 346,
+        "level": 7,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 350,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 351,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 352,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 353,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 354,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 355,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 356,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 357,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 358,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 359,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 360,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 361,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 362,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 363,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 364,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 365,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 366,
+        "level": 7,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 417,
+        "level": 8,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 418,
+        "level": 8,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 425,
+        "level": 8,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 426,
+        "level": 8,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 433,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 434,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 435,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 436,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 437,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 438,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 439,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 440,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 441,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 442,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "SS07",
+        "sequence": 443,
+        "level": 8,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "COLM",
+        "sequence": 56,
+        "level": 4,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "COLM",
+        "sequence": 57,
+        "level": 4,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "COLM",
+        "sequence": 58,
+        "level": 4,
+        "fields": [
+          "reason",
+          "expectation"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CWSE",
+        "sequence": 1,
+        "level": 1,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CWSE",
+        "sequence": 2,
+        "level": 1,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CWSE",
+        "sequence": 3,
+        "level": 1,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CWSE",
+        "sequence": 7,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CWSE",
+        "sequence": 50,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 43,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "M0R0",
+        "sequence": 44,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 72,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 95,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 96,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "M0R0",
+        "sequence": 109,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 111,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 112,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "M0R0",
+        "sequence": 170,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 171,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 172,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "M0R0",
+        "sequence": 180,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 185,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 189,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 190,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "M0R0",
+        "sequence": 199,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "M0R0",
+        "sequence": 206,
+        "level": 6,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "COMB",
+        "sequence": 1,
+        "level": 1,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CGWL",
+        "sequence": 16,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CGWL",
+        "sequence": 17,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 18,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 19,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CGWL",
+        "sequence": 20,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CGWL",
+        "sequence": 21,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 22,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 23,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CGWL",
+        "sequence": 24,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CGWL",
+        "sequence": 27,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 28,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 29,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 30,
+        "level": 2,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 33,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CGWL",
+        "sequence": 34,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 35,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 36,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 37,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 38,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 39,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 42,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 43,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 44,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 45,
+        "level": 3,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 47,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "CGWL",
+        "sequence": 48,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 49,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 50,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 51,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 52,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 53,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 54,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 55,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 56,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 57,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 60,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 61,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 62,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "CGWL",
+        "sequence": 63,
+        "level": 4,
+        "fields": [
+          "reason",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "UPST",
+        "sequence": 20,
+        "level": 2,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "UPST",
+        "sequence": 21,
+        "level": 2,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "UPST",
+        "sequence": 24,
+        "level": 3,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "UPST",
+        "sequence": 26,
+        "level": 3,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": false
+      },
+      {
+        "game": "UPST",
+        "sequence": 27,
+        "level": 3,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "UPST",
+        "sequence": 42,
+        "level": 5,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": true
+      },
+      {
+        "game": "UPST",
+        "sequence": 43,
+        "level": 5,
+        "fields": [
+          "expectation",
+          "result"
+        ],
+        "decisive": false
+      }
+    ]
+  }
+}
