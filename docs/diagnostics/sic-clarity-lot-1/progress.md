@@ -5,11 +5,14 @@
 [Reprise](campaign-5/REPRISE.md) · [Bilan](campaign-5/BILAN-21.md) · [Contrôles](campaign-5/CONTROLES.md)
 
 1. [DC22, SS03, G50T et REGN](campaign-5/serie-1.md). Comparaison sur les preuves de C4. Les décisions distinguent une fermeture d’une prise démontrée, une projection d’une pièce visible et un mouvement préparatoire de la traction.
-2. [SS04, ETAG, TU93 et SWCH](campaign-5/serie-2.md). Les 174 champs sélectionnés doivent être confirmés au gel transversal. Le reset est une opération séparée.
+2. [SS04, ETAG, TU93 et SWCH](campaign-5/serie-2.md). Le gel transversal confirme les 174 nouveaux champs. Le reset est une opération séparée.
 3. [FUIT, FITE, GIGO et EVAS](campaign-5/series-3-5.md). 24 observations retenues. Les hypothèses de mouvement restent séparées du contact.
 4. GORI, ISOS, KEYD, THER et HOLE. Huit observations retenues. GORI A13 maintient le lien avec l’obstacle.
 5. CD82, KLOT, SP80 et SB26. Relecture des blancs, dont le rôle du geste précédent et la forme de la pièce à KLOT A14.
 6. Comparaison des 21 sessions sur les mêmes preuves. Les lectures anciennes et le catalogue commun restent disponibles.
+
+Le gel corrigé `0afd203e` conserve les 49 Check communs que la première tentative remplaçait. Le [run 48692838879](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48692838879) et l’[artefact 16477732499](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48692838879/artifacts/16477732499) confirment 396 tests, 11 230 blancs, 431 orange, 3 569 triplets, une note moyenne de 4,49 et les 256 résumés accessibles. Main reste à `1e48ce6c`, sans retard. Aucun changement publié. Prochain point de lecture de C6, G50T A29–33 puis A280.
+
 
 ## 10 décembre 2026 · Quatrième campagne
 
