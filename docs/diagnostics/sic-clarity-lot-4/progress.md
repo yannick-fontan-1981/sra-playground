@@ -51,3 +51,7 @@ Après 8cb365f6d0340ce458d7b11c6f135ef2feaf3a90, continuité [48798461668](https
 ## Série 10 · parcours et Chromium réussis
 
 Après ddf4e4950226690965fbdb4fe48b2c2291e010f9, [48798461780](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48798461780) réussit ses dix groupes et la préparation sur 624869f487da6920fee4a550ab6c0ce8a742c078. Seul WA30 a été rejoué. L9 termine en 41 203 ms sur 51 000, marge 9 797 ms. 21 jeux, 136 niveaux, 3 882 gestes. LS20 termine sept niveaux et 393 gestes. Les 143 plafonds sont respectés. Les 489 tests et le typage passent dans chaque groupe. Chromium confirme les 11 646 champs, 620 décisions et neuf renvois, sans nouvelle perte. 110 textes candidats modifiés. Soumettre les 10 065 propositions et vérifier leurs empreintes, puis synchroniser depuis main.
+
+## Série 11 · comparaison des trois champs
+
+Après 18c2112d8cd08c18f2d7253e8af5a0065ad78638, [qualification](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48802809930) en cours. [Comparaisons](pass-10/examples.md) de 643 gestes, dont toutes les modifications. Le témoin LS20 conserve 1 179 paires de textes sur 393 commandes. Les deux parcours WA30 concordent, y compris la suite des positions du porteur de A327 à A338. Les nouvelles appréciations éditoriales sont de 4,4 pour AS66 et 4,6 pour SS02. Les 19 autres notes sont maintenues. Vérifier l’archive et chaque certificat avant synchronisation.
