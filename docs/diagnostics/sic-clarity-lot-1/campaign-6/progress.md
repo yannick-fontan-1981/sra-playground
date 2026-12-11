@@ -33,3 +33,7 @@ Le résumé ordinaire contient 1 146 champs composés sans conflit. Les 413 ancr
 Le gel `ebb7990d9a434558da051afc0319f4d99c31ac41` a passé les 424 tests du job d’audit de [48700033343](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48700033343). Les 21 fichiers de comparaison de l’archive 16479879927 sont identiques octet par octet aux fichiers locaux. Les 81 champs témoins protégés ont le même texte qu’en C5, récupération comprise. La vérification de continuité sur 26 fichiers sources conserve les 27 jeux du contrat, 175 niveaux et 8 551 commandes.
 
 Le comparatif sur 126 lignes et les cinq sous-notes de chaque campagne sont disponibles dans [comparaison-C1-C6.csv](comparaison-C1-C6.csv). Le [bilan](BILAN-21.md) détaille les 21 lectures. Le [rapprochement du résumé](../../sic-clarity-integration/lot-1-campaign-6.md) isole les treize textes sans signature dont la nouvelle rédaction diffère désormais des clauses communes.
+
+## Clôture après les huit jobs
+
+Les sept groupes Chromium ont vérifié 413 ouvertures du panneau, les deux chronologies et la récupération. Les contrôles totalisent 839,807 secondes murales, avec un pic de 6 jobs. Les [contrôles détaillés](CONTROLES.md) séparent cette mesure du coût de la capture REGN. La synchronisation vers le lot retrouve main à `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`, déjà ancêtre du lot. Les changements postérieurs au gel sont documentaires. [Fiche de reprise C7](REPRISE.md).
