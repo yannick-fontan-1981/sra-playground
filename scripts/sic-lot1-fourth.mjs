@@ -12,20 +12,22 @@ import {linkedApproach} from '../src/sic/linked-approach.ts';
 import {controlReading} from '../src/sic/control-reading.ts';
 import {residualReading} from '../src/sic/residual-reading.ts';
 const readers=[reactionReading,linkedApproach,controlReading,residualReading];
-const base='docs/diagnostics/sic-clarity-lot-1/', dir=base+'campaign-4/';
+const fifth=process.argv[2]==='--fifth';
+const revision=fifth?'fifth':'fourth', parent=fifth?'fourth':'third';
+const base='docs/diagnostics/sic-clarity-lot-1/', dir=base+'campaign-'+(fifth?5:4)+'/';
 const pub='public/sic-lot-1-review/campaign-2/';
 const load=p=>JSON.parse(readFileSync(p));
 const hash=x=>createHash('sha256').update(x).digest('hex');
-const [mode,output,...games]=process.argv.slice(2);
+const [mode,output,...games]=process.argv.slice(fifth?3:2);
 assert.ok(['compare','build','verify'].includes(mode) && output);
 mkdirSync(output,{recursive:true});
-const index='src/sic-lot-1-fourth-seals.json', seals={}, scores=[];
+const index='src/sic-lot-1-'+revision+'-seals.json', seals={}, scores=[];
 const baseline=load(base+'campaign-2/bilan-21.json').games;
 const decisions=mode==='compare'?{}:load(dir+'decisions.json');
 const fields=['reason','expectation','result'];
 
-const third=load(base+'campaign-3/counts.json');
-const priorSeals=load('src/sic-lot-1-seals.json');
+const history=load(base+'campaign-'+(fifth?4:3)+'/counts.json');
+const priorSeals=load('src/sic-lot-1-'+(fifth?'fourth-':'')+'seals.json');
 // The v1 serializer writes ordered command records first. Only split between
 // top-level examples and reject any change of format or missing ordinal.
 async function* commands(file,retained) {
@@ -79,8 +81,8 @@ function approved(game) {
   return result;
 }
 
-async function propose(x,readExperience,readReturn){
-  const experience=readExperience(x);
+async function propose(x,readExperience,readReturn,updates){
+  const experience=updates?{}:readExperience(x);
   const {choice,command,publicBefore:b,publicAfter:d,receipt:r,machineChecks:m}=x;
   if(!m.capturedBeforeCommand||!m.evidenceAvailableBeforeCommand||!choice?.evidence?.length||
     choice.capturedAt?.sequence+1!==x.sequence||choice.capturedAt.level!==b.level||
@@ -88,6 +90,17 @@ async function propose(x,readExperience,readReturn){
     r.restart||r.gameOver||!r.nativeCheck?.observationRef||b.state!=='NOT_FINISHED'||
     !d.frames?.length||JSON.stringify(d.frames.at(-1))!==JSON.stringify(d.frame))return {};
   if(command.id===6&&(r.clickPosition?.[0]!==command.data?.x||r.clickPosition?.[1]!==command.data?.y))return {};
+  if(updates){
+    const composed={};
+    for(const read of updates){
+      const proposal=read(x);
+      for(const k of fields)if(proposal?.[k]){
+        assert.ok(!composed[k]||composed[k]===proposal[k],x.choice.criterion+' competing readings '+k);
+        composed[k]=proposal[k];
+      }
+    }
+    return composed;
+  }
   const composed={...experience};
   for(const read of [readReturn,...readers]){
     if(read===readReturn && (x.officialCompletion || b.level!==d.level || d.state!==b.state))continue;
@@ -106,14 +119,15 @@ async function run(old) {
   assert.equal(hash(readFileSync(file)),old.proofSha256);
   assert.ok(v.routeVerified && v.sourceSha===old.sourceSha && v.code===g && old.commands===v.actions.length);
 
-  const baseBytes=gunzipSync(readFileSync(pub+'third/'+g+'.json.gz'));
+  const baseBytes=gunzipSync(readFileSync(pub+parent+'/'+g+'.json.gz'));
   assert.equal(hash(baseBytes),priorSeals[g]);
   const patch=JSON.parse(baseBytes);
-  const prior=applyReading(v,patch,hash(bytes)), reference=third.find(s=>s.game===g);
+  const prior=applyReading(v,patch,hash(bytes)), reference=history.find(s=>s.game===g);
   let revised=0;
   const pass=approved(g), pairs=[];
   const audit={routeVerified:true,sourceDirty:false,sourceSha:v.sourceSha,examples:[]};
   const readExperience=createExperienceReader(),readReturn=createReturnReader();
+  const updates=fifth?(await import('./sic-lot1-fifth-readers.mjs')).createReaders():null;
   let seen=0;
   for await(const x of commands(file,audit)){
     const {sequence,level,operationIndex,choice,reasonClause,phrases,machineChecks,receipt}=x;
@@ -123,10 +137,10 @@ async function run(old) {
     assert.equal(x.level,a.level);assert.deepEqual(x.command,a.command);
     assert.deepEqual(x.publicBefore.frame,a.before);assert.deepEqual(x.publicAfter.frame,a.after);
 
-    const proposed=await propose(x,readExperience,readReturn);
+    const proposed=await propose(x,readExperience,readReturn,updates);
     for(const field of fields){
       const previous=prior.actions[seen-1].fields[field], text=proposed[field], k=seen+'/'+field;
-      if(!text || a.fields[field].verdict==='approved'||text===previous.candidate&&previous.verdict==='approved')continue;
+      if(!text || !fifth&&a.fields[field].verdict==='approved'||text===previous.candidate&&previous.verdict==='approved')continue;
       assert.ok(typeof text==='string' && !/\b(?:undefined|null|NaN|Infinity)\b/.test(text),g+' '+k);
       const why=pass.get(k);
       pairs.push({n:seen,field,criterion:x.choice.criterion,legacy:previous.legacy,prior:previous.candidate,
@@ -137,8 +151,11 @@ async function run(old) {
       const entry=[seen,field,previous.id,text,patch.notes.indexOf(why)];
       if(previous.verdict==='approved'){
         const i=patch.fields.findIndex(f=>f[2]===previous.id);
-        assert.ok(i>=0);
-        patch.fields[i]=entry;
+        if(i>=0)patch.fields[i]=entry;
+        else {
+          assert.ok(fifth && previous.candidate && a.fields[field].verdict==='approved');
+          patch.fields.push([...entry,previous.candidate]);
+        }
         revised++;
       }else patch.fields.push(entry);
       pass.delete(k);
@@ -148,11 +165,11 @@ async function run(old) {
   assert.ok(!pass.size,g+' stale decisions '+[...pass.keys()].slice(0,10));
   writeFileSync(join(output,g+'-comparisons.json'),JSON.stringify(pairs));
   if(mode==='compare'){console.log(g,...fields.map(f=>pairs.filter(x=>x.field===f).length));return;}
-  const path=pub+'fourth/'+g+'.json.gz', json=JSON.stringify(patch);
+  const path=pub+revision+'/'+g+'.json.gz', json=JSON.stringify(patch);
   seals[g]=hash(json);
-  if(mode==='build'){mkdirSync(pub+'fourth',{recursive:true});writeFileSync(path,gzipSync(json,{level:9}));}
+  if(mode==='build'){mkdirSync(pub+revision,{recursive:true});writeFileSync(path,gzipSync(json,{level:9}));}
   else assert.equal(hash(gunzipSync(readFileSync(path))),seals[g],g+' text, evidence or verdict changed');
-  const installed=applyReading(v,patch,hash(bytes),'fourth');
+  const installed=applyReading(v,patch,hash(bytes),revision);
   const ordered=t=>t.actions.flatMap(a=>[a,...a.recoveries??[]]);
   const counts=t=>fields.map(f=>ordered(t).filter(a=>a.fields[f].verdict==='approved').length);
   assert.deepEqual(counts(v),old.after);

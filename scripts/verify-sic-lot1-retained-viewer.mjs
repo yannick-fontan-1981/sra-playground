@@ -14,7 +14,7 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(
 const output = resolve(process.argv[2]); mkdirSync(output, { recursive: true });
 const request = JSON.parse(readFileSync(process.argv[3] ?? 'docs/diagnostics/sic-clarity-lot-1/viewer-request.json', 'utf8'));
 assert.equal(request.schema, 'sic.clarity-lot-1-viewer-request.v1');
-const subpath = [2,3,4].includes(request.campaign) ? '/campaign-2' : '';
+const subpath = [2,3,4,5].includes(request.campaign) ? '/campaign-2' : '';
 const campaign = subpath ? '&campaign='+request.campaign : '';
 const viewerSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const log = openSync(join(output, 'vite.log'), 'w');
@@ -206,9 +206,9 @@ try {
     const bytes = gunzipSync(readFileSync('public/sic-lot-1-review'+subpath+'/viewer/' + game.toLowerCase() + '.json.gz'));
     let data = JSON.parse(bytes);
     if (request.checkComparisonOrder === true) verifyInstallation(game,data);
-    if(request.campaign===3 || request.campaign===4) {
-      const folder=request.campaign===4 ? 'fourth' : 'third';
-      const seals=request.campaign===4 ? 'src/sic-lot-1-fourth-seals.json' : 'src/sic-lot-1-seals.json';
+    if([3,4,5].includes(request.campaign)) {
+      const folder=request.campaign===5 ? 'fifth' : request.campaign===4 ? 'fourth' : 'third';
+      const seals=request.campaign===5 ? 'src/sic-lot-1-fifth-seals.json' : request.campaign===4 ? 'src/sic-lot-1-fourth-seals.json' : 'src/sic-lot-1-seals.json';
       const root='public/sic-lot-1-review'+subpath+'/';
       const relative=folder+'/'+game+'.json.gz';
       const raw=gunzipSync(readFileSync(root+relative));
@@ -219,7 +219,7 @@ try {
       assert.equal(data.artifacts['Reviewed changes'],relative);
 
       // A valid document with the wrong seal must never display a reviewed field.
-      if(request.campaign===4 && !report.rejectedAlteredPatch) {
+      if([4,5].includes(request.campaign) && !report.rejectedAlteredPatch) {
         const target=origin+'/sic-lot-1-review'+subpath+'/'+relative;
         const reject=route=>route.fulfill({status:200,contentType:'application/json',body:raw.toString()+' '});
         await page.route(target,reject);
