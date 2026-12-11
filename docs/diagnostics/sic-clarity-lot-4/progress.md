@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## b6d0459a95f480ee4f681d4b50983f548c20115b
+
+Les [comparaisons](pass-8/examples.md) rassemblent 619 gestes, dont les 554 du contrôle Chromium. Les [21 notes](pass-8/review.md) conservent les mêmes critères que P7. Les 446 textes modifiés portent sur 379 gestes. Sur 118 pertes de blanc, WA30 en compte 108, SC25 huit et MIND deux. La qualification 48713889079 est en cours.
+
+Prochaine action · Vérifier les certificats et les 9 762 positions protégées. Recalculer les 118 nouvelles signatures et les 1 817 antérieures. Attendre l’agrégat de continuité puis vérifier main et les registres communs.
+
 ## ebdf07b1e470a980d89874aa98ca681e390500ac
 
 Les 21 jeux, 136 niveaux et 3 882 gestes réussissent sur e0c97021. LS20 conserve ses sept niveaux et 393 gestes. WA30 termine A613 avec L9 à 40 199 ms sur 51 000. Chromium vérifie 554 décisions, huit renvois, 1 686 champs ciblés et l’intégralité des 11 646 champs. La sélection propose 9 942 champs, dont les 9 762 positions P7. Elle laisse 1 704 réserves. 118 blancs sont devenus orange, dont 71 phrases identiques. Aucune signature installée.
