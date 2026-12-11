@@ -1,0 +1,24 @@
+name: SIC lot 3 S25 archive checks
+on:
+  push:
+    branches: [codex/sic-clarity-lot-3]
+    paths: ['docs/diagnostics/sic-clarity-lot-3/baseline-25-request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore the signed baseline without a native run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d=docs/diagnostics/sic-clarity-lot-3
+          sha256sum "$d"/series-24-review.json src/sic/exact-field-reviews.json
+          python3 -B "$d/archive-25.py" "$d/series-24-manifest.json" "$RUNNER_TEMP/s24"
+          python3 -B "$d/baseline-25.py" "$RUNNER_TEMP/s24"
+          python3 -c 'import json,sys;print("BASE25", json.dumps(json.load(open(sys.argv[1])),separators=(",",":")))' "$d/series-25-baseline.json"
+          python3 -B "$d/sample-25.py" "$RUNNER_TEMP/s24"
