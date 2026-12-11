@@ -1,0 +1,507 @@
+{
+  "before": 155,
+  "trials": [
+    {
+      "steps": [
+        2,
+        4,
+        4
+      ],
+      "log": [
+        [
+          2,
+          "a7640a61fe3ed0b8132d056a3bc0f57f802fed382d81aa6ad4b360fbd614465b"
+        ],
+        [
+          4,
+          "4225e463123b99852ae01ab36843b8e1f71215db0e9cb72d2ef79df334fb2e0a"
+        ],
+        [
+          4,
+          "99b163113f0a80d86025e595cfe1eced3cc9ee176083e15f48fd617a16a3d836"
+        ],
+        [
+          4,
+          "2d4fad41bed3265e1186a2362c33e8019f971e132fa7c57f6b8bc4e3d2964e50"
+        ],
+        [
+          2,
+          "96d70fd7a1aa359ea1ddaf4d713c372b36252c0a8e869fa3ef31876f088b9637"
+        ]
+      ],
+      "verdict": "inverted",
+      "previousAlternatives": [
+        {
+          "reachable": 2,
+          "moves": 2,
+          "alternative": 4,
+          "considered": 2,
+          "alternatives": [
+            {
+              "position": [
+                2,
+                8
+              ],
+              "moves": 4
+            }
+          ]
+        },
+        {
+          "reachable": 2,
+          "moves": 2,
+          "alternative": 4,
+          "considered": 2,
+          "alternatives": [
+            {
+              "position": [
+                2,
+                8
+              ],
+              "moves": 4
+            }
+          ]
+        },
+        {
+          "reachable": 3,
+          "moves": 2,
+          "alternative": 4,
+          "considered": 3,
+          "alternatives": [
+            {
+              "position": [
+                2,
+                8
+              ],
+              "moves": 4
+            },
+            {
+              "position": [
+                20,
+                38
+              ],
+              "moves": 8
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "at": [
+          20,
+          26
+        ],
+        "changed": 45,
+        "tick": 5,
+        "retained": false
+      },
+      "choicesAfter": [
+        {
+          "origin": "specialist",
+          "role": "measure_shift",
+          "moves": 6,
+          "first": "ACTION1",
+          "considered": {
+            "reachable": 1,
+            "moves": 6,
+            "considered": 1,
+            "alternatives": []
+          },
+          "offered": [
+            [
+              2,
+              8
+            ]
+          ]
+        },
+        {
+          "origin": "compiled",
+          "role": "measure_shift",
+          "moves": 6,
+          "first": "ACTION1",
+          "considered": {
+            "reachable": 1,
+            "moves": 6,
+            "considered": 1,
+            "alternatives": []
+          },
+          "offered": [
+            [
+              2,
+              8
+            ]
+          ]
+        },
+        {
+          "origin": "compiled",
+          "role": "hold_contact",
+          "moves": 2,
+          "first": "ACTION2",
+          "considered": {
+            "reachable": 2,
+            "moves": 2,
+            "alternative": 6,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  2,
+                  8
+                ],
+                "moves": 6
+              }
+            ]
+          },
+          "offered": [
+            [
+              2,
+              8
+            ],
+            [
+              20,
+              38
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "steps": [
+        2,
+        4,
+        4,
+        4
+      ],
+      "log": [
+        [
+          2,
+          "a7640a61fe3ed0b8132d056a3bc0f57f802fed382d81aa6ad4b360fbd614465b"
+        ],
+        [
+          4,
+          "4225e463123b99852ae01ab36843b8e1f71215db0e9cb72d2ef79df334fb2e0a"
+        ],
+        [
+          4,
+          "99b163113f0a80d86025e595cfe1eced3cc9ee176083e15f48fd617a16a3d836"
+        ],
+        [
+          4,
+          "2d4fad41bed3265e1186a2362c33e8019f971e132fa7c57f6b8bc4e3d2964e50"
+        ],
+        [
+          2,
+          "96d70fd7a1aa359ea1ddaf4d713c372b36252c0a8e869fa3ef31876f088b9637"
+        ]
+      ],
+      "verdict": "inverted",
+      "previousAlternatives": [
+        {
+          "reachable": 2,
+          "moves": 1,
+          "alternative": 5,
+          "considered": 2,
+          "alternatives": [
+            {
+              "position": [
+                2,
+                8
+              ],
+              "moves": 5
+            }
+          ]
+        },
+        {
+          "reachable": 2,
+          "moves": 1,
+          "alternative": 5,
+          "considered": 2,
+          "alternatives": [
+            {
+              "position": [
+                2,
+                8
+              ],
+              "moves": 5
+            }
+          ]
+        },
+        {
+          "reachable": 3,
+          "moves": 1,
+          "alternative": 5,
+          "considered": 3,
+          "alternatives": [
+            {
+              "position": [
+                2,
+                8
+              ],
+              "moves": 5
+            },
+            {
+              "position": [
+                20,
+                38
+              ],
+              "moves": 9
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "at": [
+          20,
+          26
+        ],
+        "changed": 45,
+        "tick": 5,
+        "retained": false
+      },
+      "choicesAfter": [
+        {
+          "origin": "specialist",
+          "role": "measure_shift",
+          "moves": 6,
+          "first": "ACTION1",
+          "considered": {
+            "reachable": 1,
+            "moves": 6,
+            "considered": 1,
+            "alternatives": []
+          },
+          "offered": [
+            [
+              2,
+              8
+            ]
+          ]
+        },
+        {
+          "origin": "compiled",
+          "role": "measure_shift",
+          "moves": 6,
+          "first": "ACTION1",
+          "considered": {
+            "reachable": 1,
+            "moves": 6,
+            "considered": 1,
+            "alternatives": []
+          },
+          "offered": [
+            [
+              2,
+              8
+            ]
+          ]
+        },
+        {
+          "origin": "compiled",
+          "role": "hold_contact",
+          "moves": 2,
+          "first": "ACTION2",
+          "considered": {
+            "reachable": 2,
+            "moves": 2,
+            "alternative": 6,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  2,
+                  8
+                ],
+                "moves": 6
+              }
+            ]
+          },
+          "offered": [
+            [
+              2,
+              8
+            ],
+            [
+              20,
+              38
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "steps": [
+        2,
+        4,
+        4,
+        4,
+        1
+      ],
+      "log": [
+        [
+          2,
+          "a7640a61fe3ed0b8132d056a3bc0f57f802fed382d81aa6ad4b360fbd614465b"
+        ],
+        [
+          4,
+          "4225e463123b99852ae01ab36843b8e1f71215db0e9cb72d2ef79df334fb2e0a"
+        ],
+        [
+          4,
+          "99b163113f0a80d86025e595cfe1eced3cc9ee176083e15f48fd617a16a3d836"
+        ],
+        [
+          4,
+          "2d4fad41bed3265e1186a2362c33e8019f971e132fa7c57f6b8bc4e3d2964e50"
+        ],
+        [
+          1,
+          "75f053b8dbf82a95ed93b93346e740b8eb46397e9972c27be23e6f42cdfa9191"
+        ],
+        [
+          2,
+          "e7939c0f8ef2a51b2042498434d28081b0cb7ca702d21387d308d04945323439"
+        ],
+        [
+          2,
+          "2bd809eb0bdc2a29f20e26e2d586c15911fa23c1c2d9eca32c29ee5ba3831dea"
+        ]
+      ],
+      "verdict": "inverted",
+      "previousAlternatives": [
+        {
+          "reachable": 2,
+          "moves": 2,
+          "alternative": 6,
+          "considered": 2,
+          "alternatives": [
+            {
+              "position": [
+                2,
+                8
+              ],
+              "moves": 6
+            }
+          ]
+        },
+        {
+          "reachable": 2,
+          "moves": 2,
+          "alternative": 6,
+          "considered": 2,
+          "alternatives": [
+            {
+              "position": [
+                2,
+                8
+              ],
+              "moves": 6
+            }
+          ]
+        },
+        {
+          "reachable": 3,
+          "moves": 2,
+          "alternative": 6,
+          "considered": 3,
+          "alternatives": [
+            {
+              "position": [
+                2,
+                8
+              ],
+              "moves": 6
+            },
+            {
+              "position": [
+                20,
+                38
+              ],
+              "moves": 10
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "at": [
+          20,
+          26
+        ],
+        "changed": 45,
+        "tick": 7,
+        "retained": false
+      },
+      "choicesAfter": [
+        {
+          "origin": "specialist",
+          "role": "measure_shift",
+          "moves": 6,
+          "first": "ACTION1",
+          "considered": {
+            "reachable": 1,
+            "moves": 6,
+            "considered": 1,
+            "alternatives": []
+          },
+          "offered": [
+            [
+              2,
+              8
+            ]
+          ]
+        },
+        {
+          "origin": "compiled",
+          "role": "measure_shift",
+          "moves": 6,
+          "first": "ACTION1",
+          "considered": {
+            "reachable": 1,
+            "moves": 6,
+            "considered": 1,
+            "alternatives": []
+          },
+          "offered": [
+            [
+              2,
+              8
+            ]
+          ]
+        },
+        {
+          "origin": "compiled",
+          "role": "hold_contact",
+          "moves": 2,
+          "first": "ACTION2",
+          "considered": {
+            "reachable": 2,
+            "moves": 2,
+            "alternative": 6,
+            "considered": 2,
+            "alternatives": [
+              {
+                "position": [
+                  2,
+                  8
+                ],
+                "moves": 6
+              }
+            ]
+          },
+          "offered": [
+            [
+              2,
+              8
+            ],
+            [
+              20,
+              38
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "selected": [
+    2,
+    4,
+    4
+  ]
+}
