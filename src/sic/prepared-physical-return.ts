@@ -194,7 +194,10 @@ function partialContact(receipt: DirectionalReturn, choice: CapturedChoiceRation
   const {regions,totalPixels} = measureChangedRegions(boards.before,boards.after);
   if (regions.length !== 1 || totalPixels < 2) return;
   const [l,top,r,b] = regions[0]!.box;
-  if (l+r !== t.from[0] || top+b !== t.from[1]) return;
+  // The projected centre is a motion-grid coordinate. A changed region
+  // may be offset within that cell. Locate the change without identifying
+  // it as the actor, and never infer the trajectory from the final board.
+  if (t.from[0] < 2*l || t.from[0] > 2*r || t.from[1] < 2*top || t.from[1] > 2*b) return;
   return sentences(action('show',{subject:noun('board',{modifier:'final'}),
       object:noun('change',{article:'a',of:count('pixel',totalPixels)}),
       destination:{preposition:'between',term:pair(site(l+1,top+1,'pixel'),site(r+1,b+1,'pixel'))}}),

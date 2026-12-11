@@ -106,6 +106,11 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
   const actor = noun('piece', { modifier: 'controlled', location: cell(facts.at.actor) });
   const next = facts.nextInteraction;
   const clauses: Clause[] = [];
+  const comparison = facts.approachComparison;
+  const equalDetour = facts.intent === 'move' && facts.detour && single && next?.intent === 'drop'
+    && next.subject === subject && comparison && comparison.otherInputs.length === 1
+    && comparison.otherInputs[0] !== facts.input && facts.approach === comparison.plannedMoves
+    && comparison.plannedMoves === comparison.shortestAlternative && samePoint(next.actor,comparison.stance);
   const split = facts.recentSplit;
   if (split && facts.index === 0 && facts.plan?.length === facts.totalSteps && facts.totalSteps > 0
     && split.beforeRef !== split.afterRef && evidence[0] === split.afterRef && evidence.includes(split.beforeRef)
@@ -130,7 +135,10 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
           object: noun('cell', { modifier: occupied ? 'occupied' : 'blocked', location: cell(blocked) }), instrument: command(input) }));
       }
     }
-    clauses.push(relate('and', action('move', { subject: command(facts.input), object: noun('piece', { modifier: 'controlled' }),
+    if (equalDetour) clauses.push(relate('and',
+      action('begin', {subject:noun('detour'),destination:{preposition:'with',term:command(facts.input)}}),
+      action('use', {subject:noun('plan'),object:command(input),origin:cell(start)}), 'comma'));
+    else clauses.push(relate('and', action('move', { subject: command(facts.input), object: noun('piece', { modifier: 'controlled' }),
       tense: 'should', destination: { preposition: 'toward', term: cell(start) } }),
       action('use', { subject: noun('plan'), object: command(input), origin: cell(start) }), 'comma'));
   }
@@ -199,10 +207,15 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
     }
   } else if (next?.intent === 'drop') {
     if (single && next.subject === subject && next.cargo[subject]?.length === 1) {
-      clauses.push(action('carry', { subject: actor, object: heldTile(group[0]!), tense: facts.known ? 'can' : 'may',
-        destination: { preposition: 'onto', term: receivers(next.cargo[subject]) } }));
-      clauses.push(action('release', { subject: noun('piece', { modifier: 'controlled' }), object: such('it'),
-        tense: 'can', origin: cell(next.actor) }));
+      if (equalDetour) clauses.push(action('release', { subject: noun('piece',{modifier:'controlled'}),
+        object: noun('tile',{modifier:'held'}), tense: facts.known ? 'can' : 'may', origin: cell(next.actor),
+        destination: {preposition:'onto',term:receivers(next.cargo[subject])} }));
+      else {
+        clauses.push(action('carry', { subject: actor, object: heldTile(group[0]!), tense: facts.known ? 'can' : 'may',
+          destination: { preposition: 'onto', term: receivers(next.cargo[subject]) } }));
+        clauses.push(action('release', { subject: noun('piece', { modifier: 'controlled' }), object: such('it'),
+          tense: 'can', origin: cell(next.actor) }));
+      }
     } else {
       clauses.push(action('align', { subject: noun('route', { modifier: 'modeled' }), object: noun('tile', { modifier: 'held', plural: true }),
         tense: 'can', destination: { preposition: 'with', term: receivers(next.cargo[next.subject]) } }));
@@ -219,16 +232,12 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
       || facts.intent === 'move' && next?.intent === 'turn')) {
     clauses.push(plannedDestination(facts.placement));
   }
-  const comparison = facts.approachComparison;
-  const equalDetour = facts.intent === 'move' && facts.detour && single && next?.intent === 'drop'
-    && next.subject === subject && comparison && comparison.otherInputs.length === 1
-    && comparison.otherInputs[0] !== facts.input && facts.approach === comparison.plannedMoves
-    && comparison.plannedMoves === comparison.shortestAlternative && samePoint(next.actor,comparison.stance);
   if (equalDetour && comparison) {
     clauses.push(action('require', { subject: noun('approach'), object: count('move',comparison.plannedMoves),
       instrument: command(facts.input) }),
       action('require', { subject: noun('route',{modifier:'shortest'}), object: count('move',comparison.plannedMoves),
-        destination: { preposition: 'to', term: noun('position',{modifier:'same'}) }, instrument: command(comparison.otherInputs[0]!) }));
+        destination: {preposition:'to',term:noun('position',{modifier:'same'})},
+        instrument: command(comparison.otherInputs[0]!) }));
   } else if (facts.intent === 'move' && facts.approach !== null) {
     const length = action('require', { subject: noun('approach'), object: count('move', facts.approach) });
     clauses.push(facts.approachComparison ? relate('when', length,

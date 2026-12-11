@@ -62,3 +62,13 @@ test('Progress with a visible change at the origin still leaves contact unconfir
   c.choice.facts.terminal.distance++;
   assert.equal(c.result(),undefined);
 });
+
+test('One changed region may contain the motion-grid origin without sharing its centre',()=>{
+  const a=reading(true);
+  a.choice.facts.terminal.from=a.observationFacts.from=[3,4];
+  assert.match(renderSentence(a.result()), /4 pixels.*projected destination.*contact.*unconfirmed.*completed level.*rule remains unknown/);
+  a.choice.facts.terminal.from=a.observationFacts.from=[3,3];
+  assert.equal(a.result(), undefined);
+  a.choice.facts.terminal.from=[3,4];
+  assert.equal(a.result(), undefined);
+});

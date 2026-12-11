@@ -42,18 +42,19 @@ function purpose(facts: CueChoiceFacts): Clause {
 }
 function samePattern(facts: CueChoiceFacts): Clause[] {
   const cell = panelCell(facts);
+  const selected = facts.landmarks.sample && facts.landmarks.cell ? noun('square',{article:'this'}) : cell;
   return [facts.landmarks.sample
     ? action('use', { subject: such('SIC'), object: noun('mark', { of: noun('example', { modifier: 'small' }), location: at(facts.landmarks.sample) }),
       purpose: action('select', { object: cell }) })
     : action('mark', { subject: noun(facts.visible ? 'example' : 'demonstration', { modifier: facts.visible ? 'visible' : 'earlier' }), object: cell, ...(facts.visible ? {} : { tense: 'past' as const }) }),
   facts.remainingMarks === 1
-    ? action('be', { subject: cell, object: noun('square', { modifier: 'last', of: noun('pattern'), with: noun('color', { modifier: 'initial' }) }) })
-    : action('rank', { subject: cell, state: 'first', destination: { preposition: 'among', term: count('square', facts.remainingMarks, undefined, 'unchanged') }, instrument: noun('order', { of: noun('observation') }) })];
+    ? action('be', { subject: selected, object: noun('square', { modifier: 'last', of: noun('pattern'), with: noun('color', { modifier: 'initial' }) }) })
+    : action('rank', { subject: selected, state: 'first', destination: { preposition: 'among', term: count('square', facts.remainingMarks, undefined, 'unchanged') }, instrument: noun('order', { of: noun('observation') }) })];
 }
 function linkedAppearance(facts: CueChoiceFacts): Clause[] {
   const { landmarks: p } = facts;
   return p.insetCore && p.coreInk !== undefined && p.barrierInk === p.coreInk
-    ? [action('match', { subject: noun('color', { of: placed('mark', p.insetCore) }), object: noun('color', { of: barrier(facts) }) })] : [];
+    ? [action('match', { subject: noun('color', { of: placed('mark', p.insetCore) }), object: noun('color', { of: facts.kind !== 'aim' && facts.work === 'launch' ? noun('passage') : barrier(facts) }) })] : [];
 }
 function landingCheck(facts: CueChoiceFacts): Clause[] {
   const p = facts.landmarks, direction = heading(p.nextHeading);
@@ -82,14 +83,14 @@ export function cuePreparationChoice(facts: CueChoiceFacts, evidence: readonly s
       action('support', { subject: noun('return', { modifier: 'earlier' }), object: noun(facts.work === 'resize' ? 'resize' : facts.work === 'transfer' ? 'transfer' : 'effect'), tense: 'past' }));
     if (facts.variant === 'remote' && facts.work === 'resize') why.push(action('require', { subject: noun('alignment', { modifier: 'planned' }),
       object: noun('footprint', { modifier: 'narrow' }) }));
-    if (facts.work === 'launch') why.push(action('point', { subject: piece, destination: { preposition: 'toward', term: inset(facts) } }), ...linkedAppearance(facts));
+    if (facts.work === 'launch') why.push(action('point', { subject: piece, destination: { preposition: 'toward', term: p.inset ? noun('inset', {article:'this'}) : inset(facts) } }), ...linkedAppearance(facts));
     expected.push(check(action('show', { subject: placed('panel', p.panel), object: count('mark', facts.requiredMarks, undefined, 'matching') })),
       check(action('stay', { subject: piece, manner: 'in place' })));
   } else if (facts.kind === 'copy' || facts.kind === 'reproduce' || finalCell) {
     why.push(...samePattern(facts));
-    if (finalCell) why.push(action('complete', { subject: noun('click', { location: p.cell ? at(p.cell) : undefined }), object: noun('pattern', { of: count('mark', facts.requiredMarks) }), purpose: purpose(facts) }));
+    if (finalCell) why.push(action('complete', { subject: noun('click', p.sample && p.cell ? { article: 'this' } : { location: p.cell ? at(p.cell) : undefined }), object: noun('pattern', { of: count('mark', facts.requiredMarks) }), purpose: purpose(facts) }));
     else why.push(action('repeat', { subject: such('SIC'), object: noun('pattern'), purpose: purpose(facts) }));
-    if (facts.work === 'launch') why.push(action('point', { subject: piece, destination: { preposition: 'toward', term: inset(facts) } }), ...linkedAppearance(facts));
+    if (facts.work === 'launch') why.push(action('point', { subject: piece, destination: { preposition: 'toward', term: p.inset ? noun('inset', {article:'this'}) : inset(facts) } }), ...linkedAppearance(facts));
     expected.push(check(action('change', { subject: noun('appearance', { of: cell }) })));
     if (!finalCell) expected.push(check(action('remain', { subject: noun('selection', { modifier: 'earlier', plural: true }), state: 'unchanged' })));
   } else if (facts.kind === 'aim') {

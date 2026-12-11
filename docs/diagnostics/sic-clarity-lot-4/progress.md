@@ -29,3 +29,5 @@ Reprendre d’abord AS66 A1 et A4, A19 et A83, les ouvertures A35–60 et A65–
 - WA30 et GARE · Séparer porteur charge et décompte des réceptions · 9 tests locaux · [transport](pass-7/transport.md) · parent d5edf291ed
 
 - LS19 et CN04 · Conserver les échéances et les appariements · 12 tests locaux · [transformations](pass-7/transformations.md) · parent 27395d7f9a
+
+- GABA et SC25 · Relier la zone observée au contact sans inférer la victoire · 43 tests locaux · [contacts-preuves](pass-7/contacts-preuves.md) · parent aad6dfd72c
