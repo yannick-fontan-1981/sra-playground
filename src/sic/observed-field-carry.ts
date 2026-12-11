@@ -1156,3 +1156,15 @@ export function readBridgeFrame(rows: NativeRows, memory: FieldCarryMemory, mark
   const { pose } = chartForBridge(scene, rows, memory);
   return { pose, gates: scene.gates, preview: scene.preview };
 }
+
+// Read the two public boards independently for the explanation. A contact
+// search tracks the motifs it selected, even before their first movement.
+export function readCarryReturn(before: NativeRows, after: NativeRows, reader: FieldCarryMemory, marks: Marks, signatures?: string[]) {
+  const first = picture(before, reader, marks), last = picture(after, reader, marks);
+  if (!first || !last) return;
+  const pose = (scene: Scene, rows: NativeRows) => signatures
+    ? withMotifs(scene, rows, reader.profile, signatures)
+    : chartForBridge(scene, rows, reader).pose;
+  return { start: pose(first, before), end: pose(last, after), gates: first.gates, returned: last.gates,
+    preview: first.preview, created: newSupport(first, last, reader)?.supportAt };
+}

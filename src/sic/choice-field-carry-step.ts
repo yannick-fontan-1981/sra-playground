@@ -1,3 +1,4 @@
+import { carryPath } from './choice-carry-path.ts';
 import { bridgeChoice, type Passage } from './choice-bridge-carry.ts';
 import type { FieldCarryPlan } from './observed-field-carry.ts';
 import { fieldCarryChoice } from './choice-transport-rationales.ts';
@@ -9,6 +10,12 @@ import { choiceRationale } from './choice-rationale.ts';
 // before converting those positions to the same cells as the board description.
 export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
   details: Parameters<typeof fieldCarryChoice>[2], exit: string | undefined, pitch: number, gates: readonly Passage[] = []) {
+  const base = basicCarryChoice(plan, index, details, exit, pitch, gates);
+  return carryPath(plan, index, base, pitch, exit) ?? base;
+}
+
+function basicCarryChoice(plan: FieldCarryPlan, index: number,
+  details: Parameters<typeof fieldCarryChoice>[2], exit: string | undefined, pitch: number, gates: readonly Passage[]) {
   const fallback = fieldCarryChoice(plan, index, details, exit);
   const { memory, evidence, composition, bridge, localRoute } = plan;
   const { phase, radius } = memory.profile;
