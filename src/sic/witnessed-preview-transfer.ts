@@ -1,3 +1,4 @@
+import { count } from './reasoning-english.ts';
 import { witnessedSelector, type SelectorWitness } from './selector-evidence.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -493,8 +494,15 @@ export function previousPreviewContrast(learned: PreviewLearning | undefined, o:
         const widths = [old[0]!,current[0]!].map(e=>e.bbox[2]-e.bbox[0]+1);
         if (widths[0]!==widths[1]) return { previous:{widthPixels:widths[0]!}, current:{widthPixels:widths[1]!} };
         const inks = [old[0]!.palette_value,current[0]!.palette_value];
-        if (o.palette?.[inks[0]!] && o.palette?.[inks[1]!] && o.palette[inks[0]!]!==o.palette[inks[1]!])
+        if (o.palette?.[inks[0]!] && o.palette?.[inks[1]!] && colorName(inks[0]!,o.palette)!==colorName(inks[1]!,o.palette))
           return { previous:{ink:inks[0]!}, current:{ink:inks[1]!} };
+        // Pose families compare the full coloured footprint. Pixel count
+        // survives rotation and reflection. It describes each visible shape,
+        // not a change between frames or a difference in bounding-box area.
+        const [a,b] = [old[0]!.mask,current[0]!.mask] as const;
+        if (a.length && b.length && a.length !== b.length
+          && [a,b].every(mask => new Set(mask.map(point=>point.join(','))).size === mask.length))
+          return { previous:{containing:count('pixel',a.length)}, current:{containing:count('pixel',b.length)} };
       };
       const body = contrast(prior.actor,next.actor,next.from);
       const cue = contrast(prior.indicator,next.indicator,next.indicated);

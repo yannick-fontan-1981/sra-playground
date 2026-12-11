@@ -219,13 +219,22 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
       || facts.intent === 'move' && next?.intent === 'turn')) {
     clauses.push(plannedDestination(facts.placement));
   }
-  if (facts.intent === 'move' && facts.approach !== null) {
+  const comparison = facts.approachComparison;
+  const equalDetour = facts.intent === 'move' && facts.detour && single && next?.intent === 'drop'
+    && next.subject === subject && comparison && comparison.otherInputs.length === 1
+    && comparison.otherInputs[0] !== facts.input && facts.approach === comparison.plannedMoves
+    && comparison.plannedMoves === comparison.shortestAlternative && samePoint(next.actor,comparison.stance);
+  if (equalDetour && comparison) {
+    clauses.push(action('require', { subject: noun('approach'), object: count('move',comparison.plannedMoves),
+      instrument: command(facts.input) }),
+      action('require', { subject: noun('route',{modifier:'shortest'}), object: count('move',comparison.plannedMoves),
+        destination: { preposition: 'to', term: noun('position',{modifier:'same'}) }, instrument: command(comparison.otherInputs[0]!) }));
+  } else if (facts.intent === 'move' && facts.approach !== null) {
     const length = action('require', { subject: noun('approach'), object: count('move', facts.approach) });
     clauses.push(facts.approachComparison ? relate('when', length,
       action('begin', { subject: noun('route'), destination: { preposition: 'with', term: command(facts.input) } })) : length);
   }
-  const comparison = facts.approachComparison;
-  if (comparison) clauses.push(comparison.shortestAlternative === null
+  if (comparison && !equalDetour) clauses.push(comparison.shortestAlternative === null
     ? action('have', { subject: noun('direction', { article: 'no', modifier: 'other' }), object: noun('route', { article: 'a' }),
       destination: { preposition: 'to', term: noun('position', { modifier: 'same', location: cell(comparison.stance) }) }, instrument: noun('arrangement', { modifier: 'current' }) })
     : relate('when', action('require', { subject: noun('route', { modifier: 'shortest' }),
@@ -242,7 +251,7 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
       object: noun('command', { modifier: 'fewest', plural: true }),
       destination: { preposition: 'among', term: noun('route', { modifier: 'compared', plural: true }) } }));
     if (facts.deliveryOrder) clauses.push(action('preserve', {
-      subject: facts.intent === 'attach' && facts.placement?.length === facts.deliveryOrder.firstPlacement.length
+      subject: (facts.intent === 'attach' || equalDetour) && facts.placement?.length === facts.deliveryOrder.firstPlacement.length
         && facts.placement.every((p, i) => samePoint(p, facts.deliveryOrder!.firstPlacement[i]!))
         ? noun('placement', { article: 'this' })
         : noun('placement', { modifier: 'modeled', location: cells(facts.deliveryOrder.firstPlacement) }), object: noun('route'),

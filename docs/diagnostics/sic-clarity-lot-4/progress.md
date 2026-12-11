@@ -6,3 +6,4 @@ Branche codex/sic-clarity-lot-4, départ fa8709a3 sur main 1e48ce6c, 81 commits 
 - [WA30 et GARE](pass-6/transport.md) · 109 tests. Comparer les échéances et les charges au gel.
 - [SS02 et SKBN](pass-6/contacts-placement.md) · 24 tests. Vérifier les marques terminales sur le gel.
 - [LS19 et CN04](pass-6/transformations.md) · 35 tests. Revoir le retour de rotation et les connecteurs au gel.
+- [GABA et SC25](pass-6/contacts-preuves.md) · 70 tests dont cinq communs. Vérifier les largeurs et le contact avant admission.

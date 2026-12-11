@@ -1250,6 +1250,18 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const frontierImage = trial.frontier && a.level_epoch === b.level_epoch && a.state === b.state && n[0]?.length
         ? observedTrackedRegions(frames ?? [], n, [{ label: 'Board used to compare the tested control', box: [0, 0, n[0].length - 1, n.length - 1] }])
         : undefined;
+      // A measured arrival and an unconfirmed object displacement can
+      // coexist. Keep that split separate from a score without a visible hit.
+      const observedContact = contactOutcome === 'contact_effect_refuted' && transfer?.project.purpose === 'test_contact'
+        && !transfer.relay && !transfer.step.passenger && !transfer.step.boundary && transfer.step.placed !== undefined
+        && a.levels_completed === b.levels_completed && transfer.step.op === c.action_ref
+        ? { schema:'sic.contact-arrival.v1', beforeRef:b.observation_ref, afterRef:a.observation_ref,
+            width:transfer.width, actor:transfer.step.to, projected:transfer.step.placed, role:transfer.step.role }
+        : trial.terminalContact && a.levels_completed === b.levels_completed + 1 && a.level_epoch === b.level_epoch
+          && completion?.resolutionCompletion?.frameIndex === null && trial.terminalContact.op === c.action_ref
+          ? { schema:'sic.contact-unseen.v1', beforeRef:b.observation_ref, afterRef:a.observation_ref,
+              site:trial.terminalContact.site, from:trial.terminalContact.from, goal:trial.terminalContact.goal }
+          : undefined;
       const measuredPreview = outcome?.witnessedPreview;
       const previewObservation = measuredPreview && measuredPreview.status !== 'inapplicable'
         && measuredPreview.forecast.before === b.observation_ref && b.level_epoch === a.level_epoch
@@ -1271,7 +1283,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
             ? { ...(previewReaction ? { resolutionCompletion: previewReaction.resolutionCompletion } : {}),
               reviewEvidence: fallbackReturn ?? previewReturn } : {})),
         ...(finding ? { resolutionFinding: finding } : {}),
-        ...(previewObservation ? { resolutionObservation: previewObservation } : {}),
+        ...(previewObservation || observedContact ? { resolutionObservation: previewObservation ?? observedContact } : {}),
         ...(returnImage ? { resolutionAnimation: returnImage } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),
