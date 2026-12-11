@@ -38,7 +38,7 @@ const trainAt = (grid: Grid, train: Train) => noun('train', { location: trainCen
   ...(train.bays?.length ? { modifier: train.bays.some(bay => bay.box) ? 'loaded' as const : 'empty' as const } : {}) });
 const receiverAt = (grid: Grid, effect: RailTransferEffect) => effect.fills
   ? noun('slot', { modifier: 'matching', location: position(grid, effect.destination) })
-  : noun('position', { modifier: 'receiving', location: position(grid, effect.destination) });
+  : noun('receiver', { location: position(grid, effect.destination) });
 
 /** The cell sites in an effect belong to the projected alignment, not necessarily
  * to the current picture. Keep that distinction in the text and in the facts. */
@@ -112,7 +112,7 @@ function retainedBay(train: Train, pickups: readonly RailTransferEffect[], shift
 }
 
 function movement(grid: Grid, before: Train, after: Train, command?: Term) {
-  return action('move', { subject: command, object: trainAt(grid, before),
+  return action(command ? 'shift' : 'move', { subject: command, object: trainAt(grid, before),
     destination: { preposition: 'to', term: trainCenter(grid, after) },
     ...(command ? { tense: 'should' as const } : {}) });
 }
@@ -160,7 +160,7 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
   if (facts.selection === 'retained') {
     criterion = facts.retainedReturn ? 'continue_confirmed_route' : 'continue_available_route';
     selectedBecause = facts.retainedReturn ? action('confirm', {
-      subject: noun('return', { of: noun('action', { evidenceActionRef: facts.retainedReturn, modifier: 'earlier' }) }),
+      subject: noun('action', { evidenceActionRef: facts.retainedReturn, modifier: 'earlier' }),
       object: noun('placement', { modifier: 'predicted' }), tense: 'past' })
       : action('have', { subject: noun('route', { modifier: 'retained' }),
         object: noun('alignment', { modifier: 'available' }), destination: { preposition: 'at', term: noun('step', { modifier: 'next' }) } });
@@ -196,7 +196,7 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       const drop = pickup && drops?.[0];
       // The aligned source has just been named. Only a proven bay
       // correspondence licenses 'the same load' on the following shift.
-      if (drop && !drop.fills && !drop.exposes) routeClauses.push(action('move',{
+      if (drop && !drop.exposes) routeClauses.push(action('move',{
         subject:noun('transferArm',{location:position(grid,drop.arm)}),tense:'should',
         object:noun('load',{modifier:'same'}),destination:{preposition:'to',term:receiverAt(grid,drop)},
       }));
@@ -242,7 +242,7 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
   }
   // The selected rail and landing are the immediate purpose. Keep
   // the earlier confirmation attached, then explain the projected chain.
-  const why = sentences(...(facts.selection==='retained' && trace.length>1 ? [shift,selectedBecause] : [selectedBecause,shift]),
+  const why = sentences(...(facts.selection!=='immediate' ? [shift,selectedBecause] : [selectedBecause,shift]),
     ...(trace.length > 1 && trace.length !== transferPaths(trace).length ? [action('predict', { subject: noun('model'), object: count('transfer', prediction.transfers),
       destination: { preposition: 'after', term: noun('shift', { modifier: 'current' }) } })] : []),
     ...transferClauses(grid, trace),
@@ -252,7 +252,12 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       destination: { preposition: 'with', term: noun('transferArm', { location: position(grid, preparedReception.effect.arm) }) } })] : []),
     ...routeClauses);
   const returnedLoad = trace.length ? sentences(
-    ...transferPaths(trace).map(path => check(action('occupy', {
+    ...transferPaths(trace).map(path => check(trace.length>1 ? action('move',{
+      // Test each projected source and receiver. A matching endpoint
+      // by itself cannot establish identity on the returned board.
+      subject:noun('load'),origin:position(grid,path[0]!.source),
+      destination:{preposition:'to',term:receiverAt(grid,path.at(-1)!)},
+    }) : action('occupy', {
       subject: noun('load', { modifier: 'transferred' }), object: receiverAt(grid, path.at(-1)!),
     }))),
     ...(facts.exposedSites ?? (effect?.exposes ? [effect.source] : [])).map(cell => check(action('be', {

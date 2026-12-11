@@ -192,12 +192,40 @@ function contactResult(receipt:DirectionalReturn, choice:CapturedChoiceRationale
     const gone=prior.filter(key=>actual.boxes[key]===undefined), added=next.filter(key=>old.boxes[key]===undefined);
     if (shifts.length!==gone.length || shifts.length!==added.length || !distinct(shifts.map(s=>s.from))
       || !distinct(shifts.map(s=>s.to))) return;
+    if (shifts.length>1) clauses.push(action('move',{subject:count('piece',shifts.length,undefined,'other'),
+      tense:'past',destination:{preposition:'during',term:noun('turn',{article:'this'})}}));
     for(const {from,to} of shifts) {
       if (!gone.includes(from.join(',')) || !added.includes(to.join(','))
         || Math.abs(from[0]-to[0])+Math.abs(from[1]-to[1])!==1) return;
       clauses.push(describeMotion(noun('piece',{article:'a'}),from,to));
     }
     if (!shifts.length) clauses.push(action('stay',{subject:noun('piece',{modifier:'tracked',plural:true}),manner:'in place',tense:'past'}));
+  } else if (q.intent==='motion') {
+    // A single command does not have a walk receipt. Read both scenes,
+    // including the footprint just ahead of the controlled carrier.
+    if (!q.prediction || q.withdrawnContact || q.routeParts || !same(q.held,carried(old))
+      || !['compare_carrier_orientation_and_part_positions','own_pose_and_coupling_remeasured',
+        'observed_own_carrier_and_part'].includes(c.reason??'')) return;
+    const delta=[actual.pose[0]-old.pose[0],actual.pose[1]-old.pose[1]];
+    if (!same(delta,[0,0]) && !same(delta,[[0,-1],[0,1],[-1,0],[1,0]][receipt.command-1])) return;
+    const from=carried(old), to=carried(actual);
+    if (from || to) {
+      // Only one vacated and one newly occupied site can be paired here.
+      if (!from || !to || !same(old.face,actual.face) || same(from,to)
+        || shell(old,from)!==shell(actual,to)
+        || !same(Object.keys(old.boxes).filter(k=>!Object.hasOwn(actual.boxes,k)),[from.join(',')])
+        || !same(Object.keys(actual.boxes).filter(k=>!Object.hasOwn(old.boxes,k)),[to.join(',')])) return;
+      clauses.push(describeMotion(noun('piece',{modifier:'held'}),from,to),
+        action('keep',{subject:noun('piece'),object:noun('offset',{article:'its'}),tense:'past'}));
+    } else {
+      const front=forward(actual), prior=shell(old,front), now=shell(actual,front);
+      if (prior!==null && now!==null && prior!==now) {
+        if (!ink(prior) || !ink(now)) return;
+        clauses.push(action('change',{subject:noun('border',{of:noun('piece',{location:at(front)})}),
+          origin:color(prior),destination:{preposition:'to',term:color(now)},tense:'past'}));
+        clauses.push(action('remain',{subject:noun('attachment'),state:'unconfirmed',tense:'past'}));
+      }
+    }
   } else if (q.intent==='attach' || q.intent==='release') {
     if (!same(old.pose,actual.pose) || !same(old.face,actual.face) || !point(q.goal)) return;
     const prior=shell(old,q.goal), now=shell(actual,q.goal);
@@ -214,12 +242,16 @@ function contactResult(receipt:DirectionalReturn, choice:CapturedChoiceRationale
     } else if (q.intent==='release' && now===r.resting && same(carried(old),q.goal) && !carried(actual)) {
       clauses.push(action('return',{subject:noun('piece'),destination:{preposition:'to',term:noun('appearance',{article:'its',modifier:'resting'})},tense:'past'}));
     } else if (q.intent==='attach' && !carried(old) && same(carried(actual),q.goal)) {
-      clauses.push(action('test',{object:noun('movement',{of:controlled}),purpose:action('verify',{object:noun('attachment')})}));
+      clauses.push(action('match',{subject:noun('border',{modifier:'new'}),object:noun('border',{of:noun('piece',{article:'a',modifier:'held'})}),tense:'past'}),
+        action('test',{object:noun('movement',{of:controlled}),purpose:action('verify',{object:noun('attachment')})}));
     } else return;
   } else return;
   const total=(scene:Scene)=>targets.filter(p=>shell(scene,p)!==null).length;
   if (total(old)!==total(actual)) clauses.push(relate('and',
     action('be',{subject:count('receiver',total(old),targets.length),state:'occupied',tense:'past',destination:{preposition:'before',term:noun('move')}}),
     action('be',{subject:count('receiver',total(actual),targets.length),state:'occupied',destination:{preposition:'after',term:noun('move')}})));
+  if (q.wait && total(old)!==total(actual) && total(actual)<targets.length) {
+    clauses.push(action('remain',{subject:count('receiver',targets.length-total(actual)),state:'empty',tense:'past'}));
+  }
   return sentences(...clauses);
 }

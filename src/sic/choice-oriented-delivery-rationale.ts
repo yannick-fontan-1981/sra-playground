@@ -98,6 +98,13 @@ function attachmentApproach(f:DeliveryChoiceFacts,position:Cell,part:Cell):Claus
         destination:{preposition:'in',term:count('move',f.route.remaining)},
         purpose:action('prepare',{object:noun('test',{of:noun('attachment',{of:piece})})})}));
   }
+  // A delivery has already named the exact part and destination. Retain
+  // the facing condition but avoid repeating its border and coordinates.
+  if (f.delivery && !f.held && f.intent==='motion' && same(f.delivery.part,part)) {
+    return action('approach',{subject:carrier,object:at(position),
+      purpose:action('align',{object:noun('orientation'),destination:{preposition:'toward',term:noun('piece')},
+        purpose:action('prepare',{object:test})})});
+  }
   return action('approach',{subject:carrier,object:at(position),
     purpose:action('align',{object:noun('orientation'),destination:{preposition:'toward',term:piece},
       purpose:action('prepare',{object:test})})});
@@ -368,7 +375,8 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
         destination:{preposition:'for',term:noun('carrier',{modifier:'other'})}})}));
     const remaining=action('need',{subject:count('receiver',f.pending.length,undefined,'unfilled'),object:noun('piece',{modifier:'resting',plural:true,article:undefined}),
       ...(f.index>0?{tense:'past' as const}:{})});
-    clauses.push(f.index>0?action('show',{subject:noun('observation',{modifier:'earlier'}),content:remaining,tense:'past'}):remaining);
+    clauses.push(f.index>0?action('show',{subject:noun('observation',{modifier:'earlier'}),content:remaining,tense:'past',
+      destination:{preposition:'before',term:noun('sequence',{article:'this'})}}):remaining);
     if(wait.moves||!f.prediction) clauses.push(check(action('advance',{subject:noun('carrier',{modifier:'other'}),object:noun('delivery')})));
   }else if(f.intent==='attach'){
     criterion='delivery.measure_attachment';

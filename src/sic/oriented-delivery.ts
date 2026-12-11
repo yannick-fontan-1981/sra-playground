@@ -1787,7 +1787,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         const { local, step } = proposal;
         if (family !== verifyOrientedDeliveryId || !actual || before.level_epoch !== after.level_epoch
           || before.state !== after.state || !(step.rendezvous || step.intercept || step.interceptApproach
-            || step.waitForTransport || step.intent === 'release' || step.intent === 'attach')) return {};
+            || step.waitForTransport || step.intent === 'release' || step.intent === 'attach'
+            || (step.intent === 'motion' && !proposal.walk))) return {};
         const old = orientedCouplingScene(first, local.geometry, local.color) as Scene | null;
         if (!old) return {};
         const peer = step.interceptApproach || step.rendezvous || step.intercept;
@@ -1931,7 +1932,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             : held ? 'The part’s movement remains unresolved.' : '';
         observed = [carrier, part].filter(Boolean).join(' ');
       }
-      return { matched, seal_prefix: true, reason: 'compare_carrier_orientation_and_part_positions', observed };
+      return { ...contactReading(scene), matched, seal_prefix: true, reason: 'compare_carrier_orientation_and_part_positions', observed };
     },
     record(before, after, action, first, second, proposal, index, frames) {
       const completion = after.levels_completed > before.levels_completed ? deliveryCompletion(proposal, first, frames) : undefined;
