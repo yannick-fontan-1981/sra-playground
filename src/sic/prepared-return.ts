@@ -68,7 +68,9 @@ export function composePreparedReturn(f: PreparedReturnFacts): Clause {
     const moved = f.from.some((v, index) => v !== f.actual![index]);
     clauses.push(moved ? action('move', { subject, destination: { preposition: 'to', term: point(f.actual) }, tense: 'past' })
       : action('stay', { subject, manner: 'in place', tense: 'past' }));
-    clauses.push(!moved && f.status === 'contradicted'
+    // An unmoved subject on the mark has made no new arrival. Away
+    // from the mark the prediction really did miss its indicated position.
+    clauses.push(!moved && f.status === 'contradicted' && f.from.every((v,i)=>v===f.indicated[i])
       ? action('predict', { subject: noun('mark', { location: point(f.indicated) }), object: noun('arrival', { article: 'a', modifier: 'new' }), negative: true, tense: 'past' })
       : action('cover', { subject: such('it'), object: noun('position', { modifier: 'indicated', location: point(f.indicated) }),
         ...(f.status === 'contradicted' ? { negative: true as const } : {}), tense: 'past' }));

@@ -15,7 +15,7 @@ import { followsBinaryEffect, type FieldChange } from './binary-field-effects.ts
 import { composeCompartmentReturn, readCompartmentReturn } from './compartment-return.ts';
 import { composePreparedReturn, readPreparedReturn } from './prepared-return.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
-import { composeInputReturn, readInputReturn } from './input-return.ts';
+import { composeInputReturn, readInputReturn, directProbeFinding } from './input-return.ts';
 
 type Evidence = NonNullable<NativeResolution['resolutionEvidence']>;
 type NativeOutcome = NonNullable<NativeResolution['outcome']>;
@@ -346,7 +346,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const routeFinding = routeReturn ? observedRouteReturnClause(routeReturn) : undefined;
   const inputReturn = choice.criterion.startsWith('input.') && readInputReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
-  const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
+  const inputFinding = (inputReturn ? composeInputReturn(inputReturn) : undefined)
+    ?? (!won && boards ? directProbeFinding(choice,receipt,boards) : undefined);
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const measured = transportStepReturn(choice, receipt, won, boards) ?? preparedPhysicalReturn(receipt, choice, won, boards)
     ?? observedCarryContact(choice, receipt, won, boards) ?? measuredFinding(receipt, plan, won, boards);

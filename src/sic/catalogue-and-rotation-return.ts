@@ -77,6 +77,7 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
     const eliminated=a.length-b.length;
     const keep=b.length===1 ? noun('card',{rankFromLeft:b[0]+1,ink,contrast:true,location:pixel(display.cards[b[0]]!.point)})
       : {...count('card',b.length),ink,contrast:true as const};
+    const remainingCard=(index:number)=>noun('card',{rankFromLeft:index+1,ink,contrast:true,location:pixel(display.cards[index]!.point)});
     const exposed=f.exposedBackgrounds;
     const fresh=Array.isArray(exposed) && exposed.length===1 && Number.isSafeInteger(exposed[0])
       && exposed[0]!==ink && f.backgroundsAfter.includes(exposed[0]);
@@ -85,7 +86,9 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
       ...(fresh?[action('expose',{subject:noun('shift'),object:noun('background',{ink:exposed[0],contrast:true}),tense:'past'})]:[]),
       action('exclude',{subject:pair(noun('shape',{ink,contrast:true,modifier:'visible'}),background),
         object:eliminated?count('card',eliminated):noun('card',{article:'no',plural:true}),tense:'past'}),
-      b.length===1?action('remain',{subject:keep,object:noun('match',{modifier:'unique'})}):action('fit',{subject:keep,object:noun('view',{modifier:'new'})}));
+      b.length===1?action('remain',{subject:keep,object:noun('match',{modifier:'unique'})}):action('fit',{subject:keep,object:noun('view',{modifier:'new'})}),
+      ...(b.length===2 && !same(display.cards[b[0]]!.point, display.cards[b[1]]!.point)
+        ? [action('remain',{subject:pair(remainingCard(b[0]),remainingCard(b[1])),object:noun('match',{plural:true,modifier:'possible',article:undefined})})] : []));
   }
   if (!c || !f || choice.criterion !== 'catalogue.joint.test_projected_shift'
     || f.schema !== 'sic.catalogue-return.v1' || f.beforeRef !== choice.capturedAt.observationRef
@@ -100,7 +103,7 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
   const i = a.findIndex(y => y.palette === q.palette), from = a[i]?.origin, to = b[i]?.origin;
   if (!point(from) || !point(to) || same(from, to) || from[1] !== to[1] || Math.abs(to[0] - from[0]) !== f.measuredStepAfter) return;
   let removed = 0;
-  const affected: Term[] = [];
+  const affected: Term[] = [], remaining: Term[] = [];
   for (const [j, before] of a.entries()) {
     const after = b[j]!;
     if (before.palette !== after.palette || (i !== j && !same(before.origin, after.origin))
@@ -111,7 +114,10 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
     const lost = before.options.length - after.options.length;
     if (new Set(after.options.map(o=>o.card)).size !== after.options.length
       || new Set(before.options.map(o=>o.card)).size !== before.options.length) return;
-    if (lost) affected.push({ ...count('card',lost), ink:before.palette, contrast:true });
+    if (lost) {
+      affected.push({ ...count('card',lost), ink:before.palette, contrast:true });
+      remaining.push({ ...count('card',after.options.length), ink:before.palette, contrast:true });
+    }
     removed += lost;
   }
   const horizon = (choice.facts.projection as {shifts:number} | null)?.shifts;
@@ -127,7 +133,8 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
     ...(affected.length>1 ? [action('exclude',{subject:noun('shift'),object:count('arrangement',removed,undefined,'possible'),
       destination:{preposition:'for',term:count('shape',affected.length)},tense:'past'})] : []),
     ...(removed ? [action('exclude',{subject:noun('view',{modifier:'new'}),object:termList(...affected),tense:'past'})] : [action('fit',{subject:noun('arrangement',{modifier:'all',plural:true}),
-      object:noun('view',{modifier:'new'}),tense:'past'}),...pending]));
+      object:noun('view',{modifier:'new'}),tense:'past'}),...pending]),
+    ...(affected.length>1 ? [action('fit',{subject:termList(...remaining),object:noun('view',{modifier:'new'})})] : []));
 }
 
 const openings = (v: unknown): v is number[] => Array.isArray(v) && v.length >= 1 && v.length <= 3

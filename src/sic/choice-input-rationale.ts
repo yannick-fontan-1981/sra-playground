@@ -33,9 +33,13 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
     ? check(relate('or', action('change', { subject: input(6), object: shape(target, probe), tense: 'can' }),
         action('affect', { object: noun('region', { article: 'a', modifier: 'different' }) })))
     : directProbe && [1, 2, 3, 4].includes(probe.command)
-      ? check(action('move', { subject: probe, object: noun('shape', { modifier: 'visible', article: 'a' }),
-        destination: { preposition: 'in', term: noun('arrangement', { article: 'this' }) } }))
-      : unknown;
+      ? action('compare', { object: noun('position', { plural:true, of:noun('shape',{modifier:'visible',plural:true}) }),
+        purpose:check(action('move',{subject:probe,object:noun('shape',{article:'a'})})) })
+      : directProbe && probe.command===5
+        ? check(relate('or', action('change',{subject:probe,tense:'can',object:noun('board')}),
+          action('produce',{object:noun('response',{article:'a',modifier:'visible'}),
+            destination:{preposition:'during',term:noun('animation')}})))
+        : unknown;
   // Use the observation's arrangement only for a direct probe. A route is a
   // preparation for the nearest *known* arrangement with an untested input.
   const location = depth ? relate('so', action('have', { subject: noun('arrangement', { modifier: 'nearest' }),
