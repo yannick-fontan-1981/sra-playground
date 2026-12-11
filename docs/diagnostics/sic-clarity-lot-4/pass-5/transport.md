@@ -37,3 +37,9 @@ La passe 4 laisse 19 Why, 5 Check et 15 Observed réservés. A37 ne retire aucun
 ## Vérifications locales
 
 110 tests réussis sur onze fichiers, dont quatre nouveaux contrôles. La vérification TypeScript ciblée des quatre producteurs ne signale aucune erreur. Les coûts, niveaux, commandes, couleurs et observations du rejeu complet sont consignés à l’échelle de la campagne.
+
+## Décisions sur le gel c9ccd37c
+
+- WA30. Les 276 Why et six Check modifiés sont comparés à la passe 4. Les longues justifications passent de 127 à 57. Le Why d’A487 conserve les trois coûts (24, 27 et 28), les destinations et le dégagement immédiat. Celui d’A613 situe le mouvement prévu de la ligne 9 à la ligne 10 en colonne 9. Les cinq places libres appartiennent à l’observation antérieure. Le retour d’A612 passe déjà de huit à neuf réceptions sur treize. À A613 la seule victoire ne démontre ni le trajet complet ni toutes les réceptions. Garder l’Observed hérité.
+- SERI. Pour les 24 clics A27–28, A31–40 et A43–54 le texte situe deux essais non mesurés, nomme la forme, distingue réponse locale et effet distant et applique l’ordre d’examen. Les 24 Why sont proposés. Les cinq tests A21–25 ne localisent pas une forme et restent orange.
+- GRIL A74. Proposer l’Observed qui désigne la cinquième carte cyan à partir de la gauche et les deux fragments restés visibles. Aucun fragment disparu n’est déduit de la progression.
