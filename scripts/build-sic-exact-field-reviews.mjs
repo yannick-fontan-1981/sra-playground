@@ -25,7 +25,7 @@ const viewerTargets={
   REGN:[1,2,3,27],GARE:[1,16],PIPE:[1,13,84],KA59:[288,289],MOTO:[1,2],VALV:[1],VOIS:[1],
   FT09:[63,64,75],SPOR:[23,70,83],ESCT:[85],
 };
-function levelView(level,timeline) {
+export function levelView(level,timeline) {
   // Individual steps are retained for review, without grouping distinct actions.
   const check=s=>s.check?.experimentVerdict==='supported' || s.check?.experimentVerdict==='refuted' || s.check?.matched!=null;
   return {level,actions:timeline.length,decisions:timeline.filter(s=>s.choice).length,

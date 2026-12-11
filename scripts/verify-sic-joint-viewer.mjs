@@ -10,10 +10,11 @@ import {pathToFileURL} from 'node:url';
 import {createServer} from 'vite';
 
 const {chromium} = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : 'playwright');
+const panel=process.argv[4]==='--lot3-panel';
 const physical=process.argv[4]==='--physical';
 const [folder, out] = process.argv.slice(2,4).map(x=>resolve(x));
 const read = name=>readFileSync(join(folder,name));
-const {sourceSha,cases}=JSON.parse(read('field-review-viewer.json'));
+const {sourceSha,cases,requestedGames}=JSON.parse(read('field-review-viewer.json'));
 const sha=v=>createHash('sha256').update(v).digest('hex');
 const result={schema:'sic.joint-browser.v1',sourceSha,git:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   registry:sha(readFileSync('src/sic/exact-field-reviews.json')),cases:[],colors:{},fields:0,images:0,links:0,errors:[]};
@@ -41,7 +42,13 @@ try {
   };
   const ids=new Set(cases.map(x=>x.game+'-'+x.sequence));
   assert.equal(cases.length,ids.size);
-  for(const key of physical ? ['SS01-37','SS01-41','SS01-56','SS01-376','SS01-434','SS01-438','SS01-439','SS01-440','SS05-90','SS05-139','SS05-140'] : ['R11L-42','R11L-43','R11L-44','UPST-28','CATR-44','CATR-45','CATR-49','CATR-111','SNAR-105','RE86-411'])
+  if(panel) {
+    assert.equal(result.git,sourceSha);
+    const targets=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/panel-targets-22.json'));
+    assert.ok(requestedGames.length);
+    assert.deepEqual([...ids],requestedGames.flatMap(game=>targets[game].map(n=>game+'-'+n)));
+  }
+  for(const key of panel ? [] : physical ? ['SS01-37','SS01-41','SS01-56','SS01-376','SS01-434','SS01-438','SS01-439','SS01-440','SS05-90','SS05-139','SS05-140'] : ['R11L-42','R11L-43','R11L-44','UPST-28','CATR-44','CATR-45','CATR-49','CATR-111','SNAR-105','RE86-411'])
     assert.ok(ids.has(key),'missing target '+key);
   for(const game of new Set(cases.map(x=>x.game))) {
     const payload=JSON.parse(gunzipSync(read('field-review-viewer/'+game+'.json.gz')));
@@ -96,7 +103,7 @@ try {
             'decision or observation canvas does not reproduce its public pixels');
           result.images++;v.images++;
         }
-        if(physical || ['R11L-42','R11L-43','R11L-44','UPST-28','CATR-111','SNAR-105','RE86-411'].includes(game+'-'+n)){
+        if(panel || physical || ['R11L-42','R11L-43','R11L-44','UPST-28','CATR-111','SNAR-105','RE86-411'].includes(game+'-'+n)){
           await row.evaluate(el=>el.querySelectorAll('details[data-sic-phase]').forEach(d=>{d.open=true}));
           await row.screenshot({path:join(out,game+'-'+n+'.png')});
         }
@@ -140,10 +147,13 @@ try {
       save();
     }
   }
-  assert.ok(result.images>0 && result.links>0 && result.colors.prewritten>0 && result.colors.composed_qualified>0);
+  if(panel) {
+    assert.ok(result.images>0 && result.links>0);
+    assert.equal((result.colors.prewritten??0)+(result.colors.composed_qualified??0),cases.length*3);
+  } else assert.ok(result.images>0 && result.links>0 && result.colors.prewritten>0 && result.colors.composed_qualified>0);
   assert.deepEqual(result.errors,[]);
   if(physical)assert.ok(result.cases.every(v=>v.images && v.links.length));
-  else assert.deepEqual(result.cases.filter(v=>v.game==='FT09' && v.links.some(link=>link.proof))
+  else if(!panel) assert.deepEqual(result.cases.filter(v=>v.game==='FT09' && v.links.some(link=>link.proof))
     .map(v=>v.action).sort((a,b)=>a-b),[63,64,75]);
   assert.equal(result.fields,3*cases.length);
   result.verified=true;
