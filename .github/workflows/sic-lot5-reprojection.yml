@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      RENDER_RUN: '48678649782'
-      RENDERER: 'fcd7d10a9d2a325201d4ca5a39a12fd25a9cc76f'
-      SOURCE: '91c260a387b31300f6b25927bf0e4d8e0075cc1e'
+      RENDER_RUN: '48692911994'
+      RENDERER: '322de52f11b53097d33365ee6b6833c3065a28a1'
+      SOURCE: '81d8b01654aafc194574146bbf18473f8182112b'
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -29,13 +29,35 @@ jobs:
           # The sole permitted data delta is rederived and checked below.
           git diff --quiet "$SOURCE" HEAD -- src package.json package-lock.json ':!src/sic/exact-field-reviews.json'
           git show "$SOURCE:src/sic/exact-field-reviews.json" > "$RUNNER_TEMP/native-registry.json"
+          git show "$SOURCE:docs/diagnostics/sic-clarity-lot-5/reader-admissions.json" > "$RUNNER_TEMP/preceding.json"
           node --input-type=module <<'NODE'
           import {readFileSync} from 'node:fs';
           import assert from 'node:assert/strict';
           const old=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/native-registry.json'));
           const current=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
-          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-3-signatures.json'));
+          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-4-signatures.json'));
           assert.equal(delta.source,process.env.SOURCE);
+          const prior=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/preceding.json')).entries;
+          const entries=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/reader-admissions.json')).entries;
+          const key=e=>[e.game,e.action,e.field].join('/');
+          const byKey=new Map(entries.map(e=>[key(e),e]));
+          const approved=new Map(delta.changes.map(e=>[key(e),e]));
+          assert.equal(byKey.size,entries.length);
+          assert.equal(approved.size,delta.changes.length);
+          assert.equal(entries.length,prior.length+delta.changes.filter(e=>e.before===null).length);
+          for(const entry of prior){
+            const change=approved.get(key(entry));
+            const next=byKey.get(key(entry));
+            if(!change)assert.deepEqual(next,entry);
+            else{
+              assert.equal(entry.signature,change.before);
+              assert.equal(next.signature,change.signature);
+              assert.equal(entry.inherited,next.inherited);
+            }
+          }
+          const protectedChecks=prior.filter(e=>e.game==='SS07'&&e.retained&&e.field==='expectation');
+          assert.equal(protectedChecks.length,23);
+          for(const check of protectedChecks)assert.deepEqual(byKey.get(key(check)),check);
           for (const {game,action,field,before,signature} of delta.changes) {
             const i=action-1;
             assert.equal(old[game]?.[field]?.[i]??null,before);
@@ -49,7 +71,7 @@ jobs:
           NODE
       - name: Rebuild reviewed signatures from the merged native source
         run: |
-          gh run download 48658245285 --pattern 'verified-*-1' -D before
+          gh run download 48678649782 --pattern 'verified-*-1' -D before
           # The previous audit is read only through its rendered snapshots.
           find before -type f ! -name '*-browser.json' -delete
           for i in $(seq 1 80); do

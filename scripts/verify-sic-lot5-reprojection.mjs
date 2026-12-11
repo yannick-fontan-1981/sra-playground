@@ -17,7 +17,7 @@ const rows=[],differences=[],seen=new Set();
 const files=(root)=>readdirSync(root,{recursive:true}).filter(n=>n.endsWith('-browser.json'));
 const baseline=new Map(files(previous).map(n=>[n.split('/').at(-1).split('-')[0],join(previous,n)]));
 assert.equal(baseline.size,32);
-const delta=load('docs/diagnostics/sic-clarity-lot-5/campagne-3-signatures.json');
+const delta=load('docs/diagnostics/sic-clarity-lot-5/campagne-4-signatures.json');
 assert.equal(delta.source,source);
 const approved=new Map(delta.changes.map(c=>[[c.game,c.action,c.field].join('/'),c]));
 const changesSeen=new Set();
@@ -37,7 +37,7 @@ for(const folder of readdirSync(native)){
     seen.add(game);
     projection.flush(game);
     const current=load(join(dir,game+'-browser.json'));
-    if(!baseline.has(game))continue;
+    assert.ok(baseline.has(game),'missing comparison for '+game);
     const prior=load(baseline.get(game));
     assert.equal(prior.length,current.length,game);
     let words=0,colors=0;
@@ -87,6 +87,12 @@ console.log('SYNC_ROWS '+JSON.stringify(rows));
 console.log('REGENERATED '+JSON.stringify([sheet.entries.length,missed.length,confirmed]));
 for(const [g,n,f] of missed.slice(0,15))console.log('MISSING '+JSON.stringify([g,n,f,regenerated.rejected.find(x=>x.game===g&&x.sequence===n&&x.field===f)?.reason]));
 assert.equal(rows.length,32);
+assert.equal(shared.length*3,33);
+assert.equal(approved.size,delta.changes.length);
+assert.equal(new Set(sheet.entries.map(e=>[e.game,e.action,e.field].join('/'))).size,sheet.entries.length);
+for(const {game,action,field,signature} of sheet.entries) {
+  if(game==='SS07')assert.equal(generated[game][field][action-1],signature);
+}
 assert.equal(missed.length,0);
 for(const [id,c] of approved) {
   assert.equal(generated[c.game]?.[c.field]?.[c.action-1],c.signature,id+' regenerated');
