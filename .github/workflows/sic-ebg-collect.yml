@@ -1,0 +1,70 @@
+name: EBG retained receipt aggregation
+on:
+  push:
+    branches: [experiment/sic-ebg-production-20261211]
+    paths: [.github/workflows/sic-ebg-collect.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: yannick-fontan-1981/sra-playground
+          run-id: 48713907139
+          pattern: ebg-continuity-*
+          path: ${{ runner.temp }}/receipts
+      - name: Consolidate the existing receipts without replay
+        env:
+          RECEIPTS: ${{ runner.temp }}/receipts
+        run: |
+          python - <<'PY'
+          import pathlib,json,os,hashlib
+          root=pathlib.Path(os.environ['RECEIPTS'])
+          source='162f8ff85dab1dc49d22f42ab1d46203680b9d22'
+          allowed=['AR25','CGWL','COLM','DC22','ESCT','ETAG','GABA','GRAV','HANO','LF52','LKEY','LS20','PORT','SIGN','SK48','SNAR','SS01','SS02','SS03','SS04','SS05','SS06','SS07','VOIS','WA30','WEAV']
+          games={};groups=[]
+          for directory in sorted(root.iterdir()):
+              parts=directory.name.split('-')
+              assert parts[:2]==['ebg','continuity'] and parts[-1]==source
+              mode,group=parts[2],parts[3]
+              manifest=json.loads((directory/('group-'+group+'-manifest.json')).read_text())
+              assert manifest['status']=='passed' and manifest['perGameAssertionsUnchanged']
+              assert manifest['contractSha256']=='90201b2fc8ec09f8e7fcb3c82344338c701052f8ae853c5c57d38867d65cebfe'
+              members=[]
+              for path in directory.glob('*.jsonl'):
+                  for line in path.read_text().splitlines():
+                      x=json.loads(line);code=x['code']
+                      assert code in allowed and x['parallelWorkers']==1 and x['start']==1 and x['initialCompleted']==0
+                      assert all(level['won']for level in x['levels'])
+                      assert mode not in games.setdefault(code,{})
+                      games[code][mode]={'actions':x['issued'],'resets':x['resets'],'trajectory':x['trajectory'],
+                        'levels':[{'level':y['level'],'actions':y['actions'],'won':y['won']}for y in x['levels']],
+                        'receiptSha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+                      members.append(code)
+              assert sorted(members)==sorted(code for row in manifest['selected']for code in row['codes'])
+              groups.append({'mode':mode,'group':int(group),'games':sorted(members),'status':'passed','artifact':directory.name})
+          assert len(groups)==12 and sorted(games)==allowed
+          comparisons=[]
+          for code,modes in sorted(games.items()):
+              assert set(modes)=={'reference','candidate'}
+              r,c=modes['reference'],modes['candidate']
+              comparisons.append({'code':code,'reference':r,'candidate':c,'sameTrajectory':r['trajectory']==c['trajectory'],
+                'actionDifference':c['actions']-r['actions'],
+                'samePerLevelActions':[x['actions']for x in r['levels']]==[x['actions']for x in c['levels']]})
+          result={'source':source,'replayRun':48713907139,'scope':'26 permitted continuity witnesses',
+            'replayedGames':0,'groups':groups,'results':comparisons,
+            'referenceLevels':sum(len(x['reference']['levels'])for x in comparisons),
+            'candidateLevels':sum(len(x['candidate']['levels'])for x in comparisons)}
+          (root/'continuity.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+          print('EBG_CONTINUITY_JSON='+json.dumps(result,separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ebg-continuity-consolidated-162f8ff85
+          path: ${{ runner.temp }}/receipts/continuity.json
+          retention-days: 30
