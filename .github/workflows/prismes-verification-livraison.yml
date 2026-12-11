@@ -1,0 +1,57 @@
+name: PRSM validation of the integrated Playground
+on:
+  push:
+    branches: [experiment/prismes-verification-livraison-20261211]
+    paths: ['.github/workflows/prismes-verification-livraison.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e482ed32cf2f697ee77f3921f04724985174ec9b
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+            public
+            reference/v6
+            reference/v7
+            experiments/sic-g03-r04
+            docs/diagnostics/prismes-playground
+            docs/architecture
+            docs/reasoning-tree
+            architecture
+            videos
+            content
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Bind source tree and production inputs
+        run: |
+          test "$(git rev-parse HEAD)" = e482ed32cf2f697ee77f3921f04724985174ec9b
+          mkdir -p delivery
+          git rev-parse HEAD > delivery/source.txt
+          git ls-tree -r HEAD > delivery/tree.txt
+          git archive --format=tar.gz --output=delivery/source.tar.gz HEAD -- src scripts public experiments/sic-g03-r04 docs/diagnostics/prismes-playground
+          git diff --exit-code --stat
+      - name: Build the merged application
+        run: |
+          npm ci
+          node scripts/prepare-python.mjs
+          npx vite build > delivery/build.log
+          git diff --exit-code --stat -- src scripts public
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > delivery/dist.sha256
+          grep -l 'PRSM' dist/assets/index-*.js
+          grep -l 'PRSM' dist/assets/game-worker-*.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PRSM-integrated-e482ed32cf2f697ee77f3921f04724985174ec9b
+          path: |
+            delivery
+            dist
+          retention-days: 14
