@@ -1,0 +1,62 @@
+name: SIC lot 3 S25 selection centers
+on:
+  push:
+    branches: [codex/sic-clarity-lot-3]
+    paths: [docs/diagnostics/sic-clarity-lot-3/series-25-centers.json]
+permissions:
+  contents: read
+jobs:
+  panel:
+    name: Panel ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck && node --test tests/sic-series25*.test.ts
+      - run: sha256sum docs/diagnostics/sic-clarity-lot-3/series-24-continuity.json
+      - run: node scripts/prepare-python.mjs
+      - name: Replay the assigned games in order
+        run: node scripts/run-sic-clarity-lot-3.mjs "$RUNNER_TEMP/panel" --panel ${{ matrix.group }}
+      - name: Export compact review groups
+        run: python3 -B docs/diagnostics/sic-clarity-lot-3/read-25.py "$RUNNER_TEMP/panel"
+      - name: Compare the selected native decisions with the Chromium renderer
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sic-browser/node_modules/playwright/index.mjs
+        run: |
+          dir="$RUNNER_TEMP/panel"
+          node docs/diagnostics/sic-clarity-lot-3/panel-browser-25.mjs "$dir"
+          npm install --prefix "$RUNNER_TEMP/sic-browser" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/sic-browser/node_modules/.bin/playwright" install chromium
+          node scripts/verify-sic-joint-viewer.mjs "$dir/projection" "$dir/viewer" --lot3-panel
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readings-${{ matrix.group }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/panel/report.json
+            ${{ runner.temp }}/panel/viewer/viewer.json
+            ${{ runner.temp }}/panel/*/native.jsonl
+            ${{ runner.temp }}/panel/*/native.log
+            ${{ runner.temp }}/panel/*/chronological-reading.jsonl
+            ${{ runner.temp }}/panel/*/panel.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proofs-${{ matrix.group }}-${{ github.sha }}
+          path: ${{ runner.temp }}/panel/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6

@@ -100,3 +100,17 @@ test('two rail outlines must arrive intact even when the packed order changes', 
   after[7]![18] = 0;
   assert.equal(describe(f, before, after), undefined);
 });
+
+test('the prior and next selection marks use the same center convention as the addressed click', () => {
+  for (const n of [3, 5]) {
+    const pieces = [[2, 2], [14, 2]], expected = { pieces, selected: 0 }, h = Math.floor(n / 2);
+    const f: ContactChoiceFacts = { kind: 'pair', selecting: true, contact: false, known: true,
+      before: { selected: 1, pieces }, expected, model: { pitch: n }, controls: {}, targets: [], remaining: 1,
+      plan: [{ input: 'ACTION6', click: [2 + h, 2 + h], position: expected }] };
+    assert.equal(text(contactExpectation(f, ['prior'])),
+      'Check whether the selection mark moves from pixel (' + (15 + h) + ', ' + (3 + h) + ') to pixel (' + (3 + h) + ', ' + (3 + h) + ') while both pieces stay in place.');
+    assert.equal(contactExpectation({ ...f, model: { pitch: n + 2 } }, ['prior']), undefined);
+    assert.equal(contactExpectation({ ...f, before: { pieces, selected: 0 } }, ['prior']), undefined);
+    assert.equal(contactExpectation(f, []), undefined);
+  }
+});
