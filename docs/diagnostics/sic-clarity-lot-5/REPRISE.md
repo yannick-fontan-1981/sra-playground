@@ -1,5 +1,11 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
+## Campagne 5 · Rejeu en cours
+
+Le gel `817d3b1ba8c21b86c501dad71ad486b0b0e6d5db` rassemble les quatre séries A à D. Les premiers essais `d1befed4` et `af21d03a` ont précédé la consolidation des décomptes d'ouvertures et de la capacité commune. Utiliser exclusivement le rejeu 48700193413 et les tests ciblés 48700193421 pour le bilan. Aucun changement du registre n'est encore qualifié. Référence inchangée de 5 761 blancs, 5 906 orange, 938 décisions sur 90 niveaux.
+
+[Révision](campagne-5-a.md) · [Alignement](campagne-5-b.md) · [Transferts et essais](campagne-5-c.md) · [Mesures et capacité](campagne-5-d.md) · [Sélection](campagne-5-actions.json). Après le rejeu, exécuter verify-c5-a.py à verify-c5-d.py sur les groupes reader. Comparer le rendu verified du run 48692911994 aux candidatures. Renouveler les seules signatures touchées et comparer les 32 rendus. Reconstruire les admissions. Vérifier le dernier main.
+
 ## Campagne 4 · Relecture du 10 décembre 2026 à Recife
 
 **5 761 blancs sur 11 667 (49,38 %), 5 906 orange, aucun absent.** 241 remplacements nets depuis les 5 520 blancs de la campagne 3. Le gain comprend 101 Why, 16 Check et 124 Observed. Le lot compte aussi 359 renouvellements dont 53 phrases blanches améliorées. Les 196 contrôles supplémentaires de SS07 retrouvent exactement le texte, la couleur et les preuves antérieurs.
