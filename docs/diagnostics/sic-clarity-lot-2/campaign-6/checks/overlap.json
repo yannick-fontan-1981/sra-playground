@@ -1,0 +1,222 @@
+{
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "lot2": "aef7f570d551eafd49ea096ce5afdb9737707901",
+  "lot1": "0afd203eb9038067494cd384c3ba6aee8f5ff53a",
+  "lot3": "e3ba159b0f7015716c4137648b4fe6d58c064bbd",
+  "lot4": "3f88fa9d1e0359432bab78882395b81792833c8a",
+  "lot5": "c6f8b2e77946c2ecf9f3af43736b5165060c756b",
+  "sourceConflictGroups": {
+    "panel": 0,
+    "projector": 0,
+    "migration": 2
+  },
+  "sharedReviews": [
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 39,
+      "main": "b0fe245c1dfcb9b2f32683caffe7a0d3ed3fadabd286c4d9d3f8f534de4b469c",
+      "lot5": "bb8b40af1694d1de3c23f56bef481f320340e2800c45ece06182d9f4ec9dffee",
+      "lot2C5": "9ab4f23b8d5be0b6bf4e4cd96f879d14de7781dcfdcb945b6e7f4a34b2475896",
+      "lot2C6": "9ab4f23b8d5be0b6bf4e4cd96f879d14de7781dcfdcb945b6e7f4a34b2475896"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 49,
+      "main": "d5618d7d306f1503424c399d89fa988c40d7c123e0c67690b00f025b3eb8e706",
+      "lot5": "901ca5cb36f3a62589b01a9983e405c29060386c3a854b8b6d67b9ce027ac9ed",
+      "lot2C5": "30a3da56028ca1e6b2fa103170152c0e42106c99bb61c01977f07e6478162cf8",
+      "lot2C6": "30a3da56028ca1e6b2fa103170152c0e42106c99bb61c01977f07e6478162cf8"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 68,
+      "main": "e2694415db07aed9402df21fa495903fc19362e1ec21a040bd3d28bc3895812a",
+      "lot5": "575e5a90d942d7d7665d98907ea86e1a59bb00361f540821ee340305c59f3983",
+      "lot2C5": "765fd881bfd169eeb5a5f790ddb7a573f7fb990b3a0531526063efbb0ad75bc4",
+      "lot2C6": "765fd881bfd169eeb5a5f790ddb7a573f7fb990b3a0531526063efbb0ad75bc4"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 71,
+      "main": "6bfd12edb55d4226f53b0219cd1b60e3005739e75eb68c56c40374621907c425",
+      "lot5": "3f36264546360fb87571ba101b6a7c4115397f9721a79139ec530294f37fbf7f",
+      "lot2C5": "90d9a9f7853f58096107eb8d5abf7ed6109d63dfdf23dab9bc0d31f4989fc192",
+      "lot2C6": "90d9a9f7853f58096107eb8d5abf7ed6109d63dfdf23dab9bc0d31f4989fc192"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 74,
+      "main": "45793dff87a2fb7f6825af2d9394078870deeb6657629924c2af3889e685536a",
+      "lot5": "d7992268f41f26ef3d94cdaef8d97f1e9d2c0b22ab7d428df63236fbb2bf95fb",
+      "lot2C5": "e1600965d0098f2dc2031a8c88763fbb778b89a56c39638486f4104b3d89c9a6",
+      "lot2C6": "e1600965d0098f2dc2031a8c88763fbb778b89a56c39638486f4104b3d89c9a6"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 89,
+      "main": "d4fb76a2679b3eb6ac40dc767e664b6a628812bf6df3aede108519f3c5fffa01",
+      "lot5": "cb49d6bbf645131d275bf5ffdbcc8af82a0e58a42c236f4a9fdaba02a8ff5c0f",
+      "lot2C5": "9d4afb170446a996aa8b602e5ede6c9ce935a166e5d8fcd7d7a7ecb1e43614d0",
+      "lot2C6": "9d4afb170446a996aa8b602e5ede6c9ce935a166e5d8fcd7d7a7ecb1e43614d0"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 92,
+      "main": "0e43a06db39a08f22528588e093b6318925ad51946e8a71b04f356adbc69e3eb",
+      "lot5": "7cc91e0d9dd2399424f30a1a81f88bfa71ad27cb21fb5be432878a4081a699ec",
+      "lot2C5": "7624ff51d1ddfd65cf236b5f599d936e58db8e1555a492547d8a54774effe941",
+      "lot2C6": "7624ff51d1ddfd65cf236b5f599d936e58db8e1555a492547d8a54774effe941"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 95,
+      "main": "ceaee54cb8551494c0821fc9cce764c1e3df90e6f155200f5bf3476028733031",
+      "lot5": "fae15e2270f37eac9f5414015bffecce840ec36e0a40a5c7fbb65c48ae8d1ff2",
+      "lot2C5": "978f5f253385e9db50ac2c745eb2ef120cd282fd15d0efb2c624dcdfb142fb2f",
+      "lot2C6": "978f5f253385e9db50ac2c745eb2ef120cd282fd15d0efb2c624dcdfb142fb2f"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 106,
+      "main": "1868d16603af3d60f7fafddccaf83ca182f07f5908b2cc104ced60a7d29e6f9b",
+      "lot5": "878ccecfcdd6299e1c96aa522c008e9259b36e189ee7e1719d10022d0dcc2af8",
+      "lot2C5": "99ff738580020cc56f5a39f0e02c4246c709e10e60ac248fcc9e5a54b61fa3eb",
+      "lot2C6": "99ff738580020cc56f5a39f0e02c4246c709e10e60ac248fcc9e5a54b61fa3eb"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 109,
+      "main": "d5d04c8bacb7f9351c74988a4145b9a2beba66a19ba4ba00533e7f8b8f644202",
+      "lot5": "1c0b6f3143f8df6501f73ef4b846d7196860e7228861fb0da4f12e9e0651272e",
+      "lot2C5": "4997d48051dbe8085298541c41d1be5c0524a75194041eb95fc660fe13984e6d",
+      "lot2C6": "4997d48051dbe8085298541c41d1be5c0524a75194041eb95fc660fe13984e6d"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 121,
+      "main": "6e31477b373b81d52a0b5c35ba9ddc5613cafae6402a1499c088a3e627cbbd9f",
+      "lot5": "f3c59632549a09d96cae0cdf14444822a7004c683523169caeff184618038c75",
+      "lot2C5": "e888a983528047a6e8b1c58b4f7e3e8a4c3ddaaec7547a05dbc5927ac777c0d3",
+      "lot2C6": "e888a983528047a6e8b1c58b4f7e3e8a4c3ddaaec7547a05dbc5927ac777c0d3"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 125,
+      "main": "9ebc213723d6b02261e88198e616a09a106bf1f4ff62c6c43ae357e29268d080",
+      "lot5": "523a82538da74e38ee4abbb858dd0744c2e1913d93c2459c70d47033e1eb8d7a",
+      "lot2C5": "6754ca4a242951d8242e9c45e775918acd28ffc285c2d0cbfdb81b88c186a52e",
+      "lot2C6": "6754ca4a242951d8242e9c45e775918acd28ffc285c2d0cbfdb81b88c186a52e"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 137,
+      "main": "737e8cdc462275892b6fe4831cc2e1c35e0ea7a58b1996842624b385a38cbcae",
+      "lot5": "058d90851e692299b00a2cd2517dd1b5f4936d8afa264ec871f75538da25abfd",
+      "lot2C5": "ff807dd9eae5ec58cb9707e9285429e67cecb84d928fa3bf6e248f363013b798",
+      "lot2C6": "ff807dd9eae5ec58cb9707e9285429e67cecb84d928fa3bf6e248f363013b798"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 145,
+      "main": "9daf70ef13db2c8d6bde6a1fd613689a1e80ae4b6f02f332820be3055e540bb0",
+      "lot5": "8e14c7fdd73e0d6660b9288ddd9479c046dc5e611fe7b258e2171acc9d4863fc",
+      "lot2C5": "c6d1a07c7dbd2e22303a7a9097858a4d5a774523bf144c6d7ba5fbd66a0ef3ac",
+      "lot2C6": "c6d1a07c7dbd2e22303a7a9097858a4d5a774523bf144c6d7ba5fbd66a0ef3ac"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 156,
+      "main": "048b14d0bdfb079e4fc62a4fe9f26ec72c18b8e5d27bc5e9f6651d47a8fde23c",
+      "lot5": "8b708e0dd1f50b8b8d9a11eeb7e07f72d764785ee82bc41f5cfdd6613ec62cde",
+      "lot2C5": "c95c901dbe88bc85b2269e03e4cf4c2e13ff068a2f80962184a15cd334f92b40",
+      "lot2C6": "c95c901dbe88bc85b2269e03e4cf4c2e13ff068a2f80962184a15cd334f92b40"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 171,
+      "main": "063e84e490ec1f8e0bede4e8235b8e05bb82524629a7dfd6378da7722b2c92a7",
+      "lot5": "0957014947e8b0cfe2203bc53864caa28afe393da6b40f241ec7fecb4b6902ba",
+      "lot2C5": "d702278651057eab1da4d47a3094c49c3bfa9393e45d29ff9df154d18f2d092d",
+      "lot2C6": "d702278651057eab1da4d47a3094c49c3bfa9393e45d29ff9df154d18f2d092d"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 220,
+      "main": "586a124c0423d7256654e12064a5fd9b7a2192bc6ed8fd4f2654ea61a5e3ccc3",
+      "lot5": "937c9275c318c842eabb205e6d7ce8c1bae5ad9e3419b66e28d0e0b17b7f83fe",
+      "lot2C5": "4e9a1c0479e2b06b162a1dc1b94cb4fc9fab211586fa5806849ba403c701a76a",
+      "lot2C6": "4e9a1c0479e2b06b162a1dc1b94cb4fc9fab211586fa5806849ba403c701a76a"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 231,
+      "main": "6646bdd31abaa42fe87592862a42bb0c435bef2b4e3312ecd2fe3b84f5dc8450",
+      "lot5": "31987917eb47ef66346ff3cd1a5a84c45d73f85962fc4dd8db4218eac833c423",
+      "lot2C5": "3edd5766b32707a6f0fe411e1281f7e632e81e0a29bd266115d4ef422f595a29",
+      "lot2C6": "3edd5766b32707a6f0fe411e1281f7e632e81e0a29bd266115d4ef422f595a29"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 282,
+      "main": "c2b8768589f0faedc633045553d8b981a90d1527054b4a70a16bef898d59a7d0",
+      "lot5": "0971c962520aae35a4d318a84958d93b7d8caf13bc81dfdf56f5af997f63741d",
+      "lot2C5": "7ed4e23bc3d1762a3cb715cf22f7fc7a6551a2c6384e601d9500f296dddbc487",
+      "lot2C6": "7ed4e23bc3d1762a3cb715cf22f7fc7a6551a2c6384e601d9500f296dddbc487"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 289,
+      "main": "3abb60cca3540bf952b9eb5b9418beb81c617a89dbcba1b5ea0730a2dd99718f",
+      "lot5": "13cb2e9cdf776553932fdbdfd2dcd6b9f4186cc079d78028545bfcf4b0a30cbc",
+      "lot2C5": "57af8a1f92bef9ee13935c7a56c73f1ef2d28661d9e641386b80ff0880a15b53",
+      "lot2C6": "57af8a1f92bef9ee13935c7a56c73f1ef2d28661d9e641386b80ff0880a15b53"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 305,
+      "main": "46d28e8855d398503e88d11f43f669538b9e5c20e453af7707804126d32666d6",
+      "lot5": "778abfc85638522d4262e1bb7775b43d36ec63dc6fa523aa1acd057ab5becd34",
+      "lot2C5": "68f141ab67a4e0aa5deef48d71a939d1cc5b019519fe2008adebf2507a52c922",
+      "lot2C6": "68f141ab67a4e0aa5deef48d71a939d1cc5b019519fe2008adebf2507a52c922"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 541,
+      "main": "641427202050a36bf7d8be79936d301e827176337eaa9c44f41dcdaea503bdef",
+      "lot5": "7cd07d0354cd200c62da424751502164c11fa188162e514b9c0f393eb4a8a525",
+      "lot2C5": "ac226afea1a170cae0f08cd22f80401941bef204dce1a3107634209a2561a68b",
+      "lot2C6": "ac226afea1a170cae0f08cd22f80401941bef204dce1a3107634209a2561a68b"
+    },
+    {
+      "game": "SS07",
+      "channel": "expectation",
+      "sequence": 547,
+      "main": "bd3bf07bba737399b8f6031a7ca72da014f80e8fc39d5c961dce1372968abca3",
+      "lot5": "0655982241c7d5fa931eb06fb768ea7e7fe9361e488570f8e3be4767fe9ba3eb",
+      "lot2C5": "365fbb0503f0d8ba3cdeff26a5d377354d66f272ea3e57e9b7e63b8f89ee268c",
+      "lot2C6": "365fbb0503f0d8ba3cdeff26a5d377354d66f272ea3e57e9b7e63b8f89ee268c"
+    }
+  ]
+}
