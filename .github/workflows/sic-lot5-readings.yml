@@ -70,6 +70,7 @@ jobs:
             esac
           done
           python "$D/verify-c7-a.py" receipts/reader-SS0{6,8,9}-1.zip --out proof/series-a.json
+          # Verify the revised approach premise and then the original C6 alignment.
           python "$D/verify-c7-b.py" native --out proof/series-b.json
           python "$D/verify-c7-c.py" native/LS20,LS19,TR87 > proof/series-c.json
           python "$D/verify-c8-a.py" native/SS09 > proof/revisions.json

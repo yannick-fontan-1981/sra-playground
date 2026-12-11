@@ -202,7 +202,25 @@ def audit(args):
                             previous['check'](r,final[n],browser[n],transfers[key],earlier,
                                 SimpleNamespace(baseline=False,campaign6=True,published=bool(args.rendered)))
                         else:
-                            c6['verify'](r,text,c6['review'][key],seen)
+                            # A proven route revision can precede the full C6 move. Validate
+                            # its two tiles and its timing before checking the unchanged suffix.
+                            core=text
+                            choice=r['summary']['choice']
+                            revision=choice['facts'].get('routeChange')
+                            if revision:
+                                assert not revision['retry'] and c6['review'][key]=='alignment'
+                                start,after,current=revision['evidence']
+                                assert all(ref in choice['evidence'] for ref in (start,after,current))
+                                assert seen[start]<seen[after]==n-1 and after==current==r['decisionRef']
+                                x,y=revision['at']
+                                pixels=','.join(str(r['publicBefore']['frame'][2+3*y+i//3][2+3*x+i%3]) for i in range(9))
+                                assert pixels==revision['current']==revision['observed']!=revision['expected']
+                                oldStep=prev['availableDecision']['proposal']['steps'][prev['summary']['choice']['facts']['index']+1]
+                                assert oldStep['tile']==revision['expected'] and oldStep['to']==f'{x},{y}'
+                                lead=f'The pattern at row {y+1}, column {x+1} changed, so SIC revised the route. '
+                                assert text.startswith(lead)
+                                core=text[len(lead):]
+                            c6['verify'](r,core,c6['review'][key],seen)
                         if args.rendered:
                             for i,f in enumerate(items):
                                 assert f['legacy']==final[n][i]['legacy'] and f['options']==final[n][i]['options']

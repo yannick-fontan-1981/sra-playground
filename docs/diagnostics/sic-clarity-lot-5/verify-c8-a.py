@@ -53,6 +53,10 @@ for raw in (args.group/'run.jsonl.audit.jsonl').open('rb'):
     assert body(f['from'],f['actor'])
     text=fields[n][0]['options'][0]['text']
     if args.rendered:
+        if n in (86,94,102,110,111):
+            assert browser[n][0][1]=='prewritten'
+        else:
+            assert browser[n][0][1:]==['composed_qualified',text,'rgb(227, 225, 223)']
         for field,panel in zip(fields[n],browser[n],strict=True):
             assert panel[:3]==[field['field'],field['display']['status'],('Prewritten explanation · ' if panel[1]=='prewritten' else '')+field['display']['text']]
     if 'to' in f:
@@ -139,4 +143,6 @@ for raw in (args.group/'run.jsonl.audit.jsonl').open('rb'):
                 hits['replaced']+=1
     decisions[n]=text
 assert set(decisions)==cases and hits['replaced']==9
+if not args.baseline:
+    assert hits==dict(starts=4,redirect=2,retry=3,changedCorners=2,replaced=9)
 print(json.dumps(dict(source=source,verified=len(decisions),observations=hits)))

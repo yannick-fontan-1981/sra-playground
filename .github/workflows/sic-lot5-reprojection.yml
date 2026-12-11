@@ -122,6 +122,7 @@ jobs:
             (cd native; zip -q -0 "../check/verified-$g.zip" "$g/fields.json" "$g/source.sha" "$g/run.jsonl.audit.jsonl" "$g/$g-browser.json")
           done
           python "$D/verify-c7-a.py" --rendered check/verified-SS0{6,8,9}.zip --out report/series-a.json
+          # Verify the revised approach premise and then the original C6 alignment.
           python "$D/verify-c7-b.py" native --rendered native --out report/series-b.json
           python "$D/verify-c7-c.py" native/LS20,LS19,TR87 > report/series-c.json
           python "$D/verify-c8-a.py" native/SS09 --rendered > report/revisions.json

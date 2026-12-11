@@ -32,3 +32,7 @@ La comparaison de campagne 7 avec la source corrigée est impérative avant la c
 ## Registre soumis à Chromium
 
 Les seize jobs de 48799627269 ont réussi. Les sept archives qui portent les séries ont été comparées séparément. Seul A189 de SS06 diffère du premier gel. La liste par champ distingue 194 nouvelles admissions, 89 améliorations de textes déjà blancs et 43 renouvellements à texte identique. Les 326 décisions de champ ont une clé précise. Seules les 283 modifications visibles désignées sont permises. Le contrôle intégral et la reconstruction restent nécessaires à la clôture.
+
+## Vérification chronologique du changement de route
+
+La comparaison native de 48800301678 a rencontré une attente de forme du vérificateur historique. À SS09 A87 et A103, la justification du changement de route précède désormais la commande. L’ancien contrôle attendait immédiatement « Up ». La reprise vérifie le préambule exact, la référence de départ, la troisième case prévue, les neuf pixels observés et l’identité de l’image de reprise. Elle soumet ensuite la phrase de mouvement entière au vérificateur de campagne 6. Les 97 Why de la série B précédente, les 55 transferts et les 91 approches passent sur les reçus de 84e5335. Aucun code de production ou registre modifié pour ce contrôle. Le premier workflow de reconstruction f6023cc4 utilise encore la vérification de forme précédente. Il ne fait pas foi pour la clôture.
