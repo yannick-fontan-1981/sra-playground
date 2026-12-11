@@ -1,0 +1,50 @@
+# Campagne 4 · Des mesures au choix suivant
+
+Le gel de production `81d8b016` conserve le plan choisi et les commandes natives. Le lecteur voit les changements retenus par les certificats dans `322de52f`. Les [fiches chronologiques](campagne-4-relecture.json) séparent les choix de lecture du [delta signé](campagne-4-signatures.json). Les 337 décisions des quatre séries couvrent 39 niveaux. La dernière passe examine 26 décisions supplémentaires sur dix niveaux dans les huit jeux restants.
+
+| Série | Décisions | Why | Check | Observed | Blancs reformulés |
+|---|---:|---:|---:|---:|---:|
+| [A · Expériences et révision](campagne-4-serie-a.md) | 23 | 3 | 2 | 11 | 4 |
+| [B · Mouvements et passages](campagne-4-serie-b.md) | 140 | 81 | 2 | 9 | 2 |
+| [C · Transferts et silhouettes](campagne-4-serie-c.md) | 142 | 0 | 11 | 104 | 47 |
+| [D · Ordre des tests](campagne-4-serie-d.md) | 32 | 17 | 1 | 0 | 0 |
+| Total | 337 | 101 | 16 | 124 | 53 |
+
+## Décisions après lecture des reçus
+
+**A.** Les 19 gestes de la première passe ont été complétés par quatre retours analogues de TRIA aux actions 6, 8, 9 et 10. La mesure situe les trois régions au lieu de nommer la plus grande et de compter les autres. A14, Right sans Left est désormais une condition explicite du contrôle. GMAP A16 sépare la certitude sur les positions de l’incertitude sur la correspondance. TR87 A161 et A163, le changement du premier motif et la stabilité du second n’établissent pas le déplacement d’une pièce.
+
+**B.** Sur 117 Why de route composés pour SS08 et SS09, 81 conservent le corps et la prémisse utile. Neuf propositions de SS08 et 27 de SS09 perdaient l’alignement nécessaire pour un futur transfert. Garder ces 36 Why en orange, y compris SS09 A716. La même mesure d’occupation simultanée qu’à SS09 A476 s’applique à SS08 A218. Pour les sept retours où les deux positions concordent à l’image 3 sans valider la grille finale, les positions restent réutilisables. L’écart précis reste à localiser. SS08 A337–338 et SS09 A466–475 gardent les explications validées précédemment.
+
+**C.** Les 92 Observed de KATA ont tous une silhouette identique avant et après translation. Les contrôles de LS20 ont été comparés au geste qui vient et les observations à la jauge effective. A380, le Check antérieur était aussi précis. Le Why hérité est conservé aux étapes où il rappelle l’acquisition de la carte. A365–366, la rotation manquante contredit une prévision et laisse la cause ouverte. Pour CASC, le sol inchangé de la colonne 7 ne constitue pas une preuve de déplacement.
+
+**D.** DICO, six Why de réponse globale précisent le nombre total de cellules atteintes. Le lien entre le groupe et le premier test suivant se lit aux actions 32–33. À A27 la version composée reste plus longue sans fait supplémentaire décisif. Dans RSWP, les cinq préparations et le contrôle de pause sont retenus. Les résultats sur la disponibilité restent hérités. REWI, le départage est explicité sur six départs. GRAV conserve ses trois champs à A21.
+
+## Contre-lecture après le gel
+
+**ONDE · L2 A22–23 puis L3 A24 · 3,9/5 maintenu.** Le rendu reste identique sur neuf champs. Les Why et Check composés permettent de retrouver la forme et de comparer son effet local au reste de la grille. A22 privilégie 50 pixels contre 22, sans effet visible, puis A23 privilégie 22 contre 20. Conserver l’Observed héritée d’A23. La composition annonce seulement la fin du niveau et perd les 47 pixels noirs devenus cyan et les 48 cyan devenus noirs. À A24, les décalages de 1 et 3 colonnes vers la droite, la sélection stable et les jauges étayent l’effet partagé. Le Why indique que SIC teste le bouton de droite en premier, sans donner le critère de départage.
+
+**GLOB · L5 A16–18 · 4,2/5 maintenu.** Les neuf champs affichés restent identiques. Les Why départagent les clics encore sans mesure par l’ordre des essais. Les Check composés précisent mieux que les textes hérités où regarder et quand comparer l’animation au plateau stabilisé. Les Observed confirment à chaque fois qu’une seule image a été observée et que les trois commandes sont inchangées. Le lecteur doit toutefois reconstituer le lien entre les essais. Sur la ligne 45, aucune réponse visible dans cette configuration en colonne 3 puis 13 conduit à essayer la colonne 23. À chaque étape, les phrases répètent les constats au lieu de mettre en avant cette transition et la diminution du nombre d’autres essais disponibles de 28 à 27 puis 26.
+
+**MOTO L3 A14–16 · 3,9/5 maintenu.** Les neuf champs composés apparaissent dans Chromium. Le Why A14 explique pourquoi SIC réutilise le lancement du niveau 2 et sélectionne la pièce orange en (7,7). Le virage vers la gauche reste une prévision. Le Check distingue sélection et déplacement. L’Observed dénombre quatre marques sans déplacement, ce qui justifie A15. Le déplacement vers (23,19) laisse les trois autres pièces fixes et trois placements à faire. A16 sélectionne la rouge en (27,23) avec trois marques, sans la déplacer. Les textes hérités sont plus courts, mais perdent ces témoins. Raccourcir le Why A15 en évitant de répéter tout le trajet et préciser en A16 que le virage précédent sur le trajet peut encore être à préparer.
+
+**TRCP L6 A220–224 · 4,1/5 maintenu.** Les quinze champs composés sont visibles. Le Why répète à chaque geste le choix initial de 49 ouvertures et masque le décompte local. Les Check et Observed suivent cinq ouvertures de (38,31) à (47,37), font passer le reste de six à une et désignent (50,37) comme prochain essai. L’hérité omettait les cinq sorties à surveiller. Le rendu constate la stabilité de leur couleur dominante et le violet en (23,31). Cela ne suffit pas à prouver l’isolation des canaux ou l’arrivée en (53,37). Réserver la comparaison des tracés au choix initial et suivre la seconde sortie au-delà d’A224 pour dater un éventuel effet retardé.
+
+**VC33 L3 A29–31 · 4,0/5 maintenu.** Huit champs composés sont visibles. A29 rapproche la première bande de sa référence de 16 pixels. Le Why A30 explique ce que l’hérité omet, le passage temporaire de 18 à 20 pixels dans la quatrième bande prépare un transfert de deux pixels vers la troisième. Le Check demande de suivre les marques et l’Observed situe les déplacements jaune et violet. Le Why A31 prévoit le retour à 18 et le Check demande de comparer les marques aux références. Le rendu orange confirme uniquement le débit. La composition situe aussi le retour de la marque violette de (43,38) à (43,40). Vérifier ce témoin avant admission et placer la raison du dépassement temporaire avant la liste des coordonnées.
+
+**VALV A28–30, 4,1/5 maintenu.** Les trois retours situent mieux les contrôles que l’hérité. Après A28, la première source est vide et la seconde garde ses 54 pixels de matière, ce qui motive A29. Le Check exige une baisse à la source et un apport à au moins un récepteur. L’image 4 montre les trois apports et la fin de L4 alors que la seconde source contient encore 45 pixels. Ce succès ne prouve donc pas qu’il faille vider les deux sources. À A30, L5 commence par une fermeture sans transfert. Les Why et Observed répètent les trois capacités et laissent ce changement d’objectif au lecteur.
+
+**VOIS L6 A183–185, 4,1/5 maintenu.** À A183, le Check demande une marque de sélection sans déplacement. Les neuf pièces restent en place. A184 libère la case de ligne 5, colonne 10 en déplaçant sa pièce d’une case à droite. Le Why relie cette ouverture à la sélection suivante en ligne 11, colonne 5. L’Observed énumère les cinq voisins fixes qui changent de couleur. Pour comprendre le projet, il faudrait d’abord repérer les deux voisins rouges au-dessus et au-dessous de la case libérée, puis la pièce devenue violette à droite. Cette configuration prépare le prochain placement sans en garantir la couleur.
+
+**TEQU L2 A22–24, 4,2/5 maintenu.** Le Why ajoute au repère de l’hérité le rôle des appuis pour relier les fondations. Les Check et Observed distinguent la pose en (27, 24), qui épuise le stock de largeur 5, du réglage de 5 à 3 sans dépense à A23. A24 pose en (23, 16) et réduit de 2 à 1 le stock de largeur 3. À A23, le Why annonce encore un alignement à venir alors que, dès la décision suivante, la largeur et la position conviennent déjà. Préciser qu’il reste à vérifier l’alignement éviterait de suggérer une commande intermédiaire.
+
+## Vérifications reproductibles
+
+Utiliser les ZIP du [rejeu natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48690710419) et les clichés de référence du [rendu précédent](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48678649782). Les scripts Python utilisent seulement la bibliothèque standard.
+
+- `verify-c4-regions.py` reçoit les ZIP des groupes commençant par GLOB, CASC puis LS20. Il mesure les composantes connexes sur les grilles et la translation verte.
+- `verify-relay-c4.py` et `verify-route-why-c4.py` reçoivent SS06, SS08 et SS09. Utiliser `--composed` pour le premier et `--out fichier.json` pour chacun. Les 28 positions vérifiées et les 117 comparaisons sont dans [les mesures](campagne-4-positions.json).
+- `verify-c4-shapes.py` reçoit le groupe CASC puis le groupe LS20. Il vérifie séparément l’ancre, le masque et les changements de réserve.
+- `verify-c4-controls.py` reçoit le ZIP verified-relay-1 du rendu précédent puis le ZIP reader de SS07 du nouveau gel. Le supplément relayStep accompagne la justification. Le prédicat, les références, le texte et l’instant de capture du contrôle restent identiques pour les 196 renouvellements. Les 23 décisions antérieures demeurent protégées.
+
+Le registre [par champ](reader-field-review.json) conserve la phrase héritée, la composition proposée, le rendu précédent et le rendu final. La première inscription dans la trace peut être postérieure au reçu immédiat. Une telle inscription ne sert jamais à justifier la commande précédente. La propriété jumpChecked distingue la comparaison du panneau avec saut et vérification de lien de la lecture des dix gestes complémentaires sur reçus et clichés.
