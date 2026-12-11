@@ -1,0 +1,370 @@
+{
+  "archive": "12e62677a9b0b8e21f5598fd6265869491fb26e3",
+  "summarySha256": "05a13ae8cc6d671112291d5f8c2d9d3c2e81aa49a3ef55ca3e91c880022264df",
+  "measurementSha256": "0f62200efa448c1ac7c2723baaf421613cdf21c768dc0546833389e3d4f312f1",
+  "receiptSha256": "8479cbacd8ea2ab15a6546a6573d3312879f9b69d6a54afa0be9a4cff443b46c",
+  "case": "p09-next-counterexample-stationary-inquiry",
+  "seed": 26113009,
+  "signature": "6b6d9ad2d912d643ea955b01109434741f99988da537e2168f3bece18dfcdd7d",
+  "headerOnly": {
+    "seed": 26112809,
+    "perFamily": 10
+  },
+  "sourceDigest": "50354189579bd65ff3917299d5d7b29ed648026fea214e4cf8b6c7f7971c6c2a",
+  "sourcesChecked": 16,
+  "limits": {
+    "commands": 96,
+    "states": 12000,
+    "ticks": 160
+  },
+  "ablation": null,
+  "arms": {
+    "frozen": {
+      "runtime": "a4c62cc70ea41f1046983212e0ae4e61c54a7927",
+      "solved": false,
+      "commands": 96,
+      "gameTicks": 96,
+      "searchStates": 0,
+      "confirmations": 0,
+      "composedCommands": 0,
+      "wallMs": 20982.279238,
+      "activeSeconds": 20.17244536299999,
+      "stopReason": "native_game_over",
+      "plans": 96,
+      "readings": 90,
+      "repeats": 89,
+      "end": {
+        "armed": true,
+        "accepted": false,
+        "refused": false,
+        "access_0": true,
+        "receiver_ready": false,
+        "tool_loaded": true
+      }
+    },
+    "candidate": {
+      "runtime": "6aca6b24da3799845cd74c407d73e5127938f898",
+      "solved": false,
+      "commands": 96,
+      "gameTicks": 96,
+      "searchStates": 918,
+      "confirmations": 93,
+      "composedCommands": 93,
+      "wallMs": 20941.895808999998,
+      "activeSeconds": 20.055553363000072,
+      "stopReason": "native_game_over",
+      "plans": 95,
+      "readings": 92,
+      "repeats": 91,
+      "end": {
+        "armed": true,
+        "accepted": false,
+        "refused": false,
+        "access_0": false,
+        "receiver_ready": false,
+        "tool_loaded": false
+      }
+    }
+  },
+  "firstDifferentPlan": 4,
+  "firstDifferentCommand": 5,
+  "firstRepeatedReading": 6,
+  "candidatePrefix": [
+    {
+      "A": 1,
+      "level": 1,
+      "tick": 0,
+      "command": {
+        "action_ref": "ACTION5",
+        "data": {}
+      },
+      "owner": "sic_panel_p05",
+      "effect": "controlled_acquisition",
+      "frame": "0a2aa347bd4b30ee",
+      "revision": 1,
+      "index": 0,
+      "after": {
+        "facts": {
+          "armed": false
+        },
+        "goal": {
+          "id": "acquire_control_from_public_returns",
+          "conditions": [
+            {
+              "fact": "armed",
+              "value": true
+            }
+          ]
+        },
+        "official": {
+          "outcome": null,
+          "reason": "not_yet_submitted"
+        },
+        "accepted": true,
+        "reason": "counter_wait_stationary"
+      }
+    },
+    {
+      "A": 2,
+      "level": 1,
+      "tick": 1,
+      "command": {
+        "action_ref": "ACTION1",
+        "data": {}
+      },
+      "owner": "sic_panel_p05",
+      "effect": "controlled_acquisition",
+      "frame": "097c36da9b6002b2",
+      "revision": 2,
+      "index": 0,
+      "after": {
+        "facts": {
+          "armed": true
+        },
+        "goal": {
+          "id": "acquire_control_from_public_returns",
+          "conditions": [
+            {
+              "fact": "armed",
+              "value": true
+            }
+          ]
+        },
+        "official": {
+          "outcome": null,
+          "reason": "not_yet_submitted"
+        },
+        "accepted": true,
+        "reason": "opaque_control_changed_armed"
+      }
+    },
+    {
+      "A": 3,
+      "level": 1,
+      "tick": 2,
+      "command": {
+        "action_ref": "ACTION5",
+        "data": {}
+      },
+      "owner": "sic_panel_p05",
+      "effect": "controlled_acquisition",
+      "frame": "1c819d0b47a1525c",
+      "revision": 3,
+      "index": 0,
+      "after": {
+        "facts": {
+          "armed": false,
+          "accepted": false,
+          "refused": false,
+          "access_0": false,
+          "receiver_ready": false,
+          "tool_loaded": false
+        },
+        "goal": {
+          "id": "check_requested_destination",
+          "conditions": [
+            {
+              "fact": "accepted",
+              "value": true
+            }
+          ]
+        },
+        "official": {
+          "outcome": "level_complete",
+          "reason": "official_calibration_complete"
+        },
+        "accepted": true,
+        "reason": "official_calibration_complete"
+      }
+    },
+    {
+      "A": 4,
+      "level": 2,
+      "tick": 0,
+      "command": {
+        "action_ref": "ACTION1",
+        "data": {}
+      },
+      "owner": "sic_panel_p05",
+      "effect": "reuse_observed_opaque_control",
+      "frame": "a8c373f89608f6e3",
+      "revision": 4,
+      "index": 0,
+      "after": {
+        "facts": {
+          "armed": true,
+          "accepted": false,
+          "refused": false,
+          "access_0": false,
+          "receiver_ready": false,
+          "tool_loaded": false
+        },
+        "goal": {
+          "id": "check_requested_destination",
+          "conditions": [
+            {
+              "fact": "accepted",
+              "value": true
+            }
+          ]
+        },
+        "official": {
+          "outcome": "level_complete",
+          "reason": "official_calibration_complete"
+        },
+        "accepted": true,
+        "reason": "acquired_control_reused"
+      }
+    },
+    {
+      "A": 5,
+      "level": 2,
+      "tick": 1,
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 60,
+          "y": 14
+        }
+      },
+      "owner": "sic_panel_p13",
+      "effect": "read_unchanged_diagnostic_gauge",
+      "frame": "1381870b800afdeb",
+      "revision": 4,
+      "index": 1,
+      "after": {
+        "facts": {
+          "armed": true,
+          "accepted": false,
+          "refused": false,
+          "access_0": false,
+          "receiver_ready": false,
+          "tool_loaded": false
+        },
+        "goal": {
+          "id": "check_requested_destination",
+          "conditions": [
+            {
+              "fact": "accepted",
+              "value": true
+            }
+          ]
+        },
+        "official": {
+          "outcome": null,
+          "reason": "not_yet_submitted"
+        },
+        "accepted": true,
+        "reason": "local_effect_confirmed"
+      }
+    },
+    {
+      "A": 6,
+      "level": 2,
+      "tick": 2,
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 60,
+          "y": 14
+        }
+      },
+      "owner": "sic_panel_p13",
+      "effect": "read_unchanged_diagnostic_gauge",
+      "frame": "33855ad1767f8513",
+      "revision": 6,
+      "index": 0,
+      "after": {
+        "facts": {
+          "armed": true,
+          "accepted": false,
+          "refused": false,
+          "access_0": false,
+          "receiver_ready": false,
+          "tool_loaded": false
+        },
+        "goal": {
+          "id": "check_requested_destination",
+          "conditions": [
+            {
+              "fact": "accepted",
+              "value": true
+            }
+          ]
+        },
+        "official": {
+          "outcome": null,
+          "reason": "not_yet_submitted"
+        },
+        "accepted": true,
+        "reason": "local_effect_confirmed"
+      }
+    }
+  ],
+  "certificate": {
+    "observationBased": true,
+    "publicPolicyVerified": true,
+    "commands": 8,
+    "gameTicks": 8,
+    "taskTicks": 5,
+    "solved": true,
+    "reachedOfficialSubmit": true,
+    "examined": 48,
+    "firstMismatch": null,
+    "actions": [
+      {
+        "action_ref": "ACTION5",
+        "data": {}
+      },
+      {
+        "action_ref": "ACTION1",
+        "data": {}
+      },
+      {
+        "action_ref": "ACTION5",
+        "data": {}
+      },
+      {
+        "action_ref": "ACTION1",
+        "data": {}
+      },
+      {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 5,
+          "y": 4
+        }
+      },
+      {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 11,
+          "y": 4
+        }
+      },
+      {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 8,
+          "y": 4
+        }
+      },
+      {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 2,
+          "y": 4
+        }
+      }
+    ]
+  },
+  "oracle": {
+    "solvable": true,
+    "examined": 17,
+    "minimumAfterFixedCalibration": true,
+    "commands": 8,
+    "gameTicks": 8,
+    "taskTicks": 5,
+    "reachedOfficialSubmit": true
+  }
+}
