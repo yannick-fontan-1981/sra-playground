@@ -12,9 +12,10 @@ import {linkedApproach} from '../src/sic/linked-approach.ts';
 import {controlReading} from '../src/sic/control-reading.ts';
 import {residualReading} from '../src/sic/residual-reading.ts';
 const readers=[reactionReading,linkedApproach,controlReading,residualReading];
-const fifth=process.argv[2]==='--fifth';
-const revision=fifth?'fifth':'fourth', parent=fifth?'fourth':'third';
-const base='docs/diagnostics/sic-clarity-lot-1/', dir=base+'campaign-'+(fifth?5:4)+'/';
+const sixth=process.argv[2]==='--sixth';
+const fifth=sixth||process.argv[2]==='--fifth';
+const revision=sixth?'sixth':fifth?'fifth':'fourth', parent=sixth?'fifth':fifth?'fourth':'third';
+const base='docs/diagnostics/sic-clarity-lot-1/', dir=base+'campaign-'+(sixth?6:fifth?5:4)+'/';
 const pub='public/sic-lot-1-review/campaign-2/';
 const load=p=>JSON.parse(readFileSync(p));
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -26,8 +27,8 @@ const baseline=load(base+'campaign-2/bilan-21.json').games;
 const decisions=mode==='compare'?{}:load(dir+'decisions.json');
 const fields=['reason','expectation','result'];
 
-const history=load(base+'campaign-'+(fifth?4:3)+'/counts.json');
-const priorSeals=load('src/sic-lot-1-'+(fifth?'fourth-':'')+'seals.json');
+const history=load(base+'campaign-'+(sixth?5:fifth?4:3)+'/counts.json');
+const priorSeals=load('src/sic-lot-1-'+(sixth?'fifth-':fifth?'fourth-':'')+'seals.json');
 // The v1 serializer writes ordered command records first. Only split between
 // top-level examples and reject any change of format or missing ordinal.
 async function* commands(file,retained) {
@@ -122,12 +123,14 @@ async function run(old) {
   const baseBytes=gunzipSync(readFileSync(pub+parent+'/'+g+'.json.gz'));
   assert.equal(hash(baseBytes),priorSeals[g]);
   const patch=JSON.parse(baseBytes);
-  const prior=applyReading(v,patch,hash(bytes)), reference=history.find(s=>s.game===g);
+  const prior=applyReading(v,patch,hash(bytes),parent), reference=history.find(s=>s.game===g);
   let revised=0;
   const pass=approved(g), pairs=[];
   const audit={routeVerified:true,sourceDirty:false,sourceSha:v.sourceSha,examples:[]};
   const readExperience=createExperienceReader(),readReturn=createReturnReader();
-  const updates=fifth?(await import('./sic-lot1-fifth-readers.mjs')).createReaders():null;
+  const updates=sixth?(await import('./sic-lot1-sixth-readers.mjs')).createReaders():fifth?(await import('./sic-lot1-fifth-readers.mjs')).createReaders():null;
+  const enrich=sixth?(await import('./sic-lot1-recheck.mjs')).createRecheck(g,commands):null;
+  if(enrich)patch.recheckSha256=load(dir+'recapture.json')[g].sha256;
   let seen=0;
   for await(const x of commands(file,audit)){
     const {sequence,level,operationIndex,choice,reasonClause,phrases,machineChecks,receipt}=x;
@@ -137,13 +140,15 @@ async function run(old) {
     assert.equal(x.level,a.level);assert.deepEqual(x.command,a.command);
     assert.deepEqual(x.publicBefore.frame,a.before);assert.deepEqual(x.publicAfter.frame,a.after);
 
-    const proposed=await propose(x,readExperience,readReturn,updates);
+    const sample=enrich?await enrich(x):x;
+    const proposed=await propose(sample,readExperience,readReturn,updates);
     for(const field of fields){
       const previous=prior.actions[seen-1].fields[field], text=proposed[field], k=seen+'/'+field;
       if(!text || !fifth&&a.fields[field].verdict==='approved'||text===previous.candidate&&previous.verdict==='approved')continue;
       assert.ok(typeof text==='string' && !/\b(?:undefined|null|NaN|Infinity)\b/.test(text),g+' '+k);
       const why=pass.get(k);
-      pairs.push({n:seen,field,criterion:x.choice.criterion,legacy:previous.legacy,prior:previous.candidate,
+      pairs.push({n:seen,field,criterion:sample.choice.criterion,legacy:previous.legacy,prior:previous.candidate,
+        ...(sixth?{displayed:previous.verdict==='approved'?previous.candidate:previous.legacy}:{}),
         approvedBefore:previous.verdict==='approved',text,accepted:!!why});
       if(!why)continue;
       assert.ok(text!==previous.legacy&&text.trim()&&!text.includes('[object '));
@@ -151,7 +156,11 @@ async function run(old) {
       const entry=[seen,field,previous.id,text,patch.notes.indexOf(why)];
       if(previous.verdict==='approved'){
         const i=patch.fields.findIndex(f=>f[2]===previous.id);
-        if(i>=0)patch.fields[i]=entry;
+        if(i>=0){
+          const original=patch.fields[i][5];
+          if(original!==undefined)entry.push(original);
+          patch.fields[i]=entry;
+        }
         else {
           assert.ok(fifth && previous.candidate && a.fields[field].verdict==='approved');
           patch.fields.push([...entry,previous.candidate]);
