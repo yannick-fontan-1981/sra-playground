@@ -80,3 +80,15 @@ test('An open passage with a free mark starts a new route at the real outline an
   p.memory.supportRef = earlier;
   assert.doesNotMatch(read(), /is open/);
 });
+
+test('A stationary pattern holding another mark prevents a body-only total', () => {
+  const p = plan();
+  p.start = { ...p.start, supports: [], hazards: ['7,13'] };
+  p.steps[0]!.after = { ...p.steps[0]!.after, supports: [], hazards: ['7,13'] };
+  p.steps[1]!.after = { ...p.steps[1]!.after, supports: [], hazards: ['7,13'] };
+  const prior = () => fieldCarryStepChoice(p, 1, { ...plain, placed: ['13,10'] }, '19,16', 3).facts.previousCarry;
+  p.marks = { '22,13': [3], '7,13': [3] };
+  assert.equal(prior(), 'positions');
+  p.marks = { '22,13': [3], '16,13': [3] };
+  assert.equal(prior(), 'held');
+});

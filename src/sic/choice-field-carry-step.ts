@@ -22,12 +22,18 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
     && a.every(k => typeof k === 'string') && b.every(k => typeof k === 'string')
     && a.length === b.length && a.some(k => !b.includes(k));
   const held = Object.keys(plan.marks).filter(k => start.bodies.includes(k) && end.bodies.includes(k));
+  // A stationary pattern can also hold a mark. A count restricted to
+  // bodies would then disagree with the preceding observation. The
+  // comparison still warrants continuing from the measured positions.
+  const patternOnMark = (state: typeof start) => 'hazards' in state && Array.isArray(state.hazards)
+    && state.hazards.some(key => typeof key === 'string' && Object.hasOwn(plan.marks, key));
   const mirror = plan.memory.mirror;
   const reflected = mirror && prior.action.action_ref === mirror.action && plan.evidence.includes(mirror.ref);
   const previousCarry = reflected && start.actor !== end.actor ? 'paired_landing'
     : 'supports' in start && 'supports' in end && shifted(start.supports, end.supports) ? 'support'
     : shifted(start.bodies, end.bodies) ? 'positions'
     : 'hazards' in start && 'hazards' in end && shifted(start.hazards, end.hazards) ? 'positions'
+    : patternOnMark(start) || patternOnMark(end) ? 'positions'
     : held.length ? 'held'
     : prior.action.action_ref === plan.steps[index]!.action.action_ref ? 'repeat' : 'landing';
   return { ...choice, facts: { ...choice.facts, previousCarry, previousHolds: held.length } };

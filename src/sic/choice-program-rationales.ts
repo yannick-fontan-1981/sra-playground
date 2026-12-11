@@ -287,10 +287,13 @@ export function composedProgramRationale(facts: ComposedProgramFacts, evidence: 
     let expected: Clause | undefined;
     if (criterion === 'program.run_return_probe') expected = sentences(follow,
       check(action('return', { subject: stack, destination: { preposition: 'to', term: noun('position', { modifier: 'initial' }) } })));
-    if (criterion === 'program.test_unfamiliar_contact' && facts.contact?.destination.length === 2)
-      expected = check(relate('and', action('reach', { subject: stack,
-        object: noun('site', { location: pixel(facts.contact.destination) }) }),
-        action('change', { subject: noun('stack', { modifier: 'neighboring' }) })));
+    if (criterion === 'program.test_unfamiliar_contact' && facts.contact?.destination.length === 2
+      && facts.contact.destination.every(v => Number.isFinite(v) && v >= 0)) {
+      const neighbor = noun('stack', { modifier: 'neighboring' });
+      const tile = noun('tile', { modifier: 'unmeasured', location: pixel(facts.contact.destination) });
+      expected = sentences(action('follow', { object: neighbor, destination: { preposition: 'during', term: noun('animation') } }),
+        check(action('move', { subject: { kind: 'such', value: 'it' }, destination: { preposition: 'toward', term: tile } })));
+    }
     if (criterion === 'program.run_supported_respondent_forecast' && facts.remainingLayers?.length
       && facts.remainingLayers.every(n => Number.isSafeInteger(n) && n >= 0))
       expected = sentences(follow, check(action('remain', { subject: count('layer', facts.remainingLayers.reduce((a,b) => a+b, 0)),
