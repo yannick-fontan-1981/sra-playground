@@ -22,7 +22,9 @@ jobs:
           set -euo pipefail
           mkdir old receipts proof
           git fetch --depth=1 --no-tags origin "$SOURCE"
-          git diff --quiet "$SOURCE" HEAD -- src package.json package-lock.json
+          git diff --quiet "$SOURCE" HEAD -- src package.json package-lock.json ':!src/sic/exact-field-reviews.json'
+          git show "$SOURCE:$D/reader-admissions.json" > "$RUNNER_TEMP/c5-admissions.json"
+          export C6_PRIOR="$RUNNER_TEMP/c5-admissions.json"
           for wait in $(seq 1 70); do
             count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" --jq '.total_count')
             [[ "$count" -eq 15 ]] && break

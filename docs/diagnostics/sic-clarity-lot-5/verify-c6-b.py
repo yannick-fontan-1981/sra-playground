@@ -5,6 +5,7 @@ verified ZIPs to require Chromium and confirm the fields independently.
 import argparse
 from collections import Counter
 import json
+import re
 from pathlib import Path
 from runpy import run_path
 import zipfile
@@ -46,6 +47,13 @@ def verify(r, text, role, seen):
     body = tile(f['from'])
     assert all(body[i]==f['actor'] for i in (1,3,4,5,7) if body[i]!=0)
     assert body.count(f['actor'])>=4
+    prefix = re.match(r'The return of action (\d+) supported the prediction\. ', text)
+    if prefix:
+        previous = choice['continuation']
+        assert int(prefix[1])==previous['action']<r['sequence']
+        assert previous['matched'] is True and previous['guard']
+        assert seen[previous['observationRef']]==previous['action']
+        text=text[prefix.end():]
     cmd=labels[r['command']['id']]
     if role!='contact':
         assert text.startswith(cmd+' should move the ')
