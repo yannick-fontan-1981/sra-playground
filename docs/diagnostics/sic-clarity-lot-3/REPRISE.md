@@ -1,5 +1,9 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Série 22 · En cours · 21 jeux
+
+Départ `9b606026`, main `1e48ce6c` déjà intégré. ZIP strict S21 vérifié par SHA-256, comparaison des 837 gestes avec les décisions signées, 2 127 admissions. Pour les 19 autres jeux, les [huit groupes](series-22-panel.json) utilisent les durées murales de F. LF52 reste isolé. Le premier passage conserve tout l’arbre src de S21. Comparer séparément les trois champs avant d’admettre du texte. Ne pas publier ni fusionner.
+
 ## Série 21 · Terminée · SS01 et SS05
 
 Branche `codex/sic-clarity-lot-3`, départ `37ce2552`. Preuves initiales `e68f8583`, premiers producteurs `a982f8ee`, [rejeu de revue](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48699799648) sur `fb03190c` (artefact 16479744937). Les positions en octets de la [revue](series-21-review.json) correspondent à ce premier ZIP. Après campagne, `origin/main` à `1e48ce6c` était déjà intégré. Le contrôle F a fait rétablir le motif historique du reset de séquence 279 dans `5d7912f4`. La recherche n’a trouvé aucune route sur 97 configurations avec ses règles mesurées. Le reset de L6 reste séparé des 837 gestes.

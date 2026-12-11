@@ -34,7 +34,7 @@ function levelView(level,timeline) {
     completedAt:timeline.at(-1).action,phases:timeline,timeline,omitted:0};
 }
 
-function evidenceOf(step,known,actions) {
+export function evidenceOf(step,known,actions) {
   if(step.decisionBoard && step.choice)known.add(step.choice.capturedAt.observationRef);
   if(step.reasoning?.evidenceRef)known.add(step.reasoning.evidenceRef);
   for(const r of step.recoveryEvents??[])if(r.choice&&r.board)known.add(r.choice.capturedAt.observationRef);
@@ -44,7 +44,7 @@ function evidenceOf(step,known,actions) {
   }
 }
 
-function variants(step,gameCode,palette,knownEvidence,field) {
+export function variants(step,gameCode,palette,knownEvidence,field) {
   const clauses=field==='result'
     ? (step.controlHoldingClaim ? [controlHoldingClause(step.controlHoldingClaim), ...resultClauses(step)] : resultClauses(step))
     : [field==='reason'?step.reasoning?.why:step.reasoning?.expected];

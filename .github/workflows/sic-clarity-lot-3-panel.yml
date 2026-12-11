@@ -1,0 +1,48 @@
+name: SIC lot 3 complementary panel
+on:
+  push:
+    branches: [codex/sic-clarity-lot-3]
+    paths: [docs/diagnostics/sic-clarity-lot-3/series-22-panel.json]
+permissions:
+  contents: read
+jobs:
+  panel:
+    name: Panel ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/prepare-python.mjs
+      - name: Replay the assigned games in order
+        run: node scripts/run-sic-clarity-lot-3.mjs "$RUNNER_TEMP/panel" --panel ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readings-${{ matrix.group }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/panel/report.json
+            ${{ runner.temp }}/panel/*/native.jsonl
+            ${{ runner.temp }}/panel/*/native.log
+            ${{ runner.temp }}/panel/*/chronological-reading.jsonl
+            ${{ runner.temp }}/panel/*/panel.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proofs-${{ matrix.group }}-${{ github.sha }}
+          path: ${{ runner.temp }}/panel/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
