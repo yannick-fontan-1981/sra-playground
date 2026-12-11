@@ -1,3 +1,4 @@
+import { measuredStep } from './sic-measured-observation.mjs';
 // Run after sic-choice-rationale-campaign-report.mjs over the same four arguments.
 // Journal lines are streamed from the selected ZIPs. No command is replayed here.
 import assert from 'node:assert/strict';
@@ -99,7 +100,7 @@ export function createProjection(sourceSha,directory,targets=viewerTargets,catal
     totals.rejections[reason]=(totals.rejections[reason]??0)+1;
   }
   function ingest(row) {
-    const game=row.code??row.game, sequence=row.sequence, step=row.summary;
+    const game=row.code??row.game, sequence=row.sequence, step=measuredStep(row);
     assert.ok(!row.game || !row.code || row.game===row.code);
     assert.equal(row.sourceSha,sourceSha,game+' source');
     assert.match(game,/^[A-Z0-9]{4}$/);

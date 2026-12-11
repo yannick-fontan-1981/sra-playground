@@ -1,13 +1,3 @@
-# SIC · Lot 2 · Campagne 6 vérifiée
+# SIC · Lot 2 · Campagne 7 en cours
 
-Sur `codex/sic-clarity-lot-2`, vérifier la tête distante. Dernier code et registre testés `aef7f570d551eafd49ea096ce5afdb9737707901`. Main intégré `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Tête avant et après synchronisation `776d758d11dab4bbe5282496032e2d726bea0a00`, sans retard. La clôture est documentaire. Aucun envoi vers main, aucune publication.
-
-[Notes et résultats](campaign-6/BILAN.md) · [Contrôles](campaign-6/checks/post-main.json) · [Intégration commune](campaign-6/INTEGRATION.md) · [Reprise antérieure](https://github.com/yannick-fontan-1981/sra-playground/blob/73afc39d30b44663943cd628fae3c824bc2519e9/docs/diagnostics/sic-clarity-lot-2/REPRISE.md)
-
-22 jeux, 143 niveaux, 3 888 actions. 9 930 blancs sur 11 664 (85,13 %), 1 734 orange dont 1 048 Observed. 2 464 actions entièrement blanches. Les 1 120 moments ont trois candidats étayés. Moyenne provisoire 4,28/5, clarté 3,70/5. [64 actions relues](campaign-6/readings.json), 71 nouveaux blancs et 56 reformulations. Utiliser `withSixthCampaign` pour le rapprochement. Préserver les 23 Check de SS07 en commun avec le lot 5 et les deux voies de validation du lot 1. Les 109 jeux restent à contrôler lors de l’intégration commune.
-
-## Première action de campagne 7
-
-Ouvrir **SS07 L1 A28**, reçu [16461656309](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48656159747/artifacts/16461656309), SHA `bfd83733`. Comparer les positions de `receipt.nativeCheck.observationFacts` avant et après Down avec les positions du choix et le premier retour de `src/sic/observed-relay-pose.ts`. Le candidat compte 31 pixels. Expliquer le mouvement de l’orange et la stabilité de la verte, sans inférer le maintien d’un appui. Vérifier les contre-exemples A25 et A314. [34 dossiers à relire](campaign-6/checks/relay.json) et [mesures complémentaires](campaign-6/serie4.md). Puis CGWL A10–15 et A93–94, RE86 A263, BP35 A1 et M0R0 A48. Sur SK48 A286, A293 et RECR A26, A95 réduire les Why trop longs.
-
-Réutiliser [les dix archives](campaign-4/sources.json), [le rendu avec reviews-c6.json.gz](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48691564021/artifacts/16475994948), [les témoins Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48691564021/artifacts/16477670707) et [les contrôles historiques](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48691564114/artifacts/16478010428). Ne pas confondre le catalogue historique C5 et les textes approuvés de C6. Rejouer depuis L1 si les faits ou le producteur natif changent. Garder les traces volumineuses hors du chat. Après vérification, synchroniser depuis main, produire le tableau des 22 notes et le prompt autonome suivant.
+Départ 8c498d6e. Main 1e48ce6c déjà intégré, aucune publication. [Série 1](campaign-7/ss07.md) relue. 34 retours proposés, registre encore à C6. Reprendre CGWL A10–15 et A93–94, puis les trois mesures et les simplifications. Contrôler le registre, Chromium, les autres lots puis main.

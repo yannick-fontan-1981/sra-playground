@@ -69,11 +69,11 @@ export function observedRelayPose(choice:ChoiceRationale|undefined,guard:Guard|n
 
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { reference, such } from './reasoning-english.ts';
+import { count, reference, such } from './reasoning-english.ts';
 
 // The reader checks the actual two shapes together. A matched selection
 // alone says nothing about the passive piece or the marker it lost.
-export function observedPair(c:CapturedChoiceRationale,r:DirectionalReturn,won:boolean,frames:number):Clause|undefined{
+export function observedPair(c:CapturedChoiceRationale,r:DirectionalReturn,won:boolean,frames:number,plain=false):Clause|undefined{
   const g=r.nativeCheck, m=g?.observationFacts, f=c.facts as unknown as ActorChoiceFacts;
   if(!g?.matched || !m || !c.criterion.startsWith('actors.') || c.invalid || !c.evidence.length
     || r.sequence!==c.capturedAt.sequence+1 || r.fromLevel!==c.capturedAt.level || !g.observationRef
@@ -84,9 +84,9 @@ export function observedPair(c:CapturedChoiceRationale,r:DirectionalReturn,won:b
   if(!ps.every(p=>p && Number.isSafeInteger(p.ink) && p.ink>=0 && valid(p.cell)
     && f.actors.some(a=>a.ink===p.ink)) || ps[0]!.ink===ps[1]!.ink || eq(ps[0]!.cell,ps[1]!.cell))return;
   if(!won && g.reason==='actor_outcome_observed' && m.kind==='relay_pair'
-    && f.routeLeg && (f.relay?.held || f.reflection) && f.select===undefined && f.to && valid(f.to)
+    && f.routeLeg && (plain || f.relay?.held || f.reflection) && f.select===undefined && f.to && valid(f.to)
     && f.command==='ACTION'+r.command && valid(f.from) && !eq(f.from,f.to) && Array.isArray(m.prior) && m.prior.length===2
-    && Array.isArray(m.gates) && m.gates.length<=3){
+    && Array.isArray(m.gates) && (plain || m.gates.length<=3)){
     const prior=m.prior as typeof ps;
     if(!prior.every(p=>p && valid(p.cell) && ps.some(a=>a.ink===p.ink))
       || prior[0]!.ink===prior[1]!.ink || eq(prior[0]!.cell,prior[1]!.cell))return;
@@ -100,6 +100,34 @@ export function observedPair(c:CapturedChoiceRationale,r:DirectionalReturn,won:b
     const motion=action('move',{subject:input(Number(f.command.slice(6))),object:piece(active.ink),
       origin:at(f.from),destination:to(at(active.cell)),tense:'past'});
     const clauses:Clause[]=[relate('while',motion,partner)];
+    if(plain){
+      // A route leg can start part way through a prepared sequence. The
+      // original roster identifies the inks, not the two current positions.
+      // A shape shift, swap or a new support needs its own account.
+      const leg=f.routeLeg, relay=f.relay;
+      if('forecast' in f || !relay || relay.held || relay.swap || f.reflection || f.objectMove || f.contact || m.shift
+        || relay.addedSupports?.length!==0 || relay.movedLoads?.length!==0
+        || leg.actor!==f.actor || !valid(leg.from) || !eq(leg.from,f.from)
+        || !valid(leg.end) || !Number.isSafeInteger(leg.moves) || leg.moves<1
+        || (leg.moves===1 && !eq(leg.end,active.cell)) || !Array.isArray(f.directions))return;
+      const axes=f.directions.filter(d=>d.action===f.command);
+      const axis=axes[0]?.axis;
+      if(axes.length!==1 || !axis || axis.length!==2 || !c.evidence.includes(axes[0]!.evidence)
+        || Math.abs(axis[0]!)+Math.abs(axis[1]!)!==1
+        || active.cell[0]-f.from[0]!==axis[0] || active.cell[1]-f.from[1]!==axis[1])return;
+      if(!m.gates.every(g=>g && valid(g.cell) && typeof g.before==='boolean' && g.after===g.before)
+        || !unique(m.gates.map(g=>g.cell)))return;
+      // The reader may omit an occluded passage. Count only what it saw.
+      if(!m.gates.length && f.control && valid(f.control.at) && eq(f.control.at,active.cell))
+        clauses.push(action('remain',{subject:noun('effect',{of:noun('control')}),state:'unconfirmed'}));
+      for(const state of ['open','closed'] as const){
+        const seen=m.gates.filter(g=>g.after===(state==='open'));
+        if(!seen.length)continue;
+        const subject=seen.length===1?noun('passage',{location:at(seen[0]!.cell)}):count('passage',seen.length,undefined,'visible');
+        clauses.push(action('stay',{subject,tense:'past',state}));
+      }
+      return sentences(...clauses);
+    }
     const shift=m.shift as {from:Cell;to:Cell}|undefined;
     if(shift){
       if(!valid(shift.from)|| !valid(shift.to) || eq(shift.from,shift.to)
@@ -115,6 +143,7 @@ export function observedPair(c:CapturedChoiceRationale,r:DirectionalReturn,won:b
     }
     return sentences(...clauses);
   }
+  if(plain)return;
   if(!won && g.reason==='actor_outcome_observed' && m.kind==='stationary_selection' && f.select!==undefined
     && f.actor!==f.select && f.command==='ACTION6' && m.target===f.select && m.source===f.actor
     && ps.every(p=>f.actors.some(a=>p.ink===a.ink&&valid(a.cell)&&eq(p.cell,a.cell)))){

@@ -1,3 +1,4 @@
+import { measuredObservation } from './measured-observation.ts';
 import { framedTrial } from './clarity-continuity-return.ts';
 import { interactionFinding } from './clarity-interactions.ts';
 import { routeObservation } from './route-observation.ts';
@@ -37,6 +38,7 @@ export interface ResolutionReasoning {
   readonly why?: Clause;
   readonly expected?: Clause;
   readonly finding?: Clause;
+  readonly observation?: Clause;
   /** A complete measured account already includes the relevant physical and official return. */
   readonly findingCoversObservation?: true;
   readonly decision?: 'continue' | 'end' | 'revise';
@@ -358,6 +360,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const inputReturn = choice.criterion.startsWith('input.') && readInputReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const inputFinding = inputReturn ? composeInputReturn(inputReturn) : framedTrial(choice,receipt.nativeCheck?.observationFacts,receipt.nativeCheck?.observationRef);
+  const observation = measuredObservation(receipt,plan,won,boards);
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const guard=receipt.nativeCheck ? {reason:receipt.nativeCheck.reason ?? null,matched:receipt.nativeCheck.matched ?? null} : undefined;
   const measured = (boards && plan?.family === receipt.nativeCheck?.family ? observedPair(choice,receipt,won,boards.frames?.length??0) : undefined) ?? observedDetailConfirmation(choice,guard,won) ?? observedRelayPose(choice,guard,won) ?? observedReception(choice,guard,won)
@@ -376,6 +379,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
     why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,
+    ...(observation ? {observation} : {}),
     finding, evidenceRef: receipt.nativeCheck?.observationRef ?? choice.capturedAt.observationRef,
     ...(pattern || compartment || prepared || inputFinding || routeFinding || fieldFinding || measured ? { findingCoversObservation: true as const } : {}),
     ...(legacy?.decision ? { decision: legacy.decision } : {}),
@@ -511,3 +515,4 @@ function projectLegacyResolutionReasoning(receipt: DirectionalReturn, plan: Nati
     : unconfirmed(noun('effect', { modifier: 'expected' }));
   return { goal: plannedBy(goal, receipt), why, ...(context?.destination ? { expected: action('reach', { object: landing }) } : {}), finding, evidenceRef };
 }
+

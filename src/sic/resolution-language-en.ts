@@ -17,7 +17,8 @@ export function resolutionSentence(clause: Clause | undefined, palette: readonly
 }
 
 export function resultClauses(step: ResolutionStep): readonly (Clause | undefined)[] {
-  if (step.reasoning?.findingCoversObservation && step.reasoning.finding) return [step.reasoning.finding];
+  const extra = step.count === 1 && step.reasoning?.observation ? [step.reasoning.observation] : [];
+  if (step.reasoning?.findingCoversObservation && step.reasoning.finding) return [step.reasoning.finding, ...extra];
   const returns = step.check?.experimentVerdict;
   const check = returns === 'undecided' ? undefined : returns === 'supported' || returns === 'refuted'
     ? returns === 'supported' : step.check?.matched;
@@ -25,7 +26,7 @@ export function resultClauses(step: ResolutionStep): readonly (Clause | undefine
     subject: noun('return'), object: noun('prediction'), tense: 'past',
     destination: { preposition: 'after', term: input(step.command) },
   });
-  return [step.reasoning?.finding, step.boardFinding, prediction || undefined];
+  return [step.reasoning?.finding, step.boardFinding, prediction || undefined, ...extra];
 }
 
 export function preparationClause(commands: number, pending = false): Clause {

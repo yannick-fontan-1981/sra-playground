@@ -1,0 +1,31 @@
+import type { NativeRows } from '../logos-engine/v6-native-types.ts';
+import { sha256Bytes } from '../logos-engine/v6-hash.ts';
+import type { DirectionalReturn } from './directional-return.ts';
+import type { NativeResolution } from './native-resolution.ts';
+import type { Clause } from './reasoning-english.ts';
+import { observedPair } from './observed-relay-pose.ts';
+
+type Boards = { readonly before:NativeRows; readonly after:NativeRows; readonly frames?:readonly NativeRows[] };
+const fingerprint = (rows:NativeRows) =>
+  sha256Bytes(new TextEncoder().encode(JSON.stringify(rows))).slice(0,16);
+
+// An alternative, never a replacement for an already certified finding.
+// Live summaries and projections of earlier receipts use the same reader.
+export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolution|null, won:boolean,
+  boards?:Boards):Clause|undefined {
+  const choice=plan?.resolutionEvidence?.choice, guard=receipt.nativeCheck;
+  if(!boards || !plan?.family || !choice?.capturedAt || choice.invalid || !choice.evidence.length
+    || !guard?.observationRef || plan.family!==guard.family || guard.matched===false
+    || receipt.sequence!==choice.capturedAt.sequence+1 || receipt.fromLevel!==choice.capturedAt.level
+    || (!won && receipt.toLevel!==receipt.fromLevel))return;
+  const observation=observedPair(choice,receipt,won,boards.frames?.length??0,true);
+  if(!observation)return;
+  const prefix=receipt.sessionId+':epoch:';
+  const before=choice.capturedAt.observationRef, after=guard.observationRef;
+  if(!before.startsWith(prefix) || !after.startsWith(prefix))return;
+  const parse=(ref:string)=>/^(\d+):revision:(\d+):frame:([a-f0-9]{16})$/.exec(ref.slice(prefix.length));
+  const a=parse(before), b=parse(after);
+  if(!a || !b || Number(a[1])!==receipt.fromLevel || Number(b[1])!==receipt.toLevel
+    || Number(b[2])!==Number(a[2])+1 || a[3]!==fingerprint(boards.before) || b[3]!==fingerprint(boards.after))return;
+  return observation;
+}
