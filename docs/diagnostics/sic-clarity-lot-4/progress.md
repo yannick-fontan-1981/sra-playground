@@ -4,13 +4,16 @@
 
 [Parcours](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495) et [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722507) lancés sur le [gel commun](pass-7/source.json). Les 343 tests locaux passent. Le contrôle P6 reconstruit les 11 646 champs.
 
-Groupes encore à valider · 0, 4, 5. Les groupes ci-dessous retrouvent les traces, budgets et effets de référence. Contrôler les SHA-256 manquants et confronter WA30 A74, AS66 A30 et GRIL A51 et A55 aux vues publiques.
+Les dix groupes ont un reçu complet. Les groupes ci-dessous retrouvent les traces, budgets et effets de référence. La comparaison de 3 605 gestes de la demande 48 confirme les préfixes. Le témoin LS20 conserve ses 393 gestes. Les 21 jeux retrouvent 136 niveaux et 3 882 gestes. Chromium vérifie 447 décisions et 8 renvois. La sélection par champ conserve les 9 634 positions P6 et en ajoute 129. Il reste 1 883 réserves et 9 789 champs orange visibles. Prochaine action, contrôler les 9 763 certificats contre leurs lignes natives, les 1 347 pertes historiques, les 470 nouvelles pertes et le verdict des 30 tâches de continuité avant la synchronisation depuis main.
 
 | Groupe | Jeux | Niveaux | Commandes | Décisions Chromium |
 |---|---|---|---|---|
+| [0](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933061) | WA30 | 9 | 613 | 26 |
 | [1](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933166) | SS02 | 8 | 546 | 44 |
 | [2](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933123) | GABA, SERI, HANO | 16 | 561 | 55 |
 | [3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933187) | CN04, PORT | 12 | 356 | 36 |
+| [4](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933122) | AS66, SKBN, ZIPP | 21 | 371 | 81 |
+| [5](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933254) | LS19, TICT, GRIL | 20 | 464 | 61 |
 | [6](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933148) | S5I5, SC25 | 14 | 405 | 30 |
 | [7](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933209) | CRAF, PIPE, MIND | 18 | 283 | 58 |
 | [8](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933205) | FOGW, HPDL, GARE | 18 | 283 | 56 |

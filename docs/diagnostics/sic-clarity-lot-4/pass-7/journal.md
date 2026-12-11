@@ -23,3 +23,9 @@ Omettre uniquement la propriété temporaire en l’absence de rectangle démont
 ### Première lecture du gel 388cb6665077293a13a6cbaab48cc4a8b081c6d9
 
 Le [contrôle oriented-delivery](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722507/job/149712881719) réussit. Les 393 commandes de LS20 retrouvent les mêmes images avant et après, ainsi que les mêmes formulations que dans la demande 48. Les groupes validés du [suivi](../progress.md) ont passé les 343 tests, le contrôle TypeScript et le rejeu. Les comparaisons compactes sont reconstruites à partir de chaque archive après vérification de son SHA-256. Les textes, la couleur et les légendes du panneau sont contrôlés à part. Ces résultats ne valent pas encore qualification.
+
+### Fin des dix groupes sur 388cb6665077293a13a6cbaab48cc4a8b081c6d9
+
+Les [dix archives](artifacts.json) correspondent à un seul code exécuté. Les [reçus](receipts.json) retrouvent les 21 parcours et LS20, les budgets, les effets physiques et les préfixes de chaque niveau. Le [contrôle entre gels](compare-runs.mjs) confronte les 3 605 gestes disponibles sur les [dix archives initiales](request-48-artifacts.json) à la demande 49. Les commandes et les deux images de chaque geste coïncident. Deux reçus sont réparés, deux accords sont corrigés sur GRIL. La durée des groupes va de la première à la dernière ligne de leurs journaux. Dix groupes simultanés au pic, 560 secondes au mur et 3 512 secondes cumulées, avec installation et contrôles.
+
+Les [comparaisons](examples.md) distinguent l’hérité, P6 et P7. Elles couvrent les 447 gestes ciblés et chaque nouvelle proposition. Le contrôle a visité 455 lignes avec les huit destinations des liens. Les 11 646 textes et leur couleur sont reconstruits et comparés aux empreintes de Chromium. La qualification et la continuité doivent encore être vérifiées avant la remise.
