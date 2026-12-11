@@ -1,3 +1,4 @@
+import recoveryReviews from './recovery-budget-reviews.json' with { type: 'json' };
 import { circuitReading } from './circuit-reading.ts';
 import { sha256Bytes, symbolicDigest } from '../logos-engine/v6-hash.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -77,9 +78,28 @@ export function readingCandidate(input: FieldInput, reading?: DecisionReading) {
   return { digest: sha256Bytes(new TextEncoder().encode(payload)), text };
 }
 
+// The reference campaign and Run have separate action caps. Bind the exact
+// remaining action count. Time influences the choice only by being positive.
+// A reset result or a later board never enters this signature.
+export function recoveryBudgetDigest(input: FieldInput): string | undefined {
+  const choice = input.choice;
+  if (input.field !== 'reason' || choice?.criterion !== 'recovery.reset.official_loss'
+      || !choice.capturedAt || choice.facts.automatic !== true || choice.facts.canUndo !== false
+      || choice.facts.canReset !== true || choice.facts.method !== 'reset') return;
+  const cause = choice.facts.cause as Record<string,unknown> | undefined;
+  if (!cause || cause.sequence !== choice.capturedAt.sequence || cause.state !== 'GAME_OVER'
+      || cause.newFatalChoice !== true || !Number.isSafeInteger(cause.remaining) || Number(cause.remaining) <= 0
+      || typeof cause.remainingMs !== 'number' || !Number.isFinite(cause.remainingMs) || cause.remainingMs <= 0) return;
+  const facts = { ...choice.facts, cause: { ...cause, remainingMs: 1 } };
+  return exactFieldDigest({ ...input, choice: { ...choice, facts } });
+}
+
 export function ordinaryPresentation(input: FieldInput, reading?: DecisionReading): ExplanationPresentation {
   const first = explanationPresentation(input);
   if (first.status === 'composed_qualified' || input.criteria) return first;
+  const reset = recoveryBudgetDigest(input);
+  if (reset && recoveryReviews.includes(reset)) return { status: 'composed_qualified',
+    text: renderSentence(input.clause!, input.palette ?? []), variant: 'recovery-' + reset };
   const digest = exactFieldDigest(input);
   if (digest && signed.has(digest)) return { status: 'composed_qualified', text: renderSentence(input.clause!, input.palette ?? []),
     variant: 'exact-' + digest };

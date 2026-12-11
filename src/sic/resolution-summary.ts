@@ -551,7 +551,7 @@ export class ResolutionHistory {
   private readonly returnedObservations = new Map<string, { readonly level: number; readonly action: number }>();
   private readonly decisionObservations = new Map<string, { readonly level: number; readonly beforeAction: number }>();
 
-  observe(action: PublicAction): void {
+  observe(action: PublicAction, before?: NativeRows): void {
     if (action.sessionId !== this.session) {
       this.session = action.sessionId;
       this.lastAction = 0;
@@ -563,6 +563,12 @@ export class ResolutionHistory {
     this.lastAction = action.sequence;
     const level: MutableLevel = this.levels.get(action.level) ?? { actions: 0, decisions: 0, reasons: 0, checks: 0, contradictions: 0,
       actionsByNumber: new Map(), recoveries: new Map(), recordedEffects: new Map() };
+    // Reset can arrive before the deferred projection of the first return.
+    // Keep one independent reference per level, before any recovery is possible.
+    if (level.actions === 0 && before?.length) {
+      level.entryBoard = structuredClone(before);
+      level.entryAction = action.sequence;
+    }
     level.actions++;
     level.stop = undefined;
     level.stopCode = undefined;

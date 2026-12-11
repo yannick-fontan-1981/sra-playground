@@ -194,11 +194,19 @@ async function inspect(page, game, report) {
         const reset=q('[data-sic-resolution-recovery="reset:130:1"]');
         const detail=reset.locator('details').filter({hasText:'Compare the recovery'});
         await openDetails(detail);
-        const frames=(await images(detail.locator('canvas'))).slice(-2);
+        const boards=await images(detail.locator('canvas'));
+        const frames=boards.slice(-2);
         const ref=data.actions[129].recoveries[0];
         assert.deepEqual(frames,[ref.before,ref.after].map(x=>rgba(x,data.palette)));
-        report.reset={after:130,before:131,frames};
+        assert.equal(boards.length,3);
+        assert.equal(boards[0],boards[2]);
+        const start=data.levels.find(l=>l.level===level).timeline[0].action;
+        assert.equal(boards[0],rgba(data.actions[start-1].before,data.palette));
+        const back=reset.getByRole('button',{name:'See the expected arrangement before action '+start,exact:true});
         await reset.screenshot({path:join(directory,'SS04-reset.png')});
+        await back.click();
+        assert.equal(await page.evaluate(()=>document.activeElement.dataset.sicResolutionAction),String(start));
+        report.reset={after:130,before:131,frames,target:boards[0],link:start};
       }
       const next=page.getByRole('button',{name:'Next actions',exact:true});
       if (!await next.count() || await next.isDisabled()) break;
@@ -231,6 +239,14 @@ async function inspect(page, game, report) {
         assert.equal(ref.verdict,'approved',at);
         if (normalize(span.text)!==normalize(ref.candidate)) {
           report.variants.push({at,variant:span.variant,text:span.text,review:ref.candidate});
+          if (j && channel==='reason' && span.variant?.startsWith('recovery-')) {
+            assert.equal(game,'SS04');
+            assert.equal(row.sequence,130);
+            assert.equal(span.variant,'recovery-'+read('src/sic/recovery-budget-reviews.json')[0]);
+            assert.equal(span.text,'The game ended the trial after Right. SIC has 589 remaining actions. SIC resets level 4 to restore the initial arrangement because it cannot undo the last command.');
+            assert.equal(ref.candidate,span.text.replace('589 remaining','45 remaining'));
+            continue;
+          }
           assert.match(span.variant??'',/^(reading|exact)-[0-9a-f]{64}$/,at);
           const [kind,digest]=span.variant.split('-');
           assert.ok(reviewedDigests.has(digest),at);
