@@ -1,0 +1,263 @@
+{
+  "source": "162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+  "runId": 48713907139,
+  "conclusion": "success",
+  "targetedUnitTests": 31,
+  "typecheck": {
+    "scope": "src/logos-engine/v6-native-runtime.ts and imported dependencies",
+    "result": "passed locally",
+    "wholeSiteBuild": false
+  },
+  "jobs": [
+    {
+      "id": 149743741174,
+      "name": "Continuity reference 4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741495,
+      "name": "Continuity reference 2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741504,
+      "name": "Continuity reference 0",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741516,
+      "name": "Continuity candidate 1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741558,
+      "name": "Continuity candidate 5",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741600,
+      "name": "Continuity candidate 2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741636,
+      "name": "deprived sic-fallback coupled",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741638,
+      "name": "reference sic-fallback coupled",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741646,
+      "name": "candidate sic-fallback coupled",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741657,
+      "name": "candidate sic coupled",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741661,
+      "name": "Continuity reference 3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741685,
+      "name": "reference sic coupled",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741711,
+      "name": "Continuity candidate 4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741733,
+      "name": "Continuity candidate 3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741736,
+      "name": "reference sic-fallback withdraw-only",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741739,
+      "name": "Continuity reference 1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741798,
+      "name": "Continuity candidate 0",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741809,
+      "name": "Continuity reference 5",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741818,
+      "name": "deprived sic coupled",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 149743741883,
+      "name": "reference sic-fallback priority-only",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16488710420,
+      "name": "ebg-continuity-reference-2-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 124804
+    },
+    {
+      "id": 16488371005,
+      "name": "ebg-continuity-candidate-3-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 93598
+    },
+    {
+      "id": 16488250216,
+      "name": "ebg-continuity-reference-1-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 106962
+    },
+    {
+      "id": 16488205018,
+      "name": "ebg-continuity-reference-3-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 93708
+    },
+    {
+      "id": 16488155301,
+      "name": "ebg-continuity-candidate-1-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 106965
+    },
+    {
+      "id": 16488145379,
+      "name": "ebg-deprived-sic-coupled-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 19417328
+    },
+    {
+      "id": 16488090241,
+      "name": "ebg-continuity-reference-0-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 98586
+    },
+    {
+      "id": 16487701735,
+      "name": "ebg-continuity-candidate-0-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 98582
+    },
+    {
+      "id": 16487600600,
+      "name": "ebg-reference-sic-fallback-coupled-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 19074320
+    },
+    {
+      "id": 16487432531,
+      "name": "ebg-continuity-candidate-2-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 124806
+    },
+    {
+      "id": 16487414696,
+      "name": "ebg-continuity-candidate-5-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 145062
+    },
+    {
+      "id": 16487383051,
+      "name": "ebg-continuity-reference-4-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 150445
+    },
+    {
+      "id": 16487273443,
+      "name": "ebg-reference-sic-coupled-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 19418079
+    },
+    {
+      "id": 16487249865,
+      "name": "ebg-continuity-candidate-4-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 150444
+    },
+    {
+      "id": 16487209281,
+      "name": "ebg-deprived-sic-fallback-coupled-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 19075252
+    },
+    {
+      "id": 16487189501,
+      "name": "ebg-candidate-sic-coupled-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 18836968
+    },
+    {
+      "id": 16487093321,
+      "name": "ebg-continuity-reference-5-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 145058
+    },
+    {
+      "id": 16486921900,
+      "name": "ebg-candidate-sic-fallback-coupled-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 18491233
+    },
+    {
+      "id": 16486848013,
+      "name": "ebg-reference-sic-fallback-withdraw-only-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 19073892
+    },
+    {
+      "id": 16486789062,
+      "name": "ebg-reference-sic-fallback-priority-only-162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "size": 19423004
+    }
+  ],
+  "localInterruption": {
+    "referencePrefix": {
+      "actions": 109,
+      "levels": 2,
+      "reason": "SIGKILL",
+      "countedAsQualified": false
+    },
+    "developmentCandidate": {
+      "levels": 3,
+      "actions": 126,
+      "countedAsQualified": false,
+      "revision": "priority corrected before frozen replay"
+    },
+    "exactCandidatePrefix": {
+      "source": "162f8ff85dab1dc49d22f42ab1d46203680b9d22",
+      "levels": 3,
+      "actions": 123,
+      "sourceDirty": false
+    }
+  },
+  "reservation": {
+    "excluded": "SS10–SS25",
+    "protectedRoster": 26
+  },
+  "publication": {
+    "mergedToMain": false,
+    "sitePublished": false
+  }
+}
