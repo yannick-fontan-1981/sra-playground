@@ -19,3 +19,7 @@ La première tentative 43881f6640d1aaab3e50b72008418f55e74cbf40 a rencontré une
 ### Demande 49 · contrôles avant gel
 
 Omettre uniquement la propriété temporaire en l’absence de rectangle démontré. Le test échoue avant correction, puis passe sur quatre cas incluant un changement dispersé et une région localisée. GRIL A51 et A55 comportaient aussi un défaut d’accord quand trois cartes d’une seule couleur restaient possibles. Reproduit et corrigé au moment de composer le sujet compté. Le singulier, le pluriel et les listes de plusieurs couleurs sont vérifiés. Aucun changement du choix, du registre ou des budgets. Réutiliser la demande 48 pour confronter les textes et les préfixes. Une source exécutable modifiée impose une nouvelle empreinte commune aux 21 parcours, au témoin et à la continuité.
+
+### Première lecture du gel 388cb6665077293a13a6cbaab48cc4a8b081c6d9
+
+Le [contrôle oriented-delivery](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722507/job/149712881719) réussit. Les 393 commandes de LS20 retrouvent les mêmes images avant et après, ainsi que les mêmes formulations que dans la demande 48. Les groupes validés du [suivi](../progress.md) ont passé les 343 tests, le contrôle TypeScript et le rejeu. Les comparaisons compactes sont reconstruites à partir de chaque archive après vérification de son SHA-256. Les textes, la couleur et les légendes du panneau sont contrôlés à part. Ces résultats ne valent pas encore qualification.
