@@ -78,3 +78,21 @@ test('Moving away and using Space pose distinct questions about an identified ne
   assert.doesNotMatch(reason(f,[]),/follows/);
   assert.match(reason({...f,command:'ACTION5'}),/Space moves.*Space moves/);
 });
+test('A projected load can move beyond the next landing without exchanging positions', () => {
+  const approach: ActorChoiceFacts = {...base,kind:'compose_reflection_and_support_access',
+    next:{actor:2,from:[3,4],to:[3,5],command:'ACTION2'},
+    relay:{...base.relay!,held:undefined,future:{kind:'contact',remaining:1,command:'ACTION2',
+      at:[3,4],target:[3,5],objectFrom:[[3,6]],objectTo:[[3,7]]}}};
+  assert.match(reason(approach),/Right should move.*2 more moves.*Down may move the load from row 7, column 4 to row 8, column 4/);
+  const returning: ActorChoiceFacts = {...approach,relay:{...approach.relay!,
+    future:{...approach.relay!.future!,objectTo:[[3,4]]}}};
+  assert.doesNotMatch(reason(returning),/exchange/);
+  const inverse: ActorChoiceFacts = {...returning,relay:{...returning.relay!,
+    future:{...returning.relay!.future!,objectFrom:[[3,5]]}}};
+  assert.match(reason(inverse),/may exchange their positions with Down/);
+});
+test('A new pattern test can follow an invalidated approach, without identifying a partner',()=>{
+  const f: ActorChoiceFacts={...contact,routeChange:{retry:false,at:[2,5],expected:'3,4',observed:'3,3',current:'3,3',evidence:['before','after','after']}};
+  assert.match(reason(f),/pattern at row 6, column 3 changed, so SIC revised the route.*Space may test/);
+  assert.doesNotMatch(reason({...f,routeChange:{...f.routeChange!,current:'3,4'}}),/revised/);
+});

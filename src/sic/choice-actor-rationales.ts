@@ -260,12 +260,12 @@ function routeProgress(f: ActorChoiceFacts, evidence: readonly string[]) {
         && f.next?.actor === f.actor && f.next.command === future.command && sameCell(f.next.from, end)
         && future.objectFrom?.length === 1 && future.objectTo?.length === 1) {
       const source = future.objectFrom[0]!, arrival = future.objectTo[0]!;
-      if (!future.target || !f.next.to || !sameCell(future.target, source) || !sameCell(f.next.to, source)
-          || sameCell(source, end) || sameCell(source, arrival)) return;
-      // Name both participants only when their two projected displacements
-      // are exact inverses. Keep a repeated command distinct from this step.
+      if (sameCell(source, end) || sameCell(source, arrival)) return;
+      // Only an exchange needs exact inverse endpoints. A contact can move
+      // a load beyond the next square, without the piece entering its cell.
       const next = command(f.next.command);
-      if (sameCell(arrival, end)) {
+      if (sameCell(arrival, end) && future.target && f.next.to
+          && sameCell(future.target, source) && sameCell(f.next.to, source)) {
         why.push(action('exchange', { subject: pair(active, noun('load', { location: at(source) })),
           object: noun('position', { article:'their', plural: true }), instrument: next, tense: 'may' }));
       } else {
@@ -657,7 +657,7 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
         if (sameCell(end,contact.stance) && facts.next.contact && sameCell(facts.next.contact,contact.at)) {
           if (!peer && facts.actors.length === 1 && facts.index === 0 && facts.planned === 2) {
             const prior = facts.replacedContact;
-            const reason: Clause[] = [];
+            const reason: Clause[] = approachUpdate(facts,evidence);
             if (prior && prior.command !== facts.command && !sameCell(prior.at, contact.at)
                 && prior.evidence.length === 2 && prior.evidence.every(ref => evidence.includes(ref))) {
               reason.push(action('include', {subject:noun('plan',{modifier:'earlier'}), object:command(prior.command),

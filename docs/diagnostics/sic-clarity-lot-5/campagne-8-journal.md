@@ -10,3 +10,11 @@ Relecture initiale des dix archives Chromium 48789687992 contenant les reçus de
 - GMAP et CASC, puis DICO et RSWP. Rechercher une preuve de continuité des masques, garder l’hypothèse du déclencheur et distinguer la préparation du résultat commun.
 
 Les producteurs ne changent ni l’éligibilité, ni le classement, ni les gardes de résolution. Le nouveau rejeu depuis L1 sur quinze groupes vérifie ce point. Aucune admission modifiée au gel.
+
+## Première qualification et correction
+
+La source 6ea1d0b56f2730cd9d5fe4c7935e193174418af0 a été poussée et relue à distance. Les rejeux [48797941417](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48797941417) et les tests [48797941407](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48797941407) restent distincts de la qualification finale. Les contrôles des reçus sont à 09e1af4700a6d23ee1f0e50515dbc69c153df92d, run 48798778229.
+
+Le rapprochement avec le rendu de campagne 7 refuse SS06 A189. Down doit préparer Left. La pièce rouge avance de la colonne 15 à la colonne 14 au second geste tandis que la charge avance de la colonne 13 à la colonne 12. La première version exigeait pour tout mouvement de charge que la pièce arrive sur la case de départ de la charge. Cette exigence appartient à la preuve d’un échange. Elle faisait perdre le texte blanc qui explique la poussée. La correction conserve le mouvement de la charge quand les deux sites divergent et ne reconnaît un échange que sur deux déplacements exactement inverses. Un test reconstruit le cas avec des coordonnées différentes.
+
+La branche de contact isolé réutilise également la preuve de changement de la case suivante quand elle justifie l’abandon d’un alignement. Le second gel reprend les quinze groupes sans mélange de sources. Aucune admission issue du premier gel.
