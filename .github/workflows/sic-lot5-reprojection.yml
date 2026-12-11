@@ -118,3 +118,5 @@ jobs:
           name: sic-lot5-main-comparison-${{ github.run_attempt }}
           path: report/
           retention-days: 60
+
+# Retain the visible inherited label in the 110 previous Chromium texts.
