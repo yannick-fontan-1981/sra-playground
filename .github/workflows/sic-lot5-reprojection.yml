@@ -44,7 +44,21 @@ jobs:
           const approved=new Map(delta.changes.map(e=>[key(e),e]));
           assert.equal(byKey.size,entries.length);
           assert.equal(approved.size,delta.changes.length);
-          assert.equal(entries.length,prior.length+delta.changes.filter(e=>e.before===null).length);
+          const priorIds=new Set(prior.map(key));
+          assert.equal(priorIds.size,prior.length);
+          const additions=delta.changes.filter(e=>!priorIds.has(key(e)));
+          assert.equal(entries.length,prior.length+additions.length);
+          const rebound=additions.filter(e=>e.before!==null);
+          assert.equal(rebound.length,196);
+          for(const e of additions){
+            const next=byKey.get(key(e));
+            assert.equal(next.signature,e.signature);
+            if(e.before!==null){
+              assert.ok(e.game==='SS07'&&e.field==='expectation'&&next.retained);
+              assert.equal(next.replaces,e.before);
+              assert.equal(e.previousText,e.text);
+            }else assert.equal(e.previousStatus,'prewritten');
+          }
           for(const entry of prior){
             const change=approved.get(key(entry));
             const next=byKey.get(key(entry));
