@@ -49,7 +49,7 @@ type PredictiveEvidence = {
 };
 export type VisibleGeometry = { from: XY; indicated: XY; before: string; pivots: { role: string; at: XY }[] };
 export type WitnessedBinding = {
-  production?: ProductionContrast;
+  production?: Record<string, ProductionContrast>;
   producer?: import('./seek-missing-preview.ts').CueProducer;
   displays?: VisibleGeometry[];
   calibration?: PredictiveEvidence;
@@ -60,6 +60,7 @@ export type WitnessedBinding = {
   witnesses: PreviewWitness[];
 };
 export type ReadOffer = {
+  productionInterface?: string;
   kind: 'action_conditioned_subject_arrival';
   key: string;
   actor: string;
@@ -298,7 +299,7 @@ export function observePreviewBindings(
         indicatorChanged: !member(after[indicator] ?? [], r.at),
         geometry: { pivots: stationaryPivots(actor, indicator, motion.from.at, motion.to.at, before, after, b) },
       };
-      observeProductionContrast(binding.production ??= {},
+      observeProductionContrast((binding.production ??= {})[JSON.stringify(observedInterface)] ??= {},
         availableProductionChange(learned.productionContext, b.observation_ref),
         b.observation_ref, a.observation_ref, true, silent, learned.productionContext?.change);
       binding.witnesses.push(witness);
@@ -314,7 +315,7 @@ export function observePreviewBindings(
   rememberVisibleGeometry(learned, a, after);
   const prior = learned.productionContext;
   const connected = prior?.through === b.observation_ref;
-  learned.productionContext = { through: a.observation_ref, complete: !!connected && prior.complete,
+  learned.productionContext = { through: a.observation_ref, complete: !!connected && prior.complete && silent !== undefined,
     ...((connected && prior.change) || b.frame_hash !== a.frame_hash || silent === false
       ? { change: connected && prior.change || a.observation_ref } : {}) };
 }
@@ -423,6 +424,7 @@ function visibleReadings(
       bestScore = score;
       best = {
         kind: 'action_conditioned_subject_arrival',
+        productionInterface: JSON.stringify({ subject: subjectInterface, indicator: indicatorInterface }),
         key,
         actor: b.actor,
         indicator: b.indicator,
@@ -464,7 +466,7 @@ function calibrateVisibleReadings(
     seen[id] = a.revision;
     const hit = measured.status === 'realized';
     if (offer.command === command) {
-      observeProductionContrast(binding.production ??= {},
+      observeProductionContrast((binding.production ??= {})[offer.productionInterface!] ??= {},
         availableProductionChange(learned.productionContext, b.observation_ref),
         b.observation_ref, a.observation_ref, hit, silent, learned.productionContext?.change);
       if (hit) {
@@ -684,7 +686,7 @@ export function previewProductionNeeds(learned: PreviewLearning | undefined, o: 
   if (!learned || productionExperiment.mode !== 'candidate') return [];
   const state = availableProductionChange(learned.productionContext, o.observation_ref);
   return visibleReadings(learned, o, layout, available).flatMap(({ offer }) => {
-    const proof = learned.bindings[offer.key]?.production;
+    const proof = learned.bindings[offer.key]?.production?.[offer.productionInterface ?? ""];
     return offer.basis === 'observed_in_previous_level' && needsProductionChange(proof, state)
       ? [{ key: offer.key, obligation: 'revalidate_the_inherited_arrival', condition: 'an_observed_change_precedes_the_effect',
         state, evidence: proof, scope: 'priority_only', release_authority: false,

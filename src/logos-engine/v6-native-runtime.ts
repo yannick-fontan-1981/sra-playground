@@ -687,19 +687,19 @@ export class NativeV6Runtime implements NativeV6Backend {
     if (this.observePrimarySelection && !this.primaryExamined && selected?.proposal.status === 'proposed'
       && selected.family.id !== publicInputExplorationId && selected.family.id !== compositionFamily && selected.family.id !== preparedEffectsId) {
       const family = selected.family.id;
-      this.primaryExamined = true;
       if (this.withdrawPrimaryFamily) {
-      const write: NativeStoreWrite = { id: `family_activation:${family}`, kind: 'family_activation', family, value: { enabled: false } };
-      const digest = await this.knowledge!.executionDigest([write]);
-      this.check(execution);
-      await this.knowledge!.commit([write], { workflow: SELECTION_PROGRAM, step: 'selection', statement: 'sic_fallback.withdraw_primary_family' });
-      this.executionDigest = digest;
-      this.withdrawnPrimaryFamily = family;
-      this.note({ kind: 'sic_fallback_primary_withdrawn', family, observation_ref: this.observation.observation_ref });
-      this.restoreFamilies();
+        const write: NativeStoreWrite = { id: `family_activation:${family}`, kind: 'family_activation', family, value: { enabled: false } };
+        const digest = await this.knowledge!.executionDigest([write]);
+        this.check(execution);
+        await this.knowledge!.commit([write], { workflow: SELECTION_PROGRAM, step: 'selection', statement: 'sic_fallback.withdraw_primary_family' });
+        this.executionDigest = digest;
+        this.withdrawnPrimaryFamily = family;
+        this.note({ kind: 'sic_fallback_primary_withdrawn', family, observation_ref: this.observation.observation_ref });
       } else {
         this.note({ kind: 'sic_fallback_primary_retained', family, observation_ref: this.observation.observation_ref });
       }
+      this.primaryExamined = true;
+      this.restoreFamilies();
       selected = await this.selectAdmittedFamily(execution, inputs);
     }
     if (selected && this.caller) {

@@ -45,6 +45,9 @@ for(const [name,ink,marker,command,form] of [
   observePreviewBindings(memory,prepared.o,success.o,prepared.layout,success.layout,command,false);
   const fresh=await scene(2,4,3,18), failed=await scene(2,5,3,18);
   const next=acceptPreviewCarry(carryPreviewBindings(memory,success.o,fresh.o),fresh.o);
+  const unobserved=structuredClone(next);
+  observePreviewBindings(unobserved,fresh.o,failed.o,fresh.layout,failed.layout,command);
+  assert.equal(availableProductionChange(unobserved.productionContext,failed.o.observation_ref),'unknown');
   assert.equal(previewProductionNeeds(next,fresh.o,fresh.layout,new Set([command])).length,0);
   observePreviewBindings(next,fresh.o,failed.o,fresh.layout,failed.layout,command,true);
   const third=await scene(3,6,6,21);
@@ -53,6 +56,11 @@ for(const [name,ink,marker,command,form] of [
   assert.equal(needs.length,1);
   assert.equal(needs[0]!.state,'contradicted');
   assert.equal(needs[0]!.scope,'priority_only');
+  const otherInterface=structuredClone(retained);
+  for(const binding of Object.values(otherInterface.bindings)) {
+    binding.production={unmatched:Object.values(binding.production ?? {})[0]!};
+  }
+  assert.equal(previewProductionNeeds(otherInterface,third.o,third.layout,new Set([command])).length,0);
   productionExperiment.mode='deprived';
   assert.equal(previewProductionNeeds(retained,third.o,third.layout,new Set([command])).length,0);
   productionExperiment.mode='candidate';

@@ -895,8 +895,11 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       } : relative ? {phase:'useRelativePlacement',origin:-1,a:relative.op,b:relative.op,rule:'open_a_route_by_changing_a_relative_placement',refs:[],relative} : selectExperiment(workingMemory(),o,available,group===exhaustedGroup,rows,localOpportunity,configurationOpportunity));
       if(!landmark&&!cursor&&group===recurrentExperimentGroup&&!hasExperimentOpportunity(m)&&!experiment?.localCapacity&&!experiment?.configurationTrial)return null;
       const productionNeed = productionNeeds.find(need => need.key === experiment?.witnessedPreview?.key);
-      if (revalidatePreview && productionNeed) productionRefusal = productionNeed;
-      if (group === evidencedPlanGroup && revalidatePreview !== (requiresPreviewRevalidation(experiment) && !productionNeed)) return null;
+      if (productionNeed && group === evidencedPlanGroup) {
+        productionRefusal = productionNeed;
+        return null;
+      }
+      if (group === evidencedPlanGroup && revalidatePreview !== requiresPreviewRevalidation(experiment)) return null;
       if (!experiment || (!contactProject && !cooperative && !landmark && !cursor && group === evidencedPlanGroup && !witnessedObjective(experiment))) return null;
       const { a, b, phase } = experiment;
       const key=experimentCommand(experiment);
