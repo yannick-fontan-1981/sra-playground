@@ -2,7 +2,7 @@
   "schema": "sic.lot-admission-validation.v1",
   "lot": 3,
   "scope": "Existing renderer with explicit proposed registry; no global registration or viewer publication.",
-  "catalogueSha256": "9a85a7e4d0c91fcf2df35c77ab3fd2a775fc9ddc8c56d135f6e7079c394ed2f0",
+  "catalogueSha256": "9ad22c0795f82147e43ec64118cd80a25c819dd3f9de7a763d817de24d39e0fd",
   "comparisonsSha256": "b328af49888d57769aae6f69e36cc705951e50f0fb74955eafe5ab6445c25518",
   "counts": {
     "actions": 44,

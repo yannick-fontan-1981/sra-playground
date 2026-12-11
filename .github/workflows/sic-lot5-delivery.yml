@@ -1,0 +1,54 @@
+name: SIC lot 5 qualified private build
+on:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths: ['.github/workflows/sic-lot5-delivery.yml']
+permissions:
+  contents: read
+jobs:
+  static-build:
+    name: Verify the static bundle for private delivery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Rebuild the site and record the original source tree
+        run: |
+          set -euo pipefail
+          mkdir delivery
+          git rev-parse HEAD > delivery/source.sha
+          git rev-parse 'HEAD^{tree}' > delivery/tree.sha
+          git ls-files -s -- src scripts public content reference experiments .openai package.json package-lock.json vite.config.ts tsconfig.json > delivery/inputs.txt
+          sha256sum src/sic/exact-field-reviews.json src/sic/choice-rationale-reviewed.json > delivery/registry.sha256
+          npm ci
+          git fetch --depth=1 --no-tags origin 00753456cbd47c47a9a2257e20cc30fd9a589e65
+          git diff --quiet 00753456cbd47c47a9a2257e20cc30fd9a589e65 HEAD -- src public content package.json package-lock.json
+          node scripts/validate-sic-clarity-lot-3-admissions.mjs
+          npm run build
+          git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json
+          node scripts/verify-sic-integration-retained.mjs
+          python - <<'PY'
+          import json,re,pathlib
+          dist=pathlib.Path('dist')
+          all_keys=set(re.findall('[a-f0-9]{64}',''.join(x.read_text() for x in dist.glob('assets/*.js'))))
+          entries=json.load(open('docs/diagnostics/sic-clarity-lot-5/reader-admissions.json'))['entries']
+          assert len(entries)==2803 and all(x['signature'] in all_keys for x in entries)
+          PY
+          sha256sum -c delivery/registry.sha256
+          test -s dist/index.html
+          test -s dist/gallery.html
+          test -s dist/sic-explainability-progress.json
+          git diff --name-only > delivery/generated.txt
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > delivery/checksums.txt
+          tar -cf delivery/site.tar dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot5-static-${{ github.sha }}
+          path: delivery/
+          retention-days: 30

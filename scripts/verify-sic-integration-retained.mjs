@@ -147,15 +147,33 @@ const originals = {
   esct: '68dbc9f9c7e90632ab10f1b4bd9f0751c06f2ce54acd88fd5588eef604566a90',
   recovery: '8371e5d31c16cf5d9fc65895a3c871009833835b76e16410a382be40fdc9829b',
 };
+// Reviewed on the complete FT09, SPOR and ESCT G traces plus all five F resets.
+// The left values reconstruct the original catalogues byte-for-byte, including every refusal.
 const replacements = {
-  'src/sic/test-prepared-effects.ts': ['47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d',
-    'd0338660b922df8e4e3ebabb92fafaa298b14643e50427c95a5498ef24848ce5'],
+  'src/sic/choice-actor-rationales.ts': ['06c8dc3a3fd32cb9e9c66a82a3c68896ddc80f775e7be3079a45b9ff63cf1266',
+    '6922cf84f4e439888e269264d8c6af8ed952461cdab5a70e98e8e4392cc4e08d'],
+  'src/sic/choice-input-rationale.ts': ['fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca',
+    'd8674aac27789bee3bd64c5cb472a7b80c140fb9818dfbb835648ed1ea579479'],
   'src/sic/choice-prepared-rationale.ts': ['c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890',
-    'f43485f1d3cd926d1d0e9c27bfdedf29c38c8f143aaf085d779c1ad38ca969dc'],
+    'd1c817ec871ded17b78a29ca764b7949d724fbd4be2912aefdbb938f01a0c989'],
+  'src/sic/completion-evidence.ts': ['864d749fecc086762c832e9170806cbf259096a0c36f493e61fe77a53ccc6558',
+    '239b9bf0c5c7069c16adbe3116599a9eb64e6541a8d5ae0a0a989ea5dfa62fb5'],
+  'src/sic/input-return.ts': ['1068c2a6b93d5a49ae782ebef78d62dc005ab2ccdba3d0543779d35a500442aa',
+    '109cfed08b448f7bc2822a0c764d5253fb34de34a8d9d5f8464f5b1d89220136'],
+  'src/sic/observed-actor-composition.ts': ['37544abce8c616c5f1b6d3b03ba0d94b8fdeab235c1cedff62d5bc537cf59838',
+    'da8359dbfa9f8e3b3b9b806f88f62c69c18019d94fd8af2d7e04665dfd62d3e6'],
+  'src/sic/public-input-exploration.ts': ['768357ef18c9fbb0822242d87cebca1eaddaffda3211ff6f3b196cf0763c48e6',
+    '4d5cfd15bb19fff00b57b1ed49a8b9868d09dd9d5915e7319d74b3d92f71893d'],
   'src/sic/reasoning-english.ts': ['d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7',
-    '3e212088556a390605dd587b3f240ae11a9757424a96b43bf3b48c75af619930'],
+    '5df49a699de929bf96f952fae063da0cc2c83faf2797327da3ffeb8599bea136'],
+  'src/sic/resolution-language-en.ts': ['7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715',
+    'd37b823a5df0e9e71b54db997686dfe5ecaf0ea3130c2678f1ceedf0363bff6d'],
   'src/sic/resolution-reasoning.ts': ['759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f',
-    '7f55ddb322c21c85a0073344e71937c4f6b4c9a14218b56f4dd337a9ea2b4518'],
+    '9a384c0a9ca8154903cfe194754a3ae3e9caa1972f142686e1b6a5f6784b3b8e'],
+  'src/sic/resolution-summary.ts': ['0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda',
+    '59ad213a1495c916bac137bb7ccef19ee46b0c72901d0ffba56476b0db3dc9fe'],
+  'src/sic/test-prepared-effects.ts': ['47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d',
+    '07ebc03cd770cbe40d14c91e6e5305f1fedbd654933bf61f44b3161f510f213a'],
 };
 const refresh = process.argv.includes('--refresh'), updates = new Map();
 for (const [key, original] of Object.entries(originals)) {
