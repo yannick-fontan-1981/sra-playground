@@ -200,7 +200,7 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'nearby' | 'open' | 'paired' | 'planned' | 'repeated' | 'reserved' | 'selected' | 'visible' | 'highlighted'
   | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost' | 'preparatory' | 'new' | 'unmeasured' | 'first' | 'projected'
   | 'available' | 'compatible' | 'connected' | 'distinctive' | 'empty' | 'filled' | 'fitted' | 'intermediate'
-  | 'measured' | 'missing' | 'modeled' | 'next' | 'other' | 'remaining' | 'same' | 'shortest' | 'supported'
+  | 'measured' | 'missing' | 'modeled' | 'next' | 'other' | 'remaining' | 'same' | 'shortest' | 'shortest complete' | 'supported'
   | 'tested' | 'unchanged' | 'unmatched' | 'worst-case' | 'clockwise' | 'counterclockwise'
   | 'upward' | 'rightward' | 'downward' | 'leftward' | 'quarter' | 'half' | 'central' | 'positional'
   | 'observed' | 'individual' | 'alternating' | 'loaded' | 'later' | 'different' | 'untested' | 'known'

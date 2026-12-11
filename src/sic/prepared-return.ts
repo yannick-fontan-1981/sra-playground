@@ -1,4 +1,5 @@
-import { action, color, count, noun, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
+import type { DirectionalReturn } from './directional-return.ts';
+import { action, color, count, noun, pair, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 type XY = readonly [number, number];
 type ConfigurationSite = { readonly site: XY; readonly from: number; readonly expected: number; readonly target: number; readonly actual: number | null };
@@ -57,7 +58,27 @@ export function readPreparedReturn(value: unknown, beforeRef: string, afterRef: 
   return f;
 }
 
-export function composePreparedReturn(f: PreparedReturnFacts): Clause {
+// The public return records the first changed image only when the two
+// settled boards match. Its frame numbers start at one. Do not treat a
+// changed patch as evidence that the piece crossed the mark.
+function temporaryChange(r: DirectionalReturn, f: PreviewReturnFacts): Clause[] {
+  const t=r.publicResponse?.transient, region=t?.changes.samples[0];
+  if (!t || !region || r.nativeCheck?.observationRef!==f.afterRef || r.fromLevel!==r.toLevel
+    || r.gameOver || r.restart || r.translation || r.changes?.totalPixels!==0
+    || !Number.isSafeInteger(t.frame) || t.frame<1 || (r.frameCount!==undefined && t.frame>r.frameCount)
+    || !Number.isSafeInteger(t.changes.regionCount) || t.changes.regionCount<1
+    || !Number.isSafeInteger(region.pixels) || region.pixels<1 || region.pixels>t.changes.totalPixels
+    || region.box.length!==4 || !region.box.every(n=>Number.isSafeInteger(n)&&n>=0)) return [];
+  const [x,y,u,v]=region.box;
+  if (u<x || v<y || region.pixels>(u-x+1)*(v-y+1)) return [];
+  const first=site(x+1,y+1,'pixel'), last=site(u+1,v+1,'pixel');
+  return [action('show',{subject:reference('frame',t.frame),tense:'past',
+    object:noun('change',{modifier:'temporary',article:'a'})}),
+    action('change',{subject:count('pixel',region.pixels,undefined,'connected'),tense:'past',
+      destination:region.pixels===1?{preposition:'at',term:first}:{preposition:'between',term:pair(first,last)}}),
+    ...(t.changes.regionCount>1?[action('change',{subject:count('region',t.changes.regionCount-1,undefined,'other'),tense:'past'})]:[])];
+}
+export function composePreparedReturn(f: PreparedReturnFacts, receipt?: DirectionalReturn): Clause {
   const clauses: Clause[] = [];
   if (f.schema === 'sic.preview-return.v1') {
     const point = (xy: XY) => site(xy[0] / 2 + 1, xy[1] / 2 + 1, 'pixel');
@@ -74,6 +95,7 @@ export function composePreparedReturn(f: PreparedReturnFacts): Clause {
       ? action('predict', { subject: noun('mark', { location: point(f.indicated) }), object: noun('arrival', { article: 'a', modifier: 'new' }), negative: true, tense: 'past' })
       : action('cover', { subject: such('it'), object: noun('position', { modifier: 'indicated', location: point(f.indicated) }),
         ...(f.status === 'contradicted' ? { negative: true as const } : {}), tense: 'past' }));
+    if (!moved && f.status==='contradicted' && receipt) clauses.push(...temporaryChange(receipt,f));
     if (f.status === 'realized' && f.peers) clauses.push(action('stay', {
       subject: count('piece', f.peers, undefined, 'matching'), manner: 'in place', tense: 'past' }));
     return sentences(...clauses);

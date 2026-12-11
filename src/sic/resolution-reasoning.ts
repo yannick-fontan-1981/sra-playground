@@ -55,6 +55,25 @@ function plannedBy(clause: Clause, receipt: DirectionalReturn) {
   return address(clause, input(receipt.command, receipt.clickPosition));
 }
 
+// Native samples are bounding boxes of four-connected differences.
+// Their corners locate the patch, they do not describe a trajectory.
+export function changedRegionFinding(changes: DirectionalReturn['changes'], frame?: number): Clause | undefined {
+  const sample = changes?.samples?.[0];
+  if (!changes || !sample || !Number.isSafeInteger(changes.regionCount) || changes.regionCount < 1 ||
+      !Number.isSafeInteger(sample.pixels) || sample.pixels < 1 || !Number.isSafeInteger(changes.totalPixels) ||
+      (changes.regionCount === 1 ? sample.pixels !== changes.totalPixels : changes.totalPixels < sample.pixels + changes.regionCount - 1) ||
+      !Array.isArray(sample.box) || sample.box.length !== 4 || !sample.box.every(n=>Number.isSafeInteger(n) && n>=0)) return;
+  const [x,y,r,b] = sample.box;
+  if (x>r || y>b || sample.pixels>(r-x+1)*(b-y+1) || sample.pixels<r-x+b-y+1) return;
+  const location = pixelSite([x,y]);
+  const region = action('change', {subject:count('pixel',sample.pixels,undefined,sample.pixels>1?'connected':undefined),tense:'past',
+    ...(sample.pixels===1 ? {location} : {destination:{preposition:'between' as const,term:pair(location,pixelSite([r,b]))}})});
+  if (frame === undefined && changes.regionCount === 1) return region;
+  return sentences(action('change',{subject:count('pixel',changes.totalPixels),tense:'past',
+    ...(frame === undefined ? {} : {destination:{preposition:'on' as const,term:reference('frame',frame)}})}),
+    region, ...(changes.regionCount > 1 ? [action('change',{subject:count('region',changes.regionCount-1,undefined,'other'),tense:'past'})] : []));
+}
+
 export function observedBoardClause(receipt: DirectionalReturn, won: boolean): Clause | undefined {
   if (won) return completedLevel(receipt.fromLevel);
   const command = input(receipt.command, receipt.clickPosition);
@@ -69,11 +88,11 @@ export function observedBoardClause(receipt: DirectionalReturn, won: boolean): C
   if (receipt.translation) return action('move', { subject: noun('pattern', { article: 'a' }), tense: 'past',
     origin: pixelSite(receipt.translation.from), destination: { preposition: 'to', term: pixelSite(receipt.translation.to) } });
   const transient = receipt.publicResponse?.transient;
-  if (transient) return action('change', { subject: count('pixel', transient.changes.totalPixels), tense: 'past',
+  if (transient) return changedRegionFinding(transient.changes,transient.frame) ?? action('change', { subject: count('pixel', transient.changes.totalPixels), tense: 'past',
     destination: { preposition: 'on', term: reference('frame', transient.frame) } });
   const pixels = receipt.changes?.totalPixels;
   if (pixels === undefined) return;
-  return pixels > 0 ? action('change', { subject: count('pixel', pixels), tense: 'past' })
+  return pixels > 0 ? changedRegionFinding(receipt.changes) ?? action('change', { subject: count('pixel', pixels), tense: 'past' })
     : action('change', { subject: noun('board'), negative: true, tense: 'past', destination: { preposition: 'after', term: command } });
 }
 
@@ -351,7 +370,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const measured = transportStepReturn(choice, receipt, won, boards) ?? preparedPhysicalReturn(receipt, choice, won, boards)
     ?? observedCarryContact(choice, receipt, won, boards) ?? measuredFinding(receipt, plan, won, boards);
-  const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? (prepared.schema === 'sic.preview-return.v1' && !!choice.facts.selector && measured || composePreparedReturn(prepared))
+  const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? (prepared.schema === 'sic.preview-return.v1' && !!choice.facts.selector && measured || composePreparedReturn(prepared, won ? undefined : receipt))
     : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),

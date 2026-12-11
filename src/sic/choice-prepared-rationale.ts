@@ -27,6 +27,9 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   if (preview) {
     const destination = point(preview.indicated), command = commandTerm(preview.command) ?? second;
     if (!command) return;
+    // The native comparison requires equal populations and retention of
+    // each recorded peer. An empty peer list gives no position to check.
+    const stableCount = action('stay',{subject:noun('count',{of:noun('piece',{modifier:'matching',plural:true})}),state:'unchanged'});
     const earlier = commandTerm(preview.witness.command);
     const supported = earlier && Array.isArray(preview.witness.arrived) && preview.witness.arrived.length===2
       && preview.witness.arrived.every(Number.isFinite) && preview.witness.before && preview.witness.after && preview.witness.before !== preview.witness.after;
@@ -51,7 +54,7 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
         check(preview.peers.length ? relate('while',
           action('cover',{subject:noun('piece',{location:point(preview.from),...body?.current}),object:destination}),
           action('stay',{subject:count('piece',preview.peers.length,undefined,'matching'),manner:'in place'}))
-          : action('cover',{subject:noun('piece',{location:point(preview.from),...body?.current}),object:destination})));
+          : relate('while',action('cover',{subject:noun('piece',{location:point(preview.from),...body?.current}),object:destination}),stableCount)));
     }
     // A learned subject click transfers to the current piece. The two
     // coordinates may differ, even when the gesture itself is unchanged.
@@ -81,7 +84,7 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
       check(preview.peers.length ? relate('while',
         action('cover', { subject: noun('piece', { location: point(preview.from) }), object: destination }),
         action('stay', { subject: count('piece', preview.peers.length, undefined, 'matching'), manner: 'in place' }))
-        : action('cover', { subject: noun('piece', { location: point(preview.from) }), object: destination })));
+        : relate('while',action('cover', { subject: noun('piece', { location: point(preview.from) }), object: destination }),stableCount)));
 
   }
   const contact = experiment.contactProject;

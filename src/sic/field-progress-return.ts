@@ -51,9 +51,9 @@ export function progressFinding(r: DirectionalReturn,q: CapturedChoiceRationale,
     // Keep the checked value distinct from the desired color. The latter
     // explains the remaining edits, never proves a successful launch.
     const progress: Clause[]=[];
-    if(field==='second_field' && natural(edit.desired) && natural(edit.remainingAfter)) {
+    if((natural(edit.desired) || edit.desired===null && field!=='capacity') && natural(edit.remainingAfter)) {
       if (current===edit.desired && edit.remainingAfter===0)
-        progress.push(action('match',{subject:noun('color',{modifier:'new'}),object:noun('setting',{modifier:'planned'})}));
+        progress.push(action('match',{subject:noun(field==='second_field'?'color':setting,{modifier:'new'}),object:noun('setting',{modifier:'planned'})}));
       else if (current!==edit.desired && edit.remainingAfter>0)
         progress.push(action('require',{subject:noun('plan'),object:count('change',edit.remainingAfter,undefined,'additional'),
           purpose:action('reach',{object:value(edit.desired)})}));
