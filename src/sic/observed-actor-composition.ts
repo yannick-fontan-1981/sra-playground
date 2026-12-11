@@ -246,6 +246,8 @@ type History = {
   selections: Record<number, string>;
   transfer?: RoleTransfer;
   incompleteRosterReturns?: {state:string; reference:string}[];
+  // Read only by the explanation. A proposal expires with its return frame.
+  proposedContact?: { actor: number; from: Cell; target: Cell; command: string; before: string; after: string };
   rosterReviewAt?:string;
   guarded: string[];
   goals: Cell[];
@@ -4153,8 +4155,13 @@ function learnRemoteBarrier(h:History,before:Scene,after:Scene,step:RelayStep,b:
   h.relayChecked=[];
 }
 
-function relayAgreement(scene:Scene,h:History,expected:RelayState,policy:Readonly<PhaseResumePolicy>,stage:'before'|'after',step?:RelayStep){
-  if(!sameRelayPose(relayPose(scene,h),expected))return false;
+function relayAgreement(scene:Scene,h:History,expected:RelayState,policy:Readonly<PhaseResumePolicy>,stage:'before'|'after',step?:RelayStep,
+  onPoseMismatch?: (actual: RelayState) => void){
+  const actual = relayPose(scene,h);
+  if(!sameRelayPose(actual,expected)){
+    if (actual) onPoseMismatch?.(actual);
+    return false;
+  }
   const field=h.relayField!;
   if(field.measuredGround&&(!canPlanOnFixedGround(scene,h)||!matchingMeasuredGround(scene,h,field)))return false;
   const platformsAgree=field.platforms?.every(mark=>{
@@ -4601,6 +4608,11 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
     withdrawal: offer.kind === 'test_displacement_on_withdrawal',
     ...(offer.exchangeScope ? { exchangeEvidence: offer.exchangeScope } : {}),
     ...(offer.contactContrast ? { contrastEvidence: offer.contactContrast } : {}) };
+  const proposal = h.proposedContact;
+  if (!index && offer.kind === 'test_observed_object_interaction' && facts.contact && step.to
+      && proposal?.after === o.observation_ref && proposal.actor === step.actor && proposal.from === step.from
+      && proposal.command !== step.action.action_ref && proposal.target !== target)
+    facts.replacedContact = { command: proposal.command, at: point(proposal.target), evidence: [proposal.before, proposal.after] };
   if (alignment) facts.alignment = { mirror: point(alignment.mirror), stance: point(alignment.stance), destination: point(alignment.destination),
     ...(alignment.placement ? { placement: point(alignment.placement) } : {}), ...(alignment.gain === undefined ? {} : { gain: alignment.gain }),
     ...(alignment.distanceToMarks === undefined ? {} : { distanceToMarks: alignment.distanceToMarks }),
@@ -4726,6 +4738,14 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
     // the initial proposal cannot supply the origin of a later prefix edge.
     if (planned.after.actor === field.goal && planned.before.actor !== planned.after.actor)
       facts.relayStep = { pieces: [{ ink: step.actor, from: cell(planned.before.actor), to: cell(planned.after.actor) }] };
+    else if (held && offer.kind === 'compose_reflection_and_conditional_platform_access'
+        && planned.before.actor !== planned.after.actor && line.at(-1)?.after.actor === field.goal) {
+      const moves = line.slice(1).filter(part => part.before.actor !== part.after.actor).length;
+      if (moves) facts.relayStep = {
+        pieces: [{ ink: step.actor, from: cell(planned.before.actor), to: cell(planned.after.actor) }],
+        remaining: { moves, goal: cell(field.goal) },
+      };
+    }
     facts.relay = { goals: [cell(field.goal)], remaining: line.length, addedSupports: [],
       movedLoads: planned.after.loads.filter(value => !planned.before.loads.includes(value)).map(cell),
       finalActors: [cell(line.at(-1)?.after.actor ?? planned.after.actor)],
@@ -4883,7 +4903,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     const why = [topology, deferredWhy, revised].filter(Boolean).join(' ');
     const facts = actorChoiceFacts(o,offer,step,index,h,scene);
     const references = [...new Set([...evidence, ...(facts.control?.evidence ?? []), ...(facts.revision?.evidence ?? []),
-      ...(facts.exchangeTrial ? [facts.exchangeTrial.evidence] : []), ...(facts.battery?.evidence ?? []),
+      ...(facts.exchangeTrial ? [facts.exchangeTrial.evidence] : []), ...(facts.replacedContact?.evidence ?? []), ...(facts.battery?.evidence ?? []),
       ...(facts.relay?.future?.evidence ? [facts.relay.future.evidence] : []),
       ...(facts.relayStep?.laterTransfer ? [facts.relayStep.laterTransfer.evidence] : []),
       ...(facts.pressure?.evidence ?? []), ...(facts.hydraulic?.supportEvidence ? [facts.hydraulic.supportEvidence] : []),
@@ -6687,6 +6707,9 @@ function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], f
 
 export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy>=measuredPhasePolicy,handoff=true): NativeFamily<Proposal> {
   let h=fresh(-1);
+  // One observation can be read twice. Keep the failing guard separate
+  // from learned history: earlier steps are recorded only after sealing.
+  const missedSupports = new WeakMap<NativeObservation, { step: Step; before: NativeObservation; first: number[] }>();
   let controlHolding: Awaited<ReturnType<typeof loadControlHoldingPolicy>> | undefined;
   const family: NativeFamily<Proposal> = {
     id:observedActorCompositionId,
@@ -7123,7 +7146,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const question=step.detachedQuestion;
       const forecast=question&&scene?pressureHeld(scene,question.required)
         &&(question.arrives?pressureHeld(scene,question.target):sameRelayPose(detachedControlPose(scene,h),question.after))
-        :step.relay&&scene?relayAgreement(scene,h,step.relay.after,policy,'after',step.relay):undefined;
+        :step.relay&&scene?relayAgreement(scene,h,step.relay.after,policy,'after',step.relay, actual => {
+          if (boundary || !index || !step.to || h.supports[step.to]
+            || step.resolutionExplanation?.choice?.criterion !== 'actors.follow_required_route') return;
+          const at = encode(step.to);
+          if (actual.actors.includes(at) && !actual.supports.includes(at)
+            && sameRelayPose({ ...actual, supports: sorted([...actual.supports, at]) }, step.relay!.after))
+            missedSupports.set(a, { step, before:b, first:[...actual.supports] });
+        }):undefined;
       const control=step.controlTransfer;
       const platform=step.platform;
       const othersStayed=!step.roster||step.roster.every(actor=>actor.ink===step.actor
@@ -7198,11 +7228,19 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if (resolutionObservation && after && step.relay
         && step.resolutionExplanation?.choice?.criterion === 'actors.follow_required_route') {
         const pose = relayPose(after, h);
+        const missed = missedSupports.get(a);
         if (pose && !sameRelayPose(pose, step.relay.after)) {
           const loc = (id: number) => point(decodeCell(id));
           Object.assign(resolutionObservation, { reading: {
             actors: pose.actors.map(loc), load: pose.loads.map(loc), reflector: pose.reflectors.map(loc),
             support: pose.supports.map(loc), subject: (pose.subjects ?? []).map(loc),
+          } });
+        } else if (pose && before && missed?.step === step && missed.before === b && step.to
+          && h.supports[step.to] && h.supports[step.to] === tileKey(before.tiles.get(step.to))) {
+          const loc = (id: number) => point(decodeCell(id));
+          Object.assign(resolutionObservation, { recheckedSupport: {
+            at: point(step.to), first: missed.first.map(loc), later: pose.supports.map(loc),
+            pattern: [...before.tiles.get(step.to)!.pixels],
           } });
         }
       }
@@ -7415,6 +7453,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(handoff)recordRepeatedTransition(h,b,a,action);
       if(p.offer.kind==='test_observed_object_interaction'&&!p.offer.testsAccessTo?.length&&step.to!==undefined
         &&!step.relay&&h.transfer?.verifiedRoster&&before.actors.length<h.transfer.verifiedRoster.colors.length){
+        const proposed = p.offer.steps[index + 1];
+        if (proposed?.contact && proposed.actor === step.actor && proposed.from === step.to
+            && after.active.cell === step.to && after.active.ink === step.actor)
+          h.proposedContact = { actor: step.actor, from: step.to, command: proposed.action.action_ref,
+            target: proposed.contact, before: b.observation_ref, after: a.observation_ref };
         const prior=h.incompleteRosterReturns;
         const visits=prior?.at(-1)?.reference===b.observation_ref ? prior.slice(-18) : [{state:batteryState(b),reference:b.observation_ref}];
         visits.push({state:batteryState(a),reference:a.observation_ref});

@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { framedChoiceRationale, type FramedChoiceFacts } from '../src/sic/choice-route-rationales.ts';
+import { renderSentence } from '../src/sic/reasoning-english.ts';
+
+const ref = 'test:epoch:1:revision:5:frame:abc';
+const known = { shape: true, rotation: true, color: true };
+const read = (f: FramedChoiceFacts, refs = [ref]) => renderSentence(framedChoiceRationale(f, refs).clause);
+const refills = [{ at: [3, 5], steps: 3, before: 2, after: 7 }];
+const route = { obligation: 'recharge', target: [3, 5], effect: null, steps: 8, reserve: 4, recharges: 1,
+  meter: { observation_ref: ref, steps_before_empty: 4 }, budget: { end: 'exit', endAt: [7, 7], nextSteps: 3, refills },
+  walk: [{ command: 'ACTION4', from: [1, 1], to: [3, 1], remaining_after: 3 },
+    { command: 'ACTION2', from: [3, 1], to: [3, 3], remaining_after: 2 }] };
+const refill: FramedChoiceFacts = { kind: 'managed', purpose: 'recharge', contact: false, known, input: 'ACTION2',
+  current: { at: [1, 1], pitch: 2, evidence: ref }, target: [6, 6, 9, 9], step: { command: 'ACTION2',
+    from: [3, 1], landing: [3, 3], remainingReserve: 2 }, model: {}, route, distance: 8, reserve: 4, index: 1 };
+test('the route to a refill keeps the live gauge separate from the contact forecast', () => {
+  assert.equal(read(refill), 'The route requires 7 moves to reach the exit at pixel (8, 8), but the reserve covers 3 moves. The piece should reach the refill at pixel (4, 6) in 2 moves. Down should move the piece to pixel (4, 4). The contact should increase the reserve from 2 moves to 7 moves.');
+  assert.doesNotMatch(read(refill, []), /Down should/);
+  assert.doesNotMatch(read({ ...refill, input: 'ACTION4' }), /should move/);
+  assert.doesNotMatch(read({ ...refill, route: { ...route, target: [1, 0] } }), /Down should/);
+  assert.doesNotMatch(read({ ...refill, route: { ...route, walk: route.walk.slice(1) } }), /Down should/);
+});
+test('a second projected refill must be reachable from the first, with a consistent balance', () => {
+  const text = (before: number) => read({ ...refill, route: { ...route, recharges: 2, budget: { ...route.budget,
+    refills: [...refills, { at: [7, 5], steps: 5, before, after: 7 }] } } });
+  assert.match(text(6), /includes a second refill at pixel \(8, 6\)/);
+  assert.doesNotMatch(text(5), /Down should/);
+});
+
+const glyph = { ink: 5, mask: '0,0;0,1' };
+const model = { at: [6, 9], acquired: 2, layout: { pitch: 3, goals: [{ at: [3, 3], glyph }, { at: [6, 6], glyph }] } };
+const leg = { action: 'ACTION3', entry: [3, 9], step: [3, 9], expected: { ink: 2, mask: '0,0;1,0' } };
+const step = { ...leg, effect: null, units: 3, goal: 0, purpose: 'exit', target: [3, 3], distance: 7 };
+const exit: FramedChoiceFacts = { kind: 'cycle', purpose: 'exit', input: 'ACTION3', contact: false, known,
+  current: [6, 9], target: [3, 3], step, model, distance: 7, reserve: 3, index: 0 };
+test('exit is a plan label, not a match. Compare the predicted color and arrangement independently', () => {
+  assert.match(read(exit), /Left should move the piece to pixel \(4, 10\).*needs a change of color and arrangement.*7 moves, but the reserve covers 3 moves/);
+  assert.match(read({ ...exit, step: { ...step, expected: { ...glyph, ink: 2 } } }), /change of color to match/);
+  assert.match(read({ ...exit, step: { ...step, expected: glyph } }), /predicted motif matches/);
+  assert.doesNotMatch(read(exit), /remaining moves at the exit/);
+});
+test('a conflicting goal, an unexpected transfer or a missing prefix leg precludes the forecast', () => {
+  assert.doesNotMatch(read({ ...exit, model: { ...model, acquired: 0 } }), /Left should/);
+  assert.doesNotMatch(read({ ...exit, step: { ...step, entry: [0, 9] } }), /Left should/);
+  assert.doesNotMatch(read({ ...exit, step: { ...step, walk: [leg] }, index: 1 }), /Left should/);
+  assert.doesNotMatch(read({ ...exit, target: [6, 6] }), /Left should/);
+});

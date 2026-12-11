@@ -80,3 +80,12 @@ test('only matching feedback at the submitted point identifies the selected cell
   assert.match(text,/selected cell at pixel \(5, 6\) responded in frame 2.*by frame 4.*if a single cell triggers a board-wide response/);
   assert.doesNotMatch(renderSentence(composeSubsetExperimentReturn({...f,point:[5,4]})),/selected cell/);
 });
+
+test('a local single-cell reply is tied to the selected pixel and conditional count', () => {
+  const f = feedback();
+  const reply = { ...f.feedback!, firstGroup: 1, example: f.point };
+  const render = (b: typeof reply) => renderSentence(composeSubsetExperimentReturn({ ...f, feedback: b, candidatesAfter: 7 }));
+  assert.equal(render(reply), 'The response stayed within the selected cell at pixel (5, 6). 7 of 8 candidates remain if a single cell triggers a board-wide response.');
+  assert.match(render({ ...reply, example: [6, 3] }), /initial group/);
+  assert.match(render({ ...reply, modelRefuted: true }), /contradicted/);
+});

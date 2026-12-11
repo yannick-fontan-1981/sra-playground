@@ -65,7 +65,10 @@ export function composeSubsetExperimentReturn(f: SubsetExperimentReturn): Clause
     const b = f.feedback!;
     const timedSpread = b.response === 'GLOBAL' && b.matchesChosenGroup && !b.modelRefuted
       && b.firstFrame !== null && b.lastFrame !== null && b.firstFrame < b.lastFrame;
-    const single = timedSpread && b.firstGroup === 1 && b.example[0] === f.point[0] && b.example[1] === f.point[1];
+    const atClick = b.firstGroup === 1 && b.example[0] === f.point[0] && b.example[1] === f.point[1];
+    const localCell = b.response === 'LOCAL' && b.matchesChosenGroup && !b.modelRefuted && atClick
+      && b.firstFrame === null && f.candidatesAfter === f.candidatesBefore - 1;
+    const single = (timedSpread && atClick) || localCell;
     if (b.firstFrame !== null) clauses.push(action('respond', { subject: single
       ? noun('cell', { modifier: 'selected', location: pixel(b.example) }) : count('cell', b.firstGroup),
       destination: { preposition: 'in', term: reference('frame', b.firstFrame) }, tense: 'past' }));
@@ -75,7 +78,8 @@ export function composeSubsetExperimentReturn(f: SubsetExperimentReturn): Clause
       ? action('reach', { subject: noun('response'), origin: count('cell', b.firstGroup),
         object: count('cell', f.total, f.total),
         ...(b.lastFrame !== null ? { location: reference('frame', b.lastFrame) } : {}), tense: 'past' })
-      : action('stay', { subject: noun('response'), destination: { preposition: 'within', term: count('cell', b.firstGroup, undefined, 'initial') }, tense: 'past' }));
+      : action('stay', { subject: noun('response'), destination: { preposition: 'within', term: localCell
+        ? noun('cell', { modifier: 'selected', location: pixel(b.example) }) : count('cell', b.firstGroup, undefined, 'initial') }, tense: 'past' }));
     if (!single) clauses.push(action('contain', { subject: noun('group', { modifier: 'initial' }),
       object: noun('cell', { location: pixel(b.example) }) }));
     if (!b.matchesChosenGroup) clauses.push(action('match', { subject: noun('group', { modifier: 'initial' }),
@@ -85,7 +89,10 @@ export function composeSubsetExperimentReturn(f: SubsetExperimentReturn): Clause
       clauses.push(action('keep', { subject: such('SIC'), object: count('candidate', f.candidatesBefore),
         destination: { preposition: 'for', term: noun('test', { article: 'a', modifier: 'new' }) } }));
     } else {
-      if (timedSpread) clauses.push(relate('if', action('keep', { subject: such('SIC'),
+      if (localCell) clauses.push(relate('if', action('remain', { subject: count('candidate', f.candidatesAfter, f.candidatesBefore) }),
+        action('trigger', { subject: noun('cell', { article: 'a', modifier: 'single' }),
+          object: noun('response', { article: 'a', modifier: 'board-wide' }) })));
+      else if (timedSpread) clauses.push(relate('if', action('keep', { subject: such('SIC'),
         object: count('candidate', f.candidatesAfter, f.candidatesBefore),
         destination: { preposition: 'within', term: noun('group', { modifier: 'initial' }) } }),
         action('trigger', { subject: noun('cell', { article: 'a', modifier: 'single' }),

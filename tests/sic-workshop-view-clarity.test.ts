@@ -67,3 +67,13 @@ test('stock, first joint proof, repeated flashes and persistence require separat
   assert.deepEqual(observe([...frames.slice(0,4),[[1,0]],...frames.slice(5)]).flashes, []);
   assert.deepEqual(observe([...frames,[[1,1]]]).flashes, []);
 });
+
+test('joint arrivals keep both panel numbers, the remaining stock and receiver states', () => {
+  const together = { ...end, workers: [1, 1], stock: [[0,0,0],[1,0,0]] };
+  const joint = { ...turn, jobs: [{ kind:'move', input:0, target:1 }, turn.jobs[1]], expected: together };
+  const choice = captureChoiceRationale(explainWorkshopChoice(layout as any, stock, joint as any, null, [ref(5)]), at)!;
+  assert.match(renderSentence(choice.expected!, palette), /Panel 1 and panel 2 should show the yellow room.*empty.*ready.*1 purple piece.*cooling/);
+  const result = observedServiceOrView(choice, { schema:'sic.workshop-return.v1', beforeRef:ref(5), afterRef:ref(6),
+    completed:null, measured:together }, ref(6), false, 5)!;
+  assert.match(renderSentence(result, palette), /Panel 1 and panel 2 showed the yellow room.*initial pattern.*changed pattern/);
+});

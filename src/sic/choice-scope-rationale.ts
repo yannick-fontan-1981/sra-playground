@@ -93,7 +93,11 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
         destination: { preposition: 'among', term: count('groupTest', f.compared.length, undefined, 'available') } }));
       if (chosen.worstRemaining === next.worstRemaining) clauses.push(action('resolve', { subject: noun('testOrder', { modifier: 'current' }), object: noun('tie') }));
     }
-    expected = sentences(check(relate('or', allRespond, staysInside)), keepInside, keepOutside);
+    const forecast = (size: number, side: 'within' | 'outside', response: 'local' | 'board-wide') =>
+      action('leave', { subject: noun('response', { article: 'a', modifier: response }), object: count('candidate', size),
+        destination: { preposition: side, term: group }, tense: 'would' });
+    expected = sentences(check(relate('or', allRespond, staysInside)), forecast(chosen.inside, 'within', 'board-wide'),
+      forecast(chosen.outside, 'outside', 'local'));
   } else if (f.basis === 'dense_probe') {
     clauses.push(action('be', { subject: noun('effect', { of: noun('control', { article: 'this' }) }), state: 'unknown' }));
     clauses.push(relate('because', action('rank', { subject: noun('testOrder', { modifier: 'current' }), object: noun('control', { article: 'this' }), state: 'first' }),
@@ -130,7 +134,12 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
         destination: { preposition: 'in', term: noun('testOrder', { modifier: 'current' }) } }),
         action('test', { subject: such('SIC'), object: noun('cell', { modifier: 'selected' }) })));
     } else clauses.push(action('test', { subject: such('SIC'), object: cell, purpose: action('confirm', { object: noun('answerCell', { modifier: 'remaining' }) }) }));
-    expected = sentences(check(relate('or', allRespond, staysInside)),
+    expected = individual && chosen.mode === 'candidate' && chosen.group.length === 1 && chosen.inside === 1
+      ? sentences(check(relate('or', allRespond, staysInside)),
+        action('exclude', { subject: noun('response', { article: 'a', modifier: 'local' }), object: noun('cell', { article: 'this' }),
+          destination: { preposition: 'under', term: noun('hypothesis', { modifier: 'current' }) }, tense: 'would' }),
+        check(action('advance', { subject: noun('game') })))
+      : sentences(check(relate('or', allRespond, staysInside)),
       relate('when', action('exclude', { subject: noun('hypothesis', { modifier: 'current' }), object: noun('cell', { modifier: 'selected' }) }), staysInside),
       check(action('advance', { subject: noun('game') })));
   }

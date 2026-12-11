@@ -1,3 +1,4 @@
+import { refillApproach, workshopApproach } from './framed-reserve-reason.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, input, noun, pair, reference, relate, sentences, site, type Clause } from './reasoning-english.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
@@ -628,6 +629,8 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
       action('reveal', { subject: noun('landing', { modifier: 'selected' }), object: count('tile', facts.revealEstimate ?? 0, undefined, 'unmapped'), tense: 'may' }));
   } else if (purpose === 'recharge') {
     criterion = 'frames.refill_before_required_contacts';
+    const refill = refillApproach(facts, evidence);
+    if (refill) return choiceRationale(criterion, refill, { ...facts }, evidence);
     clause = relate('so', action('require', { subject: noun('route', { modifier: 'remaining' }), object: noun('reserve', { modifier: 'additional' }) }),
       action('restore', { subject: noun('refill', { modifier: 'reachable' }), object: noun('reserve'), tense: 'may', purpose: action('complete', { object: noun('contact', { modifier: 'remaining', plural: true }) }) }));
   } else if (['shape', 'color', 'rotation'].includes(purpose)) {
@@ -642,7 +645,7 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
     if (facts.rotationContacts !== undefined) clause = relate('and', clause, action('require', { subject: noun('alignment', { modifier: 'modeled' }), object: count('contact', facts.rotationContacts) }));
   } else if (purpose === 'exit') {
     criterion = 'frames.preserve_matching_motif_until_arrival';
-    const walk = evidence.length && exitWalkReason(facts);
+    const walk = evidence.length && (exitWalkReason(facts) ?? workshopApproach(facts, evidence));
     if (walk) return choiceRationale(criterion, walk, { ...facts }, evidence);
     clause = relate('so', action('match', { subject: noun('motif', { modifier: 'displayed' }), object: noun('exit') }),
       action('preserve', { subject: noun('route', { modifier: 'selected' }), object: noun('motif'), destination: { preposition: 'until', term: noun('arrival') } }));

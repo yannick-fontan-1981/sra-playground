@@ -13,14 +13,14 @@ test('A role comparison requires a changed tile and the native reading of the fi
   const after = [[1,1,3,3,2,0],[1,1,3,1,2,1]];
   const boards = { before, after, frames:[before,after] };
   const seen = { actors:[c,b], support:[], subject:[], reflector:[], load:[] };
-  function read(reading:unknown, expected = [c], frames = boards.frames) {
+  function read(reading:unknown, expected = [c], frames = boards.frames, recheckedSupport?:unknown, stepIndex = 0) {
     const groups = ['load','reflector','support','subject'].map(kind =>
       ({ kind, before:kind === 'support' ? expected : [], after:kind === 'support' ? expected : [] }));
     const forecast = { kind:'pose', guard:'relay_pose', fields:[], groups,
       actors:[{ ink:2, from:a, to:c }, { ink:3, from:b, to:b }] };
     const choice: CapturedChoiceRationale = {
       schema:'sic.choice.v1', clause:action('move'), criterion:'actors.follow_required_route', evidence:[beforeRef],
-      capturedAt:{ level:1, sequence:0, stepIndex:0, observationRef:beforeRef },
+      capturedAt:{ level:1, sequence:0, stepIndex, observationRef:beforeRef },
       facts:{ actor:2, command:'ACTION4', from:a, to:c, forecast },
     };
     const proof = measureRelayReturn(choice, grid, beforeRef, afterRef, { ...boards, frames }, false)!;
@@ -28,7 +28,7 @@ test('A role comparison requires a changed tile and the native reading of the fi
     const result = actorRelayFinding(choice, {
       sessionId:'session', sequence:1, command:4, fromLevel:1, toLevel:1,
       nativeCheck:{ family:'sic_observed_actor_composition', matched:false, reason:'actor_outcome_contradicted',
-        observationRef:afterRef, observationFacts:{ ...proof, reading } },
+        observationRef:afterRef, observationFacts:{ ...proof, reading, recheckedSupport } },
     } as DirectionalReturn, false, { ...boards, frames });
     assert.ok(result);
     return renderSentence(result);
@@ -36,6 +36,14 @@ test('A role comparison requires a changed tile and the native reading of the fi
   // A missing role reading permits only the visible overlap. It does not
   // establish a lost foothold or give a cause for the failed board check.
   assert.match(read(undefined), /did not confirm the predicted board.*covers the pattern of the expected foothold at row 1, column 3/);
+  const recheck = { at:c, first:[], later:[c], pattern:[7,7,7,1] };
+  assert.match(read(undefined,[c],boards.frames,recheck,1),
+    /covers the pattern.*The first check did not confirm the foothold, but SIC identified it from the recorded pattern.*revise the route/);
+  for (const report of [{ ...recheck, at:a }, { ...recheck, first:[c] }, { ...recheck, later:[] },
+    { ...recheck, pattern:[7,7,7,7] }, { ...recheck, later:[c,c] }])
+    assert.doesNotMatch(read(undefined,[c],boards.frames,report,1), /recorded pattern/);
+  assert.doesNotMatch(read(undefined,[c],boards.frames,recheck), /recorded pattern/);
+  assert.doesNotMatch(read(seen,[c],boards.frames,recheck,1), /recorded pattern/);
   for (const text of [read(undefined,[]),read(seen),read(undefined,[c],[after,after])])
     assert.doesNotMatch(text, /covers the pattern/);
   assert.match(read(seen), /Both positions matched.*did not confirm the expected foothold at row 1, column 3.*revise the route/);

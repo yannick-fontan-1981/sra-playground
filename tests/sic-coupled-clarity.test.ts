@@ -48,8 +48,9 @@ test('the isolated first probe identifies both visible pieces and tests two disp
   assert.match(out.why, /Up.*Down.*Left.*Right/);
   assert.match(out.check, /Check whether the first piece.*moves/);
   assert.match(out.check, /Check whether the second piece.*moves/);
-  assert.match(out.check, /Measure the displacement/);
-  assert.match(out.check, /Compare the direction/);
+  assert.match(out.why, /check whether the pieces can meet/);
+  assert.match(out.check, /Compare the distance and the direction for each piece/);
+  assert.equal(out.check.match(/at pixel/g)?.length, 2);
   assert.doesNotMatch(out.why, /moves to|will move/);
 });
 

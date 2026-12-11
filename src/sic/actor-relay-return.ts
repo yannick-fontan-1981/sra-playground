@@ -145,6 +145,7 @@ function releaseMismatch(choice: CapturedChoiceRationale, boards: Boards, proof:
 
 type Pose = Extract<ActorRouteForecast, { kind: 'pose' }>;
 type Reading = Record<'actors' | Pose['groups'][number]['kind'], readonly NativePoint[]>;
+type RecheckedSupport = { at: NativePoint; first: NativePoint[]; later: NativePoint[]; pattern: number[] };
 
 // Track an exact, unique public motif. A transient displacement by itself
 // is not a refutation. Require loss of that imprint in the final board too.
@@ -250,11 +251,28 @@ function coveredFoothold(fc: Pose, proof: NonNullable<ReturnType<typeof measureR
     object:noun('pattern', { of:noun('foothold', { modifier:'expected', location:point(mover.to) }) }) });
 }
 
+// Require the first comparison to lack exactly the occupied foothold,
+// and the second one to recover it from the full pre-move pattern.
+function supportRestored(fc: Pose, proof: NonNullable<ReturnType<typeof measureRelayReturn>>, boards: Boards,
+  report: RecheckedSupport) {
+  const mover = proof.positions.find(p => !same(p.from, p.to));
+  const expected = fc.groups.find(g => g.kind === 'support')!.after;
+  const { pitch, phase } = proof.grid;
+  const equals = (actual: NativePoint[], points: readonly NativePoint[]) => Array.isArray(actual)
+    && actual.length === points.length && actual.every((p, i) => cell(p) && same(p, points[i]!));
+  return mover && cell(report.at) && same(report.at, mover.to)
+    && new Set(expected.map(String)).size === expected.length
+    && equals(report.first, expected.filter(p => !same(p, mover.to))) && equals(report.later, expected)
+    && Array.isArray(report.pattern) && report.pattern.length === pitch * pitch
+    && report.pattern.every((ink, i) => natural(ink)
+      && ink === boards.before[phase[1] + pitch * mover.to[1] + Math.floor(i / pitch)]?.[phase[0] + pitch * mover.to[0] + i % pitch]);
+}
+
 // Body locations can be right even when the native scene comparison fails.
 // Without a separate tile witness we cannot attribute a failure to a gate,
 // a partner or a missed landing. Keep only the two measured positions.
 function unmatchedScene(choice: CapturedChoiceRationale, proof: NonNullable<ReturnType<typeof measureRelayReturn>>,
-  boards: Boards, reading?: Reading) {
+  boards: Boards, reading?: Reading, rechecked?: RecheckedSupport) {
   const fc = choice.facts.forecast as ActorRouteForecast | undefined;
   if (choice.criterion !== 'actors.follow_required_route' || fc?.kind !== 'pose' || fc.guard !== 'relay_pose'
     || fc.selection || !Array.isArray(fc.fields) || fc.fields.some(field => !field || field.before !== field.after)
@@ -267,12 +285,18 @@ function unmatchedScene(choice: CapturedChoiceRationale, proof: NonNullable<Retu
   const pattern = displacedPattern(fc, proof, boards, reading);
   const cover = !pattern && !reading && coveredFoothold(fc, proof, boards);
   const positions = action('match', { subject:count('position', 2, 2), object:noun('prediction'), tense:'past' });
+  const revise = action('revise', { subject:such('SIC'), object:noun('route'), tense:'must',
+    origin:noun('position', { modifier:'observed', plural:true }) });
+  if (cover && rechecked && choice.capturedAt.stepIndex > 0 && supportRestored(fc, proof, boards, rechecked))
+    return [positions, cover,
+      relate('but', action('confirm', { subject:noun('check', { modifier:'first' }), object:noun('foothold'), negative:true, tense:'past' }),
+        action('identify', { subject:such('SIC'), object:such('it'), origin:noun('pattern', { modifier:'recorded' }), tense:'past' }), 'comma'),
+      revise];
   return [
     ...(pattern ? [positions, ...pattern] : [relate('but', positions,
       roleDifference(fc, proof, boards, reading) ?? action('confirm', { subject:such('SIC'), object:noun('board', { modifier:'predicted' }), negative:true, tense:'past' }), 'comma')]),
     ...(cover ? [cover] : []),
-    action('revise', { subject:such('SIC'), object:noun('route'), tense:'must',
-      origin:noun('position', { modifier:'observed', plural:true }) })];
+    revise];
 }
 
 // Date each visible transition independently of the forecast. Even a
@@ -305,7 +329,8 @@ function passageReturn(choice: CapturedChoiceRationale, proof: NonNullable<Retur
 }
 
 export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean, boards?: Boards): Clause | undefined {
-  const raw = receipt.nativeCheck?.observationFacts as (ReturnType<typeof measureRelayReturn> & { reading?: Reading }) | undefined;
+  const raw = receipt.nativeCheck?.observationFacts as (ReturnType<typeof measureRelayReturn>
+    & { reading?: Reading; recheckedSupport?: RecheckedSupport }) | undefined;
   if (receipt.nativeCheck?.family !== 'sic_observed_actor_composition' || !receipt.sessionId || receipt.gameOver || receipt.restart
     || choice.capturedAt.sequence !== receipt.sequence - 1 || choice.capturedAt.level !== receipt.fromLevel
     || !choice.capturedAt.observationRef.startsWith(receipt.sessionId + ':epoch:' + receipt.fromLevel + ':revision:')
@@ -326,7 +351,7 @@ export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: Dire
       || !same(p.from, proof.positions[i]!.from) || !same(p.to, proof.positions[i]!.to))) return;
   const f = choice.facts as unknown as ActorChoiceFacts;
   const mismatch = receipt.nativeCheck.matched === false && receipt.nativeCheck.reason === 'actor_outcome_contradicted' && !won
-    ? releaseMismatch(choice, boards, proof) ?? unmatchedScene(choice, proof, boards, raw.reading) : undefined;
+    ? releaseMismatch(choice, boards, proof) ?? unmatchedScene(choice, proof, boards, raw.reading, raw.recheckedSupport) : undefined;
   if (receipt.nativeCheck.matched !== true && !mismatch) return;
   const frame = reference('frame', proof.index + 1);
   const clauses: Clause[] = [];

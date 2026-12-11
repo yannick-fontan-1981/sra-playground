@@ -23,7 +23,12 @@ type Palette = { rooms: number[]; materials: number[] };
 const room = (colors: Palette, i: number) => noun('room', { ink: colors.rooms[i]! });
 const stockText = (colors: Palette, state: WorkshopState, forecast: boolean): Clause[] => {
   const tense = forecast ? 'should' as const : 'past' as const;
-  const result: Clause[] = state.workers.map((r, i) => action('show', { subject: panel(i), object: room(colors, r), tense }));
+  // Workers keep their panel numbers, even when they share a destination.
+  // Group by room index, never by color or by the intended job.
+  const result: Clause[] = [...new Set(state.workers)].map(r => {
+    const panels = state.workers.flatMap((location, i) => location === r ? [panel(i)] : []);
+    return action('show', { subject: panels.length === 1 ? panels[0]! : termList(...panels), object: room(colors, r), tense });
+  });
   for (const [r, amounts] of state.stock.entries()) {
     const contents = amounts.flatMap((n, i) => n ? [piece(colors.materials[i]!, n)] : []);
     const inventory = contents.length ? action('contain', { subject: room(colors, r), object: termList(...contents), tense })
