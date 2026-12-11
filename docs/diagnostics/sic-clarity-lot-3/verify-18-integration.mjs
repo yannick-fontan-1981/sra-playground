@@ -115,7 +115,7 @@ function expectedImages(sample) {
   const { step } = sample;
   assert.ok(step.decisionBoard?.rows, sampleId(sample));
   // A fully unchanged observation can have only the board at decision time.
-  // Require the byte-equivalent return and keep all three labels reserved.
+  // Require the same public state, a single unchanged return frame and three reserves.
   if (revision && !step.proof) {
     assert.ok(!step.completed && Object.values(sample.expected).every(p=>p.status==='prewritten'), sampleId(sample));
     return 1;
@@ -139,7 +139,7 @@ function project() {
     const code = game.code;
     assert.equal(game.verified, true);
     assert.deepEqual(game.counts, counts[code]);
-    let sequence = 0;
+    let sequence = 0, previousReturn;
     for (const { event: row, error } of readAuditJournal(join(out, code, 'native.jsonl.audit.jsonl'))) {
       assert.ok(!error);
       if (row.kind !== 'action') continue;
@@ -148,9 +148,26 @@ function project() {
       if (row.summary.completed && row.receipt.toLevel === row.receipt.fromLevel + 1
         && row.publicAfter.frames.length === 1 && row.publicAfter.levelsCompleted > row.publicBefore.levelsCompleted)
         transitions.add(address(code, row.sequence));
-      if (revision && !row.summary.proof && row.publicBefore && row.publicAfter &&
-          JSON.stringify(row.publicBefore) === JSON.stringify(row.publicAfter))
-        unchanged.add(address(code, row.sequence));
+      if (revision && !row.summary.proof && row.publicBefore && row.publicAfter) {
+        const { frames: prior, frameDurationsMs: priorTimes, ...before } = row.publicBefore;
+        const { frames, frameDurationsMs: times, ...after } = row.publicAfter;
+        // The input envelope can still contain the PREVIOUS command's
+        // animation. Check its provenance before comparing the current turn.
+        const identical = JSON.stringify(row.publicBefore) === JSON.stringify(row.publicAfter);
+        if (identical || (series >= 21 && previousReturn &&
+            JSON.stringify(previousReturn) === JSON.stringify(row.publicBefore))) {
+          if (series >= 21) {
+            assert.deepEqual(prior.at(-1), before.frame);
+            if (priorTimes) assert.equal(priorTimes.length, prior.length);
+            assert.deepEqual(before, after);
+            assert.equal(row.receipt.frameCount, 1);
+            assert.deepEqual(frames, [before.frame]);
+            if (times) assert.equal(times.length, 1);
+          }
+          unchanged.add(address(code, row.sequence));
+        }
+      }
+      previousReturn = row.publicAfter;
       data.ingest(row);
     }
     assert.equal(sequence, game.actions);

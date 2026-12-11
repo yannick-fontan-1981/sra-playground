@@ -1,0 +1,1619 @@
+{
+  "source": "fb03190c2d634391160cef0ffd471b135443d7b5",
+  "reference": "215cb2d2278c97b539ae341c3d94620ef0a96b88",
+  "method": "Chaque champ est comparé au texte hérité puis au candidat de série 20. Les décisions par famille concernent uniquement les champs orange à la fin de la série 20. Les 1 873 admissions historiques sont revérifiées à part. Les numéros désignent les gestes globaux du jeu.",
+  "games": {
+    "SS01": {
+      "fields": {
+        "Why": {
+          "before": 337,
+          "changed": 0,
+          "sameAsLegacy": 0,
+          "sameAs20": 444,
+          "over45Before": 38,
+          "over45After": 38,
+          "inheritedTextChanged": 0,
+          "revalidatedText": 0,
+          "revalidatedSignature": 0,
+          "noSignature": 3,
+          "wordsBefore": 16189,
+          "wordsAfter": 16189,
+          "white": 360,
+          "orange": 84
+        },
+        "Check": {
+          "before": 379,
+          "changed": 0,
+          "sameAsLegacy": 0,
+          "sameAs20": 444,
+          "over45Before": 1,
+          "over45After": 1,
+          "inheritedTextChanged": 0,
+          "revalidatedText": 0,
+          "revalidatedSignature": 0,
+          "noSignature": 3,
+          "wordsBefore": 10066,
+          "wordsAfter": 10066,
+          "white": 403,
+          "orange": 41
+        },
+        "Observed": {
+          "before": 312,
+          "changed": 40,
+          "sameAsLegacy": 0,
+          "sameAs20": 404,
+          "over45Before": 5,
+          "over45After": 10,
+          "inheritedTextChanged": 0,
+          "revalidatedText": 0,
+          "revalidatedSignature": 0,
+          "noSignature": 3,
+          "wordsBefore": 9849,
+          "wordsAfter": 10974,
+          "white": 376,
+          "orange": 68
+        }
+      },
+      "levels": {
+        "1": {
+          "Why": 12,
+          "Check": 27,
+          "Observed": 10,
+          "actions": 36
+        },
+        "2": {
+          "Why": 29,
+          "Check": 32,
+          "Observed": 25,
+          "actions": 32
+        },
+        "3": {
+          "Why": 38,
+          "Check": 41,
+          "Observed": 36,
+          "actions": 42
+        },
+        "4": {
+          "Why": 74,
+          "Check": 79,
+          "Observed": 75,
+          "actions": 79
+        },
+        "5": {
+          "Why": 35,
+          "Check": 55,
+          "Observed": 47,
+          "actions": 61
+        },
+        "6": {
+          "Why": 98,
+          "Check": 114,
+          "Observed": 110,
+          "actions": 116
+        },
+        "7": {
+          "Why": 35,
+          "Check": 37,
+          "Observed": 33,
+          "actions": 37
+        },
+        "8": {
+          "Why": 39,
+          "Check": 18,
+          "Observed": 40,
+          "actions": 41
+        }
+      },
+      "comparisons": [
+        {
+          "actions": [
+            191,
+            269,
+            298
+          ],
+          "admit": false,
+          "reason": "Aucune image de retour exploitable dans le résumé. Les cadres natifs avant et après sont identiques. Ces trois gestes ne sont pas des translations à recadrer.",
+          "reservation": "Les neuf champs restent hors admission.",
+          "field": "Why",
+          "family": "preuve_absente"
+        },
+        {
+          "actions": [
+            3,
+            4,
+            5,
+            6,
+            193,
+            194,
+            195,
+            196
+          ],
+          "admit": false,
+          "reason": "Le texte de série 20 rapporte le départage mais perd la question concrète de l’hérité sur la forme que la commande pourrait déplacer.",
+          "reservation": "",
+          "field": "Why",
+          "family": "entrées"
+        },
+        {
+          "actions": [
+            7,
+            197
+          ],
+          "admit": false,
+          "reason": "L’hérité indique une recherche de réponse. La version inchangée décrit surtout le classement et le nombre d’entrées. La comparaison de zéro à un essai reste maladroite à A197.",
+          "reservation": "",
+          "field": "Why",
+          "family": "essai_space"
+        },
+        {
+          "actions": [
+            13,
+            15,
+            26,
+            28
+          ],
+          "admit": false,
+          "reason": "La destination est située mais la priorité de la marque accessible sur le test incertain est plus explicite dans l’hérité. La formule inchangée peut laisser croire qu’un nouvel essai est déjà décidé.",
+          "reservation": "",
+          "field": "Why",
+          "family": "priorité"
+        },
+        {
+          "actions": [
+            10,
+            11,
+            12,
+            17,
+            18,
+            19,
+            20,
+            21,
+            25,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "admit": false,
+          "reason": "Le candidat rappelle la prédiction et la case suivante. Il ne rappelle pas le choix de la route mesurée de préférence à un atterrissage non confirmé. L’amélioration du retour ne suffit pas à le promouvoir.",
+          "reservation": "",
+          "field": "Why",
+          "family": "route_marque"
+        },
+        {
+          "actions": [
+            37,
+            190,
+            213,
+            214,
+            319
+          ],
+          "admit": false,
+          "reason": "L’hérité identifie la commande qui avait effectivement produit l’arrivée. La règle observée reste allusive dans le candidat.",
+          "reservation": "",
+          "field": "Why",
+          "family": "indicateur"
+        },
+        {
+          "actions": [
+            40
+          ],
+          "admit": false,
+          "reason": "La preuve est restaurée. Le Why de série 20 enchaîne 73 mots, les coordonnées de plusieurs étapes et le départage. L’hérité explique plus directement le contact suivant.",
+          "reservation": "",
+          "field": "Why",
+          "family": "approche_longue"
+        },
+        {
+          "actions": [
+            68,
+            192
+          ],
+          "admit": false,
+          "reason": "Le Why de série 20 situe la marque. L’hérité lie la forme et la couleur au changement de niveau visé, enjeu qui disparaît du candidat.",
+          "reservation": "",
+          "field": "Why",
+          "family": "contact"
+        },
+        {
+          "actions": [
+            69
+          ],
+          "admit": false,
+          "reason": "Le rappel des coordonnées et du classement dilue le but du premier déplacement commun.",
+          "reservation": "",
+          "field": "Why",
+          "family": "deux_pièces"
+        },
+        {
+          "actions": [
+            88,
+            93,
+            97,
+            228,
+            279,
+            340,
+            412,
+            424
+          ],
+          "admit": false,
+          "reason": "Le candidat explique la libération d’une case mais omet la position de contact annoncée dans l’hérité. La formulation reste à préciser.",
+          "reservation": "",
+          "field": "Why",
+          "family": "poussée"
+        },
+        {
+          "actions": [
+            143,
+            341
+          ],
+          "admit": false,
+          "reason": "Le candidat de série 20 perd la relation au bord et le test ultérieur de la surface que décrit l’hérité.",
+          "reservation": "",
+          "field": "Why",
+          "family": "bord"
+        },
+        {
+          "actions": [
+            183,
+            184,
+            185,
+            186,
+            352,
+            353,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            397
+          ],
+          "admit": false,
+          "reason": "La position de départ du transfert explique le détour, mais l’hérité est seul à situer la marque finale sur ces gestes. Il manque le lien entre l’arrivée projetée et cette marque. Même réserve à A358–360 malgré les preuves retrouvées.",
+          "reservation": "",
+          "field": "Why",
+          "family": "détour"
+        },
+        {
+          "actions": [
+            198
+          ],
+          "admit": false,
+          "reason": "L’hérité dit que cette direction reste inexplorée à cette case. Le candidat se limite à dénombrer les directions mesurées.",
+          "reservation": "",
+          "field": "Why",
+          "family": "direction_inconnue"
+        },
+        {
+          "actions": [
+            199,
+            200,
+            202,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            211,
+            212
+          ],
+          "admit": false,
+          "reason": "Les points du candidat de série 20 ne sont pas expliqués. L’hérité décompose le coût, la distance à la marque et la bonification éventuelle.",
+          "reservation": "",
+          "field": "Why",
+          "family": "classement"
+        },
+        {
+          "actions": [
+            229,
+            238,
+            317,
+            339
+          ],
+          "admit": false,
+          "reason": "Le candidat distingue deux mouvements possibles mais perd le point de départ de la pièce contrôlée, nécessaire pour reproduire l’essai.",
+          "reservation": "",
+          "field": "Why",
+          "family": "objet_transféré"
+        },
+        {
+          "actions": [
+            237,
+            398
+          ],
+          "admit": false,
+          "reason": "Le candidat ne situe pas ensemble les deux éléments qui permettent la prédiction. À A237, les termes « actor », « reference » et « launch » restent opaques.",
+          "reservation": "",
+          "field": "Why",
+          "family": "alignement"
+        },
+        {
+          "actions": [
+            109,
+            400,
+            401
+          ],
+          "admit": true,
+          "reason": "La case suivante et la marque sont séparées. A400 rattache le choix à une réussite antérieure. A109 et A401 s’appuient sur le retour qui autorise la poursuite et nomment la direction, absente de l’hérité.",
+          "reservation": "Texte inchangé, admissible seulement après restauration de l’image.",
+          "field": "Why",
+          "family": "marque"
+        },
+        {
+          "actions": [
+            112,
+            116,
+            145,
+            146,
+            147,
+            148,
+            163,
+            167,
+            253,
+            254,
+            282,
+            283,
+            314,
+            370,
+            371,
+            416,
+            417,
+            421
+          ],
+          "admit": true,
+          "reason": "Le candidat de série 20 nomme le geste de préparation et distingue la position à atteindre du trajet ultérieur de l’objet. L’hérité ne donne pas les deux extrémités de cette poussée. Les prémisses du premier contact confirment cette relation.",
+          "reservation": "Rester attentif aux longues suites de coordonnées. Il s’agit toujours d’une préparation.",
+          "field": "Why",
+          "family": "position_poussée"
+        },
+        {
+          "actions": [
+            324
+          ],
+          "admit": true,
+          "reason": "Le prochain contact est un transfert. La poussée mentionnée dans l’hérité est plus lointaine. Le candidat situe le pas courant, le départ du transfert et son arrivée projetée.",
+          "reservation": "",
+          "field": "Why",
+          "family": "transfert_avant_poussée"
+        },
+        {
+          "actions": [
+            443
+          ],
+          "admit": true,
+          "reason": "L’hérité confond la marque distante déjà occupée avec celle qui reste à atteindre. Le candidat sépare la pièce à maintenir, la case intermédiaire et la seconde marque.",
+          "reservation": "",
+          "field": "Why",
+          "family": "relais"
+        },
+        {
+          "actions": [
+            191,
+            269,
+            298
+          ],
+          "admit": false,
+          "reason": "Aucune image de retour exploitable dans le résumé. Les cadres natifs avant et après sont identiques. Ces trois gestes ne sont pas des translations à recadrer.",
+          "reservation": "Les neuf champs restent hors admission.",
+          "field": "Check",
+          "family": "preuve_absente"
+        },
+        {
+          "actions": [
+            3,
+            4,
+            5,
+            6,
+            193,
+            194,
+            195,
+            196
+          ],
+          "admit": false,
+          "reason": "L’hérité demande de comparer les positions et l’apparence des formes. Le candidat de série 20 demande un changement indéterminé du plateau.",
+          "reservation": "",
+          "field": "Check",
+          "family": "premiers_essais"
+        },
+        {
+          "actions": [
+            7,
+            197
+          ],
+          "admit": false,
+          "reason": "L’hérité explicite la réponse brève qui peut disparaître. Le candidat reste plus général.",
+          "reservation": "",
+          "field": "Check",
+          "family": "essai_space"
+        },
+        {
+          "actions": [
+            13,
+            15,
+            26,
+            28
+          ],
+          "admit": false,
+          "reason": "La prise de distance et l’accès distant sont réunis sans dire ce qui doit être visible pour conclure à un changement d’accès.",
+          "reservation": "",
+          "field": "Check",
+          "family": "accès"
+        },
+        {
+          "actions": [
+            69
+          ],
+          "admit": false,
+          "reason": "La répétition des deux coordonnées allonge sans nécessité le test simultané, plus lisible dans l’hérité.",
+          "reservation": "",
+          "field": "Check",
+          "family": "deux_pièces"
+        },
+        {
+          "actions": [
+            404,
+            405,
+            406,
+            413,
+            414,
+            415,
+            416,
+            417,
+            418,
+            419,
+            420,
+            421,
+            422,
+            426,
+            427,
+            428,
+            429,
+            430,
+            431,
+            432,
+            435,
+            436,
+            437
+          ],
+          "admit": false,
+          "reason": "« No other piece moves » n’identifie ni le partenaire ni l’objet à conserver alors que plusieurs rôles coexistent. Même réserve pour les trois preuves restaurées.",
+          "reservation": "",
+          "field": "Check",
+          "family": "relais"
+        },
+        {
+          "actions": [
+            40
+          ],
+          "admit": true,
+          "reason": "Le centre de la case à rejoindre et le centre de la pièce à garder immobile sont donnés. L’hérité situe seulement le premier.",
+          "reservation": "",
+          "field": "Check",
+          "family": "appui"
+        },
+        {
+          "actions": [
+            112,
+            116,
+            145,
+            146,
+            147,
+            148,
+            163,
+            167,
+            314,
+            370,
+            371
+          ],
+          "admit": true,
+          "reason": "Le candidat indique le geste, le départ et l’arrivée de la pièce contrôlée ainsi que la position de l’objet dont la stabilité prépare la poussée. L’hérité ne situe pas cet objet.",
+          "reservation": "",
+          "field": "Check",
+          "family": "objet_fixe"
+        },
+        {
+          "actions": [
+            109,
+            253,
+            254,
+            282,
+            283,
+            324,
+            358,
+            359,
+            360,
+            400,
+            401
+          ],
+          "admit": true,
+          "reason": "Dans une préparation sans partenaire à distinguer, le candidat indique le trajet précis de la pièce contrôlée. Un autre déplacement conduirait à réexaminer cette préparation. L’hérité localise uniquement l’arrivée.",
+          "reservation": "",
+          "field": "Check",
+          "family": "pas_isolé"
+        },
+        {
+          "actions": [
+            443
+          ],
+          "admit": true,
+          "reason": "Le contrôle conserve explicitement la pièce déjà en place à son emplacement et vérifie simultanément la nouvelle case, là où l’hérité vérifie une seule pièce.",
+          "reservation": "",
+          "field": "Check",
+          "family": "deux_marques"
+        },
+        {
+          "actions": [
+            191,
+            269,
+            298
+          ],
+          "admit": false,
+          "reason": "Aucune image de retour exploitable dans le résumé. Les cadres natifs avant et après sont identiques. Ces trois gestes ne sont pas des translations à recadrer.",
+          "reservation": "Les neuf champs restent hors admission.",
+          "field": "Observed",
+          "family": "preuve_absente"
+        },
+        {
+          "actions": [
+            4,
+            5,
+            6,
+            193,
+            194,
+            196
+          ],
+          "admit": true,
+          "reason": "Les deux poses colorées concordent à rotation près. Le centre, la direction, la distance et la stabilité de la liste de commandes remplacent le total brut de série 20 et l’enveloppe du changement dans l’hérité.",
+          "reservation": "Le motif est reconnaissable. Le contrôle direct de la pièce n’est pas encore démontré.",
+          "field": "Observed",
+          "family": "mouvement_motif"
+        },
+        {
+          "actions": [
+            7,
+            197
+          ],
+          "admit": true,
+          "reason": "Les deux segments sont décrits par leur orientation, leurs extrémités et leur changement de couleur. L’hérité ne situait qu’une région et le candidat de série 20 comptait les pixels.",
+          "reservation": "Le déplacement ou un transfert ne peuvent se déduire de ce changement seul.",
+          "field": "Observed",
+          "family": "lignes"
+        },
+        {
+          "actions": [
+            13
+          ],
+          "admit": true,
+          "reason": "Le contrôle de la cellule de départ montre que la pièce y reste, que deux pixels échangent leurs couleurs et que la marque distante reste inchangée. L’hérité ne localise qu’un des deux pixels et le candidat précédent ne donne que leur nombre.",
+          "reservation": "La vignette de la marque est inchangée. Les deux différences apparaissent dans les planches de décision A13 et A14 qui encadrent ce geste. Ne conclure ni à une sélection ni à une impossibilité définitive.",
+          "field": "Observed",
+          "family": "rotation_locale"
+        },
+        {
+          "actions": [
+            195
+          ],
+          "admit": true,
+          "reason": "L’échange est localisé aux deux extrémités, avec stabilité du reste du plateau et des commandes. La version héritée ne donnait qu’un pixel et la série 20 un total.",
+          "reservation": "La répétition de « stayed unchanged » pourrait être allégée.",
+          "field": "Observed",
+          "family": "échange_local"
+        },
+        {
+          "actions": [
+            192
+          ],
+          "admit": true,
+          "reason": "L’échange local répond au retour. La case prévue reste intacte et le niveau n’avance pas. L’hérité et la série 20 perdaient cette décision.",
+          "reservation": "Aucun contact confirmé.",
+          "field": "Observed",
+          "family": "contact_non_confirmé"
+        },
+        {
+          "actions": [
+            42,
+            43,
+            57,
+            58,
+            59
+          ],
+          "admit": true,
+          "reason": "Le mouvement de chaque pièce est mesuré séparément. Le centre de la pièce contrôlée est distingué du centre théorique de la case. La position encore requise pour l’essai de Space est donnée, absente de l’hérité. Le précédent candidat se limitait à un total.",
+          "reservation": "Quatre coordonnées ou davantage, lecture encore dense. Le transfert reste à tester.",
+          "field": "Observed",
+          "family": "poussée_en_cours"
+        },
+        {
+          "actions": [
+            44,
+            60
+          ],
+          "admit": true,
+          "reason": "Les deux mouvements sont situés et le dernier déplacement prépare le test annoncé. La mesure différencie le centre réel de la cellule visée. L’hérité s’arrêtait au déplacement et la série 20 au nombre de pixels.",
+          "reservation": "L’essai lui-même n’est pas encore exécuté.",
+          "field": "Observed",
+          "family": "placement_atteint"
+        },
+        {
+          "actions": [
+            49,
+            66,
+            215,
+            270,
+            299
+          ],
+          "admit": true,
+          "reason": "La pièce contrôlée arrive dans la cellule annoncée et la pièce mobile conserve sa position au retour. Le candidat sépare la mesure de la prédiction à A66. L’hérité ne disait rien du maintien et le candidat de série 20 ne donnait qu’un total.",
+          "reservation": "Les vignettes A270 et A299 sous-échantillonnées sont identiques. Les recadrages de décision A271 et A300 montrent les trois centres pertinents, avec 16 des 58 pixels changés. Vérifier l’image native et sa référence lors du rejeu.",
+          "field": "Observed",
+          "family": "transfert"
+        },
+        {
+          "actions": [
+            50,
+            67
+          ],
+          "admit": true,
+          "reason": "Les deux rôles sont suivis et le changement de position est borné par ses deux centres. L’hérité ne montrait que la pièce contrôlée. La série 20 parlait d’un motif à A50 et d’un nombre de pixels à A67.",
+          "reservation": "Le pas qui suit le transfert est distinct du transfert lui-même.",
+          "field": "Observed",
+          "family": "après_transfert"
+        },
+        {
+          "actions": [
+            8,
+            12,
+            25,
+            188,
+            364,
+            399
+          ],
+          "admit": true,
+          "reason": "Le geste atteint sa case mais la marche s’interrompt. Le nouveau texte garde la raison de l’hérité, situe le changement extérieur, indique le réexamen du trajet et écarte les doublons. Le candidat de série 20 perdait l’arrêt ou ne donnait qu’un total.",
+          "reservation": "Un changement extérieur ne prouve pas le déplacement d’un autre acteur.",
+          "field": "Observed",
+          "family": "arrêt_route"
+        },
+        {
+          "actions": [
+            91,
+            222,
+            272,
+            301
+          ],
+          "admit": true,
+          "reason": "La pièce arrive à la case prévue. Les différences hors départ et arrivée expliquent maintenant la vérification avant la poussée. Le candidat précédent demandait de vérifier sans motif et l’hérité ne liait pas le constat à la prochaine poussée.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "arrêt_poussée"
+        },
+        {
+          "actions": [
+            217,
+            218,
+            219
+          ],
+          "admit": true,
+          "reason": "Le candidat relie l’arrêt motivé de l’hérité au transfert encore à vérifier, rappelé en série 20. Les coordonnées distinguent le mouvement des changements extérieurs.",
+          "reservation": "La pièce déplacée n’est pas encore transférée.",
+          "field": "Observed",
+          "family": "arrêt_transfert"
+        },
+        {
+          "actions": [
+            108,
+            248
+          ],
+          "admit": true,
+          "reason": "Le nouveau texte sépare les deux cases du geste, la stabilité hors de ces cases et la marque restant à atteindre. Le candidat précédent comptait les pixels et l’hérité répétait l’arrivée.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "prochaine_marque"
+        },
+        {
+          "actions": [
+            3
+          ],
+          "admit": false,
+          "reason": "Le candidat inchangé de série 20 décrit un motif en pixels. L’hérité donnait déjà les deux positions. La restauration de preuve ne suffit pas à produire un avantage de compréhension.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "motif_seul"
+        },
+        {
+          "actions": [
+            40
+          ],
+          "admit": true,
+          "reason": "La direction et la distance de l’hérité sont conservées. Le candidat confirme aussi le départ et la stabilité de la pièce mobile, nécessaires avant la poussée.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "appui"
+        },
+        {
+          "actions": [
+            109,
+            249,
+            365,
+            400,
+            401,
+            402
+          ],
+          "admit": false,
+          "reason": "L’hérité répète la confirmation de l’arrivée mais situe la marque encore à atteindre. Le candidat de série 20 n’indique que le trajet. Même une image restaurée ne répare pas cette perte.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "marque_omise"
+        },
+        {
+          "actions": [
+            112,
+            116,
+            145,
+            146,
+            147,
+            148,
+            163,
+            167,
+            314,
+            370,
+            371
+          ],
+          "admit": true,
+          "reason": "Le déplacement et l’objet immobile sont confirmés à leurs coordonnées. L’hérité n’attestait que l’arrivée. La nouvelle preuve permet de vérifier le même texte qu’en série 20.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "objet_fixe"
+        },
+        {
+          "actions": [
+            253,
+            254,
+            282,
+            283
+          ],
+          "admit": true,
+          "reason": "L’hérité confirme l’arrivée. Le candidat indique aussi la position de départ encore requise par la prochaine poussée.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "avant_poussée"
+        },
+        {
+          "actions": [
+            324,
+            358,
+            359,
+            360
+          ],
+          "admit": true,
+          "reason": "Le candidat précise la position qu’il reste à atteindre avant le transfert. L’hérité s’arrête au succès du pas en cours.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "avant_transfert"
+        },
+        {
+          "actions": [
+            416,
+            417,
+            421
+          ],
+          "admit": true,
+          "reason": "Le candidat confirme simultanément l’arrivée et la stabilité du partenaire, puis donne la position exigée pour la future poussée. L’hérité situait une seule pièce.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "partenaire"
+        },
+        {
+          "actions": [
+            443
+          ],
+          "admit": true,
+          "reason": "La pièce en mouvement et la pièce déjà placée sont clairement distinguées. L’hérité présentait la marque occupée comme restant à rejoindre.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "relais"
+        },
+        {
+          "actions": [
+            2,
+            69,
+            237
+          ],
+          "admit": false,
+          "reason": "Le mouvement d’un motif seul n’établit pas le rôle des pièces concernées. Le candidat reste inchangé. Comparer les positions des participants séparément.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "sélection"
+        },
+        {
+          "actions": [
+            9,
+            10,
+            11,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            26,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "admit": false,
+          "reason": "La formule du candidat indique une direction vers la marque ou un test d’accès, mais ne rend pas toujours compte du second changement, de l’incertitude sur le contrôle ou du critère de poursuite. Sans nouvelle lecture de ces retours, maintien du verdict antérieur.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "route"
+        },
+        {
+          "actions": [
+            14,
+            27,
+            201,
+            203,
+            210
+          ],
+          "admit": false,
+          "reason": "L’accès est toujours incertain. La différence entre la case prévue, la surface modifiée et la position observée reste insuffisamment expliquée.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "accès"
+        },
+        {
+          "actions": [
+            36,
+            68,
+            110,
+            189,
+            250,
+            366,
+            403
+          ],
+          "admit": false,
+          "reason": "Le passage de niveau est officiel mais le contact final n’est pas visible dans l’image suivante. La phrase de victoire seule perd cette limite de l’hérité.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "fin"
+        },
+        {
+          "actions": [
+            38,
+            51,
+            52,
+            53,
+            54,
+            55
+          ],
+          "admit": false,
+          "reason": "Le candidat situe les deux pièces, mais l’explication du décalage et de son effet sur la suite reste dense. Le retour n’a pas changé en série 21.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "approche"
+        },
+        {
+          "actions": [
+            89,
+            95,
+            98,
+            118,
+            160
+          ],
+          "admit": false,
+          "reason": "L’appel à une nouvelle vérification n’identifie pas exactement la pose contradictoire. Les actions de marche interrompues par un changement extérieur ont été traitées séparément.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "contradiction"
+        },
+        {
+          "actions": [
+            143,
+            341,
+            425
+          ],
+          "admit": false,
+          "reason": "Le candidat indique un changement de motif et un appui non confirmé, mais perd la distinction entre disparition de la forme suivie et absence de preuve du support.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "bord"
+        },
+        {
+          "actions": [
+            202,
+            204,
+            206,
+            207,
+            208,
+            209
+          ],
+          "admit": false,
+          "reason": "L’appel à tester l’accès depuis la case atteinte ne dit pas comment. L’hérité situe le résultat vis-à-vis du test prévu.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "case_essai"
+        },
+        {
+          "actions": [
+            213,
+            319
+          ],
+          "admit": false,
+          "reason": "L’hérité garde la trace du repère ou du mouvement absent. La version inchangée ne fournit pas d’avantage éditorial net.",
+          "reservation": "",
+          "field": "Observed",
+          "family": "indicateur"
+        }
+      ]
+    },
+    "SS05": {
+      "fields": {
+        "Why": {
+          "before": 229,
+          "changed": 208,
+          "sameAsLegacy": 0,
+          "sameAs20": 185,
+          "over45Before": 104,
+          "over45After": 9,
+          "inheritedTextChanged": 0,
+          "revalidatedText": 127,
+          "revalidatedSignature": 135,
+          "noSignature": 0,
+          "wordsBefore": 14753,
+          "wordsAfter": 14111,
+          "white": 254,
+          "orange": 139
+        },
+        "Check": {
+          "before": 388,
+          "changed": 64,
+          "sameAsLegacy": 0,
+          "sameAs20": 329,
+          "over45Before": 17,
+          "over45After": 15,
+          "inheritedTextChanged": 0,
+          "revalidatedText": 60,
+          "revalidatedSignature": 213,
+          "noSignature": 0,
+          "wordsBefore": 12736,
+          "wordsAfter": 12487,
+          "white": 392,
+          "orange": 1
+        },
+        "Observed": {
+          "before": 228,
+          "changed": 179,
+          "sameAsLegacy": 0,
+          "sameAs20": 214,
+          "over45Before": 30,
+          "over45After": 30,
+          "inheritedTextChanged": 0,
+          "revalidatedText": 65,
+          "revalidatedSignature": 161,
+          "noSignature": 0,
+          "wordsBefore": 10262,
+          "wordsAfter": 11544,
+          "white": 342,
+          "orange": 51
+        }
+      },
+      "levels": {
+        "1": {
+          "Why": 26,
+          "Check": 36,
+          "Observed": 34,
+          "actions": 36
+        },
+        "2": {
+          "Why": 64,
+          "Check": 65,
+          "Observed": 64,
+          "actions": 65
+        },
+        "3": {
+          "Why": 35,
+          "Check": 51,
+          "Observed": 50,
+          "actions": 51
+        },
+        "4": {
+          "Why": 87,
+          "Check": 87,
+          "Observed": 85,
+          "actions": 87
+        },
+        "5": {
+          "Why": 2,
+          "Check": 31,
+          "Observed": 29,
+          "actions": 31
+        },
+        "6": {
+          "Why": 6,
+          "Check": 26,
+          "Observed": 23,
+          "actions": 26
+        },
+        "7": {
+          "Why": 15,
+          "Check": 59,
+          "Observed": 31,
+          "actions": 59
+        },
+        "8": {
+          "Why": 19,
+          "Check": 37,
+          "Observed": 26,
+          "actions": 38
+        }
+      },
+      "comparisons": [
+        {
+          "family": "paired-landing-holder",
+          "field": "Check",
+          "admit": true,
+          "actions": [
+            261,
+            286,
+            288,
+            294
+          ],
+          "reason": "La case d’arrivée et la marque à garder sont localisées. La pièce mobile unique doit rester sur la marque. L’hérité demandait une comparaison indéterminée, la série 20 comptait deux fois la même condition.",
+          "reserve": "Une marque encore occupée ne garantit pas à elle seule le maintien du titulaire. Les quatre projections conservent la même pièce et sa case. A294 ne permet pas de prédire que tous les passages resteront ouverts."
+        },
+        {
+          "family": "completion-tie",
+          "field": "Check",
+          "admit": false,
+          "actions": [
+            393
+          ],
+          "reason": "L’hérité et les deux candidats vérifient déjà la sortie et la fin officielle. Le remplacement ne précise aucune condition supplémentaire.",
+          "reserve": "Ne pas admettre par analogie avec le contrôle précis des arrivées appariées."
+        },
+        {
+          "family": "contact-new-prefix",
+          "field": "Why",
+          "admit": true,
+          "actions": [
+            118,
+            134
+          ],
+          "reason": "Le nouveau plan est justifié par l’échec de la recherche de sortie. Le texte situe le geste courant, distingue les deux sites de contact et réserve son effet. L’hérité omet le choix de l’expérience, la série 20 répète le rôle du contour.",
+          "reserve": "Les recherches d’interaction ont trouvé des trajets de 22 puis 6 commandes. La position courante du contour ne prouve aucun contact."
+        },
+        {
+          "family": "contact-walk",
+          "field": "Why",
+          "admit": true,
+          "actions": [
+            103,
+            104,
+            105,
+            106,
+            115,
+            116,
+            117,
+            119,
+            120,
+            121,
+            122,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            135
+          ],
+          "reason": "Le précédent retour autorise la marche. Pendant ces gestes les deux pièces restent en place. Le candidat situe chaque déplacement, justifie l’essai par l’absence de route trouvée vers la sortie et garde l’effet inconnu. Ces deux raisons manquent dans l’hérité.",
+          "reserve": "Les 45 mots restent répétitifs. La reformulation ne suffit que pour ces étapes de déplacement où aucun transport supplémentaire ne demande une justification."
+        },
+        {
+          "family": "contact-with-carry",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            123,
+            124,
+            125,
+            126,
+            136,
+            137,
+            138
+          ],
+          "reason": "La nouvelle phrase situe les deux sites, mais décrit de la même façon une marche et un transport. À ces étapes une pièce change effectivement de position dans le plan.",
+          "reserve": "A126 amène une pièce sur le premier site. A138 prépare le dernier déplacement de la seconde. Le Why doit dire quelle pièce on approche et pourquoi."
+        },
+        {
+          "family": "support-mark-test",
+          "field": "Why",
+          "admit": true,
+          "actions": [
+            314,
+            315,
+            316,
+            317
+          ],
+          "reason": "Le geste et la position du support situent la préparation du test des trois marques. La pièce, les deux pièces ou le support seul sont distingués selon la translation. L’hérité supposait une future case utilisable sans usage établi dans le préfixe. La série 20 répétait toutes les étapes du déplacement.",
+          "reserve": "Le déplacement du support ne prouve aucune ouverture. A316 et A317 résument les corps mobiles par leur nombre et gardent séparément leurs paires de coordonnées dans Check."
+        },
+        {
+          "family": "approach-no-bind",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            297,
+            298
+          ],
+          "reason": "Le raccourcissement ne rattache pas clairement la traversée hypothétique à l’occupation future de la marque. L’hérité le faisait.",
+          "reserve": "La marque ne sera effectivement testée qu’à A299."
+        },
+        {
+          "family": "test-without-purpose",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            318,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325
+          ],
+          "reason": "Le mouvement groupé est plus clair que dans la série 20, mais tester trois marques ne dit pas au débutant que le but est de faire apparaître une traversée. Ce but était explicite dans l’hérité.",
+          "reserve": "Une liste complète de coordonnées ne compense pas cette perte."
+        },
+        {
+          "family": "unexplained-placement",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            319,
+            326,
+            327,
+            384
+          ],
+          "reason": "La nouvelle formulation ne distingue pas l’arrivée sur une marque intermédiaire de la simple translation des pièces et ne dit pas quelle occupation conserver.",
+          "reserve": "A384 cible la marque de ligne 19, colonne 15, mais omet l’occupation intermédiaire de ligne 12, colonne 15 indiquée par l’hérité."
+        },
+        {
+          "family": "support-held-mark",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            328,
+            329
+          ],
+          "reason": "Le mouvement simultané devient lisible et les trois marques sont localisées. Le candidat les présente encore comme une liste uniforme alors que l’une doit déjà rester occupée.",
+          "reserve": "La marque en ligne 4, colonne 11 doit être préservée. Le Check le dit, le Why ne la distingue pas des deux objectifs encore en préparation. Réserve liée au sens et indépendante des 48 mots."
+        },
+        {
+          "family": "support-countdown",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            331,
+            332,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346,
+            352,
+            353
+          ],
+          "reason": "Les deux positions du support sont précises, mais le décompte vers une autre case n’explique pas la fonction de ce déplacement dans la traversée.",
+          "reserve": "Exiger un lien documenté entre le support et son usage avant de l’annoncer."
+        },
+        {
+          "family": "hold-without-holder",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            360,
+            361,
+            362,
+            363,
+            364,
+            365,
+            366,
+            367,
+            369,
+            370,
+            377,
+            378,
+            379,
+            380
+          ],
+          "reason": "La formulation courte donne le nombre de commandes et la marque. L’hérité expliquait en plus qu’une pièce doit venir la tenir.",
+          "reserve": "A360 est un déplacement préparatoire, sans occupation nouvelle."
+        },
+        {
+          "family": "unchanged-initial-setup",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            2,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "reason": "Le candidat reste identique à la série 20. La raison de tester le contrôle et les effets précis à départager de l’hérité ne sont pas mieux exprimés.",
+          "reserve": "A2 rattache bien la pièce à la commande antérieure mais laisse l’obligation du passage sans preuve explicitée. A18 ne distingue pas support et accès dans le Why."
+        },
+        {
+          "family": "unchanged-exits",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            36,
+            101,
+            152,
+            270,
+            296,
+            354,
+            355
+          ],
+          "reason": "Le texte inchangé donne un mouvement ou une destination, sans mieux expliquer la condition rendant la sortie accessible.",
+          "reserve": "A270 et A296 situent une arrivée sans expliciter le rôle de cette case."
+        },
+        {
+          "family": "unchanged-reflection-route",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            278,
+            279,
+            280,
+            281,
+            283,
+            285,
+            287,
+            289,
+            290,
+            291,
+            292,
+            293,
+            295,
+            376
+          ],
+          "reason": "La projection est inchangée. Le mouvement ou le maintien d’une pièce est souvent localisé sans expliquer son utilité dans le trajet de réflexion ni la contrainte à préserver.",
+          "reserve": "A244 décrit le déplacement possible de la pièce sans préciser pourquoi le contour devrait rester immobile. A376 localise l’arrivée mais perd la référence visible de l’hérité."
+        },
+        {
+          "family": "unchanged-crossing",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            299,
+            300,
+            301,
+            302,
+            303,
+            304,
+            311,
+            313,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            349,
+            351
+          ],
+          "reason": "Les candidats inchangés perdent les alternatives physiques ou le rôle de la traversée au profit d’une destination et d’un décompte.",
+          "reserve": "A299 doit laisser ouverts le changement d’une barrière et l’apparition d’un support."
+        },
+        {
+          "family": "unchanged-passage",
+          "field": "Why",
+          "admit": false,
+          "actions": [
+            356,
+            357,
+            358
+          ],
+          "reason": "La projection reste identique à la série 20. Elle situe le porteur et la marque mais perd le trajet et l’horizon de placement de l’hérité.",
+          "reserve": "Ne pas transformer une position dans le contour en preuve de transport achevé."
+        },
+        {
+          "family": "holder",
+          "field": "Observed",
+          "admit": true,
+          "actions": [
+            4,
+            5,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            25,
+            26,
+            27,
+            35,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            295,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            349,
+            389,
+            392
+          ],
+          "reason": "Le maintien est attribué à la pièce restée sur la marque. Les autres pièces immobiles restent distinctes. La série 20 donnait seulement l’occupation du repère."
+        },
+        {
+          "family": "pair",
+          "field": "Observed",
+          "admit": true,
+          "actions": [
+            102,
+            103,
+            104,
+            105,
+            106,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135
+          ],
+          "reason": "L’hérité et la série 20 résumaient l’immobilité. Les deux positions précises permettent de voir ce qui sépare encore les pièces à rapprocher."
+        },
+        {
+          "family": "empty",
+          "field": "Observed",
+          "admit": true,
+          "actions": [
+            169,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180,
+            204,
+            205,
+            206,
+            207,
+            228,
+            229,
+            241,
+            242,
+            243,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            254,
+            255,
+            256,
+            257,
+            259
+          ],
+          "reason": "Le lieu du déplacement ou de l’attente est nommé et la marque libre est localisée. La comparaison porte sur le motif complet du repère, sans inférer une ouverture."
+        },
+        {
+          "family": "empty-group",
+          "field": "Observed",
+          "admit": true,
+          "actions": [
+            2,
+            271,
+            272,
+            273,
+            274,
+            276,
+            280,
+            281,
+            283,
+            356,
+            357,
+            358
+          ],
+          "reason": "Le mouvement ou l’immobilité est localisé. Le nombre de marques libres précise la portée de la vérification collective. Les tuiles sont toutes relues."
+        },
+        {
+          "family": "completion",
+          "field": "Observed",
+          "admit": false,
+          "actions": [
+            36,
+            101,
+            152,
+            239,
+            270,
+            296,
+            355,
+            393
+          ],
+          "reason": "La fin de niveau seule perd le mouvement vers la sortie dans l’animation."
+        },
+        {
+          "family": "missing-mark",
+          "field": "Observed",
+          "admit": false,
+          "actions": [
+            170,
+            258,
+            278,
+            301,
+            302,
+            303,
+            304,
+            305,
+            306,
+            307,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313,
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            384
+          ],
+          "reason": "La restitution partielle du mouvement ne conserve pas toute l’information sur les marques. Un motif incomplet ne permet pas de les déclarer libres."
+        },
+        {
+          "family": "paraphrase",
+          "field": "Observed",
+          "admit": false,
+          "actions": [
+            360,
+            361,
+            362,
+            363,
+            364,
+            365,
+            366,
+            367,
+            369,
+            370
+          ],
+          "reason": "Le maintien est constaté sans préciser quelle pièce tient la marque. L’hérité suffit."
+        },
+        {
+          "family": "partial",
+          "field": "Observed",
+          "admit": false,
+          "actions": [
+            1,
+            285
+          ],
+          "reason": "Le nouveau texte ne conserve pas toute la distinction entre la pièce, l’arrivée et les autres marques."
+        }
+      ]
+    }
+  }
+}

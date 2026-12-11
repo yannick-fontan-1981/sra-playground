@@ -1,8 +1,8 @@
 # Reprise — SIC explicabilité, lot 3
 
-## Série 21 · En cours · SS01 et SS05
+## Série 21 · Validation stricte en cours · SS01 et SS05
 
-Départ `37ce2552`. Main vérifié à `1e48ce6c`. Le ZIP 16479487415 du run 48693735847 a l’empreinte attendue. Les [lectures chronologiques](series-20-readings.json.gz) de `215cb2d2` fixent les deux parcours avant modification. Le contrôleur compare les candidats au registre de série 20 et vérifie les 1 873 admissions antérieures. À examiner séparément, le reset de séquence 279 et les 31 décisions sans vignette dans SS01. Aucun changement de couleur à ce stade.
+Départ `37ce2552`. Référence figée `e68f8583`, producteurs `a982f8ee` et `fb03190c`. [Rejeu](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48699799648) depuis L1, artefact 16479744937, SHA-256 `e23694df0a6b7f009f08d8295021f376dded62e0d53ff9287beab4cc6f64a22c`. Les deux exécutions locale et distante donnent les mêmes textes, observations et signatures aux 837 gestes. Synchronisation après campagne, main `1e48ce6c` déjà intégré. Le contrôle des récupérations a imposé de conserver exactement le motif de reset déjà approuvé, rétabli dans `5d7912f4`. Les [décisions](series-21-review.json) et les [motifs](series-21-fields.json) gardent les 1 873 admissions et en ajoutent 254. Vérifier le second rejeu strict, les signatures, le rendu et la continuité avant de clore.
 
 ## Série 20 · Terminée · SS01 et SS05
 
