@@ -35,7 +35,24 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
     clauses.push(action('remain', { subject: noun('change', { modifier: 'earlier', of: noun('request',
       { location: px([box[0], box[1]]) }) }), state: 'visible', tense: 'past', negative: true }));
   }
-  if (f.stage !== 'hold' && f.timing?.excluded.length) clauses.push(action('avoid', { subject: noun('route', { modifier: 'selected' }),
+  // A route can reuse the same square at another time. Keep each
+  // excluded turn with its own site and receipt, without predicting success.
+  const timing = f.timing, next = f.to;
+  const retry = f.kind === 'activation' && f.stage === 'route' && next && timing
+    && Number.isSafeInteger(timing.tick) && timing.tick >= 0 && timing.excluded.length === 2
+    && timing.excluded.every(x => x.evidence && evidence.includes(x.evidence)
+      && Number.isSafeInteger(x.tick) && x.tick > 0 && x.site.length === 2 && x.site.every(Number.isSafeInteger))
+    && timing.excluded[0]!.evidence !== timing.excluded[1]!.evidence
+    && timing.excluded.some(x => x.tick !== timing.tick + 1 && x.site[0] === next[0] && x.site[1] === next[1])
+    && timing.excluded.some(x => x.tick === timing.tick + 1 && (x.site[0] !== next[0] || x.site[1] !== next[1]))
+    && !timing.excluded.some(x => x.tick === timing.tick + 1 && x.site[0] === next[0] && x.site[1] === next[1]);
+  if (retry) {
+    const turn = (tick: number) => noun('turn', { numberLabel: tick });
+    clauses.push(action('avoid', { subject: noun('route', { modifier: 'selected' }),
+      object: termList(...timing.excluded.map(x => noun('turn', { numberLabel: x.tick, location: px(x.site) }))) }),
+      action('test', { subject: command(f.command), object: noun('crossing', { location: px(next) }),
+        destination: { preposition: 'on', term: turn(timing.tick + 1) } }));
+  } else if (f.stage !== 'hold' && f.timing?.excluded.length) clauses.push(action('avoid', { subject: noun('route', { modifier: 'selected' }),
     object: noun('timing', { of: noun('crossing', { modifier: 'earlier', plural: f.timing.excluded.length > 1 ? true : undefined,
       location: termList(...f.timing.excluded.map(failure => px(failure.site))) }) }) }));
   if(f.kind==='sequence'){

@@ -21,3 +21,7 @@ Après 677b027cfbdada17a30fb0370fcfe11d0762d9b6, SS02 rappelle deux observations
 ## Série 4 · correspondances
 
 Après fec79a41667328cb5a17dff1067e8e645c730cc2, AS66 sépare les pistes continues et le saut du bord. A126 distingue la pièce fixe en (47,39) et les images 8 et 9 de (39,47) à (39,11) avant l’arrêt en (39,15). A127 ne confirme pas le passage. 29 tests réussis. Sur GARE A51, le premier contrôle élargi a révélé que la formulation courte omettait l’identité fonctionnelle de la charge. Le Check la rétablit et 12 tests passent. PIPE compare le premier désaccord au suivant, six tests ciblés réussis. Deux fichiers de tests hors sélection attendent encore l’ancienne énumération des ouvertures, y compris sur la tête de départ. Vérifier les tours de FOGW et les quarts de tour de LS19, puis geler.
+
+## Série 5 · temps et rotation
+
+Après 3e49eb1e5b18acce51d7c46af811861f67c63a86, sur LS19, 26 Why raccourcis et neuf retours contrôlés sur les 81 pixels. Les deux stations de A189 restent prévues dans 15 et 22 commandes. Sur FOGW, tester le retour en (47,35) au tour 6 se distingue des exclusions (47,35) au tour 5 et (43,35) au tour 6. Les 489 tests ciblés passent localement. L’exécution simultanée du typage et des tests a épuisé la mémoire locale. Prochain contrôle sur une source commune avec les 143 plafonds originaux, les dix groupes, 620 décisions ciblées et la continuité.

@@ -26,6 +26,7 @@ function projectedStop(part: Clause): Stop | undefined {
 }
 
 export function refillForecast(clauses: readonly Clause[], render: (term: Term) => string) {
+  const moves = (count: number) => render({ kind: 'count', head: 'move', count });
   const stops: Stop[] = [];
   for (let i = clauses.length - 1; i >= 0; i--) {
     const stop = projectedStop(clauses[i]!);
@@ -34,12 +35,17 @@ export function refillForecast(clauses: readonly Clause[], render: (term: Term) 
     if (following && (stop.delay >= following.delay || stop.after !== following.after)) return;
     stops.push(stop);
   }
-  // Leave a pair of stops explicit. A third forecast with a repeated
-  // rise starts obscuring the immediate contact and the full route.
+  // A witnessed turn already needs its own explanation. Keep each
+  // increase next to its location and count both delays from here.
+  if (stops.length === 2 && clauses.some(c => c.kind === 'action' && c.verb === 'rotate'
+    && c.tense === 'past' && !c.negative && (c.manner === 'clockwise' || c.manner === 'counterclockwise'))) {
+    const items = stops.reverse().map(s => 'from ' + s.before + ' to ' + moves(s.after)
+      + ' at ' + render(s.at) + ' in ' + moves(s.delay));
+    return { length: 2, text: 'Refills should raise the reserve ' + items.join(' and ') };
+  }
   if (stops.length < 3) return;
   const starts = new Set(stops.map(s => s.before));
   if (starts.size === stops.length) return;
-  const moves = (count: number) => render({ kind: 'count', head: 'move', count });
   const shared = starts.size === 1;
   const items = stops.reverse().map(s => (shared ? '' : 'from ' + s.before + ' ') + 'at ' + render(s.at) + ' in ' + moves(s.delay));
   return { length: stops.length, text: 'Refills should raise the reserve '

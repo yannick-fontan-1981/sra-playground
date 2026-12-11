@@ -18,6 +18,7 @@ type Step = {
 type Display = { point: NativePoint; side: number; scale: number };
 type Layout = {
   pitch: number; body?: number[]; actor?: number[]; gauge?: CycleGauge; reserve?: FramedReserve;
+  orientation?: NativePoint;
   display?: Display; symbol?: Display;
 };
 type Model = {
@@ -104,12 +105,17 @@ export function framedStepChoice(f: FramedChoiceFacts) {
     const composite = f.model as CompositeCycleState;
     const wanted = property === 'color' && f.kind === 'cycle' && same(composite.layout?.color, target)
       ? composite.layout?.wanted?.ink : undefined;
-    if (wanted !== undefined && Number.isSafeInteger(wanted) && wanted >= 0)
+    const quarter = purpose === 'rotation' && f.kind === 'cycle' && manner && model.rotationEvidence
+      && !model.carry && same(model.layout?.orientation, target) && !f.rotationContacts;
+    if (quarter) {
+      why.push(action('rotate', { subject: motif, object: noun('turn', { article:'a', modifier:'quarter' }),
+        manner, tense:'past', destination:{ preposition:'on', term:noun('contact',{ article:'a', modifier:'earlier' }) } }));
+    } else if (wanted !== undefined && Number.isSafeInteger(wanted) && wanted >= 0)
       why.push(action('change', { subject: motif, tense: 'must', destination: to({kind:'color', ink:wanted, contrast:true}),
         purpose: action('match', { object: noun('exit') }) }));
     else why.push(action('change', { subject: role, tense: 'must', purpose: action('match', { object: noun('exit') }) }));
     const earlier = noun('contact', { modifier: 'earlier', article: 'a' });
-    if (purpose === 'rotation' && manner) {
+    if (purpose === 'rotation' && manner && !quarter) {
       why.push(action('rotate', { subject: motif, manner, tense: 'past', destination: { preposition: 'on', term: earlier } }));
     } else if ((property === 'shape' || property === 'color') && f.known[property]
       && Object.keys(model.transitions?.[property] ?? {}).length) {
@@ -133,7 +139,8 @@ export function framedStepChoice(f: FramedChoiceFacts) {
       action('align', { subject: count('contact', f.rotationContacts), object: motif, tense: 'would' }),
       action('repeat', { subject: noun('station'), object: noun('turn', { modifier: manner ? 'same' : 'projected' }) })));
     else if (purpose === 'rotation' && manner) why.push(action('repeat', { subject: noun('station'),
-      object: noun('turn', { modifier: 'same' }), tense: 'may', purpose: action('align', { object: motif }) }));
+      object: noun('turn', { modifier: 'same' }), tense: 'may', purpose: action('align', { object: motif,
+        ...(quarter ? { destination:{ preposition:'with' as const, term:noun('exit') } } : {}) }) }));
   } else if (purpose === 'exit') why.push(relate('so', action('match', { subject: motif, object: noun('exit') }),
     action('preserve', { object: such('it'), destination: { preposition: 'during', term: path } })));
   if (purpose === 'recharge' || property || purpose === 'exit') {
@@ -290,9 +297,20 @@ export function framedStepFinding(receipt: DirectionalReturn, choice: CapturedCh
   else if (check.reason === 'fog_rotation_contact_measured' || check.reason === 'rotation_preserved_shape_and_color') {
     // The native fog check compares the actual glyph with the rotated
     // input, including ink. A change of appearance alone has no direction.
-    const delta = check.reason === 'fog_rotation_contact_measured' ? model.carry?.rotation?.delta : undefined;
+    let delta = check.reason === 'fog_rotation_contact_measured' ? model.carry?.rotation?.delta : undefined;
+    const cycleTurn = f.kind === 'cycle' && check.reason === 'rotation_preserved_shape_and_color';
+    if (cycleTurn) {
+      // Compare all display pixels in both directions, independently of
+      // the expected turn. A half-turn symmetry can make both fit.
+      if (!same(layout.orientation, at) || !same(l.target, at)) return;
+      const cw = first.every((p, i) => last[(i % side) * side + side - 1 - Math.floor(i / side)] === p);
+      const ccw = last.every((p, i) => first[(i % side) * side + side - 1 - Math.floor(i / side)] === p);
+      if (!cw && !ccw) return;
+      if (cw !== ccw) delta = cw ? 1 : 3;
+    }
     const manner = delta === 1 ? 'clockwise' : delta === 3 || delta === -1 ? 'counterclockwise' : undefined;
-    findings.push(action('rotate', {subject:motif, manner, tense:'past'}),
+    findings.push(action('rotate', {subject:motif, manner, tense:'past',
+      ...(cycleTurn ? { object:noun('turn',{ article:'a', modifier:'quarter' }) } : {}) }),
       action('stay',{subject:pair(noun('shape'),noun('color')), state:'unchanged',tense:'past'}));
     // Compare the *returned* display with the exit already observed before
     // this input. Neither the predicted contact count nor a change of pixels
