@@ -13,3 +13,7 @@ Le ZIP d’audit C9 a été rapproché de son empreinte. Reconstruction indépen
 ## Série 1 · GORI et KEYD
 
 199 commandes, 73 ancrages. Les deux essais GORI A7 et A18 permettent de relier la hausse antérieure de trois pixels aux deux pixels mesurés puis réemployés. Préservation des six champs A16–17 et des Observed A14/A16/A17. Les quatre recharges KEYD séparent besoin de la route et prévision. Neuf transferts ou passages portent sur un contenu masqué. Les 16 Why C9 sont exclus des 28 révisions proposées. Les 21 tests de mesure passent localement.
+
+## Série 2 · SP80, TU93 et SB26
+
+439 commandes, 105 ancrages. Treize propositions. A100 rend vérifiable le détour de la forme entière après la pose du premier coude. Les quatre attentes de patrouilles conservent départ, arrivée et incertitude sous recouvrement. Les huit sélections distinguent lien creux et jeton plein. Les 13 tests passent.
