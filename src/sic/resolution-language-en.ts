@@ -1,3 +1,4 @@
+import { routeResultText } from './object-route-reading.ts';
 import { transferResultText } from './transfer-probe-reading.ts';
 import { pairResultText } from './gravity-pair-reading.ts';
 import { passageResultText } from './passage-count-reading.ts';
@@ -20,6 +21,7 @@ export function resolutionSentence(clause: Clause | undefined, palette: readonly
       ?? passageResultText(choice,clause,palette)
       ?? pairResultText(choice,clause,palette)
       ?? transferResultText(choice,clause,palette)
+      ?? routeResultText(choice,clause,palette)
       ?? isolatedResultText(choice,clause,palette);
     if (measured) return measured;
   }

@@ -1,3 +1,4 @@
+import { routeReturn } from './object-route-reading.ts';
 import { transferReturn } from './transfer-probe-reading.ts';
 import { pairReturn } from './gravity-pair-reading.ts';
 import { passageReturn } from './passage-count-reading.ts';
@@ -54,6 +55,7 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
       ?? squareReturn(choice,receipt,boards) ?? supportReturn(choice,receipt,boards) ?? passageReturn(choice,receipt,boards)
       ?? pairReturn(choice,receipt,boards)
       ?? transferReturn(choice,receipt,boards)
+      ?? routeReturn(choice,receipt,boards)
       ?? isolatedReturn(choice,receipt,boards));
   if(!observation)return;
   const prefix=receipt.sessionId+':epoch:';

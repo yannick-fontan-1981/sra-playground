@@ -1,5 +1,7 @@
 # SIC · Lot 2 · Campagne 13 ouverte
 
+Série 5 · [M0R0 et CGWL](campaign-13/object-route.md). Trente-six propositions vérifiées, avec un contrôle du chargement qui touche le bord à CGWL A24. Garder le repère de A25 parmi les limites à relire.
+
 Série 4 · BP35. Les quatorze autres moments décisifs sont relus. Le support permet de mesurer le déplacement malgré le changement de vue. Les 1 235 anciennes signatures de COLM et BP35 sont conservées.
 
 Série 3 · [Neuf SS07 et quatre CWSE](campaign-13/transfer-probe.md). Vingt-six propositions vérifiées. Les treize Check et les cinq contradictions globales sont conservés.
