@@ -18,7 +18,9 @@ export function fieldCarryStepChoice(plan: FieldCarryPlan, index: number,
   // and a fresh guard at selection time. Retain the kind of change here.
   const start = plan.steps[index - 2]?.after ?? plan.start;
   const end = prior.after;
-  const shifted = (a: string[], b: string[]) => a.length === b.length && a.some(k => !b.includes(k));
+  const shifted = (a: unknown, b: unknown) => Array.isArray(a) && Array.isArray(b)
+    && a.every(k => typeof k === 'string') && b.every(k => typeof k === 'string')
+    && a.length === b.length && a.some(k => !b.includes(k));
   const held = Object.keys(plan.marks).filter(k => start.bodies.includes(k) && end.bodies.includes(k));
   const mirror = plan.memory.mirror;
   const reflected = mirror && prior.action.action_ref === mirror.action && plan.evidence.includes(mirror.ref);
