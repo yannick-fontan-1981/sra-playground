@@ -5,7 +5,7 @@ import type {Sample,Reading} from './return-evidence.ts';
 import type {BranchAlignmentFacts} from './choice-branch-alignment-rationale.ts';
 import type {MaskedPiecesChoice} from './choice-masked-pieces-rationale.ts';
 
-type Before=Pick<Sample,'command'|'choice'|'palette'|'publicBefore'>;
+type Before=Pick<Sample,'command'|'choice'|'palette'|'publicBefore'> & {projectedPaths?:{paths?:readonly (readonly Point[])[]}};
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 const delta=(a:Point,b:Point)=>[b[0]-a[0],b[1]-a[1]];
 const moves=[[0,-1],[0,1],[-1,0],[1,0]];
@@ -61,16 +61,27 @@ type Target={actor:Point;peer:Point};
 type Revision={revision:string;routeGoal:string;routeLength:number;before:Target;projected:Target;beforePeers:number;afterPeers:number;
   rank:{criterion:string;depth:number};forecast:{revision?:{actorMatched:boolean;observed:Target;predicted:Target;competingOrders:number}}};
 const pixel=(p:Point)=>'('+point(p).join(', ')+')';
-function revise({choice,command}:Before){
+function revise({choice,command,projectedPaths}:Before){
   const f=choice.facts as unknown as Revision,r=f.forecast.revision;
   ensure(r?.actorMatched&&same(r.observed,f.before)&&same(r.predicted.actor,f.before.actor)&&!same(r.predicted.peer,f.before.peer));
   ensure(f.beforePeers===1&&f.afterPeers===1&&f.routeGoal==='contact'&&f.rank.criterion==='contact_breadth_first');
   ensure(f.rank.depth+1===natural(f.routeLength)&&f.routeLength>1&&choice.evidence.includes(f.revision));
   const d=delta(f.before.actor,f.projected.actor);
   ensure(same(d.map(Math.sign),moves[command.id-1])&&!same(f.before.peer,f.projected.peer));
+  const paths=projectedPaths?.paths;
+  ensure(paths?.length===1);
+  const path=paths[0]!;
+  ensure(path.length===f.routeLength+1&&same(path[0],f.before.actor)&&same(path[1],f.projected.actor));
+  const pitch=Math.abs(d[0]!)+Math.abs(d[1]!);
+  path.forEach((q,i)=>{
+    point(q);
+    if(i===0)return;
+    const [dx,dy]=delta(path[i-1]!,q);
+    ensure((!dx||!dy)&&Math.abs(dx!)+Math.abs(dy!)===pitch);
+  });
   return {reason:prose('the piece reached '+pixel(f.before.actor)+' as expected, but the target was at '+pixel(f.before.peer)+' instead of '+pixel(r.predicted.peer),
     'try '+name(key(command))+' to reach '+pixel(f.projected.actor),
-    'the shortest route found would take '+units(f.routeLength,'move')+' to reach the target if it follows the new forecast, moving first to '+pixel(f.projected.peer))};
+    'if the target moves to '+pixel(f.projected.peer)+' and keeps responding as predicted, the shortest route found reaches it at '+pixel(path.at(-1)!)+' in '+units(f.routeLength,'move'))};
 }
 
 function gaps({choice,command}:Before){
@@ -174,10 +185,10 @@ function decision(x:Before):Reading{
 }
 
 export function createChoiceEvidenceReading(){
-  return ({choice,command,palette,publicBefore}:Before):Reading=>{
+  return ({choice,command,palette,publicBefore,projectedPaths}:Before):Reading=>{
     try{
       ensure(choice.evidence.length&&publicBefore.availableActionIds.includes(command.id));
-      return decision({choice,command,palette,publicBefore});
+      return decision({choice,command,palette,publicBefore,projectedPaths});
     }catch(error){
       if(error instanceof TypeError||error instanceof RangeError)return {};
       throw error;

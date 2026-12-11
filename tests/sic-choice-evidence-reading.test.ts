@@ -23,7 +23,10 @@ test('the revised response preserves the actor forecast and names the missed tar
   const before={actor:[4,8],peer:[8,12]},predicted={actor:[4,8],peer:[8,10]};
   const facts={before,revision:'new',routeGoal:'contact',routeLength:7,rank:{criterion:'contact_breadth_first',depth:6},
     projected:{actor:[4,6],peer:[8,14]},beforePeers:1,afterPeers:1,forecast:{revision:{actorMatched:true,observed:before,predicted}}};
-  const input=sample('reactive-target.response-hypotheses-and-contact-prerequisites.v1',facts,1);
+  const row=sample('reactive-target.response-hypotheses-and-contact-prerequisites.v1',facts,1);
+  assert.deepEqual(read(row),{});
+  const input={...row,projectedPaths:{paths:[[[4,8],[4,6],[6,6],[8,6],[10,6],[10,8],[10,10],[10,12]]] as [number,number][][]}};
+  assert.match(read(input).reason!,/at \(10, 12\) in 7 moves/);
   assert.match(read(input).reason!,/at \(8, 12\) instead of \(8, 10\)/);
   assert.match(read(input).reason!,/7 moves/);
   facts.beforePeers=2;assert.deepEqual(read(input),{});

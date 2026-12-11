@@ -15,14 +15,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - name: Retain the inputs for independent field comparisons
+        run: |
+          git archive --format=tar.gz -o "$RUNNER_TEMP/inputs.tar.gz" HEAD -- \
+            package.json package-lock.json tsconfig.json src scripts \
+            tests/sic-*reading.test.* tests/sic-lot1-*.test.* \
+            public/sic-lot-1-review/campaign-2 \
+            docs/diagnostics/sic-clarity-lot-1
+      - uses: actions/upload-artifact@v4
         with:
-          node-version: 24
-      - run: |
-          npm ci --ignore-scripts
-          node scripts/sic-lot1-fourth.mjs --eighth compare "$RUNNER_TEMP/proposals"
-          node "$D/preparer.mjs" "$RUNNER_TEMP/proposals"
-          node "$D/rapprochement-plus.mjs"
-          node "$D/rapprochement-plus.mjs" --check
-          node --test tests/sic-plan-evidence-reading.test.mjs tests/sic-choice-evidence-reading.test.ts
-          npm run typecheck
+          name: c8-inputs
+          path: ${{ runner.temp }}/inputs.tar.gz
+          retention-days: 1

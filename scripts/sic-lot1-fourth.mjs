@@ -145,7 +145,8 @@ async function run(old) {
 
     const sample=enrich?await enrich(x):x;
     if(sample!==x)newlyCaptured.set(sequence,sample.choice);
-    const proposed=await propose(sample,readExperience,readReturn,updates);
+    const planned=eighth?v.levels.find(l=>l.level===x.level)?.timeline.find(s=>s.action===x.sequence)?.projectedPaths:undefined;
+    const proposed=await propose(eighth?{...sample,projectedPaths:planned}:sample,readExperience,readReturn,updates);
     for(const field of fields){
       const previous=prior.actions[seen-1].fields[field], text=proposed[field], k=seen+'/'+field;
       if(!text || !fifth&&a.fields[field].verdict==='approved'||text===previous.candidate&&previous.verdict==='approved')continue;
