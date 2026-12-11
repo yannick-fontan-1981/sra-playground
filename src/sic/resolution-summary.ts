@@ -1,3 +1,4 @@
+import { capturePassages } from './passage-proof.ts';
 import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicObservedControlRecovery, sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
@@ -31,6 +32,7 @@ export interface ResolutionStep {
   readonly reasoning?: ResolutionReasoning;
   readonly boardFinding?: Clause;
   readonly controlHoldingClaim?: NonNullable<NativeResolution['outcome']>['controlHoldingClaim'];
+  readonly passageProof?: ReturnType<typeof capturePassages>;
   readonly controlSprites?: readonly (readonly [string, NativeRows])[];
   readonly experimentReturn?: NonNullable<NativeResolution['outcome']>['experimentReturn'];
   readonly experiment?: Omit<NonNullable<ResolutionEvidence['experiment']>, 'transferred'> & {
@@ -628,6 +630,7 @@ export class ResolutionHistory {
       ? [{ label: 'Observed board', box: [0, 0, before[0].length - 1, before.length - 1] as const }] : undefined;
     const decisionBoard = (evidence?.choice || step.completed || evidence?.retainDecisionBoard) && before && decisionFocus
       && (evidence?.choice || !isCompletionProof(step.proof?.label)) ? captureDecisionBoard(before, decisionFocus) : undefined;
+    const passageProof = capturePassages(step, receipt, before, after);
     const focusByName = (name: string) => focus?.find(region => region.label === name)?.box;
     const square = step.controlHoldingClaim && focusByName('Marked square');
     const passage = step.controlHoldingClaim && focusByName('Passage');
@@ -651,7 +654,7 @@ export class ResolutionHistory {
         && receipt.publicResponse?.commandsUnchanged && !step.returnedToStart && !step.completed
       ? { family, fingerprint, position: receipt.clickPosition.join(',') } : undefined;
     level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(decisionBoard ? { decisionBoard } : {}),
-      ...(controlSprites ? { controlSprites } : {}) },
+      ...(passageProof ? { passageProof } : {}), ...(controlSprites ? { controlSprites } : {}) },
       captured: true, measured, decided, returnIdentity, unchangedClick });
   }
 

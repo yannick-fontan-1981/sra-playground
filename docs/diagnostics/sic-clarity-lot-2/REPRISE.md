@@ -1,5 +1,6 @@
 # SIC · Lot 2 · Campagne 9 en cours
 
+Série 3. [SK48 et SS07](campaign-9/contact.md) relus. Comparer maintenant les longues raisons avant admission.
 Série 2. [CWSE et BP35](campaign-9/motion.md) relus, huit retours proposés. Prochaine lecture SK48 L4 A93–94.
 Série 1. [RE86](campaign-9/selection.md) relu, candidats sans signature. Prochain contrôle CWSE L5 A113–114.
 Départ c668ec4c361eaa78e4fcd849f319b288cde4e9dc. [Lecture ciblée des grilles](campaign-9/inspect.mjs) à partir de RE86 L1 A8, puis CWSE, BP35, SK48 et SS07. Aucun changement des admissions à cette étape. Référence qualifiée ci-dessous.

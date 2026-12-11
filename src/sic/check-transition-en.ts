@@ -189,6 +189,15 @@ export function transitionCheck(choice: Choice, palette: readonly string[], proj
 }
 
 export function transitionReason(choice: Choice, palette: readonly string[]): string | undefined {
+  if(choice.criterion==='transport-contact.push-stance-and-joint-occupation.v1'
+    && !choice.expected && cited(choice,choice.capturedAt.observationRef) && choice.capturedAt.stepIndex===0){
+    const {push,nextPush,movesToPush:n,stance,from,to,futureSite}=choice.facts;
+    if(push!==false||nextPush!==true||!natural(n)||!n||!point(stance)||!point(from)||!point(to)
+      ||!point(futureSite)||same(futureSite,to)||same(futureSite,from)||same(futureSite,stance))return;
+    const dx=from[0]-stance[0],dy=from[1]-stance[1];
+    if(Math.abs(dx)+Math.abs(dy)!==1||to[0]-from[0]!==dx||to[1]-from[1]!==dy)return;
+    return `The planned push from ${xy(from)} to ${xy(to)} requires the controlled piece at ${xy(stance)}. This is the first of ${n} ${n===1?'move':'moves'} to get behind the piece. The route then aims for the mark at ${xy(futureSite)}.`;
+  }
   return pair(choice,palette)?.reason;
 }
 

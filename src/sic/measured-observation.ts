@@ -1,3 +1,4 @@
+import { observedTerminalMark } from './observed-terminal-mark.ts';
 import { observedAssignedFit } from './observed-assigned-fit.ts';
 import { observedReceiverSites } from './observed-receiver-sites.ts';
 import { observedJointContradiction } from './observed-joint-contradiction.ts';
@@ -34,7 +35,8 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
     ?? observedCarry(choice,receipt,boards,won)
     ?? (won ? undefined : observedMotion(choice,receipt,boards)
       ?? observedHighlight(choice,receipt,boards) ?? observedReorder(choice,receipt,boards)
-      ?? observedAssignedFit(choice,receipt,boards) ?? observedReceiverSites(choice,receipt,boards));
+      ?? observedAssignedFit(choice,receipt,boards) ?? observedReceiverSites(choice,receipt,boards)
+      ?? observedTerminalMark(choice,receipt,boards));
   if(!observation)return;
   const prefix=receipt.sessionId+':epoch:';
   const before=choice.capturedAt.observationRef, after=guard.observationRef;

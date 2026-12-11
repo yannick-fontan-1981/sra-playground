@@ -3341,6 +3341,24 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
         }
         row.append(contact);
       }
+      if (phase.count === 1 && phase.passageProof?.length && phase.reasoning?.observation) {
+        const measured = explain('result', phase.reasoning.observation, phase.result, phase.choice, phase.reasoning.evidenceRef);
+        const displayed = findingPresentation(phase);
+        if (measured.status === 'composed_qualified' && displayed.status === measured.status
+          && measured.variant === displayed.variant && measured.text === displayed.text) {
+          const detail = document.createElement('details'), caption = document.createElement('summary');
+          detail.dataset.sicPhase = `${level.level}:${phase.action}:passages`;
+          detail.dataset.sicPassages = String(phase.action);
+          detail.open = expanded.get(detail.dataset.sicPhase) ?? true;
+          caption.textContent = phase.passageProof.length === 1 ? 'Passage that opened' : 'Passages that opened';
+          detail.append(caption);
+          for (const { cell: [x, y], box, before, after } of phase.passageProof) {
+            const label = `Passage at row ${y + 1}, column ${x + 1}`;
+            detail.append(renderFocusedFrames([['Before', before], ['After', after]], [{ label, box }], palette));
+          }
+          row.append(detail);
+        }
+      }
       const proof = phase.proof;
       const proofFrames = proof ? [
         [proof.beforeLabel ?? `${proof.label} before action ${proof.action}`, proof.before],
