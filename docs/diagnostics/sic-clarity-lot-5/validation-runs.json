@@ -3946,5 +3946,51 @@
     "next": "TRIA A13–15 et GMAP A16–20, puis le premier passage où un corps réel contredit la prévision dans SS06, SS08 et SS09. Relire aussi TR87 A159–164.",
     "register": "reader-field-review.json",
     "checks": "campagne-3-controles.json"
+  },
+  "campaign4": {
+    "source": {
+      "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+      "previous": "3de14dbb0d221b1e67afceb23a12e1e6c876f33b",
+      "previousNativeRun": 48676247688,
+      "previousRenderRun": 48678649782,
+      "previousProjectionRun": 48678715749,
+      "first": "dc1318b36587d08bda6fec87416fdee8b5213d0e",
+      "firstRun": 48690514780,
+      "source": "81d8b01654aafc194574146bbf18473f8182112b",
+      "run": 48690710419,
+      "renderer": "322de52f11b53097d33365ee6b6833c3065a28a1",
+      "renderRun": 48692911994,
+      "reprojection": "b4ccd13cae2b8dc68a0558b7119193441b2e686e",
+      "reprojectionRun": 48693043021,
+      "targeted": 48690769757,
+      "targetedSource": "9735386c40fa207d279369be1b023de8ab55d7b8"
+    },
+    "results": {
+      "nGames": 21,
+      "levels": 134,
+      "actions": 3889,
+      "white": 5761,
+      "orange": 5906,
+      "absent": 0,
+      "reviewed": 938,
+      "levelsRead": 90,
+      "gains": 241,
+      "channels": {
+        "reason": 101,
+        "expectation": 16,
+        "result": 124
+      },
+      "renewed": 359,
+      "rewritten": 53,
+      "controls": 11,
+      "controlLevels": 79,
+      "controlActions": 3628,
+      "images": 2774,
+      "linksFollowed": 928,
+      "mean": 3.9905
+    },
+    "register": "reader-admissions.json",
+    "checks": "campagne-4-controles.json",
+    "next": "SS09 A716–717, SS08 A381 et A390–392, SS06 A188 et A315."
   }
 }

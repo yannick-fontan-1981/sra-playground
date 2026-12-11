@@ -1,17 +1,22 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
-## Campagne 4 · Gel de production
+## Campagne 4 · Relecture du 10 décembre 2026 à Recife
 
-Source `81d8b01654aafc194574146bbf18473f8182112b`, [rejeu et Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48690710419) en cours. Sur ce gel, GitHub a validé le typage, les 837 tests et la continuité sur les 26 archives. Les [170 tests ciblés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48690769757) de `9735386c` passent sur le même code. Le premier gel `dc1318b3` avait signalé des bornes de région potentiellement absentes. La correction les contrôle avant de lire la scène précédente.
+**5 761 blancs sur 11 667 (49,38 %), 5 906 orange, aucun absent.** 241 remplacements nets depuis les 5 520 blancs de la campagne 3. Le gain comprend 101 Why, 16 Check et 124 Observed. Le lot compte aussi 359 renouvellements dont 53 phrases blanches améliorées. Les 196 contrôles supplémentaires de SS07 retrouvent exactement le texte, la couleur et les preuves antérieurs.
 
-- [A](campagne-4-serie-a.md) · Comparer une direction isolée et une paire, reprendre les essais sans inventer la trajectoire, distinguer dessin et pièce.
-- [B](campagne-4-serie-b.md) · Isoler le premier démenti et les positions encore établies.
-- [C](campagne-4-serie-c.md) · Mesurer les 92 silhouettes, les rotations et les transferts.
-- [D](campagne-4-serie-d.md) · Distinguer préparation, effet, ordre des tests et priorité.
+**Moyenne des 21 notes partielles de 3,99/5** contre 3,94/5. La lecture cumulée couvre 938 décisions et 90 niveaux. Les 337 décisions des séries A–D et les 26 de la contre-lecture portent sur 49 niveaux. La relecture inclut les répétitions vérifiées individuellement. Parmi les 938 décisions, dix ont été vérifiées par les clichés du panneau et les reçus, sans nouveau clic de navigation. Cette évaluation éditoriale ne mesure pas l’opinion d’un groupe d’utilisateurs.
 
-Prochaine opération sur chaque ZIP du gel, comparer les candidats et signatures aux rendus de campagne 3, puis activer les seuls champs retenus. Les notes proposées dans les fiches restent conditionnelles.
+**Rejeu** `81d8b01654aafc194574146bbf18473f8182112b`, run [48690710419](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48690710419). Depuis le premier niveau, les 32 jeux dont 11 témoins conservent les 213 niveaux, les 7 517 gestes, les commandes, les images, les effets et les empreintes des préfixes. Les 15 groupes cumulent 2 778,316 secondes de jeu. Du premier groupe au dernier contrôle, 886 secondes avec un pic de 11 groupes. Marge minimale de 928 ms pour WA30 L9. Typage, 837 tests et continuité sur les 26 archives de 175 entrées. Les 170 tests ciblés et les consommateurs communs passent sur le même code avec `9735386c40fa207d279369be1b023de8ab55d7b8`, run [48690769757](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48690769757).
 
-Départ `3de14dbb`, main déjà intégré `1e48ce6c`. Les ZIP reader de 48676247688 et les rendus verified de 48678649782 servent de référence. [Décisions ciblées](campagne-4-actions.json) à inspecter par ordre chronologique. Vérifier séparément les 92 retours de déplacement encore orange et les ruptures de plan. Les séries A à D partagent le même gel pour les tests des consommateurs communs. Aucune activation sur le seul critère de couleur. Les chiffres de campagne 3 restent la référence tant que la reconstruction indépendante et le rendu ne sont pas confirmés.
+**Rendu du panneau** `322de52f11b53097d33365ee6b6833c3065a28a1`, run [48692911994](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48692911994). Sur le lot, 2 774 images comparées et 928 liens suivis. Avec les témoins, 3 491 images et 1167 liens. La comparaison des 22 551 champs aux clichés de la campagne 3 retrouve 294 changements visibles autorisés et aucun autre écart.
+
+**Reconstruction indépendante** `b4ccd13cae2b8dc68a0558b7119193441b2e686e`, run [48693043021](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48693043021). Les 2 076 signatures incluent les 1 639 décisions historiques, 241 nouvelles et 196 Check déjà blancs de SS07 ajoutés au registre du lot. Les 23 Check protégés et les 33 champs de SS01 et SS05 gardent leur rendu. À SS01 A37 le Why reste orange et le Check et l’Observed blancs.
+
+**Synchronisation** de `codex/sic-clarity-lot-5` avec `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Main est déjà ancêtre par la fusion `7baa159`. Zéro commit de retard. Aucune intégration du lot dans main ni publication du site. Le bilan documentaire suit ces SHA.
+
+**Suite**. SS09 A716–717, SS08 A381 et A390–392 et SS06 A188 et A315. Identifier la première divergence quand la position des deux pièces reste correcte. Puis traiter l’alignement intermédiaire, les limites de transfert et le réemploi de la carte dans LS20.
+
+[Notes et limites des 21 jeux](lecture-21.md) · [Séries et décisions](campagne-4-relecture.md) · [Registre par champ](reader-field-review.json) · [Signatures](campagne-4-signatures.json) · [Mesures](campagne-4-positions.json) · [Contrôles](campagne-4-controles.json)
 
 ## Campagne 3 · 10 décembre 2026 à Recife
 

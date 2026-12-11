@@ -1,5 +1,11 @@
 # Lot 5 — registre final des revues
 
+## Campagne 4 · 10 décembre 2026
+
+Les 21 jeux totalisent **5 761 champs blancs et 5 906 orange**, sans absence. La moyenne partielle de 3,99/5 porte sur 938 décisions et 90 niveaux. Les 241 remplacements et 53 améliorations visibles expliquent les 294 écarts de rendu. Les 196 renouvellements supplémentaires de SS07 concernent uniquement des contrôles déjà blancs. Les 2 076 signatures sont reconstruites, sans perte historique ni différence hors périmètre.
+
+[État vérifié](REPRISE.md) · [Notes](lecture-21.md) · [Lecture](campagne-4-relecture.md) · [Registre](reader-field-review.json) · [Contrôles](campagne-4-controles.json)
+
 ## Campagne 3 · 10 décembre 2026
 
 Le lot compte 5 520 champs blancs et 6 147 orange. Les 21 notes partielles donnent 3,94/5. Les 1 639 signatures sont contrôlées sur le rendu `fcd7d10a`. Les cinq lots conservent les mêmes champs témoins. Aucun déploiement.
