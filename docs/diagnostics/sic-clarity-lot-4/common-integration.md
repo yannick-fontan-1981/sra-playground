@@ -1,11 +1,11 @@
-# Remise commune du lot 4 · campagne 8
+# Remise commune du lot 4 · campagne 9
 
-La branche de travail est **codex/sic-clarity-lot-4**. Le [bilan](pass-8/README.md), la [sélection](pass-8/decisions.json), les [certificats](pass-8/certificates/) et les [preuves natives](pass-8/artifacts.json) décrivent le gel [e0c97021](https://github.com/yannick-fontan-1981/sra-playground/commit/e0c97021dd0fabcbca847458fc90c253f2dbac7d). La [remise précédente](common-integration-pass-7.md) reste consultable.
+Branche codex/sic-clarity-lot-4. La [source qualifiée](https://github.com/yannick-fontan-1981/sra-playground/commit/a6be06c85be40ba108a79012b4ace676c2a197ef) a terminé les [parcours et Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48788076762) et la [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48788076679). La première tentative interrompue de WA30 reste séparée des dix archives complètes. Aucun changement de plafond.
 
-Les 9 942 propositions sont certifiées champ par champ, dont les 9 762 positions P7. Les 1 704 réserves conservent le texte hérité. L’intégration commune devra contrôler les signatures sur la source réunie avant toute admission. Les 12 285 signatures hors lot restent intactes.
+Le [bilan](pass-9/README.md), les [décisions](pass-9/decisions.json), les [certificats](pass-9/certificates/) et la [qualification](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48792545541) documentent les 10 026 propositions. 9 942 positions sont conservées et 84 sont nouvelles. Les 1 620 réserves éditoriales gardent l’hérité.
 
-Le [recalcul des pertes](pass-8/orange-audit.json) distingue les 1 817 anciennes des 118 nouvelles. WA30 perd 108 blancs, SC25 huit et MIND deux. Le contexte signé explique 71 phrases inchangées. Le [bilan des couleurs](pass-8/playground.md) donne 1 739 blancs et 9 907 orange, dont 8 203 propositions certifiées en attente du rapprochement.
+Les [couleurs de Chromium](pass-9/playground.md) distinguent 1 739 blancs et 9 907 orange, dont 8 287 propositions en attente d’une décision commune. Aucune perte de blanc supplémentaire. Les [118 pertes de P8](pass-9/preflight-context.json) et les [1 817 antérieures](pass-9/orange-audit.json) restent à rapprocher sur la source réunie. Réexaminer chaque signature contre la commande, sa preuve et sa clause avant admission.
 
-Les dix groupes du run [48712242669](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48712242669) terminent les 21 jeux et LS20 depuis L1, avec les budgets, préfixes et effets de référence. La [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48712242631) conserve 175 lignes et 4 945 poursuites. Les 554 décisions ciblées et l’ensemble des 11 646 champs sont lus dans Chromium.
+La [synchronisation](pass-9/sync.json) retrouve main 1e48ce6c03513fe87ef14be3f751fe5031a7fd01 déjà inclus. Les quatre registres installés sont inchangés et les 12 285 signatures hors lot sont préservées. Aucune fusion vers main. Aucune publication du site.
 
-La [qualification](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48713889079) accepte les 9 942 propositions sans refus. [Commandes de vérification et règles de conservation](pass-8/admissions.md). Main 1e48ce6c03513fe87ef14be3f751fe5031a7fd01 est déjà inclus. Aucune fusion vers main, aucune signature installée et aucune publication du site.
+[Remise précédente](common-integration-pass-8.md)

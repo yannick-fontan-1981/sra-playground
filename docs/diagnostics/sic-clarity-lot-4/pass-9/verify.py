@@ -96,7 +96,16 @@ def verify():
     assert all(r['main']==r['lot'] for r in sync['registries'].values())
     assert sum(sum(map(bool,items)) for g,group in v.registry.items() if g not in summary
                for items in group.values())==sync['outsideLot']==12285
-    assert totals['gains']==0 and totals['visibleOutsideSelection']==0
+    assert totals['gains']==totals['lostSame']==totals['lostEdited']==totals['visibleOutsideSelection']==0
+    assert totals['links']==9 and totals['visible']==[754,982,3] and totals['proposals']==[3028,3775,3223]
+    # All visible texts and statuses, including the prewritten prefix.
+    assert {g:b for j in jobs for g,b in j['bits'].items()}=={g:b for j in old_jobs for g,b in j['bits'].items()}
+    assert len(read(here/'continuity-artifacts.json'))==28
+    assert sum(map(len,read(here/'preflight-context.json').values()))==118
+    failed=read(here/'first-attempt.json')
+    assert failed['source']==source['sha'] and failed['run']==source['run']
+    assert failed['archive']['id'] not in {a['id'] for a in read(here/'artifacts.json')['replays']}
+    assert failed['actions']==failed['matchingBeforeAfter']==608 and failed['capMs']==limits['WA30'][8]['maxActiveMs']
     assert all(set(ns)<=set(focus[g]) for g,ns in read(here/'priorities.json').items())
     assert all(set(ns)<=set(focus[g]) for g,ns in read(old/'focus.json').items())
     assert limits==read(old/'limits.json')

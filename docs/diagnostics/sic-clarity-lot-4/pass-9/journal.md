@@ -45,3 +45,11 @@ Les neuf autres groupes du même gel ont réussi. LS20 conserve les trois formul
 Le [second passage de WA30](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48788076762/job/150003307198) termine 613 gestes sur le même SHA. Le dernier niveau utilise 66 des 80 gestes et 41 351 des 51 000 ms actives. La comparaison de Chromium vérifie la cible et l’image après le clic dans A381 vers l’action 327 du niveau 6. Les neuf autres groupes proviennent du premier passage. Les fenêtres de travail conservent leurs identifiants originaux.
 
 Les 161 textes modifiés concernent 131 gestes. Les nouveaux champs retenus se répartissent entre AS66, WA30, SS02, LS19, GARE, GRIL et ZIPP. Les reformulations de TICT, PORT, GABA et MIND concernent des positions déjà retenues. Les 914 décisions décisives restent couvertes avec leurs preuves, indépendamment de la couleur. Les Why de plus de 500 caractères passent de 201 à 179, dont 18 de moins sur LS19, trois sur GARE et un sur GABA.
+
+## Clôture sur a6be06c8
+
+La [qualification 48792545541](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48792545541) relie les 10 026 champs sans refus. L’archive et les 21 paquets concordent. L’audit des deux générations ne trouve ni gain ni perte de blanc.
+
+La [continuité 48788076679](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48788076679) réussit ses 30 tâches. Les empreintes des 28 ZIP ont été contrôlées. Les 26 manifestes de cohortes couvrent les 27 parcours, avec 175 lignes identiques à P8. Deux archives complémentaires conservent les parcours complets de SS08 et SS09.
+
+Après validation, la [synchronisation](sync.json) depuis main ne change aucun fichier. L’écart est de zéro commit en retard. Les deux workflows de qualification et de contrôle documentaire sont les seules différences hors diagnostic depuis le gel. Les versions des autres lots restent sur leurs propres branches.
