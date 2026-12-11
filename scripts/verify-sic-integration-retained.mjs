@@ -207,45 +207,55 @@ const originals = {
 };
 // Each entry binds the initial source, main before lot 4 and the integrated source.
 const replacements = {
-  "src/sic/reasoning-english.ts": [
-    "d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7",
-    "3e212088556a390605dd587b3f240ae11a9757424a96b43bf3b48c75af619930",
-    "e5c55e69a83d50742d32c5e9ff69f6245f21062c9cc591fcce96f26c391b06e7"
+  "src/sic/choice-rationale.ts": [
+    "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db",
+    "b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293",
+    "b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293"
   ],
-  "src/sic/test-prepared-effects.ts": [
-    "47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d",
-    "d0338660b922df8e4e3ebabb92fafaa298b14643e50427c95a5498ef24848ce5",
-    "806a5117535361918a525713263f4c3e6102f606d1ee257922d2758d5b3df807"
-  ],
-  "src/sic/resolution-reasoning.ts": [
-    "759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f",
-    "7f55ddb322c21c85a0073344e71937c4f6b4c9a14218b56f4dd337a9ea2b4518",
-    "57f83d22a062300ac6cbc363e85b9d88c565ab7ae6c4e671c197c0b1dfb254dc"
-  ],
-  "src/sic/choice-input-rationale.ts": [
-    "fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca",
-    "fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca",
-    "39629da61855f24b85550fba70bc72a35b17bc3c8846eec10635d20da4add61d"
-  ],
-  "src/sic/input-return.ts": [
-    "1068c2a6b93d5a49ae782ebef78d62dc005ab2ccdba3d0543779d35a500442aa",
-    "1068c2a6b93d5a49ae782ebef78d62dc005ab2ccdba3d0543779d35a500442aa",
-    "bf7dee9e29540e18522bdd5ae12586b8c1e8fb8e290a91101f0a36f0799d6cd5"
+  "src/sic/resolution-summary.ts": [
+    "0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda",
+    "9d5bcf60551a9ffa5635d530dd56b34273201c6e1e8249694ae961f2c8369269",
+    "9d5bcf60551a9ffa5635d530dd56b34273201c6e1e8249694ae961f2c8369269"
   ],
   "src/sic/prepared-return.ts": [
     "f5b53901b070ab9a1b0afeccd0647e4beafb5ab44b207b2365621e4bc260dda1",
-    "f5b53901b070ab9a1b0afeccd0647e4beafb5ab44b207b2365621e4bc260dda1",
-    "2367f43ddb22740849fcf05d59a2922e344af18c432bb2cdc60920873eff5a8b"
+    "aea7094d65a4161db61135b57bc12aa3bf5e30dbc433d3ad5160f6c1c07e7866",
+    "33154ec6374261e4f075bcf212d302e923417c56b79fd5bccb8d95b5f5421228"
   ],
-  "src/sic/choice-prepared-rationale.ts": [
-    "c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890",
-    "f43485f1d3cd926d1d0e9c27bfdedf29c38c8f143aaf085d779c1ad38ca969dc",
-    "643388190692620cb881f52ade7a5de0e2464d430d414e6fa3ab42f4c2805261"
+  "src/sic/choice-input-rationale.ts": [
+    "fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca",
+    "cf670c5be2588a3cb0752d6b2be1bde1fd2fce663b8381175151d357bef2f9e7",
+    "c0f38d9986523215b037e99ee59e8be45f8ed84db0df5a7efda879b5a4e278e3"
   ],
   "src/sic/public-input-exploration.ts": [
     "768357ef18c9fbb0822242d87cebca1eaddaffda3211ff6f3b196cf0763c48e6",
-    "768357ef18c9fbb0822242d87cebca1eaddaffda3211ff6f3b196cf0763c48e6",
-    "2b3b0b10236105897af206945395f3408ece5ee2fba05504df37cdfa8eac903d"
+    "202e85aa095ba15024ec94d9bf4f70c21a2ef0fa5dc34a0a0eee7db7967ae1bb",
+    "40f3a3ed33023c7aaf1c0b6f88a2035e8490e22dc5242b5078ff5b67434a6b39"
+  ],
+  "src/sic/input-return.ts": [
+    "1068c2a6b93d5a49ae782ebef78d62dc005ab2ccdba3d0543779d35a500442aa",
+    "47b64eb47f70c2ead71b43c57302329138cdff5dedd99efb009ea957f0f07efe",
+    "4084a2512f1b8ff16523fcfe3ae4e901fa0aa314bbcd5ca82b722ce9d6393406"
+  ],
+  "src/sic/test-prepared-effects.ts": [
+    "47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d",
+    "56e25cb1208cc2f146351117ebcbaed804a912b79567271f04abd11dcff901f2",
+    "3e4ffca7547d10c7664d634bd3e03b952c2fec7ce31df1ffe8b646ffd6c6ee32"
+  ],
+  "src/sic/choice-prepared-rationale.ts": [
+    "c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890",
+    "2f6865cedfd1f5c2fbe656b46bd87bbb344d539cb050594b4356c72939124c77",
+    "70b8476b4e41ec427169883e97d8c39e121aff78f09147283ccb657195d44d3c"
+  ],
+  "src/sic/reasoning-english.ts": [
+    "d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7",
+    "4d221b39a8ef123d0fcce3113e8990287c5c5dbe73b7ef3369c73b4b93767a41",
+    "1806d23935e204fe1dae7e3b52aaa3b06aa468e17fd328d4698a5848b8d205e8"
+  ],
+  "src/sic/resolution-reasoning.ts": [
+    "759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f",
+    "aab6563ab7634799735bfabb23debb94a41e9cc1a7124a1c2a81a342b6dc1a60",
+    "12ae6e3d15bc8883b8d77308b9082a3003769cd322426659928781c3cd0f5ced"
   ]
 };
 const refresh = process.argv.includes('--refresh'), updates = new Map();
@@ -266,3 +276,29 @@ for (const [key, original] of Object.entries(originals)) {
 }
 if (refresh) for (const [name, content] of updates) writeFileSync(path(name), content);
 console.log(JSON.stringify({ games, resets, enriched, refreshed: refresh }));
+
+// Bind the shared route modules without changing any prior verdict or refusal.
+// Reverse the two substitutions to recover the exact catalogues on a892ea9f.
+const priorSources = {
+  'src/sic/choice-route-rationales.ts': ['e906ceb243b49a71515f74808adee4888110633ec134d88ded6d6b08a490333d',
+    '924daadd48606d9626d11c8fb881a1b6742cffc641133ccfac75dca4f03d7030'],
+  'src/sic/framed-contact.ts': ['e4a43c2058e9605aefc4fbc61af885517ffa7322b8c027b3afe10c39e41101dc',
+    '6af7b0a63fbe6ea9c7dd353d3ba7c5d2c7b0d21d89d38935df4138953267a083'],
+};
+const priorCatalogues = {
+  'docs/diagnostics/sic-clarity-lot-3/review-lot3.json': '5ba7b6f1c40510c34974c9540848a9eed2aea8735a7847b62dad7dc43694f6c9',
+  'docs/diagnostics/sic-choice-rationale-109/review-scope.json': 'dbc9f6ff0d4476f388e6c7c2bbe588fff940dc2b19caa20ad8fde34120c24f80',
+  'docs/diagnostics/sic-choice-rationale-109/review-scope-b.json': '420bc2c75d30998e73aacaf9291e92748ef513f293ccb9399fc09f46cd901158',
+};
+for (const [filename, expected] of Object.entries(priorCatalogues)) {
+  let raw = bytes(filename).toString();
+  for (const {path, sha256} of JSON.parse(raw).sourceFingerprints) {
+    const pair = priorSources[path];
+    if (!pair) continue;
+    const [before, after] = pair;
+    assert.equal(sha256, after, path);
+    assert.equal(digest(bytes(path)), after, path);
+    raw = raw.replace(after, before);
+  }
+  assert.equal(digest(raw), expected, filename);
+}

@@ -1,10 +1,10 @@
 import type { ConfiguredScene } from '../logos-engine/v6-configured-arrivals.ts';
-import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 
 /** Preserve the visible approach when overlapping sprites hide the final arrival. */
 export function observeReceiverApproach(scene: Pick<ConfiguredScene, 'target' | 'grid' | 'actors'>,
-  first: NativeRows, frames: readonly NativeRows[]) {
+  first: NativeRows, frames: readonly NativeRows[], context?: { before: NativeObservation; after: NativeObservation }) {
   const [x, y] = scene.target, [pitch] = scene.grid;
   const radius = pitch + 1, colors = scene.actors.map(([ink]) => ink);
   if (colors.length < 2 || new Set(colors).size !== colors.length || frames.length < 3) return undefined;
@@ -38,5 +38,11 @@ export function observeReceiverApproach(scene: Pick<ConfiguredScene, 'target' | 
   }
   const proof = lastApproach >= 0 ? observedCompletionFrame(frames, bounds, rows => rows === frames[lastApproach]) : undefined;
   return proof ? { resolutionCompletion: proof,
+    ...(context && context.after.levels_completed > context.before.levels_completed ? { resolutionObservation: {
+      schema: 'sic.shared-arrival-return.v1', kind: 'approach-and-clear',
+      beforeRef: context.before.observation_ref, afterRef: context.after.observation_ref,
+      actors: scene.actors, grid: scene.grid, target: scene.target,
+      completion: { frameIndex: proof.frameIndex, level: context.before.level_epoch },
+    } } : {}),
     reviewEvidence: `The last approach frame shows the colors of all ${colors.length} moving pieces within one grid step of the receiver. The next image clears those colors around the receiver.` } : undefined;
 }

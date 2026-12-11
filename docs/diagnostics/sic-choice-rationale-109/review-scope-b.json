@@ -37770,11 +37770,11 @@
   "sourceFingerprints": [
     {
       "path": "src/sic/choice-route-rationales.ts",
-      "sha256": "892d837b0c251528bcba662aff78e4683d29386fccd05d7cb99fede203d716c3"
+      "sha256": "924daadd48606d9626d11c8fb881a1b6742cffc641133ccfac75dca4f03d7030"
     },
     {
       "path": "src/sic/choice-structure-rationales.ts",
-      "sha256": "883ea9df5f43d3e5130f73759b5825b0a43f76eb60419e4c82c6144225c312ab"
+      "sha256": "fb51faa47b7717f4601a998ca188321a28c7e90a015ace8a49569f02945b405d"
     },
     {
       "path": "src/sic/coupled-gauge-route.ts",
@@ -37794,7 +37794,7 @@
     },
     {
       "path": "src/sic/framed-contact.ts",
-      "sha256": "e4a43c2058e9605aefc4fbc61af885517ffa7322b8c027b3afe10c39e41101dc"
+      "sha256": "6af7b0a63fbe6ea9c7dd353d3ba7c5d2c7b0d21d89d38935df4138953267a083"
     },
     {
       "path": "src/sic/marked-lattice.ts",
@@ -37814,7 +37814,7 @@
     },
     {
       "path": "src/sic/observed-carrier-reduction.ts",
-      "sha256": "820f396379c2b9cdc25ff2341e5c3fae8c04167ec802356b6c5e7d235bbf65f4"
+      "sha256": "a6dd5a1163c133dd90b413d61682603879b9ad2692aa5004a2997ea59f1ae9ac"
     },
     {
       "path": "src/sic/observed-line-placement.ts",
@@ -37878,7 +37878,7 @@
     },
     {
       "path": "src/sic/translate-coupled-pieces.ts",
-      "sha256": "55249830d60581fa9f59081a2cb9ca4473cc462f35255fb8eb1b21b8a186dfec"
+      "sha256": "17a59c37fa56cf68c40d70f32fea40b5c90ae1f49de1e336363103d743dd1d45"
     },
     {
       "path": "src/sic/turning-extensions.ts",

@@ -145,14 +145,13 @@ export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readon
         action('compare',{object:pair(noun('direction'),noun('distance')),destination:{preposition:'for',term:noun('movement',{article:'each'})}}));
     } else {
       if (s.matchingAppearance) clauses.push(action('share', { subject: both, object: noun('appearance', { modifier: 'same' }) }));
-      clauses.push(action('lack', { subject: input(Number(f.input.slice(6))), object: noun('comparison', { article: 'a', modifier: 'recorded' }) }));
-      clauses.push(action('rank', { subject: input(Number(f.input.slice(6))), state: 'first', destination: { preposition: 'in',
-        term: noun('order', { of: termList(...(f.untested ?? []).map(command => input(Number(command.slice(6))))) }) } }),
-      action('test', { object: input(Number(f.input.slice(6))), purpose: action('measure', { object: noun('displacement', { of: both }),
-        purpose: action('predict', { object: noun('meeting') }) }) }));
+      const command = input(Number(f.input.slice(6)));
+      if (f.untested?.[0] === f.input) clauses.push(action('be', { subject: noun('testOrder', { modifier: 'remaining' }),
+        object: termList(...f.untested.map(key => input(Number(key.slice(6))))) }));
+      clauses.push(action('use', { object: command, purpose: check(action('move', { subject: count('piece', 2, 2), state: 'together' })) }));
       checks.push(check(action('move', { subject: piece(0) })), check(action('move', { subject: piece(1) })),
-        action('measure', { object: noun('displacement', { of: both }) }),
-        action('compare', { object: noun('direction', { of: piece(0) }), destination: { preposition: 'with', term: noun('direction', { of: piece(1) }) } }));
+        action('measure', { object: noun('displacement', { of: noun('piece', { article: 'each' }) }) }),
+        action('compare', { object: noun('direction', { plural: true }) }));
     }
     if (f.field) checks.push(check(action('change', { subject: noun('occupancy', { of: noun('plate', { modifier: 'marked' }) }),
       object: noun('passage', { modifier: 'matching' }) })));

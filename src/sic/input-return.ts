@@ -7,7 +7,7 @@ import { observedCommandKey } from './observed-command-frontier.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import { observeDirectionalReturn, type DirectionalReturn } from './directional-return.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
-import { action, color, count, noun, pair, sentences, site, termList, type Clause } from './reasoning-english.ts';
+import { action, color, tint, count, noun, pair, sentences, site, termList, type Clause } from './reasoning-english.ts';
 
 interface InputReturnFacts {
   readonly schema: 'sic.input-return.v1';
@@ -98,18 +98,40 @@ export function readInputReturn(value: unknown, beforeRef: string, afterRef: str
   return f;
 }
 
-export function composeInputReturn(f: InputReturnFacts): Clause | undefined {
+// Reuse the vocabulary of the captured comparison. Historical choices
+// without a tint distinction must keep their original color terms.
+export function distinguishesTint(term: unknown): boolean {
+  if (!term || typeof term !== 'object') return false;
+  return ('distinguishTint' in term && term.distinguishTint === true)
+    || Object.values(term).some(distinguishesTint);
+}
+
+export function composeInputReturn(f: InputReturnFacts, precise = true): Clause | undefined {
   // A changed-pixel total alone remains a gap. Keep the legacy result unless
   // this receipt can name an observed object or a measured color replacement.
   if (f.changedPixels && !f.rectangle && !f.target?.replacements.length) return;
   const clauses: Clause[] = [], command = commandTerm(f.command)!;
-  const named = f.target ? noun('shape', { ink: f.target.ink, modifier: 'selected',
+  const named = f.target ? noun('shape', { ...(precise ? { distinguishTint: true as const } : {}), ink: f.target.ink, modifier: 'selected',
     location: command.kind === 'input' && command.point ? site(command.point[0] + 1, command.point[1] + 1, 'pixel')
       : site(f.target.box[0] + 1, f.target.box[1] + 1, 'pixel') }) : undefined;
+  // A stable target, stable animation and stable settled board describe
+  // one test. Preserve the distinction if even one temporary change occurred.
+  if (precise && named && command.kind === 'input' && command.command === 6 && command.point && f.frames > 0
+    && !f.changedFrames && !f.changedPixels && !f.changedRegions && !f.rectangle && f.sameCommands
+    && !f.target!.regionChanges && !f.target!.replacements.length) {
+    clauses.push(action('show', { subject: named, object: noun('response', { article: 'no', modifier: 'visible' }), tense: 'past',
+      destination: { preposition: 'in', term: count('frame', f.frames, f.frames > 1 ? f.frames : undefined, 'observed') } }),
+    action('stay', { subject: pair(noun('board', { modifier: 'settled' }), count('command', f.commandsAfter.length,
+      f.commandsAfter.length > 1 ? f.commandsAfter.length : undefined, 'available')), state: 'unchanged', tense: 'past',
+      destination: { preposition: 'after', term: noun('click') } }));
+    if (f.otherInputs) clauses.push(action('have', { subject: count('inputValue', f.otherInputs, undefined, 'other'),
+      object: noun('test', { article: 'no', modifier: 'recorded' }), destination: { preposition: 'in', term: noun('arrangement', { article: 'this' }) } }));
+    return sentences(...clauses);
+  }
   if (named && !f.target!.regionChanges) clauses.push(action('stay', { subject: named, state: 'unchanged',
     destination: { preposition: 'in', term: noun('board', { modifier: 'settled' }) }, tense: 'past' }));
   else if (named && f.target!.replacements.length) for (const [ink, amount] of f.target!.replacements) clauses.push(action('become', {
-    subject: { ...count('pixel', amount), ink: f.target!.ink }, object: color(ink), destination: { preposition: 'in', term: named }, tense: 'past' }));
+    subject: { ...count('pixel', amount), ...(precise ? { distinguishTint: true as const } : {}), ink: f.target!.ink }, object: precise ? tint(ink) : color(ink), destination: { preposition: 'in', term: named }, tense: 'past' }));
   if (!f.changedPixels) clauses.push(action('stay', { subject: noun('board', { modifier: 'settled' }),
     state: 'unchanged', destination: { preposition: 'after', term: command }, tense: 'past' }));
   if (f.rectangle) {

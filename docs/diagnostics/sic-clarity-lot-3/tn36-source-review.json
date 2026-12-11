@@ -1,0 +1,670 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "07",
+  "game": "TN36",
+  "branch": "codex/sic-clarity-lot-3",
+  "readAtSha": "5d33cad5bbc3c59b551bcf3b72e61e65067426eb",
+  "reviewDate": "2026-12-10",
+  "basis": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "files": [
+      {
+        "path": "docs/diagnostics/sic-clarity-lot-3/series-07-prereview.json",
+        "sha256": "b4f2fdad89d0702a11b76f9ee3ed905dfa2a303fbe580498f591cc46746ae00d"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/TN36.json",
+        "gitBlob": "aed7f1d6e9efd87b2e6ae545c5fc017c41f91563"
+      }
+    ],
+    "artifact": {
+      "id": 16331725842,
+      "name": "choice-rationale-lot-14-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+      "bytes": 35684389,
+      "sha256": "58672acba3c4df584d3e764104d0ba82b0587103ac472495cda33f3e4a8f5e0b"
+    },
+    "counts": [
+      8,
+      11,
+      14,
+      16,
+      22,
+      26,
+      41
+    ],
+    "trace": "24bdab1f44a5b22adf32d0a61510d9dac3e5da707ce389aa04989c77db885e57",
+    "matchingPairedComparisons": [
+      1,
+      65,
+      138
+    ],
+    "historicalSampleScore": 2.1
+  },
+  "scope": "Prélecture sur F. Les 138 actions ont été retrouvées dans le journal. Les trois comparaisons de la série 07 ont été vérifiées aux offsets avec leurs empreintes, faits, décision et textes hérités. Les essais de formulation utilisent les faits F hors ligne. Le résultat sur la nouvelle source doit être vérifié par rejeu.",
+  "samples": [
+    {
+      "action": 1,
+      "id": "TN36:L1:action:1",
+      "criterion": "code.unmeasured_sequence",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 36,
+          "y": 55
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e8702e648bb9755",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3e8702e648bb9755"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 143824791,
+        "bytes": 117337,
+        "sha256": "e3aea3d945f19f16d3304e887186155853aa0d933a1b242f48815f8d8a1db703"
+      },
+      "reading": "Le grand bouton mesure deux inconnues avant tout réglage. Conserver les deux déplacements vers le bas et les colonnes en surbrillance dans la revue du résultat."
+    },
+    {
+      "action": 55,
+      "id": "TN36:L5:action:55",
+      "criterion": "code.first_separate_measurement",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 45,
+          "y": 58
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 157865045,
+        "bytes": 335813,
+        "sha256": "05f82f64738431a33296e54eb71eed2e3a424a9cbfde672c752391ca455d0ddd"
+      },
+      "reading": "La deuxième instruction surlignée montre six réglages actifs. La pièce de démonstration change de couleur. La révision 56 atteste la projection de couleur."
+    },
+    {
+      "action": 56,
+      "id": "TN36:L5:action:56",
+      "criterion": "code.prepare_measured_route",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 34,
+          "y": 33
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 158200858,
+        "bytes": 296003,
+        "sha256": "72c8d7d6d718fd96864fc3d5dd56564facaed5304c53be8a7b6bd7fca5442203"
+      },
+      "reading": "Le premier clic de réglage ouvre une sélection de quinze modifications."
+    },
+    {
+      "action": 57,
+      "id": "TN36:L5:action:57",
+      "criterion": "code.prepare_measured_route",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 34,
+          "y": 39
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:88cfd64b6bcdfcd6",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:88cfd64b6bcdfcd6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 158496861,
+        "bytes": 373462,
+        "sha256": "c87351199869db91180fd5d0c3a94be60c2fbcd379ecffadf648a014f76386f3"
+      },
+      "reading": "Une nouvelle sélection en compte quatorze. Le nombre de changements restants décroît ensuite."
+    },
+    {
+      "action": 65,
+      "id": "TN36:L5:action:65",
+      "criterion": "code.prepare_measured_route",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 59,
+          "y": 33
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:1eb17d3b3365952e",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:88cfd64b6bcdfcd6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 161440033,
+        "bytes": 363593,
+        "sha256": "e65c62c19c13c48287b28b811dd044b5a06bb44c6500da1f2cdce75d57950dd6"
+      },
+      "reading": "Why relie le motif mesuré au violet de la cible. Six modifications restent, dont le premier réglage de la sixième instruction. Check vise le basculement en ligne 34 colonne 60 et la stabilité de la pièce et des autres réglages. La couleur changera seulement si le programme exécuté produit cet effet.",
+      "facts": {
+        "columns": 6,
+        "program": [
+          "40",
+          "48",
+          "48",
+          "48",
+          "4",
+          "0"
+        ],
+        "wanted": [
+          "40",
+          "48",
+          "48",
+          "48",
+          "4",
+          "63"
+        ],
+        "unknown": [],
+        "target": [
+          4,
+          4
+        ],
+        "projected": true,
+        "routeSelection": {
+          "kind": "fewest_edits",
+          "edits": 14
+        },
+        "effects": [
+          {
+            "word": "40",
+            "fromRotations": [
+              1,
+              2,
+              3
+            ],
+            "motion": [
+              0,
+              0
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+            "turn": 1
+          },
+          {
+            "word": "48",
+            "fromScales": [
+              1
+            ],
+            "motion": [
+              0,
+              1
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+            "resize": 0
+          },
+          {
+            "word": "4",
+            "fromScales": [
+              1,
+              2,
+              3
+            ],
+            "motion": [
+              0,
+              0
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+            "resize": 1
+          },
+          {
+            "word": "63",
+            "hue": 15,
+            "motion": [
+              0,
+              0
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869"
+          }
+        ],
+        "goalPose": {
+          "scale": 2,
+          "rotation": 1,
+          "hue": 15
+        },
+        "phase": "edit",
+        "column": 5,
+        "bit": 0,
+        "remainingEdits": 6,
+        "nextOn": true,
+        "selected": [
+          59,
+          33
+        ],
+        "effect": {
+          "hue": 15,
+          "motion": [
+            0,
+            0
+          ],
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869"
+        },
+        "waiting": false
+      }
+    },
+    {
+      "action": 70,
+      "id": "TN36:L5:action:70",
+      "criterion": "code.prepare_measured_route",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 59,
+          "y": 48
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:87b60c1e9df5738c",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:88cfd64b6bcdfcd6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 163257623,
+        "bytes": 358918,
+        "sha256": "58b6fd556d3b4f993e1d9a3ae8a206856940d093e3ac922f9d0729fbaf74bf8b"
+      },
+      "reading": "Cinq réglages sont déjà actifs. Contrôler le dernier réglage en ligne 49 colonne 60 avant le lancement."
+    },
+    {
+      "action": 71,
+      "id": "TN36:L5:action:71",
+      "criterion": "code.run_matching_route",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 57,
+          "y": 58
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:71:frame:2d3eae40416291c6",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:88cfd64b6bcdfcd6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:92ab805b1c79680d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:16d311498b0399b2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:12c16d734f2bb6ae",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:aff3ec7cc44a5f60",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:69b3fddf03316869"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 163616541,
+        "bytes": 457491,
+        "sha256": "bcbb58ba7bb7bd1ae96243ee6e0b05266133b2aff55422486828f36cf3b3a2d3"
+      },
+      "reading": "Le retour montre le motif au récepteur. Le parcours exact dans l’animation est encore incertain."
+    },
+    {
+      "action": 103,
+      "id": "TN36:L7:action:103",
+      "criterion": "code.unmeasured_sequence",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 57,
+          "y": 58
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:102:frame:8cc290506a06ff6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:101:frame:6dda4f7973cb764f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:100:frame:67e0c11911a05962"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 174233874,
+        "bytes": 361303,
+        "sha256": "0119beef86729189a80de2c184339109d31c6d25ff8e50a7ad85f7351c92c6b0"
+      },
+      "reading": "Le programme entièrement éteint garde la pièce en place pendant les six temps. Le retour de révision 104 est la preuve distincte du mot d’attente."
+    },
+    {
+      "action": 114,
+      "id": "TN36:L7:action:114",
+      "criterion": "code.run_matching_route",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 57,
+          "y": 58
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:114:frame:b2098fbf5d1a7e95",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:105:frame:0e168ce7f75c800c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:102:frame:8cc290506a06ff6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:101:frame:6dda4f7973cb764f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:100:frame:67e0c11911a05962",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:104:frame:fdc523abdc1d2c88"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 177724332,
+        "bytes": 380472,
+        "sha256": "8dba5357af301c4c4bd5f5c586fecec7cd6f7a2f3e8c7d098c983ad034f860d0"
+      },
+      "reading": "La révision 115 conserve les cases bloquées pour les indices internes 2 à 5, soit les pas 3 à 6."
+    },
+    {
+      "action": 124,
+      "id": "TN36:L7:action:124",
+      "criterion": "code.run_matching_route",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 57,
+          "y": 58
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:124:frame:3b140c1d5c860790",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:115:frame:b2098fbf5d1a7e95",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:102:frame:8cc290506a06ff6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:100:frame:67e0c11911a05962",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:104:frame:fdc523abdc1d2c88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:114:frame:b2098fbf5d1a7e95"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 181140792,
+        "bytes": 399382,
+        "sha256": "52300f699f3da30f0232a9eb9ecbfacdb4ecdac26fb6ee7639d062187a17052c"
+      },
+      "reading": "Le premier trajet se termine sur une case qui permet de reprendre le programme."
+    },
+    {
+      "action": 132,
+      "id": "TN36:L7:action:132",
+      "criterion": "code.run_matching_route",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 57,
+          "y": 58
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:132:frame:4d11ddf74aebff2a",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:125:frame:453f7c3df322f1d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:104:frame:fdc523abdc1d2c88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:115:frame:b2098fbf5d1a7e95",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:124:frame:3b140c1d5c860790"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 183778092,
+        "bytes": 378672,
+        "sha256": "79d1f30061c22c3466a6b697eccba4dd58b65190c599f9d7d00c9c14a2db65f3"
+      },
+      "reading": "Le deuxième trajet laisse la pièce sur le départ conservé (5,1) en coordonnées internes."
+    },
+    {
+      "action": 138,
+      "id": "TN36:L7:action:138",
+      "criterion": "code.run_matching_route",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 57,
+          "y": 58
+        }
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:138:frame:6a40152f9cbd7697",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:133:frame:6ca26c983a857be0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:125:frame:453f7c3df322f1d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:104:frame:fdc523abdc1d2c88",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:115:frame:b2098fbf5d1a7e95",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:132:frame:4d11ddf74aebff2a"
+      ],
+      "detail": {
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 185763640,
+        "bytes": 389281,
+        "sha256": "7a0780999fee9c1c6484d603edb4d03df26d53596a19811ec35cabad9560c202"
+      },
+      "reading": "Les réglages correspondent au parcours de coût minimal. La pause au quatrième pas est attestée séparément des trois mouvements mesurés. La cible interne (2,1), d’origine (33,4) et de pas 4, est visible en ligne 10 colonne 43. Contrôler les six temps dans l’ordre puis distinguer l’arrivée animée du résultat officiel.",
+      "facts": {
+        "columns": 6,
+        "program": [
+          "32",
+          "48",
+          "32",
+          "0",
+          "32",
+          "33"
+        ],
+        "wanted": [
+          "32",
+          "48",
+          "32",
+          "0",
+          "32",
+          "33"
+        ],
+        "unknown": [],
+        "target": [
+          2,
+          1
+        ],
+        "projected": true,
+        "routeSelection": {
+          "kind": "fewest_edits",
+          "edits": 5
+        },
+        "effects": [
+          {
+            "word": "32",
+            "motion": [
+              -1,
+              0
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:103:frame:f7f46a3db574a771"
+          },
+          {
+            "word": "48",
+            "motion": [
+              0,
+              1
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:125:frame:453f7c3df322f1d3"
+          },
+          {
+            "word": "33",
+            "motion": [
+              0,
+              -1
+            ],
+            "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:133:frame:6ca26c983a857be0"
+          }
+        ],
+        "hazard": {
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:115:frame:b2098fbf5d1a7e95",
+          "steps": [
+            {
+              "cells": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "instruction": 2
+            },
+            {
+              "cells": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "instruction": 3
+            },
+            {
+              "cells": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "instruction": 4
+            },
+            {
+              "cells": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "instruction": 5
+            }
+          ]
+        },
+        "phase": "run"
+      },
+      "retainedWait": {
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:104:frame:fdc523abdc1d2c88",
+        "word": "0"
+      }
+    }
+  ],
+  "sourceFiles": [
+    "src/sic/code-route.ts",
+    "src/sic/choice-code-route-step.ts",
+    "tests/sic-choice-code-route-step.test.ts"
+  ],
+  "constraints": "Le producteur local du programme enrichit les choix de réglage final de couleur et les exécutions directes chronométrées. Aucune modification de la recherche, des commandes, des phrases héritées, de la grammaire ou des retours communs. Les quatre témoins de prévisualisation A20, A50, A72 et A98 restent au producteur partagé.",
+  "checks": {
+    "typecheck": "TypeScript strict ciblé",
+    "targetedTests": 22,
+    "newTests": 4,
+    "guardCases": [
+      "sélection voisine ou mauvais bit",
+      "coût initial confondu avec les réglages restants",
+      "couleur incompatible ou preuve absente",
+      "attente, effet ou obstacle sans référence",
+      "mot ambigu ou manquant",
+      "case prévue bloquée",
+      "autre bouton ou autre position de départ"
+    ],
+    "offline": {
+      "reconstructedOriginalClauses": 134,
+      "changedWhy": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        138
+      ],
+      "newCheck": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        138
+      ],
+      "otherProgramCertificatesUnchanged": 127,
+      "serialization": "splitNativeState et captureChoiceRationale sur les 134 choix du programme F"
+    }
+  },
+  "nextAction": "Rejouer TN36 depuis L1. Vérifier les 138 gestes et les comparaisons depuis les retours A55 et A103. Relire en continu A50–71 et A98–138, dont les interactions de A114, A124 et A132. Qualifier Why, Check et Observed séparément.",
+  "newAdmissions": 0
+}

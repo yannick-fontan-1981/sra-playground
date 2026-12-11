@@ -182,7 +182,16 @@ export function observeDirectionalReturn(
   const transient = signals && !measured.totalPixels ? transientOnStillBoard(before, signals.after.frames) : undefined;
   const publicResponse = commandsUnchanged || available.length || unavailable.length || transient
     ? { available, unavailable, commandsUnchanged, transient } : undefined;
+  // No subject crop was supplied. Retain both full public frames only for
+  // an independently measured still return. A match does not prove contact.
+  const decision = scope.decision;
+  const same = decision && !decision.sprites.length && commandsUnchanged && !transient
+    && scope.fromLevel === scope.toLevel && !scope.restart && scope.frameCount === 1
+    && signals.after.frames.length === 1 && signals.before.state === signals.after.state
+    && signals.after.frames[0]?.length === after.length && after.every((row,y) =>
+      signals.after.frames[0]![y]?.length === width && row.every((v,x) => v === signals.after.frames[0]![y]![x]));
   return { ...scope, changes: previewChangedRegions(before, after, remaining), translation, stationary,
+    ...(same ? { decision: { ...decision, sprites: [{ label: 'Unchanged board', before, after }] } } : {}),
     ...(publicResponse ? { publicResponse } : {}) };
 }
 

@@ -212,7 +212,7 @@ test('material demand: a witnessed intermediate recipe is not asserted to satisf
 test('material demand: retained distance order must not replace observed stock order or a protective diversion', () => {
   assert.match(text(mergeDemandChoice({ ...merge, variant: 'split', intent: 'deliver', criterion: 'nearest_assignment', reserved: 2 }, refs)), /selected assignment minimizes.*distance.*eligible assignment.*preserves 2 reserved pieces/);
   assert.match(text(mergeDemandChoice({ ...merge, intent: 'deliver', criterion: 'stock_order_farthest_click' }, refs)), /observed order ranks.*matching piece first/);
-  assert.match(text(mergeDemandChoice({ ...merge, variant: 'protect', intent: 'divert', criterion: 'maximum_clearance', beforeClearance: 2, projectedClearance: 8, reserved: 1 }, refs)), /requires 1 reserved piece.*8 projected pixels exceed 2 observed pixels/);
+  assert.match(text(mergeDemandChoice({ ...merge, variant: 'protect', intent: 'divert', criterion: 'maximum_clearance', beforeClearance: 2, projectedClearance: 8, reserved: 1 }, refs)), /requires 1 reserved piece.*planned click would leave a gap of 2 pixels.*should increase the clearance to 8 pixels/);
 });
 
 test('joint material demand: a quiet command uses autonomous motion; a pull and a complete modeled return have other reasons', () => {

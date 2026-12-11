@@ -1,0 +1,370 @@
+{
+  "SS01": {
+    "series": "18",
+    "source": "4e150e339e9c67a20b45757a5d8c498ebf0bd8f6",
+    "complete": 61,
+    "total": 88,
+    "score": 3.5,
+    "moments": [
+      "SS01:L1:action:1",
+      "SS01:L1:action:2",
+      "SS01:L1:action:3",
+      "SS01:L1:action:7",
+      "SS01:L1:action:8",
+      "SS01:L1:action:12",
+      "SS01:L1:action:14",
+      "SS01:L1:action:23",
+      "SS01:L1:action:25",
+      "SS01:L1:action:27",
+      "SS01:L2:action:37",
+      "SS01:L2:action:38",
+      "SS01:L2:action:41",
+      "SS01:L2:action:42",
+      "SS01:L2:action:45",
+      "SS01:L2:action:49",
+      "SS01:L2:action:50",
+      "SS01:L2:action:51",
+      "SS01:L2:action:57",
+      "SS01:L2:action:61",
+      "SS01:L2:action:66",
+      "SS01:L2:action:68",
+      "SS01:L3:action:69",
+      "SS01:L3:action:70",
+      "SS01:L3:action:74",
+      "SS01:L3:action:75",
+      "SS01:L3:action:76",
+      "SS01:L3:action:77",
+      "SS01:L3:action:78",
+      "SS01:L3:action:79",
+      "SS01:L3:action:81",
+      "SS01:L3:action:89",
+      "SS01:L3:action:91",
+      "SS01:L3:action:95",
+      "SS01:L3:action:98",
+      "SS01:L3:action:106",
+      "SS01:L3:action:108",
+      "SS01:L3:action:110",
+      "SS01:L4:action:111",
+      "SS01:L4:action:112",
+      "SS01:L4:action:113",
+      "SS01:L4:action:118",
+      "SS01:L4:action:121",
+      "SS01:L4:action:122",
+      "SS01:L4:action:160",
+      "SS01:L4:action:188",
+      "SS01:L5:action:190",
+      "SS01:L5:action:197",
+      "SS01:L5:action:198",
+      "SS01:L5:action:199",
+      "SS01:L5:action:204",
+      "SS01:L5:action:215",
+      "SS01:L5:action:217",
+      "SS01:L5:action:218",
+      "SS01:L5:action:219",
+      "SS01:L5:action:222",
+      "SS01:L5:action:229",
+      "SS01:L5:action:237",
+      "SS01:L5:action:238",
+      "SS01:L6:action:263",
+      "SS01:L6:action:272",
+      "SS01:L6:action:301",
+      "SS01:L6:action:318",
+      "SS01:L6:action:319",
+      "SS01:L6:action:364",
+      "SS01:L7:action:375",
+      "SS01:L7:action:376",
+      "SS01:L7:action:396",
+      "SS01:L7:action:399",
+      "SS01:L8:action:404",
+      "SS01:L8:action:406",
+      "SS01:L8:action:407",
+      "SS01:L8:action:425",
+      "SS01:L8:action:434",
+      "SS01:L8:action:438",
+      "SS01:L8:action:440",
+      "SS01:L8:action:441",
+      "SS01:L8:action:442",
+      "SS01:L8:action:443",
+      "SS01:L8:action:444",
+      "SS01:L6:reset:279",
+      "SS01:L1:action:36",
+      "SS01:L4:action:189",
+      "SS01:L5:action:250",
+      "SS01:L6:action:251",
+      "SS01:L6:action:366",
+      "SS01:L7:action:367",
+      "SS01:L7:action:403"
+    ],
+    "missing": [
+      {
+        "id": "SS01:L1:action:8",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L1:action:12",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L1:action:14",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L1:action:23",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L1:action:25",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L1:action:27",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L2:action:42",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L2:action:45",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L2:action:49",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L2:action:50",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L2:action:57",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L2:action:61",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L2:action:66",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L2:action:68",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L3:action:69",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L3:action:75",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L3:action:76",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L3:action:78",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L3:action:106",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L4:action:121",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L5:action:198",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L5:action:199",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L5:action:204",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L5:action:215",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L7:action:396",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L8:action:425",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS01:L1:action:36",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      }
+    ]
+  },
+  "SS05": {
+    "series": "18",
+    "source": "4e150e339e9c67a20b45757a5d8c498ebf0bd8f6",
+    "complete": 26,
+    "total": 36,
+    "score": 3.6,
+    "moments": [
+      "SS05:L1:action:1",
+      "SS05:L1:action:2",
+      "SS05:L1:action:3",
+      "SS05:L1:action:4",
+      "SS05:L1:action:11",
+      "SS05:L1:action:18",
+      "SS05:L1:action:19",
+      "SS05:L1:action:31",
+      "SS05:L1:action:32",
+      "SS05:L1:action:33",
+      "SS05:L1:action:36",
+      "SS05:L2:action:37",
+      "SS05:L2:action:41",
+      "SS05:L2:action:90",
+      "SS05:L2:action:101",
+      "SS05:L3:action:102",
+      "SS05:L3:action:139",
+      "SS05:L3:action:140",
+      "SS05:L4:action:153",
+      "SS05:L4:action:230",
+      "SS05:L4:action:231",
+      "SS05:L4:action:239",
+      "SS05:L5:action:253",
+      "SS05:L5:action:262",
+      "SS05:L7:action:297",
+      "SS05:L7:action:305",
+      "SS05:L7:action:312",
+      "SS05:L8:action:389",
+      "SS05:L3:action:152",
+      "SS05:L5:action:240",
+      "SS05:L5:action:270",
+      "SS05:L6:action:271",
+      "SS05:L6:action:296",
+      "SS05:L7:action:355",
+      "SS05:L8:action:356",
+      "SS05:L8:action:393"
+    ],
+    "missing": [
+      {
+        "id": "SS05:L1:action:4",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS05:L1:action:11",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS05:L1:action:18",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS05:L4:action:230",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS05:L4:action:231",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS05:L4:action:239",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS05:L5:action:253",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS05:L7:action:297",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS05:L7:action:305",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      },
+      {
+        "id": "SS05:L7:action:312",
+        "triplet": false,
+        "facts": true,
+        "prior": true
+      }
+    ]
+  }
+}

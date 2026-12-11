@@ -32,6 +32,8 @@ const nearest = (zones: readonly NativeBox[], at: NativePoint) =>
   [...zones].sort((a, b) => distance(center(a), at) - distance(center(b), at))[0];
 const ofDemand = (piece: Item, demand: SquareDemand) => piece.ink === demand.ink && width(piece.box) === demand.side;
 
+export { glyphs as observedMixedGlyphs };
+
 function glyphs(rows: NativeRows, [left, top, right, bottom]: NativeBox, inks: readonly number[]): Shape[] {
   const visited = new Set<string>(), shapes: Shape[] = [];
   for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {

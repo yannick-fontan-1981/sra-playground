@@ -1,0 +1,1376 @@
+{
+  "game": "POLA",
+  "series": "11",
+  "source": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7",
+  "run": "48605302427",
+  "artifact": "16434745426",
+  "manifestSha256": "0d6eed41cf5f2f65c3e899a28fd05e9cba3f5311df5236792a492933d7473b28",
+  "whiteAdmissionsAdded": 0,
+  "scope": "Comparaison des champs des seules actions listées. Le paquet de chaque geste fournit le résumé, les faits du choix, le reçu et les images. Les deux versions anglaises sont dans la chronologie au même indice, à partir de 1.",
+  "proofPaths": {
+    "Why": [
+      "summary.choice.facts",
+      "summary.choice.evidence",
+      "before"
+    ],
+    "Check": [
+      "summary.choice.expected",
+      "summary.choice.facts",
+      "before"
+    ],
+    "Observed": [
+      "receipt.nativeCheck",
+      "before.frame",
+      "after.frame",
+      "after.frames",
+      "after.levelsCompleted"
+    ]
+  },
+  "rating": {
+    "overall": 2.8,
+    "dimensions": {
+      "clarity": 2.5,
+      "fidelity": 3.5,
+      "continuity": 2.5,
+      "evidence": 3.5,
+      "decisiveCoverage": 2
+    }
+  },
+  "findings": [
+    "Les 40 gestes couvrent six niveaux et 113 images de retour. Les textes Why et Check sont ceux de la revue b6a4e4. Les comparaisons de A1–2 puis A39–40 restent les plus précises.",
+    "À A23 la cible L5C6 est couverte à l’image 2 puis libre dès la troisième. À A38 une autre pièce que celle qui tourne traverse L6C8 à l’image 3. L’arrêt en L4C8 et L5C8 prépare le choix de A39.",
+    "À A40 la pièce sélectionnée rejoint L6C8 et y reste des images 3 à 5. Le compteur valide le niveau. Cette comparaison ne prouve pas que la durée seule détermine la réussite.",
+    "Les 36 contrôles composés de A3 à A38 manquent. À A23 et A38 le contrôle hérité « stays empty » est lui-même trompeur. Il faut vérifier séparément le passage pendant le mouvement et la case occupée à l’arrêt. À A39 il reste à décrire le transfert du repère de sélection sans mouvement."
+  ],
+  "counts": {
+    "actions": 40,
+    "proposed": {
+      "Why": 4,
+      "Check": 4,
+      "Observed": 3
+    },
+    "orange": 109
+  },
+  "actions": {
+    "1": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 0,
+        "bytes": 77002,
+        "summarySha256": "62a1bb02051db24b4343f75ce3b3da6e93621c54a90d3fac7e08b99d35728f27",
+        "beforeSha256": "d1ee65f207d490cee8866a3e835bdb29c088ab6180d9e9ec8f5ca4af288828b3",
+        "afterSha256": "e8b643f66e34662ba836bd6ea6f3662d34e74e982db53e6ee905c8bc12fb7079",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:c3a7becb1324bb0c",
+      "criterion": "orientation.select_across_axis.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La ligne horizontale explique le choix. Les faces sont déjà alignées en (42,26), la pièce à faire tourner est en (22,26) et la cible en (27,26). L’hérité obligeait à deviner quelle pièce cliquer.",
+          "candidateSha256": "d5a2f1593a8a6f293abff8a648ee0e6cec35f1c2752588bd8f353361e1b45819",
+          "legacySha256": "65efd3893011fe4b5b47c73c93985863507ed1a21f393e350b030cb6fe62c4dd"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La marque est à chercher en (22,26). Le contrôle conserve l’immobilité des deux pièces et de leurs orientations avant le tour.",
+          "candidateSha256": "e5c15118b7a7265c56145f74ad536480b3ed3c27b44620ffeae290b06c718725",
+          "legacySha256": "760a07833ceaa06f2ddfb4a8915670a2cb3dbc72ada89a318543f13a9583328e"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le seul changement de pixel est la marque au centre de la pièce en (22,26). Le compteur n’en dit ni le sens ni l’absence de mouvement.",
+          "candidateSha256": "a08d23710b4326263f6e5dfc5ee90a9346267d0422ea643319fd3a9312fbc2e9",
+          "legacySha256": "532fde3e152fe16a13a411dc0f6dd1849d9688652e66cbd9ac370041571440aa"
+        }
+      }
+    },
+    "2": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 77002,
+        "bytes": 118006,
+        "summarySha256": "386cfa21c89546108d7cd7f7abf72d18385c0e4af6f66b3f5aa749e542a40e0e",
+        "beforeSha256": "e8b643f66e34662ba836bd6ea6f3662d34e74e982db53e6ee905c8bc12fb7079",
+        "afterSha256": "ecb41514750bf92c15aada91635fe1fe6a00e7ea0b522ad62a8f174901b50e2b",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:69059be2a23300fd",
+      "criterion": "orientation.test_marked_alignment.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le texte relie la marque obtenue A1 à la pièce en (22,26). Il situe l’autre orientation et la cible, et distingue l’essai de Right d’une rotation déjà mesurée.",
+          "candidateSha256": "4909d43fdac4ea414c052906c23e6884623ac2911bc79e7c554f0ed72d8f42a1",
+          "legacySha256": "86eae390ef289b28872bbf04abd34422f3f0ca1a9bac4bff764d20d55d6c0a2c"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "La case est repérée en (27,26). Le contrôle conserve séparément l’occupation et la validation officielle, deux faits à vérifier.",
+          "candidateSha256": "8428bffebbfeaacd737f47d2ced366ccd32c9f0675d47f078359117bb584a6c8",
+          "legacySha256": "4ee1de26772c4e4f6c393996b049cb0a2b32a9b706cb2a0a0ad3081e240d3dbd"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le score perd la preuve physique. À l’image 1 la pièce tourne, à l’image 2 elle couvre la cible en (27,26). L’autre pièce continue ensuite de bouger.",
+          "candidateSha256": "fb26638db30cb79c5da199b1b8e3b10379fa465f1b6d4369c39ad77dd0397c82",
+          "legacySha256": "c6128ccddd8e5e3482e67d484b9dace5b2a19db8f359445259eb1bcc1141e473"
+        }
+      }
+    },
+    "3": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 195008,
+        "bytes": 109153,
+        "summarySha256": "753c02ab65ab758030d7a92c634c1a4593f429728f3e36bb3317b25a8da10b6f",
+        "beforeSha256": "ecb41514750bf92c15aada91635fe1fe6a00e7ea0b522ad62a8f174901b50e2b",
+        "afterSha256": "2be6ccba4f3e09ea502dd41439f2924455673779fbde64f748d65b1d68d545cd",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:3:frame:fc08036af2a997e0",
+      "criterion": "poles.pair_stage_0",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La pièce en L4C5 est située mais le composé enlève la cible L4C2 et le motif de départage. Si la paire s’écarte, seule cette pièce peut y finir.",
+          "candidateSha256": "6f538619e4748320362df8e6c093ab553d646533cffc0e5b35c8dec020f01a64",
+          "legacySha256": "515ab9b0376e1f5da8234961a163f23dae69d9953faa9f8984280c03cb3ec69c"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Il faut distinguer la marque en L4C5 d’une rotation ou d’un déplacement de la paire.",
+          "candidateSha256": null,
+          "legacySha256": "991e6c9c1a55238f13a51d629aff73cdbf4d3753b810615c03b3b65a41f17ed3"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le changement d’un pixel ne nomme pas la sélection en L4C5 et ne confirme pas que la paire est restée en place.",
+          "candidateSha256": "a08d23710b4326263f6e5dfc5ee90a9346267d0422ea643319fd3a9312fbc2e9",
+          "legacySha256": "0775d9c31be4da1be2f7fde26b6f84bc09db910577bf2c22e485c08cbe278db1"
+        }
+      }
+    },
+    "4": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 304161,
+        "bytes": 94951,
+        "summarySha256": "e5b55325b70ee651b1976e22ffd7e947901697e2c4fe8bb561666f12611bb902",
+        "beforeSha256": "2be6ccba4f3e09ea502dd41439f2924455673779fbde64f748d65b1d68d545cd",
+        "afterSha256": "cf2074c2be290cb77e712b5e466f8f32bd209aeb2074abe30b879fa75a6a8b05",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:9671f9665b532bf8",
+      "criterion": "poles.pair_stage_1",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé abandonne l’étape intermédiaire. Il faut d’abord sortir de l’axe sans changer de case avant de retourner la face opposée sur cet axe.",
+          "candidateSha256": "24b9952e8a977c7aa594a1f2428f1078a27b075b06b98d9bd966d4e603b0f0b0",
+          "legacySha256": "10e2d67145d6b271385c72474d7f1001589633351003524bc9a8efdfb1bbb8d1"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour le tour de la seule pièce sélectionnée sans déplacement des deux pièces.",
+          "candidateSha256": null,
+          "legacySha256": "2063486630adfc6052b738106e10920613a638d0640b7374e570b281da36d2b9"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les 14 pixels n’identifient ni le tour de la pièce en L4C5 ni le maintien de la partenaire en L4C6. C’est ce retour qui permet de poursuivre.",
+          "candidateSha256": "3db233384b9f45f539d970bc6be258ec238762f54c5bff43f7aa80889ecc4619",
+          "legacySha256": "ee49dd5e751d1bc9e00fce468bd18b23ec7267979b7319d31b88cef6a002a8c5"
+        }
+      }
+    },
+    "5": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 399112,
+        "bytes": 155256,
+        "summarySha256": "c2681d9af57972d87a2c93d7e820703d7fa5dc1daebd4390df8a43b4f4e2878c",
+        "beforeSha256": "cf2074c2be290cb77e712b5e466f8f32bd209aeb2074abe30b879fa75a6a8b05",
+        "afterSha256": "1cc6331ecd127b8d09722cadc9813a0042f81dadcfd23167afa5db663cf6853a",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:49c2f76b252a9f51",
+      "criterion": "poles.pair_stage_2",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Les positions sont inchangées, mais l’orientation a déjà changé à A4. « Stayed unchanged » brouille la distinction et la raison du deuxième tour disparaît.",
+          "candidateSha256": "84028d570b15f3339c96662ff87e69406eea8014f1b7d2a552ce705e6ba40e7a",
+          "legacySha256": "31f258d9de3cd6630b125d65d53bc1d6b9168044c0aa86cd9d55a359c3bb014a"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour les deux destinations distinctes L4C2 et L4C10.",
+          "candidateSha256": null,
+          "legacySha256": "05a0a6a7aac5df86cf3bdceea7ed0320072c11e0f1d44e4ee807dd23b17f03c8"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "L’image 4 montre l’arrivée en L4C2. La partenaire rejoint L4C10 à l’image 5. La seule fin du niveau omet l’observation du marqueur.",
+          "candidateSha256": "cdf3723abe7e555d9ee21bf0c82473e982679a19be3cb933699998d50ffb2927",
+          "legacySha256": "c6128ccddd8e5e3482e67d484b9dace5b2a19db8f359445259eb1bcc1141e473"
+        }
+      }
+    },
+    "6": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 554368,
+        "bytes": 154152,
+        "summarySha256": "71180d2791d52a462365cac5a7301b4ff98585e7143d1bd771d15c9695c198ff",
+        "beforeSha256": "1cc6331ecd127b8d09722cadc9813a0042f81dadcfd23167afa5db663cf6853a",
+        "afterSha256": "1f7b7f23d3b66ae6067376394a4a3bf7e2204f36795b9a89f322168307253ee6",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:6:frame:f8da2c32da27e3e3",
+      "criterion": "poles.network_direct_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le texte garde les quatre commandes et L5C2 mais perd la cible L3C3 et la réutilisation des tours mesurés.",
+          "candidateSha256": "f5229278777d8ec66ff6f52beae3b7edabc6fa1ea2c412e49e382e9a7a1a8bdf",
+          "legacySha256": "c5aff17b04d58c0669a5a91e720d66ee4ca2bae741b17f424b4ad20a74f7f394"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L5C2 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L5C2 et la conservation des cases et des orientations.",
+          "candidateSha256": "a08d23710b4326263f6e5dfc5ee90a9346267d0422ea643319fd3a9312fbc2e9",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "7": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 708520,
+        "bytes": 124862,
+        "summarySha256": "2d7e91c769cb4c7ff858f31305964092628ce48044829144266bf05bbbd0438e",
+        "beforeSha256": "1f7b7f23d3b66ae6067376394a4a3bf7e2204f36795b9a89f322168307253ee6",
+        "afterSha256": "987b313b3fdb8ff22681f18d62572095d9df703add7be95b64176cf4d7632dc4",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:7:frame:c4e8c340e7dfbb64",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le compte de trois commandes reste. Il ne dit pas quelle pièce tourne en L5C2, ni pourquoi le tour sur place prépare le suivant.",
+          "candidateSha256": "9a6e5044e5d17b2054836d4c019ac617598b21541b8c86a1994d9561d094cd86",
+          "legacySha256": "33193ff6109d0f4b262a5837b4154ddaebaeb5ca9a92aa48d12ccdc0b0b79e31"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels modifiés ne décrivent ni le quart de tour horaire en L5C2 ni le maintien des cases occupées.",
+          "candidateSha256": "3db233384b9f45f539d970bc6be258ec238762f54c5bff43f7aa80889ecc4619",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "8": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 833382,
+        "bytes": 171072,
+        "summarySha256": "3bcee24832e7aea35511907f10d82a7091e9ed6ee0dbe2d7a3abdb5f90b000a6",
+        "beforeSha256": "987b313b3fdb8ff22681f18d62572095d9df703add7be95b64176cf4d7632dc4",
+        "afterSha256": "e7e612520db04571c7add210fc8db5328f183173d804dd15e2cd3906a3959903",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:8:frame:a9967c6170904854",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le compte passe à deux, mais le même texte ne situe plus la rotation en L5C2. La nouvelle position L5C3 est déterminante pour le prochain tour.",
+          "candidateSha256": "2a7fb348e5f6a994667e6570f13df750435ce4daa1b22fef5159ba939f4cbc41",
+          "legacySha256": "bd750f7b22863bd25ecd39b3f34f5c75e408f7aca05f0db4d8074115db6a1532"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier les nouvelles cases L5C3 et L5C5.",
+          "candidateSha256": null,
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Un motif déplacé ne restitue ni le quart de tour ni les deux arrivées en L5C3 et L5C5. La cible est encore libre.",
+          "candidateSha256": "0d418ccd12669eb3d3a10bc774baed350802cd56b3d1900cccd3b5800b6dbefc",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "9": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 1004454,
+        "bytes": 194327,
+        "summarySha256": "e063d6158ea8a456360ed20acec640eb898673dd742a7cb5473c1df5990c8bc9",
+        "beforeSha256": "e7e612520db04571c7add210fc8db5328f183173d804dd15e2cd3906a3959903",
+        "afterSha256": "d95e6d3c28d349efee0d6db719ac18094611568672b87c30106ff0544e03d0db",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:9:frame:cc5f58907f367135",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Une seule commande reste. Le texte ne situe plus la sélection en L5C3 ni le fait qu’une autre pièce peut atteindre L3C3.",
+          "candidateSha256": "471c13aba23871ee7dad08e0b3d4f857510b625ba7b2688aca60a85d3897d6a5",
+          "legacySha256": "c7450edb3a599be45697c25741e8950e5c59e21355a31bd1fadfa8c85264b354"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier les nouvelles cases L3C3 et L4C3.",
+          "candidateSha256": null,
+          "legacySha256": "7e89d6f33a50ca80ae5cf8d90c74abf99d06fb5f8a8d16f1859b47007d440c45"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "L’image 2 montre la partenaire sur la cible L3C3. La pièce tournée est en L4C3. Le score seul perd cette distinction.",
+          "candidateSha256": "1a469091450073cfac3459796d3ad281d29dd899099bf324eaf658fc92d0acdc",
+          "legacySha256": "c6128ccddd8e5e3482e67d484b9dace5b2a19db8f359445259eb1bcc1141e473"
+        }
+      }
+    },
+    "10": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 1198781,
+        "bytes": 167526,
+        "summarySha256": "15330883a37e9e46913635d5d57c28aa9205f70038ec99b3a3a3f28cd96ee39c",
+        "beforeSha256": "d95e6d3c28d349efee0d6db719ac18094611568672b87c30106ff0544e03d0db",
+        "afterSha256": "5ae80841a9088948202b740b6782b8b2d21e60b7669f68aed7a8e2afb503cc6b",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:10:frame:2442c7bd27e604ec",
+      "criterion": "poles.network_direct_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le trajet de sept gestes conserve la sélection en L5C2. Il perd l’emplacement L6C6 de la cible et l’emploi des commandes apprises.",
+          "candidateSha256": "c249526c4130d7a7d3134d5bb55fa999f264a344c5d22a947a5c3d5dc9acf6f0",
+          "legacySha256": "370c600b18f5cae6cde6efdb235f4bf81431cef364ce5bdd20ce9b511fe8793a"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L5C2 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L5C2 et la conservation des cases et des orientations.",
+          "candidateSha256": "a08d23710b4326263f6e5dfc5ee90a9346267d0422ea643319fd3a9312fbc2e9",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "11": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 1366307,
+        "bytes": 163560,
+        "summarySha256": "64107298c62cc8fb2ac3c2ac71088c97a988358552f9e320c4de66e50a18f2a2",
+        "beforeSha256": "5ae80841a9088948202b740b6782b8b2d21e60b7669f68aed7a8e2afb503cc6b",
+        "afterSha256": "b8ea76d0d876cb135c72d8265fca97504fd471afc5ae458dd4a1c1d0205165cf",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:11:frame:c9b2beb2af8ce0ab",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le coût de six gestes ne suffit pas. Le texte ne situe plus la pièce en L5C2 ni la cible en L6C6.",
+          "candidateSha256": "d8f7d5c480e7cd3fcee9dfb661f76544d9e24fd12ad71c72da3771e20dd881b9",
+          "legacySha256": "5ce90ebb45af3d333e3f45b71b0c4b09a33a59790ee1c18b19fd1750b953fad1"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels modifiés ne décrivent ni le quart de tour horaire en L5C2 ni le maintien des cases occupées.",
+          "candidateSha256": "3db233384b9f45f539d970bc6be258ec238762f54c5bff43f7aa80889ecc4619",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "12": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 1529867,
+        "bytes": 218394,
+        "summarySha256": "f7f0c081cfee487131f35949a2c27b1bf18d82b850bcc86de66d8da9c528e943",
+        "beforeSha256": "b8ea76d0d876cb135c72d8265fca97504fd471afc5ae458dd4a1c1d0205165cf",
+        "afterSha256": "6653869132b001ea8b77a1f72e149995da31633255e004ae3fe4cc580193eadc",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:12:frame:da18eafc9a227ca1",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Même formule qu’à A11 malgré le déplacement maintenant prévu du couple. Le lecteur ne sait plus où regarder en ligne 5.",
+          "candidateSha256": "39acbd4d0f8652a50b6bb75c4e8d20f05bcb4c8c27b93454f1a29b9d8dfc5436",
+          "legacySha256": "02f038073961367aa0a55e4112ad41718fdde33ebd15fc1d0304c7853a48927b"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier les nouvelles cases L5C5 et L5C6.",
+          "candidateSha256": null,
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels modifiés ne décrivent ni le quart de tour horaire en L5C2 ni les nouvelles cases L5C5 et L5C6.",
+          "candidateSha256": "6c395de26fb263c292e1ee344429a2b84b60d93a13e49cbf352366962399ea9f",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "13": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 1748261,
+        "bytes": 209318,
+        "summarySha256": "db86a926df1de4e47da2b4a0daf3290eb43c5cc762acb0a05f50fc199638fc29",
+        "beforeSha256": "6653869132b001ea8b77a1f72e149995da31633255e004ae3fe4cc580193eadc",
+        "afterSha256": "814de38917aa929e4f342678b6ddb0f226e1ad948bc79bb5dc2b82774969033b",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:13:frame:2ebc73f171d6f277",
+      "criterion": "poles.network_direct_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le texte nomme la pièce en L5C6. Il ne rappelle pas la cible L6C6 juste en dessous et laisse deviner pourquoi changer de pièce.",
+          "candidateSha256": "90bcca30043f40e6684a4938b839d60fe323ad9034723ca47933566dc476ef27",
+          "legacySha256": "7cec4e577f5eba79bd280acc2bd560dce4499e282295ffe22eccfd38b377bfd0"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L5C6 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L5C6 et la conservation des cases et des orientations.",
+          "candidateSha256": "ff4ee3fc3617c72a685c1b36366fac8811873410efc997e76f0096b564a3efa0",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "14": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 1957579,
+        "bytes": 189171,
+        "summarySha256": "b858c7ccdc5381d7c75c1c9dc4d2aec3a4d835a8d6f2f8df9a469ef0750c903f",
+        "beforeSha256": "814de38917aa929e4f342678b6ddb0f226e1ad948bc79bb5dc2b82774969033b",
+        "afterSha256": "d8da556019cb2d78afe0add6d1bbc60b3ebdfcbd5ba7ad89a87b61edb6ae6007",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:055402d8e487c369",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le composé ne désigne plus la pièce en L5C6 qui doit tourner avant la sélection de sa partenaire en L8C6.",
+          "candidateSha256": "9a6e5044e5d17b2054836d4c019ac617598b21541b8c86a1994d9561d094cd86",
+          "legacySha256": "97d53644484ca665eb6fa5b820d8de92d95898f92906c14cfd62abc390dd5486"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels modifiés ne décrivent ni le quart de tour horaire en L5C6 ni le maintien des cases occupées.",
+          "candidateSha256": "3db233384b9f45f539d970bc6be258ec238762f54c5bff43f7aa80889ecc4619",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "15": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 2146750,
+        "bytes": 197223,
+        "summarySha256": "908e0a4765b3bfcf2f4951ac47f79e85fa6a543b3e2f7abc0fef7a46184b76f0",
+        "beforeSha256": "d8da556019cb2d78afe0add6d1bbc60b3ebdfcbd5ba7ad89a87b61edb6ae6007",
+        "afterSha256": "6f9612ad3a023531a6c9d1994112d5c25263be943e5930efe4c5584e2d571b04",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:15:frame:a1688ff49aa678e1",
+      "criterion": "poles.network_direct_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La sélection en L8C6 est conservée mais la cible L6C6 dans la même colonne a disparu. La relation avec la pièce tournée à A14 reste implicite.",
+          "candidateSha256": "1d4238ac0aacfa0cd3c9a38773280ad9a39510cec50166592a93f15ad0c7f58b",
+          "legacySha256": "c647524775cae07540374e082b13c3ba3606c80fffa469a50d11cb027abbd7df"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L8C6 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L8C6 et la conservation des cases et des orientations.",
+          "candidateSha256": "ff4ee3fc3617c72a685c1b36366fac8811873410efc997e76f0096b564a3efa0",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "16": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 2343973,
+        "bytes": 227550,
+        "summarySha256": "85ea9bbffb1d1234059cc29b90044ef25e2fad3e9afbd64935f16890b1c3371c",
+        "beforeSha256": "6f9612ad3a023531a6c9d1994112d5c25263be943e5930efe4c5584e2d571b04",
+        "afterSha256": "7c870531e89b845f60c98cce327bf546ce43da50e7b9ec34c2574ed8e118bb91",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:16:frame:b0d75cd2b093f41f",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le dernier tour en L8C6 et la case L6C6 sont perdus. Une relation générale entre pièces ne décrit pas l’arrivée de la partenaire.",
+          "candidateSha256": "471c13aba23871ee7dad08e0b3d4f857510b625ba7b2688aca60a85d3897d6a5",
+          "legacySha256": "aaab2d7263f515070912ea9864ebc86924e0f35ede64e27e1ca547b9e48f84cf"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier les nouvelles cases L6C6 et L7C6.",
+          "candidateSha256": null,
+          "legacySha256": "7e89d6f33a50ca80ae5cf8d90c74abf99d06fb5f8a8d16f1859b47007d440c45"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La partenaire couvre L6C6 à l’image 2 et la sélection s’arrête en L7C6. Le score de fin ne situe pas l’occupation.",
+          "candidateSha256": "6b476e7a593597de443b77b34307032cf3d184f929395cdb7be7ec0875c5737f",
+          "legacySha256": "c6128ccddd8e5e3482e67d484b9dace5b2a19db8f359445259eb1bcc1141e473"
+        }
+      }
+    },
+    "17": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 2571523,
+        "bytes": 228818,
+        "summarySha256": "c64711801b708535ef072c61478d5554137b82360a298768500879a8acc128dd",
+        "beforeSha256": "7c870531e89b845f60c98cce327bf546ce43da50e7b9ec34c2574ed8e118bb91",
+        "afterSha256": "563eeac345922cfd07cdde2d217a655a82b373a4b192f87cb18bd0e0c4f445b1",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:17:frame:b593a73ddce4884f",
+      "criterion": "poles.network_direct_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le coût de neuf commandes et le départ L2C5 sont conservés mais la cible L5C6 et le réemploi des tours mesurés disparaissent.",
+          "candidateSha256": "ec7944214ab9b682b2f4f0c2e14ea374c78bccc9179ac172974ce12d8a1dbab3",
+          "legacySha256": "47220eb1e64fb3c9892e6e7cb4e48521eae4c64f629b7f303d956748a02ffe09"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L2C5 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L2C5 et la conservation des cases et des orientations.",
+          "candidateSha256": "a08d23710b4326263f6e5dfc5ee90a9346267d0422ea643319fd3a9312fbc2e9",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "18": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 2800341,
+        "bytes": 224995,
+        "summarySha256": "99657fb215d09a919bae3840896bec61e3f34afc417b17f8e8d5eebd1e86d22f",
+        "beforeSha256": "563eeac345922cfd07cdde2d217a655a82b373a4b192f87cb18bd0e0c4f445b1",
+        "afterSha256": "5447b0714cfbddb58b9d50b73882032d8e0355ef42e052e012b7752bdab06831",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:18:frame:e7cc8d4e5aa771e7",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La phrase ne permet plus de repérer la pièce en L2C5 ni de distinguer ce premier tour sur place du suivant.",
+          "candidateSha256": "7a914c43c28e977b1368692d895276082232f23e48cb73123a3b6b3cd7b2c13e",
+          "legacySha256": "29d1cf8cbe517f04b604edf1c8667005611a1d120a62c106b501b081d56bec1c"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels modifiés ne décrivent ni le quart de tour horaire en L2C5 ni le maintien des cases occupées.",
+          "candidateSha256": "3db233384b9f45f539d970bc6be258ec238762f54c5bff43f7aa80889ecc4619",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "19": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 3025336,
+        "bytes": 271722,
+        "summarySha256": "20203be1d3a86904dc104092720157eb18d88406b44f6e73817db90986fbbcd1",
+        "beforeSha256": "5447b0714cfbddb58b9d50b73882032d8e0355ef42e052e012b7752bdab06831",
+        "afterSha256": "647fc6e31f77fd2c6e8a043ff2eabacf8ed5cde370d4146dceeb9b869b63e532",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:19:frame:2310f7e56f0f2612",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le passage à sept commandes reproduit le texte d’A18 sans identifier la paire de la colonne 5 qui change de position.",
+          "candidateSha256": "f489836302819e656723274f6e743f9099cde9f80708132442a638f8cab8acea",
+          "legacySha256": "ddc3ccd259633c7ffcfeffd60b62e5778745fba5f15457fc1690d4cff14eca17"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier les nouvelles cases L4C5 et L5C5.",
+          "candidateSha256": null,
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels modifiés ne décrivent ni le quart de tour horaire en L2C5 ni les nouvelles cases L4C5 et L5C5.",
+          "candidateSha256": "6c395de26fb263c292e1ee344429a2b84b60d93a13e49cbf352366962399ea9f",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "20": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 3297058,
+        "bytes": 264241,
+        "summarySha256": "4a70a11fc5282c55e8c72a2ced0d3e3127a86babf2023d85675957676cd03856",
+        "beforeSha256": "647fc6e31f77fd2c6e8a043ff2eabacf8ed5cde370d4146dceeb9b869b63e532",
+        "afterSha256": "71ac4b628eac71cba2d35f6f19b5e75e172c6d1442ea7d641f72c1286d9a7716",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:01910a7ea619a40b",
+      "criterion": "poles.network_direct_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le texte conserve L5C3. Il ne donne plus L5C6 et ne relie pas ce nouveau choix à l’arrivée d’une pièce en L5C5.",
+          "candidateSha256": "86808483b6cbb25d30e583c94f871048a24b57d9e9a3da030905e9807fb75119",
+          "legacySha256": "7b1d5324c9694e89ca2cab517dab1bbbc2724e2355eecd6faa658b75915357e6"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L5C3 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L5C3 et la conservation des cases et des orientations.",
+          "candidateSha256": "ff4ee3fc3617c72a685c1b36366fac8811873410efc997e76f0096b564a3efa0",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "21": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 3561299,
+        "bytes": 252691,
+        "summarySha256": "06a6a67078938860a1d076cd9a4ebe79bd5fe60ff940067c4f2c647ebb55e457",
+        "beforeSha256": "71ac4b628eac71cba2d35f6f19b5e75e172c6d1442ea7d641f72c1286d9a7716",
+        "afterSha256": "c61c4a3cea31b980403dd5062f81cbd86c49d5cb892f0bed6c4e1021a3c3353d",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:8e6efc63aa1429ab",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le coût est présent, mais l’emplacement L5C3 a disparu. Cette orientation sur place est le préalable à la séparation A23.",
+          "candidateSha256": "39acbd4d0f8652a50b6bb75c4e8d20f05bcb4c8c27b93454f1a29b9d8dfc5436",
+          "legacySha256": "1ccd25a434fbb5ac1437c9ceec028edef1eecab196f05d93646f5ef3f6ceeb7f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels modifiés ne décrivent ni le quart de tour horaire en L5C3 ni le maintien des cases occupées.",
+          "candidateSha256": "3db233384b9f45f539d970bc6be258ec238762f54c5bff43f7aa80889ecc4619",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "22": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 3813990,
+        "bytes": 261130,
+        "summarySha256": "af3beeb950cd50784710d2f8d33e540f44502ad8c49a002a0f3d24bbfc0be252",
+        "beforeSha256": "c61c4a3cea31b980403dd5062f81cbd86c49d5cb892f0bed6c4e1021a3c3353d",
+        "afterSha256": "86451e1fd8ca62092e975fe7cf34d20aa4e982eb7de008300f5b79e1e758c3af",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:22:frame:a49229bbb14a401d",
+      "criterion": "poles.network_direct_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La sélection de L5C5 est située mais le composé ne garde plus la cible en L5C6. Le premier passage sur cette case ne suffira pas.",
+          "candidateSha256": "e0378c68a5f25b7e26689bccc9f663366ff07c868a08fb4ff5574a29fd949972",
+          "legacySha256": "77da813a87e32e35780db315dc48ddab4b45c5a910a55cd098aab9205f5a8e33"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L5C5 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L5C5 et la conservation des cases et des orientations.",
+          "candidateSha256": "ff4ee3fc3617c72a685c1b36366fac8811873410efc997e76f0096b564a3efa0",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "23": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 4075120,
+        "bytes": 292925,
+        "summarySha256": "19323ee14c67fef94db2f13eac54c15f66f0549df44801861c316f8aa6c1f342",
+        "beforeSha256": "86451e1fd8ca62092e975fe7cf34d20aa4e982eb7de008300f5b79e1e758c3af",
+        "afterSha256": "41f4995179b2c2cbeac1d3ea2a79a0bb465de5c2b9e1498ce03994e3489d91a7",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:23:frame:8b8bc3195015a10f",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La formule sur les connexions omet L5C5 et la cible L5C6. L’enjeu est la disposition stabilisée après le tour.",
+          "candidateSha256": "9a6e5044e5d17b2054836d4c019ac617598b21541b8c86a1994d9561d094cd86",
+          "legacySha256": "00f44b46baf675f214ad19dd346c6e04bf81bdc2aef9b816945a5d9d6a56353a"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle manque. Les deux nouvelles cases sont à vérifier après stabilisation. L’hérité « stays empty » est ambigu car L5C6 est occupée à l’image 2.",
+          "candidateSha256": null,
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La pièce sélectionnée tourne en L5C5, couvre la cible L5C6 à l’image 2 et s’arrête en L5C7. La marque est de nouveau visible aux images 3 et 4. Le constat conserve les deux nouvelles cases et corrige l’affirmation que la cible serait restée vide.",
+          "candidateSha256": "d17a95c86cdb587b578fe50cc5614011e2846521a5f177b7b06387c7d87f7f93",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "24": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 4368045,
+        "bytes": 291449,
+        "summarySha256": "809eb837c78768bd14630f08421fcb79d046f0050e15bee2b310c6abb2e2d43a",
+        "beforeSha256": "41f4995179b2c2cbeac1d3ea2a79a0bb465de5c2b9e1498ce03994e3489d91a7",
+        "afterSha256": "3c3c10f63900b31bae7f8a6c10b3a87ed66ef702ea7f5c8f0f8faf520fa3c32f",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:24:frame:a8ff7c4257449474",
+      "criterion": "poles.network_direct_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La pièce en L5C9 est située, mais le retour au-delà de la cible en L5C7 et le motif de changer de partenaire sont à deviner.",
+          "candidateSha256": "e489e14379ba4abdeb67e357b36014f474772e8ff3bf4df26133882aaa143db7",
+          "legacySha256": "39e1c4c1944ec6fafc67ed9f0a2a89279c7158b6226d882c1e076f628bdc5651"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L5C9 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L5C9 et la conservation des cases et des orientations.",
+          "candidateSha256": "ff4ee3fc3617c72a685c1b36366fac8811873410efc997e76f0096b564a3efa0",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "25": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 4659494,
+        "bytes": 297865,
+        "summarySha256": "0177d5c8df78411646d5671452299a8e9d3d2608f85625d86414fbf926c255d2",
+        "beforeSha256": "3c3c10f63900b31bae7f8a6c10b3a87ed66ef702ea7f5c8f0f8faf520fa3c32f",
+        "afterSha256": "c565af107192384c8247c05ec4888b5bbf8efeb05aad9545fc2377535222974e",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:25:frame:e3bcb916f6cc566e",
+      "criterion": "poles.network_direct_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L’unique geste qui reste ne dit plus quelle pièce tourner en L5C9 ni où une autre pièce est censée s’arrêter en L5C6.",
+          "candidateSha256": "471c13aba23871ee7dad08e0b3d4f857510b625ba7b2688aca60a85d3897d6a5",
+          "legacySha256": "dfd3ce8e774a970ff23b09131f612f9c0d2fa8ea57483b48be72f274e41f73d3"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier les nouvelles cases L5C6 et L5C10.",
+          "candidateSha256": null,
+          "legacySha256": "7e89d6f33a50ca80ae5cf8d90c74abf99d06fb5f8a8d16f1859b47007d440c45"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La pièce tournée se décale en L5C10. C’est l’autre pièce qui revient sur L5C6 dès l’image 2 et y reste jusqu’à la transition. Le score seul le masque.",
+          "candidateSha256": "971c12f401cf93d8169d002c168a4684bc51ef290435201f44bc25441d773df3",
+          "legacySha256": "c6128ccddd8e5e3482e67d484b9dace5b2a19db8f359445259eb1bcc1141e473"
+        }
+      }
+    },
+    "26": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 4957359,
+        "bytes": 290306,
+        "summarySha256": "361c7115721a2b179c2233ff650a8dc512c3a1da5d540ace087c05b6a3d7d05d",
+        "beforeSha256": "c565af107192384c8247c05ec4888b5bbf8efeb05aad9545fc2377535222974e",
+        "afterSha256": "5db7e437262366522b924ca3dd91bc32a2b286022c4440e8ea58a9d4cff248d4",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:26:frame:2e77cf42d51d3302",
+      "criterion": "poles.network_measurement_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le texte conserve L2C5 mais parle de « the measured route » comme si une route particulière existait. La recherche n’a encore trouvé aucun trajet avec les tours connus.",
+          "candidateSha256": "ec13cbf6f1839c047a1bab57bd2afa4a97511ae1d1eca95a1a768a06668efafb",
+          "legacySha256": "a0731f17c7ee11b30703f05908d844198efbfe845add0174805dc0c81e731e1f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L2C5 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L2C5 et la conservation des cases et des orientations.",
+          "candidateSha256": "a08d23710b4326263f6e5dfc5ee90a9346267d0422ea643319fd3a9312fbc2e9",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "27": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 5247665,
+        "bytes": 309529,
+        "summarySha256": "f657318aef61e71e9857661ca33522469203e3cfdc48240955e33b7088e21ac4",
+        "beforeSha256": "5db7e437262366522b924ca3dd91bc32a2b286022c4440e8ea58a9d4cff248d4",
+        "afterSha256": "2a8db474a7751d2ac71e6bd448cc7fd66a5ac69f7b9e3c27e6d7a3968019b1df",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:27:frame:14f13978e44f69f1",
+      "criterion": "poles.network_measurement_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "C’est le retour qui permettra à SIC de comparer les deux hypothèses. La formulation « the next return can compare » est opaque et omet la pièce en L2C5.",
+          "candidateSha256": "6f2bd7ff029919db9ce21d84d8acae258c277388c5be9ce62601ee8059a4390f",
+          "legacySha256": "6b7af273887359d0c6929efeca30c5c4a96c8361f454a47a91e40a8a2d445a1d"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Les deux prévisions permettent pourtant de départager une arrivée en L2C2 et deux arrivées en L2C6 et L2C7.",
+          "candidateSha256": null,
+          "legacySha256": "a5584f673636f97d4082b5924bad0e830916f68479ffdd56e9c6e68b3f85f327"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le quart de tour antihoraire se voit à l’image 1 et L2C2 est atteinte à l’image 4. Les 50 pixels ne disent pas quelle hypothèse a survécu.",
+          "candidateSha256": "a234b43f586bd80ffee15a9861cc1fca092806be9e8c9c5dc8c954685a62c9c6",
+          "legacySha256": "2d2cad2a08d5af3eaca9f5a68e39359cb8f0078b9aa8419bf91cbcc270d38546"
+        }
+      }
+    },
+    "28": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 5557194,
+        "bytes": 345137,
+        "summarySha256": "902c148aecd0fff377b971e01d5384292cb593d8e9c5428436c69c0fdb3637dc",
+        "beforeSha256": "2a8db474a7751d2ac71e6bd448cc7fd66a5ac69f7b9e3c27e6d7a3968019b1df",
+        "afterSha256": "8ab5628b2905cccffa4f315e7aadc240fe760b5e35c666b88dee0002143bf3b7",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:28:frame:7268b078c3e72096",
+      "criterion": "poles.network_approach_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La distance et la rotation restent citées. Le texte perd la préparation d’une paire et la pièce en L2C2, dont Left vient d’établir le sens du tour.",
+          "candidateSha256": "6f6606898197dc6616624ebc1bb370d973ad581131c4972d64b36df2f37b15f4",
+          "legacySha256": "26e32c7c704101ff122eaff4a33ad5b8bccb4c546b9a448820f8bd9469afb014"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier la nouvelle case L7C2.",
+          "candidateSha256": null,
+          "legacySha256": "39b1dc5f196c203dd5dac2bae132556ff24cf0933b8b045f764aaf8a0a068132"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "La sélection tourne sur place en L2C2, l’autre pièce rejoint L7C2. Le compte de pixels masque le premier réemploi du sens observé à A27.",
+          "candidateSha256": "40a6f5116f461947dd0832471d292d9a5ae65f8e36b6cc87b192cb585654525d",
+          "legacySha256": "9cb27c47e3b247892095ca1aa8e4e38a6e3094ffc3c0a66aca354813aac2b956"
+        }
+      }
+    },
+    "29": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 5902331,
+        "bytes": 310948,
+        "summarySha256": "5927049cfd8edf7d07fce8f7c327facb7c26d3a6321d9ea467d2857f1ffb4685",
+        "beforeSha256": "8ab5628b2905cccffa4f315e7aadc240fe760b5e35c666b88dee0002143bf3b7",
+        "afterSha256": "5e2eebf8b74d3a2224e5ab17589876247124063857119ff0dcb6e0b7583b725c",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:29:frame:2ac814f62b282c96",
+      "criterion": "poles.network_continuation_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La correspondance avec la prévision et L8C8 sont présentes. La formule sur la nécessité de sélectionner ne donne pas le rôle des faces. Aucun gain sur l’hérité.",
+          "candidateSha256": "39b4be3b6b5c8f42492e688cfa48f0e7b5b468030f99327fcbdc0a6415f81d4d",
+          "legacySha256": "07128df64b477eb6b097a33337896fe2eaf8307b67aecfeef309d890482f555e"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L8C8 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L8C8 et la conservation des cases et des orientations.",
+          "candidateSha256": "ff4ee3fc3617c72a685c1b36366fac8811873410efc997e76f0096b564a3efa0",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "30": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 6213279,
+        "bytes": 290001,
+        "summarySha256": "86bd5656dc9f366c656446cebbb63387b72948395b89b0db35e27956b3864e59",
+        "beforeSha256": "5e2eebf8b74d3a2224e5ab17589876247124063857119ff0dcb6e0b7583b725c",
+        "afterSha256": "8a9eac1de3ce90ffd6f19edf3dcd7f2ca2acef9924818bd6bc407b1640b2c646",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:30:frame:747d7e9ab17079d7",
+      "criterion": "poles.network_continuation_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La concordance avec l’attente est préservée, mais on perd la pièce en L8C8 qui doit tourner sur place.",
+          "candidateSha256": "fedd037eb3ffe4a39fc60d669ad6791d1362eac10caecba6732c527855a13bec",
+          "legacySha256": "bf773c655698eec882509b52a88dbd398103d1c2fda767d2c22c820548e56a41"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels modifiés ne décrivent ni le quart de tour horaire en L8C8 ni le maintien des cases occupées.",
+          "candidateSha256": "3db233384b9f45f539d970bc6be258ec238762f54c5bff43f7aa80889ecc4619",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "31": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 6503280,
+        "bytes": 329406,
+        "summarySha256": "58c2bdaa9335eb7cbd3971023a6cd918aabeb5176645befec5d8646db60f3f04",
+        "beforeSha256": "8a9eac1de3ce90ffd6f19edf3dcd7f2ca2acef9924818bd6bc407b1640b2c646",
+        "afterSha256": "4806567dc1642ee7a3c8327f268d76ba59784f53d5228fd4b2f04e62ceee4be0",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:31:frame:5e2b5524dfe7ccae",
+      "criterion": "poles.network_continuation_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La même formulation qu’à A30 omet le tour en L8C8 et le déplacement qui amène la pièce sélectionnée en L8C5.",
+          "candidateSha256": "fedd037eb3ffe4a39fc60d669ad6791d1362eac10caecba6732c527855a13bec",
+          "legacySha256": "bf773c655698eec882509b52a88dbd398103d1c2fda767d2c22c820548e56a41"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier les nouvelles cases L8C4 et L8C5.",
+          "candidateSha256": null,
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur omet le tour et les nouvelles cases L8C4 et L8C5. La case L8C2 reste occupée mais par une autre pièce.",
+          "candidateSha256": "e4f42f117f2583be991f9416a5c7339bdde47a16400ac329c57b954855dfde34",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "32": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 6832686,
+        "bytes": 327235,
+        "summarySha256": "5be3133b05fa7de008d3a5e4f461bd8f23b56faa22b98ffa7e61ea114729f74e",
+        "beforeSha256": "4806567dc1642ee7a3c8327f268d76ba59784f53d5228fd4b2f04e62ceee4be0",
+        "afterSha256": "036e92ab8c5a0cb054735fd1b4610b03bfd6992ba6367c47bbe3b72d51228085",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:32:frame:d7508231ffa9f7df",
+      "criterion": "poles.network_continuation_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La formule répétée ne localise plus le départ en L8C5 après le mouvement A31. Le lecteur doit retrouver la sélection.",
+          "candidateSha256": "fedd037eb3ffe4a39fc60d669ad6791d1362eac10caecba6732c527855a13bec",
+          "legacySha256": "7771f8a929ab3211f521b11507c84b81955f79596b8331602dda614cbd78ee63"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels modifiés ne décrivent ni le quart de tour horaire en L8C5 ni le maintien des cases occupées.",
+          "candidateSha256": "3db233384b9f45f539d970bc6be258ec238762f54c5bff43f7aa80889ecc4619",
+          "legacySha256": "34314ebb348cd4135f8f9c353875abbcf75451fbd945eb5a6bc4b2d1afc16aa1"
+        }
+      }
+    },
+    "33": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 7159921,
+        "bytes": 332546,
+        "summarySha256": "f056414c575999e680a980172c76f0ed2e4247c250d225fce9a2100ec71d6e49",
+        "beforeSha256": "036e92ab8c5a0cb054735fd1b4610b03bfd6992ba6367c47bbe3b72d51228085",
+        "afterSha256": "4ff41cc8645f5655adac5d6753c3739f4dbc9119bb222adc93ad236542a70d24",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:33:frame:8a96d923a24b54e1",
+      "criterion": "poles.network_continuation_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "Le texte ne permet plus de distinguer ce tour en L8C5 du précédent. Le déplacement vers L8C8 fait partie de la prévision.",
+          "candidateSha256": "fedd037eb3ffe4a39fc60d669ad6791d1362eac10caecba6732c527855a13bec",
+          "legacySha256": "7771f8a929ab3211f521b11507c84b81955f79596b8331602dda614cbd78ee63"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier les nouvelles cases L8C3 et L8C8.",
+          "candidateSha256": null,
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels modifiés ne décrivent ni le quart de tour horaire en L8C5 ni les nouvelles cases L8C3 et L8C8.",
+          "candidateSha256": "6c395de26fb263c292e1ee344429a2b84b60d93a13e49cbf352366962399ea9f",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "34": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 7492467,
+        "bytes": 329855,
+        "summarySha256": "f3973a85918fdd969d1bcc8855c90b8438fef57e4e26900187ba04df9b3aa096",
+        "beforeSha256": "4ff41cc8645f5655adac5d6753c3739f4dbc9119bb222adc93ad236542a70d24",
+        "afterSha256": "3351c5e51042232bbbe299796c2e5719eceabbb2e033f60ea822cdc2950e093b",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:34:frame:6fd0d36d5835df97",
+      "criterion": "poles.network_continuation_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La phrase reste interchangeable avec A33 malgré le changement de commande et le départ L8C8. L’hérité gardait au moins ce départ.",
+          "candidateSha256": "fedd037eb3ffe4a39fc60d669ad6791d1362eac10caecba6732c527855a13bec",
+          "legacySha256": "bf773c655698eec882509b52a88dbd398103d1c2fda767d2c22c820548e56a41"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "a342a83721664d1874da2b7f19d95efd7ab85c95baa867ace71a49053a74305a"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les pixels modifiés ne décrivent ni le quart de tour antihoraire en L8C8 ni le maintien des cases occupées.",
+          "candidateSha256": "9622521a708bbaa64fc2aa08aaa11c8da5c729ef86a21f7c6075cc58ba2aeec3",
+          "legacySha256": "fb45a231016f3a97751c5150d01617d707bd4c2182fe57a0d024f5362505d007"
+        }
+      }
+    },
+    "35": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 7822322,
+        "bytes": 293991,
+        "summarySha256": "033a4255c75a8fb317cbf07ea1b670543d04dd84cca096b267c4592945df37a5",
+        "beforeSha256": "3351c5e51042232bbbe299796c2e5719eceabbb2e033f60ea822cdc2950e093b",
+        "afterSha256": "50c234999956bc4fb6f71c358577e08509d7612faf77be63299af02e2c16b8f6",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:35:frame:01e9811c88cddddd",
+      "criterion": "poles.network_continuation_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La sélection en L8C2 est nommée. Le composé ne relie pas ses faces à la pièce voisine qui changera de case. La nouvelle syntaxe apporte peu.",
+          "candidateSha256": "9c6696ca622d8c80ac704980fb53366695a2dbaa43ccb9c33fdf60ec72a230a1",
+          "legacySha256": "9ae5a7f1c9a2854dad524a5d69a330a2a51a465eae44ec486e6cee8ab9b5322f"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L8C2 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L8C2 et la conservation des cases et des orientations.",
+          "candidateSha256": "ff4ee3fc3617c72a685c1b36366fac8811873410efc997e76f0096b564a3efa0",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "36": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 8116313,
+        "bytes": 332737,
+        "summarySha256": "318e71cacf3de96ce7992a1162436338e5a25cc98f8b48523ad81ed7ada637ac",
+        "beforeSha256": "50c234999956bc4fb6f71c358577e08509d7612faf77be63299af02e2c16b8f6",
+        "afterSha256": "1b066bc8a1edca45dc22dd898223798369bc7ea4855c59b69fc040500e4c008a",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:36:frame:a238112c54af1574",
+      "criterion": "poles.network_continuation_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La pièce en L8C2 est absente du texte. Son tour agit sur la voisine qui rejoint L8C7.",
+          "candidateSha256": "fedd037eb3ffe4a39fc60d669ad6791d1362eac10caecba6732c527855a13bec",
+          "legacySha256": "be722bed12c52921a7ea4806f35bb6f2d07a8f90cdc90cf727236aef884a9372"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé. Confronter les orientations à la prévision et vérifier la nouvelle case L8C7.",
+          "candidateSha256": null,
+          "legacySha256": "63ba46a78209498a276e57b3f5a7a262cbb8e7cb96a0cb1630991e78385f80c2"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur ne dit pas que la pièce sélectionnée tourne sur place en L8C2 et que la voisine arrive en L8C7.",
+          "candidateSha256": "40a6f5116f461947dd0832471d292d9a5ae65f8e36b6cc87b192cb585654525d",
+          "legacySha256": "3cbd1d17a6f17a526fcacea26d04deebfc1e81f33ad13e5800aa92de8960881b"
+        }
+      }
+    },
+    "37": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 8449050,
+        "bytes": 327121,
+        "summarySha256": "bb37c7b7f6a48ebc7077868432d0e2a793ec4b21de3d8921c2431202e1004792",
+        "beforeSha256": "1b066bc8a1edca45dc22dd898223798369bc7ea4855c59b69fc040500e4c008a",
+        "afterSha256": "fd8a51c810f21f72641e8195f8b3bf4c12fb9f4d13bb3132cf11c03b4a8a4e4c",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:37:frame:6302b1eb1438d4b5",
+      "criterion": "poles.network_continuation_select",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "L2C8 est conservé, mais le nouveau sujet et la préparation de la colonne 8 ne sont pas reliés au retour A36. L’hérité reste plus direct.",
+          "candidateSha256": "062852a52627c80b0217c55fd3705864991716d8eab472c3b742c402380024ec",
+          "legacySha256": "e46f6e52d0b36a9de45d1d4a6a7103e80ef4ebc78cb126758a8a27a0165d11fb"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Aucun contrôle composé pour la marque en L2C8 et le maintien des cases occupées.",
+          "candidateSha256": null,
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Le compteur de pixels omet la marque obtenue en L2C8 et la conservation des cases et des orientations.",
+          "candidateSha256": "ff4ee3fc3617c72a685c1b36366fac8811873410efc997e76f0096b564a3efa0",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "38": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 8776171,
+        "bytes": 331274,
+        "summarySha256": "f534b3ff8bba52c5a39593dda8c0c17a3f1b66145589c47e1cfdf61dd32e948a",
+        "beforeSha256": "fd8a51c810f21f72641e8195f8b3bf4c12fb9f4d13bb3132cf11c03b4a8a4e4c",
+        "afterSha256": "7b4dfca13bc4cdd8f1d867bacc67dbf20de614e79b21798871dc0cf1c30dd52d",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:38:frame:2445b69c82bafcf9",
+      "criterion": "poles.network_continuation_turn",
+      "fields": {
+        "Why": {
+          "verdict": "hold_legacy",
+          "reason": "La concordance précédente est citée mais L2C8 disparaît. Le texte perd le déplacement projeté en colonne 8 qui prépare les partenaires en lignes 4 et 5.",
+          "candidateSha256": "fedd037eb3ffe4a39fc60d669ad6791d1362eac10caecba6732c527855a13bec",
+          "legacySha256": "d3fc24d727e6e317aaa5a98bbbc86e4930707ec76b6a7b433774a095425746ce"
+        },
+        "Check": {
+          "verdict": "hold_legacy",
+          "reason": "Le contrôle manque. À l’arrêt les deux nouvelles cases sont L4C8 et L5C8. Le marqueur est libre à cet instant mais occupé pendant l’image 3.",
+          "candidateSha256": null,
+          "legacySha256": "23d80f7ce02dd7a3a545eebeace4a6a313752979ee6ffb53cbb974e812ff6195"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La pièce tournée en L2C8 s’arrête en L4C8. Une autre pièce traverse la cible L6C8 à l’image 3 et s’arrête en L5C8. La marque réapparaît dès l’image 4. Ces deux positions expliquent les partenaires de la rotation suivante.",
+          "candidateSha256": "ec59fc221814124124c5fdf0ef68296951182f55f18d06da66c7da72c7afb5d4",
+          "legacySha256": "b367ed91209f690d99c91c50d8094297a72907a67fa61915dc4f0c6143151913"
+        }
+      }
+    },
+    "39": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 9107445,
+        "bytes": 338499,
+        "summarySha256": "225dbd0f3dae08c7ad2c53e5f9fc840270354878709d3c07c21ee0701a300841",
+        "beforeSha256": "7b4dfca13bc4cdd8f1d867bacc67dbf20de614e79b21798871dc0cf1c30dd52d",
+        "afterSha256": "89f539f4245ea6624034bf7d4e75f175aa88c66570ba3db0c06ca883c12e6c79",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:784866a916b284fc",
+      "criterion": "poles.prepare_marked_arrival.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "La phrase identifie la pièce à sélectionner en L8C8 et ses deux partenaires en L4C8 et L5C8. L’arrivée en L6C8 est annoncée après le tour. L’hérité n’identifiait ni le groupe ni la destination.",
+          "candidateSha256": "a1d0f5758fdd78f793a0210df9d3c5977d30fbc9a30297e32928493346141b5c",
+          "legacySha256": "07128df64b477eb6b097a33337896fe2eaf8307b67aecfeef309d890482f555e"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le clic ne promet que le changement de marque en L8C8. Les positions et orientations des cinq pièces doivent être conservées avant le tour.",
+          "candidateSha256": "198fe2726cebbdd5980b6a360bc1b372268e2e41e6379e6a18b84227dc402eb3",
+          "legacySha256": "263eca417ce1620d60faa9fc9ba733aedb522063710558eeed46cba5a99a7b31"
+        },
+        "Observed": {
+          "verdict": "hold_legacy",
+          "reason": "Les deux pixels sont les centres des pièces en L4C8 et L8C8. Le changement de sélection sans rotation ni déplacement est le fait utile pour A40.",
+          "candidateSha256": "ff4ee3fc3617c72a685c1b36366fac8811873410efc997e76f0096b564a3efa0",
+          "legacySha256": "8330a15584718bbe1c1a3df1884578dd4e7b2f901703af0bf1a5774358969a19"
+        }
+      }
+    },
+    "40": {
+      "proof": {
+        "file": "POLA/native.jsonl.audit.jsonl",
+        "byteOffset": 9445944,
+        "bytes": 348844,
+        "summarySha256": "f72c62f22739a2dbf42f9b4ad5feb737203e5cdbfad648e1f91795a62038789f",
+        "beforeSha256": "89f539f4245ea6624034bf7d4e75f175aa88c66570ba3db0c06ca883c12e6c79",
+        "afterSha256": "e44bbf6133b5e0b353e9faa3e38dc3b12d61c8733bbf4a9b1409cef02d1b8e61",
+        "sourceSha": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:7c98585589baa898",
+      "criterion": "poles.project_marked_arrival.v1",
+      "fields": {
+        "Why": {
+          "verdict": "propose",
+          "reason": "Le geste Right et son quart de tour horaire sont rattachés à la pièce déjà sélectionnée, aux deux partenaires et à la case marquée. Le terme « predicts » préserve la distinction entre le modèle et le retour.",
+          "candidateSha256": "0db87a598e48d98a1f2039636ff704ebb9626d975e22b2eebabbf07ded13644f",
+          "legacySha256": "bf773c655698eec882509b52a88dbd398103d1c2fda767d2c22c820548e56a41"
+        },
+        "Check": {
+          "verdict": "propose",
+          "reason": "Le contrôle identifie la pièce qui doit arriver en L6C8 et les deux partenaires qui doivent partager son orientation. Il conserve aussi l’immobilité des autres pièces.",
+          "candidateSha256": "ab9b6eec6984e8bf81b4af8fce62278c18ae6025fa382809cf0858afeba9ff9e",
+          "legacySha256": "7e89d6f33a50ca80ae5cf8d90c74abf99d06fb5f8a8d16f1859b47007d440c45"
+        },
+        "Observed": {
+          "verdict": "propose",
+          "reason": "La pièce sélectionnée en L8C8 atteint L6C8 à l’image 3 et y reste aux images 4 et 5. Son orientation concorde avec celles des pièces en L4C8 et L5C8. Les autres pièces restent en place. Le compteur passe séparément de cinq à six niveaux terminés.",
+          "candidateSha256": "69d933842c972ed346e43133603a35a601c5213070b320de87321cac111bf153",
+          "legacySha256": "4c3057542dea5a3711e7e051bd912752c658d098598eec50b3e81f8dc7b579c2"
+        }
+      }
+    }
+  }
+}

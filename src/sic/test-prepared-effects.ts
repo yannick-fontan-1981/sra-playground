@@ -1,4 +1,5 @@
 import { selectorChoice } from './selector-evidence.ts';
+import { returnedOutline } from './preview-outline.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action as reasonAction, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
 import { preparedChoiceRationale } from './choice-prepared-rationale.ts';
@@ -1263,6 +1264,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
               site:trial.terminalContact.site, from:trial.terminalContact.from, goal:trial.terminalContact.goal }
           : undefined;
       const measuredPreview = outcome?.witnessedPreview;
+      const outline = measuredPreview?.status === 'realized' && returnedOutline(measuredPreview.forecast, r, n);
       const previewObservation = measuredPreview && measuredPreview.status !== 'inapplicable'
         && measuredPreview.forecast.before === b.observation_ref && b.level_epoch === a.level_epoch
         && b.state === a.state && b.levels_completed === a.levels_completed ? {
@@ -1270,6 +1272,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
           from: measuredPreview.forecast.from, indicated: measuredPreview.forecast.indicated,
           actual: measuredPreview.actual, status: measuredPreview.status, peers: measuredPreview.forecast.peers.length,
           ...(measuredPreview.counts ? { counts: measuredPreview.counts } : {}),
+          ...(outline ? { outline } : {}),
         } : undefined;
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
         ? showPreparedControlReturn(outcome?.transport, a, n, frames)

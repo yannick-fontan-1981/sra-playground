@@ -33,15 +33,15 @@
     },
     {
       "path": "src/sic/test-prepared-effects.ts",
-      "sha256": "806a5117535361918a525713263f4c3e6102f606d1ee257922d2758d5b3df807"
+      "sha256": "3e4ffca7547d10c7664d634bd3e03b952c2fec7ce31df1ffe8b646ffd6c6ee32"
     },
     {
       "path": "src/sic/choice-rationale.ts",
-      "sha256": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db"
+      "sha256": "b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293"
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "e5c55e69a83d50742d32c5e9ff69f6245f21062c9cc591fcce96f26c391b06e7"
+      "sha256": "1806d23935e204fe1dae7e3b52aaa3b06aa468e17fd328d4698a5848b8d205e8"
     },
     {
       "path": "src/sic/resolution-language-en.ts",
@@ -49,7 +49,7 @@
     },
     {
       "path": "src/sic/resolution-summary.ts",
-      "sha256": "0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda"
+      "sha256": "9d5bcf60551a9ffa5635d530dd56b34273201c6e1e8249694ae961f2c8369269"
     },
     {
       "path": "src/sic/recovery-return.ts",

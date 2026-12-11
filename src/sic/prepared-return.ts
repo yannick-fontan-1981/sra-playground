@@ -24,6 +24,7 @@ export interface PreviewReturnFacts {
   readonly status: 'realized' | 'contradicted' | 'unobserved';
   readonly peers: number;
   readonly counts?: { readonly before: number; readonly after: number };
+  readonly outline?: { from: readonly number[]; to: readonly number[]; ink: number; other: number };
 }
 type PreparedReturnFacts = ConfigurationReturnFacts | PreviewReturnFacts;
 const coordinate = (value: unknown): value is XY => Array.isArray(value) && value.length === 2 && value.every(Number.isSafeInteger);
@@ -40,6 +41,14 @@ export function readPreparedReturn(value: unknown, beforeRef: string, afterRef: 
       || !Number.isSafeInteger(f.peers) || f.peers < 0
       || f.status !== 'unobserved' && f.actual === null || f.status === 'unobserved' && f.actual !== null
       || f.status === 'realized' && f.actual?.every((v, index) => v === f.from[index])) return;
+    if (f.outline !== undefined) {
+      const o = f.outline;
+      const centered = (b: readonly number[], p: XY) => Array.isArray(b) && b.length === 4 && b.every(Number.isSafeInteger)
+        && b[0] + b[2] === p[0] && b[1] + b[3] === p[1] && b[2] - b[0] >= 3 && b[3] - b[1] >= 3;
+      if (!o || f.status !== 'realized' || f.peers || !f.actual || !f.actual.every((v, i) => v === f.indicated[i])
+        || !centered(o.from, f.from) || !centered(o.to, f.indicated) || !Number.isSafeInteger(o.ink)
+        || !Number.isSafeInteger(o.other) || o.ink === o.other) return;
+    }
     return f;
   }
   if (f.schema !== 'sic.configuration-return.v1' || !Array.isArray(f.sites) || f.sites.length < 2 || f.sites.length > 10
@@ -83,6 +92,11 @@ export function composePreparedReturn(f: PreparedReturnFacts, receipt?: Directio
   const clauses: Clause[] = [];
   if (f.schema === 'sic.preview-return.v1') {
     const point = (xy: XY) => site(xy[0] / 2 + 1, xy[1] / 2 + 1, 'pixel');
+    if (f.outline) return sentences(
+      action('move', { subject: noun('outline', { ink: f.outline.ink, modifier: 'selection' }), tense: 'past',
+        origin: point(f.from), destination: { preposition: 'to', term: point(f.indicated) } }),
+      action('stay', { subject: noun('symbol', { plural: true, of: noun('button', { modifier: 'both' }) }),
+        manner: 'in place', tense: 'past' }));
     const subject = noun('piece', { modifier: 'tracked', location: point(f.from) });
     if (!f.actual) return sentences(action('identify', { subject: such('SIC'), object: subject,
       destination: { preposition: 'in', term: noun('board', { modifier: 'return' }) }, negative: true, tense: 'past' }),

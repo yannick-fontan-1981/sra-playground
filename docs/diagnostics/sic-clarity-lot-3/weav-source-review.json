@@ -1,0 +1,861 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "07",
+  "game": "WEAV",
+  "branch": "codex/sic-clarity-lot-3",
+  "readAtSha": "5d33cad5bbc3c59b551bcf3b72e61e65067426eb",
+  "reviewDate": "2026-12-10",
+  "basis": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "artifact": {
+      "name": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+      "sha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+      "bytes": 40475695,
+      "member": "candidate.jsonl.audit.jsonl"
+    },
+    "files": [
+      {
+        "path": "docs/diagnostics/sic-clarity-lot-3/series-07-prereview.json",
+        "sha256": "b4f2fdad89d0702a11b76f9ee3ed905dfa2a303fbe580498f591cc46746ae00d"
+      }
+    ],
+    "counts": [
+      27,
+      28,
+      24,
+      40,
+      40,
+      40
+    ],
+    "matchingPairedComparisons": [
+      1,
+      199
+    ],
+    "historicalSampleScore": 2.1
+  },
+  "scope": "Les 199 événements F ont été parcourus dans leur ordre natif. Les contrôles ciblés s’appuient sur les images publiques et la grille détectée à l’entrée du niveau. Les coordonnées du texte commencent à 1. La référence F est distincte du rejeu à venir.",
+  "chronologicalFindings": [
+    {
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "finding": "A1 sélectionne la ligne verte en (16, 21). Le premier croisement de deux couleurs est plus proche du coin supérieur gauche que celui de la colonne 3. Le clic ne change aucun pixel. A2 teste Up et fait apparaître le vert au centre. A3 sélectionne la colonne cyan en (21, 16). A4 essaie Down sans atteindre le croisement. A5 essaie alors Left et voit le vert de la ligne réapparaître. Seul ce dernier retour établit quelle couleur reste avec Up et Left."
+    },
+    {
+      "actions": [
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27
+      ],
+      "finding": "La paire Up et Left conserve la preuve du retour de A5. Cette référence manque dans les listes de preuves des huit choix F. À A19, A22, A25 et A27, les couleurs diffèrent et permettent de vérifier la priorité. Le producteur joint la preuve de la paire au certificat du geste qui la réemploie."
+    },
+    {
+      "actions": [
+        29,
+        44,
+        45,
+        46
+      ],
+      "finding": "A29 amène le vert de la ligne avec Down. A44 sélectionne la première colonne. A45 utilise Right et révèle cette fois le cyan de la colonne. A46 revient à Left après Up pour conserver le vert de la deuxième ligne. Les deux retours enseignent chacun une priorité entre axes."
+    },
+    {
+      "actions": [
+        179,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "finding": "En L6, A179 a déjà amené la ligne cyan avec Down au croisement (4, 4). A195 sélectionne le vert requis aux lignes 2 et 4 de la quatrième colonne. A196 conserve l’orange de la ligne 1. A197 donne la priorité au vert de la colonne. Les deux lignes qui se croisent en A198 ont la même teinte. A199 réemploie la priorité de la colonne établie à A45. Le vert appartient au cas actuel. Avant ce geste, 15 centres concordent. À la première image de retour, les 16 concordent simultanément et le niveau est validé séparément."
+    }
+  ],
+  "samples": [
+    {
+      "action": 1,
+      "level": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 15,
+          "y": 20
+        }
+      },
+      "criterion": "crossings.prepare_distinguishing_colors",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:af1b67ae6a394974",
+      "auditLineSha256WithNewline": "a01929edd420752a964455e9a0d0e4c4dc250ba72f1ab162d92b0f01766358c3",
+      "nativeCheck": "prefix_selection",
+      "gridCellXY0": [
+        0,
+        0
+      ],
+      "inks": {
+        "moving": 14,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 0
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        0,
+        0
+      ],
+      "detail": {
+        "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 164521924,
+        "bytes": 72936,
+        "sha256": "a01929edd420752a964455e9a0d0e4c4dc250ba72f1ab162d92b0f01766358c3"
+      },
+      "comparisonF": {
+        "candidate": {
+          "reason": "The row and the column supply the different colors at row 1, column 1. The comparison requires the first contribution of the row at row 1, column 1. Check whether the crossing preserves the reference color. The selected crossing minimizes the distance of the origin.",
+          "expectation": null,
+          "result": "The board did not change after Click at pixel (16, 21)."
+        },
+        "legacy": {
+          "reason": "Row 1 and column 1 would bring different colors to the crossing at row 1, column 1. SIC advances row 1 first to put one color in place for the crossing.",
+          "expectation": "Use the next direction to verify that row 1 responds.",
+          "result": "The square at row 1, column 1 kept its appearance. The next directional test will show whether this selection took effect."
+        }
+      }
+    },
+    {
+      "action": 2,
+      "level": 1,
+      "command": {
+        "id": 1
+      },
+      "criterion": "crossings.measure_line_advance",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:af1b67ae6a394974",
+      "auditLineSha256WithNewline": "606f1cc7bde04d13d90c2c319ec6f0b4512bef31b9227633008b28bc7e9752c7",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        0,
+        0
+      ],
+      "inks": {
+        "moving": 14,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        0,
+        1
+      ]
+    },
+    {
+      "action": 3,
+      "level": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "criterion": "crossings.prepare_distinguishing_colors",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:f77cfa340fd7f400",
+      "auditLineSha256WithNewline": "fb78c93ea9d18eea5f2e196e916d369166164095554a664ba9923b05727a081b",
+      "nativeCheck": "prefix_selection",
+      "gridCellXY0": [
+        0,
+        0
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 14,
+        "before": 14,
+        "firstFrame": 0
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        1,
+        0
+      ]
+    },
+    {
+      "action": 4,
+      "level": 1,
+      "command": {
+        "id": 2
+      },
+      "criterion": "crossings.measure_color_owner",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:4dc5a0253d70ef39",
+      "auditLineSha256WithNewline": "33a4466e1d18c25342bcd974f0bcaa21ceb48bb41575aea8f365c44332191c70",
+      "nativeCheck": "prefix_unchanged",
+      "gridCellXY0": [
+        0,
+        0
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 0
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        0,
+        0
+      ]
+    },
+    {
+      "action": 5,
+      "level": 1,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.measure_color_owner",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:4dc5a0253d70ef39",
+      "auditLineSha256WithNewline": "e3c49066775e786aeb514e4ba708cdace0c0313bff57a909a2b352fb2be717f1",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        0,
+        0
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        0,
+        1
+      ]
+    },
+    {
+      "action": 18,
+      "level": 1,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.reuse_line_advance",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:bc7d0fe4bb158245",
+      "auditLineSha256WithNewline": "2fb6ea202fae2b56453c0ba605f349202b07527e2ca11c9e9178b8dcc12b9ecf",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        0,
+        1
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 10,
+        "before": 0,
+        "firstFrame": 10
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        8,
+        8
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": false
+    },
+    {
+      "action": 19,
+      "level": 1,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.reuse_measured_color_owner",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:a198e0ae07ef7ca4",
+      "auditLineSha256WithNewline": "8b162d3dee5f62d01bf695d14926fe7debc8d28a2bbf70e7dc9c13856167e0b4",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        0,
+        2
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        8,
+        9
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": false
+    },
+    {
+      "action": 21,
+      "level": 1,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.reuse_line_advance",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:21:frame:7280fa2fda08901a",
+      "auditLineSha256WithNewline": "83e822dfc04927c861b9f9a68e1bcd99d0f4d4075c79df1994c3b0e7304fb912",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        1,
+        0
+      ],
+      "inks": {
+        "moving": 14,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        8,
+        8
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": false
+    },
+    {
+      "action": 22,
+      "level": 1,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.reuse_measured_color_owner",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:3afc97f3d5d55cc1",
+      "auditLineSha256WithNewline": "8b09002b397cd2688a79d99a65e9f81e9a17d07737a9922b44427236611f760b",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        1,
+        1
+      ],
+      "inks": {
+        "moving": 14,
+        "target": 10,
+        "before": 0,
+        "firstFrame": 10
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        8,
+        8
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": false
+    },
+    {
+      "action": 23,
+      "level": 1,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.reuse_line_advance",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:55f6663322395081",
+      "auditLineSha256WithNewline": "287279de1531b1ca6820bcf05f77b352db668ecdfdfb17e502e702d2bcfb3185",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        1,
+        2
+      ],
+      "inks": {
+        "moving": 14,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        8,
+        9
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": false
+    },
+    {
+      "action": 25,
+      "level": 1,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.reuse_measured_color_owner",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:15f82e225a3b8616",
+      "auditLineSha256WithNewline": "97f7bef47d55e97b9b47037b6262e6a8f38ee15954498bf5633ba42a4b224cef",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        2,
+        0
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        8,
+        8
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": false
+    },
+    {
+      "action": 26,
+      "level": 1,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.reuse_line_advance",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:d6ef0ca947cd5345",
+      "auditLineSha256WithNewline": "b1aae628ad96c12a8f0015da9aac5eb2d237a761942d214aa97c913648397f5a",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        2,
+        1
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 10,
+        "before": 0,
+        "firstFrame": 10
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        8,
+        8
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": false
+    },
+    {
+      "action": 27,
+      "level": 1,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.reuse_measured_color_owner",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:798382dc48c7c2c2",
+      "auditLineSha256WithNewline": "e8561881ed9be305e2067ccfcc229747ab101899ae4c01b19527712621c7e6a1",
+      "nativeCheck": "official_boundary",
+      "gridCellXY0": [
+        2,
+        2
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        8,
+        9
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": false
+    },
+    {
+      "action": 29,
+      "level": 2,
+      "command": {
+        "id": 2
+      },
+      "criterion": "crossings.measure_line_advance",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:5a911da2abe9cb7a",
+      "auditLineSha256WithNewline": "7a465eaba8e9b31bac6d0c935ce7af1464418300ec07a2526091d08e16bde709",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        0,
+        0
+      ],
+      "inks": {
+        "moving": 14,
+        "target": 10,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        0,
+        0
+      ]
+    },
+    {
+      "action": 44,
+      "level": 2,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "criterion": "crossings.select_unfinished_contributor",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:730c3e3a89fd31a6",
+      "auditLineSha256WithNewline": "5375c66460c8a7c09fbc67b6036fb50bf13f8977b371f964b381c964722bf196",
+      "nativeCheck": "prefix_selection",
+      "gridCellXY0": [
+        0,
+        0
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 10,
+        "before": 14,
+        "firstFrame": 0
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        4,
+        4
+      ]
+    },
+    {
+      "action": 45,
+      "level": 2,
+      "command": {
+        "id": 4
+      },
+      "criterion": "crossings.measure_color_owner",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:45:frame:df4b8edebc891c23",
+      "auditLineSha256WithNewline": "1c996bfee9da3c74e46545e3230f0737d8e59868a24ae5201ccf5b089668672d",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        0,
+        0
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 10,
+        "before": 0,
+        "firstFrame": 10
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        4,
+        4
+      ]
+    },
+    {
+      "action": 46,
+      "level": 2,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.reuse_measured_color_owner",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:49a26a40b45c72dd",
+      "auditLineSha256WithNewline": "cdbc75ab4437914223b0fbbbb9c900db9da67c2e2adae157992bcb050365fd33",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        0,
+        1
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        4,
+        5
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": true
+    },
+    {
+      "action": 179,
+      "level": 6,
+      "command": {
+        "id": 2
+      },
+      "criterion": "crossings.reuse_line_advance",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:179:frame:520f2c1a0daad8fc",
+      "auditLineSha256WithNewline": "215fde5ac68f6b88de1e8e758867bba9fd4723771c49b535fdde6ddefb77306a",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        3,
+        3
+      ],
+      "inks": {
+        "moving": 10,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 10
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        10,
+        10
+      ],
+      "pair": {
+        "commands": [
+          "ACTION2",
+          "ACTION4"
+        ],
+        "owner": 1,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:49a26a40b45c72dd"
+      },
+      "proofCitedInChoiceF": true
+    },
+    {
+      "action": 195,
+      "level": 6,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 38,
+          "y": 15
+        }
+      },
+      "criterion": "crossings.select_compatible_swatch",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:195:frame:50f55e9debf3672c",
+      "auditLineSha256WithNewline": "acc2ae305f3eabb57a2a69f2ef97eeef78f3312ce416334caf680504c6c5c7e7",
+      "nativeCheck": "prefix_selection",
+      "gridCellXY0": [
+        3,
+        0
+      ],
+      "inks": {
+        "moving": 14,
+        "target": 12,
+        "before": 12,
+        "firstFrame": 0
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        14,
+        13
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": true
+    },
+    {
+      "action": 196,
+      "level": 6,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.reuse_measured_color_owner",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:196:frame:6bdb931030443348",
+      "auditLineSha256WithNewline": "fca35d7f2f8b9f5305238ee35674fc2ec837e868964acfc9c679b250685239db",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        3,
+        0
+      ],
+      "inks": {
+        "moving": 14,
+        "target": 12,
+        "before": 0,
+        "firstFrame": 12
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        13,
+        14
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": true
+    },
+    {
+      "action": 197,
+      "level": 6,
+      "command": {
+        "id": 4
+      },
+      "criterion": "crossings.reuse_measured_color_owner",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:197:frame:ec4808f6befd4c2c",
+      "auditLineSha256WithNewline": "f0b900fc9be19893c71045d891f586104bcc936af01611c07aa2800163376b74",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        3,
+        1
+      ],
+      "inks": {
+        "moving": 14,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        14,
+        14
+      ],
+      "pair": {
+        "commands": [
+          "ACTION2",
+          "ACTION4"
+        ],
+        "owner": 1,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:49a26a40b45c72dd"
+      },
+      "proofCitedInChoiceF": true
+    },
+    {
+      "action": 198,
+      "level": 6,
+      "command": {
+        "id": 3
+      },
+      "criterion": "crossings.reuse_line_advance",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:198:frame:283b29140021cec4",
+      "auditLineSha256WithNewline": "7f2335ea46b21233d009ac7b7f709f5c43b188a4276ad53688fb996bbd72f2ce",
+      "nativeCheck": "prefix_advanced",
+      "gridCellXY0": [
+        3,
+        2
+      ],
+      "inks": {
+        "moving": 14,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        14,
+        15
+      ],
+      "pair": {
+        "commands": [
+          "ACTION1",
+          "ACTION3"
+        ],
+        "owner": 0,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0780a7cbf1f33d44"
+      },
+      "proofCitedInChoiceF": true
+    },
+    {
+      "action": 199,
+      "level": 6,
+      "command": {
+        "id": 4
+      },
+      "criterion": "crossings.reuse_measured_color_owner",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:199:frame:b54973ee543f72d2",
+      "auditLineSha256WithNewline": "6ea22b525347607627ed84035c805ed3e92216e8adb17c9dc9948963444d2abd",
+      "nativeCheck": "official_boundary",
+      "gridCellXY0": [
+        3,
+        3
+      ],
+      "inks": {
+        "moving": 14,
+        "target": 14,
+        "before": 0,
+        "firstFrame": 14
+      },
+      "matchingCentersBeforeAndFirstFrame": [
+        15,
+        16
+      ],
+      "detail": {
+        "artifact": "choice-rationale-lot-15-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "2703967d499175048e4131863070bc6af737b6beb0a31ba856a022376c68e55f",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 214742522,
+        "bytes": 351734,
+        "sha256": "6ea22b525347607627ed84035c805ed3e92216e8adb17c9dc9948963444d2abd"
+      },
+      "comparisonF": {
+        "candidate": {
+          "reason": "The column at row 4, column 4 and the other line supply the different colors. The measured pair of Right and Down preserved the green reference color.",
+          "expectation": null,
+          "result": "SIC completed level 6."
+        },
+        "legacy": {
+          "reason": "This command pair was measured at a crossing before. Using it here is projected to keep the color from column 4, which matches the reference at row 4, column 4.",
+          "expectation": "Check that column 4 reaches the crossing at row 4, column 4. If it reaches the square, compare the color there with its reference.",
+          "result": "The finished grid shows all 16 square centers matching the corresponding reference colors in the same animation frame. The game recorded another completed level."
+        }
+      },
+      "pair": {
+        "commands": [
+          "ACTION2",
+          "ACTION4"
+        ],
+        "owner": 1,
+        "proof": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:49a26a40b45c72dd"
+      },
+      "proofCitedInChoiceF": true
+    }
+  ],
+  "implementation": [
+    "src/sic/crossing-rows.ts",
+    "src/sic/choice-crossing-step.ts",
+    "tests/sic-crossing-step-clarity.test.ts"
+  ],
+  "sharedIntegration": "Le producteur dédié compose Why et Check. Réserver au producteur commun Observed la différence entre sélection silencieuse et avance, les couleurs au croisement et la preuve simultanée des centres. Un score seul ne suffit pas.",
+  "newAdmissions": 0,
+  "newScores": 0,
+  "nextAction": "Rejouer depuis L1 et comparer les 199 gestes aux traces de F. Relire A1 à A5, A18 à A27, A29, A44 à A46, A179 et A195 à A199. Vérifier séparément les couleurs des centres et les huit références retrouvées."
+}

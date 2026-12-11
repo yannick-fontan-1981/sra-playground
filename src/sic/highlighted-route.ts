@@ -1,3 +1,4 @@
+import { landingCheck } from './choice-preparation-checks.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -539,7 +540,10 @@ export function createSicHighlightedRoute(family = highlightedRouteId): NativeFa
           };
           const choice = highlightedTransferChoiceRationale(choiceFacts, evidence,
             { click: [Number(ticket.action.data.x), Number(ticket.action.data.y)], arrival: ticket.expected_after })
-            ?? highlightedRouteChoice(choiceFacts, evidence);
+            ?? landingCheck(highlightedRouteChoice(choiceFacts, evidence), {
+              arrival: ticket.expected_after, next: route[index + 1]?.point, previous: previous.point,
+              groups: (phased?.layout.gates ?? scene.gateLayout?.gates ?? []).map(gate => ({ ink: gate.group, point: gate.tile.point })),
+            });
           if (phased && step) return { ...ticket, resolutionExplanation: { ...explainSwitchingRoute(phased, step, observation.palette ?? []), choice } };
           const why = transfer ? `The marked entrance may transfer the piece to ${positionLabel(landing.point)}. That landing is the position the route needs to check.`
             : atExit ? 'The exit is a highlighted landing within the measured jump. Reaching it tests whether the frame accepts the piece in the current arrangement.'

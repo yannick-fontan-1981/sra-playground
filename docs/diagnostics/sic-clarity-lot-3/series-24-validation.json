@@ -1,0 +1,108 @@
+{
+  "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+  "review": "2fdc21f6073d358ff703dfef6d9321f9280b40f3",
+  "previous": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+  "channels": {
+    "Why": {
+      "before": 943,
+      "white": 955,
+      "orange": 2954,
+      "changedVsS23": 17,
+      "legacyChanged": 0,
+      "missing": 0,
+      "recovered": 0,
+      "priorLong": 1057,
+      "over45Words": 1062,
+      "containsLegacy": 0,
+      "differentFromLegacy": 3909
+    },
+    "Check": {
+      "before": 1188,
+      "white": 1197,
+      "orange": 2712,
+      "changedVsS23": 12,
+      "legacyChanged": 0,
+      "missing": 0,
+      "recovered": 1,
+      "priorLong": 140,
+      "over45Words": 139,
+      "containsLegacy": 0,
+      "differentFromLegacy": 3909
+    },
+    "Observed": {
+      "before": 742,
+      "white": 905,
+      "orange": 3004,
+      "changedVsS23": 196,
+      "legacyChanged": 0,
+      "missing": 0,
+      "recovered": 0,
+      "priorLong": 55,
+      "over45Words": 57,
+      "containsLegacy": 0,
+      "differentFromLegacy": 3909
+    }
+  },
+  "exact": {
+    "before": 19424,
+    "after": 19608,
+    "digest": "da4f542aefec8369e54ce6ba3651ec0250308cf1122d31f1d89e8c72164b211c",
+    "lost": 0,
+    "replaced": 30,
+    "replacedWithNewText": 8,
+    "added": 184,
+    "active": 3057,
+    "inactive": 43
+  },
+  "history": {
+    "digest": "838d5d8bca2ebcea5aa12d94fdd7987cafe096933efe8c5993d1f4c6d6a26bcc",
+    "counts": {
+      "reviewedCriteria": 21,
+      "reviewedVariants": 204,
+      "channelOnlyVariants": 94,
+      "independentlyReviewedChannels": {
+        "expectation": 283,
+        "result": 282
+      },
+      "pendingCriteria": 566,
+      "pendingVariants": 1361
+    },
+    "unchanged": true,
+    "diagnosticAdditions": 0,
+    "recoveryCriteria": [
+      "recovery.reset.actor_revision_restart",
+      "recovery.reset.actor_support_recovery",
+      "recovery.reset.official_loss",
+      "recovery.reset.transport_deadlock"
+    ]
+  },
+  "resumed": 2546,
+  "tests": {
+    "physical-tests": 45,
+    "producer-tests": 130,
+    "series-18-tests": 5,
+    "series-19-tests": 34,
+    "series-20-tests": 9,
+    "series-21-tests": 26,
+    "series-22-tests": 27,
+    "series-23-tests": 23,
+    "series-24-tests": 11
+  },
+  "passed": 310,
+  "browser": {
+    "fields": 1359,
+    "links": 3357,
+    "images": 1352,
+    "cases": 453,
+    "colors": {
+      "composed_qualified": 989,
+      "prewritten": 370
+    }
+  },
+  "negative": {
+    "reason": 3909,
+    "expectation": 3909,
+    "result": 5793
+  },
+  "artifacts": 45
+}

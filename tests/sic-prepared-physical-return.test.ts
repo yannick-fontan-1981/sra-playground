@@ -81,10 +81,15 @@ test('a selection swaps the two accent pixels, without claiming the next command
 });
 
 test('the current walk, first push, later placement and predicted access stay distinct when the sprite turns', () => {
+  const start = example(38);
+  assert.match(start.why, /4 moves remain before the push.*final placement at pixel \(24.5, 15.5\).*may open access to pixel \(24.5, 31\).*tie among 3 routes/);
   const walk = example(39);
   assert.match(walk.why, /Use Right.*\(36.5, 16\).*3 moves remain before the push/);
   assert.match(walk.why, /push may move.*\(33.5, 15.5\).*\(30.5, 15.5\)/);
-  assert.match(walk.why, /requires.*\(24.5, 15.5\) before Space.*may reach pixel \(24.5, 31\).*tie among 3 routes/);
+  assert.doesNotMatch(walk.why, /tie among|final placement/);
+  const last = example(41);
+  assert.match(last.why, /Down to reach.*push may move.*\(30.5, 15.5\).*requires.*\(24.5, 15.5\) before Space/);
+  for (const leg of [start, walk, last]) assert.ok(leg.why.split(/\s+/).length <= 45, leg.why);
   assert.match(walk.check, /cell at pixel \(33.5, 13\).*stays at pixel \(33.5, 15.5\)/);
   assert.match(walk.observed, /moved from pixel \(31, 13.5\) to pixel \(33.5, 13\).*stayed at pixel \(33.5, 15.5\)/);
   walk.boards.after[12][32] ^= 1;
@@ -94,7 +99,6 @@ test('the current walk, first push, later placement and predicted access stay di
   assert.equal(part.read(), undefined);
   assert.match(example(40).observed, /rightward movement covered 3 pixels/);
   // Distinguish the observational walk guard from the independently matched silhouettes.
-  const last = example(41);
   assert.match(last.observed, /37, 15.5.*within the planned cell at pixel \(36.5, 16\).*stayed at pixel \(33.5, 15.5\)/);
   last.choice.facts.step.to[0] -= 6;
   assert.equal(last.read(), undefined, 'the same center cannot establish an arrival one cell away');

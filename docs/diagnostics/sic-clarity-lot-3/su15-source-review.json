@@ -1,0 +1,162 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "06",
+  "game": "SU15",
+  "branch": "codex/sic-clarity-lot-3",
+  "basis": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "artifact": "choice-rationale-lot-17-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+    "artifactSha256": "c89d573fe930e5dbed48bdd6d438fdebf96e31523f8cc6eaaf9ad757626a4107",
+    "sha256RelativeToDocsDiagnostics": {
+      "sic-clarity-lot-3/series-06-prereview.json": "0c8cee824f9b2bc9119b2d661709dea06080f02c1805016bb71582ba007103ef",
+      "sic-choice-rationale-109/candidate-f-native-receipts/SU15.json": "f329653713ed68820b77dc777127bea303d56a3eba52003b46aceb11f4bf3d8e",
+      "sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz": "9c4f8fcab5295608d511f1acb2233a584293095ef639f0c5f943b49c279468d2",
+      "sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz": "066278e058e138fc6d30edb50d847480a5a423c63ebbf888e7e6c91133513b91"
+    },
+    "counts": [
+      7,
+      15,
+      19,
+      16,
+      20,
+      11,
+      6,
+      15,
+      13
+    ],
+    "actions": 122,
+    "recoveries": 0,
+    "check": "Le reçu F, le corpus échantillonné F et son compagnon hérité ont été lus localement. Les commandes, les références de décision et les deux triplets de A1, A9 et A122 ont été rapprochés des trois comparaisons de la prélecture. Aucun nouveau résultat de jeu sur ce fondement."
+  },
+  "sourceFiles": [
+    "src/sic/point-reach.ts",
+    "src/sic/merge-for-demand.ts",
+    "src/sic/choice-material-step.ts",
+    "tests/sic-choice-material-step.test.ts"
+  ],
+  "sourceComparisons": [
+    {
+      "sequence": 1,
+      "member": "candidate.jsonl.audit.jsonl",
+      "offset": 191351572,
+      "bytes": 108457,
+      "sha256": "38c690251c7afd25504a2c0a4c0c42e80fe9e8fa1e1c7f0c8b9290bb106b2a8e",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e04c9e9cd2bdb080"
+    },
+    {
+      "sequence": 9,
+      "member": "candidate.jsonl.audit.jsonl",
+      "offset": 192858406,
+      "bytes": 223024,
+      "sha256": "c187d3f3f5f38dcd40ef49c6a345efd7b099f09355840f946f8f972590906727",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:8ebc5eb7c9c17136"
+    },
+    {
+      "sequence": 122,
+      "member": "candidate.jsonl.audit.jsonl",
+      "offset": 234965975,
+      "bytes": 445949,
+      "sha256": "f76973c5b6f8716f75ca79b8a8fe6b5d1e83cdcb77824bf9a2f4adfb2a2a013d",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:122:frame:fbba1241e5b0ea53"
+    }
+  ],
+  "previewScope": "Composition hors rejeu avec les faits F et une palette de test. Pour A2, le témoin a été reconstitué à partir des deux instantanés F avant A1 et A2. Pour A9, les deux membres au milieu duquel se situe le clic ont été lus dans le stock échantillonné. Vérifier au natif le choix réel de la paire, sa couleur, la position de la barre et l’acquisition de la recette.",
+  "previews": [
+    {
+      "action": 1,
+      "why": "The purple square at pixel (5, 60) matches the top mark in size and color. Test a click at pixel (11, 54) toward the receiving frame at pixel (49, 16) to measure the range and the cost.",
+      "check": "Check whether the center of the purple square reaches pixel (11, 54). Measure the change in the white bar at pixel (1, 64)."
+    },
+    {
+      "action": 2,
+      "why": "Action 1 moved the purple square from pixel (5, 60) to pixel (11, 54) and shortened the bar by 2 pixels. The point at pixel (17, 48) is the farthest step toward the receiving frame at pixel (49, 16) with the measured range.",
+      "check": "Check whether the center of the purple square reaches pixel (17, 48). Check whether the white bar at pixel (1, 64) shortens by 2 pixels."
+    },
+    {
+      "action": 9,
+      "why": "The target is a yellow square with a width of 4 pixels. Action 8 combined cyan squares with a width of 1 pixel into a magenta square with a width of 2 pixels. The gap of the closest pair of cyan squares is less than 3 pixels and it is within the current limit of 11 pixels. Use the click at pixel (16, 57) to produce intermediate material.",
+      "check": "Check whether the cyan squares at pixel (15, 56) and pixel (17, 58) form a magenta square with a width of 2 pixels."
+    }
+  ],
+  "sourceReview": [
+    {
+      "actions": [
+        1,
+        2
+      ],
+      "why": "Le premier clic avance vers le cadre du récepteur et mesure la portée et le coût. La deuxième décision cite le déplacement antérieur et la consommation du capital uniquement après un retour qui confirme le point prévu, la portée et le coût précédents.",
+      "check": "Situer le centre du carré et contrôler séparément la variation de la barre. Ne pas présumer de coût au premier geste.",
+      "observed": "Les vingt pixels modifiés ne disent pas que le centre atteint la position visée et que la barre raccourcit de deux pixels. Ne pas changer le producteur partagé."
+    },
+    {
+      "actions": [
+        8,
+        9
+      ],
+      "why": "La paire doit être en tête du classement, dans le stock et à portée. Le milieu retenu doit être disponible. La recette observée exige un témoin cité et doit prédire exactement la couleur et la largeur annoncées. Le produit intermédiaire ne devient le produit demandé que lorsque les deux valeurs concordent.",
+      "check": "Les positions des deux entrées et le carré prédit sont contrôlables. Le texte distingue une distance strictement inférieure à un entier d’une égalité réelle. Le calcul conserve la valeur non arrondie.",
+      "observed": "Distinguer le remplacement des entrées et le nombre de pixels modifiés. Vérifier le rapprochement avec le retour A8 au rejeu."
+    },
+    {
+      "actions": [
+        122
+      ],
+      "why": "L’affectation simultanée de trois produits reste une prédiction du modèle. Deux pièces sont affectées par le clic.",
+      "check": "Situer les trois récepteurs et comparer les arrivées. La décision ne doit pas supposer que le recouvrement complet est une règle établie.",
+      "observed": "L’hérité de F cite quinze pixels orange sur vingt-cinq. Recompter dans les images natives et séparer la fin du niveau de l’hypothèse de placement."
+    }
+  ],
+  "tests": {
+    "focusedTypeScript": true,
+    "unitPassed": 71,
+    "newCases": 4,
+    "suites": [
+      "sic-choice-material-step",
+      "sic-merge-for-demand",
+      "sic-choice-motion-rationales",
+      "sic-choice-small-rationales"
+    ],
+    "coverage": "Recette intermédiaire ou finale, témoin manquant, autre milieu, seuil de portée, autre paire, variation de coût et première mesure."
+  },
+  "nativeReviewRequired": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122
+  ],
+  "whiteAdmissionsAdded": 0,
+  "admissionChanged": false
+}

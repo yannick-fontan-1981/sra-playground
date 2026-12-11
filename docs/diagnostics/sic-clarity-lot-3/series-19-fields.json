@@ -1,0 +1,1143 @@
+{
+  "source": "b40332f12fa5b5cbfd7888a288b610dfa390752e",
+  "games": {
+    "SS01": {
+      "all": {
+        "actions": [
+          1,
+          444
+        ],
+        "before": {
+          "Why": {
+            "composed": 444,
+            "inherited": 444,
+            "longerThan45Words": 278,
+            "sameAsLast": 12,
+            "white": 84,
+            "orange": 360
+          },
+          "Check": {
+            "composed": 332,
+            "inherited": 444,
+            "longerThan45Words": 1,
+            "sameAsLast": 0,
+            "white": 274,
+            "orange": 170
+          },
+          "Observed": {
+            "composed": 444,
+            "inherited": 444,
+            "longerThan45Words": 1,
+            "sameAsLast": 62,
+            "white": 42,
+            "orange": 402
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 444,
+            "inherited": 444,
+            "longerThan45Words": 156,
+            "sameAsLast": 7,
+            "white": 223,
+            "orange": 221
+          },
+          "Check": {
+            "composed": 418,
+            "inherited": 444,
+            "longerThan45Words": 1,
+            "sameAsLast": 0,
+            "white": 353,
+            "orange": 91
+          },
+          "Observed": {
+            "composed": 444,
+            "inherited": 444,
+            "longerThan45Words": 1,
+            "sameAsLast": 37,
+            "white": 134,
+            "orange": 310
+          }
+        },
+        "changed": {
+          "Why": 220,
+          "Check": 86,
+          "Observed": 92
+        }
+      },
+      "1": {
+        "actions": [
+          1,
+          36
+        ],
+        "before": {
+          "Why": {
+            "composed": 36,
+            "inherited": 36,
+            "longerThan45Words": 0,
+            "sameAsLast": 3,
+            "white": 2,
+            "orange": 34
+          },
+          "Check": {
+            "composed": 7,
+            "inherited": 36,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 2,
+            "orange": 34
+          },
+          "Observed": {
+            "composed": 36,
+            "inherited": 36,
+            "longerThan45Words": 0,
+            "sameAsLast": 2,
+            "white": 1,
+            "orange": 35
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 36,
+            "inherited": 36,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 11,
+            "orange": 25
+          },
+          "Check": {
+            "composed": 35,
+            "inherited": 36,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 26,
+            "orange": 10
+          },
+          "Observed": {
+            "composed": 36,
+            "inherited": 36,
+            "longerThan45Words": 0,
+            "sameAsLast": 2,
+            "white": 1,
+            "orange": 35
+          }
+        },
+        "changed": {
+          "Why": 28,
+          "Check": 28,
+          "Observed": 0
+        }
+      },
+      "2": {
+        "actions": [
+          37,
+          68
+        ],
+        "before": {
+          "Why": {
+            "composed": 32,
+            "inherited": 32,
+            "longerThan45Words": 28,
+            "sameAsLast": 1,
+            "white": 9,
+            "orange": 23
+          },
+          "Check": {
+            "composed": 11,
+            "inherited": 32,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 10,
+            "orange": 22
+          },
+          "Observed": {
+            "composed": 32,
+            "inherited": 32,
+            "longerThan45Words": 0,
+            "sameAsLast": 4,
+            "white": 4,
+            "orange": 28
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 32,
+            "inherited": 32,
+            "longerThan45Words": 22,
+            "sameAsLast": 0,
+            "white": 20,
+            "orange": 12
+          },
+          "Check": {
+            "composed": 23,
+            "inherited": 32,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 22,
+            "orange": 10
+          },
+          "Observed": {
+            "composed": 32,
+            "inherited": 32,
+            "longerThan45Words": 0,
+            "sameAsLast": 4,
+            "white": 4,
+            "orange": 28
+          }
+        },
+        "changed": {
+          "Why": 12,
+          "Check": 12,
+          "Observed": 0
+        }
+      },
+      "3": {
+        "actions": [
+          69,
+          110
+        ],
+        "before": {
+          "Why": {
+            "composed": 42,
+            "inherited": 42,
+            "longerThan45Words": 35,
+            "sameAsLast": 1,
+            "white": 2,
+            "orange": 40
+          },
+          "Check": {
+            "composed": 36,
+            "inherited": 42,
+            "longerThan45Words": 1,
+            "sameAsLast": 0,
+            "white": 34,
+            "orange": 8
+          },
+          "Observed": {
+            "composed": 42,
+            "inherited": 42,
+            "longerThan45Words": 0,
+            "sameAsLast": 9,
+            "white": 0,
+            "orange": 42
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 42,
+            "inherited": 42,
+            "longerThan45Words": 23,
+            "sameAsLast": 1,
+            "white": 18,
+            "orange": 24
+          },
+          "Check": {
+            "composed": 42,
+            "inherited": 42,
+            "longerThan45Words": 1,
+            "sameAsLast": 0,
+            "white": 40,
+            "orange": 2
+          },
+          "Observed": {
+            "composed": 42,
+            "inherited": 42,
+            "longerThan45Words": 0,
+            "sameAsLast": 5,
+            "white": 11,
+            "orange": 31
+          }
+        },
+        "changed": {
+          "Why": 17,
+          "Check": 6,
+          "Observed": 11
+        }
+      },
+      "4": {
+        "actions": [
+          111,
+          189
+        ],
+        "before": {
+          "Why": {
+            "composed": 79,
+            "inherited": 79,
+            "longerThan45Words": 63,
+            "sameAsLast": 0,
+            "white": 29,
+            "orange": 50
+          },
+          "Check": {
+            "composed": 72,
+            "inherited": 79,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 64,
+            "orange": 15
+          },
+          "Observed": {
+            "composed": 79,
+            "inherited": 79,
+            "longerThan45Words": 0,
+            "sameAsLast": 8,
+            "white": 13,
+            "orange": 66
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 79,
+            "inherited": 79,
+            "longerThan45Words": 14,
+            "sameAsLast": 0,
+            "white": 59,
+            "orange": 20
+          },
+          "Check": {
+            "composed": 78,
+            "inherited": 79,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 70,
+            "orange": 9
+          },
+          "Observed": {
+            "composed": 79,
+            "inherited": 79,
+            "longerThan45Words": 0,
+            "sameAsLast": 1,
+            "white": 39,
+            "orange": 40
+          }
+        },
+        "changed": {
+          "Why": 60,
+          "Check": 6,
+          "Observed": 26
+        }
+      },
+      "5": {
+        "actions": [
+          190,
+          250
+        ],
+        "before": {
+          "Why": {
+            "composed": 61,
+            "inherited": 61,
+            "longerThan45Words": 24,
+            "sameAsLast": 5,
+            "white": 9,
+            "orange": 52
+          },
+          "Check": {
+            "composed": 38,
+            "inherited": 61,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 33,
+            "orange": 28
+          },
+          "Observed": {
+            "composed": 61,
+            "inherited": 61,
+            "longerThan45Words": 0,
+            "sameAsLast": 8,
+            "white": 4,
+            "orange": 57
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 61,
+            "inherited": 61,
+            "longerThan45Words": 13,
+            "sameAsLast": 4,
+            "white": 26,
+            "orange": 35
+          },
+          "Check": {
+            "composed": 49,
+            "inherited": 61,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 43,
+            "orange": 18
+          },
+          "Observed": {
+            "composed": 61,
+            "inherited": 61,
+            "longerThan45Words": 0,
+            "sameAsLast": 5,
+            "white": 15,
+            "orange": 46
+          }
+        },
+        "changed": {
+          "Why": 25,
+          "Check": 11,
+          "Observed": 11
+        }
+      },
+      "6": {
+        "actions": [
+          251,
+          366
+        ],
+        "before": {
+          "Why": {
+            "composed": 116,
+            "inherited": 116,
+            "longerThan45Words": 77,
+            "sameAsLast": 2,
+            "white": 9,
+            "orange": 107
+          },
+          "Check": {
+            "composed": 97,
+            "inherited": 116,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 88,
+            "orange": 28
+          },
+          "Observed": {
+            "composed": 116,
+            "inherited": 116,
+            "longerThan45Words": 0,
+            "sameAsLast": 22,
+            "white": 3,
+            "orange": 113
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 116,
+            "inherited": 116,
+            "longerThan45Words": 51,
+            "sameAsLast": 2,
+            "white": 53,
+            "orange": 63
+          },
+          "Check": {
+            "composed": 115,
+            "inherited": 116,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 104,
+            "orange": 12
+          },
+          "Observed": {
+            "composed": 116,
+            "inherited": 116,
+            "longerThan45Words": 0,
+            "sameAsLast": 11,
+            "white": 33,
+            "orange": 83
+          }
+        },
+        "changed": {
+          "Why": 51,
+          "Check": 18,
+          "Observed": 30
+        }
+      },
+      "7": {
+        "actions": [
+          367,
+          403
+        ],
+        "before": {
+          "Why": {
+            "composed": 37,
+            "inherited": 37,
+            "longerThan45Words": 24,
+            "sameAsLast": 0,
+            "white": 17,
+            "orange": 20
+          },
+          "Check": {
+            "composed": 32,
+            "inherited": 37,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 28,
+            "orange": 9
+          },
+          "Observed": {
+            "composed": 37,
+            "inherited": 37,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 10,
+            "orange": 27
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 37,
+            "inherited": 37,
+            "longerThan45Words": 6,
+            "sameAsLast": 0,
+            "white": 29,
+            "orange": 8
+          },
+          "Check": {
+            "composed": 37,
+            "inherited": 37,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 33,
+            "orange": 4
+          },
+          "Observed": {
+            "composed": 37,
+            "inherited": 37,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 24,
+            "orange": 13
+          }
+        },
+        "changed": {
+          "Why": 27,
+          "Check": 5,
+          "Observed": 14
+        }
+      },
+      "8": {
+        "actions": [
+          404,
+          444
+        ],
+        "before": {
+          "Why": {
+            "composed": 41,
+            "inherited": 41,
+            "longerThan45Words": 27,
+            "sameAsLast": 0,
+            "white": 7,
+            "orange": 34
+          },
+          "Check": {
+            "composed": 39,
+            "inherited": 41,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 15,
+            "orange": 26
+          },
+          "Observed": {
+            "composed": 41,
+            "inherited": 41,
+            "longerThan45Words": 1,
+            "sameAsLast": 9,
+            "white": 7,
+            "orange": 34
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 41,
+            "inherited": 41,
+            "longerThan45Words": 27,
+            "sameAsLast": 0,
+            "white": 7,
+            "orange": 34
+          },
+          "Check": {
+            "composed": 39,
+            "inherited": 41,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 15,
+            "orange": 26
+          },
+          "Observed": {
+            "composed": 41,
+            "inherited": 41,
+            "longerThan45Words": 1,
+            "sameAsLast": 9,
+            "white": 7,
+            "orange": 34
+          }
+        },
+        "changed": {
+          "Why": 0,
+          "Check": 0,
+          "Observed": 0
+        }
+      }
+    },
+    "SS05": {
+      "all": {
+        "actions": [
+          1,
+          393
+        ],
+        "before": {
+          "Why": {
+            "composed": 393,
+            "inherited": 393,
+            "longerThan45Words": 73,
+            "sameAsLast": 0,
+            "white": 104,
+            "orange": 289
+          },
+          "Check": {
+            "composed": 288,
+            "inherited": 393,
+            "longerThan45Words": 3,
+            "sameAsLast": 0,
+            "white": 287,
+            "orange": 106
+          },
+          "Observed": {
+            "composed": 393,
+            "inherited": 393,
+            "longerThan45Words": 25,
+            "sameAsLast": 13,
+            "white": 100,
+            "orange": 293
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 393,
+            "inherited": 393,
+            "longerThan45Words": 103,
+            "sameAsLast": 0,
+            "white": 129,
+            "orange": 264
+          },
+          "Check": {
+            "composed": 361,
+            "inherited": 393,
+            "longerThan45Words": 17,
+            "sameAsLast": 0,
+            "white": 358,
+            "orange": 35
+          },
+          "Observed": {
+            "composed": 393,
+            "inherited": 393,
+            "longerThan45Words": 35,
+            "sameAsLast": 10,
+            "white": 139,
+            "orange": 254
+          }
+        },
+        "changed": {
+          "Why": 102,
+          "Check": 73,
+          "Observed": 73
+        }
+      },
+      "1": {
+        "actions": [
+          1,
+          36
+        ],
+        "before": {
+          "Why": {
+            "composed": 36,
+            "inherited": 36,
+            "longerThan45Words": 12,
+            "sameAsLast": 0,
+            "white": 22,
+            "orange": 14
+          },
+          "Check": {
+            "composed": 24,
+            "inherited": 36,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 24,
+            "orange": 12
+          },
+          "Observed": {
+            "composed": 36,
+            "inherited": 36,
+            "longerThan45Words": 0,
+            "sameAsLast": 2,
+            "white": 12,
+            "orange": 24
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 36,
+            "inherited": 36,
+            "longerThan45Words": 12,
+            "sameAsLast": 0,
+            "white": 22,
+            "orange": 14
+          },
+          "Check": {
+            "composed": 24,
+            "inherited": 36,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 24,
+            "orange": 12
+          },
+          "Observed": {
+            "composed": 36,
+            "inherited": 36,
+            "longerThan45Words": 0,
+            "sameAsLast": 2,
+            "white": 12,
+            "orange": 24
+          }
+        },
+        "changed": {
+          "Why": 0,
+          "Check": 0,
+          "Observed": 0
+        }
+      },
+      "2": {
+        "actions": [
+          37,
+          101
+        ],
+        "before": {
+          "Why": {
+            "composed": 65,
+            "inherited": 65,
+            "longerThan45Words": 23,
+            "sameAsLast": 0,
+            "white": 64,
+            "orange": 1
+          },
+          "Check": {
+            "composed": 65,
+            "inherited": 65,
+            "longerThan45Words": 1,
+            "sameAsLast": 0,
+            "white": 65,
+            "orange": 0
+          },
+          "Observed": {
+            "composed": 65,
+            "inherited": 65,
+            "longerThan45Words": 24,
+            "sameAsLast": 0,
+            "white": 64,
+            "orange": 1
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 65,
+            "inherited": 65,
+            "longerThan45Words": 18,
+            "sameAsLast": 0,
+            "white": 64,
+            "orange": 1
+          },
+          "Check": {
+            "composed": 65,
+            "inherited": 65,
+            "longerThan45Words": 1,
+            "sameAsLast": 0,
+            "white": 65,
+            "orange": 0
+          },
+          "Observed": {
+            "composed": 65,
+            "inherited": 65,
+            "longerThan45Words": 24,
+            "sameAsLast": 0,
+            "white": 64,
+            "orange": 1
+          }
+        },
+        "changed": {
+          "Why": 19,
+          "Check": 0,
+          "Observed": 0
+        }
+      },
+      "3": {
+        "actions": [
+          102,
+          152
+        ],
+        "before": {
+          "Why": {
+            "composed": 51,
+            "inherited": 51,
+            "longerThan45Words": 35,
+            "sameAsLast": 0,
+            "white": 14,
+            "orange": 37
+          },
+          "Check": {
+            "composed": 51,
+            "inherited": 51,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 51,
+            "orange": 0
+          },
+          "Observed": {
+            "composed": 51,
+            "inherited": 51,
+            "longerThan45Words": 1,
+            "sameAsLast": 1,
+            "white": 24,
+            "orange": 27
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 51,
+            "inherited": 51,
+            "longerThan45Words": 35,
+            "sameAsLast": 0,
+            "white": 14,
+            "orange": 37
+          },
+          "Check": {
+            "composed": 51,
+            "inherited": 51,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 51,
+            "orange": 0
+          },
+          "Observed": {
+            "composed": 51,
+            "inherited": 51,
+            "longerThan45Words": 1,
+            "sameAsLast": 1,
+            "white": 24,
+            "orange": 27
+          }
+        },
+        "changed": {
+          "Why": 10,
+          "Check": 0,
+          "Observed": 0
+        }
+      },
+      "4": {
+        "actions": [
+          153,
+          239
+        ],
+        "before": {
+          "Why": {
+            "composed": 87,
+            "inherited": 87,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 0,
+            "orange": 87
+          },
+          "Check": {
+            "composed": 77,
+            "inherited": 87,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 77,
+            "orange": 10
+          },
+          "Observed": {
+            "composed": 87,
+            "inherited": 87,
+            "longerThan45Words": 0,
+            "sameAsLast": 2,
+            "white": 0,
+            "orange": 87
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 87,
+            "inherited": 87,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 0,
+            "orange": 87
+          },
+          "Check": {
+            "composed": 77,
+            "inherited": 87,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 77,
+            "orange": 10
+          },
+          "Observed": {
+            "composed": 87,
+            "inherited": 87,
+            "longerThan45Words": 0,
+            "sameAsLast": 2,
+            "white": 0,
+            "orange": 87
+          }
+        },
+        "changed": {
+          "Why": 0,
+          "Check": 0,
+          "Observed": 0
+        }
+      },
+      "5": {
+        "actions": [
+          240,
+          270
+        ],
+        "before": {
+          "Why": {
+            "composed": 31,
+            "inherited": 31,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 0,
+            "orange": 31
+          },
+          "Check": {
+            "composed": 28,
+            "inherited": 31,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 28,
+            "orange": 3
+          },
+          "Observed": {
+            "composed": 31,
+            "inherited": 31,
+            "longerThan45Words": 0,
+            "sameAsLast": 3,
+            "white": 0,
+            "orange": 31
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 31,
+            "inherited": 31,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 0,
+            "orange": 31
+          },
+          "Check": {
+            "composed": 28,
+            "inherited": 31,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 28,
+            "orange": 3
+          },
+          "Observed": {
+            "composed": 31,
+            "inherited": 31,
+            "longerThan45Words": 0,
+            "sameAsLast": 3,
+            "white": 0,
+            "orange": 31
+          }
+        },
+        "changed": {
+          "Why": 0,
+          "Check": 0,
+          "Observed": 0
+        }
+      },
+      "6": {
+        "actions": [
+          271,
+          296
+        ],
+        "before": {
+          "Why": {
+            "composed": 26,
+            "inherited": 26,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 0,
+            "orange": 26
+          },
+          "Check": {
+            "composed": 19,
+            "inherited": 26,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 19,
+            "orange": 7
+          },
+          "Observed": {
+            "composed": 26,
+            "inherited": 26,
+            "longerThan45Words": 0,
+            "sameAsLast": 2,
+            "white": 0,
+            "orange": 26
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 26,
+            "inherited": 26,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 0,
+            "orange": 26
+          },
+          "Check": {
+            "composed": 19,
+            "inherited": 26,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 19,
+            "orange": 7
+          },
+          "Observed": {
+            "composed": 26,
+            "inherited": 26,
+            "longerThan45Words": 0,
+            "sameAsLast": 2,
+            "white": 0,
+            "orange": 26
+          }
+        },
+        "changed": {
+          "Why": 0,
+          "Check": 0,
+          "Observed": 0
+        }
+      },
+      "7": {
+        "actions": [
+          297,
+          355
+        ],
+        "before": {
+          "Why": {
+            "composed": 59,
+            "inherited": 59,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 0,
+            "orange": 59
+          },
+          "Check": {
+            "composed": 17,
+            "inherited": 59,
+            "longerThan45Words": 2,
+            "sameAsLast": 0,
+            "white": 17,
+            "orange": 42
+          },
+          "Observed": {
+            "composed": 59,
+            "inherited": 59,
+            "longerThan45Words": 0,
+            "sameAsLast": 2,
+            "white": 0,
+            "orange": 59
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 59,
+            "inherited": 59,
+            "longerThan45Words": 23,
+            "sameAsLast": 0,
+            "white": 10,
+            "orange": 49
+          },
+          "Check": {
+            "composed": 59,
+            "inherited": 59,
+            "longerThan45Words": 7,
+            "sameAsLast": 0,
+            "white": 57,
+            "orange": 2
+          },
+          "Observed": {
+            "composed": 59,
+            "inherited": 59,
+            "longerThan45Words": 3,
+            "sameAsLast": 0,
+            "white": 19,
+            "orange": 40
+          }
+        },
+        "changed": {
+          "Why": 42,
+          "Check": 42,
+          "Observed": 42
+        }
+      },
+      "8": {
+        "actions": [
+          356,
+          393
+        ],
+        "before": {
+          "Why": {
+            "composed": 38,
+            "inherited": 38,
+            "longerThan45Words": 3,
+            "sameAsLast": 0,
+            "white": 4,
+            "orange": 34
+          },
+          "Check": {
+            "composed": 7,
+            "inherited": 38,
+            "longerThan45Words": 0,
+            "sameAsLast": 0,
+            "white": 6,
+            "orange": 32
+          },
+          "Observed": {
+            "composed": 38,
+            "inherited": 38,
+            "longerThan45Words": 0,
+            "sameAsLast": 1,
+            "white": 0,
+            "orange": 38
+          }
+        },
+        "after": {
+          "Why": {
+            "composed": 38,
+            "inherited": 38,
+            "longerThan45Words": 15,
+            "sameAsLast": 0,
+            "white": 19,
+            "orange": 19
+          },
+          "Check": {
+            "composed": 38,
+            "inherited": 38,
+            "longerThan45Words": 9,
+            "sameAsLast": 0,
+            "white": 37,
+            "orange": 1
+          },
+          "Observed": {
+            "composed": 38,
+            "inherited": 38,
+            "longerThan45Words": 7,
+            "sameAsLast": 0,
+            "white": 20,
+            "orange": 18
+          }
+        },
+        "changed": {
+          "Why": 31,
+          "Check": 31,
+          "Observed": 31
+        }
+      }
+    }
+  }
+}

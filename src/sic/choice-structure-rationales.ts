@@ -1,5 +1,6 @@
+import { carrierExpectation, projectedCarrierPair } from './choice-carrier-expectation.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, compareTerms, count, input, noun, pair, relate, site, type Clause } from './reasoning-english.ts';
+import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 
 const all = (clauses: readonly Clause[]): Clause => clauses.slice(1).reduce((a, b) => relate('and', a, b), clauses[0]!);
@@ -245,8 +246,18 @@ export function patternLayoutRationale(facts: PatternLayoutFacts, evidence: read
   clause = relate('and', clause, !facts.selected
     ? action('require', { subject: noun('route', { modifier: 'planned' }), object: noun('selection', { of: piece }) })
     : action('move', { subject: noun('control', { modifier: 'measured' }), object: piece, tense: 'can', destination: { preposition: 'to', term: cell(facts.next) } }));
+  let expected: Clause | undefined;
+  if (facts.intent === 'uncover' && facts.stack && evidence.length && evidence.every(Boolean)
+    && [facts.from,facts.next].every(p => p.length === 2 && p.every(v => Number.isSafeInteger(v) && v >= 0))) {
+    if (!facts.selected) expected = check(relate('while',
+      action('appear', { subject: noun('outline', { modifier: 'selection' }), destination: { preposition: 'around', term: piece } }),
+      action('stay', { subject: noun('piece', { modifier: 'all', plural: true }), manner: 'in place' })));
+    else if (facts.controlRef && evidence.includes(facts.controlRef) && facts.from.some((v,i) => v !== facts.next[i]))
+      expected = sentences(check(action('reach', { subject: piece, object: cell(facts.next) })),
+        check(action('appear', { subject: noun('piece', { article: 'a', modifier: 'lower' }), location: cell(facts.from) })));
+  }
   return choiceRationale(`layout.${facts.intent}${facts.selected ? '_move' : '_select'}`, clause, { ...facts }, evidence,
-    { goal: action('match', { object: noun('layout', { of: noun('example') }) }) });
+    { expected, goal: action('match', { object: noun('layout', { of: noun('example') }) }) });
 }
 
 export interface PolePairFacts {
@@ -261,7 +272,15 @@ export function polePairRationale(facts: PolePairFacts, evidence: readonly strin
       : relate('and', action('stay', { subject: count('piece', 2), state: 'unchanged', destination: { preposition: 'at', term: noun('position', { modifier: 'earlier', plural: true }) }, tense: 'past' }),
         action('move', { subject: noun('pole', { modifier: 'matching', plural: true }), object: noun('piece', { modifier: 'paired', plural: true }), tense: 'may',
           destination: { preposition: 'toward', term: noun('position', { modifier: 'projected', plural: true }) } }));
-  return choiceRationale(`poles.pair_stage_${facts.stage}`, clause, { ...facts }, evidence, { goal: check(action('occupy', { subject: noun('piece'), object: noun('cell', { modifier: 'marked' }), tense: 'can' })) });
+  const selected = noun('piece', { location: cell(facts.driver) });
+  const fixed = action('stay', { subject: count('piece', 2), manner: 'in place' });
+  const expected = !evidence.length || !evidence.every(Boolean) ? undefined
+    : facts.stage === 0 ? check(relate('and', action('show', { subject: selected, object: noun('mark', { modifier: 'selection' }) }), fixed))
+    : facts.stage === 1 ? check(relate('and', action('rotate', { subject: selected }), fixed))
+    : facts.expected.length === 2 && facts.priorRef && evidence.includes(facts.priorRef)
+      ? check(relate('and', action('reach', { subject: selected, object: cell(facts.expected[0]!) }),
+        action('reach', { subject: noun('piece', { location: cell(facts.partner) }), object: cell(facts.expected[1]!) }))) : undefined;
+  return choiceRationale(`poles.pair_stage_${facts.stage}`, clause, { ...facts }, evidence, { expected, goal: check(action('occupy', { subject: noun('piece'), object: noun('cell', { modifier: 'marked' }), tense: 'can' })) });
 }
 
 export interface CoupledNetworkFacts {
@@ -282,11 +301,20 @@ export function coupledNetworkRationale(facts: CoupledNetworkFacts, evidence: re
     ? action('require', { subject: noun('rotation', { of: noun('piece', { location: cell(facts.focus) }) }), object: noun('selection') })
     : facts.probe ? action('compare', { subject: noun('return', { modifier: 'next' }), object: noun('position', { modifier: 'projected', plural: true }), tense: 'can' })
       : action('change', { subject: noun('rotation'), object: noun('connection', { of: noun('piece', { plural: true }) }), tense: 'can' }));
+  const piece = noun('piece', { location: cell(facts.focus) });
+  const expected = !evidence.length || !evidence.every(Boolean) ? undefined
+    : facts.selecting ? check(relate('and', action('show', { subject: piece, object: noun('mark', { modifier: 'selection' }) }),
+      action('stay', { subject: noun('piece', { article: 'each' }), manner: 'in place' })))
+    : facts.probe && facts.projections ? check(relate('or', action('rotate', { subject: piece, manner: 'clockwise' }),
+      action('rotate', { subject: piece, manner: 'counterclockwise' })))
+    : facts.expected ? action('compare', { object: pair(noun('orientation', { of: piece }), noun('cell', { modifier: 'occupied', plural: true })),
+      destination: { preposition: 'with', term: noun('prediction') } }) : undefined;
   return choiceRationale(`poles.network_${facts.basis}${facts.selecting ? '_select' : '_turn'}`, clause, { ...facts }, evidence,
-    { goal: check(action('occupy', { subject: noun('piece'), object: noun('cell', { modifier: 'marked' }), tense: 'can' })) });
+    { expected, goal: check(action('occupy', { subject: noun('piece'), object: noun('cell', { modifier: 'marked' }), tense: 'can' })) });
 }
 
 export interface CarrierChoiceFacts {
+  grid?: { pitch: number; unit: number; phase: NativePoint; offset: NativePoint; width: number; height: number };
   stage: 'probe' | 'move' | 'select' | 'jump'; command: string; source: NativePoint | null; landing: NativePoint | null;
   intermediate?: NativePoint; dock: boolean; peerTrial: boolean; reframes: boolean; purpose: 'solve' | 'reduce' | 'reveal' | 'survey_ingress';
   beforePieces: number; afterPieces?: number; knownVector?: NativePoint; wantedVector?: NativePoint; pendingJump?: { source: NativePoint; landing: NativePoint; railMoves: number };
@@ -349,7 +377,26 @@ export function carrierChoiceRationale(facts: CarrierChoiceFacts, evidence: read
           : action('change', { subject: noun('return', { modifier: 'earlier' }), object: noun('group', { of: noun('support', { modifier: 'visible', plural: true }) }), tense: 'past' });
     clause = relate('and', observed, clause);
   }
-  return choiceRationale(criterion, clause, { ...facts }, evidence, { goal: check(action('reduce', { object: noun('group', { of: noun('piece', { plural: true }) }), tense: 'can' })) });
+  const motion = projectedCarrierPair(facts), jump = facts.pendingJump;
+  if (motion && jump && jump.railMoves > 0 && facts.purpose === 'solve' && evidence.length) {
+    const prepare = action('prepare', { object: noun('jump'), origin: cell(jump.source),
+      destination: { preposition: 'to', term: cell(jump.landing) } });
+    if (!motion.follows && facts.retained && !facts.revision && !facts.comparison) {
+      clause = sentences(action('move', { subject: command(facts.command), object: noun('outline', { modifier: 'loaded' }),
+        origin: motion.from.center, destination: { preposition: 'to', term: motion.to.center }, tense: 'can' }),
+      action('require', { subject: noun('plan', { modifier: 'retained' }), object: count('move', jump.railMoves), purpose: prepare }));
+    } else if (motion.follows && facts.revision?.learnedVacancy && jump.railMoves === 1
+      && facts.comparison?.ordering === 'command_cost') {
+      clause = sentences(relate('so', action('enter', { subject: noun('outline', { modifier: 'following' }),
+        object: noun('position', { modifier: 'vacated' }), tense: 'past' }),
+      action('revise', { subject: such('SIC'), object: noun('plan'), tense: 'past' }), 'comma'),
+      action('move', { subject: command(facts.command), object: noun('outline', { modifier: 'both' }),
+        state: 'together', tense: 'can', purpose: prepare }),
+      action('be', { subject: noun('cost', { modifier: 'lowest', of: noun('route', { modifier: 'compared', plural: true }) }),
+        object: count('command', facts.comparison.commandCost) }));
+    }
+  }
+  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected: carrierExpectation(facts, evidence), goal: check(action('reduce', { object: noun('group', { of: noun('piece', { plural: true }) }), tense: 'can' })) });
 }
 
 export interface MarkerChoiceFacts {

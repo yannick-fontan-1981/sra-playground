@@ -1,3 +1,4 @@
+import { profileCheck } from './choice-preparation-checks.ts';
 import { profileFitChoice } from './choice-profile-fit.ts';
 import { profileTransferChoice } from './choice-visual-rationales.ts';
 import { project } from '../logos-engine/v6-ranked-workshop-geometry.ts';
@@ -594,7 +595,11 @@ export function createSicVerifyProfileTransfer(): NativeFamily<Proposal> {
         return { ...explainProfileStep(context, step?.preparation.phase ?? phase, step?.preparation.target ?? target, actions[index]!, prepared,
           index === 0 ? label : undefined),
           choice: profileFitChoice(transfer, evidence, context.bands, actions[index]!.action_ref)
-            ?? profileTransferChoice(transfer, evidence),
+            ?? profileCheck(profileTransferChoice(transfer, evidence), {
+              bands: context.bands.length, command: actions[index]!.action_ref, orderingProbe: !!prepared?.ordering?.probe,
+              next: prepared?.projected.focus ?? (transfer.phase === 'locate_compatible_profile'
+                ? context.focus + (actions[index]!.action_ref === 'ACTION1' ? -1 : 1) : step?.preparation.target ?? target),
+            }),
           alternatives: compareProfileInputs(context, actions[index]!, inputs, destination, acquired?.toolControl) };
       });
       return { status: 'proposed', kind: verifyProfileTransferId, actions, local, scene, strategy: phase, target, attempt, needId: need.id,
