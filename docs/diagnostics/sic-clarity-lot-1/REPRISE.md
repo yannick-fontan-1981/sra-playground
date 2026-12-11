@@ -1,5 +1,9 @@
 # Lot 1 · Résumé ordinaire
 
+**Livraison #321 terminée.** [Bilan de livraison vérifié](#bilan-de-livraison-vérifié) avec les 21 victoires sur le site et les 63 lignes contrôlées. Les étapes intermédiaires ci-dessous retracent le travail déjà réalisé.
+
+## Historique de reprise
+
 [PR 321](https://github.com/yannick-fontan-1981/sra-playground/pull/321), branche `codex/sic-clarity-lot-1`. C10 896fcb059a5b87857af369eb8b44da7099c21717, [revue](campaign-10/BILAN-21.md) sur 2a34ae3d8807745c662b56210017210ca002c83f, run 48788148139 avec 8 succès. Main initial 1e48ce6c03513fe87ef14be3f751fe5031a7fd01 à [929 blancs](main-1e48ce6c.json), C10 à 1 146. Les 47 révisions ne valent pas admission.
 
 Pilote DC22 48818700931, archive 16542980154, trois liens et deux comparaisons. Première qualification fee5da3b, run 48820703949, 278 tests et 26 témoins. SS04 en budget ordinaire, reset A130, trois champs et retour à A120 validés par 48824648955 (16543359239). Les [45 rapprochements](ordinary-pairs.json) complètent 5 428 signatures. [6 619 composés](ordinary-admissions.json), [5 042 replis](ordinary-unresolved.json) à contrôler sur les 21 parties.
@@ -136,3 +140,49 @@ Prochaine vérification sur le domaine privé, terminer EVAS, FITE et G50T, puis
 ## Dernier parcours à contrôler
 
 EVAS a gagné en 86 actions, 40 composés et 218 orange. FITE a gagné en 64 actions, 71 composés et 121 orange. Les 60 lignes observées donnent 6 335 composés et 4 423 orange. G50T a redémarré au L1 en SIC. Vérifier la victoire au L7, les 301 actions et les trois lignes avant de clore. Dernières références relues, #321 fusionnée à a1be1762, main 7a2ff595 et v385 privée.
+
+## Bilan de livraison vérifié
+
+La [PR #321](https://github.com/yannick-fontan-1981/sra-playground/pull/321) a été fusionnée sur [main a1be176212b7fc47d7d425cd2539c24f53f5b798](https://github.com/yannick-fontan-1981/sra-playground/commit/a1be176212b7fc47d7d425cd2539c24f53f5b798). Après la fusion, [30/30 en continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48869503658) et [11/11 au contrôle strict](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48869503579). WA30 L9 termine en 38 681 ms sur 51 000, après 44 074 ms sur le candidat. La variabilité temporelle reste à surveiller, sans modification du moteur ni des budgets.
+
+La v384 issue de ce commit a été publiée sur le site privé existant. La [PR #326](https://github.com/yannick-fontan-1981/sra-playground/pull/326) a ensuite ajouté PRSM. À la clôture, main est à `7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6`, la v385 est servie depuis `a1f943ad21608134999014bb5728e04099567b76` et la révision d’accès reste 3. Les sessions sur le domaine privé couvrent les deux versions successives. La qualification de la v384 s’appuie sur les empreintes des neuf groupes Chromium et sur le rejeu de DC22 et SS04 depuis l’archive intégrée. Aucun retour à une version antérieure.
+
+### Résultats lus sur le site
+
+Dans chaque jeu, départ en SIC au L1, victoire confirmée, puis lecture du tableau Session explanation coverage du Resolution summary ordinaire après actualisation. Seuls les parcours complets sont retenus. Le dernier, G50T, a gagné au L7 en 301 actions. Les 63 lignes correspondent aux reçus jusque dans la répartition par champ. Les colonnes Why, Check et Observed indiquent les nombres composés/orange. Aucun champ absent. Les liens lancent les parties, la position dans la chronologie se choisit après exécution.
+
+| Jeu | C10 / 5 | Niveaux | Actions | Why | Check | Observed | Composés | Orange |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [CD82](https://sra-playground.yannick-fontan.chatgpt.site/?game=CD82&runThrough=6#playground) | 4,7 | 6 | 111 | 58/53 | 87/24 | 6/105 | 151 | 182 |
+| [DC22](https://sra-playground.yannick-fontan.chatgpt.site/?game=DC22&runThrough=6#playground) | 4,8 | 6 | 630 | 559/71 | 562/68 | 388/242 | 1509 | 381 |
+| [ETAG](https://sra-playground.yannick-fontan.chatgpt.site/?game=ETAG&runThrough=6#playground) | 4,7 | 6 | 274 | 244/30 | 226/48 | 220/54 | 690 | 132 |
+| [EVAS](https://sra-playground.yannick-fontan.chatgpt.site/?game=EVAS&runThrough=6#playground) | 4,8 | 6 | 86 | 16/70 | 19/67 | 5/81 | 40 | 218 |
+| [FITE](https://sra-playground.yannick-fontan.chatgpt.site/?game=FITE&runThrough=6#playground) | 4,7 | 6 | 64 | 12/52 | 34/30 | 25/39 | 71 | 121 |
+| [FUIT](https://sra-playground.yannick-fontan.chatgpt.site/?game=FUIT&runThrough=6#playground) | 4,7 | 6 | 190 | 16/174 | 141/49 | 137/53 | 294 | 276 |
+| [G50T](https://sra-playground.yannick-fontan.chatgpt.site/?game=G50T&runThrough=7#playground) | 4,8 | 7 | 301 | 7/294 | 77/224 | 200/101 | 284 | 619 |
+| [GIGO](https://sra-playground.yannick-fontan.chatgpt.site/?game=GIGO&runThrough=6#playground) | 4,7 | 6 | 70 | 7/63 | 18/52 | 2/68 | 27 | 183 |
+| [GORI](https://sra-playground.yannick-fontan.chatgpt.site/?game=GORI&runThrough=6#playground) | 4,7 | 6 | 46 | 32/14 | 43/3 | 24/22 | 99 | 39 |
+| [HOLE](https://sra-playground.yannick-fontan.chatgpt.site/?game=HOLE&runThrough=6#playground) | 4,7 | 6 | 78 | 64/14 | 77/1 | 41/37 | 182 | 52 |
+| [ISOS](https://sra-playground.yannick-fontan.chatgpt.site/?game=ISOS&runThrough=6#playground) | 4,7 | 6 | 33 | 5/28 | 1/32 | 5/28 | 11 | 88 |
+| [KEYD](https://sra-playground.yannick-fontan.chatgpt.site/?game=KEYD&runThrough=6#playground) | 4,8 | 6 | 153 | 2/151 | 89/64 | 118/35 | 209 | 250 |
+| [KLOT](https://sra-playground.yannick-fontan.chatgpt.site/?game=KLOT&runThrough=6#playground) | 4,7 | 6 | 100 | 79/21 | 89/11 | 94/6 | 262 | 38 |
+| [REGN](https://sra-playground.yannick-fontan.chatgpt.site/?game=REGN&runThrough=6#playground) | 4,8 | 6 | 132 | 2/130 | 19/113 | 14/118 | 35 | 361 |
+| [SB26](https://sra-playground.yannick-fontan.chatgpt.site/?game=SB26&runThrough=8#playground) | 4,8 | 8 | 124 | 1/123 | 106/18 | 116/8 | 223 | 149 |
+| [SP80](https://sra-playground.yannick-fontan.chatgpt.site/?game=SP80&runThrough=6#playground) | 4,7 | 6 | 110 | 55/55 | 88/22 | 91/19 | 234 | 96 |
+| [SS03](https://sra-playground.yannick-fontan.chatgpt.site/?game=SS03&runThrough=8#playground) | 4,8 | 8 | 491 | 371/120 | 444/47 | 470/21 | 1285 | 188 |
+| [SS04](https://sra-playground.yannick-fontan.chatgpt.site/?game=SS04&runThrough=8#playground) | 4,7 | 8 | 443 | 30/414 | 61/383 | 375/69 | 466 | 866 |
+| [SWCH](https://sra-playground.yannick-fontan.chatgpt.site/?game=SWCH&runThrough=6#playground) | 4,7 | 6 | 198 | 14/184 | 170/28 | 30/168 | 214 | 380 |
+| [THER](https://sra-playground.yannick-fontan.chatgpt.site/?game=THER&runThrough=6#playground) | 4,8 | 6 | 47 | 23/24 | 35/12 | 24/23 | 82 | 59 |
+| [TU93](https://sra-playground.yannick-fontan.chatgpt.site/?game=TU93&runThrough=9#playground) | 4,8 | 9 | 205 | 91/114 | 134/71 | 26/179 | 251 | 364 |
+| **Total** | **4,74** (moyenne C10) | **136** | **3 886** | **1 688/2 199** | **2 520/1 367** | **2 411/1 476** | **6 619** | **5 042** |
+
+Les 3 886 actions et la récupération autonome de SS04 donnent 3 887 triplets, soit 11 661 champs. Les 5 042 formulations préécrites restent orange. La [revue C10](campaign-10/BILAN-21.md) note son propre corpus. Le bandeau provisoire « candidate F » affiché par le site est un repère historique. Le résumé livré n’a pas reçu de note.
+
+### Deux contrôles à reproduire
+
+- [DC22 jusqu’au niveau 5](https://sra-playground.yannick-fontan.chatgpt.site/?game=DC22&runThrough=5#playground). Choisir Current decision → Resolution summary → Level 5 → Full timeline → 195. [A195](delivery-384/DC22-195.png) laisse la prise incertaine. [A196](delivery-384/DC22-196.png) la confirme par le déplacement conjoint vers la gauche. Les deux comparatifs s’ouvrent et les renvois 197→196, 196→195 et 195→196 ciblent bien les gestes annoncés. La légende technique à A195 reste à clarifier lors d’une future revue.
+- [SS04](https://sra-playground.yannick-fontan.chatgpt.site/?game=SS04&runThrough=8#playground), niveau 4, A130. Le [reset autonome](delivery-384/SS04-reset.png) explique la perte sans annulation, vérifie le rétablissement du plateau et constate le retour à l’état initial avant A120. Le lien amène à « Action 120 · Up ». La commande Right qui précède le reset garde ses deux premiers champs orange. [Captures et reçus](delivery-384/receipts.json).
+
+### Suite
+
+Livraison terminée. Conserver la publication la plus récente et ces preuves. Pour une éventuelle campagne ultérieure, repartir du main courant, maintenir les deux témoins et réévaluer le rendu ordinaire avant de lui attribuer une note.
