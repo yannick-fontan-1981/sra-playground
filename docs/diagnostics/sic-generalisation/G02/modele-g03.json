@@ -1,0 +1,171 @@
+{
+  "scored": false,
+  "engineRuns": 0,
+  "commands": 3,
+  "ticks": 3,
+  "nodeCapPerCheck": 12000,
+  "admissibleAtEveryStep": [
+    "Q",
+    "B",
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "rows": {
+    "stable": {
+      "opening": [
+        "Q"
+      ],
+      "afterQ": [
+        {
+          "obs": "L/R:0",
+          "pairs": 2,
+          "next": [
+            "B"
+          ],
+          "residual": {
+            "Q": [
+              2
+            ],
+            "B": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "obs": "L/R:1",
+          "pairs": 2,
+          "next": [
+            "B"
+          ],
+          "residual": {
+            "Q": [
+              2
+            ],
+            "B": [
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "nodes": 61,
+      "witness": [
+        "win",
+        "win",
+        "win",
+        "win"
+      ]
+    },
+    "switched": {
+      "opening": [
+        "Q"
+      ],
+      "afterQ": [
+        {
+          "obs": "R/L:0",
+          "pairs": 2,
+          "next": [
+            "Q"
+          ],
+          "residual": {
+            "Q": [
+              1,
+              1
+            ],
+            "B": [
+              2
+            ]
+          }
+        },
+        {
+          "obs": "R/L:1",
+          "pairs": 2,
+          "next": [
+            "Q"
+          ],
+          "residual": {
+            "Q": [
+              1,
+              1
+            ],
+            "B": [
+              2
+            ]
+          }
+        }
+      ],
+      "nodes": 61,
+      "witness": [
+        "win",
+        "win",
+        "win",
+        "win"
+      ]
+    },
+    "masked": {
+      "opening": [],
+      "afterQ": [
+        {
+          "obs": "L/RL:?",
+          "pairs": 4,
+          "next": [],
+          "residual": {
+            "Q": [
+              4
+            ],
+            "B": [
+              2,
+              2
+            ]
+          }
+        }
+      ],
+      "nodes": 31,
+      "witness": [
+        "abstain",
+        "abstain",
+        "abstain",
+        "abstain"
+      ]
+    },
+    "otherView": {
+      "opening": [
+        "Q"
+      ],
+      "afterQ": [
+        {
+          "obs": "L/RL:?",
+          "pairs": 4,
+          "next": [
+            "B"
+          ],
+          "residual": {
+            "Q": [
+              4
+            ],
+            "B": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "nodes": 49,
+      "witness": [
+        "win",
+        "win",
+        "win",
+        "win"
+      ]
+    }
+  },
+  "jointOpening": [
+    "Q"
+  ],
+  "jointNodes": 163
+}
