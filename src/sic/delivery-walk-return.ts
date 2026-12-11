@@ -1,7 +1,8 @@
-import type { NativePoint } from '../logos-engine/v6-native-types.ts';
+import { symbolicDigest } from '../logos-engine/v6-hash.ts';
+import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, color, count, noun, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, color, count, noun, reference, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 type Scene = { pose: NativePoint; face: NativePoint; boxes: Record<string, number>; face_value: number };
 type Reading = { site: NativePoint; expected: number | null; observed: number | null };
@@ -120,6 +121,7 @@ export function deliveryWalkFinding(receipt: DirectionalReturn, choice: Captured
 
 type Peer = { point: NativePoint; inset: boolean };
 type ContactRead = {
+  removal?: { ref: string; from: NativePoint; to: NativePoint };
   schema: 'sic.carrier-contact.v1'; family: string; beforeRef: string; afterRef: string; input: string;
   old: Scene; actual: Scene; targets: NativePoint[]; resting: number;
   initialPeers: Peer[]; finalPeers: Peer[]; shifts: {from:NativePoint;to:NativePoint}[]; due: NativePoint | null;
@@ -154,6 +156,13 @@ function contactResult(receipt:DirectionalReturn, choice:CapturedChoiceRationale
         || !same(q.goal,forward(old)) || !same(old.pose,actual.pose) || !same(old.face,actual.face)) return;
       clauses.push(action('disappear',{subject:other,origin:at(q.goal),tense:'past',
         destination:{preposition:'after',term:noun('contact')}}));
+      const prior = r.removal;
+      if (prior && point(prior.from) && point(prior.to) && choice.evidence.includes(prior.ref)
+        && targets.some(p => same(p,prior.from)) && !targets.some(p => same(p,prior.to))) {
+        clauses.push(action('show', { subject: noun('observation',{modifier:'earlier', evidenceActionRef:prior.ref}),
+          tense:'past', content:action('move', {subject:other,object:noun('piece',{article:'a'}),
+            origin:noun('receiver',{location:at(prior.from)}),destination:{preposition:'to',term:at(prior.to)},tense:'past'}) }));
+      }
     } else {
       if (finalPeers.length!==1 || !end || !point(end.point) || typeof end.inset!=='boolean') return;
       if (q.rendezvous) {
@@ -251,7 +260,58 @@ function contactResult(receipt:DirectionalReturn, choice:CapturedChoiceRationale
     action('be',{subject:count('receiver',total(old),targets.length),state:'occupied',tense:'past',destination:{preposition:'before',term:noun('move')}}),
     action('be',{subject:count('receiver',total(actual),targets.length),state:'occupied',destination:{preposition:'after',term:noun('move')}})));
   if (q.wait && total(old)!==total(actual) && total(actual)<targets.length) {
+    const resting = targets.filter(p => shell(actual,p) === r.resting).length;
+    if (resting < total(actual)) clauses.push(action('show', {subject:count('receiver',resting,targets.length),
+      object:noun('piece',{modifier:'resting',plural:true,article:undefined})}));
     clauses.push(action('remain',{subject:count('receiver',targets.length-total(actual)),state:'empty',tense:'past'}));
   }
   return sentences(...clauses);
+}
+
+type WaitBoundary = {
+  schema: string; family: string; beforeRef: string; afterRef: string; input: string;
+  pitch: number; phase: NativePoint; core: number; resting: number; targets: NativePoint[];
+};
+
+/** A completed level can hide most of the delivery. Require an unchanged
+ * core and a complete border on both sides of the change. Count only the
+ * receivers visible with the resting appearance in the very same frame. */
+export function deliveryWaitCompletion(receipt: DirectionalReturn, choice: CapturedChoiceRationale,
+  boards: { before: NativeRows; frames?: readonly NativeRows[] }): Clause | undefined {
+  const c = receipt.nativeCheck, f = c?.observationFacts as WaitBoundary | undefined, q = choice.facts;
+  if (!f || !c || c.family !== family || c.reason !== 'official_boundary' || c.matched === false
+    || f.schema !== 'sic.delivery-wait.completion.v1' || f.family !== family
+    || f.beforeRef !== choice.capturedAt.observationRef || f.afterRef !== c.observationRef
+    || !f.beforeRef.endsWith(':frame:' + symbolicDigest(boards.before).slice(0,16))
+    || !q.wait || q.intent !== 'motion' || q.command !== f.input || f.input !== 'ACTION' + receipt.command
+    || q.index !== choice.capturedAt.stepIndex || !choice.criterion.startsWith('delivery.')
+    || !distinct(f.targets) || !same(q.targets, f.targets) || !point(f.phase)
+    || !Number.isSafeInteger(f.pitch) || f.pitch < 3 || f.pitch > 64
+    || !ink(f.core) || !ink(f.resting) || f.core === null || f.resting === null || f.core === f.resting) return;
+  const borderAt = (board: NativeRows, [x,y]: NativePoint) => {
+    const left = f.phase[0] + f.pitch * x, top = f.phase[1] + f.pitch * y;
+    const border = board[top]?.[left], last = f.pitch - 1;
+    if (border === undefined || !ink(border) || border === f.core) return;
+    for (let j = 0; j <= last; j++) for (let i = 0; i <= last; i++) {
+      const rim = i === 0 || j === 0 || i === last || j === last;
+      if (board[top+j]?.[left+i] !== (rim ? border : f.core)) return;
+    }
+    return border;
+  };
+  const prior = f.targets.map(p => borderAt(boards.before, p));
+  for (const [index, frame] of (boards.frames ?? []).entries()) {
+    const measured = f.targets.map(p => borderAt(frame, p));
+    const changed = measured.flatMap((value,i) => value === f.resting && prior[i] !== undefined
+      && prior[i] !== f.resting ? [i] : []);
+    if (changed.length !== 1) continue;
+    const i = changed[0]!, n = measured.filter(value => value === f.resting).length;
+    const result = action('show', { subject: reference('frame', index + 1), content: action('change',{
+      subject:noun('border',{of:noun('piece',{location:at(f.targets[i]!)})}),
+      origin:color(prior[i]!), destination:{preposition:'to',term:color(f.resting)}, tense:'past'}) });
+    return sentences(result, action('show',{ subject:count('receiver',n,f.targets.length),
+      object:noun('piece',{modifier:'resting',plural:true,article:undefined}),
+      destination:{preposition:'in',term:reference('frame',index+1)} }),
+      ...(n < f.targets.length ? [action('remain',{ subject:noun('arrangement',{modifier:'final'}),state:'unconfirmed' })] : []),
+      action('complete',{subject:such('SIC'),object:reference('level',receipt.fromLevel),tense:'past'}));
+  }
 }

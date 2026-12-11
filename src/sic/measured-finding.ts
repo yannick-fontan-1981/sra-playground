@@ -9,7 +9,7 @@ import { progressFinding } from './field-progress-return.ts';
 import { workshopFinding } from './workshop-finding.ts';
 import { pivotCargoFinding } from './pivot-cargo-return.ts';
 import { passageFinding, filledCard, lineFinding } from './passage-and-grid-return.ts';
-import { deliveryWalkFinding } from './delivery-walk-return.ts';
+import { deliveryWalkFinding, deliveryWaitCompletion } from './delivery-walk-return.ts';
 import { transportOccupationFinding } from './transport-occupation-clarity.ts';
 import { framedFinding } from './choice-framed-rationale.ts';
 import { railFinding } from './choice-rail-return.ts';
@@ -111,7 +111,7 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
       : check.family === 'sic_framed_contact' || check.family === 'sic_verify_coupled_route' ? !won && boards && framedStepFinding(receipt, choice, boards)
       : check.family === 'sic_public_input_exploration' && choice.criterion.startsWith('push.') ? !won && pushAccessFinding(receipt,choice,boards)
       : check.family === 'sic_transport_contact' || check.family === 'sic_learn_transport_access' ? transportOccupationFinding(receipt,choice,won,boards?.frames)
-      : check.family === 'sic_verify_oriented_delivery' ? !won && deliveryWalkFinding(receipt,choice)
+      : check.family === 'sic_verify_oriented_delivery' ? (won ? boards && deliveryWaitCompletion(receipt,choice,boards) : deliveryWalkFinding(receipt,choice))
       : check.family === 'sic_paired_passage' ? boards && passageFinding(receipt,choice,won,boards)
       : check.family === 'sic_verify_pattern_choice' ? boards && filledCard(receipt,choice,won,boards)
       : check.family === 'sic_prepare_line_from_observed_responses' ? boards && lineFinding(receipt,choice,won,boards)

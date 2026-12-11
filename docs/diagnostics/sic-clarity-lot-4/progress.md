@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## c52ffb607e3ccce5747afc2888b62bbba5961de4
+
+Série AS66 et LS19 poussée. Le déplacement partagé conserve les origines et les arrivées. La réutilisation de couleur exige deux observations et la transition compatible. Vérification automatique avec la série suivante.
+
+Prochaine action · Tester les changements de charge WA30 et GARE, les appuis SS02 et SKBN et les sélections CN04. Vérifier d’abord A613 et A39.
+
 ## 2a9ffc82306ddb12b9173e73d1ef22b59d10eb52
 
 [Contrôle 48709003184](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48709003184) réussi. 21 tests charge, 9 762 certificats, 11 646 champs. Les anciennes pertes se répartissent en 612 Why, 723 Check et 12 Observed. Sur les 470 suivantes, la seule substitution hors production de la clause de choix P6 retrouve les 235 Check. 212 Why ont changé de texte, 23 de structure à texte égal.

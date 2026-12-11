@@ -1,6 +1,6 @@
 import { choiceRationale } from './choice-rationale.ts';
 import type { DeliveryChoiceFacts as BaseFacts } from './choice-delivery-rationales.ts';
-import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, cellGroup, check, compareTerms, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 type Cell=readonly [number,number];
 export type DeliveryChoiceFacts=BaseFacts & { currentPartInk?:number; partExpectation?:'projected'|'unchanged'; withdrawnContact?:Cell;
   routeParts?: readonly { site: Cell; ink: number|null }[];
@@ -165,8 +165,13 @@ function deliveryExpected(f:DeliveryChoiceFacts):Clause {
     clauses.push(check(action('have',{subject:carrier,object:noun('orientation',{modifier:direction(f.face)})})));
   } else if(f.prediction) {
     const p=f.prediction,same=p.pose[0]===f.pose[0]&&p.pose[1]===f.pose[1];
-    clauses.push(check(same?action('stay',{subject:carrier,location:at(f.pose)}):action('reach',{subject:carrier,object:target('position',p.pose)})));
-    clauses.push(check(action('have',{subject:carrier,object:noun('orientation',{modifier:direction(p.face)})})));
+    if (f.wait && !same) {
+      clauses.push(check(relate('and', action('reach',{subject:noun('carrier',{modifier:'controlled'}),object:at(p.pose)}),
+        action('have',{subject:such('it'),object:noun('orientation',{modifier:direction(p.face)})}))));
+    } else {
+      clauses.push(check(same?action('stay',{subject:carrier,location:at(f.pose)}):action('reach',{subject:carrier,object:target('position',p.pose)})));
+      clauses.push(check(action('have',{subject:carrier,object:noun('orientation',{modifier:direction(p.face)})})));
+    }
     if(f.held&&p.cargo) {
       clauses.push(check(action('reach',{subject:locatedPart(f,f.held),object:target('position',p.cargo)})));
       clauses.push(check(action('preserve',{subject:noun('cargo',{modifier:'held'}),object:noun('offset',{of:carrier})})));
@@ -201,7 +206,7 @@ function deliveryExpected(f:DeliveryChoiceFacts):Clause {
     if(f.wait.reserved.length) clauses.push(check(action('move',{subject:waitingPart(f)})));
     else clauses.push(check(action('move',{subject:noun('piece',{article:'a',modifier:'pending'})})));
     clauses.push(check(action('change',{subject:noun('presence',{of:noun('piece',{modifier:'resting',plural:true})}),
-      destination:{preposition:'among',term:noun('receiver',{modifier:'tracked',plural:true,location:termList(...f.pending.map(at))})}})));
+      destination:{preposition:'among',term:noun('receiver',{modifier:'tracked',plural:true,location:cellGroup(...f.pending.map(at))})}})));
   }
   return sentences(...clauses);
 }

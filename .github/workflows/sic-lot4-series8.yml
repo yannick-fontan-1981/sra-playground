@@ -1,0 +1,24 @@
+name: SIC lot 4 · eighth series tests
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: ['docs/diagnostics/sic-clarity-lot-4/pass-8/tests.json']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && node scripts/prepare-python.mjs
+      - run: |
+          npm run typecheck &
+          typecheck=$!
+          node --test $(node -p "require('./docs/diagnostics/sic-clarity-lot-4/pass-8/tests.json').tests.join(' ')") > /tmp/test-output 2>&1 || { tail -120 /tmp/test-output; wait "$typecheck"; exit 1; }
+          tail -10 /tmp/test-output
+          wait "$typecheck"

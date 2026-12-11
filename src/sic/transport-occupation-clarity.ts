@@ -109,6 +109,32 @@ export function transportOccupationFinding(receipt: DirectionalReturn, choice: C
   won = false, frames?: readonly NativeRows[]): Clause | undefined {
   const c = receipt.nativeCheck, f = c?.observationFacts, q = choice.facts;
   const family = q.learnedAccess === true ? learned : direct;
+  // A transition can remove every usable image of the previous board.
+  // Reconstruct the line of the push from the last known arrangement,
+  // but never turn the predicted landing into a measured occupation.
+  if (won && c && f?.schema === 'sic.transport-alignment.v1') {
+    if (c.family !== family || f.family !== family || choice.criterion !== criterion
+      || c.reason !== 'official_boundary' || c.matched != null || f.command !== 'ACTION' + receipt.command
+      || f.beforeRef !== choice.capturedAt.observationRef || f.afterRef !== c.observationRef
+      || !state(f.before) || !same(f.before,q.before) || !cells(f.marks) || !same(f.marks,q.marks)
+      || !point(f.from) || !point(f.to) || !q.push || !same(q.from,f.from) || !same(q.to,f.to)
+      || !has(f.before[1],f.from) || has(f.before[1],f.to) || !has(f.marks,f.to)
+      || has(f.marks,f.from) || filled(f.marks,f.before[1]) !== f.marks.length - 1) return;
+    const delta = movement(f.before[0],f.from);
+    if (!same(delta,[[0,-1],[0,1],[-1,0],[1,0]][receipt.command-1])
+      || !same(delta,movement(f.from,f.to))) return;
+    const detail = [
+      action('be', { subject: count('mark', f.marks.length-1, f.marks.length), state:'occupied',
+        tense:'past', destination:{ preposition:'before',term:noun('push') } }),
+      action('be', { subject:actor, tense:'past',destination:{ preposition:'behind',term:block(f.from) } }),
+      action('align', { subject:block(f.from), tense:'past',
+        destination:{preposition:'with',term:noun('mark',{modifier:'empty', location:at(f.to)})} }),
+    ];
+    if (typeof f.precedent === 'string' && f.filledMark === true && choice.evidence.includes(f.precedent))
+      detail.push(action('fill',{subject:noun('push',{modifier:'earlier'}),object:noun('mark',{article:'a'}),tense:'past'}));
+    return sentences(...detail, action('remain',{subject:noun('occupancy',{of:mark(f.to)}), state:'unconfirmed'}),
+      action('complete',{subject:such('SIC'),object:reference('level',receipt.fromLevel),tense:'past'}));
+  }
   if (!c || !f || c.family !== family || f.family !== family || choice.criterion !== criterion
     || f.beforeRef !== choice.capturedAt.observationRef
     || f.afterRef !== c.observationRef || !state(f.before) || !state(f.after) || !cells(f.marks)
@@ -152,6 +178,11 @@ export function transportOccupationFinding(receipt: DirectionalReturn, choice: C
     destination: has(marks, step.moved.to) ? { preposition: 'onto', term: mark(step.moved.to) }
       : { preposition: 'to', term: at(step.moved.to) } });
   const report = [moved, arrived];
+  if (typeof f.retainedPushRef === 'string' && choice.evidence.includes(f.retainedPushRef)
+    && f.retainedPushRef !== f.beforeRef && q.learned === true) {
+    report.push(action('confirm', { subject:noun('movement',{modifier:'observed'}),
+      object:noun('rule',{of:noun('push',{modifier:'earlier',evidenceActionRef:f.retainedPushRef})}),tense:'past' }));
+  }
   if (n !== m) return sentences(...report, relate('and',
     action('be', { subject: count('mark', n, marks.length), state: 'occupied', tense: 'past',
       destination: { preposition: 'before', term: noun('push') } }),

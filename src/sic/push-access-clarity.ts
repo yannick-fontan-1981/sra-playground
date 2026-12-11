@@ -4,7 +4,7 @@ import { measureComponentTranslations } from './observed-translation.ts';
 import { choiceRationale, type ChoiceRationale, type CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { PushAccessPlan, measurePushAccessReturn } from './observed-push-access.ts';
-import { action, check, count, input, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, check, count, input, noun, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 
 type Pose = PushAccessPlan['start'];
 type Step = PushAccessPlan['steps'][number];
@@ -187,9 +187,12 @@ export function pushAccessFinding(receipt: DirectionalReturn, choice: CapturedCh
   if (f.gates.length) {
     const role = f.pressure;
     if (!role || !choice.evidence.includes(role.ref) || !role.closed || !role.open || role.closed === role.open) return;
-    for (const mark of f.marks) if (f.before.bodies.includes(mark) && f.after.bodies.includes(mark)) {
-      reports.push(action('remain', { subject: plate(mark), state: 'occupied', tense: 'past' }));
-    }
+    const retained = f.marks.filter(mark => f.before.bodies.includes(mark) && f.after.bodies.includes(mark));
+    if (retained.length) reports.push(action('remain', {
+      subject: retained.length === 1 ? plate(retained[0]!)
+        : noun('plate', { plural: true, location: termList(...retained.map(at)) }),
+      state: 'occupied', tense: 'past',
+    }));
     for (const gate of f.gates) {
       if (!valid(gate.at) || !gate.before || !gate.after) return;
       if (gate.before === role.closed && gate.after === role.open) reports.push(action('open', {
@@ -212,13 +215,17 @@ export function pushAccessFinding(receipt: DirectionalReturn, choice: CapturedCh
     const matches = measureComponentTranslations(boards.before, boards.after, p => p.area >= 4 && p.area * 4 < area);
     if (matches.length && matches.length <= 2 && matches.every(m => same(m.displacement, change.delta))) {
       const [dx,dy] = change.delta as [number,number];
-      for (const { from } of matches) reports.push(action('shift', {
+      // Read the visual displacement next to the measured move, before
+      // listing the unchanged supports that make the route possible.
+      const visual: Clause[] = [];
+      for (const { from } of matches) visual.push(action('shift', {
         subject: noun('shape', { article: 'a', modifier: 'matching', ink: from.color,
           ...(matches.length > 1 ? { location: site(from.bbox[0]+1,from.bbox[1]+1,'pixel') } : {}) }),
         object: count('pixel', Math.abs(dx || dy)), manner: dx ? dx > 0 ? 'right' : 'left' : dy > 0 ? 'down' : 'up',
         tense: 'past' }));
-      reports.push(action('remain', { subject: noun('control', { article: undefined, modifier: 'direct',
+      visual.push(action('remain', { subject: noun('control', { article: undefined, modifier: 'direct',
         of: noun('shape', matches.length === 1 ? { article: 'this' } : { article: 'these', plural: true }) }), state: 'unconfirmed' }));
+      reports.splice(contact ? reports.length : 1, 0, ...visual);
     }
   }
   return sentences(...reports);

@@ -66,8 +66,28 @@ function transferPaths(trace: readonly RailTransferEffect[]) {
   return paths;
 }
 
+// The departure cell of a delivered load can receive a different load
+// during the same shift. Keep origins explicit even if both shapes agree.
+function slotAndRefill(grid: Grid, trace: readonly RailTransferEffect[]) {
+  const [out, incoming] = trace;
+  if (trace.length !== 2 || !out?.fills || !incoming || incoming.fills || out.exposes || incoming.exposes
+    || out.source.row !== incoming.destination.row || out.source.col !== incoming.destination.col
+    || transferPaths(trace).length !== 2) return;
+  const arrive = action('reach', { subject: noun('load', { location: position(grid, out.source) }),
+    object: receiverAt(grid, out) });
+  const refill = action('occupy', { subject: noun('load', { location: position(grid, incoming.source) }),
+    object: noun('position', { modifier: 'vacated', location: position(grid, out.source) }) });
+  return { arrive, refill };
+}
+
 function transferClauses(grid: Grid, trace: readonly RailTransferEffect[], timing?: 'next' | number): Clause[] {
   const paths = transferPaths(trace);
+  const paired = slotAndRefill(grid, trace);
+  if (paired && (timing === undefined || timing === 'next')) {
+    const forecast = relate('and', { ...paired.arrive, tense: 'should' }, { ...paired.refill, tense: 'should' }, 'comma');
+    return [timing === 'next' ? relate('when', forecast,
+      action('be', { subject: noun('move', { modifier: 'next' }), state: 'complete' })) : forecast];
+  }
   // A pair of independent transfers happens on the very same shift.
   // Give it one deadline without merging origins, arms or destinations.
   if (timing === 'next' && paths.length===2 && paths.every(path => path.length===1 && !path[0]!.exposes)) {
@@ -251,15 +271,16 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
       object: receiverAt(grid, preparedReception.effect),
       destination: { preposition: 'with', term: noun('transferArm', { location: position(grid, preparedReception.effect.arm) }) } })] : []),
     ...routeClauses);
+  const paired = slotAndRefill(grid, trace);
   const returnedLoad = trace.length ? sentences(
-    ...transferPaths(trace).map(path => check(trace.length>1 ? action('move',{
+    ...(paired ? [check(paired.arrive), check(paired.refill)] : transferPaths(trace).map(path => check(trace.length>1 ? action('move',{
       // Test each projected source and receiver. A matching endpoint
       // by itself cannot establish identity on the returned board.
       subject:noun('load'),origin:position(grid,path[0]!.source),
       destination:{preposition:'to',term:receiverAt(grid,path.at(-1)!)},
     }) : action('occupy', {
       subject: noun('load', { modifier: 'transferred' }), object: receiverAt(grid, path.at(-1)!),
-    }))),
+    })))),
     ...(facts.exposedSites ?? (effect?.exposes ? [effect.source] : [])).map(cell => check(action('be', {
       subject: noun('slot', { location: position(grid, cell) }), state: 'visible',
     }))),

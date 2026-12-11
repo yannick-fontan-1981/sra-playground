@@ -177,8 +177,46 @@ export function portPairingFinding(r: DirectionalReturn, choice: CapturedChoiceR
   const model: PortModel = { width, height, background, marker, unit, phase, poses: prior,
     bodies: f.bodies.map(b => ({ known: b.known, material: new PointSet(b.material), ports: new PointSet(b.ports) })) };
   if (!after || after.length !== height || after[0]?.length !== width || !portAgreement(boards.before, model, prior)
-      || !portAgreement(after, model, next) || portAgreement(after, model, prior)
+      || !portAgreement(after, model, next)
       || model.bodies.some(b => !b.ports.isSubset(b.material))) return;
+  if (q.strategy === 'reveal_piece_connectors') {
+    const i = q.part;
+    if (won || check.matched !== true || check.reason !== 'compare_visible_rigid_piece_poses'
+        || check.family !== 'sic_port_pairing' || r.command !== 6 || !point(q.point)
+        || !same(r.clickPosition, q.point) || !same(q.grid, { unit, phase })
+        || !same(prior, next) || !same(q.expected, prior)
+        || typeof i !== 'number' || !Number.isSafeInteger(i) || !model.bodies[i]
+        || !choice.evidence.includes(f.beforeObservationRef) || marker === background) return;
+    const known = model.bodies[i]!.known;
+    if (choice.criterion !== (known ? 'ports.select_displaced_piece' : 'ports.reveal_unmeasured_connections')) return;
+    const cue = portPairingLandmarks(model, prior, i, null);
+    if (!('pieceCell' in cue) || !cue.pieceCell || !same(cue.pieceCell,q.pieceCell) || !same(cue.piecePixel,q.point)) return;
+    // While pieces overlap, a visible mark might belong to a neighbour.
+    // Do not infer the selected piece's connections from a shared cell.
+    const [body, remembered] = placedPorts(model, i, prior[i]!);
+    if (prior.some((other,j) => i !== j && !placedPorts(model,j,other)[0].disjoint(body))) return;
+    const beforeCells = portCells(boards.before, model), afterCells = portCells(after, model);
+    const marked = (cells: typeof beforeCells) => body.sorted().filter(p => cells.get(pointKey(p))?.value === marker);
+    const visible = marked(afterCells);
+    if (!visible.length || marked(beforeCells).length || (known && !remembered.equals(new PointSet(visible)))) return;
+    const reports: Clause[] = [
+      action('reveal', { subject: noun('click'), object: count('connection',visible.length),
+        location: cellGroup(...visible.map(grid)), tense:'past' }),
+      action('keep', { subject: noun('piece',{modifier:'all',plural:true}),
+        object: noun('position',{article:'their',plural:true}), tense:'past' }),
+    ];
+    const missing = prior.flatMap((_,j) => j !== i && !model.bodies[j]!.known ? [j] : []);
+    if (!missing.length) reports.push(action('compare', {subject:such('SIC'),tense:'can',
+      object:noun('pairing',{modifier:'possible',plural:true})}));
+    else for (const j of missing) {
+      const other = portPairingLandmarks(model, prior, j, null);
+      if (!('pieceCell' in other) || !other.pieceCell) return;
+      reports.push(action('remain',{ subject:noun('connection',{plural:true,
+        of:noun('piece',{containing:noun('cell',{location:grid(other.pieceCell)})})}), state:'unknown' }));
+    }
+    return sentences(...reports);
+  }
+  if (portAgreement(after, model, prior)) return;
   const changed = next.flatMap((p, i) => same(p, prior[i]) ? [] : [i]);
   const part = changed[0];
   if (changed.length !== 1 || part === undefined || (q.part !== null && part !== q.part)) return;

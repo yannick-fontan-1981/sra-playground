@@ -31,7 +31,7 @@ type State = { epoch: number; geometry: Geometry; color: number; held: NativePoi
   contactAppearance?: ContactAppearance; releasedContact?: { point: NativePoint; ink: number; sources: readonly string[] };
   ownTransportRef?: string;
   relay?: Relay; sectorNetwork?: SectorNetwork; passage?: DeliveryPassage; waits?: number; stalledWaits?: number; stopped?: boolean;
-  interference?: { ink: number; ref: string }; interceptionRef?: string; interceptedInk?: number;
+  interference?: { ink: number; ref: string; removal?: { from: NativePoint; to: NativePoint } }; interceptionRef?: string; interceptedInk?: number;
   rendezvousWaits?: number; transferEvidence?: { part: NativePoint; ref: string }; parallel?: ParallelDelivery;
   sectorInterception?: ParallelDelivery; routeRevision?: RouteRevision };
 type Transport = { readonly carrier: string; readonly pose: NativePoint; readonly box: NativePoint;
@@ -1779,6 +1779,15 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
     },
     after(proposal, index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
+        // The return reader compares the pre-command board to the retained
+        // animation. This packet gives geometry, never a success count.
+        ...(family === verifyOrientedDeliveryId && proposal.step.waitForTransport ? { resolutionObservation: {
+          schema: 'sic.delivery-wait.completion.v1', family, beforeRef: before.observation_ref,
+          afterRef: after.observation_ref, input: proposal.actions[index]!.action_ref,
+          pitch: proposal.local.geometry.pitch, phase: proposal.local.geometry.phase,
+          core: proposal.local.geometry.core, resting: proposal.local.geometry.rest_shell,
+          targets: proposal.local.geometry.targets,
+        } } : {}),
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       // Read both carriers on this command, before any later prefix
       // reconciliation. The peer forecast and the player's pose have
@@ -1799,6 +1808,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           input: proposal.actions[index]!.action_ref, old, actual, targets: local.geometry.targets,
           resting: local.geometry.rest_shell, initialPeers: forms(first), finalPeers: forms(second),
           shifts: step.waitForTransport ? transportReturn(before, after, local, old, actual).shifts : [],
+          ...(step.intercept && local.interference?.removal && ink === local.interference.ink
+            ? { removal: { ...local.interference.removal, ref: local.interference.ref } } : {}),
           due: contactForecastDue(step, index),
         } };
       };
@@ -2018,7 +2029,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         const removed = external.shifts.find(shift => inReceiver(shift.from) && !inReceiver(shift.to));
         const carrier = removed && external.transports.find(item => same(item.box, removed.to));
         const body = carrier && after.entities.find(part => part.signature === carrier.carrier);
-        if (body) next.interference = { ink: body.palette_value, ref: after.observation_ref };
+        if (body && removed) next.interference = { ink: body.palette_value, ref: after.observation_ref,
+          removal: { from: removed.from, to: removed.to } };
       }
       if (step.intercept && local.interference) {
         if (confirmsInterception(proposal, second, scene)) {

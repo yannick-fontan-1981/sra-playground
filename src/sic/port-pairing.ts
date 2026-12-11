@@ -389,6 +389,11 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       // A multi-command route may still be open. Bind the current step,
       // never the last pose of that route, to its own public return.
       let resolutionObservation: ReturnType<typeof pairingObservation> | undefined;
+      if (strategy === 'reveal_piece_connectors' && matched && choice.expected) {
+        // Bind the poses and the knowledge *before* updatePorts learns the marks.
+        resolutionObservation = pairingObservation(measured.model, local.poses, choice.expected,
+          before.observation_ref, after.observation_ref);
+      }
       if (strategy === 'translate_piece_for_matching' && matched && choice.expected) {
         resolutionObservation = pairingObservation(measured.model, proposal.choices[index - 1]?.expected ?? local.poses,
           choice.expected, before.observation_ref, after.observation_ref);

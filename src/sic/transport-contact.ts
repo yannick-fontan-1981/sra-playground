@@ -324,6 +324,8 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
           schema: 'sic.transport-occupation.return.v1', family,
           beforeRef: before.observation_ref, afterRef: after.observation_ref,
           before: proposal.route[index]!.before, after: jointStatePair(scene), marks: layers(scene).targets,
+          ...(proposal.route[index]!.push && proposal.usesRetainedAppearance && !state.geometry && retained?.evidence[0]
+            ? { retainedPushRef: retained.evidence[0] } : {}),
         } } : {}),
         ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },
@@ -336,6 +338,7 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
           evidence: [state.pushRef, ...state.evidence.slice(-3), after.observation_ref], inputRefs: state.inputRefs };
       }
       let finishExplanation: string | undefined;
+      let alignment: { resolutionObservation: Record<string, unknown> } | undefined;
       let lastArrangement: NativeCompletionWitness | undefined;
       const total = geometry.targets.length, occupied = sitesOccupied(geometry, leg.before[1]);
       if (won && leg.push && total > 0 && occupied === total - 1 && sitesOccupied(geometry, leg.predicted[1]) === total) {
@@ -361,6 +364,10 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
         const peerPush = localPush?.filledMark ? undefined : readPeerPush(before.level_epoch, geometry);
         const earlier = peerPush?.filledMark ? peerPush : localPush ?? peerPush;
         if (pushedFrom) {
+          alignment = { resolutionObservation: { schema: 'sic.transport-alignment.v1', family,
+            beforeRef: before.observation_ref, afterRef: after.observation_ref, before: leg.before,
+            marks: geometry.targets, command: command.action_ref, from: pushedFrom, to: remaining,
+            ...(earlier ? { precedent: earlier.observationRef, filledMark: earlier.filledMark } : {}) } };
           const focus = [
             { label: 'Controlled piece before the push', box: sprite(geometry, leg.before[0]) },
             { label: 'Piece lined up for the push', box: sprite(geometry, pushedFrom) },
@@ -379,7 +386,7 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
         return { events: [], ...(finishExplanation ? { reviewEvidence: finishExplanation } : {}),
-          ...(lastArrangement ? { resolutionCompletion: lastArrangement } : {}) };
+          ...(lastArrangement ? { resolutionCompletion: lastArrangement } : {}), ...alignment };
       }
       if (state.epoch !== before.level_epoch) state = empty(before.level_epoch);
       const scene = proposal.contactBasis ? contactScene(proposal.contactBasis,after,second) : proposal.usesRetainedAppearance && retained
@@ -425,7 +432,7 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
         state.refuted.push(contextKey(proposal.geometry,leg.before));
         if(proposal.contactBasis)state={...empty(after.level_epoch),strictEntry:false,refuted:state.refuted};
       }
-      return { events: [], ...(lastArrangement ? { resolutionCompletion: lastArrangement } : {}), reviewEvidence: finishExplanation
+      return { events: [], ...(lastArrangement ? { resolutionCompletion: lastArrangement } : {}), ...alignment, reviewEvidence: finishExplanation
         ?? 'The return differed from the projected positions. SIC discarded this route from the current arrangement.' };
     },
     state: () => ({ ...state, ...(retained ? { retained } : {}) }),
