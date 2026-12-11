@@ -1,6 +1,6 @@
 # Lot 1 · Neuvième campagne d’explicabilité
 
-**Statut : contrôles locaux réussis ; qualification Actions en préparation.**
+**Statut : C9 qualifiée sur le gel `245e73aa` — [run 48719996677](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48719996677), huit jobs réussis et 499 tests réussis. Synchronisation finale : zéro commit de retard sur main.**
 
 Les 21 jeux gardent 136 niveaux, 3 886 commandes, le reset autonome de SS04 et 3 887 triplets blancs. Les 1 306 moments décisifs restent couverts. La relecture éditoriale porte sur 602 ancrages ; les comparaisons indépendantes couvrent les 11 661 champs affichés.
 
@@ -11,6 +11,58 @@ Les 21 jeux gardent 136 niveaux, 3 886 commandes, le reset autonome de SS04 et 3
 KEYD relie place unique, dépôt, ouverture qui libère l’emplacement et reprise du même objet. THER compare les positions relatives et les transitions de couleur, sans attribuer de cause. EVAS A50 conserve le registre des expositions lors du redémarrage du décompte. FITE A18 évite la répétition des huit ouvertures après leur première présentation dans chaque direction. SS04 A239 donne une fois la ligne commune des quatre passages.
 
 Les 77 propositions CD82 et trois propositions KLOT ne sont pas installées. Leur intérêt rédactionnel ne relève donc pas les notes. SP80, TU93 et SB26 conservent leurs formulations après reprise des faits et des variantes refusées en C8.
+
+## Exemples anglais : C8 effectivement affiché → C9
+
+Ces extraits sont comparés aux projections scellées C8 et C9, indépendamment du texte préécrit initial montré dans le mode comparatif du viewer. Les comparaisons complètes sont conservées dans les archives.
+
+### KEYD A60 · Une consommation reste conditionnelle
+
+**C8 :**
+
+> An empty slot would leave room for the pickup at row 6, column 6.
+
+**C9 :**
+
+> If this crossing empties the slot, it will make room to recover the cyan object left at row 6, column 6.
+
+À A61, après le retour effectivement observé, le Why peut dire : « The crossing at row 5, column 6 emptied slot 1. Return for the cyan object left at row 6, column 6. » Le lecteur exige une ouverture postérieure au dépôt et une continuité des observations. A8, A99, A105 et A118 restent inchangés.
+
+### THER A12 · Un motif spatial mesuré, sans preuve de cause
+
+**C8 :**
+
+> The changes inside the box matched the counts at row 22, column 19 (12 from black to white and 24 from dark gray to orange).
+
+**C9 :**
+
+> Inside the box, the changed positions and colors repeat the pattern around row 22, column 19 (12 from black to white and 24 from dark gray to orange).
+
+Le contrôle compare chaque position relative et chaque transition de couleur. Il rejette les mêmes totaux distribués autrement. Le texte termine par : « This repeated pattern alone does not establish that the click controls these changes. »
+
+### EVAS A50 · Recommencer le décompte, conserver les observations
+
+**C8 :**
+
+> The wait at row 51, column 15 broke the sequence, so restart the count at a different stop.
+
+**C9 :**
+
+> The wait at row 51, column 15 interrupted the 101-observation count before any repeat was confirmed. Keep the recorded exposure sites, but restart the count at a different stop.
+
+Le Why compare ensuite la route de cinq pas aux six pas de la suivante. Ces faits sont scellés avant commande. L’absence d’exposition enregistrée à ce poste ne garantit pas sa sécurité future.
+
+### SS04 A239 · Conserver quatre vérifications sur une ligne commune
+
+**C8 :**
+
+> Check whether the passage at row 45, column 36 opens. Check whether the passage at row 45, column 39 opens. Check whether the passage at row 45, column 42 opens. Check whether the passage at row 45, column 45 opens.
+
+**C9 :**
+
+> Look for all 4 linked passages to open on row 45, at columns 36, 39, 42 and 45.
+
+Le déplacement contrôlé et le maintien de la pièce mobile restent vérifiés dans les deux phrases précédentes. Les quatre ouvertures restent des résultats attendus, pas des faits déjà acquis.
 
 ## Les 21 notes et les cinq axes
 
@@ -41,6 +93,22 @@ Les notes suivent le barème inchangé, à poids égaux. KEYD et THER atteignent
 | TU93 | 1,7 | 3,5 | 4,1 | 4,4 | 4,6 | 4,7 | 4,7 | 4,7 | 4,7 | 4,5 | 4,6 | 4,7 | 4,8 | 5,0 |
 
 Les notes argumentées et les empreintes des ancrages figurent dans [notes.json](notes.json). Le [comparatif C1–C9](comparaison-C1-C9.csv) conserve les sous-notes et compteurs de 189 évaluations. L’[historique éditorial](historique-editorial.csv) ajoute les changements, refus, acquis et limites.
+
+## Évolution cumulée C1–C9
+
+Le corpus conserve 3 886 commandes et un reset. Les révisions et refus ci-dessous sont ceux documentés par chaque campagne ; un tiret signifie que ce compteur historique n’a pas été établi.
+
+| Campagne | Moyenne /5 | Minimum /5 | Blancs | Orange | Triplets | Révisions documentées | Refus documentés |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| C1 | 2,85 | 1,4 | 1 970 | 9 691 | 1 | — | — |
+| C2 | 3,47 | 2,2 | 3 939 | 7 722 | 476 | — | — |
+| C3 | 4,01 | 3,1 | 9 295 | 2 366 | 2 150 | — | 232 |
+| C4 | 4,37 | 4,1 | 10 789 | 872 | 3 274 | 1 | 481 |
+| C5 | 4,49 | 4,2 | 11 230 | 431 | 3 569 | 55 | 389 |
+| C6 | 4,63 | 4,5 | 11 661 | 0 | 3 887 | 168 | 917 |
+| C7 | 4,69 | 4,6 | 11 661 | 0 | 3 887 | 208 | 27 |
+| C8 | 4,71 | 4,7 | 11 661 | 0 | 3 887 | 180 | 77 |
+| C9 | 4,72 | 4,7 | 11 661 | 0 | 3 887 | 28 | 80 |
 
 ## Champs réellement affichés
 
@@ -91,7 +159,7 @@ Les 13 reproductions héritées et leurs 91 altérations rejetées restent exact
 | GORI | Les six niveaux, A21/A43 et la chaîne A16→17 ont été réexaminés. À A16, la jauge passe de 25 à 27 malgré la référence antérieure à +3 ; A17 utilise ensuite +2. Les trois Observed A14/A16/A17 sont des concordances potentielles exactes, donc conservées. | La rupture de suivi interdit de relier les deux silhouettes par un trajet certain. La distinction entre la hausse antérieure de 3 pixels et les 2 pixels observés à A16 reste implicite dans le texte ; les concordances potentielles empêchent une réécriture isolée. |
 | HOLE | Relecture des six entrées et sorties, de A31 et de A78 : les repères du centre, du clic et de la première image collective sont conservés. Aucune variante nouvelle n’améliore assez la preuve pour rompre les concordances. | Le Why signé d’A78 répète les repères. Une seule observation collective ne tranche pas entre propagation, remplissage groupé ou autre effet. Certaines sélections gardent un coût de lecture élevé. |
 | ISOS | Relecture C9 sans changement de texte retenu : A27–28 vérifient deux montées en colonne 40, lignes 27, 21 et 15. A29 abandonne la montée parce que la cinquième partie du modèle est latérale. Le clic reste un essai sur la face exposée. | La couleur et le masque vérifient une projection locale. La suite du modèle ne se déduit pas de cette seule montée. |
-| KEYD | 16 Why proposés. A54 nomme la prochaine prise et présente le dépôt comme un essai; A60–62 relie la place libérée, le cyan laissé au sol et sa reprise. Les approches A58–59, A63–65, A100–104 et A115–116 nomment l'objet et le slot portés sans répéter toute la chaîne. | A8 reste la première consommation observable. A99 prépare le passage; A105 atteste la conservation et A118 la réemploie. Le nouveau lecteur ne touche aucun de ces faits. A107 garde l'écart 18/22; L6 garde l'incertitude du contenu masqué. La réévaluation proposée suppose les raisons A54, A60, A61 et A62 retenues; si l'arbitrage protège ces champs, reconsidérer les hausses. |
+| KEYD | 16 Why retenus. A54 nomme la prochaine prise et présente le dépôt comme un essai; A60–62 relie la place libérée, le cyan laissé au sol et sa reprise. Les approches A58–59, A63–65, A100–104 et A115–116 nomment l'objet et le slot portés sans répéter toute la chaîne. | A8 reste la première consommation observable. A99 prépare le passage; A105 atteste la conservation et A118 la réemploie. Le nouveau lecteur ne touche aucun de ces faits. A107 garde l'écart 18/22; L6 garde l'incertitude du contenu masqué. Les raisons A54, A60, A61 et A62 sont toutes retenues après arbitrage ; elles étayent la réévaluation. |
 | KLOT | Les trois propositions qui séparent la sélection du test directionnel ont été examinées puis refusées pour conserver les textes signés. La relecture confirme les préparations A51 et A66 ; les quatre axes C8 sont maintenus. | Le receveur demeure incertain avant le test directionnel. Les Check signés A17, A51 et A66 restent denses ; une sélection seule ne suffit pas à établir l’effet de la commande. |
 | REGN | Relecture des six niveaux, de toute la séquence A30–55, des deux captures A83–84 et de l’essai de franchissement A90–91. Les formulations C8 gardent les distinctions nécessaires ; aucune amélioration nouvelle n’est suffisamment étayée. | Le contrôle direct demeure indéterminé dans plusieurs retours. La perte de correspondance d’un contour ne localise pas la pièce ; la succession d’un changement de jauge et de la fin ne donne pas la condition de victoire. |
 | SB26 | Les trois priorités sont relues avec le geste de placement qui suit; A74 est bien un jeton plein, distinct des liens creux A44/A57. Aucun changement du texte signé ni proposition supplémentaire. | Un jeton creux ne suffit pas à expliquer à lui seul toute la séquence référencée. Ajouter les éléments internes exige les preuves de cette correspondance; les coordonnées de sélection ne les remplacent pas. |
@@ -104,4 +172,4 @@ Les 13 reproductions héritées et leurs 91 altérations rejetées restent exact
 
 ## Qualification
 
-Les contrôles locaux conservent les 21 projections, les témoins, le reset et le contrat de continuité des 27 jeux. Les résultats Actions, archives et vérifications Chromium seront ajoutés dans [CONTROLES.md](CONTROLES.md). Aucun rejeu natif nouveau n’est nécessaire : les faits utilisés sont déjà présents dans les preuves conservées.
+Les huit jobs Actions qualifient le gel `245e73aa0567f86fd004b92bc68e7d5eeeff0eb7`. Les huit archives sont rapprochées des deux reconstructions indépendantes et des dix registres. Chromium vérifie 602 ancrages, 1 809 champs, 1 206 images et 106 liens, ainsi que les deux modes sur tous les parcours. Le contrat des 27 jeux conserve ses effets physiques. Les résultats, durées et artefacts figurent dans [CONTROLES.md](CONTROLES.md). Aucun rejeu natif supplémentaire : les faits utilisés étaient déjà présents. Main `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` est ancêtre du lot, avec zéro commit de retard vérifié directement sur GitHub. Aucun changement de production après le gel ; la clôture ajoute les reçus et le bilan. Aucune fusion vers main, aucune publication.

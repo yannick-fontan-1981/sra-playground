@@ -29,3 +29,17 @@ Les dix jeux sont relus sur 308 ancrages. Les 77 variantes CD82 et les trois var
 ## Arbitrage commun
 
 108 propositions examinées, 28 révisions retenues, 80 refus. Les 28 changements comprennent 17 Why, deux Check et neuf Observed. Les 16 Why de KEYD sont tous retenus. Aucune nouvelle admission. Construction des projections C9 et contrôles indépendants en cours.
+
+## Gel et vérifications indépendantes
+
+Le gel `245e73aa0567f86fd004b92bc68e7d5eeeff0eb7` est poussé ; le run `48719996677` exécute les huit jobs. Les 21 comparaisons C8 ont été reproduites depuis l’archive historique puis comparées à la reconstruction indépendante. Les 21 C9 construits et reconstruits concordent ; les dix registres, les 81 témoins et les 42 textes expérimentaux sont conservés. Les 28 tests de lecteurs, les trois tests de projection, TypeScript et le contrat de continuité passent localement. Le complément Chromium local vérifie dix ancrages et le reset.
+
+Les notes finales locales passent KEYD et THER à 4,8 (moyenne d’axes 4,76 pour chacun). CD82 et KLOT ne gagnent aucun axe après refus de leurs variantes. Cinq jeux atteignent 4,8 ; la moyenne des notes publiées vaut 4,7238. Les notes ne seront qualifiées définitivement qu’après vérification des archives Actions et de la synchronisation.
+
+## Qualification complète et clôture
+
+Le run `48719996677` réussit sur le gel `245e73aa0567f86fd004b92bc68e7d5eeeff0eb7` : huit jobs, 499 tests, zéro échec et zéro ignoré. Les huit ZIP sont vérifiés par taille et SHA-256 ; 42 comparaisons et dix registres sont identiques aux reconstructions. Les sept groupes Chromium couvrent 602 ancrages, 1 809 champs, 1 206 images et 106 liens. Les deux modes conservent leurs parcours complets. Les notes locales sont qualifiées sans modification supplémentaire.
+
+Le relevé distant après succès CI confirme main `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` déjà ancêtre du gel, +106 / −0 directement GitHub. Aucun delta de catalogue voisin ne touche le lot 1 ; 219 positions SS07 divergent encore entre lots 2 et 5. Les lecteurs communs nouveaux du lot 2 restent hors main. Le dernier mouvement du lot 3 ne change que la documentation, les notes et les reçus de continuité. Les reçus et les limites sont conservés dans `synchronisation-finale.json`.
+
+Le checkout partiel est synchronisé avant le push documentaire de clôture. Aucun changement du code de production après le gel, aucune fusion du lot 1 dans main et aucune publication. Le rapport et la reprise C10 réutilisent ce même code qualifié.
