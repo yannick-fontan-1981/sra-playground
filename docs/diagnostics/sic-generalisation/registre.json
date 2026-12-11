@@ -1,0 +1,93 @@
+{
+  "schema": "sic-generalisation-registre-v1",
+  "date": "2026-12-11",
+  "plan": "README.md",
+  "inventaire": {
+    "source": "9ac87912b523b0b44a8075f50b4b0a15071f89f6",
+    "bilan": "6d3957bde9af98055a3417e59931e03e89bf6420",
+    "regles": "G01/regles.csv",
+    "epreuves": "G01/epreuves.csv",
+    "hypotheses": 20,
+    "propositions": 98,
+    "portee": "Seules les règles réexaminées après G01 sont détaillées ci-dessous."
+  },
+  "qualifications": [
+    {
+      "lot": "G02",
+      "regle": "R04",
+      "question": "Décider de répéter un essai",
+      "domaine": "Déterministe, sans délai ni cumul ni évolution autonome. Réponse lisible, contexte pertinent établi, rival admissible et utile.",
+      "fiches": [
+        "D80",
+        "D91"
+      ],
+      "garde": "D23 (R01)",
+      "bilan": "G02/README.md",
+      "protocole": "G02/PROTOCOLE.md",
+      "gel": "fa264335ef82146239406257dda482f9c58d1716",
+      "archives": {
+        "cas": "p09-next-counterexample-stationary-inquiry",
+        "graine": 26113009,
+        "documents": "12e62677a9b0b8e21f5598fd6265869491fb26e3",
+        "sha256": "8479cbacd8ea2ab15a6546a6573d3312879f9b69d6a54afa0be9a4cff443b46c",
+        "extrait": "G02/historique.json",
+        "limites": {
+          "commands": 96,
+          "states": 12000,
+          "ticks": 160
+        },
+        "secondesActivesParNiveau": 60,
+        "temoin": "a4c62cc70ea41f1046983212e0ae4e61c54a7927",
+        "candidat": "6aca6b24da3799845cd74c407d73e5127938f898",
+        "divergencePlan": 4,
+        "divergenceCommande": 5,
+        "premiereRepetition": 6,
+        "lecturesCandidat": 92,
+        "repetitionsCandidat": 91,
+        "degreObservation": 1,
+        "verdictCandidat": "préférence contredite sur ce banc",
+        "ablationR04": null
+      },
+      "cible": {
+        "source": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+        "brancheExperience": "experiment/sic-g02-r04-public-20261211",
+        "adaptateur": "e994cf060b278169310ba29eaf09bc03f56056f3",
+        "declencheur": "0f702b570335679833eb668520f553a44659a6c3",
+        "run": 48814245920,
+        "job": 150085525084,
+        "artefact": 16538570255,
+        "recu": "G02/prefix.json",
+        "sha256": "328af7b4a14821dd31922914f5ca1aeecc25e505952177db315477a762303c1a",
+        "analyse": "G02/MAIN.md",
+        "score": null,
+        "essaisHorsScore": 1,
+        "premiereDivergence": 1,
+        "commande": "ACTION1",
+        "arret": "first_command_difference",
+        "atteinteR04": false,
+        "verdict": "indéterminé",
+        "raison": "Après A1, la calibration ne peut plus se terminer dans cet épisode sans restauration.",
+        "secours": false,
+        "reprises": 0
+      },
+      "degreRegleGenerale": 0,
+      "promotion": false,
+      "correction": false,
+      "preparation": {
+        "lot": "G03",
+        "fiche": "G02/G03.md",
+        "modele": "9215c3bb20f71584be0c103c5d5017821b689d9b",
+        "gelJumeaux": "e369a6e938c858e026375c8b13e926ed95838915",
+        "jumeaux": "f8ce67dbf7e4df0eb8a3c65843015ea2c527006b",
+        "certificats": [
+          "G02/modele-g03.json",
+          "G02/jumeaux-g03.json"
+        ],
+        "pairesVues": 4,
+        "essaisMoteur": 0,
+        "reserve": false,
+        "prochaineEtape": "Construire le premier contraste L1 depuis les pixels et vérifier sa résolubilité publique."
+      }
+    }
+  ]
+}

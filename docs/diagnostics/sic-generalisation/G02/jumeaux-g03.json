@@ -1,0 +1,170 @@
+{
+  "scored": false,
+  "engineRuns": 0,
+  "commands": 3,
+  "ticks": 3,
+  "cap": 12000,
+  "initial": [
+    "LL",
+    "RR"
+  ],
+  "actions": [
+    "Q",
+    "B",
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "full": {
+    "opening": [
+      [
+        "Q"
+      ],
+      [
+        "Q"
+      ]
+    ],
+    "nodes": 230,
+    "twins": {
+      "LR:0": {
+        "LL": {
+          "best": [
+            "B"
+          ],
+          "afterQ": [
+            2
+          ],
+          "afterB": [
+            1,
+            1
+          ]
+        },
+        "RR": {
+          "best": [
+            "Q"
+          ],
+          "afterQ": [
+            1,
+            1
+          ],
+          "afterB": [
+            2
+          ]
+        },
+        "common": []
+      },
+      "LR:1": {
+        "LL": {
+          "best": [
+            "B"
+          ],
+          "afterQ": [
+            2
+          ],
+          "afterB": [
+            1,
+            1
+          ]
+        },
+        "RR": {
+          "best": [
+            "Q"
+          ],
+          "afterQ": [
+            1,
+            1
+          ],
+          "afterB": [
+            2
+          ]
+        },
+        "common": []
+      },
+      "RL:0": {
+        "LL": {
+          "best": [
+            "Q"
+          ],
+          "afterQ": [
+            1,
+            1
+          ],
+          "afterB": [
+            2
+          ]
+        },
+        "RR": {
+          "best": [
+            "B"
+          ],
+          "afterQ": [
+            2
+          ],
+          "afterB": [
+            1,
+            1
+          ]
+        },
+        "common": []
+      },
+      "RL:1": {
+        "LL": {
+          "best": [
+            "Q"
+          ],
+          "afterQ": [
+            1,
+            1
+          ],
+          "afterB": [
+            2
+          ]
+        },
+        "RR": {
+          "best": [
+            "B"
+          ],
+          "afterQ": [
+            2
+          ],
+          "afterB": [
+            1,
+            1
+          ]
+        },
+        "common": []
+      }
+    }
+  },
+  "checks": {
+    "twoTicks": {
+      "opening": [
+        [],
+        []
+      ],
+      "nodes": 50,
+      "twins": {}
+    },
+    "noLeft": {
+      "opening": [
+        [],
+        []
+      ],
+      "nodes": 87,
+      "twins": {}
+    },
+    "noRight": {
+      "opening": [
+        [],
+        []
+      ],
+      "nodes": 87,
+      "twins": {}
+    }
+  },
+  "publicWitness": {
+    "QQ": 8,
+    "QB": 8
+  }
+}
