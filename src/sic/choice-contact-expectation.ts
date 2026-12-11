@@ -2,7 +2,7 @@ import type { ContactChoiceFacts } from './choice-route-rationales.ts';
 import { action, check, count, noun, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 
 type Pose = { selected?: number; pieces?: unknown[]; actor?: number; sources?: number[]; carriers?: number[]; payloads?: number[] };
-type Layout = { origin?: number[]; width?: number; height?: number; calibration?: { pitch?: number }; size?: number[]; step?: number };
+type Layout = { pitch?: number; origin?: number[]; width?: number; height?: number; calibration?: { pitch?: number }; size?: number[]; step?: number };
 const valid = (n: unknown): n is number => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0;
 const xy = (p: unknown): p is number[] => Array.isArray(p) && p.length === 2 && valid(p[0]) && valid(p[1]);
 const actor = noun('piece', { modifier: 'controlled' });
@@ -42,8 +42,18 @@ export function contactExpectation(f: ContactChoiceFacts, evidence: readonly str
   const a = periodic ? before.carriers : before.pieces, b = periodic ? after.carriers : after.pieces;
   const i = before.selected, j = after.selected;
   if (f.selecting) {
-    if (f.contact || !a || !b || !valid(i) || !valid(j) || i === j || a.length !== b.length
+    if (f.contact || !a || !b || !valid(j) || j >= a.length || i === j || a.length !== b.length
       || a.some((at, k) => !pixel(at) || !same(at, b[k]))) return;
+    // No prior selection means there is no origin for a moving mark.
+    // Only address the center when the planned click independently agrees.
+    if (i === -1 && f.kind === 'pair' && a.length === 2 && !same(a[0], a[1])) {
+      const p = a[j], n = model.pitch;
+      if (!xy(p) || !valid(n) || n < 3 || n % 2 !== 1 || leg.input !== 'ACTION6'
+        || !same(leg.click, [p[0]! + Math.floor(n / 2), p[1]! + Math.floor(n / 2)])) return;
+      return check(relate('while', action('change', { subject: noun('mark', { modifier: 'central', location: pixel(leg.click) }) }),
+        action('stay', { subject: count('piece', a.length, a.length), manner: 'in place' })));
+    }
+    if (!valid(i)) return;
     const mark = motion(noun('mark', { modifier: 'selection' }), a[i], a[j]);
     return mark && check(relate('while', mark, action('stay', { subject: count('piece', a.length, a.length), manner: 'in place' })));
   }
