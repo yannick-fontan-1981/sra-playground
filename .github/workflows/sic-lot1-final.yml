@@ -2,7 +2,7 @@ name: SIC lot 1 final evidence checks
 on:
   push:
     branches: [codex/sic-clarity-lot-1]
-    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-2/verification.json, docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-4/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-5/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-6/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-7/verify.json]
+    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-2/verification.json, docs/diagnostics/sic-clarity-lot-1/campaign-3/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-4/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-5/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-6/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-7/verify.json, docs/diagnostics/sic-clarity-lot-1/campaign-8/verify.json]
 permissions:
   contents: read
   actions: read
@@ -60,6 +60,7 @@ jobs:
           suite+=(tests/sic-{directional-recheck-choice,recording-reading,movement-reading,evidence-reading,visibility-reading,sequence-reading,lot1-sixth}.test.mjs)
           suite+=(tests/sic-{trial,contrast,obligation,strategy}-reading.test.mjs tests/sic-lot1-seventh.test.mjs)
           P=docs/diagnostics/sic-clarity-integration/lot-1-observed
+          suite+=(tests/sic-{impact,plan-evidence}-reading.test.mjs tests/sic-choice-evidence-reading.test.ts tests/sic-lot1-eighth.test.mjs)
           node --test --test-concurrency=1 "${suite[@]}" "$P"/*-return.test.mjs "$P"/*-choice.test.mjs > "$RUNNER_TEMP/report/tests.log" 2>&1 || { tail -100 "$RUNNER_TEMP/report/tests.log"; exit 1; }
           tail -10 "$RUNNER_TEMP/report/tests.log"
       - name: Verify each rendered field, source evidence and projection
@@ -93,6 +94,16 @@ jobs:
           node "$D/../campaign-7/verifier-decisions.mjs" "$RUNNER_TEMP/report/seventh"
           node "$D/../campaign-7/resume-ordinaire.mjs"
           node "$D/../campaign-7/rapprochement.mjs" --check
+          E="$D/../campaign-8"
+          node scripts/sic-lot1-fourth.mjs --eighth verify "$RUNNER_TEMP/report/eighth"
+          node "$E/verifier-decisions.mjs" "$RUNNER_TEMP/report/eighth"
+          node "$E/verifier-notes.mjs"
+          node "$E/resume-ordinaire.mjs"
+          node "$E/rapprochement.mjs" --check
+          node "$E/rapprochement-plus.mjs" --check --current
+          node "$E/mesurer.mjs"
+          node "$E/concordances.mjs"
+          cp "$E"/{notes,concordances,resume-ordinaire,temoins,refus,mesures,rapprochement,rapprochement-plus,counts,decisions}.json "$RUNNER_TEMP/report/"
       - name: Recheck protected continuity against the original tickets
         if: always() && !cancelled()
         env:
@@ -142,7 +153,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Inspect rendered fields, colours, images and links
-        if: hashFiles('docs/diagnostics/sic-clarity-lot-1/campaign-7/verify.json') != ''
+        if: hashFiles('docs/diagnostics/sic-clarity-lot-1/campaign-8/verify.json') != ''
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-runtime/node_modules/playwright/index.mjs
           SERIES: ${{ matrix.series }}
@@ -153,7 +164,7 @@ jobs:
           npm ci > "$dir/install.log" 2>&1
           npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > "$dir/playwright.log" 2>&1
           "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install --with-deps chromium >> "$dir/playwright.log" 2>&1
-          jq ".requests[$((SERIES-1))]" docs/diagnostics/sic-clarity-lot-1/campaign-7/verify.json > "$dir/request.json"
+          jq ".requests[$((SERIES-1))]" docs/diagnostics/sic-clarity-lot-1/campaign-8/verify.json > "$dir/request.json"
           node scripts/verify-sic-lot1-retained-viewer.mjs "$dir" "$dir/request.json"
           jq -c '{chromium,verified,rejectedAlteredPatch,normalSummary,links:(.links|length),comparisonOrder,readingOrder,images,fields,summary:[.actions[]|select(.normalSummaryAvailable==false)|.sequence]}' "$dir/viewer-check.json"
       - uses: actions/upload-artifact@v4
