@@ -126,6 +126,26 @@ def verify():
     protected=read(here/'continuity.json')
     assert protected['source']==source['sha'] and protected['checks']==protected['success']==30
     assert protected['byGame']==read(old/'continuity.json')['byGame']
+    totals=read(here/'totals.json')
+    for key in ['proposals','orange','changed','visible','registered']:
+        assert totals[key]==[sum(t[key][i] for t in summary.values()) for i in range(3)]
+    for key in ['lostSame','lostEdited','gains','proposedStillOrange','visibleOutsideSelection','historicMissing','historicRestored']:
+        assert totals[key]==sum(sum(map(len,t[key])) for t in summary.values())
+    assert totals['long']==[sum(t['long'][i] for t in summary.values()) for i in range(2)]
+    assert totals['decisive']==sum(t['decisive'] for t in summary.values())
+    assert totals['views']==sum(len(j['visits']) for j in jobs)
+    for key in ('fields','links','images'):
+        assert totals[key]==sum(j['links'][key] for j in jobs if j['links'])
+    assert totals['examples']==sum(line.startswith('### ') for line in (here/'examples.md').read_text().splitlines())
+    target=read(here/'qualify-request.json')
+    proof=read(here/'artifacts.json')['qualification']
+    assert proof['total']==proof['linked']==target['proposed']==sum(totals['proposals'])
+    assert proof['pending']==0 and proof['orange']==totals['proposedStillOrange']
+    assert target['source']==source['sha'] and target['run']==source['run']
+    assert len(protected['timings'])==30 and all(t['conclusion']=='success' for t in protected['timings'])
+    assert protected['run']==source['continuity'] and protected['contracts']['counts']==[872,872,0]
+    sync=read(here/'sync.json')
+    assert sync['source']==source['sha'] and sync['behind']==0
     print('Verified 21 games and LS20, 11,646 fields, 629 historical changes and 27 protected paths.')
 
 if __name__=='__main__':

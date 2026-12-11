@@ -1,3 +1,20 @@
+# Remise commune · lot 4 · cinquième campagne
+
+[Parcours et méthode](pass-5/README.md) · [Décisions sur les 21 jeux](pass-5/review.md) · [Couleurs réelles](pass-5/playground.md) · [Références](pass-5/source.json)
+
+Le gel [c9ccd37c](https://github.com/yannick-fontan-1981/sra-playground/commit/c9ccd37ccd19d2802dbe173c186a628a284916d3) a rejoué les 21 jeux et LS20. Les 265 tests ciblés et les 872 tests de contrats passent. Le catalogue historique de 4 727 signatures du lot est inchangé. La sélection éditoriale compte 9 551 propositions, dont 2 505 déjà blanches. Parmi les 7 046 propositions orange, 2 215 emplacements ont une autre signature et 4 831 sont sans signature. Sept signatures installées n’ont pas de proposition correspondante dans cette campagne. Les préserver lors de la réconciliation initiale et examiner la cause de chaque écart.
+
+## Travail de qualification commun
+
+1. Reconstituer les propositions par `python3 docs/diagnostics/sic-clarity-lot-4/pass-5/qualification.py --certificates`. Les données ont été rapprochées des journaux par [le contrôle de qualification](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48678889610). Ce sont des candidats à présenter à la revue commune.
+2. Comparer séparément les références d’avant, les preuves citées, la clause, le texte courant et l’hérité. Pour Observed vérifier en plus l’image de retour. Recalculer les signatures avec le moteur commun sur les journaux de la source intégrée. Le contexte de décision participe à la signature de chaque champ. Une phrase inchangée ne suffit pas à rétablir une admission.
+3. Examiner les 629 positions historiques grâce à l’option `--historical`. Pour les 540 pertes supplémentaires, les listes `lostEdited` et `lostSame` dans [summary.json](pass-5/summary.json) donnent les numéros par champ. Commencer par les 306 textes identiques, puis les 234 modifiés. Les nouvelles pertes concernent WA30 (344), PORT (128), CRAF (52), PIPE (12) et S5I5 (4).
+4. Sur la source combinée, protéger les autres lots et les décisions communes, en particulier la reprise de la rotation pour LS19 et LS20, les comparaisons de contact, les associations observées et la grammaire de l’omission d’un geste. Le lot 4 ne pousse aucun changement du registre et ne publie aucun site.
+
+Les points de sauvegarde des producteurs sont `a867d34d` pour les arrêts, `f82f28d5` pour les contacts, `23a317a3` pour les transferts et égalités, `e9720ad4` pour les rotations, `8837ca05` pour les tracés, jauges et passages, puis `0a8826fd` pour les recettes, demandes et essais.
+
+---
+
 # Remise commune · lot 4 · quatrième campagne
 
 [Revue et notes](pass-4/review.md) · [99 exemples](pass-4/examples.md) · [Écran complet](pass-4/playground.md) · [Signatures à réexaminer](pass-4/recheck.json) · [Bilan précédent](pass-3/README.md)
