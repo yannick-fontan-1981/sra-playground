@@ -1,3 +1,4 @@
+import { ordinaryPresentation } from './decision-reading.ts';
 import type { AgentAction } from '../runtime/contracts.ts';
 import { fieldExplanationContext, type FieldChoiceFacts } from './choice-field-rationale.ts';
 import type { FieldCorrespondence } from '../logos-engine/v6-field-constraints.ts';
@@ -2731,8 +2732,10 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
       row.focus();
     }
   };
+  const readings = new Map<NonNullable<ResolutionStep['choice']>, ResolutionStep['reading']>();
   const knownExplanationEvidence = new Set<string>();
   for (const entry of levels) for (const step of entry.timeline) {
+    if (step.choice && step.reading) readings.set(step.choice, step.reading);
     if (step.decisionBoard && step.choice) knownExplanationEvidence.add(step.choice.capturedAt.observationRef);
     if (step.reasoning?.evidenceRef) knownExplanationEvidence.add(step.reasoning.evidenceRef);
     for (const recovery of step.recoveryEvents ?? []) if (recovery.choice && recovery.board)
@@ -2765,7 +2768,9 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
     row.append(line);
   };
   const explain = (field: ExplanationField, clause: Clause | undefined, legacy: string | undefined, choice?: ResolutionStep['choice'], returnedRef?: string) =>
-    explanationPresentation({ field, clause, legacy, choice, palette, knownEvidence: knownExplanationEvidence, gameCode, returnedRef });
+    reviewRevision ? explanationPresentation({ field, clause, legacy, choice, palette, knownEvidence: knownExplanationEvidence, gameCode, returnedRef })
+      : ordinaryPresentation({ field, clause, legacy, choice, palette, knownEvidence: knownExplanationEvidence, gameCode, returnedRef },
+        choice && readings.get(choice));
   const appendExplanation = (row: HTMLElement, caption: string, value: ReturnType<typeof explain>, field: ExplanationField) => {
     const span = document.createElement('span');
     span.dataset.sicExplanation = value.status;
@@ -3075,6 +3080,28 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
       if (full || phase.expected || reasoning?.expected) showExplanation(row, 'Check', 'expectation', reasoning?.expected, phase.expected, phase.choice);
       showFinding(row, reasoning?.decision === 'continue' ? 'Continue' : reasoning?.decision === 'revise' ? 'Revise'
         : reasoning?.decision === 'end' || phase.completed ? 'Outcome' : 'Observed', phase);
+      if (phase.reading?.comparison) {
+        const { before, after } = phase.reading.comparison;
+        const detail = document.createElement('details'), caption = document.createElement('summary');
+        detail.dataset.sicPhase = `${level.level}:${phase.action}:comparison`;
+        detail.open = expanded.get(detail.dataset.sicPhase) ?? false;
+        caption.textContent = `Compare tool and piece · action ${phase.action}`;
+        detail.append(caption, renderFrames([['Before', before], ['After', after]], palette));
+        row.append(detail);
+        const next = level.timeline.find(step => step.action === phase.action + 1);
+        if (next?.reading?.comparison && phase.reasoning?.evidenceRef === next.choice?.capturedAt.observationRef) {
+          const link = document.createElement('button');
+          link.type = 'button';
+          link.className = 'sic-resolution-evidence-link';
+          link.textContent = `See the movement test · action ${next.action}`;
+          link.addEventListener('click', () => {
+            openAction(next.action, level.level);
+            const target = content.querySelector<HTMLDetailsElement>(`[data-sic-phase="${level.level}:${next.action}:comparison"]`);
+            if (target) target.open = true;
+          });
+          row.append(link);
+        }
+      }
       if (phase.controlHoldingClaim) showControlClaim(row, phase);
       if (phase.completed) row.dataset.sicResolutionStatus = 'completed';
       else if (phase.check?.experimentVerdict === 'refuted' || phase.check?.matched === false && phase.check.experimentVerdict !== 'undecided') {

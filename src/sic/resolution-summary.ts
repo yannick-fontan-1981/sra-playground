@@ -1,3 +1,4 @@
+import { captureReading, type DecisionReading } from './decision-reading.ts';
 import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicObservedControlRecovery, sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
@@ -27,6 +28,7 @@ export interface ResolutionRecoveryEvent {
 }
 
 export interface ResolutionStep {
+  readonly reading?: DecisionReading;
   readonly choice?: ResolutionEvidence['choice'];
   readonly reasoning?: ResolutionReasoning;
   readonly boardFinding?: Clause;
@@ -652,7 +654,8 @@ export class ResolutionHistory {
     const unchangedClick = fingerprint && family && receipt.command === 6 && receipt.clickPosition
         && receipt.publicResponse?.commandsUnchanged && !step.returnedToStart && !step.completed
       ? { family, fingerprint, position: receipt.clickPosition.join(',') } : undefined;
-    level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(decisionBoard ? { decisionBoard } : {}),
+    const reading = captureReading(step.choice, receipt, before, after, frames);
+    level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(reading && { reading }), ...(decisionBoard ? { decisionBoard } : {}),
       ...(controlSprites ? { controlSprites } : {}) },
       captured: true, measured, decided, returnIdentity, unchangedClick });
   }

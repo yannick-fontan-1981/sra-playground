@@ -22,7 +22,7 @@ const nouns = {
   model: 'model', opening: 'opening', operand: 'operand', opponent: 'opponent', orientation: 'orientation',
   outline: 'outline', piece: 'piece', placement: 'placement', point: 'point', recipe: 'recipe', reply: 'reply',
   request: 'request', rotation: 'rotation', rule: 'rule', scan: 'scan', score: 'score', search: 'search',
-  stripe: 'stripe', shape: 'shape', slot: 'slot', stock: 'stock', submission: 'submission', symbol: 'symbol', tile: 'tile',
+  barrier: 'barrier', segment: 'segment', grip: 'grip', stripe: 'stripe', shape: 'shape', slot: 'slot', stock: 'stock', submission: 'submission', symbol: 'symbol', tile: 'tile',
   turn: 'turn', width: 'width', height: 'height', center: 'center', count: 'count', spacing: 'spacing',
   completion: 'completion', comparison: 'comparison', order: 'order', prefix: 'prefix', fill: 'fill',
   guide: 'guide', operation: 'operation', selection: 'selection', click: 'click', match: 'match',
@@ -79,6 +79,7 @@ const nouns = {
 } as const;
 
 const verbs = {
+  press: ['press', 'presses', 'pressed'], watch: ['watch', 'watches', 'watched'], grip: ['grip', 'grips', 'gripped'],
   roundDown: ['round down', 'rounds down', 'rounded down'],
   be: ['be', 'is', 'was'],
   belong: ['belong to', 'belongs to', 'belonged to'],
