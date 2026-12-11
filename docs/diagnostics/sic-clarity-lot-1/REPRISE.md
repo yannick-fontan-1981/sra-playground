@@ -66,3 +66,43 @@ L’accès au dépôt du site a été rétabli. Son HEAD local et distant est bi
 [Construction 48869616553](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48869616553) sur `a1be176212b7fc47d7d425cd2539c24f53f5b798`, branche de livraison `077d09034021b2bce9c390be485c0e868d1e94ba`. Les deux parents sont ceux attendus. Le différentiel Git [16566649511](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48869616553/artifacts/16566649511) part exactement de l’arbre c383b867 de la v383. [Build intégré 16566777467](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48869616553/artifacts/16566777467) avec 512 fichiers vérifiés octet par octet dans l’archive avant envoi. SHA-256 de dist.sha256 `6671da1fe3574119bc94ac19753ef4d33c1c43cc18dfb817e05967905897ee18`. La liste des empreintes de l’index et des JS est identique à celle des 9 groupes Chromium. Limite de transfert Git résolue en recompressant les mêmes objets, sans retrancher de fichier.
 
 [SRA Playground](https://sra-playground.yannick-fontan.chatgpt.site) v384, déploiement `appgdep_6b1c5ecbdd6c81918a31cabbabcc0c58` réussi. Source du Site locale puis distante `d0620526b675c305a87b4e9e7aef1ea3b2529738`, même arbre `8692a0714823da805a7aac17c886c6ed7242fb37` que le candidat et le main intégré. URL et politique d’accès identiques à la v383, propriétaire seul. Étape suivante, ouvrir les parties ordinaires en SIC depuis L1, contrôler les témoins et comparer les compteurs visibles aux reçus et aux rapports Chromium. Conserver les écarts éventuels sans changer les notes C10.
+
+## Contrôle des reçus après publication
+
+Le [strict de main](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48869503579), archive 16566603431, a réussi les 11 tâches. WA30 atteint 9/9 en 613 commandes avec les neuf mêmes préfixes que la PR et 38 681 ms au L9, reçu 16566068758. Les 30 tâches ont réussi sur [la continuité de main](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48869503658). [Contrôle Chromium du build publié](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48871544671) pour DC22 et SS04, en utilisant directement l’archive de production vérifiée du commit intégré, sans reconstruction. Le navigateur accédant au domaine privé a rencontré la demande de connexion Google du propriétaire.
+
+### Détail des neuf archives de qualification vérifiées contre la livraison
+
+Recomptage sur les lignes visibles, avec une paire composé/orange par colonne, zéro absent partout. Les 11 661 champs ont exactement un statut, chaque repli porte le style orange et la mention de texte préécrit. Les 13 empreintes de l’index et du JavaScript concordent avec l’archive envoyée. Les nombres de gestes par niveau excluent le reset autonome de SS04, qui ajoute trois champs. Les chemins sont ceux du résumé ordinaire depuis le L1.
+
+| Jeu | Gestes par niveau | Why | Check | Observed | Archive |
+|---|---|---:|---:|---:|---|
+| CD82 | 9, 12, 22, 27, 19, 22 | 58/53 | 87/24 | 6/105 | [16544939141](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16544939141) |
+| DC22 | 22, 44, 45, 76, 185, 258 | 559/71 | 562/68 | 388/242 | [16545877059](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16545877059) |
+| ETAG | 7, 35, 40, 46, 66, 80 | 244/30 | 226/48 | 220/54 | [16546206072](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16546206072) |
+| EVAS | 3, 4, 13, 16, 27, 23 | 16/70 | 19/67 | 5/81 | [16547250062](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16547250062) |
+| FITE | 12, 20, 6, 9, 10, 7 | 12/52 | 34/30 | 25/39 | [16548220317](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16548220317) |
+| FUIT | 48, 18, 25, 47, 26, 26 | 16/174 | 141/49 | 137/53 | [16548220317](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16548220317) |
+| G50T | 27, 32, 65, 32, 51, 50, 44 | 7/294 | 77/224 | 200/101 | [16545581669](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16545581669) |
+| GIGO | 6, 9, 9, 13, 19, 14 | 7/63 | 18/52 | 2/68 | [16546711417](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16546711417) |
+| GORI | 2, 6, 7, 3, 25, 3 | 32/14 | 43/3 | 24/22 | [16546711417](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16546711417) |
+| HOLE | 5, 6, 10, 9, 21, 27 | 64/14 | 77/1 | 41/37 | [16546940572](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16546940572) |
+| ISOS | 3, 4, 5, 5, 7, 9 | 5/28 | 1/32 | 5/28 | [16547250062](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16547250062) |
+| KEYD | 34, 6, 30, 26, 26, 31 | 2/151 | 89/64 | 118/35 | [16544939141](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16544939141) |
+| KLOT | 14, 16, 17, 16, 18, 19 | 79/21 | 89/11 | 94/6 | [16546206072](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16546206072) |
+| REGN | 2, 7, 10, 59, 26, 28 | 2/130 | 19/113 | 14/118 | [16548220317](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16548220317) |
+| SB26 | 9, 15, 15, 15, 17, 19, 17, 17 | 1/123 | 106/18 | 116/8 | [16546206072](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16546206072) |
+| SP80 | 8, 11, 10, 25, 21, 35 | 55/55 | 88/22 | 91/19 | [16545756487](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16545756487) |
+| SS03 | 47, 27, 63, 40, 38, 56, 60, 160 | 371/120 | 444/47 | 470/21 | [16546711417](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16546711417) |
+| SS04 | 51, 54, 14, 47, 79, 35, 82, 81 | 30/414 | 61/383 | 375/69 | [16545756487](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16545756487) |
+| SWCH | 25, 20, 30, 28, 48, 47 | 14/184 | 170/28 | 30/168 | [16547250062](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16547250062) |
+| THER | 25, 3, 4, 4, 5, 6 | 23/24 | 35/12 | 24/23 | [16544939141](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16544939141) |
+| TU93 | 30, 15, 19, 20, 29, 28, 14, 21, 29 | 91/114 | 134/71 | 26/179 | [16546940572](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48825689651/artifacts/16546940572) |
+
+## Résultats Chromium sur l’archive v384
+
+[Deux succès sur 48871544671](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48871544671). Le contrôle part du commit d’intégration, télécharge la distribution 16566777467 et vérifie les 512 fichiers avant et après les deux sessions. Chromium 141 ouvre l’entrée ordinaire du build dans le runner depuis L1 en mode SIC, sans viewer de campagne. Les 19 autres jeux réutilisent les rapports des neuf groupes avec index et JS identiques.
+
+- [DC22, archive 16567849929](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48871544671/artifacts/16567849929). VICTORY, 6 niveaux en 630 gestes. Les 1 890 champs concordent. [A195](delivery-384/DC22-195.png) se termine par « The grip remains unconfirmed. » L’encadré technique en bas porte encore « carried support effect observed », qui peut prêter à confusion. [A196](delivery-384/DC22-196.png) conclut « This shared movement confirms the grip. » Les six champs sont composés, les trois liens et les deux paires de plateaux sont conformes. Seul le bord inférieur de la capture A195 varie sur une ligne de pixels, sans différence de texte, de statut ou de plateau.
+- [SS04, archive 16567988173](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48871544671/artifacts/16567988173). VICTORY, 8 niveaux en 443 gestes et un reset. Les 1 332 champs concordent. [Reset après A130](delivery-384/SS04-reset.png) avec les trois champs composés, le lien vers A120 et les plateaux vérifiés. La capture est identique à celle de qualification.
+- [Reçus compacts](delivery-384/receipts.json). La version hébergée est confirmée par le service de publication. La page privée a demandé une authentification Google. Aucun accès élargi. Reprendre dans le navigateur authentifié avec les deux liens ci-dessus et confirmer le résumé sur le domaine privé. Ne pas confondre ces contrôles avec une notation du rendu livré.

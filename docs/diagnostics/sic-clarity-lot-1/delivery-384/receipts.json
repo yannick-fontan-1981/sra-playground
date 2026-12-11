@@ -1,0 +1,968 @@
+{
+  "integrated": "a1be176212b7fc47d7d425cd2539c24f53f5b798",
+  "sourceTree": "8692a0714823da805a7aac17c886c6ed7242fb37",
+  "site": {
+    "version": 384,
+    "url": "https://sra-playground.yannick-fontan.chatgpt.site",
+    "source": "d0620526b675c305a87b4e9e7aef1ea3b2529738",
+    "deployment": "appgdep_6b1c5ecbdd6c81918a31cabbabcc0c58"
+  },
+  "distribution": {
+    "run": 48869616553,
+    "artifact": 16566777467,
+    "files": 512,
+    "manifest": "6671da1fe3574119bc94ac19753ef4d33c1c43cc18dfb817e05967905897ee18",
+    "bundle": "18fdfade0b9ce56932378d9ca05fa6b7d32d46dc68b0dca9012d93d5ef2371ff"
+  },
+  "chromium": {
+    "qualificationRun": 48825689651,
+    "aggregateRun": 48865290503,
+    "distributionRun": 48871544671,
+    "source": "6155eb0f8cbd2594f2061506d619496a7efa76b4",
+    "reports": [
+      {
+        "code": "CD82",
+        "artifact": 16544939141,
+        "artifactSha256": "sha256:a4da8b469664a998e6992b5c922173cc5c0e15d2068239e0d7397e667d67f075",
+        "actionsByLevel": [
+          9,
+          12,
+          22,
+          27,
+          19,
+          22
+        ],
+        "counts": {
+          "reason": {
+            "composed": 58,
+            "orange": 53,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 87,
+            "orange": 24,
+            "absent": 0
+          },
+          "result": {
+            "composed": 6,
+            "orange": 105,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "DC22",
+        "artifact": 16545877059,
+        "artifactSha256": "sha256:a43e205934ac4ef6b68c779c644973be2ab8aaee0776e5392582deb56cbceb12",
+        "actionsByLevel": [
+          22,
+          44,
+          45,
+          76,
+          185,
+          258
+        ],
+        "counts": {
+          "reason": {
+            "composed": 559,
+            "orange": 71,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 562,
+            "orange": 68,
+            "absent": 0
+          },
+          "result": {
+            "composed": 388,
+            "orange": 242,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "ETAG",
+        "artifact": 16546206072,
+        "artifactSha256": "sha256:27a192823805ca244238a1f818ae064f55c10118f27c9cec5a72a41dc8b06dc1",
+        "actionsByLevel": [
+          7,
+          35,
+          40,
+          46,
+          66,
+          80
+        ],
+        "counts": {
+          "reason": {
+            "composed": 244,
+            "orange": 30,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 226,
+            "orange": 48,
+            "absent": 0
+          },
+          "result": {
+            "composed": 220,
+            "orange": 54,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "EVAS",
+        "artifact": 16547250062,
+        "artifactSha256": "sha256:b6cb819720a3f0e5a9674c6de33096f9c72f1c9b57bf0f47878c837c4e418449",
+        "actionsByLevel": [
+          3,
+          4,
+          13,
+          16,
+          27,
+          23
+        ],
+        "counts": {
+          "reason": {
+            "composed": 16,
+            "orange": 70,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 19,
+            "orange": 67,
+            "absent": 0
+          },
+          "result": {
+            "composed": 5,
+            "orange": 81,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "FITE",
+        "artifact": 16548220317,
+        "artifactSha256": "sha256:bd4d8f9a370997d1d4f877e438d0e5752f2c09b04d3502baf151673c1844d1a8",
+        "actionsByLevel": [
+          12,
+          20,
+          6,
+          9,
+          10,
+          7
+        ],
+        "counts": {
+          "reason": {
+            "composed": 12,
+            "orange": 52,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 34,
+            "orange": 30,
+            "absent": 0
+          },
+          "result": {
+            "composed": 25,
+            "orange": 39,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "FUIT",
+        "artifact": 16548220317,
+        "artifactSha256": "sha256:bd4d8f9a370997d1d4f877e438d0e5752f2c09b04d3502baf151673c1844d1a8",
+        "actionsByLevel": [
+          48,
+          18,
+          25,
+          47,
+          26,
+          26
+        ],
+        "counts": {
+          "reason": {
+            "composed": 16,
+            "orange": 174,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 141,
+            "orange": 49,
+            "absent": 0
+          },
+          "result": {
+            "composed": 137,
+            "orange": 53,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "G50T",
+        "artifact": 16545581669,
+        "artifactSha256": "sha256:1311b468a0913fdf7b7b1a6706142de644f9b1218035df7930772e37490f98f7",
+        "actionsByLevel": [
+          27,
+          32,
+          65,
+          32,
+          51,
+          50,
+          44
+        ],
+        "counts": {
+          "reason": {
+            "composed": 7,
+            "orange": 294,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 77,
+            "orange": 224,
+            "absent": 0
+          },
+          "result": {
+            "composed": 200,
+            "orange": 101,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "GIGO",
+        "artifact": 16546711417,
+        "artifactSha256": "sha256:1cee30f7ac44af9b30253b7551f34b87a6a252c6dc668f13d62fb9e5491279d9",
+        "actionsByLevel": [
+          6,
+          9,
+          9,
+          13,
+          19,
+          14
+        ],
+        "counts": {
+          "reason": {
+            "composed": 7,
+            "orange": 63,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 18,
+            "orange": 52,
+            "absent": 0
+          },
+          "result": {
+            "composed": 2,
+            "orange": 68,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "GORI",
+        "artifact": 16546711417,
+        "artifactSha256": "sha256:1cee30f7ac44af9b30253b7551f34b87a6a252c6dc668f13d62fb9e5491279d9",
+        "actionsByLevel": [
+          2,
+          6,
+          7,
+          3,
+          25,
+          3
+        ],
+        "counts": {
+          "reason": {
+            "composed": 32,
+            "orange": 14,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 43,
+            "orange": 3,
+            "absent": 0
+          },
+          "result": {
+            "composed": 24,
+            "orange": 22,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "HOLE",
+        "artifact": 16546940572,
+        "artifactSha256": "sha256:b77b93b81f156b6933c8d687088bc00145c7600420c04e45e65d0d83d83868ab",
+        "actionsByLevel": [
+          5,
+          6,
+          10,
+          9,
+          21,
+          27
+        ],
+        "counts": {
+          "reason": {
+            "composed": 64,
+            "orange": 14,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 77,
+            "orange": 1,
+            "absent": 0
+          },
+          "result": {
+            "composed": 41,
+            "orange": 37,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "ISOS",
+        "artifact": 16547250062,
+        "artifactSha256": "sha256:b6cb819720a3f0e5a9674c6de33096f9c72f1c9b57bf0f47878c837c4e418449",
+        "actionsByLevel": [
+          3,
+          4,
+          5,
+          5,
+          7,
+          9
+        ],
+        "counts": {
+          "reason": {
+            "composed": 5,
+            "orange": 28,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 1,
+            "orange": 32,
+            "absent": 0
+          },
+          "result": {
+            "composed": 5,
+            "orange": 28,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "KEYD",
+        "artifact": 16544939141,
+        "artifactSha256": "sha256:a4da8b469664a998e6992b5c922173cc5c0e15d2068239e0d7397e667d67f075",
+        "actionsByLevel": [
+          34,
+          6,
+          30,
+          26,
+          26,
+          31
+        ],
+        "counts": {
+          "reason": {
+            "composed": 2,
+            "orange": 151,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 89,
+            "orange": 64,
+            "absent": 0
+          },
+          "result": {
+            "composed": 118,
+            "orange": 35,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "KLOT",
+        "artifact": 16546206072,
+        "artifactSha256": "sha256:27a192823805ca244238a1f818ae064f55c10118f27c9cec5a72a41dc8b06dc1",
+        "actionsByLevel": [
+          14,
+          16,
+          17,
+          16,
+          18,
+          19
+        ],
+        "counts": {
+          "reason": {
+            "composed": 79,
+            "orange": 21,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 89,
+            "orange": 11,
+            "absent": 0
+          },
+          "result": {
+            "composed": 94,
+            "orange": 6,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "REGN",
+        "artifact": 16548220317,
+        "artifactSha256": "sha256:bd4d8f9a370997d1d4f877e438d0e5752f2c09b04d3502baf151673c1844d1a8",
+        "actionsByLevel": [
+          2,
+          7,
+          10,
+          59,
+          26,
+          28
+        ],
+        "counts": {
+          "reason": {
+            "composed": 2,
+            "orange": 130,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 19,
+            "orange": 113,
+            "absent": 0
+          },
+          "result": {
+            "composed": 14,
+            "orange": 118,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "SB26",
+        "artifact": 16546206072,
+        "artifactSha256": "sha256:27a192823805ca244238a1f818ae064f55c10118f27c9cec5a72a41dc8b06dc1",
+        "actionsByLevel": [
+          9,
+          15,
+          15,
+          15,
+          17,
+          19,
+          17,
+          17
+        ],
+        "counts": {
+          "reason": {
+            "composed": 1,
+            "orange": 123,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 106,
+            "orange": 18,
+            "absent": 0
+          },
+          "result": {
+            "composed": 116,
+            "orange": 8,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "SP80",
+        "artifact": 16545756487,
+        "artifactSha256": "sha256:65acf43975206c196062143300469cc324856142300b8b9a821b94cd4c55d135",
+        "actionsByLevel": [
+          8,
+          11,
+          10,
+          25,
+          21,
+          35
+        ],
+        "counts": {
+          "reason": {
+            "composed": 55,
+            "orange": 55,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 88,
+            "orange": 22,
+            "absent": 0
+          },
+          "result": {
+            "composed": 91,
+            "orange": 19,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "SS03",
+        "artifact": 16546711417,
+        "artifactSha256": "sha256:1cee30f7ac44af9b30253b7551f34b87a6a252c6dc668f13d62fb9e5491279d9",
+        "actionsByLevel": [
+          47,
+          27,
+          63,
+          40,
+          38,
+          56,
+          60,
+          160
+        ],
+        "counts": {
+          "reason": {
+            "composed": 371,
+            "orange": 120,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 444,
+            "orange": 47,
+            "absent": 0
+          },
+          "result": {
+            "composed": 470,
+            "orange": 21,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "SS04",
+        "artifact": 16545756487,
+        "artifactSha256": "sha256:65acf43975206c196062143300469cc324856142300b8b9a821b94cd4c55d135",
+        "actionsByLevel": [
+          51,
+          54,
+          14,
+          47,
+          79,
+          35,
+          82,
+          81
+        ],
+        "counts": {
+          "reason": {
+            "composed": 30,
+            "orange": 414,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 61,
+            "orange": 383,
+            "absent": 0
+          },
+          "result": {
+            "composed": 375,
+            "orange": 69,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "SWCH",
+        "artifact": 16547250062,
+        "artifactSha256": "sha256:b6cb819720a3f0e5a9674c6de33096f9c72f1c9b57bf0f47878c837c4e418449",
+        "actionsByLevel": [
+          25,
+          20,
+          30,
+          28,
+          48,
+          47
+        ],
+        "counts": {
+          "reason": {
+            "composed": 14,
+            "orange": 184,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 170,
+            "orange": 28,
+            "absent": 0
+          },
+          "result": {
+            "composed": 30,
+            "orange": 168,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "THER",
+        "artifact": 16544939141,
+        "artifactSha256": "sha256:a4da8b469664a998e6992b5c922173cc5c0e15d2068239e0d7397e667d67f075",
+        "actionsByLevel": [
+          25,
+          3,
+          4,
+          4,
+          5,
+          6
+        ],
+        "counts": {
+          "reason": {
+            "composed": 23,
+            "orange": 24,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 35,
+            "orange": 12,
+            "absent": 0
+          },
+          "result": {
+            "composed": 24,
+            "orange": 23,
+            "absent": 0
+          }
+        }
+      },
+      {
+        "code": "TU93",
+        "artifact": 16546940572,
+        "artifactSha256": "sha256:b77b93b81f156b6933c8d687088bc00145c7600420c04e45e65d0d83d83868ab",
+        "actionsByLevel": [
+          30,
+          15,
+          19,
+          20,
+          29,
+          28,
+          14,
+          21,
+          29
+        ],
+        "counts": {
+          "reason": {
+            "composed": 91,
+            "orange": 114,
+            "absent": 0
+          },
+          "expectation": {
+            "composed": 134,
+            "orange": 71,
+            "absent": 0
+          },
+          "result": {
+            "composed": 26,
+            "orange": 179,
+            "absent": 0
+          }
+        }
+      }
+    ],
+    "distributionSamples": {
+      "SS04": {
+        "artifact": 16567988173,
+        "sha256": "11723bed552f7da15e2d0b1a0bd18f3f63abcf9b1bfda80fbf9b380135df433a",
+        "stats": {
+          "game": "SS04",
+          "sha": "a1be176212b7fc47d7d425cd2539c24f53f5b798",
+          "start": 1797021873245,
+          "replayEnd": 1797021934047,
+          "end": 1797021939334,
+          "chromium": "141.0.7390.37",
+          "verdict": "VICTORY",
+          "levels": 8,
+          "actions": 443,
+          "counts": {
+            "reason": [
+              30,
+              414,
+              0
+            ],
+            "expectation": [
+              61,
+              383,
+              0
+            ],
+            "result": [
+              375,
+              69,
+              0
+            ]
+          },
+          "variants": 3,
+          "links": 0,
+          "reset": true
+        },
+        "links": [],
+        "reset": {
+          "after": 130,
+          "before": 131,
+          "frames": [
+            "13074d7ac615b7039dcfb1c4ca7ab6f11e5bfcd669c3e1e34c93b76b1005575f",
+            "32e94c3ea8519595a936b9de0bc2a8cbecade5b21c2dce8f387c74c2f1343053"
+          ],
+          "target": "32e94c3ea8519595a936b9de0bc2a8cbecade5b21c2dce8f387c74c2f1343053",
+          "link": 120
+        },
+        "rows": [
+          {
+            "sequence": 130,
+            "command": "Action 130 · Right",
+            "fields": [
+              {
+                "field": "reason",
+                "status": "prewritten",
+                "text": "Prewritten explanation · SIC is checking which visible shape, if any, Right can move in this arrangement. This comparison has counted fewer tests of Right than Down (0 vs 1).",
+                "color": "rgb(232, 149, 56)",
+                "visible": true,
+                "composed": false,
+                "orange": true,
+                "recovery": null
+              },
+              {
+                "field": "expectation",
+                "status": "prewritten",
+                "text": "Prewritten explanation · Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+                "color": "rgb(232, 149, 56)",
+                "visible": true,
+                "composed": false,
+                "orange": true,
+                "recovery": null
+              },
+              {
+                "field": "result",
+                "status": "composed_qualified",
+                "variant": "exact-c778027dc8a90528a02b00608b49df0803154822a587bd5959d415b93dc1e602",
+                "text": "Frame 3 showed the pattern from pixel (18, 18) at pixel (24, 18) with a quarter turn. The final frame showed a different pattern at pixel (24, 18). SIC lost this trial after Right.",
+                "color": "rgb(227, 225, 223)",
+                "visible": true,
+                "composed": true,
+                "orange": false,
+                "recovery": null
+              },
+              {
+                "field": "reason",
+                "status": "composed_qualified",
+                "variant": "recovery-f18520db3efbcfc15b8fb68ffbaff5da128e20fe0822192329a7c90ac50db7df",
+                "text": "The game ended the trial after Right. SIC has 589 remaining actions. SIC resets level 4 to restore the initial arrangement because it cannot undo the last command.",
+                "color": "rgb(227, 225, 223)",
+                "visible": true,
+                "composed": true,
+                "orange": false,
+                "recovery": "reset:130:1"
+              },
+              {
+                "field": "expectation",
+                "status": "composed_qualified",
+                "variant": "recovery-f-ss04-130",
+                "text": "Check that the board matches the initial arrangement of level 4.",
+                "color": "rgb(227, 225, 223)",
+                "visible": true,
+                "composed": true,
+                "orange": false,
+                "recovery": "reset:130:1"
+              },
+              {
+                "field": "result",
+                "status": "composed_qualified",
+                "variant": "recovery-f-ss04-130",
+                "text": "The reset restored the initial arrangement of level 4.",
+                "color": "rgb(227, 225, 223)",
+                "visible": true,
+                "composed": true,
+                "orange": false,
+                "recovery": "reset:130:1"
+              }
+            ],
+            "level": 4
+          }
+        ],
+        "screenshots": {
+          "SS04-reset.png": "388fba72d3f0566615a0f12ad785768ab3185a17c9e9744624f2328c8c4ed048"
+        }
+      },
+      "DC22": {
+        "artifact": 16567849929,
+        "sha256": "d5e5827572e7669fae2896fbb3533ca02d199be7e58b1be5998f9d20d997b16e",
+        "stats": {
+          "game": "DC22",
+          "sha": "a1be176212b7fc47d7d425cd2539c24f53f5b798",
+          "start": 1797021819512,
+          "replayEnd": 1797022081900,
+          "end": 1797022095512,
+          "chromium": "141.0.7390.37",
+          "verdict": "VICTORY",
+          "levels": 6,
+          "actions": 630,
+          "counts": {
+            "reason": [
+              559,
+              71,
+              0
+            ],
+            "expectation": [
+              562,
+              68,
+              0
+            ],
+            "result": [
+              388,
+              242,
+              0
+            ]
+          },
+          "variants": 56,
+          "links": 3,
+          "reset": false
+        },
+        "links": [
+          {
+            "from": 197,
+            "to": 196,
+            "title": "sra-v6-55e952a6-eaad-4043-88d2-b25c7efed616:epoch:5:revision:197:frame:d1dac3861883edf7",
+            "observed": [
+              "c2dd5d4154f9caa5f43732cfa01c37f9fc0ca0f9bf03c6b1cfd808d5c63bce09",
+              "5e895b6c99e16c41c390a9597ab02a2d2438758c85ff2c724f0ddfe965bab8c4"
+            ],
+            "text": [
+              "The control at pixel (45, 30) has no recorded effect with the tool at pixel (15, 14). Use it to check whether the movable piece follows the tool while the cursor stays at pixel (33, 35).",
+              "Check whether the tool at pixel (15, 14) and the piece at pixel (21, 11) share the same shift. Check that the cursor stays at pixel (33, 35). The grip remains unconfirmed if the tool stays in place.",
+              "The tool at pixel (15, 14) and the piece at pixel (21, 11) shared a leftward shift of 4 pixels. The cursor stayed at pixel (33, 35). This shared movement confirms the grip."
+            ],
+            "states": [
+              "composed_qualified",
+              "composed_qualified",
+              "composed_qualified"
+            ],
+            "before": "7d116d03fffe8300435d2c930a4499ca802eec80a0193c6f41e8e7afccf3d5f0",
+            "after": "d4a4a79111627db3adba28628d02dd811156356c1206c7c3c383d611579fe14c",
+            "comparison": [
+              "7d116d03fffe8300435d2c930a4499ca802eec80a0193c6f41e8e7afccf3d5f0",
+              "d4a4a79111627db3adba28628d02dd811156356c1206c7c3c383d611579fe14c"
+            ]
+          },
+          {
+            "from": 196,
+            "to": 195,
+            "title": "sra-v6-55e952a6-eaad-4043-88d2-b25c7efed616:epoch:5:revision:196:frame:745f885982a82916",
+            "observed": [
+              "8a931b94d4661ec5198113f62878c44cfa59559d90db21bf205fdb385231c3f6",
+              "793a04877073975ebf674553a823ebb0c66dcbc7e45251f91cb1c24c261b7bdd"
+            ],
+            "text": [
+              "The opening of the tool aligns with the handle. Use the control at pixel (53, 36) to check whether the tool can grip the movable piece.",
+              "Check whether the opening of the tool at pixel (15, 13) closes around the handle. The tool and the movable piece must share the same shift to confirm the grip.",
+              "The tool at pixel (15, 13) changed its shape. The movable piece and the cursor at pixel (33, 35) stayed in place. The grip remains unconfirmed."
+            ],
+            "states": [
+              "composed_qualified",
+              "composed_qualified",
+              "composed_qualified"
+            ],
+            "before": "b2516427e0e7c67dd168a45101267e1bfcbe1b822dd14ba99b874497e5286433",
+            "after": "7d116d03fffe8300435d2c930a4499ca802eec80a0193c6f41e8e7afccf3d5f0",
+            "comparison": [
+              "b2516427e0e7c67dd168a45101267e1bfcbe1b822dd14ba99b874497e5286433",
+              "7d116d03fffe8300435d2c930a4499ca802eec80a0193c6f41e8e7afccf3d5f0"
+            ]
+          },
+          {
+            "from": 195,
+            "to": 196,
+            "opened": "5:196:comparison"
+          }
+        ],
+        "reset": null,
+        "rows": [
+          {
+            "sequence": 195,
+            "command": "Action 195 · Click",
+            "fields": [
+              {
+                "field": "reason",
+                "status": "composed_qualified",
+                "variant": "reading-595250a3aa00a645c1ceb6a5c6915583701799984399beedd671baeee5262f4e",
+                "text": "The opening of the tool aligns with the handle. Use the control at pixel (53, 36) to check whether the tool can grip the movable piece.",
+                "color": "rgb(227, 225, 223)",
+                "visible": true,
+                "composed": true,
+                "orange": false,
+                "recovery": null
+              },
+              {
+                "field": "expectation",
+                "status": "composed_qualified",
+                "variant": "reading-018002389b64fd9da4c8dc4e8315e2c2e66a1368ead24fb079616eac2b9b34fc",
+                "text": "Check whether the opening of the tool at pixel (15, 13) closes around the handle. The tool and the movable piece must share the same shift to confirm the grip.",
+                "color": "rgb(227, 225, 223)",
+                "visible": true,
+                "composed": true,
+                "orange": false,
+                "recovery": null
+              },
+              {
+                "field": "result",
+                "status": "composed_qualified",
+                "variant": "reading-2da97a036c2766cbbca83ad6e2c2526f4d6220da0b005d867278c117fe33a88a",
+                "text": "The tool at pixel (15, 13) changed its shape. The movable piece and the cursor at pixel (33, 35) stayed in place. The grip remains unconfirmed.",
+                "color": "rgb(227, 225, 223)",
+                "visible": true,
+                "composed": true,
+                "orange": false,
+                "recovery": null
+              }
+            ],
+            "level": 5
+          },
+          {
+            "sequence": 196,
+            "command": "Action 196 · Click",
+            "fields": [
+              {
+                "field": "reason",
+                "status": "composed_qualified",
+                "variant": "reading-db9f7056a3e6a2bac3e12cea7b0e090fc662649bb54d5427b0a3758e3d64cd5d",
+                "text": "The control at pixel (45, 30) has no recorded effect with the tool at pixel (15, 14). Use it to check whether the movable piece follows the tool while the cursor stays at pixel (33, 35).",
+                "color": "rgb(227, 225, 223)",
+                "visible": true,
+                "composed": true,
+                "orange": false,
+                "recovery": null
+              },
+              {
+                "field": "expectation",
+                "status": "composed_qualified",
+                "variant": "reading-e4d38cd2580cb954e3e1725e4fdd17016c9ffa6c624062031a8f718e5399a54b",
+                "text": "Check whether the tool at pixel (15, 14) and the piece at pixel (21, 11) share the same shift. Check that the cursor stays at pixel (33, 35). The grip remains unconfirmed if the tool stays in place.",
+                "color": "rgb(227, 225, 223)",
+                "visible": true,
+                "composed": true,
+                "orange": false,
+                "recovery": null
+              },
+              {
+                "field": "result",
+                "status": "composed_qualified",
+                "variant": "reading-ef528e5c70e8cd0f998e95c302ee657bb13f33d3219516de777aa342018c014f",
+                "text": "The tool at pixel (15, 14) and the piece at pixel (21, 11) shared a leftward shift of 4 pixels. The cursor stayed at pixel (33, 35). This shared movement confirms the grip.",
+                "color": "rgb(227, 225, 223)",
+                "visible": true,
+                "composed": true,
+                "orange": false,
+                "recovery": null
+              }
+            ],
+            "level": 5
+          }
+        ],
+        "screenshots": {
+          "DC22-195.png": "9f0fc24921891c2d2589c3fc15504f945177287d9d9e0a35de16dba8a12eecf6",
+          "DC22-196.png": "67ffc43908942908726d21a251708980b01687d5d8a6f42eb9bbb1a32a6f717e"
+        }
+      }
+    }
+  }
+}
