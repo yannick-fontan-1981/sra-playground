@@ -2,6 +2,21 @@
 
 **PRSM est un exemple de développement public.** Le jeu humain et le contraste contrôlé [G03](README.md) posent deux questions différentes. Les commandes du jeu humain comprennent une aide et des lectures supplémentaires libres. Tout cas déjà examiné est exclu d’une réserve de transfert. Le moteur testé ici est le SIC ordinaire du Playground.
 
+## Livraison du 11 décembre 2026
+
+[Ouvrir Prismes au L1](https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM&level=1#playground). En bas de **Choose a game**, choisir **Experimental → PRSM — Prismes**, puis **Manual** pour jouer. L’accès privé est conservé. Les six voyants indiquent la progression. Seule la résolution du tableau fait avancer la partie.
+
+| Vérification | Résultat |
+| --- | --- |
+| [PR 326](https://github.com/yannick-fontan-1981/sra-playground/pull/326) | Branche `experiment/prismes-sra-playground-20261211` poussée et vérifiée à `e482ed32cf2f697ee77f3921f04724985174ec9b`. [Fusion sur main](https://github.com/yannick-fontan-1981/sra-playground/commit/7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6) à `7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6`. Aucune différence de contenu entre la tête testée et la fusion. |
+| [Prismes](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48870332852) | 2 contrôles réussis. [Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48870332852/artifacts/16567969244) valide 6/6 en mode manuel automatisé, 4, 4, 4, 4, 5 et 5 gestes de jeu, plus 36 clics de contrôle. Solve All affiche 1/6 après 589 gestes, 34 au L1 et 555 au L2. Arrêt au plafond de temps actif, sans récupération. |
+| Contrôles de la PR | [30 vérifications de continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48870342223) et [11 vérifications strictes](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48870342228) réussies après synchronisation avec le lot 1. |
+| [Compilation indépendante](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48871181461) | Les 24 829 chemins, modes et objets sources concordent. Les SHA-256 des 512 fichiers produits concordent avec le paquet préparé localement, ressources Python comprises. Le premier essai de compilation avait omis des modules du sélecteur. L’extraction a été complétée. |
+| Version privée 385 | Source locale et distante du site `a1f943ad21608134999014bb5728e04099567b76`. Arbre Git `bc7f7d2728da6f8c3f3979205729a84f5cc976b7`. Déploiement confirmé. Les 512 fichiers et le manifeste d’hébergement composent la version sauvegardée. |
+| Contrôle en ligne | Grille 64 × 64, groupe Experimental, entrée sélectionnée et deux modes disponibles. **SRA Agent → SIC → Run to next level** depuis L1 a affiché **Level completed.**, 34 actions, 1 niveau crédité, passage automatique au L2. L’envoi des clics manuels par la commande distante a expiré. La vérification des 26 gestes et des 36 clics sur les voyants est celle de Chromium sur la source qualifiée. |
+
+La [copie locale corrigée](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48870332852/artifacts/16567249300) est temporaire. Le document historique `docs/diagnostics/prismes-playground/README.md` de la branche de jeu décrit encore l’ancien essai à 104 clics. Pour l’interface livrée, utiliser le présent bilan et [le registre](../registre.json). La version 385 ajoute PRSM au choix interactif sans modifier les effectifs du catalogue de référence ni les stratégies de SIC.
+
 ## Une modification de l’interface
 
 L’[ancien essai](https://github.com/yannick-fontan-1981/sra-playground/blob/fd410e37cb1a95e567e024cf59c1920b224a16d7/docs/diagnostics/prismes-playground/README.md) donnait un niveau distinct en 104 clics. En A70, le clic (12, 3) avait rouvert le L1. Le second passage de ce tableau n’ajoutait aucun crédit. Cette cause d’arrêt a été retirée. Désormais chacun des six voyants est passif, y compris celui d’un tableau terminé. L’affichage est conservé. Une entrée sur un voyant est comptée, la position et le crédit sont conservés.

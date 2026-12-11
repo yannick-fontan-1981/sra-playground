@@ -312,6 +312,92 @@
       "programmeEbgTeste": false,
       "g04": false,
       "reserve": false
+    },
+    {
+      "date": "2026-12-11",
+      "jeu": "PRSM",
+      "edition": "Prismes dans le Playground, voyants passifs avec le lot 1",
+      "branche": "experiment/prismes-sra-playground-20261211",
+      "source": "e482ed32cf2f697ee77f3921f04724985174ec9b",
+      "baseMoteur": "a1be176212b7fc47d7d425cd2539c24f53f5b798",
+      "sourceDigest": "0acc6e9e12f9085fc212e0b1acf2d3c3b0fe816365fc7887b9ec1f4fb23364fb",
+      "agent": "SRA Agent / SIC / Solve All",
+      "credit": 1,
+      "niveaux": 6,
+      "niveauCourant": 2,
+      "premiereValidation": 34,
+      "lectureOpposeeManquee": 59,
+      "voyantSansEffet": 70,
+      "actions": 555,
+      "retoursAcquis": 555,
+      "arret": "level_active_time_budget",
+      "ouverturesL2": 18,
+      "clicsAvecReponsesOuvertesL2": 41,
+      "reponsesEngageesL2": 0,
+      "clicsSurEmplacementsFermesL2": 39,
+      "fermeturesParZoneDeRepriseL2": 18,
+      "fermeturesImmediatesL2": 11,
+      "clicsZoneDeRepriseL2": 65,
+      "resetsProtocole": 0,
+      "chromium": {
+        "actions": 589,
+        "actionsParNiveau": [
+          34,
+          555
+        ],
+        "credit": 1,
+        "niveauCourant": 2,
+        "arret": "level_active_time_budget"
+      },
+      "manuel": {
+        "coups": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ],
+        "clicsDeControle": 36,
+        "resultat": "WIN"
+      },
+      "limite": "18 ouvertures dans la trace native. Les 555 premières actions et observations complètes du premier essai à voyants passifs sont reproduites. Aucune mesure causale EBG. L3 à L6 non atteints par SIC.",
+      "runs": [
+        48870332852,
+        48870342223,
+        48870342228,
+        48871181461
+      ],
+      "empreinteTrajectoire": "c79342f04df993b241d0bd8e3ed0f42fffd9315a859f7e2dc28c83c1c928edea",
+      "bilan": "G03/PRSM.md",
+      "trace": "G03/PRSM-clics.json",
+      "verification": "G03/PRSM-verifier.mjs",
+      "correctionSic": false,
+      "programmeEbgTeste": false,
+      "g04": false,
+      "reserve": false,
+      "integrationMain": true,
+      "pr": 326,
+      "main": "7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6",
+      "publication": true,
+      "site": {
+        "version": 385,
+        "source": "a1f943ad21608134999014bb5728e04099567b76",
+        "url": "https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM&level=1#playground",
+        "arbreGit": "bc7f7d2728da6f8c3f3979205729a84f5cc976b7",
+        "fichiersSources": 24829,
+        "fichiersLivrables": 512,
+        "empreinteManifesteDist": "e6620be413a007da10a6ea7a684a1125728e241bb92a1b5d572b7398ee0e05a4",
+        "empreinteArchiveSite": "sha256:85d9e6fe3d6d5667c9c9521bdb67c6c2428b91a62ea476fcc1eb864439951c24",
+        "controleEnLigne": {
+          "mode": "SIC / Run to next level",
+          "niveauInitial": 1,
+          "actions": 34,
+          "credit": 1,
+          "niveauCourant": 2,
+          "statut": "Level completed."
+        }
+      }
     }
   ]
 }

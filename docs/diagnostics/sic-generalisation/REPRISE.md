@@ -13,14 +13,17 @@
 | docs/sic-generalisation-composition-20261209 | `6a0f951cc7d8fadf94e2925e7c57010bff3261c3` pour le certificat. `3a0cdff8f83ac37fd9aae0c97676264d35bf2383` pour le bilan. Le plan, le registre et cette reprise suivent ce bilan. |
 | experiment/sic-g03-r04-prismes-20261211 | `823c905f083f7b93c2175f8291ccf12eaadbe510` pour le gel, `f1f118d41fb91ce0370d062538be6c5c0645419d` pour le premier essai. Les six tableaux sont à `1f281c150218840ef8806200bf1fcc916ae515d6`. Tête vérifiée `cfe78bac3422eb31f6ad17e2cdf01352db7f628a` avec les rivaux. |
 | experiment/sic-g02-r04-public-20261211 | `f8ce67dbf7e4df0eb8a3c65843015ea2c527006b` inchangé, ancêtre de Prismes. |
-| main | Base initiale `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Tête observée `a892ea9f7bde40ee8f3b8d13615660591a5d0441` à 123 commits d’avance. Aucun changement intégré. |
+| main | Base initiale `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Prismes intégré à `7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6`, lot 1 inclus. |
+| experiment/prismes-sra-playground-20261211 | `e482ed32cf2f697ee77f3921f04724985174ec9b`, run 48870332852. Site privé 385, source `a1f943ad21608134999014bb5728e04099567b76`. |
 | experiment/sic-ebg-production-20261211 | `570782c5565e378f6a0aee64ab37cfde18664612` inchangé. |
 
-Les [16 paires](G03/certificat.json) valident le contraste, les [quatre rivaux](G03/rivaux.json) séparent garantie et devinette et les [six tableaux](G03/tableaux.json) matérialisent une progression humaine. Tous restent publics et exclus de la réserve. Une seule structure de développement. Aucun essai moteur sur le contraste contrôlé, aucun correctif, aucune publication.
+Les [16 paires](G03/certificat.json) valident le contraste, les [quatre rivaux](G03/rivaux.json) séparent garantie et devinette et les [six tableaux](G03/tableaux.json) matérialisent une progression humaine. Tous restent publics et exclus de la réserve. Une seule structure de développement. Le contraste contrôlé reste sans essai moteur. Seule l’édition humaine de PRSM a été intégrée au Playground. Aucun correctif de SIC.
 
 ### Essais du Playground hors protocole
 
-**[Édition avec voyants passifs](G03/PRSM.md)** · Source `c40905de9c99e4f48f1adf3064c3f7adc55366a6`, run `48864740993`. La liste **Experimental** contient PRSM en dernière position. Le parcours manuel sous Chromium réussit les six tableaux en 26 gestes. SIC termine L1 en 34 gestes, puis reste au L2 jusqu’à la limite de temps actif. En natif, 563 retours et 19 ouvertures sans clic sur une réponse active. Dans Chromium, 596 actions et un seul niveau crédité. L3 à L6 ne sont pas évalués pour SIC. Les deux gestes à distinguer sont le choix du lecteur en A59 et l’utilisation de la réponse après A123. Aucune conclusion sur le transfert EBG à partir de cette observation.
+[Prismes, version 385](https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM&level=1#playground) · [Bilan et vérificateur](G03/PRSM.md) · [PR 326](https://github.com/yannick-fontan-1981/sra-playground/pull/326). Sur le site, SIC valide le L1 en 34 gestes. Le parcours complet dans Chromium s’arrête au L2 en 589 gestes. Dans les 555 gestes natifs, le L2 ouvre les réponses 18 fois sans sélection active. Conserver séparés le choix de la prochaine mesure en A59 et l’exploitation de la réponse après A123. Le résultat ne localise pas un défaut de mémoire et ne qualifie pas R04.
+
+**Première édition avec voyants passifs avant la synchronisation du lot 1** · Source `c40905de9c99e4f48f1adf3064c3f7adc55366a6`, run `48864740993`. La liste **Experimental** contient PRSM en dernière position. Le parcours manuel sous Chromium réussit les six tableaux en 26 gestes. SIC termine L1 en 34 gestes, puis reste au L2 jusqu’à la limite de temps actif. En natif, 563 retours et 19 ouvertures sans clic sur une réponse active. Dans Chromium, 596 actions et un seul niveau crédité. L3 à L6 ne sont pas évalués pour SIC. Les deux gestes à distinguer sont le choix du lecteur en A59 et l’utilisation de la réponse après A123. Aucune conclusion sur le transfert EBG à partir de cette observation.
 
 **Historique avec navigation**
 
@@ -38,7 +41,10 @@ Dernier bilan 3a0cdff8f83ac37fd9aae0c97676264d35bf2383 suivi du registre,
 de REPRISE.md et du plan. Prismes sur experiment/sic-g03-r04-prismes-20261211
 à cfe78bac3422eb31f6ad17e2cdf01352db7f628a.
 Référence initiale 1e48ce6c03513fe87ef14be3f751fe5031a7fd01.
-Main observé a892ea9f7bde40ee8f3b8d13615660591a5d0441.
+PRSM humain livré dans main à 7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6.
+Site 385, source a1f943ad21608134999014bb5728e04099567b76.
+Bilan de référence des deux traces 306768839bb5ee96c50e92729299c2e76e177173,
+suivi du bilan de publication et du registre.
 Laisser intactes les branches expérimentales G02, Prismes et EBG.
 Vérifie les références et leurs écarts avant modification.
 
@@ -47,8 +53,8 @@ README.md, registre.json, G03/README.md et G03/SOURCES.md.
 Réutilise les certificats et les reçus des rivaux. Ne rejoue ni P09
 ni la sonde A1. Aucun verdict SIC ne découle du témoin de Prismes.
 Ne confonds pas le contraste G03 avec le parcours PRSM de l’édition
-humaine dans le Playground. Lis G03/PRSM.md, réutilise le run 48864740993
-et la trace PRSM-clics.json. Le run 48861814609 porte sur une ancienne
+humaine dans le Playground. Lis G03/PRSM.md et réutilise les runs
+48870332852 et 48864740993 avec la trace PRSM-clics.json. Le run 48861814609 porte sur une ancienne
 interface. Les voyants de progression sont désormais passifs. Sépare la
 reconnaissance du moment où une réponse devient possible, le choix qui
 l’a rendu possible et l’engagement de cette réponse.

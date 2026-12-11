@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | R04 · Décider de répéter un essai | Sur le banc P09, plan distinct à A4, première lecture à A5, répétition stérile à A6. Sur main, écart à A1 avant l’occasion de décider. | Observation historique de degré 1. Préférence contredite pour ce composeur. Règle générale au degré 0, indéterminée sur main. [Préparation](G02/G03.md). |
 | R04 · Prismes depuis L1 | 16 paquets communs, choix sûrs opposés. Le témoin visuel gagne 192 parties sur 192 et s’abstient dans 64 contrôles séparés. | Faisabilité du premier contraste. Une règle de branchement suffit encore. [Bilan G03](G03/README.md). |
-| PRSM · Playground, édition humaine | [Voyants passifs](G03/PRSM.md). SIC termine le L1 en 34 gestes. Il reste au L2 au plafond actif dans Chromium et en natif. | 1 niveau sur 6. En natif, 19 ouvertures sans clic sur une réponse active. Distinguer le choix de mesure et l’usage du résultat. Hors qualification. |
+| [PRSM · Playground privé, version 385](https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM&level=1#playground) | SIC termine le L1 en 34 gestes sur le site. Solve All s’arrête au L2, après 589 clics dans Chromium et 555 en natif. | 1/6. En natif, 18 ouvertures au L2 sans clic sur une réponse active. [Mesure et usage de la réponse](G03/PRSM.md). Hors qualification. |
 
 Le registre complète les fichiers générés de G01 sans changer leur provenance. Les qualifications restent propres à la version, aux observations accessibles et à l’obligation. Les deux modèles préparatoires et le contraste contrôlé de Prismes restent sans essai moteur. L’observation du Playground concerne uniquement son édition humaine ARC-3. Les six tableaux humains partagent un seul mécanisme. Ils ne constituent ni six univers ni une réserve.
 
