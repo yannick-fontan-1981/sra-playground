@@ -112,10 +112,10 @@ Le [bilan](series-23.md) détaille les écarts avec S22 et les réserves. Les [r
 
 '''
 head+=f'Source vérifiée `{source}`.\n\n'
-head+='| Jeu | Gestes / niveaux | Avant | Clarté | Fidélité | Enchaînement | Preuves | Couverture | Moyenne avant arrondi | Publiée | Blancs | Orange |\n'
-head+='|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n'
+head+='| Jeu | Gestes / niveaux | Moyenne S22 | Publiée S22 | Clarté | Fidélité | Enchaînement | Preuves | Couverture | Moyenne avant arrondi | Publiée | Blancs | Orange |\n'
+head+='|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n'
 for r in rows:
- cells=[f"[{r['game']}](series-23.md#{r['game'].lower()})",f"{r['actions']} / {r['levels']}",fr(r['before']['published']),
+ cells=[f"[{r['game']}](series-23.md#{r['game'].lower()})",f"{r['actions']} / {r['levels']}",fr(r['before']['mean'],6),fr(r['before']['published']),
   *map(fr,r['axes'][:4]),fr(r['axes'][4],6)+f" ({r['coverage']['complete']}/{r['coverage']['total']})",fr(r['mean'],6),'**'+fr(r['published'])+'**',f"{r['white']} ({fr(r['whitePercent'])} %)",f"{r['orange']} ({fr(r['orangePercent'])} %)"]
  head+='| '+' | '.join(cells)+' |\n'
 old=(here/'SCORES.md').read_text()
