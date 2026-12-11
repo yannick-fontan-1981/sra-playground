@@ -1,0 +1,24 @@
+name: SIC lot 1 C8 review preparation
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths: ['docs/diagnostics/sic-clarity-lot-1/campaign-8/prepare.json']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      D: docs/diagnostics/sic-clarity-lot-1/campaign-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node "$D/rapprochement-plus.mjs"
+          node "$D/rapprochement-plus.mjs" --check
+          node --test tests/sic-plan-evidence-reading.test.mjs
