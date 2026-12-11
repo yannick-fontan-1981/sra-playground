@@ -30,10 +30,14 @@ test('Shared reserve ceilings retain each initial reading and delay from the cur
   assert.match(renderSentence(route().why), /in 6 moves.*in 12 moves.*in 18 moves/);
 });
 
-test('Only identical increases share both readings', () => {
+test('A pair stays explicit and only identical increases share both readings', () => {
   const { why } = route();
   assert.match(renderSentence({ ...why, clauses:why.clauses.slice(-2) }),
-    /from 7 to 12 moves at pixel \(4, 10\) in 12 moves and at pixel \(3, 5\) in 18 moves/);
+    /In 12 moves, the refill.*from 7 moves to 12 moves.*In 18 moves, the refill.*from 7 moves to 12 moves/);
+  const identical = structuredClone(why);
+  Object.assign(identical.clauses.at(-3), { origin:count('move',7) });
+  assert.match(renderSentence(identical),
+    /from 7 to 12 moves at pixel \(10, 8\) in 6 moves, at pixel \(4, 10\) in 12 moves, and at pixel \(3, 5\) in 18 moves/);
   for (const edit of [
     {negative:true}, {tense:'past'}, {purpose:action('move')}, {inMoves:12},
     {destination:{preposition:'to',term:count('move',11)}},

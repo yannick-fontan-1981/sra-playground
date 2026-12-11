@@ -34,9 +34,9 @@ export function refillForecast(clauses: readonly Clause[], render: (term: Term) 
     if (following && (stop.delay >= following.delay || stop.after !== following.after)) return;
     stops.push(stop);
   }
-  // A repeated rise is where the same sentence starts obscuring the
-  // next contact. Keep separate projections when each change differs.
-  if (stops.length < 2) return;
+  // Leave a pair of stops explicit. A third forecast with a repeated
+  // rise starts obscuring the immediate contact and the full route.
+  if (stops.length < 3) return;
   const starts = new Set(stops.map(s => s.before));
   if (starts.size === stops.length) return;
   const moves = (count: number) => render({ kind: 'count', head: 'move', count });

@@ -134,6 +134,9 @@ function jointProjection(local: JointCatalogue, scene: SlottedCatalogue, choice:
   return { from: subject.origin, next: destination(1), projected: destination(preview.shifts), stride,
     strideBasis: local.step === null ? 'shape_scale_hypothesis' : 'measured_shift',
     gain: preview.gain, shifts: preview.shifts, revealed: preview.revealed, direction: preview.direction,
+    ...(preview.oppositeGain !== undefined && Number.isSafeInteger(preview.oppositeGain)
+      && preview.oppositeGain >= 0 && preview.oppositeGain < preview.gain && preview.shifts === 1 && !selectionCommands
+      ? { oppositeGain: preview.oppositeGain } : {}),
     selectionCommands, commandCost: preview.shifts + selectionCommands,
     gainPerCommand: preview.gain / (preview.shifts + selectionCommands) };
 }
@@ -143,7 +146,11 @@ function projectedGain(display: DisplayWitness, projection: NonNullable<ReturnTy
       of: termList(...projection.revealed.map(palette => shape(display, palette))) }),
       object: count('arrangement', projection.gain), tense: 'may',
       destination: { preposition: 'after', term: count('shift', projection.shifts) } }),
-    action('compare', { subject: such('SIC'), object: noun('reduction', { modifier: 'projected' }),
+    projection.oppositeGain !== undefined
+      ? action('exclude', { subject: input(projection.direction === 'left' ? 4 : 3), tense: 'may',
+        object: count('arrangement', projection.oppositeGain), destination: { preposition: 'for', term: noun('cost', {
+          modifier: 'same', of: count('command', projection.commandCost) }) } })
+      : action('compare', { subject: such('SIC'), object: noun('reduction', { modifier: 'projected' }),
       instrument: noun('cost', { of: count('command', projection.commandCost) }) }),
     ...(projection.strideBasis === 'shape_scale_hypothesis'
       ? [action('use', { subject: noun('view', { modifier: 'projected' }), object: count('pixel', projection.stride),
