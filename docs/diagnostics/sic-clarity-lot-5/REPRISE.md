@@ -2,6 +2,8 @@
 
 ## Campagne 3 · Relecture avant admission
 
+[Séries A, B et C](campagne-3-relecture.md) · [Verdicts provisoires](campagne-3-relecture.json). Gel corrigé `91c260a387b31300f6b25927bf0e4d8e0075cc1e`. Rejeu 48676247688, consommateurs 48676247632. Typage, 822 tests et continuité réussis. Vérifier chaque signature sur le rejeu corrigé avant activation.
+
 - Premier gel `024fed82`, run 48675664047. Le test sur une comparaison partielle signale une liste absente. Le second gel conserve le raisonnement de repli et vérifie aussi la sélection de relais contre les deux extrémités du témoin historique.
 - Série A. TRIA A13–15 sépare la préparation du témoin et lie chaque mesure au retour courant. GMAP A16–20 vérifie la rupture de correspondance avant l'exploration. SS08 A337–338 vérifie quand la nouvelle prévision devient justifiée.
 - Série B. SS09 A466–476, SS06 A101–107 et trajets apparentés. Vérifier la position réelle de chaque corps sur la même image et la continuité de la sélection. LS20 A345–393 distingue destination intermédiaire, réserve et arrivée.
