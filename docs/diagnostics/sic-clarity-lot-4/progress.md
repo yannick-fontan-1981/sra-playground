@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## 99461b6d85d01d4ef4971e8271ef5482133a0a25
+
+Les dix groupes reprennent les durées de P7 et les 143 plafonds originaux. Catalogue vérifié sur les reçus 48704722495. Échantillon de 447 à 554 gestes, dont les 219 priorités des 21 jeux. Contrôle de série [48709749199](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48709749199).
+
+Prochaine action · Lire le premier écart des dix groupes et de la continuité. Comparer les 11 646 champs avec P7 et l’hérité, puis qualifier uniquement les propositions justifiées.
+
 ## 1c3fdcb3af9b8b4c99deb02693b7bf9fa7e28a5e
 
 TypeScript et 352 tests réussis sur [48709456653](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48709456653). Les contrôles d’appui, de transport et de connecteurs passent sur les scénarios ciblés. Le parcours entier reste à contrôler.
