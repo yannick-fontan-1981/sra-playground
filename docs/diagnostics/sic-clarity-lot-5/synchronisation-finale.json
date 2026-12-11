@@ -1,342 +1,407 @@
 {
   "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
-  "previous": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
-  "previousNativeRun": 48645959230,
-  "previousRenderRun": 48648455906,
-  "previousProjectionRun": 48648829205,
-  "first": "8767f6abe4eb30f2cb8729a356906c2053a8599a",
-  "firstRun": 48653806737,
-  "source": "acbce26b7dcfad396433fdc2c0a75d3d3e466837",
-  "run": 48655639809,
-  "renderer": "b4c06e03457ad2f24ccd7484181753aba12ed765",
-  "renderRun": 48658245285,
-  "reprojection": {
-    "source": "fb8df2269b0e86e157e622f110891691822b08e8",
-    "run": 48658344610,
-    "artifacts": [
-      {
-        "id": 16462258434,
-        "name": "sic-lot5-main-comparison-1",
-        "digest": "sha256:110bd57f890906ff0114226d39858fa5b4cc1914a3575802b17cd630f15c2fd9",
-        "expires_at": "2027-02-08T22:11:14Z"
-      }
-    ],
-    "confirmed": 501,
-    "missed": 0,
-    "shared": 31,
-    "visibleChanges": 177,
-    "signaturesChanged": 187,
-    "result": "success"
-  },
-  "reprojectionRun": 48658344610,
-  "phase": "campaign-2-complete",
+  "previous": "0d14d4f5b598f1d51756fd59e8b416b2c62bcc56",
+  "previousNativeRun": 48655639809,
+  "previousRenderRun": 48658245285,
+  "previousProjectionRun": 48658344610,
+  "first": "024fed824366bd71da82f0df8fefef0d782b1777",
+  "firstRun": 48675664047,
+  "source": "91c260a387b31300f6b25927bf0e4d8e0075cc1e",
+  "run": 48676247688,
+  "renderer": "fcd7d10a9d2a325201d4ca5a39a12fd25a9cc76f",
+  "renderRun": 48678649782,
+  "reprojection": "7222a35cdcbefe7d573a9b53154e9d16d749c710",
+  "reprojectionRun": 48678715749,
+  "targeted": 48676247632,
+  "phase": "campaign-3",
   "date": "2026-12-10",
   "branch": "codex/sic-clarity-lot-5",
   "behind": 0,
-  "merge": "7baa15902b37fdeee8e9c5ef8189b3582b82e1dd",
-  "newMergeRequired": false,
-  "production": "acbce26b7dcfad396433fdc2c0a75d3d3e466837",
-  "artifacts": [
-    {
-      "id": 16462245966,
-      "name": "reader-LS20,LS19,TR87-1",
-      "digest": "sha256:be49543760f2064a2749e25fb7dcb5d89b53fceebcb96b237406bd269a7f6707",
-      "expires_at": "2027-02-08T22:00:39Z"
+  "previousRecord": {
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "previous": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+    "previousNativeRun": 48645959230,
+    "previousRenderRun": 48648455906,
+    "previousProjectionRun": 48648829205,
+    "first": "8767f6abe4eb30f2cb8729a356906c2053a8599a",
+    "firstRun": 48653806737,
+    "source": "acbce26b7dcfad396433fdc2c0a75d3d3e466837",
+    "run": 48655639809,
+    "renderer": "b4c06e03457ad2f24ccd7484181753aba12ed765",
+    "renderRun": 48658245285,
+    "reprojection": {
+      "source": "fb8df2269b0e86e157e622f110891691822b08e8",
+      "run": 48658344610,
+      "artifacts": [
+        {
+          "id": 16462258434,
+          "name": "sic-lot5-main-comparison-1",
+          "digest": "sha256:110bd57f890906ff0114226d39858fa5b4cc1914a3575802b17cd630f15c2fd9",
+          "expires_at": "2027-02-08T22:11:14Z"
+        }
+      ],
+      "confirmed": 501,
+      "missed": 0,
+      "shared": 31,
+      "visibleChanges": 177,
+      "signaturesChanged": 187,
+      "result": "success"
     },
-    {
-      "id": 16461730667,
-      "name": "reader-LP85-1",
-      "digest": "sha256:edb65d7b2f81c10a0b06cba02d7f47afa86c0f6025c9ad4a9122b4559209696e",
-      "expires_at": "2027-02-08T21:55:52Z"
-    },
-    {
-      "id": 16461730453,
-      "name": "reader-SS05-1",
-      "digest": "sha256:a19a623fef094072506c1c16eb579e72f498e2ffb3f1a1dc198e8dd448349de7",
-      "expires_at": "2027-02-08T21:54:23Z"
-    },
-    {
-      "id": 16461686259,
-      "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
-      "digest": "sha256:4dc727272fbade270f34c6c15bf340194d0bc223eb2a739534223aba13e04275",
-      "expires_at": "2027-02-08T21:59:11Z"
-    },
-    {
-      "id": 16461441196,
-      "name": "reader-SS09-1",
-      "digest": "sha256:10a5d56c825aedd4a4f6171196e7c6a025e42c1afe11e8ce1246c41826198816",
-      "expires_at": "2027-02-08T21:59:49Z"
-    },
-    {
-      "id": 16461381013,
-      "name": "reader-WA30-1",
-      "digest": "sha256:1b199f4a453678278aa673feab5c78262b56d5f56c617fec4804e5dbbbd1e09c",
-      "expires_at": "2027-02-08T21:58:29Z"
-    },
-    {
-      "id": 16460956328,
-      "name": "reader-SC25-1",
-      "digest": "sha256:cb0b760e1dbea0b65d6c204e90a6eed5c2633223264badd50afedbd4a50fe78f",
-      "expires_at": "2027-02-08T21:57:03Z"
-    },
-    {
-      "id": 16460882055,
-      "name": "reader-REGN,DC22-1",
-      "digest": "sha256:3bc5ee0095c0fd40a69aa281d4a4b46c90801967b55ad12b39a2fda05fb836fa",
-      "expires_at": "2027-02-08T22:01:43Z"
-    },
-    {
-      "id": 16460847167,
-      "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
-      "digest": "sha256:81411a494a32ccb3a5552124aed2e5f2a6b5ecf95b60e41baaf725338e6ab603",
-      "expires_at": "2027-02-08T22:02:25Z"
-    },
-    {
-      "id": 16460672561,
-      "name": "reader-SS06-1",
-      "digest": "sha256:81dcad846550b1bc78c046c6052650f99865c30f3f0d3f8ad01dfe32d10a4ac4",
-      "expires_at": "2027-02-08T21:55:11Z"
-    },
-    {
-      "id": 16460568218,
-      "name": "reader-SS08-1",
-      "digest": "sha256:4859101eaf33d9a257fae12f819908de2971418880aa1608f759ff834dd8e27a",
-      "expires_at": "2027-02-08T21:57:32Z"
-    },
-    {
-      "id": 16460503531,
-      "name": "reader-SS01-1",
-      "digest": "sha256:2a4db12e43335556b698af49301d80fc6514f8da275d40729bf6333b01227c5c",
-      "expires_at": "2027-02-08T21:58:09Z"
-    },
-    {
-      "id": 16460449017,
-      "name": "reader-VC33,TEQU,VALV,VOIS-1",
-      "digest": "sha256:12ae57378fe2e7e9654ce0333d508229733a3c6f820b6fbad4a6936f592ed978",
-      "expires_at": "2027-02-08T21:59:40Z"
-    },
-    {
-      "id": 16460448293,
-      "name": "reader-RSWP,REWI,UPST,CATR-1",
-      "digest": "sha256:6354b2f6a3a8db67647337cf6f6577d506e6658f9e78eb151e4f68ad78e7a00e",
-      "expires_at": "2027-02-08T21:57:07Z"
-    },
-    {
-      "id": 16459947619,
-      "name": "reader-SS07-1",
-      "digest": "sha256:3cd88257f3f002559ae87439c182ca9b7fd8d73ac4b4985e4f5c9df712482ba6",
-      "expires_at": "2027-02-08T21:58:06Z"
-    }
-  ],
-  "renderArtifacts": [
-    {
-      "id": 16462366894,
-      "name": "verified-turns-1",
-      "digest": "sha256:e8cf61cc6da24e05f8e6db32299a35898b95380aa5ff2aa8dea745582f8d3109",
-      "expires_at": "2027-02-08T22:09:39Z"
-    },
-    {
-      "id": 16462183069,
-      "name": "verified-probes-1",
-      "digest": "sha256:ef9acc8f59271827665ba55e06b14fa6d56b76b6d57f5102e29d2c690679a0c8",
-      "expires_at": "2027-02-08T22:09:00Z"
-    },
-    {
-      "id": 16461248056,
-      "name": "verified-contacts-1",
-      "digest": "sha256:c2cda6411ca616b041fc200576da99e9ffb61f7da17860fc8c5b043dd56898f2",
-      "expires_at": "2027-02-08T22:07:10Z"
-    },
-    {
-      "id": 16460962603,
-      "name": "verified-route-1",
-      "digest": "sha256:2cf46c35b617b5cdf02a7c22f5305557d416f9567209e51ce99456736455a876",
-      "expires_at": "2027-02-08T22:09:24Z"
-    },
-    {
-      "id": 16460308241,
-      "name": "verified-relay-1",
-      "digest": "sha256:0b83d6e01d41613f7019de6e61fba6f2964b1f84e59beed485136be8c2aac60e",
-      "expires_at": "2027-02-08T22:08:30Z"
-    }
-  ],
-  "typecheck": true,
-  "tests": 801,
-  "continuity": {
-    "kind": "archive",
-    "cases": 175,
-    "groups": 26,
-    "source": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
-    "run": 48585764293
-  },
-  "targeted": {
-    "run": 48655640129,
-    "tests": 149,
+    "reprojectionRun": 48658344610,
+    "phase": "campaign-2-complete",
+    "date": "2026-12-10",
+    "branch": "codex/sic-clarity-lot-5",
+    "behind": 0,
+    "merge": "7baa15902b37fdeee8e9c5ef8189b3582b82e1dd",
+    "newMergeRequired": false,
+    "production": "acbce26b7dcfad396433fdc2c0a75d3d3e466837",
     "artifacts": [
       {
-        "id": 16461870674,
-        "name": "shared-consumers-acbce26b7dcfad396433fdc2c0a75d3d3e466837-attempt-1",
-        "digest": "sha256:30a8121ab408760ed04dd874965a27e98a971e3917dd549f2f78f0ac7be88e9e",
-        "expires_at": "2027-03-10T21:49:24Z"
+        "id": 16462245966,
+        "name": "reader-LS20,LS19,TR87-1",
+        "digest": "sha256:be49543760f2064a2749e25fb7dcb5d89b53fceebcb96b237406bd269a7f6707",
+        "expires_at": "2027-02-08T22:00:39Z"
       },
       {
-        "id": 16461786067,
-        "name": "sic-clarity-lot-5-acbce26b7dcfad396433fdc2c0a75d3d3e466837-attempt-1",
-        "digest": "sha256:28b6f34c98eba70d2c395eb35e008916b7a0e02cb58ea528a0d92702e3ddda94",
-        "expires_at": "2027-03-10T21:49:24Z"
+        "id": 16461730667,
+        "name": "reader-LP85-1",
+        "digest": "sha256:edb65d7b2f81c10a0b06cba02d7f47afa86c0f6025c9ad4a9122b4559209696e",
+        "expires_at": "2027-02-08T21:55:52Z"
+      },
+      {
+        "id": 16461730453,
+        "name": "reader-SS05-1",
+        "digest": "sha256:a19a623fef094072506c1c16eb579e72f498e2ffb3f1a1dc198e8dd448349de7",
+        "expires_at": "2027-02-08T21:54:23Z"
+      },
+      {
+        "id": 16461686259,
+        "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
+        "digest": "sha256:4dc727272fbade270f34c6c15bf340194d0bc223eb2a739534223aba13e04275",
+        "expires_at": "2027-02-08T21:59:11Z"
+      },
+      {
+        "id": 16461441196,
+        "name": "reader-SS09-1",
+        "digest": "sha256:10a5d56c825aedd4a4f6171196e7c6a025e42c1afe11e8ce1246c41826198816",
+        "expires_at": "2027-02-08T21:59:49Z"
+      },
+      {
+        "id": 16461381013,
+        "name": "reader-WA30-1",
+        "digest": "sha256:1b199f4a453678278aa673feab5c78262b56d5f56c617fec4804e5dbbbd1e09c",
+        "expires_at": "2027-02-08T21:58:29Z"
+      },
+      {
+        "id": 16460956328,
+        "name": "reader-SC25-1",
+        "digest": "sha256:cb0b760e1dbea0b65d6c204e90a6eed5c2633223264badd50afedbd4a50fe78f",
+        "expires_at": "2027-02-08T21:57:03Z"
+      },
+      {
+        "id": 16460882055,
+        "name": "reader-REGN,DC22-1",
+        "digest": "sha256:3bc5ee0095c0fd40a69aa281d4a4b46c90801967b55ad12b39a2fda05fb836fa",
+        "expires_at": "2027-02-08T22:01:43Z"
+      },
+      {
+        "id": 16460847167,
+        "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
+        "digest": "sha256:81411a494a32ccb3a5552124aed2e5f2a6b5ecf95b60e41baaf725338e6ab603",
+        "expires_at": "2027-02-08T22:02:25Z"
+      },
+      {
+        "id": 16460672561,
+        "name": "reader-SS06-1",
+        "digest": "sha256:81dcad846550b1bc78c046c6052650f99865c30f3f0d3f8ad01dfe32d10a4ac4",
+        "expires_at": "2027-02-08T21:55:11Z"
+      },
+      {
+        "id": 16460568218,
+        "name": "reader-SS08-1",
+        "digest": "sha256:4859101eaf33d9a257fae12f819908de2971418880aa1608f759ff834dd8e27a",
+        "expires_at": "2027-02-08T21:57:32Z"
+      },
+      {
+        "id": 16460503531,
+        "name": "reader-SS01-1",
+        "digest": "sha256:2a4db12e43335556b698af49301d80fc6514f8da275d40729bf6333b01227c5c",
+        "expires_at": "2027-02-08T21:58:09Z"
+      },
+      {
+        "id": 16460449017,
+        "name": "reader-VC33,TEQU,VALV,VOIS-1",
+        "digest": "sha256:12ae57378fe2e7e9654ce0333d508229733a3c6f820b6fbad4a6936f592ed978",
+        "expires_at": "2027-02-08T21:59:40Z"
+      },
+      {
+        "id": 16460448293,
+        "name": "reader-RSWP,REWI,UPST,CATR-1",
+        "digest": "sha256:6354b2f6a3a8db67647337cf6f6577d506e6658f9e78eb151e4f68ad78e7a00e",
+        "expires_at": "2027-02-08T21:57:07Z"
+      },
+      {
+        "id": 16459947619,
+        "name": "reader-SS07-1",
+        "digest": "sha256:3cd88257f3f002559ae87439c182ca9b7fd8d73ac4b4985e4f5c9df712482ba6",
+        "expires_at": "2027-02-08T21:58:06Z"
       }
     ],
-    "result": "success"
-  },
-  "timing": {
-    "peak": 14,
-    "wallSec": 688,
-    "a": [
+    "renderArtifacts": [
       {
-        "name": "reader (SS06)",
-        "job": 149542563669,
-        "begin": "2026-12-10T21:51:06.5109618Z",
-        "end": "2026-12-10T21:55:16.0098941Z"
+        "id": 16462366894,
+        "name": "verified-turns-1",
+        "digest": "sha256:e8cf61cc6da24e05f8e6db32299a35898b95380aa5ff2aa8dea745582f8d3109",
+        "expires_at": "2027-02-08T22:09:39Z"
       },
       {
-        "name": "reader (SS05)",
-        "job": 149542564115,
-        "begin": "2026-12-10T21:51:44.1338053Z",
-        "end": "2026-12-10T21:54:28.2973346Z"
+        "id": 16462183069,
+        "name": "verified-probes-1",
+        "digest": "sha256:ef9acc8f59271827665ba55e06b14fa6d56b76b6d57f5102e29d2c690679a0c8",
+        "expires_at": "2027-02-08T22:09:00Z"
       },
       {
-        "name": "reader (RSWP,REWI,UPST,CATR)",
-        "job": 149542564135,
-        "begin": "2026-12-10T21:51:28.3398093Z",
-        "end": "2026-12-10T21:57:11.9536351Z"
+        "id": 16461248056,
+        "name": "verified-contacts-1",
+        "digest": "sha256:c2cda6411ca616b041fc200576da99e9ffb61f7da17860fc8c5b043dd56898f2",
+        "expires_at": "2027-02-08T22:07:10Z"
       },
       {
-        "name": "reader (WA30)",
-        "job": 149542564214,
-        "begin": "2026-12-10T21:52:55.3097611Z",
-        "end": "2026-12-10T21:58:35.1827437Z"
+        "id": 16460962603,
+        "name": "verified-route-1",
+        "digest": "sha256:2cf46c35b617b5cdf02a7c22f5305557d416f9567209e51ce99456736455a876",
+        "expires_at": "2027-02-08T22:09:24Z"
       },
       {
-        "name": "reader (SS08)",
-        "job": 149542564232,
-        "begin": "2026-12-10T21:53:05.9105570Z",
-        "end": "2026-12-10T21:57:37.8115039Z"
-      },
-      {
-        "name": "reader (CASC,GRAV,KATA,TRCP,MOTO)",
-        "job": 149542564246,
-        "begin": "2026-12-10T21:51:08.2820389Z",
-        "end": "2026-12-10T22:02:34.7128785Z"
-      },
-      {
-        "name": "reader (SS09)",
-        "job": 149542564262,
-        "begin": "2026-12-10T21:53:10.4488124Z",
-        "end": "2026-12-10T21:59:56.3361795Z"
-      },
-      {
-        "name": "reader (LS20,LS19,TR87)",
-        "job": 149542564334,
-        "begin": "2026-12-10T21:53:14.0395116Z",
-        "end": "2026-12-10T22:00:49.1227127Z"
-      },
-      {
-        "name": "reader (GLOB,GMAP,TRIA,ONDE,DICO)",
-        "job": 149542564338,
-        "begin": "2026-12-10T21:52:44.4861732Z",
-        "end": "2026-12-10T21:59:17.1378492Z"
-      },
-      {
-        "name": "reader (SS07)",
-        "job": 149542564458,
-        "begin": "2026-12-10T21:53:24.6056705Z",
-        "end": "2026-12-10T21:58:13.8584081Z"
-      },
-      {
-        "name": "reader (VC33,TEQU,VALV,VOIS)",
-        "job": 149542564464,
-        "begin": "2026-12-10T21:54:12.8831781Z",
-        "end": "2026-12-10T21:59:46.2003298Z"
-      },
-      {
-        "name": "reader (LP85)",
-        "job": 149542564465,
-        "begin": "2026-12-10T21:53:30.3272399Z",
-        "end": "2026-12-10T21:55:54.9110658Z"
-      },
-      {
-        "name": "reader (REGN,DC22)",
-        "job": 149542564496,
-        "begin": "2026-12-10T21:53:13.9990255Z",
-        "end": "2026-12-10T22:01:51.8682881Z"
-      },
-      {
-        "name": "reader (SC25)",
-        "job": 149542564653,
-        "begin": "2026-12-10T21:54:44.5946225Z",
-        "end": "2026-12-10T21:57:06.3059436Z"
-      },
-      {
-        "name": "reader (SS01)",
-        "job": 149542564878,
-        "begin": "2026-12-10T21:54:34.5659582Z",
-        "end": "2026-12-10T21:58:13.5568900Z"
+        "id": 16460308241,
+        "name": "verified-relay-1",
+        "digest": "sha256:0b83d6e01d41613f7019de6e61fba6f2964b1f84e59beed485136be8c2aac60e",
+        "expires_at": "2027-02-08T22:08:30Z"
       }
     ],
-    "nativeSeconds": 2560,
-    "scope": "First runner setup to last runner closing in the 15 native groups. Peak counts simultaneously open groups. Native seconds sum the 32 game timers."
-  },
-  "details": "campagne-2-controles.json",
-  "total": {
-    "nGames": 21,
-    "levels": 134,
-    "actions": 3889,
-    "white": 4596,
-    "orange": 7071,
-    "absent": 0,
-    "reviewed": 354,
-    "levelsRead": 66,
-    "gains": 175,
-    "channels": {
-      "reason": 44,
-      "expectation": 78,
-      "result": 53
+    "typecheck": true,
+    "tests": 801,
+    "continuity": {
+      "kind": "archive",
+      "cases": 175,
+      "groups": 26,
+      "source": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+      "run": 48585764293
     },
-    "renewed": 12,
-    "mean": 3.8762,
-    "images": 1055,
-    "linksFollowed": 354,
-    "controls": 11,
-    "controlLevels": 79,
-    "controlActions": 3628
-  },
-  "totals": {
-    "nGames": 21,
-    "levels": 134,
-    "actions": 3889,
-    "white": 4596,
-    "orange": 7071,
-    "absent": 0,
-    "reviewed": 354,
-    "levelsRead": 66,
-    "gains": 175,
-    "channels": {
-      "reason": 44,
-      "expectation": 78,
-      "result": 53
+    "targeted": {
+      "run": 48655640129,
+      "tests": 149,
+      "artifacts": [
+        {
+          "id": 16461870674,
+          "name": "shared-consumers-acbce26b7dcfad396433fdc2c0a75d3d3e466837-attempt-1",
+          "digest": "sha256:30a8121ab408760ed04dd874965a27e98a971e3917dd549f2f78f0ac7be88e9e",
+          "expires_at": "2027-03-10T21:49:24Z"
+        },
+        {
+          "id": 16461786067,
+          "name": "sic-clarity-lot-5-acbce26b7dcfad396433fdc2c0a75d3d3e466837-attempt-1",
+          "digest": "sha256:28b6f34c98eba70d2c395eb35e008916b7a0e02cb58ea528a0d92702e3ddda94",
+          "expires_at": "2027-03-10T21:49:24Z"
+        }
+      ],
+      "result": "success"
     },
-    "renewed": 12,
-    "mean": 3.8762,
-    "images": 1055,
-    "linksFollowed": 354,
-    "controls": 11,
-    "controlLevels": 79,
-    "controlActions": 3628
+    "timing": {
+      "peak": 14,
+      "wallSec": 688,
+      "a": [
+        {
+          "name": "reader (SS06)",
+          "job": 149542563669,
+          "begin": "2026-12-10T21:51:06.5109618Z",
+          "end": "2026-12-10T21:55:16.0098941Z"
+        },
+        {
+          "name": "reader (SS05)",
+          "job": 149542564115,
+          "begin": "2026-12-10T21:51:44.1338053Z",
+          "end": "2026-12-10T21:54:28.2973346Z"
+        },
+        {
+          "name": "reader (RSWP,REWI,UPST,CATR)",
+          "job": 149542564135,
+          "begin": "2026-12-10T21:51:28.3398093Z",
+          "end": "2026-12-10T21:57:11.9536351Z"
+        },
+        {
+          "name": "reader (WA30)",
+          "job": 149542564214,
+          "begin": "2026-12-10T21:52:55.3097611Z",
+          "end": "2026-12-10T21:58:35.1827437Z"
+        },
+        {
+          "name": "reader (SS08)",
+          "job": 149542564232,
+          "begin": "2026-12-10T21:53:05.9105570Z",
+          "end": "2026-12-10T21:57:37.8115039Z"
+        },
+        {
+          "name": "reader (CASC,GRAV,KATA,TRCP,MOTO)",
+          "job": 149542564246,
+          "begin": "2026-12-10T21:51:08.2820389Z",
+          "end": "2026-12-10T22:02:34.7128785Z"
+        },
+        {
+          "name": "reader (SS09)",
+          "job": 149542564262,
+          "begin": "2026-12-10T21:53:10.4488124Z",
+          "end": "2026-12-10T21:59:56.3361795Z"
+        },
+        {
+          "name": "reader (LS20,LS19,TR87)",
+          "job": 149542564334,
+          "begin": "2026-12-10T21:53:14.0395116Z",
+          "end": "2026-12-10T22:00:49.1227127Z"
+        },
+        {
+          "name": "reader (GLOB,GMAP,TRIA,ONDE,DICO)",
+          "job": 149542564338,
+          "begin": "2026-12-10T21:52:44.4861732Z",
+          "end": "2026-12-10T21:59:17.1378492Z"
+        },
+        {
+          "name": "reader (SS07)",
+          "job": 149542564458,
+          "begin": "2026-12-10T21:53:24.6056705Z",
+          "end": "2026-12-10T21:58:13.8584081Z"
+        },
+        {
+          "name": "reader (VC33,TEQU,VALV,VOIS)",
+          "job": 149542564464,
+          "begin": "2026-12-10T21:54:12.8831781Z",
+          "end": "2026-12-10T21:59:46.2003298Z"
+        },
+        {
+          "name": "reader (LP85)",
+          "job": 149542564465,
+          "begin": "2026-12-10T21:53:30.3272399Z",
+          "end": "2026-12-10T21:55:54.9110658Z"
+        },
+        {
+          "name": "reader (REGN,DC22)",
+          "job": 149542564496,
+          "begin": "2026-12-10T21:53:13.9990255Z",
+          "end": "2026-12-10T22:01:51.8682881Z"
+        },
+        {
+          "name": "reader (SC25)",
+          "job": 149542564653,
+          "begin": "2026-12-10T21:54:44.5946225Z",
+          "end": "2026-12-10T21:57:06.3059436Z"
+        },
+        {
+          "name": "reader (SS01)",
+          "job": 149542564878,
+          "begin": "2026-12-10T21:54:34.5659582Z",
+          "end": "2026-12-10T21:58:13.5568900Z"
+        }
+      ],
+      "nativeSeconds": 2560,
+      "scope": "First runner setup to last runner closing in the 15 native groups. Peak counts simultaneously open groups. Native seconds sum the 32 game timers."
+    },
+    "details": "campagne-2-controles.json",
+    "total": {
+      "nGames": 21,
+      "levels": 134,
+      "actions": 3889,
+      "white": 4596,
+      "orange": 7071,
+      "absent": 0,
+      "reviewed": 354,
+      "levelsRead": 66,
+      "gains": 175,
+      "channels": {
+        "reason": 44,
+        "expectation": 78,
+        "result": 53
+      },
+      "renewed": 12,
+      "mean": 3.8762,
+      "images": 1055,
+      "linksFollowed": 354,
+      "controls": 11,
+      "controlLevels": 79,
+      "controlActions": 3628
+    },
+    "totals": {
+      "nGames": 21,
+      "levels": 134,
+      "actions": 3889,
+      "white": 4596,
+      "orange": 7071,
+      "absent": 0,
+      "reviewed": 354,
+      "levelsRead": 66,
+      "gains": 175,
+      "channels": {
+        "reason": 44,
+        "expectation": 78,
+        "result": 53
+      },
+      "renewed": 12,
+      "mean": 3.8762,
+      "images": 1055,
+      "linksFollowed": 354,
+      "controls": 11,
+      "controlLevels": 79,
+      "controlActions": 3628
+    },
+    "published": false,
+    "mergedToMain": false,
+    "next": "TRIA L1 A13–15. Comparer Right seul à Right après Left et conserver les deux groupes de huit pixels. Puis GMAP A16–20 et SS08 A337–338.",
+    "previousRecord": "d4d1c9ac7f68d391e25958906ca5ac250a0de1c1",
+    "panelResult": "success",
+    "nativeResult": "success"
   },
   "published": false,
   "mergedToMain": false,
-  "next": "TRIA L1 A13–15. Comparer Right seul à Right après Left et conserver les deux groupes de huit pixels. Puis GMAP A16–20 et SS08 A337–338.",
-  "previousRecord": "d4d1c9ac7f68d391e25958906ca5ac250a0de1c1",
-  "panelResult": "success",
-  "nativeResult": "success"
+  "next": "TRIA A13–15 et GMAP A16–20, puis le premier passage où un corps réel contredit la prévision dans SS06, SS08 et SS09. Relire aussi TR87 A159–164.",
+  "panelResult": {
+    "nGames": 21,
+    "levels": 134,
+    "actions": 3889,
+    "white": 5520,
+    "orange": 6147,
+    "absent": 0,
+    "reviewed": 914,
+    "levelsRead": 86,
+    "gains": 924,
+    "channels": {
+      "reason": 57,
+      "expectation": 427,
+      "result": 440
+    },
+    "renewed": 280,
+    "mean": 3.9381,
+    "images": 2732,
+    "linksFollowed": 914,
+    "controls": 11,
+    "controlLevels": 79,
+    "controlActions": 3628,
+    "rewritten": 141
+  },
+  "nativeResult": {
+    "games": 32,
+    "levels": 213,
+    "actions": 7517,
+    "images": 2861,
+    "links": 957,
+    "signatures": 1639,
+    "compared": 1204,
+    "oldPreserved": 501,
+    "guardedFields": 33,
+    "retainedChecks": 23,
+    "checks": {
+      "main": 822,
+      "targeted": 151,
+      "continuityRows": 175,
+      "archives": 26
+    }
+  }
 }

@@ -1,5 +1,14 @@
 # Lot 5 — dossier final pour l’intégration commune SIC
 
+## Campagne 3 · 10 décembre 2026
+
+Le lot compte 5 520 champs blancs et 6 147 orange. Les 21 notes partielles donnent 3,94/5. Les 1 639 signatures sont contrôlées sur le rendu `fcd7d10a`. Les cinq lots conservent les mêmes champs témoins. Aucun déploiement.
+
+[État vérifié](REPRISE.md) · [Lecture](lecture-21.md) · [Registre](reader-field-review.json) · [Contrôles](campagne-3-controles.json)
+
+## Bilan antérieur
+
+
 ## Campagne 2 · Vérification du 10 décembre 2026
 
 **4 596 blancs, 7 071 orange et aucun absent.** Sur 11 667 champs, 175 phrases préécrites sont remplacées. Le détail comprend 44 Why, 78 Check et 53 Observed. Les 12 renouvellements de signatures déjà blanches sont exclus du gain. Le blanc passe de 37,89 % à 39,39 %, soit un gain de 1,50 point.

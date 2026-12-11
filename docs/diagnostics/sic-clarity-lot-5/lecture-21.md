@@ -1,135 +1,173 @@
 # Lot 5 · Lecture chronologique des 21 jeux
 
-## Campagne 2 · Vérification du 10 décembre 2026
+## Campagne 3 · 10 décembre 2026 à Recife
 
-**4 596 blancs, 7 071 orange et aucun absent.** Sur 11 667 champs, 175 phrases préécrites sont remplacées. Le détail comprend 44 Why, 78 Check et 53 Observed. Les 12 renouvellements de signatures déjà blanches sont exclus du gain. Le blanc passe de 37,89 % à 39,39 %, soit un gain de 1,50 point.
+**5 520 blancs sur 11 667, soit 47,31 %.** Gain net de 924 champs, dont 57 Why, 427 Check et 440 Observed. Il reste 6 147 champs orange et aucun absent. Les 280 renouvellements portent sur 141 textes améliorés et 139 textes identiques. Ils sont exclus du gain. La comparaison avec le rendu Chromium de campagne 2 confirme 1 065 changements visibles.
 
-La moyenne des 21 notes passe de 3,84 à **3,88/5**. L’évaluation reste partielle pour chaque jeu. Elle couvre 354 décisions sur 3 889 et 66 niveaux sur 134, contre 226 décisions et 61 niveaux. Les 128 décisions supplémentaires suivent des difficultés identifiées. Elles ne forment pas un échantillon aléatoire.
+**Moyenne partielle de 3,94/5** contre 3,88. Les 21 jeux restent partiels. 914 décisions sur 3 889 couvrent 86 niveaux sur 134. Le périmètre cumule les 354 décisions antérieures et 560 supplémentaires. Il inclut les répétitions d’un schéma relu puis contrôlées individuellement contre les reçus. Ce décompte mesure la couverture de la revue et ne constitue ni un échantillon aléatoire ni une étude auprès d’utilisateurs. La révision de TR87 sur des textes inchangés vient de la rupture entre préparation et test aux actions 161 et 163.
 
-**Branche** `codex/sic-clarity-lot-5`. La référence `main` est `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Git et GitHub confirment zéro commit de retard. La fusion antérieure contient déjà cette révision. Aucune intégration vers main ni publication du site. Les identifiants ci-dessous désignent les arbres vérifiés avant ce compte rendu.
+**Rejeu final** sur `91c260a387b31300f6b25927bf0e4d8e0075cc1e`, run [48676247688](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48676247688). Le premier gel `024fed82` avait révélé une liste d’alternatives manquante dans un test de comparaison. Le repli est corrigé. Les deux anciens tests de sélection de relais comparent désormais les deux extrémités à la prévision historique. Les 32 jeux, dont 11 témoins, sont partis du niveau 1 avec un seul worker par jeu. Les 213 niveaux et 7 517 gestes gardent les commandes, grilles publiques, animations, effets, empreintes de préfixes et budgets. Marge minimale de 6272 ms. Les 15 groupes ont cumulé 2514,273 s de jeu. Du premier groupe au dernier contrôle de groupe, 827 s se sont écoulées avec un pic de 11 groupes simultanés.
 
-**Rejeu** — Sur `8767f6ab`, le [run 48653806737](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653806737) réussit. La lecture de SS09 A465 révèle que le pas complet du relais écarte la nouvelle formulation. Sur `acbce26b7dcfad396433fdc2c0a75d3d3e466837`, le [run 48655639809](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48655639809) contrôle à nouveau les 21 jeux et 11 témoins à partir du niveau 1. Les 213 niveaux et 7 517 actions sont identiques aux références pour les commandes, les grilles et animations publiques, les effets et les préfixes. Les plafonds sont conservés. Les 15 groupes utilisent un seul worker par jeu. Le rejeu cumule 2560 s. Du démarrage du premier groupe à la fin du dernier contrôle de groupe, 688 s se sont écoulées, avec un pic de 14 groupes en cours.
+**Contrôles**. Typage, 822 tests et 175 entrées de continuité archivées sur 26 fichiers. Consommateurs communs et 151 tests ciblés dans [48676247632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48676247632). Rendu Chromium `fcd7d10a9d2a325201d4ca5a39a12fd25a9cc76f`, run [48678649782](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48678649782). Sur le lot, 2 732 images comparées et 914 liens suivis. Avec témoins, 2 861 images et 957 liens. Zéro différence de texte ou de couleur hors des décisions validées.
 
-**Vérifications** — [run 48655640129](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48655640129) pour les consommateurs partagés et 149 tests ciblés. Le [run 48658245285](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48658245285) sur `b4c06e03457ad2f24ccd7484181753aba12ed765` utilise les reçus du gel. Les fichiers de production sont identiques au gel, à l’exception du registre de signatures. Le typage, les 801 tests et le contrôle de continuité sur les 26 archives protégées sont vérifiés. La continuité réutilise les 175 entrées conservées, sans prétendre à un nouveau rejeu de tout le catalogue. Chromium a contrôlé texte et couleur des 11 667 champs du lot, comparé 1055 images pixel par pixel et suivi 354 liens de l’échantillon. Le panneau de production charge les chronologies natives. Il ne s’agit pas d’une session manuelle du site hébergé.
+**Registre** reconstruit sur `7222a35cdcbefe7d573a9b53154e9d16d749c710`, run [48678715749](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48678715749). Les 1 639 signatures comprennent les 501 champs antérieurs conservés ou renouvelés et les nouvelles admissions. SS01 A37 reste orange pour Why, blanc pour Check et Observed. Les 33 champs protégés de SS01 et SS05 et les 23 Check de SS07 sont préservés.
 
-**Registre** — Le [run 48658344610](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48658344610) sur `fb8df2269b0e86e157e622f110891691822b08e8` reconstruit les 501 signatures sans écart et compare les 32 parcours à l’affichage antérieur. Sur les 187 signatures ajustées, 177 changements sont visibles, dont deux réécritures de champs déjà blancs. Les dix autres gardent le même texte. Les 33 champs de SS01 et SS05 restent aux couleurs attendues, dont le Why orange et les deux autres champs blancs de SS01 A37. Les 23 Check de SS07 sont conservés. Les reçus de référence restent accessibles dans les runs 48645959230, 48648455906 et 48648829205.
+**Synchronisation**. Branche `codex/sic-clarity-lot-5`. Le dernier main `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` est déjà intégré par la fusion `7baa159`. Zéro commit de retard. Aucune fusion vers main et aucune publication. Le commit documentaire qui contient ce bilan suit les SHA vérifiés ci-dessus.
 
-[Notes et périmètre](lecture-21.md) · [Champs comparés](reader-field-review.json) · [Admissions](reader-admissions.json) · [Signatures modifiées](campagne-2-signatures.json) · [Contrôles](campagne-2-controles.json)
+[Notes](lecture-21.md) · [Comparaison par champ](reader-field-review.json) · [Choix de lecture](campagne-3-relecture.md) · [Signatures](campagne-3-signatures.json) · [Mesures](campagne-3-positions.json) · [Contrôles](campagne-3-controles.json)
 
-**Prochaine action** — TRIA L1 A13–15. Comparer le retour de Right seul au test préparé par Left. Conserver le nombre d’ouvertures modifiées et les deux groupes de huit pixels avant d’admettre un Observed. Reprendre ensuite GMAP A16–20 et SS08 A337–338.
+**Suite**. TRIA A13–15 et GMAP A16–20, puis le premier passage où un corps réel contredit la prévision dans SS06, SS08 et SS09. Relire aussi TR87 A159–164.
 
 ## Notes partielles
 
-Chaque note estime la compréhension du geste, son utilité dans le plan, les repères visuels, le moment du choix et la leçon du retour. Un contrôle supplémentaire peut justifier un passage en blanc sans modifier l’appréciation du jeu. Les colonnes de couleur portent sur tous les gestes.
-
 | Jeu | Avant /5 | Après /5 | Niveaux lus | Gestes lus | Blancs Why / Check / Observed | Gain net | Blanc | Orange |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| GMAP | 3,2 | 3,3 | 2/6 | 9/69 | 61 / 61 / 63 | 2 | 89,37 % | 22 |
-| TRIA | 3,2 | 3,2 | 2/6 | 9/119 | 104 / 109 / 105 | 4 | 89,08 % | 39 |
-| SS08 | 3,5 | 3,6 | 1/8 | 15/463 | 4 / 15 / 5 | 16 | 1,73 % | 1365 |
-| REWI | 3,6 | 3,7 | 3/6 | 12/31 | 9 / 12 / 12 | 21 | 35,48 % | 60 |
-| RSWP | 3,7 | 3,9 | 1/6 | 24/110 | 16 / 24 / 24 | 39 | 19,39 % | 266 |
+| TRIA | 3,2 | 3,4 | 2/6 | 11/119 | 105 / 109 / 110 | 6 | 90,76 % | 33 |
+| GMAP | 3,3 | 3,5 | 2/6 | 9/69 | 65 / 65 / 64 | 9 | 93,72 % | 13 |
 | CASC | 3,7 | 3,7 | 2/6 | 8/95 | 93 / 93 / 92 | 0 | 97,54 % | 7 |
 | GRAV | 3,7 | 3,7 | 3/6 | 8/80 | 58 / 58 / 38 | 0 | 64,17 % | 86 |
-| DICO | 3,8 | 3,9 | 4/6 | 12/71 | 4 / 7 / 8 | 6 | 8,92 % | 194 |
-| KATA | 3,8 | 3,8 | 5/6 | 10/144 | 144 / 144 / 52 | 0 | 78,70 % | 92 |
-| LS20 | 3,9 | 4,0 | 2/7 | 26/393 | 24 / 24 / 24 | 53 | 6,11 % | 1107 |
-| SS09 | 3,9 | 4,0 | 1/8 | 16/739 | 12 / 14 / 3 | 20 | 1,31 % | 2188 |
-| ONDE | 3,9 | 3,9 | 6/6 | 26/44 | 32 / 32 / 34 | 0 | 74,24 % | 34 |
+| REWI | 3,7 | 3,7 | 3/6 | 12/31 | 9 / 12 / 12 | 0 | 35,48 % | 60 |
 | MOTO | 3,9 | 3,9 | 3/6 | 8/57 | 57 / 57 / 57 | 0 | 100,00 % | 0 |
-| SS06 | 4,0 | 4,0 | 2/8 | 8/405 | 4 / 8 / 5 | 5 | 1,40 % | 1198 |
-| VC33 | 4,0 | 4,0 | 5/7 | 11/192 | 192 / 192 / 52 | 4 | 75,69 % | 140 |
+| ONDE | 3,9 | 3,9 | 6/6 | 26/44 | 32 / 32 / 34 | 0 | 74,24 % | 34 |
+| SS08 | 3,6 | 3,9 | 6/8 | 129/463 | 5 / 122 / 125 | 228 | 18,14 % | 1137 |
+| DICO | 3,9 | 4,0 | 6/6 | 21/71 | 4 / 7 / 20 | 12 | 14,55 % | 182 |
+| KATA | 3,8 | 4,0 | 6/6 | 105/144 | 144 / 144 / 52 | 0 | 78,70 % | 92 |
+| RSWP | 3,9 | 4,0 | 6/6 | 84/110 | 43 / 74 / 49 | 102 | 50,30 % | 164 |
+| TR87 | 4,1 | 4,0 | 3/6 | 16/199 | 196 / 199 / 96 | 0 | 82,24 % | 106 |
+| VC33 | 4,0 | 4,0 | 5/7 | 11/192 | 192 / 192 / 52 | 0 | 75,69 % | 140 |
+| LS20 | 4,0 | 4,1 | 2/7 | 60/393 | 37 / 46 / 43 | 54 | 10,69 % | 1053 |
+| SS06 | 4,0 | 4,1 | 5/8 | 130/405 | 4 / 128 / 128 | 243 | 21,40 % | 955 |
+| SS09 | 4,0 | 4,1 | 5/8 | 140/739 | 23 / 138 / 138 | 270 | 13,49 % | 1918 |
 | TRCP | 4,1 | 4,1 | 6/6 | 81/240 | 237 / 240 / 240 | 0 | 99,58 % | 3 |
-| TR87 | 4,1 | 4,1 | 3/6 | 16/199 | 196 / 199 / 96 | 1 | 82,24 % | 106 |
 | VALV | 4,1 | 4,1 | 4/6 | 8/57 | 57 / 57 / 57 | 0 | 100,00 % | 0 |
-| VOIS | 4,1 | 4,1 | 4/6 | 12/196 | 196 / 196 / 72 | 4 | 78,91 % | 124 |
-| TEQU | 4,2 | 4,2 | 5/6 | 13/106 | 106 / 106 / 106 | 0 | 100,00 % | 0 |
+| VOIS | 4,1 | 4,1 | 4/6 | 12/196 | 196 / 196 / 72 | 0 | 78,91 % | 124 |
 | GLOB | 4,2 | 4,2 | 2/6 | 22/79 | 67 / 66 / 64 | 0 | 83,12 % | 40 |
+| TEQU | 4,2 | 4,2 | 5/6 | 13/106 | 106 / 106 / 106 | 0 | 100,00 % | 0 |
 
-## Détail des séries
+## Lecture par jeu
 
-[CASC-GRAV-KATA](campagne-2-casc-grav-kata.md) · [CHRONOLOGIE](campagne-2-chronologie.md) · [COMPARAISONS](campagne-2-comparaisons.md) · [LS20](campagne-2-ls20.md) · [ONDE-DICO-MOTO](campagne-2-onde-dico-moto.md) · [RSWP](campagne-2-rswp.md) · [SS08](campagne-2-ss08.md) · [SUITE](campagne-2-suite.md) · [VC33-TEQU-VALV](campagne-2-vc33-tequ-valv.md)
+### TRIA · 3,4/5
 
-### GMAP · 3,3/5
+A13 localise une ouverture modifiée et les 457 inchangées. A14 oppose Right seul à Right après Left. A15 mesure les deux échanges de huit pixels.
 
-A16 rattache Right à l’immobilité des deux repères après Left et au projet de rencontre. A16–20, expliquer la perte de correspondance entre les pièces.
+A13 et A15, condenser le choix entre directions sans perdre le rôle encore incertain des ouvertures. À A14 isoler aussi le témoin dans le Check.
 
-### TRIA · 3,2/5
+### GMAP · 3,5/5
 
-Les trois issues du test sont plus lisibles. Le rôle du témoin A14 reste difficile à suivre. A13–15, comparer les deux essais de Right et conserver les ouvertures modifiées.
+A16 distingue les deux positions connues du mouvement indécidable. A17–20 expliquent les égalités puis les essais les moins fréquents.
 
-### SS08 · 3,6/5
-
-La pose, la modification imprévue et les deux appuis ont des dates distinctes. A337 rend la première révision visible. A337–338, expliquer le second écart et la nouvelle prévision.
-
-### REWI · 3,7/5
-
-Le motif fixe et les vues déjà examinées expliquent pourquoi répéter Left avant de cliquer. A1 et A27, préserver l’égalité de priorité des directions.
-
-### RSWP · 3,9/5
-
-A62, A64 et A66 montrent le stock intact à la sélection. A67 vérifie les conversions sous Space. A109 prépare le récepteur. Lire les niveaux 1 à 5 et les capacités qui déterminent le choix des panneaux.
+Relier explicitement la perte de correspondance à la reprise des essais. Conserver les régions modifiées dans les Observed A17–20.
 
 ### CASC · 3,7/5
 
-Les décisions voisines confirment le parcours. A67 et A68 ne fournissent toujours pas de Check composé ni d’image finale exploitable. A67–68, documenter le témoin attendu et son retour.
+A67–68. Une position acquise prépare le contact. Les deux textes orange évitent de déduire le déplacement de la pièce de celui de l’acteur.
+
+Identifier le témoin du déplacement entre les colonnes 8 et 7. Le garder non confirmé si seul le mouvement de l’acteur est visible.
 
 ### GRAV · 3,7/5
 
-A19–23 distingue l’apparition de la forme verte de la prise de contrôle. Suivre le réemploi de la forme après A23.
+A19–23. La position et le décalage sont vérifiables. À A21 le résumé en pixels perd le lien avec Down et les clics antérieurs.
 
-### DICO · 3,9/5
+A21 puis après A23, retrouver l’effet des clics, le décalage du vert et le réemploi de la forme.
 
-A31 conserve 32 possibilités au changement de vue. A32 explique le partage en deux groupes de 16. A27 et A32, décrire le sens de la propagation sans conclure sur la règle.
+### REWI · 3,7/5
 
-### KATA · 3,8/5
+A1 et A27. Le texte hérité conserve l’égalité des directions et le motif 8 × 8. Le résultat chiffre la comparaison, mais la justification se répète.
 
-Les retours A21, A23 et A24 perdent les repères de forme et de direction. A21–28, distinguer effet local et inscription dans la trace.
-
-### LS20 · 4,0/5
-
-La découverte en A295 explique le réemploi de l’entrée à A355. A347 sépare détour et rotation. A360 situe la recharge. Alléger les étapes répétées A348–364 et vérifier les premiers transferts.
-
-### SS09 · 4,0/5
-
-Le départ en A450 et le pas justifié par A464 sont séparés de la clôture du préfixe. Le partenaire fixe et la destination restent visibles. A466–476, situer le titulaire de l’appui après le changement de préfixe.
-
-### ONDE · 3,9/5
-
-A20–23 confirme la comparaison des groupes. L’observation A23 en perd le détail. A23, conserver les deux groupes dans le résultat.
+A1 et A27, expliquer le départage de directions également prioritaires.
 
 ### MOTO · 3,9/5
 
-Les quatre décisions voisines confirment les mesures existantes. Étendre la lecture au-delà des premiers contrôles.
+A3, A5 et A14 localisent la pièce fixe et le test de lancement. Le transfert est visible mais le Why A14 concentre trop d’informations.
 
-### SS06 · 4,0/5
+A14, séparer la raison du test et la prévision de transfert, puis lire les gestes suivants.
 
-Le réflecteur et la sélection sont plus faciles à suivre autour d’A103. Les observations voisines perdent les positions. A101, A102 et A107, remplacer les comptes bruts de pixels par les poses.
+### ONDE · 3,9/5
+
+A23 garde les deux échanges de 47 et 48 pixels. À A24 on peut suivre les deux décalages, la sélection et les jauges.
+
+A22–24, justifier l’ordre des boutons et conserver les deux échanges de couleur.
+
+### SS08 · 3,9/5
+
+A337 sépare le déplacement de l’image 3, le changement inattendu de l’image 4 et les appuis de l’image 5. A338 en tire une nouvelle prévision vérifiable.
+
+A160 et A381, A390–391, retrouver la première divergence et les éléments du plan encore valides.
+
+### DICO · 4,0/5
+
+A27 et A32. Le premier site et le dernier instant de réponse sont vérifiables. Le nombre de candidats reste conditionnel à la règle supposée.
+
+A27, raccourcir la justification de l’ordre de recherche. A32, relier le groupe initial au test suivant.
+
+### KATA · 4,0/5
+
+A21–28. La prochaine position, le but final et le nombre d’entrées après le geste sont distincts. La destination est vérifiée sur 102 étapes.
+
+A21–27 et déplacements comparables, mesurer le déplacement et la stabilité du contour. Les 92 retours orange conservent cette information.
+
+### RSWP · 4,0/5
+
+A1–60. La lecture des cinq premiers niveaux sépare les panneaux de commande des pièces concernées. A60 distingue les événements des images 5 et 21.
+
+A12–14 et A20–21, lever les ambiguïtés de salle. A34, A44, A52 et A55–56, préserver capacité, disponibilité et attente.
+
+### TR87 · 4,0/5
+
+A159–164. La relecture révèle deux ruptures entre édition et translation. Les retours localisent des régions mais ne tranchent pas le test. Texte inchangé, note révisée.
+
+À A161 et A163, expliciter la raison du changement d’hypothèse et ce que les pixels permettent de conclure.
 
 ### VC33 · 4,0/5
 
-Les trois marques immobiles et les deux déplacements du vert sont distincts. La lecture reste locale. Suivre les marques après A29.
+A26–29. Les marques et les références sont distinguées et chaque débit est contrôlé. Le Why répète les coordonnées.
+
+Après A29, suivre les marques avec moins de répétitions.
+
+### LS20 · 4,1/5
+
+A348–364. La jauge prévue au prochain geste se distingue du solde final. A355 sépare entrée et arrivée. A360 distingue 1, 21 et 16.
+
+A348–364, éviter de répéter le motif complet. A365–377, A380 et A389–392, relier rotation attendue, contact, réserve et carte apprise.
+
+### SS06 · 4,1/5
+
+A101, A102 et A107. Le retour situe les deux pièces à la même image. Le contrôle préalable mentionne séparément le réflecteur.
+
+A87 et A116, raccourcir les contrôles de groupes de passages. A188 et A315, isoler le fait qui contredit le plan.
+
+### SS09 · 4,1/5
+
+A466–475. Le trajet continue malgré le changement de préfixe. Le partenaire est localisé et l’ancien appui ne suffit plus à décrire sa position.
+
+A303, A313 et A716, éclairer les changements de passage. A476, garder la simultanéité de la victoire et la position des deux pièces.
 
 ### TRCP · 4,1/5
 
-Les ouvertures A67–70 réduisent le nombre restant. Les trois autres sorties servent de témoins. Vérifier les changements de sortie.
+A20–24. Le décompte des ouvertures, les deux sorties à préserver et les trois couleurs à l’image 3 restent explicites.
 
-### TR87 · 4,1/5
-
-A30 justifie la dernière direction. Le texte des entrées de règle reste répétitif. A159–164, alléger le lien entre préparation et mesure.
+Suivre le changement de sortie et les effets retardés.
 
 ### VALV · 4,1/5
 
-Les deux séquences autour du changement de niveau confirment les contrôles existants. Continuer après A28.
+A24–26. Le seuil de neuf pixels vides, l’apport et la décharge sont distincts. Les trois récepteurs restent suivis entre les images 6 et 7.
+
+Poursuivre après A28 et vérifier les critères de fin du transfert.
 
 ### VOIS · 4,1/5
 
-Le déplacement et le changement de sélection préparent le prochain test, sans annoncer son résultat. A183–185, suivre la sélection jusqu’à son effet.
+A183–185. La sélection prépare un déplacement et libère la case suivante. L’inventaire des cinq voisins alourdit A184.
 
-### TEQU · 4,2/5
-
-Le voisinage d’A23 confirme les trois champs sans modifier le raisonnement affiché. Étendre la lecture aux interruptions de parcours.
+À A184, isoler le voisin décisif et conserver la preuve des autres.
 
 ### GLOB · 4,2/5
 
-Les quatre clics distinguent la forme visée et le retour stabilisé sans conclure sur une sélection invisible. A15–18, préciser le critère de l’essai suivant.
+A15–18. Le rapport entre 64 et 32 pixels justifie la priorité. Les essais sans effet sont correctement limités à la configuration.
+
+A16–18, expliciter le changement d’essai sans répéter tout le contexte.
+
+### TEQU · 4,2/5
+
+A21–24. Un ajustement sans dépense se distingue de la pose qui réduit le stock. La transition d’A23 reste à préciser.
+
+A23, distinguer alignement et pose. Étendre la lecture aux interruptions.

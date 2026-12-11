@@ -1,23 +1,24 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
-## Campagne 3 · Comparaison finale
+## Campagne 3 · 10 décembre 2026 à Recife
 
-Le rendu est figé sur `fcd7d10a9d2a325201d4ca5a39a12fd25a9cc76f`, run 48678649782. Vérifier la reconstruction indépendante du catalogue, les 32 instantanés de référence et tous les champs protégés avant le bilan.
+**5 520 blancs sur 11 667, soit 47,31 %.** Gain net de 924 champs, dont 57 Why, 427 Check et 440 Observed. Il reste 6 147 champs orange et aucun absent. Les 280 renouvellements portent sur 141 textes améliorés et 139 textes identiques. Ils sont exclus du gain. La comparaison avec le rendu Chromium de campagne 2 confirme 1 065 changements visibles.
 
-### Rendu attendu
+**Moyenne partielle de 3,94/5** contre 3,88. Les 21 jeux restent partiels. 914 décisions sur 3 889 couvrent 86 niveaux sur 134. Le périmètre cumule les 354 décisions antérieures et 560 supplémentaires. Il inclut les répétitions d’un schéma relu puis contrôlées individuellement contre les reçus. Ce décompte mesure la couverture de la revue et ne constitue ni un échantillon aléatoire ni une étude auprès d’utilisateurs. La révision de TR87 sur des textes inchangés vient de la rupture entre préparation et test aux actions 161 et 163.
 
-Les 32 parcours de 48676247688 ont été comparés sur `91c260a3`. Les décisions individuelles sont rattachées aux signatures réelles dans [le delta](campagne-3-signatures.json). Prochaine étape, contrôler les 15 groupes Chromium et régénérer le catalogue depuis les reçus. La comparaison visuelle de référence est 48658245285.
+**Rejeu final** sur `91c260a387b31300f6b25927bf0e4d8e0075cc1e`, run [48676247688](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48676247688). Le premier gel `024fed82` avait révélé une liste d’alternatives manquante dans un test de comparaison. Le repli est corrigé. Les deux anciens tests de sélection de relais comparent désormais les deux extrémités à la prévision historique. Les 32 jeux, dont 11 témoins, sont partis du niveau 1 avec un seul worker par jeu. Les 213 niveaux et 7 517 gestes gardent les commandes, grilles publiques, animations, effets, empreintes de préfixes et budgets. Marge minimale de 6272 ms. Les 15 groupes ont cumulé 2514,273 s de jeu. Du premier groupe au dernier contrôle de groupe, 827 s se sont écoulées avec un pic de 11 groupes simultanés.
 
-### Origine des mesures
+**Contrôles**. Typage, 822 tests et 175 entrées de continuité archivées sur 26 fichiers. Consommateurs communs et 151 tests ciblés dans [48676247632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48676247632). Rendu Chromium `fcd7d10a9d2a325201d4ca5a39a12fd25a9cc76f`, run [48678649782](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48678649782). Sur le lot, 2 732 images comparées et 914 liens suivis. Avec témoins, 2 861 images et 957 liens. Zéro différence de texte ou de couleur hors des décisions validées.
 
-[Séries A, B et C](campagne-3-relecture.md) · [Verdicts provisoires](campagne-3-relecture.json). Gel corrigé `91c260a387b31300f6b25927bf0e4d8e0075cc1e`. Rejeu 48676247688, consommateurs 48676247632. Typage, 822 tests et continuité réussis. Vérifier chaque signature sur le rejeu corrigé avant activation.
+**Registre** reconstruit sur `7222a35cdcbefe7d573a9b53154e9d16d749c710`, run [48678715749](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48678715749). Les 1 639 signatures comprennent les 501 champs antérieurs conservés ou renouvelés et les nouvelles admissions. SS01 A37 reste orange pour Why, blanc pour Check et Observed. Les 33 champs protégés de SS01 et SS05 et les 23 Check de SS07 sont préservés.
 
-- Premier gel `024fed82`, run 48675664047. Le test sur une comparaison partielle signale une liste absente. Le second gel conserve le raisonnement de repli et vérifie aussi la sélection de relais contre les deux extrémités du témoin historique.
-- Série A. TRIA A13–15 sépare la préparation du témoin et lie chaque mesure au retour courant. GMAP A16–20 vérifie la rupture de correspondance avant l'exploration. SS08 A337–338 vérifie quand la nouvelle prévision devient justifiée.
-- Série B. SS09 A466–476, SS06 A101–107 et trajets apparentés. Vérifier la position réelle de chaque corps sur la même image et la continuité de la sélection. LS20 A345–393 distingue destination intermédiaire, réserve et arrivée.
-- Série C. RSWP A1–60, DICO A27 et A32, KATA A21–28 et CASC A67–68. Vérifier la capacité des récepteurs, l'ordre des candidats, le but du déplacement et les limites du contact observé.
-- Le rejeu repart de L1 sur le gel commun. Aucune nouvelle admission dans ce gel. Avant le rendu final, rapprocher les signatures des 32 jeux de 48658245285. Garder la fiche de la campagne 2 comme dernier bilan confirmé.
+**Synchronisation**. Branche `codex/sic-clarity-lot-5`. Le dernier main `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` est déjà intégré par la fusion `7baa159`. Zéro commit de retard. Aucune fusion vers main et aucune publication. Le commit documentaire qui contient ce bilan suit les SHA vérifiés ci-dessus.
 
+[Notes](lecture-21.md) · [Comparaison par champ](reader-field-review.json) · [Choix de lecture](campagne-3-relecture.md) · [Signatures](campagne-3-signatures.json) · [Mesures](campagne-3-positions.json) · [Contrôles](campagne-3-controles.json)
+
+**Suite**. TRIA A13–15 et GMAP A16–20, puis le premier passage où un corps réel contredit la prévision dans SS06, SS08 et SS09. Relire aussi TR87 A159–164.
+
+## Archives
 
 ## Campagne 2 · Vérification du 10 décembre 2026
 

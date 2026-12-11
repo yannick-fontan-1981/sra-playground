@@ -3901,5 +3901,50 @@
     "next": "TRIA L1 A13–15. Comparer Right seul à Right après Left et conserver les deux groupes de huit pixels. Puis GMAP A16–20 et SS08 A337–338.",
     "register": "lecture-21.json",
     "checks": "synchronisation-finale.json"
+  },
+  "campaign3": {
+    "source": {
+      "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+      "previous": "0d14d4f5b598f1d51756fd59e8b416b2c62bcc56",
+      "previousNativeRun": 48655639809,
+      "previousRenderRun": 48658245285,
+      "previousProjectionRun": 48658344610,
+      "first": "024fed824366bd71da82f0df8fefef0d782b1777",
+      "firstRun": 48675664047,
+      "source": "91c260a387b31300f6b25927bf0e4d8e0075cc1e",
+      "run": 48676247688,
+      "renderer": "fcd7d10a9d2a325201d4ca5a39a12fd25a9cc76f",
+      "renderRun": 48678649782,
+      "reprojection": "7222a35cdcbefe7d573a9b53154e9d16d749c710",
+      "reprojectionRun": 48678715749,
+      "targeted": 48676247632
+    },
+    "results": {
+      "nGames": 21,
+      "levels": 134,
+      "actions": 3889,
+      "white": 5520,
+      "orange": 6147,
+      "absent": 0,
+      "reviewed": 914,
+      "levelsRead": 86,
+      "gains": 924,
+      "channels": {
+        "reason": 57,
+        "expectation": 427,
+        "result": 440
+      },
+      "renewed": 280,
+      "mean": 3.9381,
+      "images": 2732,
+      "linksFollowed": 914,
+      "controls": 11,
+      "controlLevels": 79,
+      "controlActions": 3628,
+      "rewritten": 141
+    },
+    "next": "TRIA A13–15 et GMAP A16–20, puis le premier passage où un corps réel contredit la prévision dans SS06, SS08 et SS09. Relire aussi TR87 A159–164.",
+    "register": "reader-field-review.json",
+    "checks": "campagne-3-controles.json"
   }
 }
