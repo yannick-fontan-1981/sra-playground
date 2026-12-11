@@ -1,6 +1,8 @@
 # Reprise · BCA-01
 
-**État du 11 décembre 2026.** Cadrage et index préparés. L’analyse des 23 situations reste à faire. Ce dossier est autonome pour la reprise avec les tables G01 présentes sur la branche.
+**Série 1 poussée avec ce point de reprise · 2/23.** Les quatre références correspondent au cadrage. Départ vérifié `0c2634a4804f5fb460378167a07a6fa9df6dd436`. Les quatre commandes ci-dessous passent, dont les six tests. Les deux blobs PRSM de [sources.json](sources.json) et les deux clics du reçu natif ont été vérifiés. Le préfixe de 555 gestes a la même empreinte que celle référencée dans G03. [Fiches](lot-01/fiches.jsonl).
+
+Avant A59, la comparaison des deux sources manque dans le résumé. Avant A124, l'admission des signes comme commandes candidates est inconnue. Deux possibilités physiques établies hors agent, aucune attribution causale. Suite immédiate, reprendre les 19 tests F par ZIPP, WA30 et RECR.
 
 | Référence Git | Valeur au cadrage |
 | --- | --- |
