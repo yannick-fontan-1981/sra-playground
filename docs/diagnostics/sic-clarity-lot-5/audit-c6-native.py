@@ -3,7 +3,7 @@ Run with two directories of native and C5 Chromium ZIPs respectively.
 Use --partial while the CI groups are still being assembled. Never writes approvals.
 """
 from pathlib import Path
-import argparse,json,zipfile,os
+import argparse,json,zipfile,os,subprocess
 from collections import Counter
 root=Path(__file__).parent
 load=lambda name:json.loads((root/(name+'.json')).read_text())
@@ -32,7 +32,8 @@ def baseline(folder):
     return seen
 
 def compare(folder,before,partial=False):
-    history_source = json.loads(Path(os.environ['C6_PRIOR']).read_text()) if 'C6_PRIOR' in os.environ else load('reader-admissions')
+    history_source = json.loads(Path(os.environ['C6_PRIOR']).read_text()) if 'C6_PRIOR' in os.environ else json.loads(
+        subprocess.check_output(['git','show',source+':docs/diagnostics/sic-clarity-lot-5/reader-admissions.json'],text=True))
     history={(e['game'],e['action'],e['field']):e for e in history_source['entries']}
     focus=load('campagne-6-actions')
     reviewed=set()

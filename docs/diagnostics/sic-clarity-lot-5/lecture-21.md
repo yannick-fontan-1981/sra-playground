@@ -1,38 +1,38 @@
 # Lot 5 · Lecture chronologique des 21 jeux
 
-## Campagne 5 · Lecture du 11 décembre 2026 à Recife
+## Campagne 6 · Lecture du 11 décembre 2026 à Recife
 
-**5 877 champs blancs sur 11 667 (50,37 %), 5 790 orange, aucun absent.** Gain net de 116 phrases composées (109 Why, 0 Check, 7 Observed). 17 phrases déjà blanches changent et 198 signatures sont renouvelées à texte identique. Les 133 changements visibles ont tous été comparés au rendu précédent.
+**5 987 champs blancs sur 11 667 (51,32 %), 5 680 orange, aucun absent.** Les 110 nouvelles admissions comprennent 109 Why et un Check. Le rendu confirme aussi 80 améliorations de textes blancs et 177 renouvellements identiques.
 
-**Moyenne partielle de 4,03/5** contre 3,99. Les notes sont des appréciations éditoriales, de même poids par jeu. Les séquences relues couvrent 230 décisions et 37 niveaux au cours de cette campagne. Le cumul sans doublon porte sur 962 décisions et 90 niveaux, dont 954 décisions avec navigation contrôlée dans ce rendu. Ces chiffres ne décrivent pas une étude auprès d’utilisateurs.
+**Moyenne partielle de 4,05/5**, après 4,03/5. Les notes restent des appréciations éditoriales de même poids par jeu. Les 293 décisions relues dans cette campagne couvrent 29 niveaux. Le cumul atteint 1 077 décisions sur 97 niveaux, dont 1 069 avec navigation contrôlée dans ce rendu. Quinze jeux gardent les mêmes textes et la même note. TRIA gagne une précision sur les ouvertures et conserve 3,9/5 face aux répétitions. Aucun pourcentage de blanc ne détermine une note.
 
-[Relecture et validations](campagne-5-relecture.md) · [Notes et limites](lecture-21.md) · [Décisions par champ](reader-field-review.json) · [Signatures](campagne-5-signatures.json) · [Mesures de position](campagne-5-positions.json)
+[Bilan et validations](campagne-6-relecture.md) · [Décisions par champ](reader-field-review.json) · [Évaluation](campagne-6-evaluation.json)
 
 ## Notes partielles
 
 | Jeu | Ancienne note /5 | Nouvelle note /5 | Évolution | % blanc | Orange restants |
 |---|---:|---:|---:|---:|---:|
-| CASC | 3,7 | **3,7** | 0,0 | 97,54 % | 7 |
-| DICO | 4,0 | **4,1** | +0,1 | 27,23 % | 155 |
-| GLOB | 4,2 | **4,2** | 0,0 | 83,12 % | 40 |
-| GMAP | 3,7 | **3,8** | +0,1 | 97,58 % | 5 |
-| GRAV | 3,7 | **3,7** | 0,0 | 64,58 % | 85 |
-| KATA | 4,2 | **4,2** | 0,0 | 100,00 % | 0 |
-| LS20 | 4,2 | **4,2** | 0,0 | 13,99 % | 1 014 |
-| MOTO | 3,9 | **3,9** | 0,0 | 100,00 % | 0 |
-| ONDE | 3,9 | **3,9** | 0,0 | 74,24 % | 34 |
-| REWI | 3,8 | **3,8** | 0,0 | 41,94 % | 54 |
-| RSWP | 4,0 | **4,1** | +0,1 | 53,64 % | 153 |
-| SS06 | 4,1 | **4,1** | 0,0 | 23,29 % | 932 |
-| SS08 | 4,0 | **4,1** | +0,1 | 22,03 % | 1 083 |
-| SS09 | 4,2 | **4,3** | +0,1 | 16,64 % | 1 848 |
-| TEQU | 4,2 | **4,2** | 0,0 | 100,00 % | 0 |
-| TR87 | 4,1 | **4,1** | 0,0 | 83,25 % | 100 |
-| TRCP | 4,1 | **4,1** | 0,0 | 99,58 % | 3 |
-| TRIA | 3,6 | **3,9** | +0,3 | 96,36 % | 13 |
-| VALV | 4,1 | **4,1** | 0,0 | 100,00 % | 0 |
-| VC33 | 4,0 | **4,0** | 0,0 | 75,69 % | 140 |
-| VOIS | 4,1 | **4,1** | 0,0 | 78,91 % | 124 |
+| CASC | 3,7 | 3,7 | 0,0 | 97,54 % | 7 |
+| DICO | 4,1 | 4,1 | 0,0 | 27,23 % | 155 |
+| GLOB | 4,2 | 4,2 | 0,0 | 83,12 % | 40 |
+| GMAP | 3,8 | 3,8 | 0,0 | 97,58 % | 5 |
+| GRAV | 3,7 | 3,8 | +0,1 | 65,42 % | 83 |
+| KATA | 4,2 | 4,2 | 0,0 | 100,00 % | 0 |
+| LS20 | 4,2 | 4,3 | +0,1 | 15,44 % | 997 |
+| MOTO | 3,9 | 3,9 | 0,0 | 100,00 % | 0 |
+| ONDE | 3,9 | 3,9 | 0,0 | 74,24 % | 34 |
+| REWI | 3,8 | 3,8 | 0,0 | 41,94 % | 54 |
+| RSWP | 4,1 | 4,1 | 0,0 | 53,64 % | 153 |
+| SS06 | 4,1 | 4,2 | +0,1 | 24,20 % | 921 |
+| SS08 | 4,1 | 4,2 | +0,1 | 23,40 % | 1064 |
+| SS09 | 4,3 | 4,4 | +0,1 | 19,40 % | 1787 |
+| TEQU | 4,2 | 4,2 | 0,0 | 100,00 % | 0 |
+| TR87 | 4,1 | 4,1 | 0,0 | 83,25 % | 100 |
+| TRCP | 4,1 | 4,1 | 0,0 | 99,58 % | 3 |
+| TRIA | 3,9 | 3,9 | 0,0 | 96,36 % | 13 |
+| VALV | 4,1 | 4,1 | 0,0 | 100,00 % | 0 |
+| VC33 | 4,0 | 4,0 | 0,0 | 75,69 % | 140 |
+| VOIS | 4,1 | 4,1 | 0,0 | 78,91 % | 124 |
 
 ## Lecture par jeu
 
@@ -52,17 +52,17 @@ A16–18. Les trois tests gris localisent chaque point. Le décompte passe de 28
 
 A13–15. Les points de départ, le dernier essai et les directions restantes conduisent à prévoir la rencontre. Le texte s’allonge et le rapprochement reste à justifier davantage. Alléger les régions A17–20.
 
-### GRAV · 3,7/5
+### GRAV · 3,8/5
 
-A19–23. Le masque vert d’A21 concorde sur quinze pixels. Le lien causal avec Down reste ouvert. Un seul retour a progressé et la justification de Down reste héritée.
+A19–23. Deux clics laissent la grille intacte. Le Why justifie le nouvel essai de Down par son effet au niveau précédent. Le Check garde les trois résultats possibles. Le rapprochement des quinze pixels verts reste distinct du contrôle direct.
 
 ### KATA · 4,2/5
 
 A27–28. Left relie le contour choisi à l’emplacement. Le lecteur doit encore distinguer la forme posée du nouvel aperçu.
 
-### LS20 · 4,2/5
+### LS20 · 4,3/5
 
-A370, A374 et A378–392. La route sur la carte mémorisée, le transfert et les deux réserves sont lisibles. Le rappel du motif et du solde se répète. La rotation manquante n’a pas encore de cause établie.
+A139–144 et A175–191. Les 17 nouveaux Why donnent le pas et le coût prévu. À A175–176 et A178–179, le motif doit encore tourner à A180–181. Le réemploi de la carte à A370 et A381–392 est plus bref sur treize textes et garde les deux réserves et le transfert.
 
 ### MOTO · 3,9/5
 
@@ -80,17 +80,17 @@ A1–2. L’ordre justifie le premier essai et la référence reste stable quand
 
 A44 et A56. Les arrivées simultanées sont reliées à la capacité finale de chaque salle. L’état des récepteurs reste essentiel. A34 et A55 conservent les conditions de préparation et de pause.
 
-### SS06 · 4,1/5
+### SS06 · 4,2/5
 
-A87–116. La case d’alignement et l’arrivée projetée sont disponibles sur 19 Why. À A188 et A315, les deux pièces sont en place et le refus global demeure inexpliqué.
+A17–32 et A87–116. Onze nouveaux Why relient le pas à la position de lancement. Dix-neuf Why de transfert sont plus courts. À A188 et A315, le motif de l’appui est recouvert et la cause globale du refus reste ouverte.
 
-### SS08 · 4,1/5
+### SS08 · 4,2/5
 
-A381 et A390–392. Le motif puis l’appui attendu ne sont plus reconnus. L’appui réapparaît au relevé suivant. Ne pas en conclure qu’il a été détruit. Les neuf approches conservent l’alignement.
+Dix-neuf nouveaux Why précisent la position de lancement ou le geste préparatoire au contact. À A160, les positions sont justes et le motif de l’appui est recouvert. Les confirmations et les limites d’A218, A337–338, A381 et A390–392 sont conservées.
 
-### SS09 · 4,3/5
+### SS09 · 4,4/5
 
-A716–717. Le motif attendu immobile se décale dès l’image 1. À l’image 3, les deux pièces arrivent comme prévu et le motif initial n’est plus retrouvé. Les 27 approches distinguent la case de départ du transfert et son arrivée.
+Soixante et un nouveaux Why relient un pas, une position de lancement ou un test au retour suivant. Vingt-sept Why de transfert sont raccourcis. Les reprises répétées, les cibles confondues avec l’autre pièce et les prévisions abandonnées restent à traiter. A716–717 conserve la première divergence du motif.
 
 ### TEQU · 4,2/5
 

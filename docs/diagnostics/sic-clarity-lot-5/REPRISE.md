@@ -1,20 +1,26 @@
 # SIC · Lot 5 · Reprise du 11 décembre 2026
 
-## Campagne 6 · Qualification en cours le 11 décembre 2026
+## Campagne 6 · Clôture du 11 décembre 2026 à Recife
 
-Production figée `2c26eef61de36a482495b4e143317d7f056ac7aa`. Les 32 parcours depuis L1 conservent 213 niveaux et 7 517 gestes. Le run natif `48710417075` contient deux exports éditoriaux en échec, SS08 et SS09, sur une option sans signature. Tous les rejeux, contrôles d’images, tests et contrôles de continuité ont réussi. Le correctif d’export est dans `10369cc8`. La validation intégrale des 15 archives et des quatre séries a réussi sous `48713947450`, artefact `16487840216`. Le premier gel `3dc40533` avait une erreur de typage, corrigée avant la source qualifiée.
+**5 987 champs blancs sur 11 667 (51,32 %), 5 680 orange, aucun absent.** Gain net de 110 phrases, avec 109 Why et un Check. S’ajoutent 80 améliorations de phrases blanches et 177 renouvellements identiques. Les 190 changements visibles sont tous vérifiés et les 2 302 signatures sont reconstruites.
 
-876 tests principaux, 210 ciblés sous `48710417083`, continuité de 175 entrées sur 26 fichiers. LS20 L6 garde 14 434 ms de marge et WA30 L9 11 807 ms. Aucun budget changé. Les 15 étapes natives cumulent 2 772 s, avec un pic de sept étapes simultanées et 992 s du premier début natif à la dernière fin native.
+**Moyenne partielle de 4,05/5**, après 4,03/5. Les 293 décisions relues couvrent 29 niveaux. Le cumul sans doublon atteint 1 077 décisions et 97 niveaux, dont 1 069 avec navigation contrôlée dans ce rendu. Les huit autres décisions historiques restent distinguées. Les notes sont éditoriales et indépendantes des pourcentages de blanc.
 
-293 décisions sur 29 niveaux ont été relues par les quatre vérificateurs. Le cumul éditorial atteint 1 077 décisions et 97 niveaux. Les évaluations restent partielles.
+[Bilan et 21 notes](campagne-6-relecture.md) · [Lecture par jeu](lecture-21.md) · [Décisions par champ](reader-field-review.json) · [Signatures](campagne-6-signatures.json) · [Évaluation](campagne-6-evaluation.json) · [Validation](final-validation.json)
 
-Admissions poussées sur `d6342903714c50439ac2b8b1a3023a28200d9f9b`. Le delta contient 110 nouvelles phrases, 109 Why et un Check, 80 améliorations de phrases déjà blanches et 177 renouvellements identiques. Cela devrait porter le lot à 5 987 blancs et 5 680 orange. Attendre les validations ci-dessous avant la clôture.
+**Production** `2c26eef61de36a482495b4e143317d7f056ac7aa`. Les 32 jeux depuis L1 conservent leurs 213 niveaux et 7 517 gestes. Aucun budget changé. Les quinze groupes du run `48710417075` utilisent tous la tentative 1. Deux exports éditoriaux y échouent sur une option sans signature. Tous les rejeux, tests et contrôles Chromium réussissent. Après correction, la validation intégrale des reçus et des quatre séries réussit sous [48713947450](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48713947450), artefact `16487840216`.
 
-Le rendu est en cours sous `48713947469`. La reconstruction est en cours sous `48714021070`, source documentaire `cbce4fb475cd2408d2ed4420d0165660cb522b85`. Elle doit retrouver 2 302 signatures et les 190 changements visibles autorisés. Les deux tâches travaillent sur les mêmes reçus natifs.
+**Tests**. 876 tests principaux, 210 ciblés sous [48710417083](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48710417083), typage et continuité sur 175 entrées de 26 fichiers. LS20 L6 conserve 14 434 ms de marge et WA30 L9 11 807 ms.
 
-La première prémisse contradite de SS06 A188 et A315 et SS08 A160 demeure inconnue. Le masque recouvre le motif de l’appui, sans prouver la cause du refus. Les déplacements vers la pièce partenaire, les sélections et les plans abandonnés restent orange. Les 17 nouveaux Why de LS20 distinguent l’exigence de la sortie, le pas et la réserve. À A175–176 et A178–179, la rotation requise n’est pas encore terminée.
+**Rendu** `d6342903714c50439ac2b8b1a3023a28200d9f9b`, [48713947469](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48713947469). Sur le lot, 3 539 images et 1 183 liens vérifiés. Avec témoins, 4 256 images et 1 422 liens. Les 22 551 champs sont comparés aux clichés de campagne 5 sous `48704951002`.
 
-Les détails sont dans `campagne-6-a.md` à `campagne-6-d.md`, les quatre vérificateurs et `campagne-6-signatures.json`. Compléter le registre du rendu, les notes, le bilan, puis vérifier main et clôturer avec un prompt autonome de campagne 7. Aucun lot n’est fusionné dans main et le site reste inchangé.
+**Reconstruction et relectures finales** `cc9f92067419788319676db00cff9a8ef0c85a05`, [48716375969](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48716375969), artefact `16488672892`. Les 2 302 signatures sont retrouvées, les 33 champs de SS01 et SS05 sont stables et les 219 Check historiques de SS07 sont préservés. Parmi les 196 Check supplémentaires, 26 signatures changent à texte et preuve identiques. La comparaison conserve le libellé « Prewritten explanation » des anciens textes.
+
+**Synchronisation**. Main récupéré à `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`, déjà ancêtre, zéro commit de retard. Aucune fusion vers main ni publication. La clôture documentaire suit les SHA qualifiés ci-dessus.
+
+**Reprise de campagne 7**. Identifier le premier garde non confirmé à SS06 A188 et A315 et SS08 A160. Étendre les Why aux traversées conditionnelles et aux trajets encore orange. Reprendre les cycles SS09 A85–110 et A529–540, la révision A315–321 et les cibles partenaires A487 et A509. Dans LS20, préserver les rotations A365–366, la reprise A368, la recharge A380, le transfert A389 et le motif encore à tourner à A175–179. Puis GMAP, CASC, DICO et RSWP.
+
+Réutiliser les quatre séries A–D et les artefacts avant tout rejeu. Les listes sont réservées aux diagnostics. Toute modification de production reste générique et exige une source figée, les parcours affectés depuis L1, les témoins, le typage, la continuité, les preuves chronologiques, Chromium et la reconstruction. Réserver environ 30 % du contexte à la clôture, synchroniser main sans fusionner le lot vers main, puis donner les 21 notes partielles et un prompt autonome pour la campagne suivante.
 
 ## Campagne 5 · Lecture du 11 décembre 2026 à Recife
 
