@@ -1,0 +1,42 @@
+name: SIC lot 2 · C13 production bundle
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths: [.github/workflows/sic-lot2-c13-site.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 86ccbcaecc033e0f0b6e39c5392a7e007c2fc254
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the qualified source and check the working tree
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '86ccbcaecc033e0f0b6e39c5392a7e007c2fc254'
+          npm ci
+          npm run build > /tmp/build.log 2>&1 || { tail -c 1400 /tmp/build.log; exit 1; }
+          git diff --exit-code --stat
+          test -s dist/index.html
+          mkdir /tmp/bundle
+          git rev-parse HEAD > /tmp/bundle/source.sha
+          git rev-parse HEAD^{tree} > /tmp/bundle/tree.sha
+          sha256sum src/sic/{exact-field-reviews,choice-rationale-reviewed}.json scripts/sic-choice-rationale-reviewed.json > /tmp/bundle/indices.sha256
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > /tmp/bundle/files.sha256
+          cp /tmp/build.log /tmp/bundle/build.log
+          tar cf /tmp/bundle/dist.tar dist
+          cat /tmp/bundle/indices.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot2-c13-built-86ccbcaecc033e0f0b6e39c5392a7e007c2fc254
+          path: /tmp/bundle/
+          if-no-files-found: error
+          retention-days: 14
