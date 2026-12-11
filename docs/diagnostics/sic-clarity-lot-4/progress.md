@@ -4,20 +4,11 @@
 
 [Parcours](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495) et [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722507) lancés sur le [gel commun](pass-7/source.json). Les 343 tests locaux passent. Le contrôle P6 reconstruit les 11 646 champs.
 
-Les dix groupes ont un reçu complet. Les groupes ci-dessous retrouvent les traces, budgets et effets de référence. La comparaison de 3 605 gestes de la demande 48 confirme les préfixes. Le témoin LS20 conserve ses 393 gestes. Les 21 jeux retrouvent 136 niveaux et 3 882 gestes. Chromium vérifie 447 décisions et 8 renvois. La sélection par champ conserve les 9 634 positions P6 et en ajoute 128. Il reste 1 884 réserves et 9 789 champs orange visibles. Prochaine action, contrôler les 9 762 certificats contre leurs lignes natives, les 1 347 pertes historiques, les 470 nouvelles pertes et le verdict des 30 tâches de continuité avant la synchronisation depuis main.
+Les dix groupes ont un reçu complet. Les groupes ci-dessous retrouvent les traces, budgets et effets de référence. La comparaison de 3 605 gestes de la demande 48 confirme les préfixes. Le témoin LS20 conserve ses 393 gestes. Les 21 jeux retrouvent 136 niveaux et 3 882 gestes. Chromium vérifie 447 décisions et 8 renvois. La sélection par champ conserve les 9 634 positions P6 et en ajoute 128. Il reste 1 884 réserves et 9 789 champs orange visibles. Les [comparaisons](pass-7/examples.md) détaillent 532 gestes.
 
-| Groupe | Jeux | Niveaux | Commandes | Décisions Chromium |
-|---|---|---|---|---|
-| [0](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933061) | WA30 | 9 | 613 | 26 |
-| [1](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933166) | SS02 | 8 | 546 | 44 |
-| [2](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933123) | GABA, SERI, HANO | 16 | 561 | 55 |
-| [3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933187) | CN04, PORT | 12 | 356 | 36 |
-| [4](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933122) | AS66, SKBN, ZIPP | 21 | 371 | 81 |
-| [5](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933254) | LS19, TICT, GRIL | 20 | 464 | 61 |
-| [6](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933148) | S5I5, SC25 | 14 | 405 | 30 |
-| [7](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933209) | CRAF, PIPE, MIND | 18 | 283 | 58 |
-| [8](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933205) | FOGW, HPDL, GARE | 18 | 283 | 56 |
-| [9](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48704722495/job/149712933121) | LS20 | 7 | 393 | 0 |
+### Qualification 5e3534843e4054b284eb31a31ec59d196cd1b598
+
+Le [run 48706639467](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48706639467) retrouve 9 762 certificats dont les 9 634 positions P6, sans refus. Le recalcul explique les 235 Check orange à texte inchangé. Prochaine action, contrôler les 30 tâches et les 175 lignes de continuité, vérifier main et les admissions, puis refaire le contrôle d’intégrité.
 
 ### Qualification 471a1db7d4b74a9f7c481edb04a47c7444f9aed5
 
