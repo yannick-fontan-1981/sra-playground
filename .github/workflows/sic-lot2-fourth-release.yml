@@ -3,6 +3,9 @@ on:
   push:
     branches: [codex/sic-clarity-lot-2]
     paths:
+      - docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/import.test.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-4/common-integration/import.test.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-7/checks/*.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-7/*.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-7/*.json
       - .github/workflows/sic-lot2-fourth-release.yml
