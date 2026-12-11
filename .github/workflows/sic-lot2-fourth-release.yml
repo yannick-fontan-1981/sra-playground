@@ -1,9 +1,11 @@
-name: SIC lot 2 · Campaign 5 registry and Playground
+name: SIC lot 2 · Campaign 6 registry and Playground
 on:
   push:
     branches: [codex/sic-clarity-lot-2]
     paths:
       - .github/workflows/sic-lot2-fourth-release.yml
+      - docs/diagnostics/sic-clarity-lot-2/campaign-6/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-6/*.json
       - docs/diagnostics/sic-clarity-lot-2/campaign-4/admissions.json
       - docs/diagnostics/sic-clarity-lot-2/campaign-5/*.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-5/*.json
@@ -16,6 +18,7 @@ permissions:
 env:
   D: docs/diagnostics/sic-clarity-lot-2/campaign-5
   C: docs/diagnostics/sic-clarity-lot-2/campaign-4
+  SIX: docs/diagnostics/sic-clarity-lot-2/campaign-6
   P: /tmp/receipts
   OUT: /tmp/lot2-release
   PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
@@ -59,6 +62,7 @@ jobs:
           node --max-old-space-size=6500 "$C/compare.mjs" "$P" "$OUT" "$C/sources.json" "$C/admissions.json" --archive-c4
           node "$C/account.mjs" "$OUT" --archive-c4
           node "$D/project.mjs" "$P/fresh" "$OUT"
+          node "$SIX/project.mjs" "$P/fresh" "$OUT"
           cmp src/sic/exact-field-reviews.json "$OUT/field-reviews.json"
           cmp "$D/quality-c5.json" "$OUT/quality-c5.json"
           node "$D/check-releases.mjs" "$P/fresh"
@@ -70,7 +74,7 @@ jobs:
         run: |
           npm run test:sic-continuity -- "$P"/continuity/*.jsonl > "$OUT/continuity.log" 2>&1 || { tail -c 850 "$OUT/continuity.log"; exit 1; }
           tail -c 520 "$OUT/continuity.log"
-          node --test --test-concurrency=1 "$D"/*.test.mjs "$C"/common-integration/*.test.mjs "$C"/../campaign-3/common-integration/*.test.mjs tests/sic-clarity-transitions.test.ts tests/sic-clarity-interactions.test.ts tests/sic-choice-spatial-rationales.test.ts tests/sic-choice-recalled-rationales.test.ts tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts tests/sic-priority-returns.test.mjs tests/sic-linked-clarity.test.ts tests/sic-compartment-growth-clarity.test.ts tests/sic-shared-relation-clarity.test.ts tests/sic-repeated-linear-clarity.test.ts tests/sic-reflection-clarity.test.ts tests/sic-gravity-clarity.test.ts tests/sic-labeled-rule-clarity.test.ts tests/sic-guarded-carry-clarity.test.ts tests/sic-sequential-carry-clarity.test.ts tests/sic-reception-clarity.test.ts tests/sic-occurrence-clarity.test.ts tests/sic-prefix-clarity.test.ts tests/sic-column-clarity.test.ts tests/sic-queued-clarity.test.ts tests/sic-display-coupling-clarity.test.ts tests/sic-visible-configuration-clarity.test.ts tests/sic-visible-configuration-coverage.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-dnoi-field-candidate.test.ts tests/sic-coupled-clarity.test.ts tests/sic-observed-relay-clarity.test.ts tests/sic-replenishment-clarity.test.ts tests/sic-marker-placement-clarity.test.ts tests/sic-marker-layers.test.ts tests/sic-ordered-contact-clarity.test.ts tests/sic-support-selection-continuity.test.ts tests/sic-revealed-grid-clarity.test.ts tests/sic-navigate-revealed-grid.test.ts tests/sic-actor-composition-clarity-candidate.test.ts > "$OUT/controls.log" 2>&1 || { grep -A22 -E "✖|not ok" "$OUT/controls.log" | tail -160; exit 1; }
+          node --test --test-concurrency=1 "$SIX"/*.test.mjs tests/sic-check-transition-en.test.ts tests/sic-check-carry-en.test.ts "$D"/*.test.mjs "$C"/common-integration/*.test.mjs "$C"/../campaign-3/common-integration/*.test.mjs tests/sic-clarity-transitions.test.ts tests/sic-clarity-interactions.test.ts tests/sic-choice-spatial-rationales.test.ts tests/sic-choice-recalled-rationales.test.ts tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts tests/sic-priority-returns.test.mjs tests/sic-linked-clarity.test.ts tests/sic-compartment-growth-clarity.test.ts tests/sic-shared-relation-clarity.test.ts tests/sic-repeated-linear-clarity.test.ts tests/sic-reflection-clarity.test.ts tests/sic-gravity-clarity.test.ts tests/sic-labeled-rule-clarity.test.ts tests/sic-guarded-carry-clarity.test.ts tests/sic-sequential-carry-clarity.test.ts tests/sic-reception-clarity.test.ts tests/sic-occurrence-clarity.test.ts tests/sic-prefix-clarity.test.ts tests/sic-column-clarity.test.ts tests/sic-queued-clarity.test.ts tests/sic-display-coupling-clarity.test.ts tests/sic-visible-configuration-clarity.test.ts tests/sic-visible-configuration-coverage.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-dnoi-field-candidate.test.ts tests/sic-coupled-clarity.test.ts tests/sic-observed-relay-clarity.test.ts tests/sic-replenishment-clarity.test.ts tests/sic-marker-placement-clarity.test.ts tests/sic-marker-layers.test.ts tests/sic-ordered-contact-clarity.test.ts tests/sic-support-selection-continuity.test.ts tests/sic-revealed-grid-clarity.test.ts tests/sic-navigate-revealed-grid.test.ts tests/sic-actor-composition-clarity-candidate.test.ts > "$OUT/controls.log" 2>&1 || { grep -A22 -E "✖|not ok" "$OUT/controls.log" | tail -160; exit 1; }
           tail -8 "$OUT/controls.log"
           node "$C/common-integration/check-framed-centres.mjs" "$P/fresh/CATR/native.jsonl.audit.jsonl.gz"
           node "$C/common-integration/recheck-interactions.mjs" "$P/fresh" > "$OUT/measurements.log"
@@ -87,7 +91,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lot2-c5-viewer-${{ github.sha }}
+          name: lot2-c6-viewer-${{ github.sha }}
           path: /tmp/lot2-release/
           retention-days: 30
 

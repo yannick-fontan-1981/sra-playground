@@ -1,3 +1,4 @@
+import {fifthRegistry} from '../../campaign-6/import-reviews.mjs';
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -7,7 +8,7 @@ import { checkLotTwoProjection, withLotTwoCampaigns } from './import-reviews.mjs
 
 const read = name => JSON.parse(readFileSync(new URL(name, import.meta.url)));
 const initial = readFieldReviews(), second = withLotTwoReviews(initial), joint = withLotTwoCampaigns(initial);
-const registry = read('../../../../../src/sic/exact-field-reviews.json');
+const registry =fifthRegistry(read('../../../../../src/sic/exact-field-reviews.json'));
 // Keep the third campaign frozen. A later renewal must name both
 // the exact previous certificate and its installed successor.
 const renewed = new Map(read('../../campaign-4/admissions.json').renewals.map(([game,n,channel,old,current])=>

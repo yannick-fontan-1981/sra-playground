@@ -1,3 +1,4 @@
+import {fifthRegistry} from '../campaign-6/import-reviews.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -6,7 +7,7 @@ import { withFifthCampaign } from './import-reviews.mjs';
 
 test('All recorded C5 and prior signatures agree with the compiled registry',()=>{
   const initial=readFieldReviews(), merged=withFifthCampaign(initial);
-  const exact=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
+  const exact=fifthRegistry(JSON.parse(readFileSync('src/sic/exact-field-reviews.json')));
   for(const [k,signature] of merged.lotTwoSignatures) {
     const [g,n,f]=k.split('/');
     assert.equal(exact[g][f][n-1],signature,k);

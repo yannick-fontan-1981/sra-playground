@@ -4,6 +4,12 @@ import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import { captureChoiceRationale, choiceReasonClause, type CapturedChoiceRationale } from './choice-rationale.ts';
 import { resolutionSentence } from './resolution-language-en.ts';
 import type { Clause } from './reasoning-english.ts';
+import type { ResolutionStep } from './resolution-summary.ts';
+import { actorPrediction } from './check-actor-en.ts';
+import { carryCheck } from './check-carry-en.ts';
+import { carryReason } from './reason-carry-en.ts';
+import { transitionCheck, transitionReason } from './check-transition-en.ts';
+import { conciseChoice } from './concise-choice-en.ts';
 import fieldSignatures from './exact-field-reviews.json' with { type: 'json' };
 import reviews from './choice-rationale-reviewed.json' with { type: 'json' };
 
@@ -80,6 +86,7 @@ export interface FieldInput {
   readonly criteria?: BrowserReviewCriteria;
   readonly gameCode?: string;
   readonly returnedRef?: string;
+  readonly projectedPaths?: ResolutionStep['projectedPaths'];
 }
 
 export type ExactFieldSignatures = Readonly<Record<string, Partial<Record<ExplanationField, readonly (string | null)[]>>>>;
@@ -113,11 +120,46 @@ export function exactFieldDigest(input: FieldInput): string | undefined {
   return sha256Bytes(new TextEncoder().encode(encoded));
 }
 
+/**
+ * An alternative reading of a captured plan, including cases in which the
+ * native choice has no Check clause. This is independent of the original
+ * certificate: no field changes wording until its new digest is approved.
+ * Neither a return nor inherited prose is an input to the English producers.
+ */
+export function planReading(input: FieldInput): { text: string; signature: string } | undefined {
+  const {gameCode, choice, field, clause, palette = [], knownEvidence, projectedPaths} = input;
+  if (field === 'result' || !gameCode || !knownEvidence || !choice?.capturedAt
+    || !validChoiceEvidence(choice, knownEvidence)) return;
+  const { observationRef, level, sequence } = choice.capturedAt;
+  const scope = /^(.+):epoch:(\d+):revision:(\d+):frame:[0-9a-f]{16}$/.exec(observationRef);
+  if (!scope || Number(scope[2]) !== level || !Number.isSafeInteger(sequence) || sequence < 0
+    || !equal(clause, field === 'reason' ? choiceReasonClause(choice) : choice.expected)) return;
+  if (field === 'reason' && choice.goal && equal(explanationClauseShape(choice.clause), explanationClauseShape(choice.goal))) return;
+  let text = actorPrediction(choice, palette, field) ?? conciseChoice(choice, palette, field)
+    ?? (field === 'expectation' ? carryCheck(choice, palette) ?? transitionCheck(choice, palette)
+      : carryReason(choice, palette) ?? transitionReason(choice, palette));
+  let path;
+  if (!text && field === 'expectation' && projectedPaths) {
+    text = transitionCheck(choice, palette, projectedPaths);
+    path = projectedPaths;
+  }
+  if (!text || text === input.legacy?.trim()) return;
+  const session = scope[1] + ':epoch:';
+  const encoded = JSON.stringify(['exact-plan.v1', gameCode, field, choice, clause, path, text, input.legacy ?? null],
+    (_key, value: unknown) => typeof value === 'string' && value.startsWith(session) ? value.slice(scope[1]!.length) : value);
+  return { text, signature: sha256Bytes(new TextEncoder().encode(encoded)) };
+}
+
 export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSignatures): ExplanationPresentation | undefined {
   const { gameCode, field, choice } = input;
   if (!gameCode || !choice?.capturedAt || !Object.hasOwn(registry, gameCode)) return;
   const token = registry[gameCode]?.[field]?.[choice.capturedAt.sequence];
-  if (!token || token !== exactFieldDigest(input)) return;
+  if (!token) return;
+  if (token !== exactFieldDigest(input)) {
+    const planned = planReading(input);
+    if (!planned || planned.signature !== token) return;
+    return { status: 'composed_qualified', text: planned.text, variant: 'exact-' + token };
+  }
   return { status: 'composed_qualified', text: resolutionSentence(input.clause, input.palette, choice)!,
     variant: 'exact-' + token };
 }

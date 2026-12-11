@@ -9,7 +9,7 @@ import { artifactEntries, artifactLines, artifactJson, artifactDigest } from './
 import { address, hash, readFieldReviews } from './sic-exact-field-catalogue.mjs';
 import { controlHoldingClause } from '../src/sic/control-language-en.ts';
 import { resultClauses, resolutionSentence } from '../src/sic/resolution-language-en.ts';
-import { exactFieldDigest, exactFieldPresentation, explanationClauseShapeSha256,
+import { planReading, exactFieldDigest, exactFieldPresentation, explanationClauseShapeSha256,
   explanationPresentation } from '../src/sic/resolution-explanation-migration.ts';
 
 const fieldNames=['reason','expectation','result'];
@@ -49,7 +49,7 @@ function variants(step,gameCode,palette,knownEvidence,field) {
     ? (step.controlHoldingClaim ? [controlHoldingClause(step.controlHoldingClaim), ...resultClauses(step)] : resultClauses(step))
     : [field==='reason'?step.reasoning?.why:step.reasoning?.expected];
   const legacy=field==='reason'?step.rationale:field==='expectation'?step.expected:step.result;
-  return clauses.map(clause=>({gameCode,field,clause,choice:step.choice,legacy,palette,knownEvidence,
+  return clauses.map(clause=>({gameCode,field,clause,choice:step.choice,legacy,palette,knownEvidence,projectedPaths:step.projectedPaths,
     returnedRef:step.reasoning?.evidenceRef}));
 }
 
@@ -88,8 +88,8 @@ function bound(row,step,r,field) {
   }
 }
 
-export function createProjection(sourceSha,directory,targets=viewerTargets) {
-  const catalogue=readFieldReviews(), registry={}, proof=[], rejected=[], seen=new Map(), summaries={}, cases=[];
+export function createProjection(sourceSha,directory,targets=viewerTargets,catalogue=readFieldReviews()) {
+  const registry={}, proof=[], rejected=[], seen=new Map(), summaries={}, cases=[];
   const totals={actions:0,reviewedAddresses:catalogue.records.size,qualified:empty(),historical:empty(),
     exactMatches:empty(),additional:empty(),unavailable:empty(),prewritten:empty(),rejections:{}};
   const support=join(directory,'field-review-viewer');
@@ -136,7 +136,11 @@ export function createProjection(sourceSha,directory,targets=viewerTargets) {
           if(invalid){reason=invalid;continue}
           for(const option of options) {
             if(hash(option.legacy??'')!==r.legacyHash) {reason='changed legacy wording';continue}
-            const text=resolutionSentence(option.clause,palette,step.choice);
+            const plan=r.projection==='plan' ? planReading(option) : undefined;
+            if(r.projection==='plan' && !plan)continue;
+            if(r.pathHash && (!same(step.projectedPaths,row.decision.resolutionEvidence.projectedPaths)
+              || digest(step.projectedPaths)!==r.pathHash)){reason='changed decision path';continue}
+            const text=plan?.text??resolutionSentence(option.clause,palette,step.choice);
             if(!text || hash(text)!==r.composedHash)continue;
             // A reason catalogue binds the pre-step choice clause. A continuation
             // adds a separately checked prefix to the rendered sentence.
@@ -144,7 +148,7 @@ export function createProjection(sourceSha,directory,targets=viewerTargets) {
             if(r.clauseShape && explanationClauseShapeSha256(shapeSource)!==r.clauseShape){
               reason='changed clause shape';continue;
             }
-            const signature=exactFieldDigest(option);
+            const signature=plan?.signature??exactFieldDigest(option);
             if(!signature){reason='missing evidence or non-source clause';continue}
             const fields=registry[game]??={}, tokens=fields[field]??=[];
             assert.ok(!tokens[sequence-1]);
