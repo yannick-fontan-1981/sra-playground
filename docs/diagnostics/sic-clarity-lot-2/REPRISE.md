@@ -1,6 +1,6 @@
 # SIC · Lot 2 · Campagne 6 en cours
 
-Série 1, [lecture SS07](campaign-6/ss07.md). Les reçus sont conservés, les nouvelles propositions restent à signer et à contrôler dans Playground. Base de reprise 73afc39d, main 1e48ce6c.
+Série 1, [lecture SS07](campaign-6/ss07.md) et [CGWL A1–15](campaign-6/cgwl.md). Les reçus sont conservés, les nouvelles propositions restent à signer et à contrôler dans Playground. Base de reprise 73afc39d, main 1e48ce6c.
 
 # SIC · Lot 2 · Campagne 5 vérifiée
 
