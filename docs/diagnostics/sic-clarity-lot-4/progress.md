@@ -39,3 +39,7 @@ Source commune 624869f487da6920fee4a550ab6c0ce8a742c078 vérifiée. [Parcours et
 Après e636ec8cd08ab55dcc08dbaf61d0b32f2f82da4e, neuf groupes réussis sur 624869f487da6920fee4a550ab6c0ce8a742c078. Le premier groupe de WA30 s’arrête en L9 à A609 en 51 001 ms sur 51 000. Les commandes et les images de départ et d’arrivée des 609 gestes concordent avec P9. Le ZIP 16528029117 est exclu de la qualification. Seul ce groupe a été relancé.
 
 Les vingt autres jeux ont passé les contrôles complémentaires. À A11 de SS02 le contrôle natif ne tranche pas. La matrice de neuf pixels établit le remplacement de l’eau par l’appui. À A13 cinq pixels de la pièce recouvrent le centre et les quatre coins gardent le damier. Ne pas confondre les deux observations. Pour LS19 retenir onze Why à deux échéances et garder quinze hérités. 39 ajouts candidats sur les vingt parcours, à qualifier. La continuité a validé 872 tests de contrat. Attendre WA30 et les derniers parcours protégés avant la clôture.
+
+## Série 8 · matrices des groupes réussis
+
+Après c99fada2b1edcc2a15d8e8f1f27a298b8259088c, les vingt matrices des groupes 1 à 8 ont été reconstruites à partir des ZIP de la source 624869f487da6920fee4a550ab6c0ce8a742c078. Les empreintes de texte et de couleur de Chromium concordent, sans perte. Ces groupes totalisent 8 451 propositions et 1 432 blancs. Groupe 9 LS20 réussi. Après le groupe 0, exiger la reconstruction identique de ces vingt matrices avant la qualification sur dix groupes.
