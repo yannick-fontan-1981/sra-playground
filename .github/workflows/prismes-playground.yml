@@ -13,7 +13,7 @@ permissions:
 jobs:
   prismes:
     name: Prismes / ${{ matrix.check }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 19
     strategy:
       fail-fast: false
@@ -48,13 +48,13 @@ jobs:
       - name: Native outcome
         if: always() && matrix.check == 'native'
         run: |
-          node -e "const {events,...r}=require('./artifacts/prismes/sic.json'); console.log('PRSM_NATIVE',JSON.stringify(r)); console.log('PRSM_ACTIONS',JSON.stringify(events.slice(0,25))); console.log('PRSM_LAST',JSON.stringify(events.slice(-3)))"
+          node -e "const {events,...r}=require('./artifacts/prismes/sic.json'); console.log('PRSM_NATIVE',JSON.stringify(r)); console.log('PRSM_ACTIONS',JSON.stringify(events.slice(0,25))); console.log('PRSM_LAST',JSON.stringify(events.slice(-3))); console.log('PRSM_STEPS', JSON.stringify(events.map(({level,action,frames,pixels,completed})=>[level,action,frames,pixels,completed])))"
       - name: Prepare the existing Playground
         if: matrix.check == 'browser'
         run: |
           npm ci
-          npm install --no-save --package-lock=false playwright@1.56.1
-          npx playwright install chromium
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npx playwright install --only-shell chromium
       - name: TypeScript
         if: matrix.check == 'browser'
         id: types

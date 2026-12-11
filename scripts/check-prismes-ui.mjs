@@ -27,6 +27,15 @@ async function frame(page) {
 }
 async function manual(p,r) {
   const ref=game(), board=p.locator('#game-canvas');
+  const scale=async ()=>{
+    const b=await board.boundingBox();
+    await p.mouse.click(b.x+32.5*b.width/64,b.y+14.5*b.height/64);
+    assert.equal(await frame(p),expected(ref.observe()));
+    return (await board.boundingBox()).width;
+  };
+  await board.scrollIntoViewIfNeeded();
+  assert.equal(await scale(),64);
+  assert.ok((await scale())>64);
   r.clicks=[]; r.counts=[];
   for(const [reads,answers] of [['01','10'],['00','01'],['11','11'],['10','10'],['011','00'],['100','11']]){
     const points=[...Array.from(reads,c=>[+c?51:12,36]),...Array.from(answers,c=>[+c?41:22,54])];
@@ -80,7 +89,7 @@ async function agent(p,r) {
   assert.notEqual(r.after.state,'error',r.after.message);
 }
 try {
-  for(const [mode,probe] of [['agent',agent],['manual',manual]]){
+  for(const [mode,probe] of [['manual',manual],['agent',agent]]){
     const ctx=await browser.newContext({viewport:{width:1440,height:1080}});
     const p=await ctx.newPage(), r={mode,browser:browser.version(),errors:[]};
     p.on('pageerror',e=>r.errors.push(e.message));

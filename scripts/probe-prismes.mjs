@@ -53,6 +53,7 @@ function record(previous,next,action,authorization) {
   for (let y=0; y<64; y++) for (let x=0; x<64; x++) pixels+=Number(previous.frame[y][x]!==next.frame[y][x]);
   events.push({level:previous.level,action,...authorization,frames:next.frames.length,pixels,
     frame:digest(next.frame).slice(0,16),completed:next.levelsCompleted});
+  if (events.length<=4 || events.length%50===0) console.error('PRSM_STEP',events.length,JSON.stringify(events.at(-1)));
   current = next;
 }
 const agent = new BrowserV6Agent({
@@ -101,7 +102,7 @@ try {
     firstStableChange:clicks.findIndex(e=>e.pixels>0)+1||null,
     trajectory:trajectory.digest('hex'),activeSeconds:s.activeSeconds,
     tail:s.trace.slice(-12).map(({kind,family,reason,refused_command})=>({kind,family,reason,refused_command})),
-    events,
+    actions:s.actions,actionCount:s.actionCount,events,
   };
   console.log(JSON.stringify(report));
   if(failure) process.exitCode=1;
