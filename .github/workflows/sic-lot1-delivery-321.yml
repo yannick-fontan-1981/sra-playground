@@ -1,0 +1,101 @@
+name: SIC lot 1 · Rapprochement Chromium et build
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1-delivery-321]
+    paths: [.github/workflows/sic-lot1-delivery-321.yml]
+permissions:
+  contents: read
+  actions: read
+env:
+  TESTED: 6155eb0f8cbd2594f2061506d619496a7efa76b4
+  CANDIDATE: df430b7a2d4efab07e846cc1728a352e199c8108
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TESTED }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/diagnostics/sic-clarity-lot-1/ordinary-request.json
+            /docs/diagnostics/sic-clarity-lot-1/campaign-10/counts.json
+            /scripts/verify-sic-lot1-ordinary.mjs
+            /src/sic-lot-1-projection.ts
+            /package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Authenticate each original receipt archive and aggregate the nine Chromium groups
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/receipts" "$RUNNER_TEMP/stats"
+          cd "$RUNNER_TEMP/receipts"
+          while read -r id hash; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$id.zip"
+            echo "$hash  $id.zip" | sha256sum -c -
+            unzip -qo "$id.zip" -d "$id"
+            cp "$id"/*-stats.json "$RUNNER_TEMP/stats/"
+            echo "18fdfade0b9ce56932378d9ca05fa6b7d32d46dc68b0dca9012d93d5ef2371ff  $id/bundle.sha256" | sha256sum -c -
+          done <<'IDS'
+          16548220317 bd4d8f9a370997d1d4f877e438d0e5752f2c09b04d3502baf151673c1844d1a8
+          16547250062 b6cb819720a3f0e5a9674c6de33096f9c72f1c9b57bf0f47878c837c4e418449
+          16546940572 b77b93b81f156b6933c8d687088bc00145c7600420c04e45e65d0d83d83868ab
+          16546711417 1cee30f7ac44af9b30253b7551f34b87a6a252c6dc668f13d62fb9e5491279d9
+          16546206072 27a192823805ca244238a1f818ae064f55c10118f27c9cec5a72a41dc8b06dc1
+          16545877059 a43e205934ac4ef6b68c779c644973be2ab8aaee0776e5392582deb56cbceb12
+          16545756487 65acf43975206c196062143300469cc324856142300b8b9a821b94cd4c55d135
+          16545581669 1311b468a0913fdf7b7b1a6706142de644f9b1218035df7930772e37490f98f7
+          16544939141 a4da8b469664a998e6992b5c922173cc5c0e15d2068239e0d7397e667d67f075
+          IDS
+          cd "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$TESTED"
+          GITHUB_SHA="$TESTED" node scripts/verify-sic-lot1-ordinary.mjs audit "$RUNNER_TEMP/stats"
+          cd "$RUNNER_TEMP/receipts"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          for (const entry of fs.readdirSync('.',{recursive:true}).filter(n=>/\b(?:DC22|SS04)-browser.json$/.test(n))) {
+            const r=JSON.parse(fs.readFileSync(entry));
+            console.log('WITNESS',JSON.stringify({game:r.game, links:r.links, reset:r.reset, rows:r.rows.filter(x=>r.game==='SS04'?x.sequence===130:[195,196].includes(x.sequence))}));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot1-reconciled-${{ env.TESTED }}
+          path: ${{ runner.temp }}/stats/
+          retention-days: 60
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Compare the production bundle with the nine historical sessions
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree}
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          npm ci > "$RUNNER_TEMP/ci.log" 2>&1 || { tail -20 "$RUNNER_TEMP/ci.log"; exit 1; }
+          npm run build > "$RUNNER_TEMP/build.log" 2>&1 || { tail -25 "$RUNNER_TEMP/build.log"; exit 1; }
+          sha256sum dist/index.html dist/assets/*js > "$RUNNER_TEMP/bundle.sha256"
+          sha256sum "$RUNNER_TEMP/bundle.sha256"
+          echo "18fdfade0b9ce56932378d9ca05fa6b7d32d46dc68b0dca9012d93d5ef2371ff  $RUNNER_TEMP/bundle.sha256" | sha256sum -c -
+          git status --porcelain | head -25
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot1-build-${{ env.CANDIDATE }}
+          path: |
+            ${{ runner.temp }}/bundle.sha256
+            ${{ runner.temp }}/build.log
+          retention-days: 30
