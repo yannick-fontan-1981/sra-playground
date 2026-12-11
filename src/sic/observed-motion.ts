@@ -135,6 +135,101 @@ function lateral(choice: CapturedChoiceRationale, receipt: DirectionalReturn, {b
   return frames.length > 1 ? {...motion,extent:count('frame',frames.length)} : motion;
 }
 
+// A change of facing or a moving view need not yield a native translation.
+// Track only a unique, complete crop centred on the chosen tile. In a moving
+// view, the two neighbouring blocks supply an independent vertical reference.
+function firstDescent(choice: CapturedChoiceRationale, receipt: DirectionalReturn,
+  {before,after,frames}: Boards): Clause | undefined {
+  const f = choice.facts as unknown as DescentClarityFacts;
+  if (choice.capturedAt.stepIndex!==0 || f.index!==0 || !f.movementKnown || !f.tiles
+    || receipt.nativeCheck?.family!=='sic_verify_removable_support' || receipt.translation || receipt.restart
+    || !frames?.length || receipt.frameCount!==frames.length || !same(frames.at(-1),after)
+    || !point(f.origin) || !point(f.target) || !point(f.endpoint) || f.input!=='ACTION'+receipt.command
+    || f.endpointTile!=='block' || f.tiles[f.origin.join(',')]!=='air'
+    || f.tiles[f.endpoint.join(',')]!=='block' || !valid(f.commands)) return;
+  const [x,y]=f.origin, [u,v]=f.target, dx=u-x, dy=v-y, pitch=Math.abs(dx)+Math.abs(dy);
+  const radius=Math.floor((pitch-1)/2);
+  const box=(i:number,j:number): Box=>[i-radius,j-radius,i+radius,j+radius];
+  if (pitch<3 || (dx===0)===(dy===0) || !inside(before,box(x,y)) || !inside(before,box(u,v))) return;
+  const sprite=crop(before,box(x,y));
+  if (new Set(sprite.flat()).size<2) return;
+  const fits=(m:Rows,i:number,j:number,p:Rows)=>p.every((row,l)=>row.every((ink,k)=>
+    m[j-radius+l]?.[i-radius+k]===ink));
+  const mirror=sprite.map(row=>[...row].reverse()), distinct=!same(sprite,mirror);
+  const locate=(m:Rows,flip=false):Point|undefined=>{
+    let found:Point|undefined;
+    for(let j=radius;j<m.length-radius;j++) for(let i=radius;i<m[j]!.length-radius;i++){
+      if (m[j]![i]!==sprite[radius]![radius]) continue;
+      const direct=fits(m,i,j,sprite), reversed=distinct && fits(m,i,j,mirror);
+      if (!direct && !reversed) continue;
+      if (found || (flip ? !reversed : !direct)) return;
+      found=[i,j];
+    }
+    return found;
+  };
+  if (!same(locate(before),f.origin)) return;
+  if (!f.drop) {
+    if (receipt.nativeCheck.reason!=='lateral_displacement_observed') return;
+    const sign=receipt.command===3?-1:receipt.command===4?1:0;
+    if (!dx || Math.sign(dx)!==sign || receipt.clickPosition || f.commands<2 || f.commands>Object.keys(f.tiles).length
+      || !same(f.endpoint,[x+f.commands*dx,y]) || Object.keys(f.tiles).some(key=>{
+        const [i,j]=key.split(',').map(Number);
+        const index=(i!-x)/dx;
+        return j===y && index>0 && index<f.commands && !Number.isInteger(index);
+      })) return;
+    for (let i=0;i<f.commands;i++) if(f.tiles[[x+i*dx,y].join(',')]!=='air') return;
+    const flip=distinct && fits(after,u,v,mirror);
+    let last=x;
+    for(const m of frames){
+      const p=locate(m,flip);
+      if(!p || p[1]!==y || (p[0]-last)*sign<0) return;
+      last=p[0];
+    }
+    if(last!==u) return;
+    const motion={...moved(noun('piece'),f.origin,f.target),extent:count('frame',frames.length)};
+    return flip ? sentences(motion,action('match',{subject:noun('pattern',{article:'its'}),tense:'past',
+      object:noun('reflection',{article:'a',of:noun('pattern',{modifier:'earlier'})})})) : motion;
+  }
+  if (receipt.nativeCheck.reason!=='support_opened_and_view_shifted' || dx || receipt.command!==6 || f.commands!==1 || !same(receipt.clickPosition,f.target)
+    || !same(f.endpoint,f.target) || f.scoreBasis?.kind!=='opening') return;
+  const tile=crop(before,box(u,v)), left=u-pitch, right=u+pitch;
+  if(new Set(tile.flat()).size<2 || same(tile,sprite) || ![left,right].every(i=>f.tiles[[i,v].join(',')]==='block'
+    && f.tiles[[i,y].join(',')]==='air' && inside(before,box(i,y)) && inside(before,box(i,v))))return;
+  const air=crop(before,box(left,y));
+  if (new Set(air.flat()).size!==1 || !fits(before,right,y,air))return;
+  // Require a visible gap before contact, an exact crossing while the
+  // neighbouring blocks are still, then a shared shift in screen space.
+  let opened=false, crossed=false, movedBy=0, turn=y, last=y;
+  for(const m of [before,...frames]){
+    const p=locate(m);
+    if(!p || p[0]!==x || Math.abs(p[1]-last)>radius) return;
+    last=p[1];
+    let row:number|undefined;
+    for(let j=radius;j<m.length-radius;j++) if(fits(m,left,j,tile)&&fits(m,right,j,tile)){
+      if(row!==undefined)return;
+      row=j;
+    }
+    if(row===undefined || (m===before && row!==v))return;
+    const shift=row-v, direction=Math.sign(dy);
+    if(shift===0){
+      if(movedBy || (last-turn)*direction<0)return;
+      if(last===y)opened=fits(m,u,v,air);
+      else if(!opened)return;
+      if(last===v && opened)crossed=true;
+      turn=last;
+    }else if(!crossed || (turn-v)*direction<=0 || (shift-movedBy)*direction>0 || last!==turn+shift)return;
+    movedBy=shift;
+  }
+  if(!movedBy || last!==y || !fits(after,u,v+movedBy,air))return;
+  return sentences(action('open',{subject:noun('tile',{location:pixel(f.target)}),tense:'past'}),
+    relate('and',action('cross',{subject:noun('piece'),object:noun('opening'),tense:'past'}),
+      action('reach',{object:pixel([x,turn]),tense:'past'})),
+    relate('while',action('shift',{subject:noun('pattern',{of:noun('block',{modifier:'adjacent',plural:true})}),
+      origin:pair(pixel([left,v]),pixel([right,v])),destination:{preposition:'to',
+        term:pair(pixel([left,v+movedBy]),pixel([right,v+movedBy]))},tense:'past'}),
+      action('return',{subject:noun('center',{of:noun('piece')}),destination:{preposition:'to',term:pixel(f.origin)},tense:'past'}),'comma'));
+}
+
 // The joint guard checks the selected obstacle and the members. With several
 // obstacles it need not check the exposed floor. Measure both complete tiles.
 function obstacle(choice: CapturedChoiceRationale, command: string, {before,after}: Boards): Clause | undefined {
@@ -183,7 +278,9 @@ export function observedMotion(choice: CapturedChoiceRationale, receipt: Directi
   if (g.reason === 'observed_shape_and_marker_pose' && choice.criterion.startsWith('marker_stop.'))
     return outline(choice,command,boards);
   if (g.reason === 'lateral_displacement_observed' && choice.criterion.startsWith('descent_clarity.move.'))
-    return lateral(choice,receipt,boards);
+    return lateral(choice,receipt,boards) ?? firstDescent(choice,receipt,boards);
+  if (g.reason === 'support_opened_and_view_shifted' && choice.criterion === 'descent_clarity.remove.opening')
+    return firstDescent(choice,receipt,boards);
   if (g.reason === 'observed_auxiliary_displacement_while_pair_stationary' && choice.criterion === 'coupled_clarity.move_obstacle')
     return obstacle(choice,command,boards);
 }
