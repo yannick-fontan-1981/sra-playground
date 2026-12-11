@@ -50,7 +50,8 @@ jobs:
         run: |
           grep -E '^ℹ (tests|pass|fail)' /tmp/evidence/targeted-tests.log || true
           if [ "${{ job.status }}" != success ]; then
-            tail -50 /tmp/evidence/typecheck.log /tmp/evidence/targeted-tests.log /tmp/evidence/native-replay.log | cut -c1-280 || true
+            tail -n 50 /tmp/evidence/typecheck.log /tmp/evidence/targeted-tests.log /tmp/evidence/native-replay.log | cut -c1-280 || true
+            head -c 240 /tmp/evidence/candidate.jsonl || true
           fi
       - uses: actions/upload-artifact@v4
         if: always()

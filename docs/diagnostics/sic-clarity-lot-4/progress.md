@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## 3351226eee267ede6b93a8320fae8c302aff5457
+
+Contrôle local sur les observations de AS66 A21 et 12 tests ciblés réussis. Le retour mesure 210 pixels et réfute l’arrêt projeté en (22,52) après Down. Le témoin de soumission MIND exige la ligne et les indices intacts. [Premier essai](pass-8/first-attempt.json) sur 377db73c, vingt jeux et LS20 terminés. WA30 s’arrête à A609 sur la limite L9. Les 608 couples d’images et la décision suivante concordent avec P7. Nouveau gel de production, parcours et continuité relancés sur la source commune.
+
+Prochaine action · Lire le premier écart des dix groupes et de la continuité. Comparer les 11 646 champs avec P7 et l’hérité, puis qualifier uniquement les propositions justifiées.
+
 ## 3bf3fed936de0af3297cb5f8621afeedab5c5754
 
 Premier arrêt du [groupe WA30](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48710004527/job/149730965871) après A609, huit niveaux, limite de temps au neuvième niveau. Aucune extension du budget. Dans la série AS66, A21 porte le motif observed_return_contradicts_timing_forecast. La lecture de la prévision est corrigée sur les observations réelles. La borne de MIND existe lors de la dernière pose puis manque à la soumission. La copie dédiée à la preuve exige que la ligne et les indices concordent encore.
