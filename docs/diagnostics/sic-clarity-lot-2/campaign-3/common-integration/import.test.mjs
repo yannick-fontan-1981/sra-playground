@@ -1,3 +1,4 @@
+import {eleventhRegistry} from '../../campaign-12/import-reviews.mjs';
 import {tenthRegistry} from '../../campaign-11/import-reviews.mjs';
 import {ninthRegistry} from '../../campaign-10/import-reviews.mjs';
 import {eighthRegistry} from '../../campaign-9/import-reviews.mjs';
@@ -13,7 +14,7 @@ import { checkLotTwoProjection, withLotTwoCampaigns } from './import-reviews.mjs
 
 const read = name => JSON.parse(readFileSync(new URL(name, import.meta.url)));
 const initial = readFieldReviews(), second = withLotTwoReviews(initial), joint = withLotTwoCampaigns(initial);
-const registry =fifthRegistry(sixthRegistry(seventhRegistry(eighthRegistry(ninthRegistry(tenthRegistry(read('../../../../../src/sic/exact-field-reviews.json')))))));
+const registry =fifthRegistry(sixthRegistry(seventhRegistry(eighthRegistry(ninthRegistry(tenthRegistry(eleventhRegistry(read('../../../../../src/sic/exact-field-reviews.json'))))))));
 // Keep the third campaign frozen. A later renewal must name both
 // the exact previous certificate and its installed successor.
 const renewed = new Map(read('../../campaign-4/admissions.json').renewals.map(([game,n,channel,old,current])=>

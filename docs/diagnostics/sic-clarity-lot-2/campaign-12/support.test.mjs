@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {actorChoiceRationale} from '../../../../src/sic/choice-actor-rationales.ts';
 import {action,site,isReasoningClause} from '../../../../src/sic/reasoning-english.ts';
+import {planReading} from '../../../../src/sic/resolution-explanation-migration.ts';
 import {supportReading, supportReturn, supportResultText} from '../../../../src/sic/support-transfer-reading.ts';
 
 const palette=['#000000','#fffea3','#ef4141','#2765d3','#50b848','#ffa033'];
@@ -136,5 +137,21 @@ test('A matched guard cannot replace the exact returned board, the actor pair or
     draw(b.after,kind==='open'?gate:kind==='exchange'?source:target,Array(9).fill(0));
     r.nativeCheck.observationRef=r.nativeCheck.observationFacts.afterRef=ref(13,hash(b.after));
     assert.equal(supportReturn(c,r,b),undefined,kind);
+  }
+});
+
+test('A reflected landing requires the summary’s inherited reach clause at the exact stationary actor cell',()=>{
+  for (const kind of ['transfer','exchange','landing','open','closed']) {
+    const {c}=trial(kind), [x,y]=c.facts.to;
+    const knownEvidence=new Set([c.capturedAt.observationRef,...c.evidence]);
+    const option={field:'expectation',gameCode:'TEST',palette,choice:c,knownEvidence};
+    const clause=action('reach',{object:site(x+1,y+1)});
+    const accepted=planReading({...option,clause});
+    assert.equal(accepted.text,read(c,'expectation'));
+    assert.equal(planReading(option),undefined);
+    assert.equal(planReading({...option,clause:action('reach',{object:site(x+2,y+1)})}),undefined);
+    assert.deepEqual(planReading({...option,clause,returnedRef:'unrelated'}),accepted);
+    knownEvidence.delete(c.capturedAt.observationRef);
+    assert.equal(planReading({...option,clause}),undefined);
   }
 });

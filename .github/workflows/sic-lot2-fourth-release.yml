@@ -1,8 +1,13 @@
-name: SIC lot 2 · Campaign 11 registry and Playground
+name: SIC lot 2 · Campaign 12 registry and Playground
 on:
   push:
     branches: [codex/sic-clarity-lot-2]
     paths:
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/checks/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/supplement/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-11/checks/candidate-*.json
       - docs/diagnostics/sic-clarity-lot-2/campaign-11/*.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-11/*.json
       - docs/diagnostics/sic-clarity-lot-2/campaign-11/checks/*.mjs
@@ -41,6 +46,7 @@ permissions:
 env:
   D: docs/diagnostics/sic-clarity-lot-2/campaign-5
   C: docs/diagnostics/sic-clarity-lot-2/campaign-4
+  TWELVE: docs/diagnostics/sic-clarity-lot-2/campaign-12
   ELEVEN: docs/diagnostics/sic-clarity-lot-2/campaign-11
   TEN: docs/diagnostics/sic-clarity-lot-2/campaign-10
   NINE: docs/diagnostics/sic-clarity-lot-2/campaign-9
@@ -95,6 +101,18 @@ jobs:
           node "$ELEVEN/checks/c10-candidates.mjs" /tmp/c10/reviews-c10.json.gz
           node "$TEN/checks/compare-dom.mjs" /tmp/c9 /tmp/c10 > "$OUT/dom-c10.json"
           test -s "$OUT/dom-c10.json"
+          # Both archived jobs are bound to the same production SHA.
+          gh api "repos/{owner}/{repo}/actions/artifacts/16525798847/zip" > /tmp/viewer-c11.zip
+          echo "11c97bf131509f7048e579ecdf40450f53abcb63a2ee6eaeec5cf3a85691ddd2  /tmp/viewer-c11.zip" | sha256sum -c -
+          unzip -q /tmp/viewer-c11.zip source.sha field-review-viewer.json browser/viewer.json 'browser/*.png' reviews-c11.json.gz -d /tmp/c11
+          echo "7552f61c95cbe84fdc3e1795196d9acef65bf51a571374cfdca350d8ceb44da7  /tmp/c11/reviews-c11.json.gz" | sha256sum -c -
+          node "$TWELVE/checks/c11-candidates.mjs" /tmp/c11/reviews-c11.json.gz > "$OUT/c11-candidates.json"
+          node "$ELEVEN/checks/compare-dom.mjs" /tmp/c10 /tmp/c11 > "$OUT/dom-c11.json"
+          test -s "$OUT/dom-c11.json"
+          gh api "repos/{owner}/{repo}/actions/artifacts/16526531161/zip" > /tmp/retained-c11.zip
+          echo "8459688c2946c85ec44bcf91492682cd00bb7d387ff8bbdd4c6e4b1f8b14835c  /tmp/retained-c11.zip" | sha256sum -c -
+          unzip -q /tmp/retained-c11.zip source.sha campaign-11.json -d /tmp/retained-c11
+          cmp /tmp/c11/source.sha /tmp/retained-c11/source.sha
           python "$C/../campaign-2/acquire.py" "$P" "$P/all.json" --continuity
       - name: Verify the exact registry, command stream and all public returns
         id: registry
@@ -108,7 +126,10 @@ jobs:
           node "$NINE/project.mjs" "$P/fresh" "$OUT"
           node "$TEN/project.mjs" "$P/fresh" "$OUT"
           node "$ELEVEN/project.mjs" "$P/fresh" "$OUT"
-          node "$ELEVEN/supplement/retention.mjs"
+          node "$ELEVEN/supplement/retention.mjs" > "$OUT/retention-c11.json"
+          cmp /tmp/retained-c11/campaign-11.json "$OUT/retention-c11.json"
+          node "$TWELVE/project.mjs" "$P/fresh" "$OUT"
+          node "$TWELVE/supplement/retention.mjs"
           cmp src/sic/exact-field-reviews.json "$OUT/field-reviews.json"
           cmp "$D/quality-c5.json" "$OUT/quality-c5.json"
           node "$D/check-releases.mjs" "$P/fresh"
@@ -120,8 +141,8 @@ jobs:
         run: |
           npm run test:sic-continuity -- "$P"/continuity/*.jsonl > "$OUT/continuity.log" 2>&1 || { tail -c 850 "$OUT/continuity.log"; exit 1; }
           tail -c 520 "$OUT/continuity.log"
-          node "$ELEVEN/checks/joint.mjs" "$P/fresh" /tmp/joint > "$OUT/joint.log" 2>&1 || { tail -c 1200 "$OUT/joint.log"; exit 1; }
-          node --test --test-concurrency=1 "$ELEVEN"/*.test.mjs "$TEN"/*.test.mjs "$NINE"/*.test.mjs "$C"/../campaign-2/common-integration/import.test.mjs "$EIGHT"/*.test.mjs "$SEVEN"/*.test.mjs "$SIX"/*.test.mjs tests/sic-check-transition-en.test.ts tests/sic-check-carry-en.test.ts "$D"/*.test.mjs "$C"/common-integration/*.test.mjs "$C"/../campaign-3/common-integration/*.test.mjs tests/sic-clarity-transitions.test.ts tests/sic-clarity-interactions.test.ts tests/sic-choice-spatial-rationales.test.ts tests/sic-choice-recalled-rationales.test.ts tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts tests/sic-priority-returns.test.mjs tests/sic-linked-clarity.test.ts tests/sic-compartment-growth-clarity.test.ts tests/sic-shared-relation-clarity.test.ts tests/sic-repeated-linear-clarity.test.ts tests/sic-reflection-clarity.test.ts tests/sic-gravity-clarity.test.ts tests/sic-labeled-rule-clarity.test.ts tests/sic-guarded-carry-clarity.test.ts tests/sic-sequential-carry-clarity.test.ts tests/sic-reception-clarity.test.ts tests/sic-occurrence-clarity.test.ts tests/sic-prefix-clarity.test.ts tests/sic-column-clarity.test.ts tests/sic-queued-clarity.test.ts tests/sic-display-coupling-clarity.test.ts tests/sic-visible-configuration-clarity.test.ts tests/sic-visible-configuration-coverage.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-dnoi-field-candidate.test.ts tests/sic-coupled-clarity.test.ts tests/sic-observed-relay-clarity.test.ts tests/sic-replenishment-clarity.test.ts tests/sic-marker-placement-clarity.test.ts tests/sic-marker-layers.test.ts tests/sic-ordered-contact-clarity.test.ts tests/sic-support-selection-continuity.test.ts tests/sic-revealed-grid-clarity.test.ts tests/sic-navigate-revealed-grid.test.ts tests/sic-actor-composition-clarity-candidate.test.ts > "$OUT/controls.log" 2>&1 || { grep -A22 -E "✖|not ok" "$OUT/controls.log" | tail -160; exit 1; }
+          node "$TWELVE/checks/joint.mjs" "$P/fresh" /tmp/joint > "$OUT/joint.log" 2>&1 || { tail -c 1200 "$OUT/joint.log"; exit 1; }
+          node --test --test-concurrency=1 "$TWELVE"/*.test.mjs "$ELEVEN"/*.test.mjs "$TEN"/*.test.mjs "$NINE"/*.test.mjs "$C"/../campaign-2/common-integration/import.test.mjs "$EIGHT"/*.test.mjs "$SEVEN"/*.test.mjs "$SIX"/*.test.mjs tests/sic-check-transition-en.test.ts tests/sic-check-carry-en.test.ts "$D"/*.test.mjs "$C"/common-integration/*.test.mjs "$C"/../campaign-3/common-integration/*.test.mjs tests/sic-clarity-transitions.test.ts tests/sic-clarity-interactions.test.ts tests/sic-choice-spatial-rationales.test.ts tests/sic-choice-recalled-rationales.test.ts tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts tests/sic-priority-returns.test.mjs tests/sic-linked-clarity.test.ts tests/sic-compartment-growth-clarity.test.ts tests/sic-shared-relation-clarity.test.ts tests/sic-repeated-linear-clarity.test.ts tests/sic-reflection-clarity.test.ts tests/sic-gravity-clarity.test.ts tests/sic-labeled-rule-clarity.test.ts tests/sic-guarded-carry-clarity.test.ts tests/sic-sequential-carry-clarity.test.ts tests/sic-reception-clarity.test.ts tests/sic-occurrence-clarity.test.ts tests/sic-prefix-clarity.test.ts tests/sic-column-clarity.test.ts tests/sic-queued-clarity.test.ts tests/sic-display-coupling-clarity.test.ts tests/sic-visible-configuration-clarity.test.ts tests/sic-visible-configuration-coverage.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-dnoi-field-candidate.test.ts tests/sic-coupled-clarity.test.ts tests/sic-observed-relay-clarity.test.ts tests/sic-replenishment-clarity.test.ts tests/sic-marker-placement-clarity.test.ts tests/sic-marker-layers.test.ts tests/sic-ordered-contact-clarity.test.ts tests/sic-support-selection-continuity.test.ts tests/sic-revealed-grid-clarity.test.ts tests/sic-navigate-revealed-grid.test.ts tests/sic-actor-composition-clarity-candidate.test.ts > "$OUT/controls.log" 2>&1 || { grep -A22 -E "✖|not ok" "$OUT/controls.log" | tail -160; exit 1; }
           tail -8 "$OUT/controls.log"
           node "$C/common-integration/check-framed-centres.mjs" "$P/fresh/CATR/native.jsonl.audit.jsonl.gz"
           node "$C/common-integration/recheck-interactions.mjs" "$P/fresh" > "$OUT/measurements.log"
@@ -137,14 +158,14 @@ jobs:
         run: |
           node --max-old-space-size=6000 "$C/playground.mjs" "$OUT" "$OUT/browser"
           node "$NINE/passages.mjs" "$OUT" "$OUT/browser"
-          node "$ELEVEN/checks/compare-dom.mjs" /tmp/c10 "$OUT" > "$OUT/dom-c11.json"
-          test -s "$OUT/dom-c11.json"
-          cat "$OUT/dom-c10.json" "$OUT/dom-c11.json"
+          node "$TWELVE/checks/compare-dom.mjs" /tmp/c11 "$OUT" > "$OUT/dom-c12.json"
+          test -s "$OUT/dom-c12.json"
+          cat "$OUT/dom-c10.json" "$OUT/dom-c11.json" "$OUT/dom-c12.json"
           cat "$OUT/joint.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lot2-c11-viewer-${{ github.sha }}
+          name: lot2-c12-viewer-${{ github.sha }}
           path: /tmp/lot2-release/
           retention-days: 30
 
@@ -169,6 +190,9 @@ jobs:
           echo "5ea024a20925d4d532ceed8b5fbb1a103e018be16a8c433f34929336eece0498  /tmp/contact.zip" | sha256sum -c -
           unzip -q /tmp/contact.zip -d /tmp/combined
           test -s /tmp/combined/report.json
+          gh api "repos/{owner}/{repo}/actions/artifacts/16525378222/zip" > /tmp/contact-c11.zip
+          echo "0e56808c6c89b5518a6d2e3aded91cb04a66c31b749a1c1e82ee34da5486bc9c  /tmp/contact-c11.zip" | sha256sum -c -
+          unzip -q /tmp/contact-c11.zip 'viewer/*' -d /tmp/contact-c11
       - name: Recompute the lot 3 fields and verify the combined registry in Chromium
         run: |
           npm ci > "$OUT/npm.log" 2>&1
@@ -177,6 +201,24 @@ jobs:
           npm install --prefix /tmp/pw playwright@1.56.1 > "$OUT/playwright.log" 2>&1
           /tmp/pw/node_modules/.bin/playwright install chromium >> "$OUT/playwright.log" 2>&1
           node scripts/verify-sic-joint-viewer.mjs /tmp/combined/projection "$OUT/viewer" --physical
+          node --input-type=module > "$OUT/contact-delta.json" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const read = p => JSON.parse(readFileSync(p));
+          const {git:from,registry:old,...before} = read('/tmp/contact-c11/viewer/viewer.json');
+          const {git:to,registry,...after} = read(process.env.OUT+'/viewer/viewer.json');
+          assert.equal(from,read(process.env.ELEVEN+'/checks/qualification.json').code);
+          assert.equal(to,process.env.GITHUB_SHA);
+          assert.equal(old,read(process.env.ELEVEN+'/account-c11.json').registry);
+          assert.equal(registry,read(process.env.TWELVE+'/account-c12.json').registry);
+          assert.deepEqual(after,before);
+          let identicalShots=0;
+          for(const {game,action} of after.cases){
+            const path='/viewer/'+game+'-'+action+'.png';
+            if(readFileSync('/tmp/contact-c11'+path).equals(readFileSync(process.env.OUT+path)))identicalShots++;
+          }
+          console.log(JSON.stringify({from,to,fields:after.fields,links:after.links,images:after.images,identicalShots}));
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:

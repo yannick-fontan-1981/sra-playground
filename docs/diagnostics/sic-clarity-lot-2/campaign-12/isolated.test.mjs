@@ -8,6 +8,8 @@ import {preparedChoiceRationale} from '../../../../src/sic/choice-prepared-ratio
 import {captureChoiceRationale} from '../../../../src/sic/choice-rationale.ts';
 import {isolatedReading, isolatedReturn, isolatedResultText} from '../../../../src/sic/isolated-readings.ts';
 import {isReasoningClause} from '../../../../src/sic/reasoning-english.ts';
+import {measuredObservation} from '../../../../src/sic/measured-observation.ts';
+import {planReading, exactFieldDigest, exactFieldPresentation} from '../../../../src/sic/resolution-explanation-migration.ts';
 
 const palette=['#000000','#ffffff','#2765d3','#ffa033','#43d9eb'];
 const hash=rows=>createHash('sha256').update(JSON.stringify(rows)).digest('hex').slice(0,16);
@@ -80,6 +82,7 @@ function read({c,b,r}) {
   const clause=isolatedReturn(c,r,b);
   assert.ok(clause && isReasoningClause(clause));
   const plan={family:r.nativeCheck.family,resolutionEvidence:{choice:c}};
+  assert.deepEqual(measuredObservation(r,plan,false,b),clause);
   return {why:isolatedReading(c,'reason',palette),check:isolatedReading(c,'expectation',palette),
     result:isolatedResultText(c,clause,palette),clause};
 }
@@ -137,5 +140,29 @@ test('Missing, contradictory and substituted evidence cannot authorize a report'
     [preview,f=>f.preview.witness.command=f.a],[strips,f=>f.operand.keptRefs.reverse()]]) {
     const {c}=make();change(c.facts);
     for(const field of ['reason','expectation']) assert.equal(isolatedReading(c,field,palette),undefined);
+  }
+});
+test('All three channels require their own signature. Only Observed needs the verified later reference',()=>{
+  for (const make of [fall,pair,preview,strips]) {
+    const z=make(),{clause,why,check,result}=read(z),choice=z.c;
+    const knownEvidence=new Set(choice.evidence);
+    const common={gameCode:'TEST',choice,palette,knownEvidence};
+    const w={...common,field:'reason',clause:choice.clause}, k={...common,field:'expectation',clause:choice.expected};
+    const o={...common,field:'result',clause,returnedRef:z.r.nativeCheck.observationRef};
+    assert.equal(planReading(w).text,why);
+    assert.equal(planReading(k).text,check);
+    assert.equal(exactFieldDigest(o),undefined);
+    knownEvidence.add(o.returnedRef);
+    const registry={TEST:{}};
+    for (const [entry,text,token] of [[w,why,planReading(w).signature],[k,check,planReading(k).signature],[o,result,exactFieldDigest(o)]]) {
+      assert.equal(exactFieldPresentation(entry,registry),undefined);
+      registry.TEST[entry.field]=[];
+      registry.TEST[entry.field][choice.capturedAt.sequence]=token;
+      assert.equal(exactFieldPresentation(entry,registry).text,text);
+    }
+    knownEvidence.delete(o.returnedRef);
+    assert.equal(exactFieldPresentation(o,registry),undefined);
+    assert.equal(exactFieldPresentation(w,registry).text,why);
+    assert.equal(exactFieldPresentation(k,registry).text,check);
   }
 });

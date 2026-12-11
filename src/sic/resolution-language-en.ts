@@ -1,3 +1,6 @@
+import { squareResultText } from './repeated-square-reading.ts';
+import { supportResultText } from './support-transfer-reading.ts';
+import { isolatedResultText } from './isolated-readings.ts';
 import { previewResultText } from './witness-preview-reading.ts';
 import { captureChoiceRationale, choiceReasonClause, type CapturedChoiceRationale } from './choice-rationale.ts';
 import { action, count, hasBoundWording, input, noun, reference, relate, renderSentence, such, type Clause } from './reasoning-english.ts';
@@ -9,6 +12,11 @@ import type { ResolutionLevel, ResolutionStep } from './resolution-summary.ts';
 export function resolutionSentence(clause: Clause | undefined, palette: readonly string[] = [],
   choice?: CapturedChoiceRationale): string | undefined {
   if (!clause) return;
+  if (choice && clause.kind === 'sentences') {
+    const measured = squareResultText(choice,clause,palette) ?? supportResultText(choice,clause,palette)
+      ?? isolatedResultText(choice,clause,palette);
+    if (measured) return measured;
+  }
   if (choice?.criterion === 'prepared.recheck_witnessed_preview') {
     const preview = previewResultText(choice,clause);
     if (preview) return preview;

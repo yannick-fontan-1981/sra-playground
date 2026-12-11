@@ -1,3 +1,6 @@
+import { squareReturn } from './repeated-square-reading.ts';
+import { supportReturn } from './support-transfer-reading.ts';
+import { isolatedReturn } from './isolated-readings.ts';
 import { previewReturn } from './witness-preview-reading.ts';
 import { probeReturn } from './probe-reading.ts';
 import { observedTerminalMark } from './observed-terminal-mark.ts';
@@ -42,7 +45,8 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
       ?? observedHighlight(choice,receipt,boards) ?? observedHighlightAppearance(choice,receipt,boards) ?? observedReorder(choice,receipt,boards)
       ?? observedAssignedFit(choice,receipt,boards) ?? observedClippedFit(choice,receipt,boards) ?? observedReceiverSites(choice,receipt,boards)
       ?? probeReturn(choice,receipt,boards) ?? previewReturn(choice,receipt,boards)
-      ?? observedTerminalMark(choice,receipt,boards) ?? observedContactLimit(choice,receipt,boards));
+      ?? observedTerminalMark(choice,receipt,boards) ?? observedContactLimit(choice,receipt,boards)
+      ?? squareReturn(choice,receipt,boards) ?? supportReturn(choice,receipt,boards) ?? isolatedReturn(choice,receipt,boards));
   if(!observation)return;
   const prefix=receipt.sessionId+':epoch:';
   const before=choice.capturedAt.observationRef, after=guard.observationRef;

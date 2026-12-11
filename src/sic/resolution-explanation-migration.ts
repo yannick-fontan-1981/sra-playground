@@ -1,3 +1,6 @@
+import { squareReading } from './repeated-square-reading.ts';
+import { supportReading } from './support-transfer-reading.ts';
+import { isolatedReading } from './isolated-readings.ts';
 import { previewReading } from './witness-preview-reading.ts';
 import { probeReading } from './probe-reading.ts';
 import { conciseProjection } from './concise-projection-en.ts';
@@ -7,7 +10,7 @@ export { validExplanationMatch, matchesExplanationFacts, explanationClauseShape,
 import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import { captureChoiceRationale, choiceReasonClause, type CapturedChoiceRationale } from './choice-rationale.ts';
 import { resolutionSentence } from './resolution-language-en.ts';
-import type { Clause } from './reasoning-english.ts';
+import { action, site, type Clause } from './reasoning-english.ts';
 import type { ResolutionStep } from './resolution-summary.ts';
 import { actorPrediction } from './check-actor-en.ts';
 import { carryCheck } from './check-carry-en.ts';
@@ -136,10 +139,18 @@ export function planReading(input: FieldInput): { text: string; signature: strin
     || !validChoiceEvidence(choice, knownEvidence)) return;
   const { observationRef, level, sequence } = choice.capturedAt;
   const scope = /^(.+):epoch:(\d+):revision:(\d+):frame:[0-9a-f]{16}$/.exec(observationRef);
-  if (!scope || Number(scope[2]) !== level || !Number.isSafeInteger(sequence) || sequence < 0
-    || !equal(clause, field === 'reason' ? choiceReasonClause(choice) : choice.expected)) return;
+  if (!scope || Number(scope[2]) !== level || !Number.isSafeInteger(sequence) || sequence < 0) return;
+  const support = supportReading(choice,field,palette);
+  // With no explicit Check the native summary may inherit a reach clause
+  // for the stationary actor. Verify that exact anchor before explaining
+  // the separate landing. Other readers keep the original clause contract.
+  const to = choice.facts.to;
+  const inherited = field === 'expectation' && support && choice.criterion === 'actors.test_supported_landing'
+    && !choice.expected && Array.isArray(to) ? action('reach',{object:site(to[0]+1,to[1]+1)}) : undefined;
+  if (!equal(clause, field === 'reason' ? choiceReasonClause(choice) : choice.expected ?? inherited)) return;
   if (field === 'reason' && choice.goal && equal(explanationClauseShape(choice.clause), explanationClauseShape(choice.goal))) return;
-  let text = probeReading(choice, field) ?? previewReading(choice, field) ?? actorPrediction(choice, palette, field) ?? conciseChoice(choice, palette, field)
+  let text = squareReading(choice,field,palette) ?? support ?? isolatedReading(choice,field,palette)
+    ?? probeReading(choice, field) ?? previewReading(choice, field) ?? actorPrediction(choice, palette, field) ?? conciseChoice(choice, palette, field)
     ?? checkBalanceReading(choice, palette, field) ?? conciseProjection(choice, palette, field)
     ?? (field === 'expectation' ? carryCheck(choice, palette) ?? transitionCheck(choice, palette)
       : carryReason(choice, palette) ?? transitionReason(choice, palette));

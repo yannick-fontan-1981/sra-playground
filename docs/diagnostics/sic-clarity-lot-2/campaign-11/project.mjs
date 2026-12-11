@@ -1,3 +1,4 @@
+import {eleventhRegistry} from '../campaign-12/import-reviews.mjs';
 import {capturePassages} from '../../../../src/sic/passage-proof.ts';
 // Run after the byte-for-byte C10 reconstruction. Read the action stream once,
 // before touching the evidence for the next command. No search or simulation.
@@ -29,6 +30,7 @@ const baseline=JSON.parse(initial), registry=JSON.parse(initial);
 const byId=new Map(receipt.cases.map(c=>[c.game+'/'+c.sequence,c.expected]));
 const reviewed=read(local('readings.json'));
 const opinion=read(local('axes.json'));
+const available=read(local('checks/candidate-fields.json'));
 const fields=['reason','expectation','result'];
 const approvals=[], comparisons=[], games=[], ratings={}, report=[], traces={};
 const ref=s=>s.slice(s.indexOf(':epoch:'));
@@ -136,7 +138,7 @@ for(const base of old){
       else {assert.equal(expected[field].status,'prewritten',id);assert.equal(expected[field].text,legacy?.trim(),id);}
       row.fields[field]={structured:shown?.text??oldText,category:expected[field].status};
       if(wanted)Object.assign(row.fields[field],{legacy,previousCandidates:candidates,previousDisplay:previous,
-        candidate:i===2?resolutionSentence(observation,palette,choice)??null:planReading(inputs[0])?.text??null,
+        candidate:!available[g+'/'+n].includes(field)?null:i===2?resolutionSentence(observation,palette,choice)??null:planReading(inputs[0])?.text??null,
         display:expected[field],decision:wanted.includes(field)?white?'reword':'admit':white?'preserve':'keep legacy'});
     }
     rows.push(row);
@@ -197,7 +199,7 @@ for(const [name,x] of Object.entries({'verdicts.json':approvals,'quality-c11.jso
   save(name,x);
   if(!draft)assert.equal(sha(x),sha(read(local(name))),name);
 }
-if(!draft)assert.equal(account.registry,hash(readFileSync('src/sic/exact-field-reviews.json')));
+if(!draft)assert.equal(account.registry,hash(JSON.stringify(eleventhRegistry(read('src/sic/exact-field-reviews.json')))+'\n'));
 save('ratings-c11.json',quality);
 save('field-review-viewer.json',receipt);
 save('field-reviews.json',registry);

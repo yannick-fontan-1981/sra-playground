@@ -208,6 +208,11 @@ const eleventh = {
   'src/sic/resolution-language-en.ts': ['6faa818d45c4bf62dbb6df91c897ee85b871ff6133e189b4ea9654d1f35832ce',
     '2c2c7a2a0c7fb673e83b60913d30660b491ff5b0aedc6f8e42b41a6bef94243d'],
 };
+const twelfth = {
+  'src/sic/resolution-language-en.ts': ['2c2c7a2a0c7fb673e83b60913d30660b491ff5b0aedc6f8e42b41a6bef94243d',
+    '0450f84df83e7854907c22f989db9e2f58c1da38ced2862e576310c9c4feb478'],
+};
+const checkedTwelfth = new Set();
 const checkedEleventh = new Set();
 const checkedNinth = new Set();
 const checkedEighth = new Set();
@@ -241,7 +246,12 @@ for (const [key, original] of Object.entries(originals)) {
       assert.equal(change[0], preEleventh, source.path + ' pre-C11 producer');
       checkedEleventh.add(source.path);
     }
-    const expected = change?.[1] ?? preEleventh;
+    const preTwelfth = change?.[1] ?? preEleventh, addition = twelfth[source.path];
+    if (addition) {
+      assert.equal(addition[0], preTwelfth, source.path + ' pre-C12 producer');
+      checkedTwelfth.add(source.path);
+    }
+    const expected = addition?.[1] ?? preTwelfth;
     if (latest) checkedSeventh.add(source.path);
     assert.equal(actual, expected, source.path + ' current producer');
     assert.equal(source.sha256, refresh ? initial : expected, name + ' source fingerprint');
@@ -252,6 +262,7 @@ for (const [key, original] of Object.entries(originals)) {
   assert.equal(digest(previous), original, name + ' historical catalogue');
   updates.set(name, current);
 }
+assert.equal(checkedTwelfth.size, Object.keys(twelfth).length, 'Every C12 source must be accounted for');
 assert.equal(checkedEleventh.size, Object.keys(eleventh).length, 'Every C11 source must be accounted for');
 assert.equal(checkedNinth.size, Object.keys(ninth).length, 'Every C9 source must be accounted for');
 assert.equal(checkedEighth.size, Object.keys(eighth).length, 'Every C8 source must be accounted for');
