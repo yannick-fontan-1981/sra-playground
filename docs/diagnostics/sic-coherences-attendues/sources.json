@@ -1,0 +1,29 @@
+{
+  "branche_source": "docs/sic-generalisation-composition-20261209",
+  "commit_source": "d464a323f17021ce858ffd580c3ac81c97369859",
+  "g01_blobs_git": {
+    "familles.csv": "3ddc93c3f9a3e298efc01eec06460c6b527bf596",
+    "criteres.csv": "f7f3d5b17930952e6ea620931fce1f7023c2d3f8",
+    "demarches.csv": "9f34c402792c4c038bf41652d30d75df35772b00",
+    "epreuves.csv": "9631b216bb79addc57f790d73eadf06f546941be",
+    "indices.csv": "3f5b0963679b837cfd1ee1435747d5ceae0f381e",
+    "comparaison.csv": "277b82a708eccfb34bb66729bd017c566760d1b2",
+    "regles.csv": "22ce353730852fadd92ac204e82e25f6bd94d12a"
+  },
+  "campagne_F": {
+    "moteur": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "run": "48395000648",
+    "archives": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01"
+  },
+  "prismes": {
+    "dossier": "docs/diagnostics/prismes-playground/",
+    "preuves": "3566c780b87ca124dc45dcc6c3d876d4cff6672d",
+    "integration": "7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6",
+    "site_385": "a1f943ad21608134999014bb5728e04099567b76",
+    "site_sic_blob_git": "5965ae52834094feb06424facb8978c80af79222",
+    "natif_sic_blob_git": "4a471ed1aec6bdd3ec47ebba81215292e0405a65",
+    "contraste_public": "cfe78bac3422eb31f6ad17e2cdf01352db7f628a"
+  },
+  "main_au_cadrage": "e11361eafc109901e2beeaf1a0eb017d51dd500e",
+  "experience_ebg": "570782c5565e378f6a0aee64ab37cfde18664612"
+}
