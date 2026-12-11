@@ -1,9 +1,9 @@
 # Reprise — SIC explicabilité, lot 3
-## Série 25 · En cours · Relecture des 21 jeux
+## Série 25 · En cours · Relecture après correction de l'animation
 
-Référence commune `a892ea9f7bde40ee8f3b8d13615660591a5d0441`. Site 383 inchangé. [Socle reconstruit](series-25-baseline.json) par le [contrôle 48860368343](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48860368343) après vérification des archives S24. 955 Why, 1 197 Check et 905 Observed à préserver sur 141 niveaux, 3 909 gestes et 2 546 reprises.
+Départ commun `a892ea9f7bde40ee8f3b8d13615660591a5d0441`, site 383. Les [3 057 champs](series-25-baseline.json) ont été reconstruits avant tout rejeu (contrôle 48860368343). La première source `df9e379c` a réussi TypeScript et les 310 tests précédents, mais le témoin de disparition de pile a échoué. Pendant la surbrillance, les bords changent. Le producteur vérifie maintenant l'intérieur des instructions pendant l'animation et conserve le contrôle du plateau stable.
 
-Producteurs de retours de supports, piles, rails, marques centrales, réserve et déplacements. Relecture distincte des candidats et de l’hérité. Isoler les éventuelles régressions avant de voter, notamment les relais et les cas masqués. La mesure seule ne vaut pas admission.
+Reprendre les deux runs de cette révision sur la même source. Revoir les mouvements, les relais, les marques, les passages, le retrait des pièces, la sélection et la réserve avant tout vote.
 
 ## Série 24 · Terminée · 21 jeux
 

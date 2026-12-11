@@ -51,14 +51,26 @@ export function measureMarkedReturn(choice: ProgramChoice, { model }: ProgramWit
   const turn = !roundBase && !next && choice.respondents?.length === 1 ? choice.respondents[0] : undefined;
   const base = roundBase ?? next ?? turn?.base;
   if (!point(base)) return;
+  // During execution a highlighted instruction may lose its two edge
+  // columns. Its entire interior and position must still match. Keep
+  // requiring full rectangles on the anchor and the final proof frame.
+  const sameEditor = (rows: NativeRows) => {
+    const [x] = choice.display.member_box, [width, height] = choice.display.member_size;
+    if (!width || width <= 2 || !height) return same(display(rows), word);
+    const layout = { ...choice.display, member_box: [x + 1], member_size: [width - 2, height] };
+    const interior = projectedProgramMembers(rows, layout, controls);
+    return interior.length === shown.length && interior.every((m, j) =>
+      m.color === shown[j]!.color && m.bbox[1] === shown[j]!.bbox[1]);
+  };
   // The native completion witness can fall in a flash in which even
   // the controlled stack is undecodable. Keep the witness untouched.
   // For an empty forecast require a stable end of the SAME animation,
   // before the editor changes or the next board appears.
   if (completed && turn && !turn.targets.length) {
     if (last >= frames.length - 1 || !programWordAt(finish, model, base, word)) return;
-    while (last + 1 < frames.length - 1 && same(display(frames[last + 1]!), word)) last++;
+    while (last + 1 < frames.length - 1 && sameEditor(frames[last + 1]!)) last++;
     finish = frames[last]!;
+    if (!same(display(finish), word)) return;
     ends = world(finish);
   }
   if (!ends.some(b => same(b.base, base) && same(b.word, word))) return;
@@ -97,7 +109,7 @@ export function measureMarkedReturn(choice: ProgramChoice, { model }: ProgramWit
     // flash can hide a stack, or move it away from its original base.
     for (let i = last - 1; i >= 0; i--) {
       const rows = frames[i]!;
-      if (!same(display(rows), word)) return;
+      if (!sameEditor(rows)) return;
       const view = world(rows);
       const seen = view.filter(b => !same(b.base, base));
       if (!seen.length) continue;

@@ -29,6 +29,7 @@ test('A change away from the confirmed arrival requires a fresh look at the rout
     nativeCheck:{family:'sic_public_input_exploration',reason:'observed_public_input_return',
       observationRef:'case:epoch:1:revision:4:frame:dead'} };
   const before = Array.from({length:3}, () => Array<number>(12).fill(5));
+  before[1]![10] = 2;
   const after = structuredClone(before);
   before[1]![0] = before[1]![1] = before[1]![2] = 8;
   after[1]![3] = after[1]![4] = after[1]![5] = 8;
@@ -58,7 +59,7 @@ function bridge(): FieldCarryPlan {
 }
 function readBridge(plan:FieldCarryPlan,index=0) {
   return fieldCarryStepChoice(plan,index,{ placed:[],addedSupport:false,movedSupport:false,onSupport:false },
-    '25,25',3,[{at:'19,19',closed:true,marks:plan.bridge!.controls!,occupied:[]}]);
+    '25,25',3,[{at:'19,19',closed:true,marks:[...plan.bridge!.controls!],occupied:[]}]);
 }
 
 test('A release is temporary only if the selected prefix restores that control after covering its partner', () => {
