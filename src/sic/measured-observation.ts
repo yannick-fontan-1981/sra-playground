@@ -1,3 +1,4 @@
+import { observedHighlight } from './observed-highlight.ts';
 import { observedMotion } from './observed-motion.ts';
 import { observedCarry } from './observed-carry.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -22,7 +23,7 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
     || (!won && receipt.toLevel!==receipt.fromLevel))return;
   const observation=observedPair(choice,receipt,won,boards.frames?.length??0,true)
     ?? observedCarry(choice,receipt,boards,won)
-    ?? (won ? undefined : observedMotion(choice,receipt,boards));
+    ?? (won ? undefined : observedMotion(choice,receipt,boards) ?? observedHighlight(choice,receipt,boards));
   if(!observation)return;
   const prefix=receipt.sessionId+':epoch:';
   const before=choice.capturedAt.observationRef, after=guard.observationRef;
