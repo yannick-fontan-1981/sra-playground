@@ -1,24 +1,32 @@
 # Reprise — SIC explicabilité, lot 3
 
-## Série 22 · Qualification stricte en cours · 21 jeux
+## Série 22 · Terminée · 21 jeux
 
-Source stricte `78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95`. [Contrôles principaux et continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48717283885). [Huit groupes du panel](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48717283891). Les deux runs partagent exactement la même source.
+Branche `codex/sic-clarity-lot-3`. Source native qualifiée `78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95`. Dernier main synchronisé `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`, déjà intégré. Départ distant réel `f94202be`, sept commits après `9b606026`. Aucun travail antérieur supprimé. Aucune fusion vers main et aucune publication du site.
 
-La revue porte sur 21 jeux, 141 niveaux et 3 909 gestes. Départ distant réel `f94202be`, sept commits après `9b606026`. Les producteurs corrigés restent génériques. Aucune fusion vers main ni publication du site.
+Les 21 jeux ont été rejoués depuis L1 sur la même source, avec 141 niveaux et 3 909 gestes. Les 16 niveaux, 837 gestes et 241 reprises de SS01/SS05 conservent les traces et les budgets. Les 2 557 admissions antérieures sont préservées, dont les 2 127 de SS01/SS05. Après 249 admissions nouvelles, le lot compte **2 806 blancs et 8 921 orange**.
 
-- Référence S21 vérifiée avant tout rejeu. Run 48700960456, artefact 16482769258, SHA-256 `640cf0464c376979de476d96d1f9fea3a79a1be0758a48784cbc1d87bf42986a`.
-- Référence des 19 autres parcours sur les producteurs S21 dans le [run 48709071123](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48709071123).
-- [SS01 et SS05 corrigés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48712519085) sur `a0c523872dd847d308a50e49def474a0ab67bdf9`. 16 niveaux, 837 gestes, traces et budgets conservés. 276 tests ciblés réussis en CI. Artefact 16486624124, SHA-256 `0f1617ae7d0a79f7ab27582d3b2e2ebf0133d727a762526e6f3ab5aa81f72f24`.
-- Les huit groupes du [panel corrigé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48712804028) sur `4c4d78ed9c5476334f15c91ab8bc42d6df97b410` sont réussis. 19 jeux, 125 niveaux, 3 072 gestes et 42 décisions dans Chromium.
-- Admissions conservées de SS01 et SS05, 2 127. Nouvelles décisions retenues, 62 champs SS01 et 73 SS05. Le panel conserve ses 430 blancs et ajoute 114 Check, dont 36 LF52. Total attendu sur les 21 jeux, 2 806 blancs et 8 921 orange. Les signatures sont vérifiées sur les reçus stricts. Le contrôle navigateur complémentaire est en cours.
-- Dernier `origin/main` synchronisé après la revue, `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`, déjà intégré.
-- Un redémarrage a effacé les fichiers temporaires pendant le dernier push. Les correctifs étaient déjà sauvegardés. Les décisions ont été reconstruites depuis les mêmes reçus, puis sauvegardées dans `38f649eb`. Les 36 identifiants de LF52 ont été restitués par la revue indépendante. Aucun nouveau rejeu n’a été utilisé pour cette récupération.
+- SS01 obtient **4,58**, publié **4,6**, avec 1 201 blancs et 131 orange.
+- SS05 obtient **4,64**, publié **4,6**, avec 1 061 blancs et 118 orange.
+- L’objectif de 4,7 reste ouvert. [SCORES.md](SCORES.md) donne les cinq axes également pondérés et les moyennes avant arrondi pour tous les jeux. La moyenne conserve la fraction exacte de couverture jusqu’à l’arrondi final.
 
-Préserver les 28 comparaisons de translation, les 13 interruptions décrites et le reset L6 de séquence 279. A191, A269 et A298 restent sans vignette. Les recadrages A13/A270/A299 exposent les différences. A331 reprend depuis le contour mesuré après A330. Les réflexions nomment le contour. Les 351 amorces « The return of action » de SS05 ont disparu. Il reste 39 Why de plus de 45 mots dans SS01 et 11 dans SS05.
+Le [bilan](series-22.md), les [résultats](series-22-results.json), les [contrôles](series-22-validation.json), les [durées](series-22-execution.json) et le [manifeste](series-22-manifest.json) forment la reprise qualifiée. Réutiliser leurs artefacts avant tout rejeu. Les revues [principale](series-22-review.json), [par champ](series-22-field-comparison.json) et [des 19 autres jeux](series-22-panel-review.json) séparent les propositions, l’hérité et les admissions.
 
-Les [comparaisons des trois champs](series-22-field-comparison.json), les [décisions principales](series-22-review.json), les [décisions du panel](series-22-panel-review.json) et la [revue des axes](series-22-rating-review.json) permettent une reprise ciblée. Mettre à jour SCORES.md et le bilan qualifié après les neuf groupes stricts sur une source commune, les contrôles historiques, TypeScript, la continuité et Chromium.
+### Contrôles à réutiliser
 
-La [continuité finale](series-22-continuity.json) confirme 175 mesures identiques, 8 551 gestes, 4 945 en continuation et 866 séries. Les traces SS08 et SS09 sont conservées. Les 30 jobs de continuité et les huit groupes du panel ont réussi. Le run principal compte 31 jobs réussis sur 32. Son unique échec est une assertion ancienne imposant l’orange à toute fin sans image d’arrivée. Les nouveaux énoncés signalent explicitement le contact non confirmé. Le [contrôle complémentaire](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48719564472) sur le validateur `b9a276aa` réutilise le reçu natif 16489425501 et le même code de production `78ff8aac`. Il doit qualifier les 287 décisions dans Chromium avant la clôture.
+Le [run natif principal 48717283885](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48717283885) conserve TypeScript, 276 tests ciblés, 2 502 retraits de preuve, les 837 gestes et les 30 jobs de continuité réussis. Il reste globalement en échec sur une ancienne assertion d’images. L’artefact natif 16489425501 porte le SHA-256 `4990f9c068d2bdc3cb10aaf877faf6182341d9424f483b2fbb82be07b61c9607`.
+
+Le [complément Chromium 48719564472](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48719564472) réussit sur les mêmes reçus et le même code de production, avec le validateur `b9a276aac2aa6e1a1d994b8f630beb51b88bb9ad`. Il exige que les fins sans image d’arrivée signalent le contact non confirmé. Les [huit groupes 48717283891](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48717283891) sont réussis. Chromium totalise 331 décisions, 993 champs, 979 images et 2514 liens.
+
+La [continuité](series-22-continuity.json) retrouve 175 mesures identiques, 8 551 gestes, 4 945 en continuation et 866 séries. Les traces SS08 et SS09 sont inchangées. Le registre historique est identique et aucun emplacement blanc antérieur n’a disparu.
+
+### Prochaine série
+
+Préserver les 28 comparaisons de translation, les 13 interruptions décrites et le reset L6 de séquence 279. A191, A269 et A298 restent sans vignette. Les recadrages A13/A270/A299 exposent les différences. A331 reprend depuis le contour mesuré après A330. Les 351 amorces « The return of action… » ont disparu de SS05.
+
+SS01 garde 39 Why de plus de 45 mots, dont A440. SS05 en garde 11, et A383/A388 restent denses. PRTL manque 58 candidats Why et 58 candidats Check. STCK manque 15 candidats Check. LF52 A155–156 conserve un réajustement insuffisamment expliqué, et A23 ne montre pas la sélection dans ses deux vignettes identiques. Garder l’étude ouverte aux 21 jeux, avec les mêmes budgets et des corrections exclusivement génériques.
+
+Un redémarrage a imposé une restauration depuis les commits et les artefacts conservés. Aucun rejeu supplémentaire n’a servi à cette récupération. Les détails et les limites des contrôles locaux figurent au bilan.
 
 ## Série 21 · Terminée · SS01 et SS05
 

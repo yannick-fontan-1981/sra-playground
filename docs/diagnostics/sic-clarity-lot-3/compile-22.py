@@ -13,6 +13,9 @@ assert all(r['verified'] and r['sourceSha']==source for r in reports)
 assert len({r['sourceTreeFingerprint'] for r in reports})==1
 ratings=read(here/'series-22-rating-review.json')
 baseline=read(here/'series-22-baseline.json')
+manifest=read(here/'series-22-manifest.json')
+assert manifest['strictSource']==source
+assert manifest['strict']['status']=='verified-with-retained-browser'
 signed=read(here/'series-22-review.json')['decisions']
 previous=read(here/'series-21-review.json')['decisions']
 channels=['Why','Check','Observed']
@@ -73,6 +76,7 @@ active=peak=0
 for _,change in events: active+=change;peak=max(peak,active)
 out=dict(schema='sic.lot3.series22-results.v1',source=source,sourceTreeFingerprint=reports[0]['sourceTreeFingerprint'],
  runs=sorted({r['runId'] for r in reports}),games=rows,browsers=browsers,
+ browserRecheck=manifest['strict']['browserRecheck'],
  totals=dict(games=21,levels=141,actions=3909,fields=11727,white=sum(r['white'] for r in rows),orange=sum(r['orange'] for r in rows),
   whiteBefore=sum(v['before'] for r in rows for v in r['counts'].values())),
  execution=dict(timings=timings,peakConcurrentGames=peak,nativeWallMs=sum(r['wallMs'] for r in timings),
@@ -88,6 +92,8 @@ Les 21 parcours sont rejoués depuis L1 sur le même SHA. Ils totalisent 141 niv
 
 Les cinq axes sont également pondérés. Les quatre premiers sont des jugements éditoriaux. La couverture décisive mesure la présence des trois candidats, de leurs faits et d’une preuve préalable. La couleur reste indépendante de la note.
 
+La moyenne conserve la fraction exacte de couverture avant l’arrondi final au dixième. Les décimales servent au contrôle du calcul. La fraction affichée donne le nombre de moments complets sur le nombre de moments sélectionnés.
+
 Les notes antérieures des 19 autres jeux portaient souvent sur des revues partielles. Les baisses sont détaillées dans le [bilan](series-22.md). Les [résultats complets](series-22-results.json) conservent les fractions avant arrondi, les ancrages et les trois canaux séparés.
 
 '''
@@ -96,7 +102,7 @@ head+='| Jeu | Gestes / niveaux | Avant | Clarté | Fidélité | Enchaînement |
 head+='|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n'
 for r in rows:
  cells=[f"[{r['game']}](series-22.md#{r['game'].lower()})",f"{r['actions']} / {r['levels']}",fr(r['before']['published']),
-  *map(fr,r['axes']),fr(r['mean'],6),'**'+fr(r['published'])+'**',f"{r['white']} ({fr(r['whitePercent'])} %)",f"{r['orange']} ({fr(r['orangePercent'])} %)"]
+  *map(fr,r['axes'][:4]),fr(r['axes'][4],6)+f" ({r['coverage']['complete']}/{r['coverage']['total']})",fr(r['mean'],6),'**'+fr(r['published'])+'**',f"{r['white']} ({fr(r['whitePercent'])} %)",f"{r['orange']} ({fr(r['orangePercent'])} %)"]
  head+='| '+' | '.join(cells)+' |\n'
 old=(here/'SCORES.md').read_text()
 (here/'SCORES.md').write_text(head+'\n'+old[old.index('## Série 21'):])

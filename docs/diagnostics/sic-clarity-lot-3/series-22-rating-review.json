@@ -123,7 +123,7 @@
     },
     "action": 3,
     "plus": "La sélection est localisée au départ et à l’arrivée, en conservant l’immobilité.",
-    "limite": "Le Check de A1 reste absent, avec 31 moments décisifs complets sur 32. Les mouvements des deux participants restent difficiles à suivre dans les retours."
+    "limite": "Le candidat Check de A1 reste absent, avec 31 moments décisifs complets sur 32. Les mouvements des deux participants restent difficiles à suivre dans les retours."
   },
   "LF52": {
     "axes": [
@@ -312,7 +312,7 @@
     },
     "action": 40,
     "plus": "La marche, la prochaine poussée et le transfert sont distingués.",
-    "limite": "Trois gestes restent sans vignette. A440 conserve un Why de 65 mots."
+    "limite": "Trois gestes restent sans vignette. Les recadrages restent petits, sans axes ni origine affichée. A440 conserve un Why de 65 mots."
   },
   "SS05": {
     "axes": [
@@ -354,7 +354,7 @@
     },
     "action": 33,
     "plus": "Le contrôle suit maintenant la pile voisine vers la tuile.",
-    "limite": "A33 reste orange. 15 Check sont absents, dont huit moments décisifs incomplets sur 30. Le résultat ne suffit pas à décrire toute la trajectoire."
+    "limite": "A33 reste orange. 15 candidats Check sont absents, dont huit moments décisifs incomplets sur 30. Le résultat ne suffit pas à décrire toute la trajectoire."
   },
   "SU15": {
     "axes": [

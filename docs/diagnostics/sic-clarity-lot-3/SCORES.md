@@ -1,32 +1,40 @@
 # Lecture des 21 jeux du lot 3
 
-Les notes évaluent l’anglais composé. Le lien du jeu ouvre sa revue et le SHA désigne la source rejouée. Les quatre premiers axes portent sur les gestes relus. Une moyenne entre jeux mélangerait des périmètres différents. Aucun score ne vaut admission en blanc.
+## Série 22
 
-Le [barème](../sic-choice-rationale-109/explainability-rubric.md) donne le même poids aux cinq axes. Dans la colonne « Périmètre », le rapport indique les moments disposant des trois champs, des faits et d’une preuve déjà connue parmi les moments décisifs du rejeu complet. Les lignes antérieures à la série 18 utilisent, lorsqu’il est disponible, le [calcul vérifiable](decisive-coverage.json) fondé sur les événements d’exécution. L’entrée, la fin, les variantes nouvelles, les contradictions et les reprises y sont recherchées sur le parcours entier, y compris hors de la revue humaine. La simple présence d’un texte lui permet de compter dans cet indicateur. Elle ne dit rien de sa qualité.
+Les 21 parcours sont rejoués depuis L1 sur le même SHA. Ils totalisent 141 niveaux et 3 909 gestes. Le reset historique de SS01 L6 reste décrit séparément.
 
-| Jeu | SHA | Périmètre | Clarté | Fidélité | Enchaînement | Preuves | Couverture | Note sur 5 |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [AMZE](amze-native-review-86c99.json) | `86c99` | 34 gestes, 6 niveaux | 3,8 | 4,5 | 3,0 | 4,3 | 5,0 | **4,1** |
-| [CAVA](cava-native-review-4ebc92.json) | `4ebc92` | 5 transferts | 4,0 | 4,0 | 2,5 | 4,0 | 5,0 | **3,9** |
-| [CLRS](clrs-native-review-86c99.json) | `86c99` | 84 textes, 24 contrôles visuels | 3,5 | 3,0 | 3,0 | 4,0 | 5,0 | **3,7** |
-| [DAME](dame-native-review-ff9333.json) | `ff9333` | 9 gestes | 3,0 | 4,0 | 2,5 | 3,5 | 5,0 | **3,6** |
-| [ELAS](elas-native-review-ff9333.json) | `ff9333` | 15 gestes | 3,0 | 4,0 | 2,5 | 3,5 | 5,0 | **3,6** |
-| [KA59](ka59-native-review-150118.json) | `150118` | 107 gestes de L7 | 2,0 | 3,0 | 2,0 | 3,0 | 0,9 | **2,2** |
-| [LF52](lf52-native-review-150118.json) | `150118` | 8 gestes de L1 | 3,5 | 4,0 | 2,5 | 3,5 | 5,0 | **3,7** |
-| [LIFE](life-native-review-ff9333.json) | `ff9333` | 15 chaînes, 45 gestes | 3,0 | 3,5 | 2,5 | 3,5 | 5,0 | **3,5** |
-| [LKEY](lkey-native-review-b6a4e4.json) | `b6a4e4` | 44 gestes | 3,0 | 3,5 | 2,0 | 3,5 | 3,8 | **3,2** |
-| [LP85](lp85-native-review-26a616.json) | `26a616` | 34 gestes | 3,5 | 4,0 | 3,0 | 3,5 | 5,0 | **3,8** |
-| [POLA](series-14-POLA-review.json) | `1249f740` | 40 gestes, 16/22 moments | 3,5 | 4,0 | 3,5 | 4,0 | 3,6 | **3,7** |
-| [PRTL](prtl-native-review-ff9333.json) | `ff9333` | A8–25 | 3,0 | 4,0 | 2,0 | 3,0 | 5,0 | **3,4** |
-| [SIGN](sign-native-review-804e4e.json) | `804e4e` | 29 gestes | 3,5 | 3,5 | 3,0 | 3,0 | 3,4 | **3,3** |
-| [SMLP](series-14-SMLP-review.json) | `1249f740` | 59 gestes, 27/27 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
-| [SS01](series-21.md) | `7fd52f2c` | 444 gestes, 97/97 moments | 4,2 | 4,4 | 4,3 | 4,4 | 5,0 | **4,5** |
-| [SS05](series-21.md) | `7fd52f2c` | 393 gestes, 71/71 moments | 4,3 | 4,5 | 4,3 | 4,4 | 5,0 | **4,5** |
-| [STCK](series-11-STCK-review.json) | `0d2bc0fc` | 52 gestes, 20/30 moments | 3,5 | 4,0 | 3,0 | 3,5 | 3,3 | **3,5** |
-| [SU15](series-15-SU15-review.json) | `e8319a47` | 122 gestes, 49/49 moments | 3,0 | 3,3 | 2,7 | 3,0 | 5,0 | **3,4** |
-| [SYME](series-13-SYME-review.json) | `e3ecfceb` | 78 gestes, 29/29 moments | 4,2 | 4,7 | 4,3 | 4,8 | 5,0 | **4,6** |
-| [TN36](series-16-TN36-review.json) | `a6e4699b` | 138 gestes, 45/53 moments | 3,5 | 4,1 | 3,3 | 3,9 | 4,2 | **3,8** |
-| [WEAV](series-08-WEAV-review.json) | `6b8cfd8d` | 50 gestes, 38/38 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
+Les cinq axes sont également pondérés. Les quatre premiers sont des jugements éditoriaux. La couverture décisive mesure la présence des trois candidats, de leurs faits et d’une preuve préalable. La couleur reste indépendante de la note.
+
+La moyenne conserve la fraction exacte de couverture avant l’arrondi final au dixième. Les décimales servent au contrôle du calcul. La fraction affichée donne le nombre de moments complets sur le nombre de moments sélectionnés.
+
+Les notes antérieures des 19 autres jeux portaient souvent sur des revues partielles. Les baisses sont détaillées dans le [bilan](series-22.md). Les [résultats complets](series-22-results.json) conservent les fractions avant arrondi, les ancrages et les trois canaux séparés.
+
+Source vérifiée `78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95`.
+
+| Jeu | Gestes / niveaux | Avant | Clarté | Fidélité | Enchaînement | Preuves | Couverture | Moyenne avant arrondi | Publiée | Blancs | Orange |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [AMZE](series-22.md#amze) | 34 / 6 | 4,1 | 3,8 | 4,5 | 3,0 | 4,3 | 5,000000 (12/12) | 4,120000 | **4,1** | 40 (39,2 %) | 62 (60,8 %) |
+| [CAVA](series-22.md#cava) | 83 / 6 | 3,9 | 3,5 | 3,9 | 3,2 | 3,3 | 5,000000 (27/27) | 3,780000 | **3,8** | 11 (4,4 %) | 238 (95,6 %) |
+| [CLRS](series-22.md#clrs) | 84 / 6 | 3,7 | 3,5 | 3,0 | 3,0 | 4,0 | 5,000000 (26/26) | 3,700000 | **3,7** | 144 (57,1 %) | 108 (42,9 %) |
+| [DAME](series-22.md#dame) | 65 / 6 | 3,6 | 3,1 | 4,0 | 3,1 | 3,4 | 5,000000 (25/25) | 3,720000 | **3,7** | 14 (7,2 %) | 181 (92,8 %) |
+| [ELAS](series-22.md#elas) | 268 / 6 | 3,6 | 3,0 | 3,8 | 2,8 | 3,2 | 5,000000 (31/31) | 3,560000 | **3,6** | 18 (2,2 %) | 786 (97,8 %) |
+| [KA59](series-22.md#ka59) | 311 / 7 | 2,2 | 3,0 | 3,6 | 2,9 | 3,2 | 4,843750 (31/32) | 3,508750 | **3,5** | 43 (4,6 %) | 890 (95,4 %) |
+| [LF52](series-22.md#lf52) | 713 / 10 | 3,7 | 3,1 | 3,5 | 2,6 | 2,9 | 5,000000 (72/72) | 3,420000 | **3,4** | 52 (2,4 %) | 2087 (97,6 %) |
+| [LIFE](series-22.md#life) | 139 / 6 | 3,5 | 3,2 | 3,7 | 3,0 | 3,1 | 5,000000 (27/27) | 3,600000 | **3,6** | 37 (8,9 %) | 380 (91,1 %) |
+| [LKEY](series-22.md#lkey) | 119 / 6 | 3,2 | 3,3 | 3,7 | 2,9 | 3,2 | 5,000000 (37/37) | 3,620000 | **3,6** | 32 (9,0 %) | 325 (91,0 %) |
+| [LP85](series-22.md#lp85) | 189 / 8 | 3,8 | 3,5 | 4,0 | 3,2 | 3,4 | 5,000000 (34/34) | 3,820000 | **3,8** | 43 (7,6 %) | 524 (92,4 %) |
+| [POLA](series-22.md#pola) | 40 / 6 | 3,7 | 3,6 | 4,0 | 3,7 | 4,0 | 5,000000 (22/22) | 4,060000 | **4,1** | 8 (6,7 %) | 112 (93,3 %) |
+| [PRTL](series-22.md#prtl) | 108 / 6 | 3,4 | 2,7 | 3,4 | 2,1 | 2,8 | 4,500000 (36/40) | 3,100000 | **3,1** | 33 (10,2 %) | 291 (89,8 %) |
+| [SIGN](series-22.md#sign) | 271 / 6 | 3,3 | 3,5 | 3,7 | 3,4 | 3,2 | 5,000000 (26/26) | 3,760000 | **3,8** | 50 (6,2 %) | 763 (93,8 %) |
+| [SMLP](series-22.md#smlp) | 59 / 6 | 4,4 | 4,0 | 4,5 | 4,0 | 4,5 | 5,000000 (27/27) | 4,400000 | **4,4** | 19 (10,7 %) | 158 (89,3 %) |
+| [SS01](series-22.md#ss01) | 444 / 8 | 4,5 | 4,4 | 4,5 | 4,5 | 4,5 | 5,000000 (101/101) | 4,580000 | **4,6** | 1201 (90,2 %) | 131 (9,8 %) |
+| [SS05](series-22.md#ss05) | 393 / 8 | 4,5 | 4,5 | 4,6 | 4,5 | 4,6 | 5,000000 (79/79) | 4,640000 | **4,6** | 1061 (90,0 %) | 118 (10,0 %) |
+| [STCK](series-22.md#stck) | 52 / 6 | 3,5 | 3,5 | 3,9 | 3,1 | 3,6 | 3,666667 (22/30) | 3,553333 | **3,6** | 0 (0,0 %) | 156 (100,0 %) |
+| [SU15](series-22.md#su15) | 122 / 9 | 3,4 | 3,2 | 3,5 | 2,9 | 3,0 | 5,000000 (50/50) | 3,520000 | **3,5** | 0 (0,0 %) | 366 (100,0 %) |
+| [SYME](series-22.md#syme) | 78 / 6 | 4,6 | 4,2 | 4,7 | 4,3 | 4,8 | 5,000000 (29/29) | 4,600000 | **4,6** | 0 (0,0 %) | 234 (100,0 %) |
+| [TN36](series-22.md#tn36) | 138 / 7 | 3,8 | 3,6 | 4,1 | 3,5 | 3,9 | 5,000000 (53/53) | 4,020000 | **4,0** | 0 (0,0 %) | 414 (100,0 %) |
+| [WEAV](series-22.md#weav) | 199 / 6 | 4,4 | 4,0 | 4,5 | 4,0 | 4,5 | 5,000000 (38/38) | 4,400000 | **4,4** | 0 (0,0 %) | 597 (100,0 %) |
 
 ## Série 21
 
