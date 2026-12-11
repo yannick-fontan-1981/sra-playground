@@ -112,6 +112,19 @@ jobs:
             mv "$group" native/
           done
           node --max-old-space-size=6400 scripts/verify-sic-lot5-reprojection.mjs "$SOURCE" native before report
+      - name: Recheck the four editorial reviews against the activated Chromium fields
+        run: |
+          D=docs/diagnostics/sic-clarity-lot-5
+          mkdir check
+          for g in SS06 SS08 SS09; do
+            (cd "native/$g"; zip -q -0 "../../check/$g.zip" fields.json source.sha run.jsonl.audit.jsonl "$g-browser.json")
+            (cd native; zip -q -0 "../check/verified-$g.zip" "$g/fields.json" "$g/source.sha" "$g/run.jsonl.audit.jsonl" "$g/$g-browser.json")
+          done
+          python "$D/verify-c6-a.py" --rendered check/verified-SS0{6,8,9}.zip --out report/series-a.json
+          python "$D/verify-c5-b.py" check/SS0{6,8,9}.zip --campaign6 --extend --published --out report/series-b-transfers.json
+          python "$D/verify-c6-b.py" check/SS0{6,8,9}.zip --rendered check/verified-SS0{6,8,9}.zip --out report/series-b-approach.json
+          python "$D/verify-c6-c.py" native/LS20,LS19,TR87 before/verified-route-1/LS20,LS19,TR87 native/LS20,LS19,TR87 > report/series-c.jsonl
+          python "$D/verify-c6-d.py" native --rendered native > report/series-d.json
       - if: always()
         uses: actions/upload-artifact@v4
         with:
