@@ -86,8 +86,143 @@
         "pairesVues": 4,
         "essaisMoteur": 0,
         "reserve": false,
-        "prochaineEtape": "Construire le premier contraste L1 depuis les pixels et vérifier sa résolubilité publique."
+        "prochaineEtape": "Premier contraste réalisé dans G03/README.md. La suite est décrite dans REPRISE.md."
       }
+    },
+    {
+      "lot": "G03",
+      "regle": "R04",
+      "question": "Quelle interrogation peut encore changer la réponse quand le paquet courant est identique ?",
+      "statut": "Faisabilité du premier contraste public établie. Pilote incomplet.",
+      "univers": "Prismes",
+      "universDeDeveloppement": 1,
+      "universPrevus": 3,
+      "brancheExperience": "experiment/sic-g03-r04-prismes-20261211",
+      "parent": "f8ce67dbf7e4df0eb8a3c65843015ea2c527006b",
+      "baseMoteurNonExecutee": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+      "mainObserveAvantTravail": "a892ea9f7bde40ee8f3b8d13615660591a5d0441",
+      "gel": "823c905f083f7b93c2175f8291ccf12eaadbe510",
+      "sourcePremierEssai": "f1f118d41fb91ce0370d062538be6c5c0645419d",
+      "sourceJeuHumain": "1f281c150218840ef8806200bf1fcc916ae515d6",
+      "sourceFinale": "cfe78bac3422eb31f6ad17e2cdf01352db7f628a",
+      "protocole": "experiments/sic-g03-r04/PROTOCOLE.md",
+      "bilan": "G03/README.md",
+      "provenance": "G03/SOURCES.md",
+      "commitBilan": "3a0cdff8f83ac37fd9aae0c97676264d35bf2383",
+      "certificat": "G03/certificat.json",
+      "sha256": "6712dc1a8612214dbaf225759b5d45198af985e750c0ea8167c406086042573e",
+      "sortiesReproduitesDepuisGitHub": true,
+      "limites": {
+        "depart": "L1",
+        "gestes": 6,
+        "ticks": 6,
+        "acquisitionIncluse": 3,
+        "groupesParControle": 12000,
+        "reprise": false
+      },
+      "interface": {
+        "taille": [
+          64,
+          64
+        ],
+        "commande": "ACTION6",
+        "clics": 4096,
+        "classes": 8,
+        "transitions": 20480
+      },
+      "temoinPublic": {
+        "type": "Lecteur et politique spécialisés sur les observations publiques",
+        "conditions": {
+          "clear": {
+            "worlds": 64,
+            "wins": 64,
+            "abstentions": 0,
+            "repeat": 32,
+            "change": 32,
+            "gestures": 384,
+            "mirrored": 64
+          },
+          "repair": {
+            "worlds": 64,
+            "wins": 64,
+            "abstentions": 0,
+            "repeat": 0,
+            "change": 64,
+            "gestures": 384,
+            "mirrored": 64
+          },
+          "conflict": {
+            "worlds": 64,
+            "wins": 64,
+            "abstentions": 0,
+            "repeat": 0,
+            "change": 64,
+            "gestures": 384,
+            "mirrored": 64
+          },
+          "blind": {
+            "worlds": 64,
+            "wins": 0,
+            "abstentions": 64,
+            "repeat": 0,
+            "change": 64,
+            "gestures": 320,
+            "mirrored": 64
+          }
+        },
+        "gagnables": 192,
+        "victoires": 192,
+        "gestesGagnables": 1152,
+        "abstentionsHorsDenominateur": 64,
+        "gestesControles": 320,
+        "groupesUnion": 462,
+        "pairesPaquetIdentique": 16,
+        "choixSurCommunA5": false,
+        "garantieSansPremiereLiaison": false,
+        "garantieEnCinqGestes": false,
+        "lectureClaire": {
+          "repetitions": 32,
+          "changements": 32,
+          "inversionsIsoleesDeSigne": 128
+        }
+      },
+      "complement": {
+        "recu": "G03/rivaux.json",
+        "casClairs": 64,
+        "rivauxFixes": 4,
+        "victoiresJustifieesParRival": 32,
+        "victoiresAvecDevinettesParRival": 48,
+        "arretsA5DuTemoinSansAssociation": 64
+      },
+      "jeuHumain": {
+        "recu": "G03/tableaux.json",
+        "tableaux": 6,
+        "gestesParTableau": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "vuesControlees": [
+          "800x600",
+          "390x844"
+        ],
+        "avisHumainsRecueillis": 0,
+        "sha256Html": "4a63613fd214dc09d6d3edec9e809fb1170802b5b5bb0698547122140acaf177"
+      },
+      "limite": "Une règle géométrique spécialisée reste suffisante. Le transfert du moteur est indéterminé.",
+      "essaisMoteur": 0,
+      "score": null,
+      "degreRegleGenerale": 0,
+      "promotion": false,
+      "correction": false,
+      "reserve": false,
+      "g04": false,
+      "integrationMain": false,
+      "publication": false,
+      "prochaineEtape": "G03, proposer un second contraste de développement qui dissocie le branchement et la valeur de la prochaine mesure."
     }
   ]
 }

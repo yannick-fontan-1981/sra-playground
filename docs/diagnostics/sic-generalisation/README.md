@@ -2,15 +2,18 @@
 
 **Plan G01–G06 · 11 décembre 2026 · Branche `docs/sic-generalisation-composition-20261209`**
 
-**G02 · R04 clos sur le banc P09** · [Bilan](G02/README.md) · [Registre des qualifications](registre.json) · [Première sonde sur main](G02/MAIN.md) · [Reprise G03](REPRISE.md)
+**G03 · Premier contraste R04 établi** · [Prismes, bilan et exemple jouable](G03/README.md) · [Certificat](G03/certificat.json) · [Reprise](REPRISE.md)
+
+**G02 · R04 clos sur le banc P09** · [Bilan](G02/README.md) · [Registre des qualifications](registre.json) · [Première sonde sur main](G02/MAIN.md)
 
 **G01** · [Bilan initial](G01/README.md) · [20 hypothèses](G01/INDEX.md) · [98 épreuves proposées](G01/epreuves.csv)
 
 | Règle examinée | Preuve | Décision |
 | --- | --- | --- |
-| R04 · Décider de répéter un essai | Sur le banc P09, plan distinct à A4, première lecture à A5, répétition stérile à A6. Sur main, écart à A1 avant l’occasion de décider. | Observation historique de degré 1. Préférence contredite pour ce composeur. Règle générale au degré 0, indéterminée sur main. [Construire le contraste L1 indépendant](G02/G03.md). |
+| R04 · Décider de répéter un essai | Sur le banc P09, plan distinct à A4, première lecture à A5, répétition stérile à A6. Sur main, écart à A1 avant l’occasion de décider. | Observation historique de degré 1. Préférence contredite pour ce composeur. Règle générale au degré 0, indéterminée sur main. [Préparation](G02/G03.md). |
+| R04 · Prismes depuis L1 | 16 paquets communs, choix sûrs opposés. Le témoin visuel gagne 192 parties sur 192 et s’abstient dans 64 contrôles séparés. | Faisabilité du premier contraste. Une règle de branchement suffit encore. [Bilan G03](G03/README.md). |
 
-Le registre complète les fichiers générés de G01 sans changer leur provenance. Les qualifications restent propres à la version, aux observations accessibles et à l’obligation. Les deux modèles de préparation de G03 ne comptent aucun essai moteur.
+Le registre complète les fichiers générés de G01 sans changer leur provenance. Les qualifications restent propres à la version, aux observations accessibles et à l’obligation. Les deux modèles préparatoires et Prismes ne comptent aucun essai moteur. Les six tableaux humains partagent un seul mécanisme. Ils ne constituent ni six univers ni une réserve.
 
 La question directrice est de savoir si, avant d’exécuter le moteur, on peut prévoir ses réussites, ses échecs et ses incertitudes à partir des raisonnements qu’un jeu exige. Chaque prévision doit préciser **quels faits le SRA saura acquérir, quelle décision ils justifieront et comment l’effet sera utilisé**. Une victoire par raccourci peut contredire notre explication du jeu tout en restant une victoire.
 
@@ -49,6 +52,9 @@ La graduation est cumulative pour une promotion. Un dossier incomplet conserve s
 1. **Commencer sans horloge.** Tester la décision de répéter ou de changer une interrogation. Une commande acceptée peut ne réduire aucune incertitude. Une observation nouvelle ou un nouveau prérequis peut la rendre utile. Écarter du premier domaine les délais, les effets cumulatifs et les réponses aléatoires. Conserver les essais admissibles dont le résultat reste inconnu.
 2. **Deux autres candidats.** Obtenir l’accès avant de mesurer un effet, puis préserver une ressource jusqu’à son dernier usage requis. Qualifier séparément leur découverte et leur exécution avant de les composer.
 3. **Pilote G03.** Pour une règle, construire trois univers indépendants. Dans chacun, prévoir cinq situations dont au moins une ambiguë et une contradictoire. Ajouter cinq contre-épreuves à l’échelle de la règle. Affecter des structures entières à la réserve avant de régler le moteur. Vérifier que des changements cosmétiques ne sont pas comptés comme des univers. Suspendre l’extension si le pilote ne permet pas de départager la règle, le coût et les raccourcis.
+
+   **Avancement du 11 décembre** · Prismes établit la faisabilité du premier contraste public avec un étalonnage payé et deux choix opposés à vue identique. Les variantes de son plateau restent dans le même univers. Le prochain contraste devra séparer la géométrie du gain d’information. Aucune structure réservée créée, aucun passage à G04.
+
 4. **Extension conditionnelle.** Le scénario de dix règles et 200 situations reste une proposition de dimensionnement. La qualité des contrastes et la disponibilité de témoins conditionnent chaque nouvelle série.
 
 Pour chaque mécanisme, croiser apparence conservée ou modifiée et dépendance conservée ou modifiée. Les identifiants, graines, solutions, coordonnées cibles, états internes du jeu et retours futurs restent hors du moteur. L’évaluateur ne peut transmettre aucune destination. La réserve doit rester inaccessible au développement jusqu’au gel. Conserver aussi des cas indécidables comme contrôles d’abstention, séparés des cas gagnables.
