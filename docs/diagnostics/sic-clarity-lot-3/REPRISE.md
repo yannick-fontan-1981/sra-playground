@@ -1,5 +1,9 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Série 21 · En cours · SS01 et SS05
+
+Départ `37ce2552`. Main vérifié à `1e48ce6c`. Le ZIP 16479487415 du run 48693735847 a l’empreinte attendue. Les [lectures chronologiques](series-20-readings.json.gz) de `215cb2d2` fixent les deux parcours avant modification. Le contrôleur compare les candidats au registre de série 20 et vérifie les 1 873 admissions antérieures. À examiner séparément, le reset de séquence 279 et les 31 décisions sans vignette dans SS01. Aucun changement de couleur à ce stade.
+
 ## Série 20 · Terminée · SS01 et SS05
 
 Branche `codex/sic-clarity-lot-3`, départ `3d239957`. Corrections `af963e24`, `2bc0b941`, `a5f67b85`. Premier rejeu depuis L1 réussi (run 48690750190, artefact 16477940693). Empreintes historiques réconciliées sur `4beda3a6`. Le second rejeu [48692480451](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48692480451) sur `e3ba159b` allège le guidage et les énumérations. Artefact 16478531080, SHA-256 `7197582acd9e313c196e22a0cb92ac98f472173088f6c1ec4c7d23deb1efdecf`. La validation locale retrouve les mêmes 837 décisions et preuves. [Revue](series-20.md) et [notes](SCORES.md). Synchronisation après campagne, `origin/main` à `1e48ce6c` déjà intégré. Aucune fusion vers main ni publication.

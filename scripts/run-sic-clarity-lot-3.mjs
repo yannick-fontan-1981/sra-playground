@@ -12,7 +12,7 @@ import { resolutionSentence, resultClauses } from '../src/sic/resolution-languag
 
 const requestPath = 'docs/diagnostics/sic-clarity-lot-3/replay-request.json';
 const request = JSON.parse(readFileSync(requestPath, 'utf8'));
-const quiet = ['series-17', 'series-18', 'series-19', 'series-20'].includes(request.series);
+const quiet = ['series-17', 'series-18', 'series-19', 'series-20', 'series-21'].includes(request.series);
 const allowed = ['PRTL', 'KA59', 'LF52', 'AMZE', 'CAVA', 'CLRS', 'DAME', 'ELAS', 'LIFE', 'LKEY', 'LP85', 'POLA', 'SIGN', 'SMLP', 'SS01', 'SS05', 'STCK', 'SU15', 'SYME', 'TN36', 'WEAV'];
 assert.ok(Array.isArray(request.games) && request.games.length && request.games.length <= 3);
 assert.equal(new Set(request.games).size, request.games.length);

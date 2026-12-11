@@ -22,13 +22,13 @@ const counts = { SS01: [36,32,42,79,61,116,37,41], SS05: [36,65,51,87,31,26,59,3
 const previous = local('series-17-review.json');
 const rounds = [[...previous.decisions, { ...previous.witness, approved: ['Check', 'Observed'] }],
   local('series-18-review.json').decisions];
-assert.ok(['series-18', 'series-19', 'series-20'].includes(request.series));
+assert.ok(['series-18', 'series-19', 'series-20', 'series-21'].includes(request.series));
 const series = Number(request.series.slice('series-'.length));
 const revision = series >= 19;
 if (revision) {
   assert.equal(request.phase, 'strict');
   rounds.push(local('series-19-review.json').decisions);
-  if (series === 20) rounds.push(local('series-20-review.json').decisions);
+  for (let i=20; i<=series; i++) rounds.push(local('series-'+i+'-review.json').decisions);
 }
 const address = (game, sequence) => game + '-' + sequence;
 const sampleId = sample => address(sample.game, sample.sequence);
@@ -72,7 +72,17 @@ if (revision) {
     assert.equal(inherited, minimum);
   }
 }
-if (series === 20) {
+if (series === 21) {
+  for (const [game, total] of [['SS01',1028], ['SS05',845]]) {
+    const prior = rounds[3].filter(r=>r.game===game);
+    assert.equal(prior.reduce((n,r)=>n+r.approved.length,0),total);
+    const required = game === 'SS01'
+      ? [...prior.filter(r=>/^\d+ pixels? changed/.test(r.text.Observed)).map(r=>r.action), 279,280]
+      : [153,169,229,261,286,288,294];
+    for (const n of required) assert.ok(targets[game].includes(n),address(game,n)+' missing browser witness');
+  }
+}
+if (series >= 20) {
   for (const [game, minimum, missing] of [['SS01',710,26],['SS05',626,32]]) {
     // Reserved candidates never enter the exact registry. Check them too so
     // the editorial comparison and the scoring refer to the code under test.

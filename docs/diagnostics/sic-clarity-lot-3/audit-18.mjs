@@ -13,7 +13,7 @@ import { resolutionSentence, resultClauses } from '../../../src/sic/resolution-l
 
 const root = process.argv[2], read = path => JSON.parse(readFileSync(join(root,path)));
 const report = read('report.json'), source = report.sourceSha;
-assert.ok(report.verified && ['series-18','series-19','series-20'].includes(report.series));
+assert.ok(report.verified && ['series-18','series-19','series-20','series-21'].includes(report.series));
 const series = report.series.slice('series-'.length);
 const revision = Number(series) >= 19;
 assert.deepEqual(report.games.map(g=>g.code),['SS01','SS05']);
@@ -27,7 +27,12 @@ const fields={Why:'reason',Check:'expectation',Observed:'result'}, coverage={};
 // The native readings came from run 48658732686, artifact 16462736649 (S18)
 // and run 48680611424, artifact 16473821294 (S19). The original observations
 // are still checked independently against the frozen physical reference.
-const reference = series === '20' ? {
+// S20 run 48693735847, artifact 16479487415. The signed candidates
+// are compared to the S20 review, the command timeline to both replays.
+const reference = series === '21' ? {
+  number:20, source:'215cb2d2278c97b539ae341c3d94620ef0a96b88', approved:{SS01:1028,SS05:845},
+  digest:'1d01d24ad2bdee68e68e4213862071e3de53805507c0e12ff81e6d6e5f78482d',
+} : series === '20' ? {
   number:19, source:'d57682d259227060037e239373a2441ba6444737', approved:{SS01:710,SS05:626},
   digest:'1a2310daee7a82b40dc63da6a7c5d30dfb70bc7f34d2d7e8fcb697fb940bc57c',
 } : {
@@ -130,7 +135,7 @@ for(const {code:game,actions,verified,comparison} of report.games) {
       row.text[label]=value;
       // Compare the actual candidate offered to the viewer. The complete native
       // reading can concatenate several alternatives for a single observation.
-      const changed=series==='20' ? value!==approved.get(n).text[label] : texts[label]!==orig.candidate[label];
+      const changed=Number(series)>=20 ? value!==approved.get(n).text[label] : texts[label]!==orig.candidate[label];
       if(changed)row.changed.push(label);
       if(!value||!available||value===r.legacy[label]||(field==='result'&&!resultReady)) continue;
       const input={gameCode:game,field,choice,clause,legacy:r.legacy[label],palette:a.publicBefore.palette,
@@ -148,7 +153,7 @@ for(const {code:game,actions,verified,comparison} of report.games) {
         negativeControls++;
       }
     }
-    if(series==='20') {
+    if(Number(series)>=20) {
       const priorDecision=approved.get(n);
       assert.equal(priorDecision.level,row.level);
       for(const field of ['beforeSha256','afterSha256'])assert.equal(row.proof[field],priorDecision.proof[field]);
