@@ -5,7 +5,7 @@ import { compatiblePorts, placedPorts, portAgreement, portCells, portNeighbors, 
 import { portPairingLandmarks } from './choice-port-pairing.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, count, noun, pair, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, cellGroup, count, noun, pair, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 type Boards = { before: NativeRows; after: NativeRows; frames?: readonly NativeRows[] };
@@ -132,6 +132,19 @@ function shapeFinding(r: DirectionalReturn, choice: CapturedChoiceRationale, boa
     const object = cells.size === 1 ? noun('cell',{location:grid(cells.sorted()[0]!)}) :
       count('cell',cells.size,undefined,verb === 'occupy' ? 'new' : undefined);
     reports.push(action(verb,{subject:such('it'),object,tense:'past'}));
+  }
+  // A newly occupied cell need not be a connection. Only compare markers on
+  // the two isolated, fully sampled bodies, never the control cell itself.
+  const markers = (body: PointSet, cells: typeof prior) =>
+    new PointSet([...body].filter(p => cells.get(pointKey(p))?.value === f.marker));
+  const oldPorts = markers(previous,prior), newPorts = markers(next,current);
+  if (oldPorts.size && newPorts.size && Array.isArray(q.connectionCounts) && oldPorts.size === q.connectionCounts[part] && !oldPorts.equals(newPorts)) {
+    const appear = newPorts.difference(oldPorts), disappear = oldPorts.difference(newPorts);
+    for (const [set,verb] of [[appear,'appear'],[disappear,'disappear']] as const) {
+      if (!set.size) continue;
+      const subject = set.size === 1 ? noun('connection',{article:'a'}) : count('connection',set.size);
+      reports.push(action(verb,{subject,tense:'past', ...(set.size <= 4 ? {location:cellGroup(...set.sorted().map(grid))} : {})}));
+    }
   }
   reports.push(action('stay',{subject: f.views.length === 2 ? noun('piece',{modifier:'other'})
     : noun('piece',{modifier:'other',plural:true}),manner:'in place',tense:'past'}));

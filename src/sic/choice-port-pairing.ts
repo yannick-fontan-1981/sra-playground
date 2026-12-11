@@ -156,11 +156,16 @@ export function portPairingChoiceRationale(facts: PortPairingChoiceFacts, eviden
     // revealedBySelection describes how this control was first recognized.
     // Its cell can move after a geometry change (A202 -> A203), so that flag
     // does not prove that selection revealed the control at its current site.
+    const seen = facts.part === null || !facts.knownBodies?.[facts.part] ? 0 : facts.connectionCounts?.[facts.part];
     clause = sentences(...(facts.control.revealedBySelection ? [] : [action('border', { subject: cell, object: piece })]),
       action('test', { subject: command(facts.input, facts.point), object: cell }),
       check(action('change', { subject: noun('cell', { article: 'this' }),
         object: noun('shape', { of: piece }) })),
-      action('allow', { subject: noun('shape', { modifier: 'different', article: 'a' }),
+      seen && seen > 0 ? relate('so',
+        action('have', {subject: noun('piece', {article:'this'}), object:count('connection',seen)}),
+        action('allow', {subject:noun('change', {article:'this'}), tense:'may', object:noun('pairing',{article:'a', modifier:'different'}),
+          destination:{preposition:'with',term:noun('piece',{modifier:'other',plural:true})}}), 'comma')
+      : action('allow', { subject: noun('shape', { modifier: 'different', article: 'a' }),
         object: noun('pairing', { article: 'a', modifier: 'new', of: noun('connection', { plural: true }) }), tense: 'may',
         destination: { preposition: 'between', term: noun('piece', { plural: true }) } }));
     expected = sentences(action('compare', { object: pair(noun('shape', { of: piece }),
@@ -197,11 +202,15 @@ export function portPairingChoiceRationale(facts: PortPairingChoiceFacts, eviden
     } else {
       if (!facts.rotationProofRef || ![1, 2, 3].includes(facts.measuredTurn)) return undefined;
       cited.push(facts.rotationProofRef);
-      clause = sentences(plan, orientationNeeded, action('show', { subject: measuredReturn(facts.rotationProofRef), tense: 'past',
-        content: turnClause(noun('piece', { modifier: 'selected' }), facts.measuredTurn, facts.input) }),
-      ...(facts.rotationStepsLeft ? [action('require', { subject: noun('rotation', { of: noun('piece', { article: 'this' }) }),
-        object: count('press', facts.rotationStepsLeft, undefined, 'remaining'), instrument: command(facts.input) })] : []),
-      action('repeat', { object: command(facts.input), purpose: action('reach', { object: noun('orientation', { modifier: 'required' }) }) }));
+      const measured = action('show', { subject: measuredReturn(facts.rotationProofRef), tense: 'past',
+        content: turnClause(noun('piece', { modifier: 'selected' }), facts.measuredTurn, facts.input) });
+      // The remaining press count already captures the orientation mismatch.
+      // Keep the witness and the dependency on any other moving pieces.
+      clause = facts.rotationStepsLeft ? sentences(
+        action('require', { subject: noun('orientation', { modifier:'planned' }),
+          object: count('press', facts.rotationStepsLeft, undefined, 'remaining'), instrument: command(facts.input) }), measured, plan)
+        : sentences(plan, orientationNeeded, measured,
+          action('repeat', { object: command(facts.input), purpose: action('reach', { object: noun('orientation', { modifier: 'required' }) }) }));
       expected = check(both(turnClause(piece, facts.measuredTurn), otherPositions()));
     }
   } else if (facts.strategy === 'translate_piece_for_matching') {

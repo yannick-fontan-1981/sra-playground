@@ -4,6 +4,7 @@ import { readFogDisplay, type FogGlyphRoute } from './fog-glyph-route.ts';
 import type { FramedChoiceFacts } from './choice-route-rationales.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
+import { readCompositeCycleDisplay, type CompositeCycleState } from './inset-composite-route.ts';
 import type { CycleGauge } from './inset-cycle-route.ts';
 import type { FramedReserve, ManagedRouteBudget } from './managed-framed-access.ts';
 import { action, check, count, input, noun, pair, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
@@ -96,7 +97,14 @@ export function framedStepChoice(f: FramedChoiceFacts) {
     tense: 'can', purpose: action('restore', { object: reserve }) }));
   if (property) {
     const role = noun(property, { of: motif });
-    why.push(action('change', { subject: role, tense: 'must', purpose: action('match', { object: noun('exit') }) }));
+    // The exit supplies a target ink. It is not a forecast of the next contact.
+    const composite = f.model as CompositeCycleState;
+    const wanted = property === 'color' && f.kind === 'cycle' && same(composite.layout?.color, target)
+      ? composite.layout?.wanted?.ink : undefined;
+    if (wanted !== undefined && Number.isSafeInteger(wanted) && wanted >= 0)
+      why.push(action('change', { subject: motif, tense: 'must', destination: to({kind:'color', ink:wanted, contrast:true}),
+        purpose: action('match', { object: noun('exit') }) }));
+    else why.push(action('change', { subject: role, tense: 'must', purpose: action('match', { object: noun('exit') }) }));
     const earlier = noun('contact', { modifier: 'earlier', article: 'a' });
     if (purpose === 'rotation' && manner) {
       why.push(action('rotate', { subject: motif, manner, tense: 'past', destination: { preposition: 'on', term: earlier } }));
@@ -118,12 +126,11 @@ export function framedStepChoice(f: FramedChoiceFacts) {
     if (next !== distance) why.push(action('reach', { subject: path, object: budget?.endAt
       ? noun(budget.end === 'exit' ? 'exit' : 'station', { location: xy(budget.endAt) }) : noun('destination', { modifier: 'final' }),
       destination: inMoves(distance) }));
-    const gauge = action('cover', { subject: reserve, object: moves(available) });
+    const fundedStop = purpose === 'recharge' && budget?.end === 'exit' && distance <= available;
+    const gauge = action('cover', { subject: fundedStop || property === 'orientation' ? noun('reserve', {modifier:'current'}) : reserve,
+      object: moves(available), ...(fundedStop ? { destination: { preposition: 'without' as const, term: noun('refill', { article: 'a' }) } } : {}) });
     if (distance > available) why.push(relate('so', gauge,
       action('need', { subject: path, object: count('move', distance - available, undefined, 'additional') })));
-    else if (purpose === 'recharge' && budget?.end === 'exit') why.push(relate('so', gauge,
-      action('cover', { subject: such('it'), object: path, tense: 'can',
-        destination: { preposition: 'without', term: noun('refill', { article: 'a' }) } })));
     else why.push(gauge);
     for (const refill of budget?.refills ?? []) {
       if (refill.steps <= f.index || !refill.at) continue;
@@ -132,12 +139,14 @@ export function framedStepChoice(f: FramedChoiceFacts) {
       if (refill.steps !== budget?.nextSteps || !same(refill.at, target))
         why.push(action('reach', { subject: piece, object: stop, destination: inMoves(refill.steps - f.index),
           tense: 'should', purpose: action('increase', { object: reserve, ...rise }) }));
+      else if (fundedStop) why.push(action('increase', { subject: noun('refill', {modifier:'planned'}), object:reserve, ...rise, tense:'should' }));
       else why.push(action('increase', { subject: reserve, ...rise, location: noun('contact'), tense: 'should' }));
     }
     for (const point of step.refills ?? []) if (!same(point, at))
       why.push(action('include', { subject: path, object: noun('refill', { location: xy(point) }) }));
     if (f.kind === 'fog' && step.units !== undefined) why.push(action('predict', { subject: noun('plan'),
-      object: count('move',step.units,undefined,'remaining'), destination: { preposition: 'at', term: xy(target) } }));
+      object: count('move',step.units,undefined,'remaining'),
+      destination: { preposition: 'at', term: property === 'orientation' ? noun('station') : xy(target) } }));
   }
   if (effect === 'charge') {
     tests.push(check(action('increase', { subject: reserve })), check(action('stay', { subject: motif, state: 'unchanged' })));
@@ -147,6 +156,8 @@ export function framedStepChoice(f: FramedChoiceFacts) {
       : action('change', { subject: noun(effect, { of: motif }) })));
     const retained = effect === 'rotation' ? pair(noun('shape'), noun('color')) : noun(effect === 'color' ? 'shape' : 'color');
     tests.push(check(action('remain', { subject: retained, state: 'unchanged' })));
+    if (f.kind === 'fog' && effect === 'rotation' && same(at,target) && step.units !== undefined)
+      tests.push(action('compare', { object: reserve, destination: { preposition:'with', term:count('move',step.units,undefined,'predicted') } }));
     if (effect === 'rotation' && manner && f.rotationContacts === 1) {
       const exit = (f.model as FogGlyphRoute).target;
       if (f.kind === 'fog' && exit?.evidence && exit.at)
@@ -281,6 +292,17 @@ export function framedStepFinding(receipt: DirectionalReturn, choice: CapturedCh
     const color = check.reason === 'color_preserved_shape_and_orientation';
     findings.push(action('change',{subject:noun(color ? 'color' : 'shape',{of:motif}),tense:'past'}),
       action('stay',{subject:pair(noun(color ? 'shape' : 'color'),noun('orientation')),state:'unchanged',tense:'past'}));
+  } else if (f.kind === 'cycle' && check.reason === 'color_changed_with_shape_preserved') {
+    const cycle = (f.model as CompositeCycleState).layout;
+    if (!cycle?.display || !same(at, cycle.color) || !Number.isSafeInteger(cycle.anchorInk) || !Number.isSafeInteger(cycle.displayGround)) return;
+    const left = readCompositeCycleDisplay(before,cycle), right = readCompositeCycleDisplay(after,cycle);
+    if (!left || !right || left.mask !== right.mask || left.ink === right.ink || left.ink < 0 || right.ink < 0) return;
+    findings.push(action('change', { subject:motif, origin:{kind:'color',ink:left.ink,contrast:true},
+      destination:to({kind:'color',ink:right.ink,contrast:true}),tense:'past' }),
+      action('stay', {subject:noun('shape',{article:'its'}),state:'unchanged',tense:'past'}));
+    if (Number.isSafeInteger(cycle.wanted?.ink))
+      findings.push(action('match',{subject:noun('color',{modifier:'new'}), object:noun('color',{of:noun('exit')}),
+        ...(right.ink === cycle.wanted.ink ? {} : {negative:true})}));
   } else findings.push(action('change',{subject:motif,tense:'past'}));
   findings.push(action('change',{subject:reserve,origin:moves(start),destination:to(moves(end)),tense:'past'}));
   return sentences(...findings);
