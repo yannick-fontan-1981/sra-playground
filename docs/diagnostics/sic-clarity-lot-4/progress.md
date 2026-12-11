@@ -2,6 +2,12 @@
 
 Branche codex/sic-clarity-lot-4. [Dernier bilan qualifié](pass-7/README.md) · [Historique](history-pass-7.md).
 
+## 377db73cc40d3ef2453fdffbfd3014ff302cc47e
+
+[356 tests et TypeScript](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48709749199) réussis sur 99461b6d. [Dix groupes](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48710004527) et [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48710004354) lancés sur ce gel. La reconstruction des 21 matrices P7 retrouve les 9 762 certificats, avant toute nouvelle sélection. Les scripts de la campagne 8 vérifient la conservation des images et des positions. La qualification reste à exécuter.
+
+Prochaine action · Extraire les premières divergences dans les groupes terminés. Revoir SS02 A542 puis les neuf autres groupes en gardant les 143 budgets et les champs hérités plus précis.
+
 ## 99461b6d85d01d4ef4971e8271ef5482133a0a25
 
 Les dix groupes reprennent les durées de P7 et les 143 plafonds originaux. Catalogue vérifié sur les reçus 48704722495. Échantillon de 447 à 554 gestes, dont les 219 priorités des 21 jeux. Contrôle de série [48709749199](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48709749199).
