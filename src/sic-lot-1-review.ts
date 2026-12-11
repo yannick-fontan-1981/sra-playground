@@ -1,3 +1,4 @@
+import ninthSeals from './sic-lot-1-ninth-seals.json';
 import eighthSeals from './sic-lot-1-eighth-seals.json';
 import seventhSeals from './sic-lot-1-seventh-seals.json';
 import sixthSeals from './sic-lot-1-sixth-seals.json';
@@ -37,7 +38,8 @@ const names: Record<Field, string> = { reason: 'Why', expectation: 'Check', resu
 const allowed = ['KLOT','GORI','REGN','CD82','DC22','ETAG','EVAS','FITE','FUIT','G50T','GIGO','HOLE','ISOS','KEYD','SB26','SP80','SS03','SS04','SWCH','THER','TU93'];
 const campaign = new URL(location.href).searchParams.get('campaign');
 // The patches are complete projections from the same archived C2 viewer.
-const projection = campaign === '8' ? { directory: 'eighth', seals: eighthSeals } as const
+const projection = campaign === '9' ? { directory: 'ninth', seals: ninthSeals } as const
+  : campaign === '8' ? { directory: 'eighth', seals: eighthSeals } as const
   : campaign === '7' ? { directory: 'seventh', seals: seventhSeals } as const
   : campaign === '6' ? { directory: 'sixth', seals: sixthSeals } as const
   : campaign === '5' ? { directory: 'fifth', seals: fifthSeals } as const
