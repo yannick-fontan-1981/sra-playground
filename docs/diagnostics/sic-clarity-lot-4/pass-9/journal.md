@@ -18,3 +18,18 @@ Le checkout sélectif a demandé la restauration de quelques corpus de tests et 
 À LS19, un premier regroupement des recharges touchait aussi LS20 A20–32. Le regroupement retenu exige trois prévisions, un plafond commun, un ordre strict et au moins une hausse répétée. Les 393 Why du témoin sont inchangés dans la comparaison locale.
 
 Le contrôle local d’A381 sur les images de WA30 A338 puis A371–381 retrouve les douze commandes et les références vers A338 et A327. Ce contrôle ne remplace pas le parcours depuis L1. À MIND, les douze premières décisions suivant une soumission rejetée ont été confrontées aux marques. A13 et A37 illustrent les limites du calcul initial sur une seule règle.
+
+## Vérification des pertes de blanc par substitution
+
+Les sept groupes nécessaires du run 48704722495 et les dix de 48712242669 sont relus avec leurs empreintes ZIP. Le [recalcul hors production](preflight-context.mjs) retrouve exactement les 1 935 positions classées dans P8, avant de tester les 118 pertes récentes. Il remplace seulement les éléments modifiés du choix, puis vérifie le témoin positif en remettant aussi la phrase et la clause précédentes. Les références de session sont normalisées comme pour la signature.
+
+| Sous-ensemble P8 | Contexte antérieur suffisant | Ancienne clause également requise |
+|---|---:|---:|
+| WA30 Why | 54 | 0 |
+| WA30 Check | 0 | 54 |
+| SC25 Why | 0 | 4 |
+| SC25 Check | 4 | 0 |
+| MIND Why | 0 | 1 |
+| MIND Check | 1 | 0 |
+
+Sur les 71 phrases inchangées, 59 relèvent du seul contexte et 12 Check de WA30 sont identiques à la lecture malgré une clause modifiée. Les 47 phrases restantes ont aussi changé. Les [positions précises](preflight-context.json) ne sont pas des admissions. Dans le groupe des 1 817 pertes plus anciennes, les six nouveaux changements de phrase portent sur quatre Check de WA30 et un Why de chacun des jeux GABA et CRAF.
