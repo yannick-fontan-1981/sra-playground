@@ -91,6 +91,23 @@ export function markedProgramChoice(p: ProgramChoice, base: ChoiceRationale) {
       check(action('remain', { subject: remaining, destination: { preposition: 'on', term: others } }))) });
   }
   const cost = p.searchCost;
+  // A single retained turn predicts joint positions, not a layer total at
+  // the source. Multiple possible turns must not be collapsed into one.
+  const turn = p.respondents?.length === 1 ? p.respondents[0] : undefined;
+  if (turn && !round && !p.region && p.kind === 'run_verified_program'
+    && (base.criterion === 'program.run_supported_respondent_forecast' || base.criterion === 'program.compare_unmeasured_surfaces')
+    && facts.respondentForecasts === 1 && p.actor && p.affected.length && p.word.length && p.word.every(natural)
+    && p.word.length === p.sceneMembers.length && /^ACTION[1-5]$/.test(p.action.action_ref)
+    && turn.base.length === 2 && turn.base.every(natural) && turn.targets.length <= p.affected.length
+    && new Set([turn.base, ...turn.targets.map(t => t.base)].map(b => b.join())).size === 1 + turn.targets.length
+    && turn.targets.every(t => t.base.length === 2 && t.base.every(natural) && t.word.length && t.word.every(natural))) {
+    const positions = turn.targets.map(t => ({ base: t.base, layers: t.word.length }));
+    const checks = positions.map(t => check(action('remain', { subject: count('layer', t.layers), location: pixel(t.base) })));
+    if (!positions.length) checks.push(check(action('remain', { subject: noun('stack', { article: 'no', modifier: 'other', plural: true }) })));
+    return choiceRationale(base.criterion, base.clause, { ...facts, next: turn.base, positions }, evidence, {
+      expected: sentences(check(action('stop', { subject: actor, location: pixel(turn.base) })), ...checks),
+    });
+  }
   const target = p.forecast?.length === 1 ? p.forecast[0] : undefined;
   const box = p.affected.length === 1 ? p.affected[0] : undefined;
   if (base.criterion === 'program.run_stack_reduction' && p.kind === 'run_verified_program' && !p.region
@@ -115,7 +132,11 @@ export function markedProgramChoice(p: ProgramChoice, base: ChoiceRationale) {
       check(action('remain', { subject: layers, location: site }))) });
   }
   const region = p.region, insert = p.kind === 'compose_observed_program', remove = p.kind === 'remove_program_operator';
-  if (!region || !selected(region, p.action) || !p.word.every(natural)
+  // The first unfamiliar instruction has no known color yet. Its placeholder
+  // supports a count, never a color prediction.
+  const unknown = insert && p.contactTrial?.pending && p.contactTrial.destination
+    && p.word[0] === -1 && p.word.slice(1).every(natural);
+  if (!region || !selected(region, p.action) || (!p.word.every(natural) && !unknown)
     || p.word.length !== p.sceneMembers.length + (remove ? -1 : 1)) return base;
   const point = center(region);
   const withSite = { ...facts, region, point, editingSite: p.next };
@@ -128,8 +149,19 @@ export function markedProgramChoice(p: ProgramChoice, base: ChoiceRationale) {
       action('insert', { object: noun('instruction', { article: 'this' }), purpose: action('identify', {
         object: noun('stack', { with: noun('mark', { modifier: 'matching' }) }) }) })), withSite, evidence, { expected: display });
   }
-  if ((!insert && !remove) || !p.next || p.next.length !== 2 || !p.next.every(natural) || !p.actor || p.contactTrial) return base;
+  // No visible actor is required to test erasing the final instruction or
+  // refilling an empty display. Neither edit establishes a stationary stack.
+  if ((remove && !p.word.length && !p.next && p.sceneMembers[0]?.join() === region.join())
+    || (insert && !p.sceneMembers.length && p.word.length === 1 && !p.actor && !p.contactTrial)) {
+    return choiceRationale(base.criterion, base.clause, withSite, evidence, { goal: base.goal, expected: display });
+  }
+  if ((!insert && !remove) || !p.next || p.next.length !== 2 || !p.next.every(natural) || !p.actor) return base;
   const expected = sentences(display, check(action('stay', { subject: actor, location: pixel(p.next) })));
+  if (p.contactTrial) {
+    if (!insert || !p.contactTrial.destination || (p.contactTrial.pending && !unknown)
+      || !p.next.every((value, i) => value >= p.actor![i]! && value <= p.actor![i + 2]!)) return base;
+    return choiceRationale(base.criterion, base.clause, withSite, evidence, { goal: base.goal, expected });
+  }
   const vector = facts.measuredMove;
   const contact = facts.interaction === true && vector === undefined;
   const diagonal = facts.interaction === false && Array.isArray(vector) && vector.length === 2

@@ -121,3 +121,36 @@ test('a measured run locates both the projected stop and the targeted stack befo
   }
   assert.equal(program(run, [], [ref]).expected, undefined);
 });
+
+test('one joint forecast checks each projected stack, without choosing an ambiguous outcome', () => {
+  const turn = { base: [15, 19], targets: [{ base: [7, 4], word: [6, 9] }, { base: [21, 18], word: [11] }] };
+  const run: ProgramChoice = { ...edit, kind: 'run_verified_program', region: null, action: { action_ref: 'ACTION5', data: {} },
+    next: null, searchCost: undefined, word: [9], affected: [[3, 7, 5, 9], [21, 19, 23, 22]], respondents: [turn] };
+  assert.match(read(program(run))[1]!, /stops at pixel \(16, 20\).*2 layers remain at pixel \(8, 5\).*1 layer remains at pixel \(22, 19\)/);
+  const empty = { base: [24, 11], targets: [] };
+  assert.match(read(program({ ...run, respondents: [empty], markedTerrain: [[1, 9, 3, 12]] }))[1]!, /no other stacks remain/);
+  assert.equal(program({ ...run, respondents: [turn, empty] }).expected, undefined);
+  assert.equal(program({ ...run, respondents: [{ ...turn, base: [7, 4] }] }).expected, undefined);
+  assert.equal(program(run, [], [ref]).expected, undefined);
+});
+
+test('emptying or refilling the display tests only the edit, with no stationary stack assumed', () => {
+  const erase: ProgramChoice = { ...edit, kind: 'remove_program_operator', word: [], next: null, sceneMembers: [edit.region!] };
+  const empty = read(program(erase))[1]!;
+  assert.match(empty, /0 layers after the edit/);
+  assert.doesNotMatch(empty, /controlled stack/);
+  assert.equal(program({ ...erase, sceneMembers: edit.sceneMembers }).expected, undefined);
+  const refill = read(program({ ...edit, sceneMembers: [], word: [9], actor: null }))[1]!;
+  assert.match(refill, /1 layer after the edit/);
+  assert.doesNotMatch(refill, /controlled stack/);
+});
+
+test('a trial instruction with unknown color only predicts the count and retained editing site', () => {
+  const trial: ProgramChoice = { ...edit, word: [-1, 9], contactTrial: { pending: true, palette: [9, 12], destination: [24, 10, 27, 12] } };
+  const expected = read(program(trial))[1]!;
+  assert.match(expected, /2 layers after the edit.*stays at pixel \(33, 24\)/);
+  assert.doesNotMatch(expected, /color|tile|contact/);
+  assert.equal(program({ ...trial, contactTrial: undefined }).expected, undefined);
+  assert.equal(program({ ...trial, next: [5, 5] }).expected, undefined);
+  assert.equal(program({ ...trial, word: [9, -1] }).expected, undefined);
+});
