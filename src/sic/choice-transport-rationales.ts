@@ -101,7 +101,10 @@ export function coverageMovementChoice(steps: readonly CoverageMovementStep[], m
         ? sentences(motionPlan,action('move',{subject:noun('push',{modifier:'next'}),object:noun('piece',{modifier:'same'}),
             destination:marks.includes(nextLanding)
               ? {preposition:'onto',term:noun('mark',{location:cell(nextLanding)})}
-              : {preposition:'to',term:cell(nextLanding)},tense:'would'}))
+              : {preposition:'to',term:cell(nextLanding)},tense:'would'}),
+            ...(step.projectedMark && marks.includes(step.projectedMark) && !marks.includes(nextLanding)
+              ? [action('be',{subject:noun('destination',{modifier:'planned',of:noun('piece',{article:'this'})}),
+                  object:noun('mark',{location:cell(step.projectedMark)})})] : []))
         : relate('to',motionPlan,action('prepare',{object:noun('placement',{modifier:'next'})}));
   } else if (step.reading && next && nextBody && nextLanding) {
     why=sentences(action('reach',{object:cell(next.before.actor),purpose:action(motion,{object:noun('piece',{location:cell(nextBody)})})}),
@@ -113,7 +116,8 @@ export function coverageMovementChoice(steps: readonly CoverageMovementStep[], m
       action('hold',{subject:noun('piece',{modifier:'placed',plural:true}),object:count('mark',covered,marks.length)})),
       step.after.actor===step.reading.layout.exit
         ? check(action('advance',{subject:noun('level'),destination:{preposition:'at',term:noun('exit',{location:exit})}}))
-        : action('lead',{subject:noun('route'),destination:{preposition:'to',term:noun('exit',{location:exit})}}));
+        : check(action('allow',{subject:noun('placement',{article:'this'}),object:noun('level'),
+            purpose:action('advance',{destination:{preposition:'at',term:noun('exit',{location:exit})}})})));
   }
   return choiceRationale('coverage.'+(gained.length?'hold_new_mark':moved?'prepare_remaining_placement':next?'reach_interaction_stance':'preserve_coverage'),why,
     {step,motion,gained,moved:moved??null,next:next??null,nextBody:nextBody??null,nextLanding:nextLanding??null,marks,covered},evidence,

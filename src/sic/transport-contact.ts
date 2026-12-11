@@ -1,3 +1,4 @@
+import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import { transportContactChoice } from './choice-access-rationales.ts';
 import { explainTransportOccupation } from './transport-occupation-clarity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -340,12 +341,18 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
       if (won && leg.push && total > 0 && occupied === total - 1 && sitesOccupied(geometry, leg.predicted[1]) === total) {
         const bounds = encloseReturnRegions(sprite(geometry, leg.before[0]), geometry.targets.map(point => sprite(geometry, point)));
         const visible = new Set(publicCompletionFrames(before, after, second, frames ?? []));
+        let measured: Occupancy | undefined;
         const witness = !proposal.contactBasis && observedCompletionFrame(frames ?? [], bounds, frame => {
           if (!visible.has(frame)) return false;
           const observed = (appearance ? measureWithAppearance(frame, geometry, appearance) : null) ?? measure(frame, geometry.targets);
-          return !!observed && sameGeometry(layers(observed), geometry) && equal(jointStatePair(observed), leg.predicted);
+          if (!observed || !sameGeometry(layers(observed), geometry)) return false;
+          measured = jointStatePair(observed);
+          return equal(measured, leg.predicted);
         });
-        if (witness) return { events: [], resolutionCompletion: witness,
+        if (witness && measured) return { events: [], resolutionCompletion: witness,
+          resolutionObservation: { schema: 'sic.transport-occupation.completion.v1', family,
+            beforeRef: before.observation_ref, afterRef: after.observation_ref, before: leg.before, after: measured,
+            marks: geometry.targets, frameIndex: witness.frameIndex, frameHash: symbolicDigest(frames![witness.frameIndex]) },
           reviewEvidence: 'The winning animation shows every marked site occupied after the last push.' };
         const remaining = geometry.targets.find(target => !leg.before[1].some(body => equal(body, target)))!;
         const pushedFrom = leg.before[1].find(body => equal(body, leg.predicted[0])

@@ -34,6 +34,7 @@ export type CoverageMovementStep = {
   substrate: string;
   changed: NativeBox[];
   reading?: { grid: ObservedTravel['grid']; body: string; layout: Layout };
+  projectedMark?: string;
   nextContact?: { before: CoveragePose; after: CoveragePose; input: string };
 };
 export type CoveragePullSeries = { steps: CoverageMovementStep[]; gates: { cell: string; pixels: string }[] };
@@ -470,18 +471,39 @@ function bindPushSeries(route: ReturnType<typeof pushSteps>, initial: Position, 
   }
   bindCoverageDependencies(series, route.map(step=>({input:step.input,
     before:{actor:step.from.actor,arrangement:arrangementOf(step.from.bodies)},
-    after:{actor:step.to.actor,arrangement:arrangementOf(step.to.bodies)}})));
+    after:{actor:step.to.actor,arrangement:arrangementOf(step.to.bodies)}})),layout.marks);
   return series.length > 1 ? series : undefined;
 }
 
 /** Keep the physical dependency from the already selected complete route even
  * when the issued prefix stops before changing direction or observing a gate. */
-function bindCoverageDependencies(steps: CoverageMovementStep[], route: {before:CoveragePose;after:CoveragePose;input:string}[]) {
+type ProjectedContact = { before: CoveragePose; after: CoveragePose; input: string };
+
+/** Follow one block in the selected route, never in the replay. A change
+ * to a different block can intervene. Ambiguous shifts cannot name a mark. */
+export function projectedPushMark(landing: string, route: readonly ProjectedContact[], marks: readonly string[]) {
+  let position = landing;
+  for (const {before, after} of route) {
+    const start = before.arrangement.split(';'), end = after.arrangement.split(';');
+    if (!start.includes(position)) return;
+    if (end.includes(position)) continue;
+    const added = end.filter(at => !start.includes(at));
+    if (start.length !== end.length || added.length !== 1 || after.actor !== position) return;
+    position = added[0]!;
+    if (marks.includes(position)) return position;
+  }
+}
+
+function bindCoverageDependencies(steps: CoverageMovementStep[], route: ProjectedContact[], pushMarks?: string[]) {
   for (const [index,step] of steps.entries()) {
     const moved=step.after.arrangement.split(';').find(at=>!step.before.arrangement.split(';').includes(at));
     const contact=route.slice(index+1).find(leg=>leg.before.arrangement!==leg.after.arrangement
       &&(!moved||leg.before.arrangement.split(';').includes(moved)&&!leg.after.arrangement.split(';').includes(moved)));
     if(contact)step.nextContact={before:contact.before,after:contact.after,input:contact.input};
+    if (contact && moved && pushMarks && !pushMarks.includes(moved)) {
+      const mark = projectedPushMark(moved, route.slice(index+1), pushMarks);
+      if (mark && !contact.after.arrangement.split(';').includes(mark)) step.projectedMark = mark;
+    }
   }
 }
 

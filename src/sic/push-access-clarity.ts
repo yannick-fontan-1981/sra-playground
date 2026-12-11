@@ -94,17 +94,25 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
     why.push(push);
     if (contact.foothold) why.push(action('form', { subject: noun('block', { location: at(contact.last) }),
       object: target, tense: 'can', destination: { preposition: 'on', term: noun('water') } }));
-    else if (target) why.push(relate('while', action('hold', { subject: block(contact.last), object: target,
+    else if (target) why.push(relate('while', action('hold', { subject: contact.size === 1 ? noun('block', { article: 'this' }) : block(contact.last),
+      object: contact.size === 1 ? noun('plate') : target,
       tense: 'can' }), action('move', { subject: actor, manner: 'away' })), action('need', {
       subject: noun('route'), object: noun('passage', { modifier: 'open' }) }));
     else if (step.after.actor === plan.goal) why.push(action('clear', { subject: noun('push', { article: 'this' }), object: goal }));
   } else if (selection.firstPush < 0) {
     why.push(step.after.actor === plan.goal
       ? action('reach', { subject: actor, object: goal, tense: 'can', instrument: keyTerm(step) })
+      : index === 0 && left > 1
+      ? action('move', { destination: { preposition: 'to', term: noun('square', { modifier: 'clear', location: at(step.after.actor) }) } })
       : action('lead', { subject: noun('square', { modifier: 'clear', location: at(step.after.actor) }),
         destination: { preposition: 'to', term: goal } }));
-    if (before.bodies.length) why.push(action('need', { subject: noun('block', { article: 'no' }),
-      purpose: action('move') }));
+    if (before.bodies.length) {
+      if (index === 0 && field.marks.length && field.marks.every(mark => before.bodies.includes(mark))) {
+        why.push(action('hold', { subject: noun('block', { modifier: 'placed', ...(before.bodies.length > 1 ? { plural: true } : {}) }),
+          object: count('plate', field.marks.length, field.marks.length), tense: 'can',
+          destination: { preposition: 'during', term: noun('approach') } }));
+      } else why.push(action('need', { subject: noun('block', { article: 'no' }), purpose: action('move') }));
+    }
   } else return base;
 
   if (index === 0 && plan.blocked) why.push(action('block', { subject: input(Number(plan.blocked.blockedBy.action_ref.slice(6))),
@@ -182,6 +190,9 @@ export function pushAccessFinding(receipt: DirectionalReturn, choice: CapturedCh
       if (!valid(gate.at) || !gate.before || !gate.after) return;
       if (gate.before === role.closed && gate.after === role.open) reports.push(action('open', {
         subject: noun('passage', { location: at(gate.at) }), tense: 'past' }));
+      else if (!contact && gate.before === role.open && gate.after === role.open && q.index === 0
+        && f.marks.length > 0 && f.marks.every(mark => f.before.bodies.includes(mark) && f.after.bodies.includes(mark)))
+        reports.push(action('remain', { subject: noun('passage', { location: at(gate.at) }), state: 'open', tense: 'past' }));
       else if (contact && f.marks.includes(contact.landing) && gate.before === role.closed && gate.after === role.closed)
         reports.push(action('remain', { subject: noun('passage', { location: at(gate.at) }), state: 'closed', tense: 'past' }));
     }

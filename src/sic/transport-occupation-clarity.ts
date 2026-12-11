@@ -1,7 +1,8 @@
-import type { NativePoint } from '../logos-engine/v6-native-types.ts';
+import { symbolicDigest } from '../logos-engine/v6-hash.ts';
+import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale, type CapturedChoiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, check, count, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, check, count, noun, reference, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 type Cells = readonly NativePoint[];
 type Occupancy = readonly [NativePoint, Cells];
@@ -104,21 +105,34 @@ export function explainTransportOccupation(base: ChoiceRationale, leg: Leg, mark
 
 /** A measured scene must match both the actor and every block. No next
  * board, future push, completed level or free-standing match flag suffices. */
-export function transportOccupationFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale): Clause | undefined {
+export function transportOccupationFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale,
+  won = false, frames?: readonly NativeRows[]): Clause | undefined {
   const c = receipt.nativeCheck, f = c?.observationFacts, q = choice.facts;
   const family = q.learnedAccess === true ? learned : direct;
-  if (!c || !f || c.family !== family || c.reason !== 'observed_joint_occupation' || c.matched !== true
-    || f.schema !== schema || f.family !== family || choice.criterion !== criterion
-    || receipt.fromLevel !== receipt.toLevel || f.beforeRef !== choice.capturedAt.observationRef
+  if (!c || !f || c.family !== family || f.family !== family || choice.criterion !== criterion
+    || f.beforeRef !== choice.capturedAt.observationRef
     || f.afterRef !== c.observationRef || !state(f.before) || !state(f.after) || !cells(f.marks)
     || !same(f.before, q.before) || !same(f.after, q.predicted) || !same(f.marks, q.marks)
     || typeof q.push !== 'boolean' || q.targets !== f.marks.length) return;
+  if (won) {
+    if (f.schema !== 'sic.transport-occupation.completion.v1' || c.reason !== 'official_boundary' || c.matched != null
+      || !q.push || typeof f.frameIndex !== 'number' || !Number.isSafeInteger(f.frameIndex) || f.frameIndex < 0
+      || !frames?.[f.frameIndex] || f.frameHash !== symbolicDigest(frames[f.frameIndex])) return;
+  } else if (f.schema !== schema || c.reason !== 'observed_joint_occupation' || c.matched !== true
+    || receipt.fromLevel !== receipt.toLevel) return;
   const { before, after, marks } = f;
   const step = displacement(before, after, q.push);
   if (!step || !same(step.delta, [[0,-1],[0,1],[-1,0],[1,0]][receipt.command - 1])
     || step.moved && (!same(step.moved.from, q.from) || !same(step.moved.to, q.to))) return;
   const n = filled(marks, before[1]), m = filled(marks, after[1]);
   if (n !== q.occupied || m !== q.projected) return;
+  if (won) {
+    if (!step.moved || n !== marks.length - 1 || m !== marks.length || !has(marks, step.moved.to)) return;
+    return sentences(action('show', { subject: reference('frame', Number(f.frameIndex) + 1),
+      content: action('be', { subject: marks.length === 1 ? mark(step.moved.to) : count('mark', m, m),
+        state: 'occupied', destination: { preposition: 'after', term: noun('push') } }) }),
+      action('complete', { subject: such('SIC'), object: reference('level', receipt.fromLevel), tense: 'past' }));
+  }
   const arrived = action('reach', { subject: actor, object: at(after[0]), tense: 'past' });
   if (!step.moved) {
     const report = relate('and', arrived, action('stay', { subject: noun('block',

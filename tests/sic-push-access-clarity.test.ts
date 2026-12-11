@@ -63,6 +63,9 @@ test('Measure each body, deposition, gate change and later retention separately'
   const b = scenario('gate', 11, true);
   assert.match(renderSentence(b.read()), /plate at pixel \(5, 1\) remained occupied/);
   assert.doesNotMatch(renderSentence(b.read()), /opened/);
+  assert.match(renderSentence(b.read()), /passage at pixel \(7, 1\) remained open/);
+  assert.match(renderSentence(b.choice.clause), /Move to the clear square at pixel \(3, 1\).*can hold .*plate.*8 commands/);
+  assert.equal(renderSentence(b.choice.clause).match(/matching destination/g)?.length,1);
   const c = scenario('water', 12);
   assert.match(renderSentence(c.read()), /formed a foothold at pixel \(5, 1\)/);
   delete c.facts.foothold.crossingRef;

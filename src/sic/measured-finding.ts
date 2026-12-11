@@ -110,7 +110,7 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
       : check.family === 'sic_cavity_access' ? !won && boards && (controlFinding(receipt, choice, boards) ?? slideFinding(receipt, choice, boards))
       : check.family === 'sic_framed_contact' || check.family === 'sic_verify_coupled_route' ? !won && boards && framedStepFinding(receipt, choice, boards)
       : check.family === 'sic_public_input_exploration' && choice.criterion.startsWith('push.') ? !won && pushAccessFinding(receipt,choice)
-      : check.family === 'sic_transport_contact' || check.family === 'sic_learn_transport_access' ? !won && transportOccupationFinding(receipt,choice)
+      : check.family === 'sic_transport_contact' || check.family === 'sic_learn_transport_access' ? transportOccupationFinding(receipt,choice,won,boards?.frames)
       : check.family === 'sic_verify_oriented_delivery' ? !won && deliveryWalkFinding(receipt,choice)
       : check.family === 'sic_paired_passage' ? boards && passageFinding(receipt,choice,won,boards)
       : check.family === 'sic_verify_pattern_choice' ? boards && filledCard(receipt,choice,won,boards)
