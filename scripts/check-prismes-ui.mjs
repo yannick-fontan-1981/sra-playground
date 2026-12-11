@@ -53,7 +53,13 @@ async function manual(p,r) {
   }
   assert.equal(ref.observe().state,'WIN');
   await board.screenshot({path:dir+'manual-trophy.png'});
-  console.log('PRSM_UI_MANUAL WIN',r.counts);
+  const b=await board.boundingBox();
+  await p.mouse.click(b.x+32.5*b.width/64,b.y+53.5*b.height/64);
+  await frame(p);
+  assert.equal(new URL(p.url()).searchParams.get('level'),'1');
+  await p.selectOption('#game-select','PRSM');
+  assert.equal(await frame(p),expected(game().observe()));
+  console.log('PRSM_UI_MANUAL WIN',r.counts,'restart and selector checked');
 }
 const status=p=>p.evaluate(()=>{
   const el=id=>document.getElementById('agent-'+id);
@@ -94,7 +100,7 @@ try {
     const p=await ctx.newPage(), r={mode,browser:browser.version(),errors:[]};
     p.on('pageerror',e=>r.errors.push(e.message));
     try {
-      await p.goto('http://127.0.0.1:4173/?game=PRSM',{waitUntil:'domcontentloaded'});
+      await p.goto('http://127.0.0.1:4173/?game=PRSM#playground',{waitUntil:'domcontentloaded'});
       const entry=p.locator('#game-select option[value="PRSM"]');
       r.group=await entry.evaluate(el=>el.parentElement.label);
       assert.match(r.group,/experimental/i);

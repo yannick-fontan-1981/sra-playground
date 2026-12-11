@@ -28,6 +28,8 @@ jobs:
             scripts
             experiments
             reference/v6
+            reference/v7
+            docs/diagnostics/prismes-playground
             public
             architecture
             videos
@@ -41,6 +43,7 @@ jobs:
           mkdir -p artifacts/prismes
           echo "$GITHUB_SHA" > artifacts/prismes/source.txt
           node experiments/sic-g03-r04/arc3-v3/test.mjs
+          node docs/diagnostics/prismes-playground/replay.mjs
       - name: Native SIC from L1
         if: matrix.check == 'native'
         run: |
@@ -64,7 +67,12 @@ jobs:
         if: matrix.check == 'browser'
         run: |
           npx vite build > artifacts/prismes/build.log
-          npx vite preview --host 127.0.0.1 --port 4173 --strictPort > artifacts/prismes/preview.log 2>&1 &
+          mkdir -p local
+          mv dist local/app
+          cp scripts/prismes-local.py local/Prismes.py
+          cp artifacts/prismes/source.txt local/
+          du -sh local/app
+          python3 local/Prismes.py --ci > artifacts/prismes/preview.log 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
           curl --silent --show-error --fail --retry-connrefused --retry 10 --retry-delay 1 http://127.0.0.1:4173/ > /dev/null
@@ -72,6 +80,13 @@ jobs:
       - name: Require successful typecheck
         if: matrix.check == 'browser'
         run: test "${{ steps.types.outcome }}" = success
+      - name: Local preview of the tested board
+        if: matrix.check == 'browser'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Prismes-Playground-local
+          path: local
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         if: always()
         with:
