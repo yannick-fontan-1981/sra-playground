@@ -137,11 +137,16 @@ export function transportOccupationFinding(receipt: DirectionalReturn, choice: C
   if (!step.moved) {
     const report = relate('and', arrived, action('stay', { subject: noun('block',
       before[1].length > 1 ? { plural: true } : {}), manner: 'in place', tense: 'past' }));
+    // Join the approach to the preceding deposit without inferring
+    // occupancy from the planned push or from official completion.
+    const retained = marks.filter(p => has(before[1], p) && has(after[1], p));
+    const occupancy = retained.length === 1
+      ? [action('remain', { subject: mark(retained[0]!), state: 'occupied', tense: 'past' })] : [];
     if (q.movesToPush === 1 && same(q.stance, after[0]) && point(q.from) && has(after[1], q.from)
       && unit(movement(after[0], q.from)) && point(q.to) && same(movement(after[0], q.from), movement(q.from, q.to))) {
-      return sentences(report, action('be', { subject: actor, destination: { preposition: 'behind', term: block(q.from) } }));
+      return sentences(report, ...occupancy, action('be', { subject: actor, destination: { preposition: 'behind', term: block(q.from) } }));
     }
-    return report;
+    return occupancy.length ? sentences(report, ...occupancy) : report;
   }
   const moved = action('move', { subject: noun('block'), tense: 'past', origin: at(step.moved.from),
     destination: has(marks, step.moved.to) ? { preposition: 'onto', term: mark(step.moved.to) }

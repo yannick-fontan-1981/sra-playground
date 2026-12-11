@@ -1,3 +1,4 @@
+import { symbolicDigest } from '../src/logos-engine/v6-hash.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { explainPushAccessStep, measurePushAccessReturn } from '../src/sic/observed-push-access.ts';
@@ -89,4 +90,22 @@ test('A changed actor, displaced second body or stale receipt cannot certify a p
   const {args,before,after} = scenario();
   for (const row of after) row[8] = row[9] = 2;
   assert.equal(measurePushAccessReturn(args,0,ref,next,before,after),undefined);
+});
+
+test('A unique matching mask describes a shift without assigning direct control', () => {
+  for (const ink of [1, 11]) {
+    const a = scenario('gate', ink, true);
+    const ref = (revision, board) => 'review:epoch:2:revision:'+revision+':frame:'+symbolicDigest(board).slice(0,16);
+    const left = ref(8,a.before), right = ref(9,a.after);
+    const choice = structuredClone(a.choice);
+    choice.capturedAt.observationRef = a.facts.beforeRef = left;
+    a.receipt.nativeCheck.observationRef = a.facts.afterRef = right;
+    const plan = {family,resolutionEvidence:{choice}};
+    const read = () => renderSentence(measuredFinding(a.receipt,plan,false,{before:a.before,after:a.after}),
+      Array.from({length:12},(_,i)=>i===ink?'#ff0000':'#000000'));
+    assert.match(read(), /matching.*shape shifted 2 pixels right.*irect control of this shape remains unconfirmed/i);
+    assert.doesNotMatch(renderSentence(choice.clause), /1 of 1 plates/);
+    a.after[0][2] = 0;
+    assert.doesNotMatch(read(), /shape shifted/);
+  }
 });

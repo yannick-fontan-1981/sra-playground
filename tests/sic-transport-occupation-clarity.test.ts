@@ -84,3 +84,11 @@ test('Learned access tests both positions without inferring a shortest route fro
   assert.match(renderSentence(b.observed()), /both marks are occupied/);
   assert.equal(measuredFinding(b.receipt, b.plan, true), undefined);
 });
+
+test('A step to the pushing side keeps the already occupied mark visible', () => {
+  for (const d of [1, 5]) {
+    const result = renderSentence(make(true,d).observed());
+    assert.ok(result.includes('mark at row ' + (d + 2) + ', column ' + (d + 4) + ' remained occupied'));
+    assert.match(result,/behind the block/);
+  }
+});

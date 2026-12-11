@@ -23,3 +23,5 @@ Vérifier les références distantes et les admissions communes. Réutiliser les
 Reprendre d’abord AS66 A1 et A4, A19 et A83, les ouvertures A35–60 et A65–75 et le rappel manquant de A46. Comparer SS02 A94, A226–227, A242–243, A252, A525–526 et A542. Localiser la preuve du changement de couleur de LS19 A174–175. Sur WA30, distinguer les silhouettes de A74–80, l’attente de A379 et les réceptions de A612–613. Sur GABA, revoir l’égalité de A357. Rechercher pourquoi la garde du retour final de SC25 A153 ne restitue pas le changement local des 16 pixels. Ne pas déduire le contact de la seule progression. Les [suites par jeu](pass-6/review.md) couvrent aussi les trois jeux sans réserve, CRAF, MIND et HANO. Sur le prochain gel commun aux rejeux et à la continuité, refaire les comptages d’affichage effectif avant toute décision d’admission.
 
 - AS66 et WA30 · Localiser les retours et identifier les commandes comparées · 21 tests locaux · [controle](pass-7/controle.md) · parent 26ae59a48d
+
+- SS02 et SKBN · Distinguer silhouettes appuis et passage · 17 tests locaux · [contacts-placement](pass-7/contacts-placement.md) · parent 8d9ece0a71
