@@ -1,6 +1,6 @@
 // Compare the same three fields as the public viewer, including historical variants.
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readAuditJournal } from '../../../scripts/sic-choice-rationale-audit.mjs';
 import { choiceClauseShapeSha256 } from '../../../scripts/sic-choice-rationale-review.mjs';
@@ -9,6 +9,8 @@ import { variants, evidenceOf } from '../../../scripts/build-sic-exact-field-rev
 import { resolutionSentence } from '../../../src/sic/resolution-language-en.ts';
 import { exactFieldDigest, explanationPresentation } from '../../../src/sic/resolution-explanation-migration.ts';
 export function inspect(root, game, receipt, reading) {
+  const baseline = JSON.parse(readFileSync(new URL('series-22-baseline.json',import.meta.url)))[game];
+  const config = JSON.parse(readFileSync(new URL('series-22-panel.json',import.meta.url)));
   const known = new Set(), levels = new Map(), executed = new Map(), rows = [], fields = [];
   const journal = name => readAuditJournal(join(root, 'native.jsonl.' + name + '.jsonl'));
   const pick = e => e.decision?.resolutionEvidence?.choice ?? e.decision?.choice ?? e.choice ?? e.rawChoice ?? null;
@@ -62,5 +64,21 @@ export function inspect(root, game, receipt, reading) {
   const complete=moments.filter(m=>m.hasDynamicTriplet&&m.sourceChoiceRetained&&m.priorEvidenceLinked).length;
   console.log('S22_COUNTS '+JSON.stringify({game,complete,total:moments.length,actions:receipt.actions,
     levels:receipt.levels,resumes:receipt.resumes,wallMs:receipt.wallMs,trace:receipt.trace}));
-  writeFileSync(join(root,'panel.json'),JSON.stringify({game,source:receipt.sourceSha,complete,total:moments.length,moments,fields}));
+  const retained = {};
+  if (config.phase === 'strict') {
+    for (const [key,expected] of Object.entries(baseline).filter(([k])=>['actions','levels','resumes','trace'].includes(k)))
+      assert.equal(receipt[key],expected,game+' '+key);
+    for (const [label,field] of Object.entries({Why:'reason',Check:'expectation',Observed:'result'})) {
+      const actual = fields.filter(row=>row.channels[label].some(c=>c.status==='composed_qualified')).map(row=>row.action);
+      const lost = baseline.fields[label].white.filter(n=>!actual.includes(n));
+      assert.deepEqual(lost,[],game+' lost '+label);
+      retained[label]={prior:baseline.fields[label].white.length,white:actual.length,orange:fields.length-actual.length,lost};
+    }
+    const review = JSON.parse(readFileSync(new URL('series-22-panel-review.json',import.meta.url)));
+    for (const r of review.decisions.filter(r=>r.game===game&&r.approved)) {
+      const channel=fields[r.action-1].channels[r.channel];
+      assert.ok(channel.some(v=>v.signature===r.signature&&v.text===r.text&&v.status==='composed_qualified'),game+r.action+r.channel);
+    }
+  }
+  writeFileSync(join(root,'panel.json'),JSON.stringify({game,source:receipt.sourceSha,complete,total:moments.length,moments,fields,retained}));
 }

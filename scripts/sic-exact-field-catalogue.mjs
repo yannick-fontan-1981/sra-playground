@@ -183,6 +183,18 @@ export function readFieldReviews() {
     }
   }
 
+  // Complementary lot-three decisions only grant individually reviewed new fields.
+  // A reserve here leaves the existing historical vote in place.
+  const panel22 = join(three,'series-22-panel-review.json');
+  if (existsSync(panel22)) for (const row of read(panel22).decisions) {
+    if (!row.approved) continue;
+    assert.ok(!['SS01','SS05'].includes(row.game));
+    const key = names.find(k=>display[k]===row.channel);
+    assert.ok(key);
+    put(3,panel22,row.game,row,row.source,key,true,row.legacy,row.text,
+      {digest:hash(row.text)});
+  }
+
   // Same independent decisions as sic-clarity-lot-4/check-review.py.
   const four=folder(4);
   const positive4=new Set(['pass','white','eligible_white','eligible_white_after_integration','candidate_white']);
