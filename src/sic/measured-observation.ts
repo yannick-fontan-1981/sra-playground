@@ -1,3 +1,4 @@
+import { probeReturn } from './probe-reading.ts';
 import { observedTerminalMark } from './observed-terminal-mark.ts';
 import { observedContactLimit } from './observed-contact-limit.ts';
 import { observedAssignedFit } from './observed-assigned-fit.ts';
@@ -39,7 +40,7 @@ export function measuredObservation(receipt:DirectionalReturn, plan:NativeResolu
     ?? (won ? undefined : observedMotion(choice,receipt,boards)
       ?? observedHighlight(choice,receipt,boards) ?? observedHighlightAppearance(choice,receipt,boards) ?? observedReorder(choice,receipt,boards)
       ?? observedAssignedFit(choice,receipt,boards) ?? observedClippedFit(choice,receipt,boards) ?? observedReceiverSites(choice,receipt,boards)
-      ?? observedTerminalMark(choice,receipt,boards) ?? observedContactLimit(choice,receipt,boards));
+      ?? probeReturn(choice,receipt,boards) ?? observedTerminalMark(choice,receipt,boards) ?? observedContactLimit(choice,receipt,boards));
   if(!observation)return;
   const prefix=receipt.sessionId+':epoch:';
   const before=choice.capturedAt.observationRef, after=guard.observationRef;

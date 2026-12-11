@@ -1,0 +1,16 @@
+{
+  "M0R0": {
+    "axes": [
+      4.0,
+      4.4,
+      4.3,
+      4.6
+    ],
+    "comments": [
+      "Le lecteur voit où regarder et pourquoi tester une direction avant de prévoir une rencontre. Les coordonnées restent longues dans les contrôles de trajet qui suivent.",
+      "L’ordre et les mesures déjà disponibles précèdent la commande. Les deux sens opposés de Left ont été contrôlés sans lui assigner une fonction permanente.",
+      "Le premier essai renseigne le suivant. Après les quatre sondes, A119 réduit l’écart, A168 déplace le couple sans le réduire. Le choix de toute la route n’est pas réexpliqué.",
+      "Les positions proviennent des deux grilles. Les passages sont contrôlés indépendamment du compteur de pixels. Le repérage des plaques reste collectif."
+    ]
+  }
+}

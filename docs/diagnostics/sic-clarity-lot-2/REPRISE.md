@@ -1,3 +1,11 @@
+# SIC · Lot 2 · C11 en cours
+
+C10 close et poussée sur `1702a4a8dd4ac75b6fb72f004574fa4f9db7074c`. Première série [M0R0](campaign-11/m0r0.md) relue et projetée. Neuf tests passent. Sur 12 gestes, 24 champs proposés dont les huit Check orange. Les 10 142 blancs C10 et 11 336 signatures externes sont conservés. Le registre installé reste C10. Le projecteur C11 peut repartir de la copie du rendu C10, en mode --draft avec les dix reçus natifs.
+
+Prochaine série CGWL A32, A126–127. Vérifier l’animation, la position finale et les témoins du niveau précédent, puis qualifier ensemble les deux séries sur GitHub. Les 43 comparaisons C10 ont 53 candidats présents et 76 absents. Contrôle par campaign-11/checks/c10-candidates.mjs avant la reconstruction.
+
+---
+
 # SIC · Lot 2 · Campagne 10 close
 
 Branche `codex/sic-clarity-lot-2`. Code qualifié `69491465ac3511f0f5d14b43fdd1098a4f01bf69`. Main `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` inclus. Aucune fusion vers main ni publication indépendante.
