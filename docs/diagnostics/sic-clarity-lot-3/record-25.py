@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 here=Path(__file__).parent
 names=['series-25-'+label+'.json' for label in (
  ['review','panel-review','field-comparison'] if sys.argv[1]=='review' else
- ['coverage','pieces','shared','witnesses','reading','continuity','results','signatures','validation','display'])]
+ ['coverage','pieces','shared','witnesses','reading','continuity','results','signatures','validation','display','execution'])]
 paths=[here/n for n in names]
 if sys.argv[1]=='review': paths.append(Path('src/sic/exact-field-reviews.json'))
 else: paths.append(here/'SCORES.md')

@@ -24,6 +24,11 @@ def rendered(root,series,selected):
         assert sha256(path.read_bytes()).hexdigest()==a['sha256']
         with zipfile.ZipFile(path) as z:
             viewer=json.loads(z.read('viewer/viewer.json'))
+            if series==25 and a['group']=='ss' and 'chromiumContinuation' in m:
+                assert sha256((root/'chromium.zip').read_bytes()).hexdigest()==m['chromiumContinuation']['artifact']['sha256']
+                with zipfile.ZipFile(root/'chromium.zip') as extra:
+                    assert z.read('viewer/viewer.json')==extra.read('prefix.json')
+                    viewer=json.loads(extra.read('viewer.json'))
             assert viewer['verified'] and not viewer['errors'] and viewer['git']==m['strictSource']
             rows={}
             for case in viewer['cases']:

@@ -1,9 +1,7 @@
 # Reprise — SIC explicabilité, lot 3
-## Série 25 · Qualification stricte · 21 jeux
+## Série 25 · Rapprochement des 21 jeux
 
-Base `a892ea9f7bde40ee8f3b8d13615660591a5d0441`, même arbre Git que la source du Site privé 383. Les 3 057 admissions ont été [reconstruites](series-25-baseline.json). La [compilation 48865115407](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48865115407) a relu les 17 archives des [trois sources préparatoires](review-25-inputs.json). Le catalogue conserve les anciennes adresses. 46 signatures sont renouvelées, dont 26 formulations révisées. [526 champs](votes-25.json) sont proposés en plus, dont 14 sur SS01 et SS05. Les 19 retours de rails chargés restent en réserve.
-
-La dernière vérification doit reprendre les 21 parcours au niveau 1 sur ce seul commit, comparer les [trois canaux](series-25-field-comparison.json), les 141 niveaux et les 2 546 reprises, puis vérifier les sélections dans Chromium et la continuité. Les notes dépendent de la lecture et des preuves, indépendamment du nombre d'admissions.
+Base `a892ea9f7bde40ee8f3b8d13615660591a5d0441`. Les rejeux stricts 48866190092 et 48866190087 portent sur `086fb05d8d0edc80edbd45ade523a50928c49cff`. La limite du job Chromium SS a été atteinte, puis le complément 48874670548 a terminé le contrôle sur les mêmes reçus. Le [manifeste](series-25-manifest.json) lie les 45 archives à la production, dont l’archive principale 16569881191. Réutiliser ces reçus pour le [rapprochement indépendant](reconcile-25.py) et vérifier le [détail des appréciations](series-25-rating-review.json) avant de publier les résultats. La revue préparatoire est documentée dans les [votes](votes-25.json).
 
 ## Série 24 · Terminée · 21 jeux
 
