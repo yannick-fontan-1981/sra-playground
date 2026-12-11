@@ -1,0 +1,83 @@
+{
+  "base": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+  "source": "7a1e737e05ef60f88c4d56e7d05a99256c8df53e",
+  "destination": "af90d476cff6666b8bff6f1338cbbafe87acfa25",
+  "scope": "captured clauses only",
+  "games": [
+    {
+      "game": "SP80",
+      "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+      "fields": 330,
+      "identical": 330,
+      "whiteIdentical": 137,
+      "joined": 110,
+      "missing": 0,
+      "unmatched": [],
+      "changed": []
+    },
+    {
+      "game": "SS03",
+      "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+      "fields": 1473,
+      "identical": 1431,
+      "whiteIdentical": 323,
+      "joined": 491,
+      "missing": 42,
+      "unmatched": [],
+      "changed": []
+    },
+    {
+      "game": "SS04",
+      "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+      "fields": 1332,
+      "identical": 1283,
+      "whiteIdentical": 90,
+      "joined": 435,
+      "missing": 49,
+      "unmatched": [],
+      "changed": []
+    },
+    {
+      "game": "SWCH",
+      "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+      "fields": 594,
+      "identical": 594,
+      "whiteIdentical": 184,
+      "joined": 198,
+      "missing": 0,
+      "unmatched": [],
+      "changed": []
+    },
+    {
+      "game": "THER",
+      "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+      "fields": 141,
+      "identical": 141,
+      "whiteIdentical": 17,
+      "joined": 36,
+      "missing": 0,
+      "unmatched": [],
+      "changed": []
+    },
+    {
+      "game": "TU93",
+      "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+      "fields": 615,
+      "identical": 438,
+      "whiteIdentical": 23,
+      "joined": 204,
+      "missing": 177,
+      "unmatched": [],
+      "changed": []
+    }
+  ],
+  "totals": {
+    "fields": 4485,
+    "identical": 4217,
+    "whiteIdentical": 774,
+    "joined": 1474,
+    "missing": 268,
+    "unmatched": 0,
+    "changed": 0
+  }
+}

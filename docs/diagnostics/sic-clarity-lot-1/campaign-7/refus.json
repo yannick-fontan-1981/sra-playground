@@ -1,0 +1,177 @@
+{
+  "proposedButRetained": [
+    {
+      "game": "GORI",
+      "action": 32,
+      "field": "expectation",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "GORI",
+      "action": 34,
+      "field": "expectation",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "GORI",
+      "action": 35,
+      "field": "expectation",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "GORI",
+      "action": 36,
+      "field": "expectation",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "GORI",
+      "action": 37,
+      "field": "expectation",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "GORI",
+      "action": 38,
+      "field": "expectation",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "GORI",
+      "action": 39,
+      "field": "expectation",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "GORI",
+      "action": 40,
+      "field": "expectation",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "GORI",
+      "action": 42,
+      "field": "expectation",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "GORI",
+      "action": 43,
+      "field": "expectation",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "KLOT",
+      "action": 11,
+      "field": "reason",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "KLOT",
+      "action": 18,
+      "field": "reason",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "KLOT",
+      "action": 25,
+      "field": "reason",
+      "reason": "Le texte en place permet une correspondance exacte vérifiable. La variante perd ce lien sans preuve décisive supplémentaire."
+    },
+    {
+      "game": "KLOT",
+      "action": 39,
+      "field": "reason",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "KLOT",
+      "action": 42,
+      "field": "reason",
+      "reason": "Le texte en place permet une correspondance exacte vérifiable. La variante perd ce lien sans preuve décisive supplémentaire."
+    },
+    {
+      "game": "KLOT",
+      "action": 44,
+      "field": "reason",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "KLOT",
+      "action": 50,
+      "field": "reason",
+      "reason": "Le texte en place permet une correspondance exacte vérifiable. La variante perd ce lien sans preuve décisive supplémentaire."
+    },
+    {
+      "game": "KLOT",
+      "action": 59,
+      "field": "reason",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "KLOT",
+      "action": 65,
+      "field": "reason",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "KLOT",
+      "action": 71,
+      "field": "reason",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "KLOT",
+      "action": 73,
+      "field": "reason",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "KLOT",
+      "action": 87,
+      "field": "reason",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "KLOT",
+      "action": 91,
+      "field": "reason",
+      "reason": "Le texte en place permet une correspondance exacte vérifiable. La variante perd ce lien sans preuve décisive supplémentaire."
+    },
+    {
+      "game": "KLOT",
+      "action": 94,
+      "field": "reason",
+      "reason": "Le texte en place permet une correspondance exacte vérifiable. La variante perd ce lien sans preuve décisive supplémentaire."
+    },
+    {
+      "game": "KLOT",
+      "action": 96,
+      "field": "reason",
+      "reason": "Le champ signé dans le résumé ordinaire reste précis et concordant. La variante créerait une divergence."
+    },
+    {
+      "game": "SS03",
+      "action": 167,
+      "field": "reason",
+      "reason": "L’alignement sur la ligne d’approche est plus utile que le rappel des appuis."
+    },
+    {
+      "game": "SS03",
+      "action": 169,
+      "field": "reason",
+      "reason": "La distance d’une case et la suite explicitée en C6 situent mieux le dernier virage."
+    }
+  ],
+  "orangeByCriterion": {},
+  "totals": {
+    "preserved": 11661,
+    "unchanged": 11453,
+    "reworded": 208,
+    "added": 0,
+    "keptWhite": 27,
+    "rejected": 0,
+    "noProposal": 0,
+    "previouslyRefusedNowAccepted": 10
+  }
+}

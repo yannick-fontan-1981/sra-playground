@@ -1,9 +1,8 @@
 import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
-import { action, check, compareTerms, count, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import { action, compareTerms, count, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 import type { PushAccessPlan } from './observed-push-access.ts';
-import type { BoundExchangePlan, ExchangePlan } from './observed-exchange.ts';
-import type { PullCircuitPlan } from './observed-pull-circuits.ts';
+import type { ExchangePlan } from './observed-exchange.ts';
 import type { CoverageMovementStep } from './observed-coverage.ts';
 import type { FieldCarryPlan } from './observed-field-carry.ts';
 const cell = (key: string): Term => { const [x,y] = key.split(',').map(Number); return site(x! + 1,y! + 1,'pixel'); };
@@ -90,89 +89,9 @@ export function coveragePlanChoice(facts:{actor:string;bodyCount:number;held:num
     {goal:action(complete?'reach':'cover',{object:complete?noun('exit',{location:cell(facts.exit)}):count('mark',facts.marks.length)})});
 }
 
-type CircuitChanges={bodies:string[];vacatedBodies:string[];pressed:string[];released:string[];opened:PullCircuitPlan['field']['gates'];closed:PullCircuitPlan['field']['gates']};
-export function pullCircuitChoice(plan:PullCircuitPlan,index:number,effect:CircuitChanges,evidence:readonly string[]) {
-  const before=plan.steps[index-1]?.after??plan.start,step=plan.steps[index]!;
-  const path=plan.choicePath??plan.steps;
-  const nextIndex=path.findIndex((leg,i)=>i>index&&(leg.after.bodies.some(at=>!path[i-1]!.after.bodies.includes(at))
-    ||leg.after.closed.some((closed,j)=>closed!==path[i-1]!.after.closed[j])));
-  const next=nextIndex<0?undefined:path[nextIndex]!,nextBefore=nextIndex<0?undefined:path[nextIndex-1]!.after;
-  const stance=nextBefore?.actor;
-  const futurePull=next&&!next.actuated&&nextBefore&&next.after.bodies.some(at=>!nextBefore.bodies.includes(at));
-  const futurePiece=futurePull?nextBefore!.bodies.find(at=>!next!.after.bodies.includes(at)):undefined;
-  const futureGateCrossing=path.slice(index+1).find(leg=>effect.opened.some(gate=>gate.at===leg.after.actor));
-  const gateEffects=[...effect.opened.map(gate=>action('open',{subject:noun('passage',{location:cell(gate.at)}),tense:'can'})),
-    ...effect.closed.map(gate=>action('close',{subject:noun('passage',{location:cell(gate.at)}),tense:'can'}))];
-  const pullStance=futurePiece&&stance?sentences(
-    required(noun('pull',{modifier:'measured'}),pair(noun('piece',{modifier:'adjacent',location:cell(futurePiece)}),noun('landing',{modifier:'free',location:cell(next!.after.actor)}))),
-    action('prepare',{subject:noun('approach',{modifier:'current'}),object:noun('position',{location:cell(stance)}),
-      purpose:action('pull',{object:noun('piece'),destination:{preposition:'to',term:cell(stance)}})})):undefined;
-  let criterion:string,why:Clause;
-  if(plan.revelation){criterion='uncover_ambiguous_gate';why=sentences(action('cover',{subject:noun('piece'),object:noun('orientation',{of:noun('passage')})}),
-    action('support',{subject:count('orientation',plan.revelation.length,undefined,'compatible'),object:noun('displacement',{modifier:'same'}),purpose:action('reveal',{object:noun('orientation')})}));}
-  else if(step.actuated){
-    const from=step.gateMotion??before, shiftedBodies=step.after.bodies.filter(at=>!from.bodies.includes(at));
-    const subject=noun(shiftedBodies.length?'piece':'actor');
-    const gate=step.gateMotion?.shifts[0]?.gate
-      ??effect.closed.find(gate=>from.bodies.includes(gate.at)||from.actor===gate.at)?.at;
-    criterion='use_gate_displacement';why=sentences(
-      action('predict',{subject:noun('model'),object:noun('passage',{modifier:'occupied',...(gate?{location:cell(gate)}:{})})}),
-      action('move',{subject:noun('movement',{modifier:'modeled',of:noun('passage')}),object:subject,tense:'can',
-        destination:{preposition:'to',term:shiftedBodies.length===1?cell(shiftedBodies[0]!):shiftedBodies.length?count('position',shiftedBodies.length,undefined,'free'):cell(step.after.actor)}}),
-      ...(shiftedBodies.some(at=>Object.hasOwn(plan.field.marks,at))?[action('hold',{subject:noun('piece',{modifier:'same'}),object:noun('control'),tense:'can',
-        purpose:action('change',{object:noun('passage',{modifier:'other'})})})]:[]));
-  }
-  else if((effect.pressed.length||effect.released.length)&&(effect.opened.length||effect.closed.length)){
-    const pressing=effect.pressed.length>0,mark=(pressing?effect.pressed:effect.released)[0]!;
-    criterion=pressing?'press_linked_gate':'release_linked_gate';
-    why=sentences(...(pullStance?[pullStance]:[]),
-      relate('when',sentences(...gateEffects),action(pressing?'hold':'release',{
-        subject:noun((pressing?step.after:before).bodies.includes(mark)?'piece':'actor'),object:noun('control',{location:cell(mark)}),tense:'present'})),
-      ...(futureGateCrossing?[required(noun('crossing',{modifier:'later'}),noun('passage',{modifier:'open',location:cell(futureGateCrossing.after.actor)}))]:[]));
-  }
-  else if(effect.pressed.some(at=>step.after.bodies.includes(at))){criterion='leave_control_held';why=relate('so',required(noun('passage'),noun('control',{modifier:'held'})),action('hold',{subject:noun('piece',{modifier:'movable'}),object:noun('control'),tense:'can',destination:{preposition:'after',term:noun('movement',{of:noun('actor')})}}));}
-  else if(effect.bodies.length){criterion='pull_for_later_access';why=sentences(required(noun('pull',{modifier:'measured'}),pair(noun('piece',{modifier:'adjacent'}),noun('landing',{modifier:'free'}))),
-    required(noun('route',{modifier:'projected'}),count('piece',effect.bodies.length,undefined,'placed')));}
-  else if(next&&stance){criterion='reach_gate_or_pull_stance';why=pullStance??required(noun(next.actuated?'movement':'contact',{modifier:'planned'}),noun('actor',{location:cell(stance)}),
-    action('change',{object:next.actuated?noun('position',{of:noun('piece')}):noun('access')}));}
-  else {criterion='walk_through_open_gates';why=sentences(action('have',{subject:noun('arrangement',{of:noun('passage',{plural:true})}),object:noun('route',{modifier:'projected'}),destination:{preposition:'to',term:noun('exit',{location:cell(plan.field.goal)})}}),
-    action('require',{subject:noun('movement',{modifier:'next'}),object:noun('displacement',{of:noun('piece')}),negative:true}));}
-  if(index===0&&plan.routeEvidence)why=sentences(why,plan.routeEvidence.retained?action('match',{subject:noun('return',{modifier:'earlier'}),object:noun('route',{modifier:'projected'}),tense:'past'})
-    :action('find',{subject:noun('model'),object:noun(plan.routeEvidence.reachesExit?'route':'placement',{of:count('command',plan.routeEvidence.commands)}),tense:'past'}));
-  return choiceRationale('circuit.'+criterion,why,{index,before,step,effect,next:next??null,nextBefore:nextBefore??null,stance:stance??null,
-    futurePiece:futurePiece??null,futureGateCrossing:futureGateCrossing??null,
-    routeEvidence:plan.routeEvidence??null,revelation:plan.revelation?.map(candidate=>candidate.pose)??null},evidence,
-    {goal:action('reach',{object:noun('exit',{location:cell(plan.field.goal)})})});
-}
+export { pullCircuitChoice } from './choice-pull-circuit-rationale.ts';
 
-export function boundExchangeChoice(plan:BoundExchangePlan,index:number,details:{swap:boolean;threatSwap:boolean;leavesWeight:boolean;preservedControl:boolean;openFloor:boolean;passageOpen:boolean;clearance:number},evidence:readonly string[]){
-  const before=plan.steps[index-1]?.after??plan.pose,step=plan.steps[index]!,{field}=plan;
-  let criterion:string,why:Clause;
-  if(plan.bridgeTarget&&!before.bridges?.includes(plan.bridgeTarget)){criterion='prepare_support_by_gate';why=sentences(
-    action('form',{subject:noun('contact',{modifier:'earlier'}),object:noun('foothold'),tense:'past'}),required(noun('route'),noun('foothold',{location:cell(plan.bridgeTarget)})));}
-  else if(details.leavesWeight){criterion='exchange_to_hold_control';why=relate('so',required(noun('passage'),noun('control',{modifier:'held',location:cell(before.actor)})),
-    action('preserve',{subject:noun('transfer',{modifier:'measured'}),object:noun('placement'),tense:'can',destination:{preposition:'after',term:noun('movement',{of:noun('actor')})}}));}
-  else if(plan.pressureTarget&&!before.pieces.includes(plan.pressureTarget)&&before.actor!==plan.pressureTarget){criterion=field.unresolvedControls?.includes(plan.pressureTarget)?'approach_unmeasured_control':'prepare_linked_pressure';why=criterion==='approach_unmeasured_control'
-    ?sentences(action('identify',{subject:noun('observation',{modifier:'earlier',plural:true}),object:noun('passage'),negative:true,
-        destination:{preposition:'for',term:noun('control',{location:cell(plan.pressureTarget)})}}),
-      relate('so',action('hold',{subject:noun('arrangement',{modifier:'current'}),object:noun('control',{location:cell(plan.pressureTarget)}),negative:true}),
-        action('hold',{subject:noun('route',{modifier:'projected',...(plan.pressureProbe?{of:count('command',plan.pressureProbe.pathLength)}:{})}),
-          object:noun('control',{location:cell(plan.pressureTarget)}),tense:'can',purpose:action('test',{object:noun('effect',{of:noun('control')})})})))
-    :placementNeed(cell(plan.pressureTarget));}
-  else if(details.threatSwap){criterion='exchange_avoiding_threat';why=sentences(action('move',{subject:noun('transfer',{modifier:'measured'}),object:noun('obstacle'),destination:{preposition:'to',term:cell(before.actor)}}),
-    action('have',{subject:noun('route',{modifier:'projected'}),object:noun('landing',{modifier:'free',plural:true}),destination:{preposition:'for',term:count('piece',2)}}));}
-  else if(details.swap){criterion='exchange_to_clear_landing';why=relate('so',action('occupy',{subject:noun('piece'),object:cell(step.after.actor)}),
-    action('clear',{subject:noun('transfer',{modifier:'measured'}),object:noun('landing'),tense:'can'}));}
-  else if(details.passageOpen){criterion='cross_open_passage';why=relate('so',action('stay',{subject:noun('passage',{location:cell(step.after.actor)}),state:'open'}),
-    action('support',{subject:noun('arrangement',{modifier:'current'}),object:noun('crossing')}));}
-  else if(details.preservedControl){criterion='keep_pressure_while_crossing';why=action('hold',{subject:noun('piece',{modifier:'placed'}),object:noun('control',{location:cell(plan.pressureTarget!)}),purpose:action('keep',{object:noun('passage'),state:'open'})});}
-  else if(field.threat&&details.clearance>=2){criterion='keep_hazard_clearance';why=sentences(action('end',{subject:noun('landing',{modifier:'earlier'}),object:noun('trial'),tense:'past'}),
-    action('have',{subject:noun('landing',{modifier:'projected'}),object:noun('distance',{of:count('square',details.clearance)}),destination:{preposition:'from',term:noun('hazard',{modifier:'nearest'})}}));}
-  else {criterion='use_unoccupied_route';why=sentences(action('occupy',{subject:noun('piece'),object:noun('landing',{modifier:'next',location:cell(step.after.actor)}),negative:true}),
-    action('preserve',{subject:noun('movement',{modifier:'projected'}),object:noun('placement',{of:noun('piece',{plural:true})})}));}
-  return choiceRationale('exchange.'+criterion,why,{index,before,step,...details,pressureTarget:plan.pressureTarget??null,bridgeTarget:plan.bridgeTarget??null,
-    pressureProbe:plan.pressureProbe??null,unresolvedControls:field.unresolvedControls??[],doors:field.doors,exit:field.exit},evidence,{goal:action('reach',{object:noun('exit',{location:cell(field.exit)})})});
-}
+export { boundExchangeChoice } from './choice-bound-exchange-rationale.ts';
 
 export function exchangeTrialChoice(plan:ExchangePlan, evidence:readonly string[], index=0,
   before?:{actor:string;pieces:string[]}, after=plan.route?.[index]?.pose??plan.prediction.pose) {

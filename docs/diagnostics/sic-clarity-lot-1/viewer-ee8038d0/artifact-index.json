@@ -1,0 +1,1335 @@
+{
+  "viewerSha": "ee8038d0b1ab52ee4de4f1ce97d377da7874bb2b",
+  "runId": 48581777583,
+  "artifactId": 16423775226,
+  "archiveSha256": "ee9167b8fdb374b9216226984d6cf1d130151ba650fa5d4765166e86f092ee5a",
+  "rawLogs": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48581777583/artifacts/16423775226",
+  "verified": true,
+  "nativeReplay": false,
+  "readingOrder": {
+    "actions": 2114,
+    "levels": 75,
+    "approved": 924,
+    "inherited": 5418
+  },
+  "comparison": {
+    "actions": 62,
+    "fields": 186,
+    "images": 124,
+    "links": 48,
+    "summaryOpened": 62,
+    "approved": 43,
+    "inherited": 143
+  },
+  "files": [
+    {
+      "path": "viewer-check.json",
+      "bytes": 38436,
+      "sha256": "f0617e76e3599d06e6ace462ac82317079dbea16ff8175a8b265bf56f0b6596f"
+    },
+    {
+      "path": "CD82-A1.png",
+      "bytes": 278241,
+      "sha256": "8bd1d4df3a11a48e0a4ce02d4ad76c7013a2bbc26ca1e4c0a2312db275121f38"
+    },
+    {
+      "path": "CD82-A21.png",
+      "bytes": 235269,
+      "sha256": "6e9dd21054da669ecba01f05b54b7b1cb266c974c3e0fab3951c313cbe7bf206"
+    },
+    {
+      "path": "CD82-A88.png",
+      "bytes": 219700,
+      "sha256": "85b2d373cc7a25feb645302fb96d0b0978aac576d0cd9b53d5f86584025d8361"
+    },
+    {
+      "path": "CD82-A90.png",
+      "bytes": 218984,
+      "sha256": "76430b7ae714edbffee75bc0fab6f8f7825d627f9b9aec0278cc3b98d34f2b9b"
+    },
+    {
+      "path": "CD82-A111.png",
+      "bytes": 230067,
+      "sha256": "33f762f7b65df8f3404ce72b459686441ddb4fb90c5fcf67a8113362089e3ba3"
+    },
+    {
+      "path": "DC22-A1.png",
+      "bytes": 186003,
+      "sha256": "3fd4209d86d9b711d63984c065dafdd37487ce772da5f3d1943e4eb17fa5ca72"
+    },
+    {
+      "path": "DC22-A389.png",
+      "bytes": 260375,
+      "sha256": "29c8153f81c7dd4e0124a5201da8d56015418c7c80b98ead14d72deb8ab7a590"
+    },
+    {
+      "path": "DC22-A553.png",
+      "bytes": 201237,
+      "sha256": "214b1974cce9ed34f7306ec77e56d601baaa8fa901c7a929f473b3f1f2fed6ef"
+    },
+    {
+      "path": "DC22-A569.png",
+      "bytes": 198691,
+      "sha256": "fe6d01b882bfa11c18761e2626d5da493bcfbcae0d27540a40b0bf83aa9e9ae8"
+    },
+    {
+      "path": "DC22-A570.png",
+      "bytes": 202137,
+      "sha256": "2ed45ed0aaea635907a58e5e80e138599d17634ff0c5d37b7872bf63b76dc07e"
+    },
+    {
+      "path": "DC22-A630.png",
+      "bytes": 190160,
+      "sha256": "11f47c9103c6ad272b9bdfeb75522574bccc2fcc47beab89fafe72ac65a3a9a7"
+    },
+    {
+      "path": "ETAG-A1.png",
+      "bytes": 213772,
+      "sha256": "2f203b62b2f54075c7cc4db016a9a9a990449390950c655082c344fc117195c0"
+    },
+    {
+      "path": "ETAG-A8.png",
+      "bytes": 220837,
+      "sha256": "96e9ac16962c1b4320c9068ffe76d06c9c88a1af00540587de5dc5b4f5a2a4e1"
+    },
+    {
+      "path": "ETAG-A131.png",
+      "bytes": 237980,
+      "sha256": "0411d2aa0c86778d1bc23d86e359c207cb29da9f807915b490a8c7a7e00a1ac4"
+    },
+    {
+      "path": "ETAG-A135.png",
+      "bytes": 248884,
+      "sha256": "c94c51f75be53a66209a7ccacde75ab599f3065de8ac5983b08b0020689c965b"
+    },
+    {
+      "path": "ETAG-A274.png",
+      "bytes": 216996,
+      "sha256": "3019e02d2ebd137a5e525568380b3d82b90d1438f48f27cee01ed093092b7ad9"
+    },
+    {
+      "path": "EVAS-A1.png",
+      "bytes": 210974,
+      "sha256": "7bad6b8ee662efacb9418a6a0fdb7ca38532a496670e54c5d2c8bc0edda58076"
+    },
+    {
+      "path": "EVAS-A17.png",
+      "bytes": 217705,
+      "sha256": "15cdcc11ffe329a8dcafcf6ba57d0f5d4f3401a0f25537b045221c3090a11c88"
+    },
+    {
+      "path": "EVAS-A18.png",
+      "bytes": 231291,
+      "sha256": "df824f64a5f470757f07e5a7a8f79a28415265141142cf90a23643addf1a2407"
+    },
+    {
+      "path": "EVAS-A86.png",
+      "bytes": 225170,
+      "sha256": "b6f4e0c4f310c93fe85f7c3274efce655d4c85dee11f5fa29a1af92f773637d1"
+    },
+    {
+      "path": "FITE-A1.png",
+      "bytes": 215711,
+      "sha256": "565b33d26b094d402dd392a81dcaec1cd0904b344c344a256738f71c88e6b355"
+    },
+    {
+      "path": "FITE-A34.png",
+      "bytes": 221612,
+      "sha256": "8627f0043c16e0bc2f4097fe06934e574b0da09ae60a7583fde8409c0e2bf711"
+    },
+    {
+      "path": "FITE-A43.png",
+      "bytes": 220251,
+      "sha256": "1d5db980185348109dd68ca9e6a3fcc3be9bda1449f37391eddf44e91810b57c"
+    },
+    {
+      "path": "FITE-A61.png",
+      "bytes": 221250,
+      "sha256": "a4cb84c5d0323524c536a7c4b10f0428c13b54a117f7c63547956526a07125dc"
+    },
+    {
+      "path": "FITE-A64.png",
+      "bytes": 222616,
+      "sha256": "0b9df7e186e5ceee4f3ed067d96c2f218b59d5e3e40a26c7c550d5ba2ae5c51f"
+    },
+    {
+      "path": "FUIT-A1.png",
+      "bytes": 218404,
+      "sha256": "c5008cfb10b923ef6d2bdfe03d5cfe5807d33b59a78965eb10c16bd3c955eb00"
+    },
+    {
+      "path": "FUIT-A174.png",
+      "bytes": 220404,
+      "sha256": "58c4ce748d9db4e9d4d0778f30494bc4563b0cfb07d8c0e4c9b2f22ec48d84e3"
+    },
+    {
+      "path": "FUIT-A190.png",
+      "bytes": 203463,
+      "sha256": "5d5baf82813036391c1baad0b95dc77fb7585fcdf360f007827bd1a3ec034240"
+    },
+    {
+      "path": "G50T-A1.png",
+      "bytes": 191156,
+      "sha256": "a2fc221a3adfe121ab65fd3f9cdae5d54ada248784db3d3680e7729f5d7286b0"
+    },
+    {
+      "path": "G50T-A28.png",
+      "bytes": 200416,
+      "sha256": "09f80d13f0e4e2df1a5bdf074dfcfdc5644fe038080a74042d8e51507216c597"
+    },
+    {
+      "path": "G50T-A258.png",
+      "bytes": 201947,
+      "sha256": "1a971b42fb3dd5e4332d6c8c54df16d31f80a080b7a53b553b7021059863154d"
+    },
+    {
+      "path": "G50T-A301.png",
+      "bytes": 246919,
+      "sha256": "ab7e4b2d64e1267ac7b8f18a359d2b40040947ea2d175281bbe9797e6210272f"
+    },
+    {
+      "path": "GIGO-A1.png",
+      "bytes": 280826,
+      "sha256": "b8790c4d1d90396df2fa815c18fc11e4ec17af6c8a6b7fb9507cbe73d4a75132"
+    },
+    {
+      "path": "GIGO-A25.png",
+      "bytes": 216673,
+      "sha256": "3c46ed556a405548fe91a4a03ee74a8c5b74d945b107df206c702397ea34704b"
+    },
+    {
+      "path": "GIGO-A26.png",
+      "bytes": 221059,
+      "sha256": "a7ae30d3943f650f9d8363f59eb7f539a199bee710803dde2987cc9b9f4c8417"
+    },
+    {
+      "path": "GIGO-A27.png",
+      "bytes": 274932,
+      "sha256": "b889dfd487b79a76abd21b2347deef795eca837f5fa459a67453c79dff163961"
+    },
+    {
+      "path": "GIGO-A70.png",
+      "bytes": 241950,
+      "sha256": "2cac4126901bc021fc8c5607a602d8954340a80e193c7416ff6e4f9074087fb4"
+    },
+    {
+      "path": "HOLE-A1.png",
+      "bytes": 233266,
+      "sha256": "13ea08be09219ebc79b92b27371cecbdd5304e888438ce0372a2e34b5b51378f"
+    },
+    {
+      "path": "HOLE-A43.png",
+      "bytes": 262102,
+      "sha256": "cdad2469c6bdea6f7b502f96d3fa325db64a71747e2b5d8452d784aac06f94ea"
+    },
+    {
+      "path": "HOLE-A67.png",
+      "bytes": 233599,
+      "sha256": "5b740948332e04dc72fd85402f2aacf53a0660ec5a11d2929f4d75dccafa6cb9"
+    },
+    {
+      "path": "HOLE-A78.png",
+      "bytes": 239021,
+      "sha256": "666f625f62fa351ca5cef7dfd70a6bd52e21719841b17d4becbed6259990d8f2"
+    },
+    {
+      "path": "ISOS-A1.png",
+      "bytes": 215713,
+      "sha256": "3aeee0978df527d3cb3e602b6f6b9ac247ab928d0b8d96727076649931ecca05"
+    },
+    {
+      "path": "ISOS-A2.png",
+      "bytes": 241985,
+      "sha256": "131aeb40442d8c35586ec2565109471c14e889788248f76f30c639a8687fdab0"
+    },
+    {
+      "path": "ISOS-A3.png",
+      "bytes": 233654,
+      "sha256": "853bdf2645e6ab786b06d6ca5b57b1e1f08a525f95ccb8d3128ac359de97bb8d"
+    },
+    {
+      "path": "ISOS-A7.png",
+      "bytes": 219777,
+      "sha256": "377630d3f5577c5a7b8b89916eda54c16a0874ebf3852ecc39be22815040d79b"
+    },
+    {
+      "path": "ISOS-A33.png",
+      "bytes": 225977,
+      "sha256": "01d3522bda9a929874ab6a7ecd14b33c4af5539da3788f691d96cba937c28627"
+    },
+    {
+      "path": "KEYD-A1.png",
+      "bytes": 207016,
+      "sha256": "6dd4c0a5356c9644493b2342c63e7d175f63897b6a6871f315bbc94db35c20dc"
+    },
+    {
+      "path": "KEYD-A81.png",
+      "bytes": 201927,
+      "sha256": "3f5c8b07f5a42507f11d4c668d73373b281eb1f95011ac209ce936e4c2981b46"
+    },
+    {
+      "path": "KEYD-A107.png",
+      "bytes": 203957,
+      "sha256": "82308b822f2c2d643fab2c6be024a24d8fbd2a745cf230837f0b0d8ef0f743c1"
+    },
+    {
+      "path": "KEYD-A126.png",
+      "bytes": 207497,
+      "sha256": "a571d0824f49159bae96e73394c0c7b860e3d84ea945adc5302c095c1d1d1dac"
+    },
+    {
+      "path": "KEYD-A131.png",
+      "bytes": 211205,
+      "sha256": "9212183c37450283b6d61172ae3f243fdefc5d6ec265aad19fa95417105b41e5"
+    },
+    {
+      "path": "KEYD-A132.png",
+      "bytes": 217312,
+      "sha256": "52e93894ed7b33f63e4e541f1fbe669060179a3c7b019f4621174a707a67fe2f"
+    },
+    {
+      "path": "KEYD-A133.png",
+      "bytes": 205897,
+      "sha256": "d6b2b1914d883e15b036bc153cb8ee6d2cbdb9f75e4ca4317ed16e4ebfab1452"
+    },
+    {
+      "path": "KEYD-A141.png",
+      "bytes": 205109,
+      "sha256": "6e39f2a5fd0027cdec4a4994b12920e02ea87e2a044ea7e7351f8fbfc6d58bb5"
+    },
+    {
+      "path": "KEYD-A153.png",
+      "bytes": 209455,
+      "sha256": "e595aea9e629550b1e9e603733fe2e10a6a994a2fe9362f3086aa569a591d7b8"
+    },
+    {
+      "path": "SB26-A1.png",
+      "bytes": 215156,
+      "sha256": "3dda1db408f1130464fe71291f34f06426fe92206cc5833d4c1f607e48cf5c91"
+    },
+    {
+      "path": "SB26-A9.png",
+      "bytes": 191968,
+      "sha256": "7a23425d62b565ffd1fcad99840e476245c3c7a861247ecbd571df8d378d1f0c"
+    },
+    {
+      "path": "SB26-A44.png",
+      "bytes": 230410,
+      "sha256": "65a1cd9f4bfb3dd0c3c75c95d01e4275dd8a0a71006640630b9d4739d7b4f560"
+    },
+    {
+      "path": "SB26-A45.png",
+      "bytes": 230756,
+      "sha256": "621825676f4ff97b878b1242ac11c553002ae681d51a76787449079da44c5462"
+    },
+    {
+      "path": "SB26-A86.png",
+      "bytes": 243759,
+      "sha256": "982cc4e8952aed6e4a2f4c1aa882ee82a3909cfdc2d49d83bc95d910de474d92"
+    },
+    {
+      "path": "SB26-A87.png",
+      "bytes": 228270,
+      "sha256": "578713d1c9d79446fbff65fd273f1024e1957a1959903676c395837152aa30ac"
+    },
+    {
+      "path": "SB26-A124.png",
+      "bytes": 197130,
+      "sha256": "2bcdc71157c49e26559ebb919241c675a95e186d08154921af5d454abd990681"
+    }
+  ],
+  "crops": [
+    {
+      "game": "CD82",
+      "sequence": 1,
+      "before": [
+        205,
+        1459,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1932,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "CD82",
+      "sequence": 21,
+      "before": [
+        205,
+        1351,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1824,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "CD82",
+      "sequence": 88,
+      "before": [
+        205,
+        1297,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1770,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "CD82",
+      "sequence": 90,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "CD82",
+      "sequence": 111,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "DC22",
+      "sequence": 1,
+      "before": [
+        205,
+        1189,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1662,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "DC22",
+      "sequence": 389,
+      "before": [
+        205,
+        1459,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1932,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "DC22",
+      "sequence": 553,
+      "before": [
+        205,
+        1243,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1716,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "DC22",
+      "sequence": 569,
+      "before": [
+        205,
+        1243,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1716,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "DC22",
+      "sequence": 570,
+      "before": [
+        205,
+        1243,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1716,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "DC22",
+      "sequence": 630,
+      "before": [
+        205,
+        1216,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1689,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "ETAG",
+      "sequence": 1,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "ETAG",
+      "sequence": 8,
+      "before": [
+        205,
+        1297,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1770,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "ETAG",
+      "sequence": 131,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "ETAG",
+      "sequence": 135,
+      "before": [
+        205,
+        1378,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1851,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "ETAG",
+      "sequence": 274,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "EVAS",
+      "sequence": 1,
+      "before": [
+        205,
+        1297,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1770,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "EVAS",
+      "sequence": 17,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "EVAS",
+      "sequence": 18,
+      "before": [
+        205,
+        1351,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1824,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "EVAS",
+      "sequence": 86,
+      "before": [
+        205,
+        1297,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1770,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "FITE",
+      "sequence": 1,
+      "before": [
+        205,
+        1351,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1824,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "FITE",
+      "sequence": 34,
+      "before": [
+        205,
+        1297,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1770,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "FITE",
+      "sequence": 43,
+      "before": [
+        205,
+        1297,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1770,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "FITE",
+      "sequence": 61,
+      "before": [
+        205,
+        1297,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1770,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "FITE",
+      "sequence": 64,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "FUIT",
+      "sequence": 1,
+      "before": [
+        205,
+        1297,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1770,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "FUIT",
+      "sequence": 174,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "FUIT",
+      "sequence": 190,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "G50T",
+      "sequence": 1,
+      "before": [
+        205,
+        1216,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1689,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "G50T",
+      "sequence": 28,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "G50T",
+      "sequence": 258,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "G50T",
+      "sequence": 301,
+      "before": [
+        205,
+        1405,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1878,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "GIGO",
+      "sequence": 1,
+      "before": [
+        205,
+        1459,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1932,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "GIGO",
+      "sequence": 25,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "GIGO",
+      "sequence": 26,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "GIGO",
+      "sequence": 27,
+      "before": [
+        205,
+        1486,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1959,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "GIGO",
+      "sequence": 70,
+      "before": [
+        205,
+        1378,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1851,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "HOLE",
+      "sequence": 1,
+      "before": [
+        205,
+        1351,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1824,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "HOLE",
+      "sequence": 43,
+      "before": [
+        205,
+        1405,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1878,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "HOLE",
+      "sequence": 67,
+      "before": [
+        205,
+        1297,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1770,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "HOLE",
+      "sequence": 78,
+      "before": [
+        205,
+        1351,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1824,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "ISOS",
+      "sequence": 1,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "ISOS",
+      "sequence": 2,
+      "before": [
+        205,
+        1351,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1824,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "ISOS",
+      "sequence": 3,
+      "before": [
+        205,
+        1351,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1824,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "ISOS",
+      "sequence": 7,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "ISOS",
+      "sequence": 33,
+      "before": [
+        205,
+        1351,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1824,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "KEYD",
+      "sequence": 1,
+      "before": [
+        205,
+        1243,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1716,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "KEYD",
+      "sequence": 81,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "KEYD",
+      "sequence": 107,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "KEYD",
+      "sequence": 126,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "KEYD",
+      "sequence": 131,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "KEYD",
+      "sequence": 132,
+      "before": [
+        205,
+        1297,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1770,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "KEYD",
+      "sequence": 133,
+      "before": [
+        205,
+        1216,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1689,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "KEYD",
+      "sequence": 141,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "KEYD",
+      "sequence": 153,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "SB26",
+      "sequence": 1,
+      "before": [
+        205,
+        1270,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1743,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "SB26",
+      "sequence": 9,
+      "before": [
+        205,
+        1243,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1716,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "SB26",
+      "sequence": 44,
+      "before": [
+        205,
+        1351,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1824,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "SB26",
+      "sequence": 45,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "SB26",
+      "sequence": 86,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "SB26",
+      "sequence": 87,
+      "before": [
+        205,
+        1324,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1797,
+        384,
+        384
+      ]
+    },
+    {
+      "game": "SB26",
+      "sequence": 124,
+      "before": [
+        205,
+        1243,
+        384,
+        384
+      ],
+      "after": [
+        205,
+        1716,
+        384,
+        384
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-manifest.v1",
+  "games": [
+    {
+      "code": "SWCH",
+      "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 198,
+      "operations": 198,
+      "recoveries": 0,
+      "fields": 594
+    },
+    {
+      "code": "THER",
+      "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 47,
+      "operations": 47,
+      "recoveries": 0,
+      "fields": 141
+    },
+    {
+      "code": "TU93",
+      "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+      "routeVerified": true,
+      "levels": 9,
+      "actions": 205,
+      "operations": 205,
+      "recoveries": 0,
+      "fields": 615
+    }
+  ]
+}

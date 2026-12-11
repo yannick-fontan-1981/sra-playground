@@ -1,0 +1,503 @@
+{
+  "unproposedOrange": 789,
+  "proposedButRetained": [
+    {
+      "game": "DC22",
+      "action": 195,
+      "field": "expectation",
+      "reason": "Le changement de formulation ne rend pas la distinction entre fermeture et transport plus claire."
+    },
+    {
+      "game": "DC22",
+      "action": 373,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "DC22",
+      "action": 374,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "DC22",
+      "action": 375,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "DC22",
+      "action": 376,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "DC22",
+      "action": 377,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "DC22",
+      "action": 378,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "DC22",
+      "action": 379,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "DC22",
+      "action": 380,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "DC22",
+      "action": 381,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "DC22",
+      "action": 382,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "DC22",
+      "action": 383,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "DC22",
+      "action": 384,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "ETAG",
+      "action": 83,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "ETAG",
+      "action": 129,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "G50T",
+      "action": 8,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 28,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "G50T",
+      "action": 32,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 60,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "G50T",
+      "action": 61,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 73,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 95,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 125,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "G50T",
+      "action": 138,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 157,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "G50T",
+      "action": 158,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 159,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 165,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 208,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "G50T",
+      "action": 213,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 220,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 258,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "G50T",
+      "action": 270,
+      "field": "reason",
+      "reason": "La comparaison des parcours est trop dense ou le raccord avec la route précédente est insuffisant."
+    },
+    {
+      "game": "G50T",
+      "action": 280,
+      "field": "reason",
+      "reason": "Le sol que l’enregistrement doit rétablir fait partie du motif du déplacement."
+    },
+    {
+      "game": "GORI",
+      "action": 13,
+      "field": "result",
+      "reason": "La distance minimale ne remplace pas la position finale par rapport à l’obstacle."
+    },
+    {
+      "game": "REGN",
+      "action": 22,
+      "field": "result",
+      "reason": "Le rapprochement de la forme en mouvement manque dans le nouveau constat."
+    },
+    {
+      "game": "REGN",
+      "action": 24,
+      "field": "result",
+      "reason": "Le rapprochement de la forme en mouvement manque dans le nouveau constat."
+    },
+    {
+      "game": "REGN",
+      "action": 26,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "REGN",
+      "action": 29,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "REGN",
+      "action": 31,
+      "field": "result",
+      "reason": "Le retour stabilisé masque le changement temporaire de la première image."
+    },
+    {
+      "game": "REGN",
+      "action": 34,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "REGN",
+      "action": 37,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "REGN",
+      "action": 55,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "REGN",
+      "action": 66,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "REGN",
+      "action": 69,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "REGN",
+      "action": 114,
+      "field": "result",
+      "reason": "Le rapprochement de la forme en mouvement manque dans le nouveau constat."
+    },
+    {
+      "game": "REGN",
+      "action": 124,
+      "field": "result",
+      "reason": "Le rapprochement de la forme en mouvement manque dans le nouveau constat."
+    },
+    {
+      "game": "SS03",
+      "action": 65,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 66,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 92,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 93,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 94,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 95,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 96,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 97,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 98,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 195,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 196,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 197,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 198,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 199,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 201,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 202,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 207,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 208,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 334,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 335,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 338,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 339,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 340,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 341,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 342,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 344,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 345,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 347,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 349,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 350,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 351,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS03",
+      "action": 352,
+      "field": "reason",
+      "reason": "La projection ne restitue pas toutes les positions de la traction, du contrôle ou des barrières futures."
+    },
+    {
+      "game": "SS04",
+      "action": 49,
+      "field": "reason",
+      "reason": "La préparation du passage n’est pas plus claire dans cette formulation."
+    },
+    {
+      "game": "SS04",
+      "action": 106,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "SS04",
+      "action": 108,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    },
+    {
+      "game": "TU93",
+      "action": 31,
+      "field": "expectation",
+      "reason": "La nouvelle attente ne préserve pas explicitement le contrôle des silhouettes voisines."
+    }
+  ]
+}

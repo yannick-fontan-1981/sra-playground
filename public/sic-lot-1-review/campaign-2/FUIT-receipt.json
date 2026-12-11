@@ -1,0 +1,3615 @@
+{
+  "code": "FUIT",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "frozenSourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "instrumentationSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 52531,
+  "rationaleAudit": {
+    "actions": 190,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 190,
+    "qualified": 0,
+    "gaps": 190,
+    "operations": 190,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 190,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 48,
+        "timeline": 48,
+        "completedAt": 48
+      },
+      {
+        "level": 2,
+        "actions": 18,
+        "timeline": 18,
+        "completedAt": 66
+      },
+      {
+        "level": 3,
+        "actions": 25,
+        "timeline": 25,
+        "completedAt": 91
+      },
+      {
+        "level": 4,
+        "actions": 47,
+        "timeline": 47,
+        "completedAt": 138
+      },
+      {
+        "level": 5,
+        "actions": 26,
+        "timeline": 26,
+        "completedAt": 164
+      },
+      {
+        "level": 6,
+        "actions": 26,
+        "timeline": 26,
+        "completedAt": 190
+      }
+    ]
+  },
+  "eventTrace": "1d6bc48293a400c49331f87d3d0bd99beddf72a0902b6cfbe02cae81e4759f99",
+  "auditMs": 2154,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 138,
+  "gaps": {
+    "continued": {
+      "count": 51,
+      "median": 28
+    },
+    "boundary": {
+      "count": 138,
+      "median": 314
+    }
+  },
+  "series": [
+    5,
+    4,
+    2,
+    3,
+    6,
+    8,
+    2,
+    7,
+    16,
+    7,
+    2
+  ],
+  "pathKinds": [
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 4,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 8,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 7,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 7,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    }
+  ],
+  "effects": [
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        7,
+        30,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      1
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        12,
+        30,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      1
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        12,
+        35,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      2
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        22,
+        10,
+        29
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      2
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        27,
+        10,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      2
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        8,
+        32,
+        15,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      2
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        13,
+        32,
+        20,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      2
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        18,
+        32,
+        30,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        23,
+        32,
+        35,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        28,
+        27,
+        30,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        28,
+        22,
+        30,
+        29
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        28,
+        17,
+        30,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      4,
+      null,
+      36,
+      [
+        28,
+        12,
+        35,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      36,
+      [
+        28,
+        12,
+        35,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        28,
+        12,
+        35,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        23,
+        12,
+        35,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      36,
+      [
+        18,
+        12,
+        35,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        28,
+        17,
+        35,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        23,
+        17,
+        30,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      3,
+      null,
+      36,
+      [
+        18,
+        12,
+        25,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      36,
+      [
+        18,
+        12,
+        30,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        18,
+        12,
+        35,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        18,
+        17,
+        20,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        18,
+        22,
+        25,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        23,
+        22,
+        30,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      4,
+      null,
+      36,
+      [
+        28,
+        12,
+        35,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      36,
+      [
+        23,
+        12,
+        35,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      36,
+      [
+        23,
+        12,
+        35,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      3,
+      null,
+      36,
+      [
+        23,
+        12,
+        35,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      3,
+      null,
+      36,
+      [
+        23,
+        12,
+        30,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        23,
+        12,
+        35,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        23,
+        17,
+        30,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      4,
+      null,
+      36,
+      [
+        28,
+        17,
+        35,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      36,
+      [
+        28,
+        12,
+        35,
+        29
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        28,
+        12,
+        35,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        23,
+        17,
+        35,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      3,
+      null,
+      36,
+      [
+        18,
+        22,
+        35,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        13,
+        22,
+        30,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        27,
+        30,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      3,
+      null,
+      36,
+      [
+        8,
+        27,
+        30,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      3,
+      null,
+      36,
+      [
+        8,
+        22,
+        25,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      3,
+      null,
+      36,
+      [
+        8,
+        17,
+        20,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      3,
+      null,
+      36,
+      [
+        8,
+        12,
+        15,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      36,
+      [
+        8,
+        7,
+        10,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        8,
+        22,
+        10,
+        29
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        8,
+        17,
+        10,
+        24
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        8,
+        12,
+        10,
+        19
+      ],
+      1,
+      0,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test how the second sprite reacts to this move and update the route",
+      5
+    ],
+    [
+      1,
+      null,
+      986,
+      [
+        8,
+        6,
+        56,
+        62
+      ],
+      3,
+      1,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Test contact with the tracked sprite",
+      5
+    ],
+    [
+      4,
+      null,
+      54,
+      [
+        8,
+        7,
+        55,
+        24
+      ],
+      1,
+      1,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      4
+    ],
+    [
+      4,
+      null,
+      36,
+      [
+        13,
+        7,
+        35,
+        24
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      45,
+      [
+        18,
+        7,
+        35,
+        29
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      4,
+      null,
+      45,
+      [
+        23,
+        7,
+        35,
+        34
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        28,
+        7,
+        35,
+        39
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        28,
+        12,
+        40,
+        39
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        28,
+        17,
+        45,
+        39
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        28,
+        22,
+        30,
+        29
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        28,
+        27,
+        30,
+        34
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        28,
+        32,
+        35,
+        34
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        33,
+        32,
+        45,
+        34
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        38,
+        32,
+        40,
+        39
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        38,
+        37,
+        45,
+        39
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Check the predicted contact and count the remaining sprites",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        43,
+        27,
+        45,
+        39
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        43,
+        22,
+        45,
+        34
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        43,
+        17,
+        45,
+        29
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        43,
+        22,
+        50,
+        24
+      ],
+      1,
+      1,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      386,
+      [
+        8,
+        7,
+        56,
+        62
+      ],
+      3,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Check the predicted contact and count the remaining sprites",
+      5
+    ],
+    [
+      2,
+      null,
+      54,
+      [
+        8,
+        7,
+        45,
+        24
+      ],
+      1,
+      2,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      54,
+      [
+        8,
+        12,
+        45,
+        29
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      54,
+      [
+        8,
+        17,
+        45,
+        34
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      54,
+      [
+        8,
+        12,
+        45,
+        39
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        7,
+        35,
+        34
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        32,
+        45,
+        39
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        27,
+        45,
+        44
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        22,
+        45,
+        49
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      36,
+      [
+        8,
+        17,
+        45,
+        49
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        13,
+        47,
+        25,
+        49
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        18,
+        47,
+        30,
+        49
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        23,
+        47,
+        35,
+        49
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        28,
+        47,
+        40,
+        49
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        33,
+        37,
+        35,
+        49
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        33,
+        32,
+        35,
+        44
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        33,
+        37,
+        40,
+        39
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        38,
+        27,
+        40,
+        39
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        38,
+        22,
+        40,
+        34
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        38,
+        17,
+        40,
+        29
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        38,
+        22,
+        45,
+        24
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        43,
+        17,
+        45,
+        24
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Check the predicted contact and count the remaining sprites",
+      5
+    ],
+    [
+      3,
+      null,
+      27,
+      [
+        33,
+        17,
+        45,
+        19
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      3,
+      null,
+      27,
+      [
+        28,
+        17,
+        40,
+        19
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move the obstacle and check the open route",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        33,
+        12,
+        35,
+        19
+      ],
+      1,
+      2,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      952,
+      [
+        8,
+        6,
+        56,
+        62
+      ],
+      3,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Check the predicted contact and count the remaining sprites",
+      5
+    ],
+    [
+      2,
+      null,
+      54,
+      [
+        8,
+        7,
+        55,
+        39
+      ],
+      1,
+      3,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        12,
+        10,
+        19
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        17,
+        10,
+        24
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        22,
+        10,
+        29
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        27,
+        10,
+        34
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        32,
+        10,
+        39
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        37,
+        10,
+        44
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        42,
+        10,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        47,
+        10,
+        54
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        8,
+        52,
+        15,
+        54
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        13,
+        52,
+        20,
+        54
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        18,
+        47,
+        20,
+        54
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        18,
+        47,
+        25,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        23,
+        47,
+        30,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        28,
+        47,
+        35,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        33,
+        47,
+        40,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        38,
+        47,
+        45,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        43,
+        47,
+        50,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        48,
+        42,
+        50,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        48,
+        37,
+        50,
+        44
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      36,
+      [
+        48,
+        17,
+        55,
+        39
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Check the predicted contact and count the remaining sprites",
+      5
+    ],
+    [
+      3,
+      null,
+      36,
+      [
+        48,
+        12,
+        55,
+        39
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        48,
+        7,
+        50,
+        44
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        43,
+        7,
+        50,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      3,
+      null,
+      36,
+      [
+        43,
+        7,
+        50,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        38,
+        47,
+        45,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        33,
+        47,
+        40,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        28,
+        47,
+        35,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        23,
+        47,
+        30,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        18,
+        47,
+        25,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        18,
+        42,
+        20,
+        49
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        18,
+        37,
+        20,
+        44
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        18,
+        32,
+        20,
+        39
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        18,
+        27,
+        20,
+        34
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        18,
+        22,
+        20,
+        29
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        18,
+        17,
+        20,
+        24
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        18,
+        12,
+        20,
+        19
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      1,
+      null,
+      36,
+      [
+        18,
+        7,
+        50,
+        14
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      36,
+      [
+        18,
+        7,
+        50,
+        19
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      36,
+      [
+        23,
+        7,
+        55,
+        19
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        28,
+        7,
+        35,
+        9
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        33,
+        7,
+        40,
+        9
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        38,
+        7,
+        45,
+        9
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        43,
+        7,
+        50,
+        9
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        48,
+        7,
+        50,
+        14
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        48,
+        12,
+        50,
+        19
+      ],
+      1,
+      3,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow the measured retreat pattern toward the next contact",
+      5
+    ],
+    [
+      4,
+      null,
+      943,
+      [
+        8,
+        6,
+        56,
+        62
+      ],
+      3,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Check the predicted contact and count the remaining sprites",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        7,
+        35,
+        24
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        12,
+        40,
+        24
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        17,
+        40,
+        24
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        17,
+        45,
+        29
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        27,
+        10,
+        34
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        32,
+        10,
+        39
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        37,
+        10,
+        44
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        8,
+        42,
+        10,
+        49
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        8,
+        47,
+        15,
+        49
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        13,
+        47,
+        25,
+        49
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        18,
+        47,
+        30,
+        49
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        23,
+        47,
+        35,
+        49
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        28,
+        47,
+        40,
+        49
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        33,
+        37,
+        35,
+        49
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        33,
+        32,
+        35,
+        44
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        33,
+        27,
+        35,
+        39
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        33,
+        22,
+        35,
+        34
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        33,
+        17,
+        35,
+        29
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      5,
+      null,
+      25,
+      [
+        32,
+        16,
+        36,
+        20
+      ],
+      1,
+      4,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Check whether the adjacent stone can move with the actor",
+      5
+    ],
+    [
+      4,
+      null,
+      68,
+      [
+        32,
+        16,
+        41,
+        24
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move while checking both the actor and the carried stone against the walls",
+      5
+    ],
+    [
+      5,
+      null,
+      25,
+      [
+        37,
+        16,
+        41,
+        20
+      ],
+      1,
+      4,
+      "P02",
+      "sic_verify_reactive_motion",
+      "Leave the carried stone in a position that restricts retreat",
+      5
+    ],
+    [
+      2,
+      null,
+      18,
+      [
+        38,
+        22,
+        40,
+        29
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      5,
+      null,
+      25,
+      [
+        37,
+        31,
+        41,
+        35
+      ],
+      1,
+      4,
+      "P02",
+      "sic_verify_reactive_motion",
+      "Check whether the adjacent stone can move with the actor",
+      5
+    ],
+    [
+      1,
+      null,
+      59,
+      [
+        37,
+        22,
+        41,
+        35
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move while checking both the actor and the carried stone against the walls",
+      5
+    ],
+    [
+      4,
+      null,
+      68,
+      [
+        37,
+        22,
+        46,
+        30
+      ],
+      1,
+      4,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move while checking both the actor and the carried stone against the walls",
+      5
+    ],
+    [
+      1,
+      null,
+      154,
+      [
+        8,
+        7,
+        46,
+        62
+      ],
+      3,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move while checking both the actor and the carried stone against the walls",
+      5
+    ],
+    [
+      2,
+      null,
+      54,
+      [
+        8,
+        7,
+        45,
+        24
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      54,
+      [
+        8,
+        12,
+        45,
+        29
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      54,
+      [
+        8,
+        17,
+        45,
+        34
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      54,
+      [
+        8,
+        12,
+        45,
+        39
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        7,
+        35,
+        34
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        32,
+        45,
+        39
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        27,
+        45,
+        44
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        8,
+        22,
+        45,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      36,
+      [
+        8,
+        17,
+        45,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        13,
+        47,
+        25,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        18,
+        47,
+        30,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        23,
+        47,
+        35,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        28,
+        47,
+        40,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        33,
+        37,
+        35,
+        49
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        33,
+        32,
+        35,
+        44
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        33,
+        27,
+        35,
+        39
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        33,
+        22,
+        35,
+        34
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      18,
+      [
+        33,
+        27,
+        40,
+        29
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      4,
+      null,
+      36,
+      [
+        38,
+        17,
+        45,
+        29
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      1,
+      null,
+      36,
+      [
+        33,
+        17,
+        45,
+        29
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      1,
+      null,
+      36,
+      [
+        33,
+        12,
+        45,
+        24
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        38,
+        17,
+        45,
+        19
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      3,
+      null,
+      18,
+      [
+        33,
+        17,
+        40,
+        19
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Follow a route that accounts for the fleeing sprite and the movable stones",
+      5
+    ],
+    [
+      5,
+      null,
+      25,
+      [
+        32,
+        21,
+        36,
+        25
+      ],
+      1,
+      5,
+      "P05",
+      "sic_verify_reactive_motion",
+      "Check whether the adjacent stone can move with the actor",
+      5
+    ],
+    [
+      1,
+      null,
+      59,
+      [
+        32,
+        12,
+        36,
+        25
+      ],
+      1,
+      5,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move while checking both the actor and the carried stone against the walls",
+      5
+    ],
+    [
+      1,
+      null,
+      65,
+      [
+        32,
+        7,
+        42,
+        62
+      ],
+      3,
+      6,
+      "P07",
+      "sic_verify_reactive_motion",
+      "Move while checking both the actor and the carried stone against the walls",
+      5
+    ]
+  ],
+  "decisions": {
+    "P05": 53,
+    "P07": 135,
+    "P02": 2
+  },
+  "usage": {
+    "sic_verify_reactive_motion": 190
+  },
+  "actions": 190,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 190,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 7966,
+      "budget": {
+        "actions": 58,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 48,
+      "ms": 9068,
+      "gameMs": 221,
+      "costs": {
+        "init": {
+          "ms": 893,
+          "count": 1
+        },
+        "advance": {
+          "ms": 4682,
+          "count": 48
+        },
+        "resume": {
+          "ms": 2418,
+          "count": 18
+        }
+      },
+      "graph": "0cd6bceb4fe2433613ee0a784dab636f9a73f177ca38b1fd53d6a5d48a39d0d6",
+      "deltas": 4704,
+      "acquiredRecords": 48,
+      "nodes": 663,
+      "traceEvents": 128,
+      "prefixHash": "024f524e1ff75538451186ea6f347e475892376b4eea9c821e68219d2173623f",
+      "scoredMs": 8901,
+      "settlementMs": 166
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 4623,
+      "budget": {
+        "actions": 23,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 18,
+      "ms": 5069,
+      "gameMs": 81,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 3061,
+          "count": 18
+        },
+        "resume": {
+          "ms": 1560,
+          "count": 18
+        }
+      },
+      "graph": "aed294ca3dff91ba5a1287337900c3e68ec8ef29fd6f56362d42104809cbd48d",
+      "deltas": 8730,
+      "acquiredRecords": 66,
+      "nodes": 855,
+      "traceEvents": 128,
+      "prefixHash": "e1f5f5d9b098f8b573199ee98a1bf1a4c69905613a7ef3d4ada250104b9b0388",
+      "scoredMs": 4943,
+      "settlementMs": 126
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 7346,
+      "budget": {
+        "actions": 30,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 25,
+      "ms": 7929,
+      "gameMs": 112,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 4984,
+          "count": 25
+        },
+        "resume": {
+          "ms": 2361,
+          "count": 25
+        }
+      },
+      "graph": "be260e37400da08ae64e404eecee40fdb1dacc90b635751f37260c48cd449e00",
+      "deltas": 14346,
+      "acquiredRecords": 91,
+      "nodes": 1146,
+      "traceEvents": 128,
+      "prefixHash": "8268f6ff92ec913fed58bc010b483c63c2871fcaeaf10f5274135a4829326c55",
+      "scoredMs": 7759,
+      "settlementMs": 171
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 14858,
+      "budget": {
+        "actions": 57,
+        "activeTimeMs": 28000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 47,
+      "ms": 15940,
+      "gameMs": 203,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 9529,
+          "count": 47
+        },
+        "resume": {
+          "ms": 5348,
+          "count": 47
+        }
+      },
+      "graph": "e22e7259b3be9868fbb9fa51b27552c5848a18a0e9e1fe9d08b4451618035dc5",
+      "deltas": 24915,
+      "acquiredRecords": 138,
+      "nodes": 1704,
+      "traceEvents": 128,
+      "prefixHash": "a97dde4d9f39b9537add52b6de8199300ad6e63bb3e2b5677baa7edaec5b5655",
+      "scoredMs": 15769,
+      "settlementMs": 171
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 8693,
+      "budget": {
+        "actions": 32,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 26,
+      "ms": 9360,
+      "gameMs": 114,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 5720,
+          "count": 26
+        },
+        "resume": {
+          "ms": 3009,
+          "count": 26
+        }
+      },
+      "graph": "8bdecefd50c82d553a605eaf697f59657d5859a07850636d6919942a3ee61ceb",
+      "deltas": 30761,
+      "acquiredRecords": 164,
+      "nodes": 2012,
+      "traceEvents": 128,
+      "prefixHash": "b33079dcb9794d9bfd268aba9c5aeecf2bad25bff74690c001fbe6356168436e",
+      "scoredMs": 9175,
+      "settlementMs": 185
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 3687,
+      "budget": {
+        "actions": 32,
+        "activeTimeMs": 9000,
+        "source": "docs/architecture/sic-v8-validation.md :: FUIT niveau 6, compter l'autre sprite parmi les obstacles à la retraite",
+        "timeBasis": "measured"
+      },
+      "actions": 26,
+      "ms": 4445,
+      "gameMs": 117,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 2588,
+          "count": 26
+        },
+        "resume": {
+          "ms": 1121,
+          "count": 4
+        }
+      },
+      "graph": "5671cc66718b472a9d5ecfa9d29819b7c0f80f19b549cd089ccf6566f834f25c",
+      "deltas": 31734,
+      "acquiredRecords": 190,
+      "nodes": 2131,
+      "traceEvents": 128,
+      "prefixHash": "09f84326619a118550f6deca315697fdae7aa11ed64998dfb9d162c4cd9c99ab",
+      "scoredMs": 4140,
+      "settlementMs": 305
+    }
+  ],
+  "trace": "09f84326619a118550f6deca315697fdae7aa11ed64998dfb9d162c4cd9c99ab",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

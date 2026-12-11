@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "ISOS",
+  "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "reviewSha256": "3b77f6fe49e8bd08d51dbc39cadf21beb26f7c5207886800d91e8bf367a25ec0",
+  "proofSha256": "247d39f3e5119180e3fa399a8030dca0ae6a7ea87da50f005717c90fc6578d34",
+  "counts": {
+    "reason": {
+      "approved": 5,
+      "rejected": 28,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 1,
+      "rejected": 32,
+      "pending": 0
+    },
+    "result": {
+      "approved": 0,
+      "rejected": 33,
+      "pending": 0
+    }
+  },
+  "fields": 99,
+  "nativeReplay": false
+}

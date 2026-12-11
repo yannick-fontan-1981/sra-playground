@@ -1,0 +1,144 @@
+{
+  "game": "THER",
+  "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "officialLevels": 6,
+  "actions": 47,
+  "trace": "66111506c0d9f385cd78a979aed9b75cdb85dfaab7ea09bdcf334143af74cd16",
+  "expectedTrace": "66111506c0d9f385cd78a979aed9b75cdb85dfaab7ea09bdcf334143af74cd16",
+  "sameTrace": true,
+  "sameLevelCounts": true,
+  "sameActionCounts": true,
+  "reason": "target_levels_completed",
+  "operationComparison": {
+    "actions": 47,
+    "operations": 47,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "eventTrace": "b7d9e6272136ecbe03fe4b8ca1dd9356891dbf2a1e1b7f895c61c9f6d46f0eb5",
+    "expectedEventTrace": "b7d9e6272136ecbe03fe4b8ca1dd9356891dbf2a1e1b7f895c61c9f6d46f0eb5",
+    "sameEventTrace": true,
+    "expectedRecoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "sameRecoveries": true,
+    "expectedOperations": 47,
+    "stops": [
+      {
+        "sequence": 47,
+        "level": 6,
+        "reason": "target_levels_completed",
+        "location": {
+          "member": "native.jsonl.audit-events.jsonl",
+          "offset": 123901344,
+          "bytes": 82435,
+          "sha256": "1eda3c7e3e5d2a5af2f056229f72c716bf794586308f78c6e934ad7667c5ea32"
+        }
+      }
+    ],
+    "sameOperations": true,
+    "verified": true
+  },
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 25,
+      "prefixHash": "4a30b3d9ed344cc3e67c989728a733fd88729729c63f4ea7b9ee46587d14eb49",
+      "expectedActions": 25,
+      "expectedPrefixHash": "4a30b3d9ed344cc3e67c989728a733fd88729729c63f4ea7b9ee46587d14eb49",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 13441,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 3,
+      "prefixHash": "8e20f712c41eb306130762b22743a40b00a0380e37a4f72af26e7ac0c2869d42",
+      "expectedActions": 3,
+      "expectedPrefixHash": "8e20f712c41eb306130762b22743a40b00a0380e37a4f72af26e7ac0c2869d42",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 785,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 4,
+      "prefixHash": "b5950ff4c0afb7a6775062134a8b91b2cff4b6120ed0dcb277c73b640a06c0fc",
+      "expectedActions": 4,
+      "expectedPrefixHash": "b5950ff4c0afb7a6775062134a8b91b2cff4b6120ed0dcb277c73b640a06c0fc",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 1077,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 4,
+      "prefixHash": "3f39b4bf8bba8c110e298964e850d557c725a201e5033c47af8b6a2e3571218a",
+      "expectedActions": 4,
+      "expectedPrefixHash": "3f39b4bf8bba8c110e298964e850d557c725a201e5033c47af8b6a2e3571218a",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 1141,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 5,
+      "prefixHash": "efc200a4019775e7049d78f834094f3fbf6fdf642a0830e5b17d815f2211b968",
+      "expectedActions": 5,
+      "expectedPrefixHash": "efc200a4019775e7049d78f834094f3fbf6fdf642a0830e5b17d815f2211b968",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 1547,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 6,
+      "prefixHash": "66111506c0d9f385cd78a979aed9b75cdb85dfaab7ea09bdcf334143af74cd16",
+      "expectedActions": 6,
+      "expectedPrefixHash": "66111506c0d9f385cd78a979aed9b75cdb85dfaab7ea09bdcf334143af74cd16",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 1735,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      }
+    }
+  ],
+  "verified": true
+}

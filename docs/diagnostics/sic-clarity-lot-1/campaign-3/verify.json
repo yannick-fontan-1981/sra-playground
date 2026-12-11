@@ -1,0 +1,223 @@
+{
+  "attempt": 2,
+  "requests": [
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "third-1",
+      "campaign": 3,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "DC22": [
+          1,
+          42,
+          349,
+          515,
+          518,
+          536,
+          549,
+          550,
+          570
+        ],
+        "REGN": [
+          1,
+          2,
+          11,
+          91,
+          92,
+          93
+        ]
+      },
+      "nativeSources": {
+        "DC22": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "REGN": "195f23c161021d9e74001a7eefbc99e63adbf5ea"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "third-2",
+      "campaign": 3,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "SS03": [
+          48,
+          49,
+          64,
+          483
+        ],
+        "SS04": [
+          95,
+          129,
+          130,
+          131,
+          132,
+          239,
+          319,
+          364
+        ],
+        "G50T": [
+          6,
+          29,
+          45,
+          143,
+          147,
+          154
+        ]
+      },
+      "nativeSources": {
+        "SS03": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+        "SS04": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "G50T": "195f23c161021d9e74001a7eefbc99e63adbf5ea"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "third-3",
+      "campaign": 3,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "ISOS": [
+          6,
+          28
+        ],
+        "FUIT": [
+          1,
+          14,
+          159
+        ],
+        "KEYD": [
+          20,
+          144
+        ]
+      },
+      "nativeSources": {
+        "ISOS": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "FUIT": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "KEYD": "195f23c161021d9e74001a7eefbc99e63adbf5ea"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "third-4",
+      "campaign": 3,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "GIGO": [
+          27,
+          28
+        ],
+        "EVAS": [
+          48,
+          70
+        ],
+        "SB26": [
+          44,
+          58
+        ]
+      },
+      "nativeSources": {
+        "GIGO": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "EVAS": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "SB26": "195f23c161021d9e74001a7eefbc99e63adbf5ea"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "third-5",
+      "campaign": 3,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "TU93": [
+          175,
+          190,
+          191,
+          196,
+          197
+        ],
+        "FITE": [
+          34,
+          43,
+          61
+        ],
+        "SWCH": [
+          28,
+          165
+        ]
+      },
+      "nativeSources": {
+        "TU93": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "FITE": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "SWCH": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "third-6",
+      "campaign": 3,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "GORI": [
+          1,
+          2,
+          30
+        ],
+        "CD82": [
+          1,
+          16,
+          95
+        ],
+        "THER": [
+          1,
+          4,
+          22
+        ]
+      },
+      "nativeSources": {
+        "GORI": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "CD82": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "THER": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "third-7",
+      "campaign": 3,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "HOLE": [
+          4,
+          31,
+          51
+        ],
+        "ETAG": [
+          8,
+          14,
+          196
+        ],
+        "KLOT": [
+          8,
+          55,
+          68
+        ],
+        "SP80": [
+          5,
+          35,
+          68,
+          74
+        ]
+      },
+      "nativeSources": {
+        "HOLE": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "ETAG": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+        "KLOT": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "SP80": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c"
+      }
+    }
+  ]
+}

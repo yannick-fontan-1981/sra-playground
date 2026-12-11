@@ -1,0 +1,220 @@
+{
+  "GORI": {
+    "result": [
+      [
+        "7",
+        "Relier les deux mesures et la préparation du clic à l’écart final."
+      ],
+      [
+        "18",
+        "Rattacher la référence antérieure de trois pixels au réglage observé de deux, sans altérer le suivi ni le constat de fin."
+      ]
+    ]
+  },
+  "KEYD": {
+    "reason": [
+      [
+        "51",
+        "Motiver la recharge par le manque de réserve avant le geste."
+      ],
+      [
+        "81",
+        "Motiver la recharge par le manque de réserve avant le geste."
+      ],
+      [
+        "107",
+        "Motiver la recharge par le manque de réserve avant le geste."
+      ],
+      [
+        "124",
+        "Situer le contenu supposé par la route et le passage visé sous masque."
+      ],
+      [
+        "127",
+        "Présenter le dépôt comme un essai pour libérer une place."
+      ],
+      [
+        "129",
+        "Distinguer place supposée libre et objet visible à prendre pour le passage."
+      ],
+      [
+        "132",
+        "Situer le contenu supposé par la route et le passage visé sous masque."
+      ],
+      [
+        "135",
+        "Distinguer place supposée libre et objet visible à prendre pour le passage."
+      ],
+      [
+        "139",
+        "Situer le contenu supposé par la route et le passage visé sous masque."
+      ],
+      [
+        "141",
+        "Motiver la recharge par le manque de réserve avant le geste."
+      ],
+      [
+        "143",
+        "Présenter le dépôt comme un essai pour libérer une place."
+      ],
+      [
+        "145",
+        "Distinguer place supposée libre et objet visible à prendre pour le passage."
+      ],
+      [
+        "152",
+        "Situer le contenu supposé par la route et le passage visé sous masque."
+      ]
+    ],
+    "expectation": [
+      [
+        "51",
+        "Distinguer la prévision sur la jauge du minimum nécessaire après recharge."
+      ],
+      [
+        "81",
+        "Distinguer la prévision sur la jauge du minimum nécessaire après recharge."
+      ],
+      [
+        "107",
+        "Distinguer la prévision sur la jauge du minimum nécessaire après recharge."
+      ],
+      [
+        "124",
+        "Comparer entrée, prédiction de maintien ou de libération et marqueur sans identifier directement le contenu."
+      ],
+      [
+        "127",
+        "Croiser le retour au sol avec la variation du marqueur et le contrôle du transfert."
+      ],
+      [
+        "129",
+        "Tester le retrait au sol et le changement du marqueur sans présumer la couleur derrière le masque."
+      ],
+      [
+        "132",
+        "Comparer entrée, prédiction de maintien ou de libération et marqueur sans identifier directement le contenu."
+      ],
+      [
+        "135",
+        "Tester le retrait au sol et le changement du marqueur sans présumer la couleur derrière le masque."
+      ],
+      [
+        "139",
+        "Comparer entrée, prédiction de maintien ou de libération et marqueur sans identifier directement le contenu."
+      ],
+      [
+        "141",
+        "Distinguer la prévision sur la jauge du minimum nécessaire après recharge."
+      ],
+      [
+        "143",
+        "Croiser le retour au sol avec la variation du marqueur et le contrôle du transfert."
+      ],
+      [
+        "145",
+        "Tester le retrait au sol et le changement du marqueur sans présumer la couleur derrière le masque."
+      ],
+      [
+        "152",
+        "Comparer entrée, prédiction de maintien ou de libération et marqueur sans identifier directement le contenu."
+      ]
+    ]
+  },
+  "SP80": {
+    "reason": [
+      [
+        "100",
+        "Montrer la sélection après le premier placement et le détour du dernier coude vérifié sur toutes ses cellules avant la commande."
+      ]
+    ]
+  },
+  "TU93": {
+    "expectation": [
+      [
+        "190",
+        "Préserver chaque départ et arrivée avant le recouvrement attendu. Une marque de patrouille ne suffit pas à localiser le poursuivant."
+      ],
+      [
+        "191",
+        "Relier les positions des patrouilles au nouveau repère prévu sans tenir le départ du poursuivant pour confirmé."
+      ],
+      [
+        "196",
+        "Préserver chaque départ et arrivée avant le recouvrement attendu. Une marque de patrouille ne suffit pas à localiser le poursuivant."
+      ],
+      [
+        "197",
+        "Relier les positions des patrouilles au nouveau repère prévu sans tenir le départ du poursuivant pour confirmé."
+      ]
+    ]
+  },
+  "SB26": {
+    "reason": [
+      [
+        "44",
+        "Raccorder le lien creux aux trois couleurs observables de la référence en conservant son rang et la distinction entre sélection et dépôt."
+      ],
+      [
+        "57",
+        "Comparer les deux occurrences du motif visible sans confondre couleur du lien et couleurs de la séquence."
+      ],
+      [
+        "72",
+        "Raccorder le lien creux aux trois couleurs observables de la référence en conservant son rang et la distinction entre sélection et dépôt."
+      ],
+      [
+        "74",
+        "Ancrer les deux besoins voisins et conserver la priorité entre les deux jetons pleins."
+      ],
+      [
+        "78",
+        "Raccorder le lien creux aux trois couleurs observables de la référence en conservant son rang et la distinction entre sélection et dépôt."
+      ],
+      [
+        "80",
+        "Ancrer les deux besoins voisins et conserver la priorité entre les deux jetons pleins."
+      ],
+      [
+        "84",
+        "Raccorder le lien creux aux trois couleurs observables de la référence en conservant son rang et la distinction entre sélection et dépôt."
+      ],
+      [
+        "86",
+        "Ancrer les deux besoins voisins et conserver la priorité entre les deux jetons pleins."
+      ]
+    ]
+  },
+  "EVAS": {
+    "expectation": [
+      [
+        "20",
+        "Le chemin scellé prévoit 84 intervalles. Si la première image montre le départ, comparer les rayures à la sortie en image 85."
+      ],
+      [
+        "63",
+        "Le chemin scellé prévoit 60 intervalles. Si la première image montre le départ, comparer les rayures à la sortie en image 61."
+      ],
+      [
+        "86",
+        "Le chemin scellé prévoit 16 intervalles. Si la première image montre le départ, comparer les rayures à la sortie en image 17."
+      ]
+    ]
+  },
+  "REGN": {
+    "result": [
+      [
+        "44",
+        "Trois pixels initiaux conservent leur couleur. Les neuf pixels des trois autres contours changent et le repère centré en colonne 7 garde ses couleurs. L’arrivée reste indécise."
+      ],
+      [
+        "47",
+        "Trois pixels initiaux conservent leur couleur. Les neuf pixels des trois autres contours changent et le repère centré en colonne 58 garde ses couleurs. L’arrivée reste indécise."
+      ],
+      [
+        "53",
+        "Trois pixels initiaux conservent leur couleur. Les neuf pixels des trois autres contours changent et le repère centré en colonne 62 garde ses couleurs. L’arrivée reste indécise."
+      ]
+    ]
+  }
+}

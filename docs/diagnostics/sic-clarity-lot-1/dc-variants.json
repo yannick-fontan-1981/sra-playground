@@ -1,0 +1,114 @@
+[
+  {
+    "game": "DC22",
+    "action": 112,
+    "field": "reason",
+    "text": "SIC recorded 1 layout for the control at row 29, column 47. Test the control at row 29, column 47 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 1 layout for the control at pixel (47, 29). Click it while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 47 has 1 recorded layout before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 113,
+    "field": "reason",
+    "text": "SIC recorded 2 layouts for the control at row 29, column 47. Test the control at row 29, column 47 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 2 layouts for the control at pixel (47, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 47 has 2 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 114,
+    "field": "reason",
+    "text": "SIC recorded 3 layouts for the control at row 29, column 47. Test the control at row 29, column 47 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 3 layouts for the control at pixel (47, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 47 has 3 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 115,
+    "field": "reason",
+    "text": "SIC recorded 4 layouts for the control at row 29, column 47. Test the control at row 29, column 47 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 4 layouts for the control at pixel (47, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 47 has 4 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 116,
+    "field": "reason",
+    "text": "SIC recorded 5 layouts for the control at row 29, column 47. Test the control at row 29, column 47 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 5 layouts for the control at pixel (47, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 47 has 5 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 117,
+    "field": "reason",
+    "text": "SIC recorded 6 layouts for the control at row 29, column 47. Test the control at row 29, column 47 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 6 layouts for the control at pixel (47, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 47 has 6 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 118,
+    "field": "reason",
+    "text": "SIC recorded 1 layout for the control at row 29, column 57. Test the control at row 29, column 57 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 1 layout for the control at pixel (57, 29). Click it while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 57 has 1 recorded layout before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 119,
+    "field": "reason",
+    "text": "SIC recorded 2 layouts for the control at row 29, column 57. Test the control at row 29, column 57 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 2 layouts for the control at pixel (57, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 57 has 2 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 120,
+    "field": "reason",
+    "text": "SIC recorded 3 layouts for the control at row 29, column 57. Test the control at row 29, column 57 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 3 layouts for the control at pixel (57, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 57 has 3 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 121,
+    "field": "reason",
+    "text": "SIC recorded 4 layouts for the control at row 29, column 57. Test the control at row 29, column 57 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 4 layouts for the control at pixel (57, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 57 has 4 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 122,
+    "field": "reason",
+    "text": "SIC recorded 5 layouts for the control at row 29, column 57. Test the control at row 29, column 57 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 5 layouts for the control at pixel (57, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 57 has 5 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 123,
+    "field": "reason",
+    "text": "SIC recorded 6 layouts for the control at row 29, column 57. Test the control at row 29, column 57 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 6 layouts for the control at pixel (57, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 57 has 6 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 124,
+    "field": "reason",
+    "text": "SIC recorded 7 layouts for the control at row 29, column 57. Test the control at row 29, column 57 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 7 layouts for the control at pixel (57, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 57 has 7 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  },
+  {
+    "game": "DC22",
+    "action": 125,
+    "field": "reason",
+    "text": "SIC recorded 8 layouts for the control at row 29, column 57. Test the control at row 29, column 57 to identify the order of the changes before the crossing while the cursor stays at row 19, column 5.",
+    "review": "SIC has seen 8 layouts for the control at pixel (57, 29). Click it again while the cursor has support at pixel (5, 19) to see whether the initial layout returns. The order of these changes matters for choosing when to cross.",
+    "justification": "The control at row 29, column 57 has 8 recorded layouts before this probe. The unchanged cursor at row 19, column 5 allows another test of the order before crossing. The separate Check retains the comparison with the initial layout. No return establishes this choice."
+  }
+]

@@ -1,38 +1,34 @@
 {
   "schema": "sic.clarity-lot-1-request.v1",
-  "requestId": "series-06-isos-keyd-sb26-facets-inventory-slots",
+  "requestId": "series-08-seated-contact-prefix-counts-patrols",
   "branch": "codex/sic-clarity-lot-1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "ISOS",
-    "KEYD",
-    "SB26"
+    "SWCH",
+    "THER",
+    "TU93"
   ],
   "references": {
     "path": "docs/architecture/sic-replay-reference-levels-20261126.json",
     "sha256": "6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56"
   },
   "unitTests": [
-    "tests/sic-choice-replay-rationale.test.ts",
-    "tests/sic-choice-route-rationales.test.ts",
-    "tests/sic-choice-nested-passage-rationale.test.ts",
-    "tests/sic-choice-legend-recolor-rationale.test.ts",
-    "tests/sic-choice-facet-growth-rationale.test.ts",
-    "tests/sic-choice-inventory-access-rationale.test.ts",
-    "tests/sic-choice-slot-transfer-rationale.test.ts",
     "tests/sic-choice-lot1-contact-quota-encounter.test.ts",
+    "tests/sic-choice-route-rationales.test.ts",
+    "tests/sic-choice-motion-rationales.test.ts",
+    "tests/sic-choice-transport-rationales.test.ts",
+    "tests/sic-material-route-patrol.test.ts",
     "tests/sic-clarity-lot-1-recovery.test.mjs",
-    "tests/sic-lot1-viewer-admission.test.mjs",
-    "tests/v6-selected-rigid-native.test.ts"
+    "tests/sic-lot1-viewer-admission.test.mjs"
   ],
-  "scope": "Verify the previously prepared facet, inventory and slot producers on three complete routes. Start at level 1, one worker in series, unchanged F budgets. No automatic wording approval.",
-  "nextAction": "Compare all 20 level prefixes, budgets, traces and event traces to F. Read ISOS A1–2 and A33 for measured height, KEYD A1 through pickup and A153 for inventory and crossing, SB26 A86 and A124 for slot selection and submission. Judge each channel against the inherited wording and its own evidence.",
-  "printChronologicalReading": true,
+  "scope": "Verify the retained contact, tube and patrol explanations on the final three lot 1 routes, one worker in order from level 1 with the original F limits. Editorial decisions remain separate.",
+  "nextAction": "Compare 21 prefixes, budgets, traces and event traces against F. Read SWCH A160, THER A47 and TU93 A205 in chronological context. Separate each observed change from the projection before the command.",
+  "printChronologicalReading": false,
   "previousRun": {
     "id": 48395000648,
     "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
     "nativeStarted": true,
-    "result": "F receipts verified for ISOS 6/33, KEYD 6/153 and SB26 8/124. The prepared producers have no native receipt for these games yet."
+    "result": "F receipts verified for SWCH 6/198, THER 6/47 and TU93 9/205. No prior lot receipt for the three prepared explanations."
   }
 }

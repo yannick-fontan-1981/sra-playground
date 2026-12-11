@@ -1,0 +1,296 @@
+{
+  "run": 48637188301,
+  "artifacts": [
+    {
+      "name": "diversion",
+      "id": 16452845918,
+      "digest": "sha256:502406b85a4f09e6df7dfa278d674e574f87323f8c48e529e13cccbf127affe6",
+      "games": [
+        "TU93",
+        "CD82"
+      ]
+    },
+    {
+      "name": "tool",
+      "id": 16452042273,
+      "digest": "sha256:c65e5449093868fa3fbefd1324e674c78073d001b9011d1fec762168161ab5d2",
+      "games": [
+        "DC22"
+      ]
+    },
+    {
+      "name": "exchange",
+      "id": 16451282231,
+      "digest": "sha256:b3b03e1446ea2cce065234876dbd177cdde5bd32bbb82ad8559f4b6102126918",
+      "games": [
+        "SS04"
+      ]
+    }
+  ],
+  "games": {
+    "SS04": {
+      "game": "SS04",
+      "sha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "levels": 8,
+      "commands": 443,
+      "verified": true,
+      "fields": 1332,
+      "previous": 90,
+      "unchangedWhite": 87,
+      "measured": 308,
+      "changed": 310,
+      "seal": "ec4e856a38b4223fd4df247c06818f220ecabcbbfc95857f6579dc883532a406",
+      "axes": [
+        3.5,
+        3.5,
+        3,
+        4
+      ],
+      "highlights": "A52 situe les deux pièces dans le même repère. A103 et A361 relient le passage franchi aux appuis maintenus. A130 montre la perte avant le reset. A131 repart du plateau restauré.",
+      "limits": "À A95, A239, A319 et A364, le déplacement seul laisse disparaître une ouverture ou son lien avec le contact. La raison des sondes proches reste peu lisible.",
+      "next": "Associer chaque ouverture mesurée à son contact et conserver séparément les autres appuis.",
+      "choices": {
+        "result": [
+          [
+            "112,117-118,131-132,140-141,143-147,154-159,163-165,246,250,253-254,256-259,261-267,270-276,278-279,281,284,287,290-291,294,296-305,307-308,311-313,363,366-367,370-376,378-387,390-396,399-401,403-405,408-409,412-415,420-428,432-437,439-441",
+            "The controlled piece has a measured origin and destination. The other pieces keep their positions, without attributing a new effect to an approach."
+          ],
+          [
+            "130",
+            "Frame 3 distinguishes the rotating pattern from the final image, then the game reports a loss. The recovery is separate."
+          ],
+          [
+            "438,442,443",
+            "The response identifies the controls that remain occupied or the final arrival at the identified exit."
+          ],
+          [
+            "52-53,55-59,61-69,71-80,82-94,97-104,167-175,177-193,195-209,211-217,219-221,223-226,228,230-238,241-244,316-317,320-323,325-331,333-339,342-352,354-361",
+            "The same movable piece remains visible at the named pixel. The controlled piece’s origin and destination now use the same reference frame as the stationary piece. When the destination is a passage, the held control is still identified."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        48,
+        52,
+        95,
+        103,
+        112,
+        129,
+        130,
+        131,
+        132,
+        239,
+        319,
+        361,
+        363,
+        364,
+        438,
+        442,
+        443
+      ],
+      "recoveries": {
+        "reset:130:1/reason": "A loss after Right leaves 45 commands. Undo is unavailable. Restarting restores a playable arrangement.",
+        "reset:130:1/expectation": "Compare the reset with the entry board of this level, independently of the command that failed.",
+        "reset:130:1/result": "The reset returned to the retained entry board. It connects the loss to the next command without renumbering it."
+      },
+      "rejected": {
+        "result": "Keep the inherited location of each opening or held position whenever the measured wording omits it or loses the connection between contact and passage.",
+        "reason": "The repeated coordinates obscure the purpose of testing two similar pieces.",
+        "expectation": "The four checks repeat both locations instead of clarifying how to compare the directions."
+      },
+      "expectedWhite": 372
+    },
+    "TU93": {
+      "game": "TU93",
+      "sha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "levels": 9,
+      "commands": 205,
+      "verified": true,
+      "fields": 615,
+      "previous": 23,
+      "unchangedWhite": 23,
+      "measured": 28,
+      "changed": 397,
+      "seal": "393b955484e99e0391fde53c35d1a61b017418bf0b4e2046714e7c2abfafec11",
+      "axes": [
+        3,
+        3.5,
+        3,
+        3.5
+      ],
+      "highlights": "A161 prépare l’écart. A162 indique où le garde devrait sortir. À A173 la pièce peut franchir le passage. À A175 le contrôle porte sur le retour du garde. A205 compare trois déplacements.",
+      "limits": "A175 situe le retour prévu du garde sans expliquer le choix de la gauche. A190 et A196 n’isolent pas le poursuivant.",
+      "next": "Expliquer la retraite après le franchissement avec le trajet choisi avant le geste et indiquer où vérifier les superpositions.",
+      "choices": {
+        "reason": [
+          [
+            "5,8-9,11,13-30,37-45,72-81,83-84,115-122,124-125,127-130,133,136-141,178-192,194-202,205",
+            "The route, departure point and prior motion evidence explain the move or the timed clearance. No frame from this return establishes the reason."
+          ],
+          [
+            "162,173",
+            "The guard is predicted to leave the passage at the first decision and remain clear of the crossing at the second. The two different timing conditions are explicit."
+          ]
+        ],
+        "expectation": [
+          [
+            "1-12,36,55-56,61,69-84,86-155,164",
+            "The test distinguishes staying in place from moving, or gives the positions to compare on the same turn."
+          ],
+          [
+            "161-163,172-176",
+            "The check gives separate positions for the controlled piece and the guard. It distinguishes waiting, leaving, crossing and returning to the passage."
+          ]
+        ],
+        "result": [
+          [
+            "178-189,191-195,197-205",
+            "The returned frame locates simultaneous motion. An earlier linked observation is required before naming the floor exposed after an overlap."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        5,
+        12,
+        36,
+        85,
+        156,
+        161,
+        162,
+        163,
+        172,
+        173,
+        174,
+        175,
+        176,
+        178,
+        190,
+        191,
+        193,
+        194,
+        196,
+        204,
+        205
+      ],
+      "rejected": {
+        "reason": "The projected path or an exploratory command alone does not establish the reason for this particular diversion or timing.",
+        "expectation": "A list of coordinates or the lack of a prediction makes it difficult to distinguish the roles on the next frame.",
+        "result": "A position is uncertain. The inherited wording specifies where the expected pursuer could not be distinguished."
+      },
+      "expectedWhite": 251
+    },
+    "CD82": {
+      "game": "CD82",
+      "sha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "levels": 6,
+      "commands": 111,
+      "verified": true,
+      "fields": 333,
+      "previous": 145,
+      "unchangedWhite": 145,
+      "measured": 6,
+      "changed": 6,
+      "seal": "31105753ea4d121dfbc2c929780b44357dca5e70294c180f25bd89fa2e448cc9",
+      "axes": [
+        3.5,
+        3.5,
+        3,
+        4
+      ],
+      "highlights": "Les six fins séparent la surface et le modèle. A21 situe l’égalité des 100 pixels à l’image 9 et les 55 différences résolues.",
+      "limits": "Entre deux traits, le lecteur doit encore repérer seul quelle partie du dessin a changé.",
+      "next": "Localiser le trait et conserver les écarts qui restent à résoudre avant la validation.",
+      "choices": {
+        "result": [
+          [
+            "9,21,43,70,89,111",
+            "Each final frame locates the copy and its reference separately. The remaining unequal pixels are counted before the change and checked against the full matching surface in the winning frame."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        9,
+        20,
+        21,
+        43,
+        70,
+        89,
+        111
+      ],
+      "rejected": {},
+      "expectedWhite": 151
+    },
+    "DC22": {
+      "game": "DC22",
+      "sha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "levels": 6,
+      "commands": 630,
+      "verified": true,
+      "fields": 1890,
+      "previous": 7,
+      "unchangedWhite": 6,
+      "measured": 16,
+      "changed": 62,
+      "seal": "c06d1a27087bfedc1944f2c1be1e96ce21a4676f6f7ed2d3c4501937b2efbb47",
+      "axes": [
+        2.5,
+        3,
+        2.5,
+        3
+      ],
+      "highlights": "A518 repart de l’essai de déplacement conjoint. A569 précise pourquoi l’appui doit passer de la ligne 19 à la ligne 15, puis A570 le porte à la ligne 11 pour la traversée.",
+      "limits": "Avant la prise, notamment à A42 et A349, le lecteur doit encore déduire le rôle des points de commande. Onze contrôles de l’attache ne donnent que l’origine.",
+      "next": "Documenter l’effet distinctif des commandes testées et la destination attendue de l’appui dès le premier essai.",
+      "choices": {
+        "reason": [
+          [
+            "518,521,524,527,530,533,536-537,540,543,546,549-550",
+            "A prior joint movement justifies testing the attachment again. The click and the current position of the support are distinguished."
+          ],
+          [
+            "553,556-557,560-561,564-565,568-569",
+            "The intermediate position preserves the distinction between the next step and the support required at the crossing."
+          ],
+          [
+            "570",
+            "The proposed movement reaches the required support position. This is the last step of the placement, not another intermediate position."
+          ]
+        ],
+        "expectation": [
+          [
+            "536,549,553,556-557,560-561,564-565,568-570",
+            "The two positions let the reader check whether both parts travel together over this step."
+          ]
+        ],
+        "result": [
+          [
+            "524,536-537,546,549-550,553,556-557,560-561,564-565,568-570",
+            "Both parts have the same measured displacement. The two positions describe it once without inferring a successful crossing."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        42,
+        335,
+        349,
+        515,
+        518,
+        524,
+        536,
+        553,
+        568,
+        569,
+        570,
+        630
+      ],
+      "rejected": {
+        "expectation": "Naming only the origin loses the explicit check that the tool remains attached to its support. No destination is given."
+      },
+      "expectedWhite": 57
+    }
+  }
+}

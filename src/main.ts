@@ -2284,7 +2284,7 @@ const agent = new BrowserV6Agent({
       // Capture references during the run. Build display evidence only at a settled boundary.
       if (sicDisplayEnabled && sessionId && sessionId === agentState?.sessionId) {
         resolutionHistory.observe({ sessionId, sequence, level: before.level, command: action.id,
-          completed: next.levelsCompleted > before.levelsCompleted });
+          completed: next.levelsCompleted > before.levelsCompleted }, before.frame);
         pendingSicReturns.push({ sessionId, sequence, action, before, next, decision: nativeSnapshot });
         if (pendingSicReturns.length > 96) retainResolutionReturn(pendingSicReturns.shift()!);
       }

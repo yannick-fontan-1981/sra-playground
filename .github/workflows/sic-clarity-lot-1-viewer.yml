@@ -28,6 +28,22 @@ jobs:
           npm ci > "$RUNNER_TEMP/sic-lot1-viewer/npm-ci.log" 2>&1
           npm install --prefix "$RUNNER_TEMP/sic-lot1-browser" --no-save --package-lock=false playwright@1.56.1 > "$RUNNER_TEMP/sic-lot1-viewer/browser-install.log" 2>&1
           "$RUNNER_TEMP/sic-lot1-browser/node_modules/.bin/playwright" install --with-deps chromium >> "$RUNNER_TEMP/sic-lot1-viewer/browser-install.log" 2>&1
+      - name: Check retained catalogues, targeted tests and TypeScript
+        run: |
+          out="$RUNNER_TEMP/sic-lot1-viewer"
+          base=docs/diagnostics/sic-clarity-lot-1
+          node node_modules/typescript/bin/tsc --noEmit > "$out/typecheck.log" 2>&1
+          for source in 9cd99f85 7deb0a6a; do
+            manifest="$base/native-$source/manifest.json"
+            node --test --test-concurrency=1 $(node -p "require('./$manifest').request.unitTests.join(' ')") > "$out/tests-$source.log" 2>&1
+            tail -8 "$out/tests-$source.log"
+            node scripts/audit-sic-lot1-editorial.mjs "$source" $(node -p "require('./$manifest').request.games.join(' ')") > "$out/audit-$source.json"
+            diff "$base/reviews-$source/audit.json" "$out/audit-$source.json"
+          done
+          for pair in verify:verified observations:observations; do
+            node "$base/cross-check-07-08/${pair%:*}.mjs" > "$out/${pair#*:}.json"
+            diff "$base/cross-check-07-08/${pair#*:}.json" "$out/${pair#*:}.json"
+          done
       - name: Verify exact independent admission and retained browser fields
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/sic-lot1-browser/node_modules/playwright/index.mjs

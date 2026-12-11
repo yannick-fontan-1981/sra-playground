@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "HOLE",
+  "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+  "reviewSha256": "5b0c2b97caff084dddf2aac4658059511af30fef6bb3ae5f8a2a2620a6a09b21",
+  "proofSha256": "3c8c43d8645d74df19fdf1623a7c1f9a2b7b4bad216f19ca765c7dbfd685b544",
+  "counts": {
+    "reason": {
+      "approved": 64,
+      "rejected": 14,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 77,
+      "rejected": 1,
+      "pending": 0
+    },
+    "result": {
+      "approved": 0,
+      "rejected": 78,
+      "pending": 0
+    }
+  },
+  "fields": 234,
+  "nativeReplay": false
+}

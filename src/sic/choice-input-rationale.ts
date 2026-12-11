@@ -28,13 +28,14 @@ function measuredClick(target: Target | undefined, term: Term | '' | undefined):
  * is rerun and no return of the selected command is inspected here. */
 export function inputChoiceRationale(choice: ObservedCommandChoice, depth: number,
   change: { readonly action: string; readonly evidence: string; readonly destination?: string } | null | undefined,
-  candidates: ReadonlyMap<string, Target> | undefined, evidence: readonly string[]) {
+  candidates: ReadonlyMap<string, Target> | undefined, evidence: readonly string[],
+  edition: 'current' | 'original' = 'current') {
   const probe = commandTerm(choice.probe), alternate = choice.alternative && commandTerm(choice.alternative);
   if (!probe || choice.alternative && !alternate) return;
   const target = depth === 0 ? candidates?.get(choice.probe) : undefined;
   const peer = depth === 0 && choice.alternative ? candidates?.get(choice.alternative) : undefined;
   const goal = action(depth ? 'prepare' : 'test', { object: noun('effect', { of: probe }) });
-  const shape = (candidate: Target, command: Term, larger = false) => noun('shape', { distinguishTint: true, ink: candidate.shape?.color,
+  const shape = (candidate: Target, command: Term, larger = false) => noun('shape', { ...(edition==='current' ? { distinguishTint: true as const } : {}), ink: candidate.shape?.color,
     ...(larger ? { modifier: 'larger' as const } : {}),
     ...(command.kind === 'input' && command.point ? { location: site(command.point[0] + 1, command.point[1] + 1, 'pixel') } : {}) });
   const unknown = action('be', { subject: noun('effect', { of: target?.shape && probe.kind === 'input' ? input(probe.command) : probe,
@@ -85,7 +86,7 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
     const transition = depth === 0 && change && previous && hash && evidence[0] === change.evidence
       && change.destination?.startsWith(hash + ':') && action('change', { subject: noun('arrangement'), tense: 'past',
         destination: { preposition: 'after', term: previous } });
-    if (depth === 0 && evidence.length && alternate && choice.probe !== choice.alternative
+    if (edition === 'current' && depth === 0 && evidence.length && alternate && choice.probe !== choice.alternative
       && choice.witnessedReturns === 0 && choice.alternativeReturns === 0 && choice.otherInputs > 0
       && next && next.action === choice.alternative && next.returns === 0 && next.deferred === false
       && measuredClick(target, probe) && measuredClick(peer, alternate) && target.shape.area >= peer.shape.area) {
@@ -131,7 +132,7 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   const directions = new Set([choice.probe, ...(choice.nearestAlternatives ?? []).map(v => v.action)]);
   const firstDirections = !change && ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'].every(key => directions.has(key));
   const visible = noun('shape', { article: 'a', modifier: 'visible' });
-  const freshKey = depth === 0 && evidence.length && target?.command?.action_ref === choice.probe
+  const freshKey = edition === 'current' && depth === 0 && evidence.length && target?.command?.action_ref === choice.probe
     && !target?.shape && /^ACTION[1-5]$/.test(choice.probe) && alternate && choice.probe !== choice.alternative
     && nextKey && nextKey.action === choice.alternative && nextKey.deferred === false && choice.witnessedReturns === 0
     && nextKey.returns === choice.alternativeReturns && (changed || firstDirections)
@@ -166,4 +167,31 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   return choiceRationale(criterion, sentences(location, rank, ...(remaining ? [remaining] : [])),
     { comparison: choice, depth, target: target ?? null, peer: peer ?? null, previousChange: change ?? null },
     [...evidence, ...(choice.evidence ?? []), ...(change ? [change.evidence] : [])], { goal, ...(expected ? { expected } : {}) });
+}
+
+// The active and historical forms must be derivable from exactly the same
+// recorded comparison. This never visits a later observation or changes the
+// frontier selector. The caller still needs a complete field certificate.
+export function priorInputForm(choice: import('./choice-rationale.ts').CapturedChoiceRationale) {
+  if (!choice.criterion.startsWith('input.') || choice.invalid || choice.continuation || choice.capturedAt.stepIndex) return;
+  const { comparison, depth, target, peer, previousChange } = choice.facts as unknown as {
+    comparison: ObservedCommandChoice; depth: number; target: Target | null; peer: Target | null;
+    previousChange: Parameters<typeof inputChoiceRationale>[2];
+  };
+  if (!comparison || depth !== 0 || !comparison.probe || !comparison.alternative) return;
+  const options = new Map<string,Target>();
+  if (target) options.set(comparison.probe,target);
+  if (peer) options.set(comparison.alternative,peer);
+  const build = (edition: 'current'|'original') => inputChoiceRationale(comparison,depth,previousChange,
+    options,[choice.capturedAt.observationRef],edition);
+  try {
+    const active = build('current'), old = build('original');
+    if (!active || !old) return;
+    for(const key of ['schema','criterion','facts','evidence','goal','clause','expected'] as const) {
+      if (JSON.stringify(choice[key])!==JSON.stringify(active[key])) return;
+      if (key!=='clause' && key!=='expected' && JSON.stringify(old[key])!==JSON.stringify(active[key])) return;
+    }
+    if (JSON.stringify(old)===JSON.stringify(active)) return;
+    return { ...choice, clause: old.clause, expected: old.expected };
+  } catch { return; }
 }

@@ -1,0 +1,78 @@
+{
+  "sources": [
+    "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+    "1cbf184b1993db969491a811fd242a7ecadd962f"
+  ],
+  "EVAS": {
+    "crossings": 14,
+    "frames": 544,
+    "pixelChecksPerMaskAndImage": 8704,
+    "phasesA86": [
+      116,
+      132
+    ]
+  },
+  "FITE": {
+    "options": 70,
+    "approvedReasonsWithFullHorizon": 12,
+    "secondOptionStopsAfterOne": [
+      34,
+      43,
+      61
+    ]
+  },
+  "FUIT": {
+    "missingCheck": 190,
+    "pickupCalledCapture": 43
+  },
+  "G50T": {
+    "unchangedRings": [
+      28,
+      60,
+      125,
+      157,
+      208,
+      258
+    ],
+    "heldContactsA301": 2
+  },
+  "GIGO": {
+    "fixedSource": [
+      14,
+      15,
+      66,
+      67,
+      68,
+      69,
+      70
+    ],
+    "rejectedDownTargets": [
+      [
+        24,
+        27
+      ],
+      [
+        23,
+        28
+      ]
+    ]
+  },
+  "HOLE": {
+    "changedComponentsWithClickedRegionFirst": {
+      "43": [
+        340
+      ],
+      "67": [
+        42,
+        13
+      ],
+      "78": [
+        9,
+        19,
+        17,
+        17,
+        15
+      ]
+    }
+  }
+}

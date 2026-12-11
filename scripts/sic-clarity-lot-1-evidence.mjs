@@ -23,7 +23,9 @@ import { maskedPiecesChoice } from '../src/sic/choice-masked-pieces-rationale.ts
 import { animationContactChoiceRationale, regulatedContactRationaleFromFacts } from '../src/sic/choice-animation-contact-rationale.ts';
 import { surfaceCopyChoice } from '../src/sic/choice-surface-copy-rationale.ts';
 import { surfaceChoiceRationale } from '../src/sic/choice-route-rationales.ts';
-import { cavityAccessChoice } from '../src/sic/choice-motion-rationales.ts';
+import { pullCircuitChoiceFromFacts } from '../src/sic/choice-pull-circuit-rationale.ts';
+import { boundExchangeChoiceFromFacts } from '../src/sic/choice-bound-exchange-rationale.ts';
+import { branchAlignmentChoice, cavityAccessChoice } from '../src/sic/choice-motion-rationales.ts';
 import { lightRouteChoice } from '../src/sic/choice-spatial-rationales.ts';
 import { survivalChoiceRationale } from '../src/sic/choice-progress-rationales.ts';
 import { legendRecolorRegionChoice } from '../src/sic/choice-legend-recolor-rationale.ts';
@@ -38,11 +40,14 @@ import { connectedMaterialChoice } from '../src/sic/choice-connected-material-ra
 import { resolutionSentence, resultClauses } from '../src/sic/resolution-language-en.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const requestPath = 'docs/diagnostics/sic-clarity-lot-1/replay-request.json';
+const requestPath = process.env.SIC_RECAPTURE === '1' ? 'docs/diagnostics/sic-clarity-lot-1/campaign-6/replay-request.json'
+  : process.env.SERIES ? 'docs/diagnostics/sic-clarity-lot-1/campaign-2/series.json'
+  : 'docs/diagnostics/sic-clarity-lot-1/replay-request.json';
 const baselineDirectory = 'docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts';
 const allowed = new Set(['KLOT','GORI','REGN','CD82','DC22','ETAG','EVAS','FITE','FUIT','G50T','GIGO','HOLE','ISOS','KEYD','SB26','SP80','SS03','SS04','SWCH','THER','TU93']);
 const channels = ['reason', 'expectation', 'result'];
-const sourcePaths = ['src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pieces-rationale.ts',
+const sourcePaths = ['src/sic/recheck-directional-controls.ts', 'src/sic/choice-input-rationale.ts', 'src/sic/observed-command-frontier.ts',
+  'src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pieces-rationale.ts',
   'src/sic/animation-contact.ts', 'src/sic/choice-animation-contact-rationale.ts',
   'src/sic/surface-copy.ts', 'src/sic/choice-surface-copy-rationale.ts',
   'src/sic/switched-surface.ts', 'src/sic/observed-surfaces.ts', 'src/sic/choice-route-rationales.ts',
@@ -59,12 +64,22 @@ const sourcePaths = ['src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pie
   'src/sic/seated-contact.ts', 'src/sic/choice-seated-contact-rationale.ts',
   'src/sic/observed-prefix-quotas.ts', 'src/sic/choice-prefix-quota-rationale.ts',
   'src/sic/material-route.ts', 'src/sic/choice-connected-material-rationale.ts',
+  'src/sic/branch-alignment.ts', 'src/sic/choice-branch-alignment-rationale.ts',
+  'src/sic/choice-transport-rationales.ts', 'src/sic/pull-circuit-explanation.ts',
+  'src/sic/choice-pull-circuit-rationale.ts', 'src/sic/observed-exchange.ts',
+  'src/sic/choice-bound-exchange-rationale.ts',
   'src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-language-en.ts',
+  'src/sic/choice-prepared-rationale.ts', 'src/sic/choice-panel-rationales.ts', 'src/sic/tracked-choice.ts',
+  'src/sic/tracked-return.ts', 'src/sic/located-piece-return.ts', 'src/sic/inventory-slot-return.ts', 'src/sic/verified-step-return.ts',
+  'src/sic/choice-material-step.ts', 'src/sic/choice-surface-crossing.ts', 'src/sic/measure-choice-return.ts', 'src/sic/resolution-summary.ts', 'src/sic/directional-return.ts',
+  ...['index','branch-return','pull-return','exchange-return','contact-return','quota-return','encounter-return']
+    .map(name => 'src/sic/physical-returns/' + name + '.ts'),
   'src/sic/resolution-reasoning.ts', 'src/sic/native-resolution.ts', 'src/sic/recovery-return.ts',
   'scripts/sic-clarity-lot-1-recovery.mjs', 'scripts/sic-clarity-lot-1-evidence.mjs'];
 const initialAnimationCriteria = new Set(['animation_contact.observe_transient_motion',
   'animation_contact.refine_transient_path', 'animation_contact.test_transient_contact']);
 const exactFamilyComposers = new Map([
+  ['branch-alignment.flow-geometry-and-placement-access.v1', branchAlignmentChoice],
   ['masked-pieces.route-vacancy-and-control-test.v1', maskedPiecesChoice],
   ['surface-copy.stroke-fit-and-control-information.v1', surfaceCopyChoice],
   ['cavity-access.measured-stop-or-contrasting-control.v1', cavityAccessChoice],
@@ -75,7 +90,11 @@ const exactFamilyComposers = new Map([
   ['seated-contact.contact-return-and-access-prerequisites.v1', seatedAccessChoice],
   ['material-route.connected-floor-and-timed-clearance.v1', connectedMaterialChoice],
 ]);
-const familyComposer = criterion => exactFamilyComposers.get(criterion)
+// Exchange trials use the same prefix but do not carry a bound door model.
+export function familyComposer(criterion, facts) {
+  if (criterion?.startsWith('circuit.')) return pullCircuitChoiceFromFacts;
+  if (criterion?.startsWith('exchange.') && facts?.doors && facts?.exit) return boundExchangeChoiceFromFacts;
+  return exactFamilyComposers.get(criterion)
   ?? (criterion?.startsWith('animation_contact.') ? initialAnimationCriteria.has(criterion)
     ? animationContactChoiceRationale : regulatedContactRationaleFromFacts
     : criterion?.startsWith('surfaces.') ? surfaceChoiceRationale
@@ -84,6 +103,7 @@ const familyComposer = criterion => exactFamilyComposers.get(criterion)
           : criterion?.startsWith('facets.') ? facetGrowthRationale
             : criterion?.startsWith('slots.') ? slotTransferRationale
               : criterion?.startsWith('quotas.') ? prefixQuotaRationale : undefined);
+}
 const canonical = value => value === null || typeof value !== 'object' ? value : Array.isArray(value)
   ? value.map(canonical) : Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
 const hash = value => createHash('sha256').update(typeof value === 'string' || Buffer.isBuffer(value)
@@ -127,7 +147,8 @@ function verifySource(manifest) {
 }
 function prepare(output) {
   clean();
-  const request = json(join(root, requestPath));
+  const file = json(join(root, requestPath));
+  const request = process.env.SERIES ? { ...file, games: file.groups[process.env.SERIES] } : file;
   assert.equal(request.schema, 'sic.clarity-lot-1-request.v1');
   assert.equal(request.branch, 'codex/sic-clarity-lot-1');
   assert.equal(request.baseSha, '966661d1a2537918c5bb9be20f980efafdabd2ef');
@@ -260,7 +281,7 @@ async function extract(manifest, resultPath, output) {
       const cited = [...new Set([...(choice?.evidence ?? []), choice?.continuation?.observationRef].filter(Boolean))];
       assert.ok(cited.every(ref => event.knownEvidence.includes(ref)), 'Only evidence known before the action');
       let sourceFactsComposeText = false;
-      const compose = familyComposer(choice?.criterion);
+      const compose = familyComposer(choice?.criterion, choice?.facts);
       if (compose) {
         const draft = compose(choice.facts, choice.evidence);
         assert.ok(draft, 'The changed family must rebuild from its retained pre-command facts');
@@ -281,6 +302,7 @@ async function extract(manifest, resultPath, output) {
       const locations = { detail, ...event.locations };
       const example = { kind: 'action', sequence: row.sequence, level: row.level, operationIndex: actionPositions.get(row.sequence), command: row.command, choice,
         reasonClause, expectedClause, resultClause, receipt: row.receipt, phrases, legacy, palette,
+        ...(summary.reasoning?.physicalEvidence ? { physicalEvidence: summary.reasoning.physicalEvidence } : {}),
         publicBefore: row.publicBefore, publicAfter: row.publicAfter,
         publicBeforeSha256: hash(row.publicBefore), publicAfterSha256: hash(row.publicAfter),
         officialCompletion: row.publicAfter.levelsCompleted > row.publicBefore.levelsCompleted, locations,
@@ -298,7 +320,7 @@ async function extract(manifest, resultPath, output) {
           clauseShapeSha256: clause ? choiceClauseShapeSha256(clause) : null,
           composedText: phrases[channel], legacyText: legacy[channel],
           composedTextSha256: phrases[channel] ? hash(phrases[channel]) : null,
-          decisiveFacts: channel === 'result' ? ['receipt', 'publicBefore', 'publicAfter'] : ['choice.facts', 'choice.evidence', 'choice.capturedAt'],
+          decisiveFacts: channel === 'result' ? ['receipt', 'publicBefore', 'publicAfter', ...(example.physicalEvidence ? ['physicalEvidence'] : [])] : ['choice.facts', 'choice.evidence', 'choice.capturedAt'],
           evidence: [...new Set([...cited, ...(channel === 'result' ? [row.receipt?.nativeCheck?.observationRef].filter(Boolean) : [])])],
           verdict: 'pending', grammaticalEnglish: null, understandableWithoutProofPanel: null,
           improvesExplanation: null, faithfulToDecision: null, reviewNotes: '',
@@ -427,9 +449,11 @@ async function replay(manifest, output) {
   assert.equal(run.status, 0, 'Native harness process failed; logs retained');
   await extract(manifest, resultPath, output);
 }
-const [mode, manifestPath, input, destination] = process.argv.slice(2);
-if (mode === 'prepare') prepare(manifestPath);
-else if (mode === 'verify-code') verifyCode(json(manifestPath), input);
-else if (mode === 'replay') await replay(json(manifestPath), input);
-else if (mode === 'extract') await extract(json(manifestPath), input, destination);
-else throw new Error('Expected prepare, verify-code, replay or extract');
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [mode, manifestPath, input, destination] = process.argv.slice(2);
+  if (mode === 'prepare') prepare(manifestPath);
+  else if (mode === 'verify-code') verifyCode(json(manifestPath), input);
+  else if (mode === 'replay') await replay(json(manifestPath), input);
+  else if (mode === 'extract') await extract(json(manifestPath), input, destination);
+  else throw new Error('Expected prepare, verify-code, replay or extract');
+}

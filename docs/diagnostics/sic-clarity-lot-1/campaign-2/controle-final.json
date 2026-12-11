@@ -1,0 +1,1406 @@
+{
+  "auditRun": 48646382558,
+  "auditSource": "cdd56f96ae19d5d1e7ae908a4567e6de90803119",
+  "started": "2026-12-10T19:47:56.812Z",
+  "finished": "2026-12-10T21:04:36.1365035Z",
+  "elapsedMs": 4599324,
+  "global": {
+    "peak": 4,
+    "wallMs": 3082893,
+    "cumulativeMs": 2422627,
+    "jobs": 12,
+    "sessions": 26,
+    "levels": 171,
+    "commands": 5549
+  },
+  "first": {
+    "peak": 4,
+    "wallMs": 1294750,
+    "cumulativeMs": 1623026,
+    "jobs": 8,
+    "sessions": 21,
+    "levels": 136,
+    "commands": 3886
+  },
+  "corrections": {
+    "peak": 3,
+    "wallMs": 1432632,
+    "cumulativeMs": 799601,
+    "jobs": 4,
+    "sessions": 5,
+    "levels": 35,
+    "commands": 1663
+  },
+  "stages": [
+    {
+      "peak": 2,
+      "wallMs": 259456,
+      "cumulativeMs": 418739,
+      "jobs": 2,
+      "sessions": 6,
+      "levels": 43,
+      "commands": 1494
+    },
+    {
+      "peak": 4,
+      "wallMs": 529233,
+      "cumulativeMs": 1204287,
+      "jobs": 6,
+      "sessions": 15,
+      "levels": 93,
+      "commands": 2392
+    },
+    {
+      "peak": 3,
+      "wallMs": 463523,
+      "cumulativeMs": 740625,
+      "jobs": 3,
+      "sessions": 4,
+      "levels": 29,
+      "commands": 1389
+    },
+    {
+      "peak": 1,
+      "wallMs": 58976,
+      "cumulativeMs": 58976,
+      "jobs": 1,
+      "sessions": 1,
+      "levels": 6,
+      "commands": 274
+    }
+  ],
+  "batches": [
+    {
+      "stage": 1,
+      "run": 48631980656,
+      "sha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "artifact": "preparation",
+      "id": 16448982826,
+      "digest": "sha256:c4d692baa15fbfbf80206c85e7bcc6cf5119e8ca240d6408751e9c2a9c1ba5ba",
+      "games": [
+        "SP80",
+        "SS03",
+        "SS04"
+      ],
+      "started": "2026-12-10T19:47:56.812Z",
+      "finished": "2026-12-10T19:51:12.046Z",
+      "durationMs": 195234,
+      "commands": 1044,
+      "levels": 22
+    },
+    {
+      "stage": 1,
+      "run": 48631980656,
+      "sha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "artifact": "contact",
+      "id": 16448847916,
+      "digest": "sha256:357e18467c46ce3139e5182d632f937834306d9b7f51c0510d759351511b0d6f",
+      "games": [
+        "SWCH",
+        "THER",
+        "TU93"
+      ],
+      "started": "2026-12-10T19:48:32.763Z",
+      "finished": "2026-12-10T19:52:16.268Z",
+      "durationMs": 223505,
+      "commands": 450,
+      "levels": 21
+    },
+    {
+      "stage": 2,
+      "run": 48634467602,
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "artifact": "masks",
+      "id": 16450842634,
+      "digest": "sha256:e0f6585825f27bfda37852116bbb9f7ac0f96d60703f52c03ffce24df00351b8",
+      "games": [
+        "KLOT",
+        "CD82",
+        "HOLE"
+      ],
+      "started": "2026-12-10T20:00:42.329Z",
+      "finished": "2026-12-10T20:02:41.706Z",
+      "durationMs": 119377,
+      "commands": 289,
+      "levels": 18
+    },
+    {
+      "stage": 2,
+      "run": 48634467602,
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "artifact": "exposure",
+      "id": 16448994680,
+      "digest": "sha256:c6854e1610c777c8bf544065a274e5fab559fac0ff03b7d94086a6daca8d4b41",
+      "games": [
+        "EVAS",
+        "FITE"
+      ],
+      "started": "2026-12-10T20:01:51.048Z",
+      "finished": "2026-12-10T20:03:13.374Z",
+      "durationMs": 82326,
+      "commands": 150,
+      "levels": 12
+    },
+    {
+      "stage": 2,
+      "run": 48634467602,
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "artifact": "support",
+      "id": 16450178910,
+      "digest": "sha256:7dbd323bcf43583bc218f78d0c9ae2ca057129f08c551f9abe6f5c41ed686970",
+      "games": [
+        "DC22",
+        "REGN"
+      ],
+      "started": "2026-12-10T20:02:36.191Z",
+      "finished": "2026-12-10T20:09:31.562Z",
+      "durationMs": 415371,
+      "commands": 762,
+      "levels": 12
+    },
+    {
+      "stage": 2,
+      "run": 48634467602,
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "artifact": "routes",
+      "id": 16451275591,
+      "digest": "sha256:40c2ecc7c9bb79a2d1c71d1890e821431b5de76cfa4e35a3edbf7bca344908cc",
+      "games": [
+        "G50T",
+        "GORI"
+      ],
+      "started": "2026-12-10T20:03:21.590Z",
+      "finished": "2026-12-10T20:07:21.187Z",
+      "durationMs": 239597,
+      "commands": 347,
+      "levels": 13
+    },
+    {
+      "stage": 2,
+      "run": 48634467602,
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "artifact": "surfaces",
+      "id": 16451820259,
+      "digest": "sha256:2d5ea4b51b0bc80910e7d7e0870823e86ad0914efce86ce72e2276b94d7d1365",
+      "games": [
+        "ETAG",
+        "GIGO",
+        "SB26"
+      ],
+      "started": "2026-12-10T20:03:42.463Z",
+      "finished": "2026-12-10T20:06:34.744Z",
+      "durationMs": 172281,
+      "commands": 468,
+      "levels": 20
+    },
+    {
+      "stage": 2,
+      "run": 48634467602,
+      "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "artifact": "pursuit",
+      "id": 16451590033,
+      "digest": "sha256:063e5e49913565a1e442f309dab60cb5e2d2d6ca789391c33ae7fb167ebe48cc",
+      "games": [
+        "FUIT",
+        "KEYD",
+        "ISOS"
+      ],
+      "started": "2026-12-10T20:03:54.821Z",
+      "finished": "2026-12-10T20:06:50.156Z",
+      "durationMs": 175335,
+      "commands": 376,
+      "levels": 18
+    },
+    {
+      "stage": 3,
+      "run": 48637188301,
+      "sha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "artifact": "tool",
+      "id": 16452042273,
+      "digest": "sha256:c65e5449093868fa3fbefd1324e674c78073d001b9011d1fec762168161ab5d2",
+      "games": [
+        "DC22"
+      ],
+      "started": "2026-12-10T20:15:27.073Z",
+      "finished": "2026-12-10T20:23:10.596Z",
+      "durationMs": 463523,
+      "commands": 630,
+      "levels": 6
+    },
+    {
+      "stage": 3,
+      "run": 48637188301,
+      "sha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "artifact": "exchange",
+      "id": 16451282231,
+      "digest": "sha256:b3b03e1446ea2cce065234876dbd177cdde5bd32bbb82ad8559f4b6102126918",
+      "games": [
+        "SS04"
+      ],
+      "started": "2026-12-10T20:16:03.560Z",
+      "finished": "2026-12-10T20:17:58.370Z",
+      "durationMs": 114810,
+      "commands": 443,
+      "levels": 8
+    },
+    {
+      "stage": 3,
+      "run": 48637188301,
+      "sha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "artifact": "diversion",
+      "id": 16452845918,
+      "digest": "sha256:502406b85a4f09e6df7dfa278d674e574f87323f8c48e529e13cccbf127affe6",
+      "games": [
+        "TU93",
+        "CD82"
+      ],
+      "started": "2026-12-10T20:17:55.014Z",
+      "finished": "2026-12-10T20:20:37.306Z",
+      "durationMs": 162292,
+      "commands": 316,
+      "levels": 15
+    },
+    {
+      "stage": 4,
+      "run": 48641856266,
+      "sha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "artifact": "crossing",
+      "id": 16453823384,
+      "digest": "sha256:248ee12a01046dd7450b661155d3ad7ee14cb58e232cd5a35af44c94b296c02b",
+      "games": [
+        "ETAG"
+      ],
+      "started": "2026-12-10T20:38:20.729Z",
+      "finished": "2026-12-10T20:39:19.705Z",
+      "durationMs": 58976,
+      "commands": 274,
+      "levels": 6
+    }
+  ],
+  "total": {
+    "kept": 1970,
+    "changed": 2406,
+    "measured": 1498,
+    "admitted": 1295,
+    "rebuilt": 1498,
+    "choices": 2999,
+    "listed": [
+      268,
+      865,
+      10
+    ],
+    "matched": [
+      268,
+      865,
+      10
+    ],
+    "overlap": [
+      268,
+      865,
+      10
+    ],
+    "otherCandidates": 0,
+    "renewed": [
+      1,
+      216,
+      0
+    ]
+  },
+  "audit": [
+    {
+      "game": "KLOT",
+      "kept": 174,
+      "changed": 94,
+      "measured": 94,
+      "admitted": 94,
+      "rebuilt": 94,
+      "listed": [
+        66,
+        89,
+        0
+      ],
+      "matched": [
+        66,
+        89,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        66,
+        89,
+        0
+      ],
+      "choices": 100,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 85,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 89,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 94,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "GORI",
+      "kept": 77,
+      "changed": 22,
+      "measured": 22,
+      "admitted": 22,
+      "rebuilt": 22,
+      "listed": [
+        28,
+        24,
+        2
+      ],
+      "matched": [
+        28,
+        24,
+        2
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        28,
+        24,
+        2
+      ],
+      "choices": 32,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 32,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 43,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 2,
+          "added": 22,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "REGN",
+      "kept": 21,
+      "changed": 4,
+      "measured": 0,
+      "admitted": 0,
+      "rebuilt": 0,
+      "listed": [
+        1,
+        18,
+        2
+      ],
+      "matched": [
+        1,
+        18,
+        2
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        1,
+        18,
+        2
+      ],
+      "choices": 0,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 1,
+          "added": 1,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 18,
+          "added": 1,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 2,
+          "added": 2,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "CD82",
+      "kept": 145,
+      "changed": 6,
+      "measured": 6,
+      "admitted": 6,
+      "rebuilt": 6,
+      "listed": [
+        53,
+        87,
+        0
+      ],
+      "matched": [
+        53,
+        87,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        53,
+        87,
+        0
+      ],
+      "choices": 111,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 58,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 87,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 6,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "DC22",
+      "kept": 7,
+      "changed": 62,
+      "measured": 16,
+      "admitted": 16,
+      "rebuilt": 16,
+      "listed": [
+        1,
+        0,
+        0
+      ],
+      "matched": [
+        1,
+        0,
+        0
+      ],
+      "renewed": [
+        1,
+        0,
+        0
+      ],
+      "overlap": [
+        1,
+        0,
+        0
+      ],
+      "choices": 241,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 1,
+          "added": 22,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 0,
+          "added": 12,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 6,
+          "added": 16,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "ETAG",
+      "kept": 231,
+      "changed": 472,
+      "measured": 220,
+      "admitted": 220,
+      "rebuilt": 220,
+      "listed": [
+        5,
+        226,
+        0
+      ],
+      "matched": [
+        5,
+        226,
+        0
+      ],
+      "renewed": [
+        0,
+        216,
+        0
+      ],
+      "overlap": [
+        5,
+        226,
+        0
+      ],
+      "choices": 272,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 5,
+          "added": 239,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 226,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 220,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "EVAS",
+      "kept": 35,
+      "changed": 5,
+      "measured": 5,
+      "admitted": 5,
+      "rebuilt": 5,
+      "listed": [
+        16,
+        19,
+        0
+      ],
+      "matched": [
+        16,
+        19,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        16,
+        19,
+        0
+      ],
+      "choices": 86,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 16,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 19,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 5,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "FITE",
+      "kept": 46,
+      "changed": 25,
+      "measured": 25,
+      "admitted": 25,
+      "rebuilt": 25,
+      "listed": [
+        12,
+        34,
+        0
+      ],
+      "matched": [
+        12,
+        34,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        12,
+        34,
+        0
+      ],
+      "choices": 56,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 12,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 34,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 25,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "FUIT",
+      "kept": 0,
+      "changed": 331,
+      "measured": 137,
+      "admitted": 137,
+      "rebuilt": 137,
+      "listed": [
+        0,
+        0,
+        0
+      ],
+      "matched": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0
+      ],
+      "choices": 0,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 0,
+          "added": 16,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 0,
+          "added": 141,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 137,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "G50T",
+      "kept": 90,
+      "changed": 187,
+      "measured": 187,
+      "admitted": 29,
+      "rebuilt": 187,
+      "listed": [
+        7,
+        77,
+        6
+      ],
+      "matched": [
+        7,
+        77,
+        6
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        7,
+        77,
+        6
+      ],
+      "choices": 295,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 7,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 77,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 6,
+          "added": 29,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "GIGO",
+      "kept": 25,
+      "changed": 2,
+      "measured": 0,
+      "admitted": 0,
+      "rebuilt": 0,
+      "listed": [
+        7,
+        18,
+        0
+      ],
+      "matched": [
+        7,
+        18,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        7,
+        18,
+        0
+      ],
+      "choices": 68,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 7,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 18,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 2,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "HOLE",
+      "kept": 141,
+      "changed": 41,
+      "measured": 41,
+      "admitted": 41,
+      "rebuilt": 41,
+      "listed": [
+        64,
+        77,
+        0
+      ],
+      "matched": [
+        64,
+        77,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        64,
+        77,
+        0
+      ],
+      "choices": 77,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 64,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 77,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 41,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "ISOS",
+      "kept": 6,
+      "changed": 5,
+      "measured": 5,
+      "admitted": 5,
+      "rebuilt": 5,
+      "listed": [
+        5,
+        1,
+        0
+      ],
+      "matched": [
+        5,
+        1,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        5,
+        1,
+        0
+      ],
+      "choices": 33,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 5,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 1,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 5,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "KEYD",
+      "kept": 91,
+      "changed": 129,
+      "measured": 129,
+      "admitted": 118,
+      "rebuilt": 129,
+      "listed": [
+        2,
+        89,
+        0
+      ],
+      "matched": [
+        2,
+        89,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        2,
+        89,
+        0
+      ],
+      "choices": 153,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 2,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 89,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 118,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "SB26",
+      "kept": 107,
+      "changed": 116,
+      "measured": 116,
+      "admitted": 116,
+      "rebuilt": 116,
+      "listed": [
+        1,
+        106,
+        0
+      ],
+      "matched": [
+        1,
+        106,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        1,
+        106,
+        0
+      ],
+      "choices": 124,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 1,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 106,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 116,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "SP80",
+      "kept": 137,
+      "changed": 91,
+      "measured": 91,
+      "admitted": 91,
+      "rebuilt": 91,
+      "listed": [
+        0,
+        0,
+        0
+      ],
+      "matched": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0
+      ],
+      "choices": 110,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 53,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 84,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 91,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "SS03",
+      "kept": 323,
+      "changed": 15,
+      "measured": 15,
+      "admitted": 10,
+      "rebuilt": 15,
+      "listed": [
+        0,
+        0,
+        0
+      ],
+      "matched": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0
+      ],
+      "choices": 444,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 130,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 193,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 10,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "SS04",
+      "kept": 90,
+      "changed": 310,
+      "measured": 308,
+      "admitted": 282,
+      "rebuilt": 308,
+      "listed": [
+        0,
+        0,
+        0
+      ],
+      "matched": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0
+      ],
+      "choices": 377,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 30,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 59,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 1,
+          "added": 282,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "SWCH",
+      "kept": 184,
+      "changed": 31,
+      "measured": 31,
+      "admitted": 30,
+      "rebuilt": 31,
+      "listed": [
+        0,
+        0,
+        0
+      ],
+      "matched": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0
+      ],
+      "choices": 198,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 14,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 170,
+          "added": 0,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 30,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "THER",
+      "kept": 17,
+      "changed": 61,
+      "measured": 22,
+      "admitted": 22,
+      "rebuilt": 22,
+      "listed": [
+        0,
+        0,
+        0
+      ],
+      "matched": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0
+      ],
+      "choices": 26,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 0,
+          "added": 22,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 17,
+          "added": 14,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 22,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    },
+    {
+      "game": "TU93",
+      "kept": 23,
+      "changed": 397,
+      "measured": 28,
+      "admitted": 26,
+      "rebuilt": 28,
+      "listed": [
+        0,
+        0,
+        0
+      ],
+      "matched": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0
+      ],
+      "choices": 196,
+      "byField": [
+        {
+          "channel": "reason",
+          "retained": 0,
+          "added": 91,
+          "withdrawn": 0
+        },
+        {
+          "channel": "expectation",
+          "retained": 23,
+          "added": 111,
+          "withdrawn": 0
+        },
+        {
+          "channel": "result",
+          "retained": 0,
+          "added": 26,
+          "withdrawn": 0
+        }
+      ],
+      "extra": []
+    }
+  ],
+  "witnesses": [
+    {
+      "game": "SS04",
+      "commands": 443,
+      "continued": 374,
+      "series": 32,
+      "resets": [
+        130
+      ]
+    },
+    {
+      "game": "SS03",
+      "commands": 491,
+      "continued": 424,
+      "series": 44,
+      "resets": []
+    },
+    {
+      "game": "DC22",
+      "commands": 630,
+      "continued": 131,
+      "series": 49,
+      "resets": []
+    },
+    {
+      "game": "ETAG",
+      "commands": 274,
+      "continued": 223,
+      "series": 37,
+      "resets": []
+    }
+  ],
+  "merge": "80644ee0341241730cc8dc10547b9ae8d7b54271",
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "tests": {
+    "passed": 288,
+    "failed": 0
+  },
+  "artifact": [
+    {
+      "name": "lot1-audit-cdd56f96ae19d5d1e7ae908a4567e6de90803119",
+      "id": 16454508716,
+      "digest": "sha256:07fd40e0118cd63f110a013f2ffe1f456c863d95326cd92d58525bc58513fa69"
+    }
+  ]
+}

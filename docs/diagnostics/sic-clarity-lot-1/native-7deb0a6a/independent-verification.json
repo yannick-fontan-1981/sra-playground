@@ -1,0 +1,47 @@
+{
+  "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "checks": [
+    {
+      "code": "SWCH",
+      "levels": 6,
+      "actions": 198,
+      "verifiedNativeLocations": 594,
+      "baselineReceiptSha256": "7c525411defdac8dd2468447a4df00015aabe559df26b63d35478a5a784e300e",
+      "trace": "f56ccebadc1cf91f371ed680b44e7075a52447e40c4cd38fee9c10405ada7b77",
+      "eventTrace": "85a7a660e9543e5b103f18d0991cb8b1275f2e2c3fa012819f9e78838411dc8f",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 594
+    },
+    {
+      "code": "THER",
+      "levels": 6,
+      "actions": 47,
+      "verifiedNativeLocations": 141,
+      "baselineReceiptSha256": "d771c9a83f26549a9f1ac746dc71f05858805f11f4ff54ebcbeef50d92cc6e9e",
+      "trace": "66111506c0d9f385cd78a979aed9b75cdb85dfaab7ea09bdcf334143af74cd16",
+      "eventTrace": "b7d9e6272136ecbe03fe4b8ca1dd9356891dbf2a1e1b7f895c61c9f6d46f0eb5",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 141
+    },
+    {
+      "code": "TU93",
+      "levels": 9,
+      "actions": 205,
+      "verifiedNativeLocations": 615,
+      "baselineReceiptSha256": "19017a9ac3431acfa2c3b849a21b2690f2acdb2d39078d11141a7644eef14c9f",
+      "trace": "13696000201593c382a25091dfeaa3f4ccf1ba6a08cd92c06ea440f14de2a292",
+      "eventTrace": "273ad7e83205e237f5e269dfca55652e02bc391c6b989c1aab876c0b7847ef5d",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 615
+    }
+  ],
+  "verified": true,
+  "editorialApproval": false
+}

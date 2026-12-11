@@ -1,0 +1,1361 @@
+{
+  "summary": {
+    "game": "FITE",
+    "sha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 64,
+    "verified": true,
+    "fields": 192,
+    "previous": 46,
+    "unchangedWhite": 46,
+    "measured": 25,
+    "changed": 25,
+    "seal": "978a44d73cfb85b8ab97ee0071494f8b805eaa8a3cd5e694c895ab5484749dd9"
+  },
+  "index": [
+    {
+      "id": "action:1/reason",
+      "stamp": "5734b3f8c0386e091726213c365a67643739eab241f61ecb776f0b0a1ae57c35",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:1/expectation",
+      "stamp": "bb2fdbf9764dc505f84128a550324eed0d67b783d4afa55d4e82f769b44497d8",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:1/result",
+      "stamp": "cc2facffdbaa19458adb61040aacca49bdfe74f99e529247d9ff1be3dcf5d437",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:2/reason",
+      "stamp": "63b6eb0934e48a091e1da5c78c1933e8aa8e837df86813405ba2204a1fcc824b",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:2/expectation",
+      "stamp": "1bd2813587ce83b16dbadba51645653e52187bceaa25ce6d090432fb7f340916",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:2/result",
+      "stamp": "0daec8c1cccc83dd5ab7af912c580b6aa007ec40ade6d8fdd845aeedafc668c3",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:3/reason",
+      "stamp": "4081ee13f55d408a66abd495b8eb117dbacdb131c05c06cefdba6302924b3f67",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:3/expectation",
+      "stamp": "2410b44fa9a4ba0208add95b378f4fb4cf6a1c93108df04a270b03572b3399e9",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:3/result",
+      "stamp": "46524a06c35ce8a137703b980e8123d367e90f5a5d38319d8a5a337534c909e3",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:4/reason",
+      "stamp": "9f66dbeddb2d5e5ea8b073d7c62bb654dc46e365309f3d8d5cf6299d30c32cde",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:4/expectation",
+      "stamp": "9ad53d16aab39a4c75ee8acf5ac7103b2037b8f512e4c81dfb2c296e6e4bc970",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:4/result",
+      "stamp": "acd42d09455985ab9d96f0a031f7272e0e6615f5bd0762de7e46eda8c2589ad7",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:5/reason",
+      "stamp": "60c8a7ed022a485ff2af5bed3556d7d6f016ed0fbb79b776801cef86ba3b1815",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:5/expectation",
+      "stamp": "ba47a038dad90031600452bf3084ac7fec5bce52d8b1a078ddb383051a6bd4a8",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:5/result",
+      "stamp": "27b0d152cc6775325f7e05c4234a500aefc69d0db4b1fb85bf42130bee9fa7ee",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:6/reason",
+      "stamp": "e332ba88052868f12a8d091d2ad606fed794040a1e590cda8b528bdf340c28c6",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:6/expectation",
+      "stamp": "7b98c9c4d66a2dc92e3d89eef53d511aaded7bc9de074d199ea21711b3376aa7",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:6/result",
+      "stamp": "d3668fa4c37c7aedb75ea94399cd94e27376108e5fd684a23146327f0d645678",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:7/reason",
+      "stamp": "25ee28582017532f5bdaaab42f69117d6281e2140f6aec98e271b5bafd5f7fbf",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:7/expectation",
+      "stamp": "f30c39cc56e96c9dacd4de3138efbd885f02fba00e790eae12e1b5f89adc77c8",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:7/result",
+      "stamp": "65c3b2164d0c02ba8bf84e7b63c5ac7f2b842080378669b053bcfa830176353d",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:8/reason",
+      "stamp": "bfdbc4b9bbd6bd57070e31d9e74754e5113ad105f88e404bc7b1663bc597226d",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:8/expectation",
+      "stamp": "0d9c2bf168e1aaa46703ebabb99e1e6fe3b39c8f64dbe34386e20b6b625161a6",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:8/result",
+      "stamp": "7ab36f378e04803d0e0412e357849080035e37899ac5206232dd7ed1c5233949",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:9/reason",
+      "stamp": "ce404963cb33eb0a1c4cda0d34cf3fc524d3167a7e5eb986943e4723c5192f9b",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:9/expectation",
+      "stamp": "87ae785b094525e45cdb537e1df619fb077af59b3ade4eb9d277d0e98bd0b936",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:9/result",
+      "stamp": "e5c39049f588a49693c804c243eef8dcf4a0ebf640f931c161772b5154f04490",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:10/reason",
+      "stamp": "13e66709243782b3e62c31bdc3b3b14d11e74d3c5ee53ce6deec1971a56dba7a",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:10/expectation",
+      "stamp": "201dd37ab9aadaab98dd72c0d3f597a28c2236a20930c795051f004afc839c93",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:10/result",
+      "stamp": "ce97967dcb1c508f17240f7397d2f44646051d3446a4e3b2d8904ba0087d63fd",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:11/reason",
+      "stamp": "70c31ea356d9356ec6f0c85528ba008ece209074b3edc203554e0e890be818bf",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:11/expectation",
+      "stamp": "143fc1a92fb8498be897f9afae4f1de84591d2cb3a904d2f8825a844ebb11683",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:11/result",
+      "stamp": "49674441b8d152d6e26f34b4c3a5ae3ceae7a44ecbbed254df381b466bed3217",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:12/reason",
+      "stamp": "70b5c99b091d2a8a06deac46053352ee1d0dc5cdfe77e8e160df4a225e893aee",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:12/expectation",
+      "stamp": "2220564e8026bcd9917180e7ae60ca3844e6698f20c5b3300c72410bbba81558",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:12/result",
+      "stamp": "64bb960c1a684d22dda6d5df51c2d0c7e34daa36cffe77326e9b373415858f68",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:13/reason",
+      "stamp": "69e5750c05eb91b8aa95baed30b71ee98d06626d7d0d36c8f8cba48cb0e3fe61",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:13/expectation",
+      "stamp": "78fd30b359e8159defa8965a268d3c345a3c5629ab11062f17f402991982486e",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:13/result",
+      "stamp": "1d52e01be3e4acf8fb71a8be38d7c1a882803441bc1020ec69c6177da8d60c77",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:14/reason",
+      "stamp": "94b79b5b3cac93061e9dd2a997abf8e3614712f003de6381d4a53d28e445f5e1",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:14/expectation",
+      "stamp": "ee43053cf664f08589cddc05137ee222e1e8f547eb96fbe3c94ac478947c36e3",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:14/result",
+      "stamp": "1146a111881ad778b6a0e2de6b7e12f87133c604426b968f24ba84bda45f4f98",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:15/reason",
+      "stamp": "ff57eaf1fc81a9ee75a011c0679737695528d3fd036c99cad54b7d220ba894d3",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:15/expectation",
+      "stamp": "1ac8c445e048d425fe1cf2a00341bb3474700be9b070ade733e2900207fbedb4",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:15/result",
+      "stamp": "0d434663c79948d5030c8dc87a1bb5d09c07e99863429c3881980fa8b06887fb",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:16/reason",
+      "stamp": "78f1ab25ea15d8dba32b9e20a3ef87725fbf69ee8e83a16e0b499b40302ba12f",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:16/expectation",
+      "stamp": "ad39f4f375833066438a3300fff296201d5cb548880d2e06c6df0cd061a24abb",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:16/result",
+      "stamp": "2a953a01714f54899d2e26b1377d420d7d58d03665106d0116ae667a3aa7cd5e",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:17/reason",
+      "stamp": "03e2e08a1ab60ea5ec8d9808580d6db1921bcfc5e2b90bf02a2592146b384af3",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:17/expectation",
+      "stamp": "5c8aa1c61e9ae04b4c19c683839faececcfd6a2e1acf989d44fbcc5ced6e417a",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:17/result",
+      "stamp": "00d262d2573aab3a5926118c1301baaaf08b0553d2d1c4be7868768a6a5d3080",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:18/reason",
+      "stamp": "cc9818995c442153ba3711ae4335e68f5ef606006bb9b035d746effa9257150a",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:18/expectation",
+      "stamp": "c0c2690ecc94b1b3f1da6afc36e55c8b7afc33503fe03aa461fce3fd2cfca18e",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:18/result",
+      "stamp": "e5a3ec308446f3e6d7342d1fc93deb34846ac27fb7649f082950b195412910ea",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:19/reason",
+      "stamp": "ebed0366a861e5b32a82de7efb1da2ed570ff7fc7fdeaa075b5c51427f078a22",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:19/expectation",
+      "stamp": "8f8c8ed9d7a2ccb53d0583aa2b6cc5571596d74dbfe69723da510f91ca915719",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:19/result",
+      "stamp": "ade1b4f853d855b5bf7db3f5c7da25f05cbb9e282e84e10c7c1d385ab6f491ea",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:20/reason",
+      "stamp": "c75046c21e0464aa07b32d83a510943f87d8fa8bb6ed6c5d2bbb0338fd256a82",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:20/expectation",
+      "stamp": "135570695fa5ed8f19b54cc27eb0e5c4699f9f5c01284eec387dc5c1749612d8",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:20/result",
+      "stamp": "5f60b36882bb2aa5d424f0a9dfde1431951663d646df25249dc9a52b3efe9d99",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:21/reason",
+      "stamp": "f632506368e317359ced1baedf1faf04fcd7ba9f504f80469cdf59f32af20683",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:21/expectation",
+      "stamp": "314cd56452244a03cbe80647d2867389dd016460743f81c6124bde465cfefd88",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:21/result",
+      "stamp": "44fddf8979ac9eb8541be5501b2ec19798410791be3c6a7902826a9e4504bad7",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:22/reason",
+      "stamp": "db66809cb42b08e8f728cc5fa3fdd3198d036fb59c1cab28c7578d8abec7ed0f",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:22/expectation",
+      "stamp": "e2b3017b95a90606405916ac5c033916ab3cb6ca1a8f6649717b98f46244d3c5",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:22/result",
+      "stamp": "a637d8a7d758fa6ed337a0f48df4bf3626b81ba3dafcac764a094c3cce4d00e7",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:23/reason",
+      "stamp": "2a7fff3783e447d231d4efa1201ebbba74c2ac043f957894f5ca00f1b7d931fb",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:23/expectation",
+      "stamp": "71a0619b1a42011ff26fff57b676677f19947d8e53bf8d8a62a3edd3cd9218c4",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:23/result",
+      "stamp": "f53134048db2079a2e569bcfc5366aecd518090862e8df9b9f05fdb8f8ae52ee",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:24/reason",
+      "stamp": "f91ba69b30673542da17a0fe6458367fb5a954d5101b47976693b5d2d4749878",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:24/expectation",
+      "stamp": "68759438204f5b63df7f59c2255805a6bd779c07dc6a3b23e984a24ed7db6faa",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:24/result",
+      "stamp": "484a63181056747d825b61c1c375f8c3795f17c290fc696216b38f1221db434c",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:25/reason",
+      "stamp": "fc2185d32a17e9b532eaf60916445c77b7bf678912617b13bee7a27d6803af3d",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:25/expectation",
+      "stamp": "48775b5483f86c41431ff60cca93fb2ccefe90600f538952c5053c41025f25f4",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:25/result",
+      "stamp": "42ce3181aa336b453957672bc8bece8007d247a3987835d245988c9de6fbf001",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:26/reason",
+      "stamp": "1f64e0097c79c0905f40a2120b42169f98effa307d86c4c7693e6a85ab34ce82",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:26/expectation",
+      "stamp": "80900316d97386c0034f08671544f0048f26f8149875d14bb8ade68d983c2b3e",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:26/result",
+      "stamp": "c5d2d4b8ebe1eda25b24124040d25067013133a699e3558135856e126bcbb1ba",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:27/reason",
+      "stamp": "faf31e19d221034eae49d7ad637247105678c28ece88435f83ee09937313270b",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:27/expectation",
+      "stamp": "84f6ac559dccf465a72d7cf458efc7f6811331124937d5fce90ab935ed06a6aa",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:27/result",
+      "stamp": "0006bd77d38802846d4752007810286923284d730b57566f7d9eb5f6fe47552b",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:28/reason",
+      "stamp": "b9f3bbc091ecc976c5c60622dd90b5878b30964dceb06e355a3bec8ad11e0f2b",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:28/expectation",
+      "stamp": "67d468f14bad1c0cab61c836125ccb721dd49ced1aaa5ddeee9c87507f631043",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:28/result",
+      "stamp": "fbc56e4e441601632d95990d8f2608db1ea46725fb08675f90a7920f673490e5",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:29/reason",
+      "stamp": "b513f6133f95874f584f356d64a1a24390ceed7ed20de44d5b2df96bd4506832",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:29/expectation",
+      "stamp": "5783a5fdf9aa6cc292f21cf0674156711b30bb22d04bcaa0d2a334b50debaf5f",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:29/result",
+      "stamp": "74b2bfd7561a1aadc1753a361345d535335b97bc938ce99956f97339fbc3789f",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:30/reason",
+      "stamp": "679c824497f8b343a6619c6281f7581e4b1303aa910c21c3f8a4318fc2e7af4a",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:30/expectation",
+      "stamp": "e41dbfeefd10a8f6809d78125d415d0daa1888e1fbb0b5dfd1602c93f5633d32",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:30/result",
+      "stamp": "8bf804a832281b2038bd0398ecccbabb13b13adebc5d141520deded873075e4e",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:31/reason",
+      "stamp": "f931fb50031ccdafb5386d5daee9a5ce3e082bec1ecb776e91049ba1afd996e3",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:31/expectation",
+      "stamp": "f31a2a9f2109725a6793d54bed038fa84adfa92cd12a3c723a90a5c3f1d1857d",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:31/result",
+      "stamp": "91c1f41bac9ed60acc899185dae92c4c37e0fd6bf269ce4d986a536c292a2f96",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:32/reason",
+      "stamp": "44887cd721e5cd830da454c6932a7119688c1d7facf6db52ca38c8cc92bc8bbd",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:32/expectation",
+      "stamp": "d451c4bfe68ed0b06aa44dec9575d28f271a3554e3e6bb7ddb8155fbb5228c50",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:32/result",
+      "stamp": "fcb55be03aec0ada3cf6fc7b0547a79f0a5f1ab08985bfd60984ddf7be5b299e",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:33/reason",
+      "stamp": "4b79187801041f4f53578fad9decd344f8103824a5cbaf1f94b62ea843578835",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:33/expectation",
+      "stamp": "de79eccc35eb949dbd7f10739e505a8928ffc73c7033a53a577b479b1ab7bafb",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:33/result",
+      "stamp": "33a5d9227484f5445b8f5176341bfc91e179e07a2365124c903496761bb1831c",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:34/reason",
+      "stamp": "ff2955bfaf9a0aa2728f9e7be219591bd3676875b06364db73f2341cd5126853",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:34/expectation",
+      "stamp": "4117dffd27f3111b2bba15b71aa7c25cdda1eaa78ee9c04eebabf79c6a5cf28d",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:34/result",
+      "stamp": "7c5b4f990a89f26d3c8138d72f4f12d126e7cffed97beeea5798484e7b1508e6",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:35/reason",
+      "stamp": "088e1abbf0c3bf27795a10f2069295f855cbcf3f886badc7e91d823daeb8dec7",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:35/expectation",
+      "stamp": "0f35dd2c08d8703a0dee97138989df92d429fbe1fd953ea7799600bd10e28b41",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:35/result",
+      "stamp": "68c5e1581bb7562a63c62521ece2b8b2376c0d2968ad40a695582ef11cdbe29a",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:36/reason",
+      "stamp": "78eb3c49f4192a32078cef2e9e5362fdf4399a9599921959a5373e2466190fa5",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:36/expectation",
+      "stamp": "25042c42d8fda0f6bb7f6fb6e5b7d8f5276cd429a45ee9b63e6d4b7120dabb78",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:36/result",
+      "stamp": "ab08fac3d2420ad3ca89ecc1dc90c79b47b266f81fd746a9bed9717bdb582e38",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:37/reason",
+      "stamp": "5976446e8e36edd75214207b4033d2fef5f9a2e9c4ca13af69803dc34dffd55c",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:37/expectation",
+      "stamp": "2dfa09f8eb884385052d61cdb4d3ecbbc7b3fe18c4c942af7bf1c57a8180c8ac",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:37/result",
+      "stamp": "2db7483bd32c9e5071f5a10a5d5154003cadbc4f9f677bc63cf8711f60cea0b7",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:38/reason",
+      "stamp": "9c59afd20360eedbc81f18b415332b5847b495adc0fa018cffeea35db09c32cc",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:38/expectation",
+      "stamp": "b12f10be3336db9e536f2751f5e555eb64fb92f315301d8add22872430f477e8",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:38/result",
+      "stamp": "8e8d0661f5bc313d31967ec122483a01341c193ae869509e0eb2a752a4c59c6d",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:39/reason",
+      "stamp": "9d782c76d2dba0829eefb50a5edd710a18b76c58019502e50b094a81d7a6cd9c",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:39/expectation",
+      "stamp": "0052d9894752486c2ac3eac1590e5c786f35707cfaa987996668d7403d602855",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:39/result",
+      "stamp": "b0b7599ac9848dad5db29f680b7e3da1c6b0d30b81aab6c0d3bd62081ab6f2c4",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:40/reason",
+      "stamp": "d8cf9b24befd0b8249d2b8003fdc4bca54208ba79ab124be045f0c9a25403a30",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:40/expectation",
+      "stamp": "5d5fac953ab5d764cc2a51730295e077269ed705cf9965348b874ccf1e9701c3",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:40/result",
+      "stamp": "610f7673975d8bb8b4dd0f294ff9ac958753e8cb1e36c27ad1086c0010a5b3f9",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:41/reason",
+      "stamp": "7b728dae5a0cad3356d4d8d0e86ac7955839f1b7347eae9a2a523f886464702a",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:41/expectation",
+      "stamp": "c60073a33f9b3e3a5bb7a471690e602a111a5126472570af437caa61f0d147ff",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:41/result",
+      "stamp": "cbbc7ed58c5416c36c8ed5997a0cd7864e117f38ddbf5cc20c73a8a18b0fb581",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:42/reason",
+      "stamp": "c00cecd2f9f6cba020b98bf6fb7d172b19b17b4023e109fc62bf9a484469268a",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:42/expectation",
+      "stamp": "9473e203c8abd7291ef79d86154f92463e40df8daf5ef4b40dbde063a3ef1194",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:42/result",
+      "stamp": "fbf7b629d60ba60202ab12a719fcd46b26b2dcb255169fb1bdd265be456bf7d1",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:43/reason",
+      "stamp": "5cb16bd121d50cf649ba08573417c3753c1d23a72f2355dd75bfe8f192a31179",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:43/expectation",
+      "stamp": "29f22c1d7542ad6d7c295d87c1184ddc22ab4c1f97a4cb754548eb671c6a00af",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:43/result",
+      "stamp": "5842a21db5388e671377542dfb38411dc7aac900f9d47ff96f55af38b8c51da0",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:44/reason",
+      "stamp": "e08a64c3ef9ad30c2f46d2afc67aae533222ec0d1dd99b19d6c8fc748dcb9afd",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:44/expectation",
+      "stamp": "573ee74a409397cbff044c8954892076ce73bbc707592862b6dc01ceb296af17",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:44/result",
+      "stamp": "18f04b83b2ba4bc93e68d8008c8ae49f590720e42921c40dbbbfb35a233b90b8",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:45/reason",
+      "stamp": "a6d54f5c1f44bb48df947e1a0ec53c244272063b7c763e7164f55f493a90b63e",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:45/expectation",
+      "stamp": "060cfd3f3f307a04aafd0560439536983c140bf992643f12fc475d837df4052d",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:45/result",
+      "stamp": "1a10e67876f9ed52930950896e9bb0c75fcb6759a39358703e97fbe32177dca2",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:46/reason",
+      "stamp": "6f0c97f05102917cec2e10c8cfd90984a34824c57c95279e7d72f0d230e3243a",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:46/expectation",
+      "stamp": "1f6bbcc8add6131bed86c23b0a4a22a8904797302a010ca554e396a6acbcb0a8",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:46/result",
+      "stamp": "0ff457fc30a7452e6706890a45a998e3bbaf52e07c89d7635d734b69a82a77d5",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:47/reason",
+      "stamp": "1d752187f61778c7369f52af29eb883eee1f44fa3e89d59d7592bad894459c87",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:47/expectation",
+      "stamp": "b69b478bda40bd61b2a891b6f3e9f342e53d63eb2c0d08e1d7c8e5350752fc63",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:47/result",
+      "stamp": "62bef1ea02ac6c5503193f03f682d41e75f7d20ade4ed5c3fe2e8d8a220c2a50",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:48/reason",
+      "stamp": "b3f5d122fd9aa789cfff1a54af0cebe01ecb39705db47c03dedf37ecf5e3cce1",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:48/expectation",
+      "stamp": "df99c5a608a41352d5e26e48c96c0559e6866db50f90786cf82b4f99b472b26e",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:48/result",
+      "stamp": "2b0c41f205afb76dd6f9277e94fb3a573b952e6f69b1f372e7eef5fd01c979c9",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:49/reason",
+      "stamp": "d717ad4675ae35a8a0766405a799047854199ebb45e5f8e4eb7cda0be79cab10",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:49/expectation",
+      "stamp": "f3a2b72e9fd64868dd25713b83c0ebba62d438a3646a9209978cdd8a338867dc",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:49/result",
+      "stamp": "827d6a0df9f51585b13437acd258ba7141ea8a6e054175f39f8e38d3e3853323",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:50/reason",
+      "stamp": "79a5c0b30be097cf8dbf4b24bfe2bcef893af38b5ea3cac0f389c458f2e3c5ea",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:50/expectation",
+      "stamp": "0e258ab40cf49116dbeab8c609866c7e3d0f2f78c170843ef415b82a820fc133",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:50/result",
+      "stamp": "6d49769fefc2b302319aa7cedcfc2833c7e9c0bd8cd2d45ed4663544349e293f",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:51/reason",
+      "stamp": "5270203161ce410e517eea49c15865adf0a5821ee3a9acd56ae3c285f7c6888e",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:51/expectation",
+      "stamp": "8b5e055df4a39e8771c2a9b9fd541d210aba987c8df7d0472a8c05eed7bc8ba0",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:51/result",
+      "stamp": "8a6f9bb52ea374560175b8caa859712a75b76415f342decc60deb0ea0964647f",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:52/reason",
+      "stamp": "41807bef33f473f759553cecbc9520d216efd21593deefb39c0e524579291ada",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:52/expectation",
+      "stamp": "2d1373f93a4ddde48bbdd31ab5cac19738bcee4cbca4a876bbd737594945b8f0",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:52/result",
+      "stamp": "1d1d2a52ee96c80ea47577827d5eb1f9c47c8ab648471c09a3b18642f06bd1d1",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:53/reason",
+      "stamp": "1c2c30441319ce04d8733fd3db685aec59d2463437de8d775a25c7ac7b5e838e",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:53/expectation",
+      "stamp": "b8f72359ef4ad345d260947674d8971257f2be06c1c9aafdd79d0a612305f91d",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:53/result",
+      "stamp": "1f4205afd5594db1a0d7e573c2ec8d23dec72e5a7f96c7b52ccc3b98a8a73875",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:54/reason",
+      "stamp": "453414541c45f6ed6088cb5751583a43b8ff195e749c91d64df62c312b2f96d2",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:54/expectation",
+      "stamp": "a08a0e90b95f6b9d87a49b939a650fe3dbd0911475483366f5bfad15470793a3",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:54/result",
+      "stamp": "379bac14532c2c3ccf88f75762724adf71e53b1d1dd29b8d0dc55a89aa09e619",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:55/reason",
+      "stamp": "fe9a2143f5d25dd3f460059201cc67e2041745a8ff95f455f240cf04d27edcfe",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:55/expectation",
+      "stamp": "3b99dfedb6b50bfae0dcd324822e5a4acffe7f3d4843dee0eb27a61d6fd1ff2a",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:55/result",
+      "stamp": "70a4e15d508af16229e3a2ba7279879a4818884c05dabbbc13b79a6c38aef775",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:56/reason",
+      "stamp": "20f0adc63ca2e91a3e9e41cec72aefba21d65ae6199e4539f0f09ada7081503d",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:56/expectation",
+      "stamp": "d7fdf105bce058a67de75315af227d2bc5e76c45281e40f605b200bae5db0a42",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:56/result",
+      "stamp": "088bbe974733406119fab6e1fdb64fa3bf7e78a46d1bc2333179338a77fea9d8",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:57/reason",
+      "stamp": "b133d38af1f5636b6c2e2f234c7fee4fb122e397719f2b3bd9b5829965aa2580",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:57/expectation",
+      "stamp": "39c8f9429ac6c397a72c14f7d5473ecc60a663a45df053b9d2d2b04381b92de4",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:57/result",
+      "stamp": "657f969e12df03c288a232363966c5a027fa6f20e885789ddd7ed6f70095e83f",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:58/reason",
+      "stamp": "53b84e3b55f0cc76006a5cd21725243217064ca22941560bdf07ed5b28df953b",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:58/expectation",
+      "stamp": "683d0e8e5329b27fa3453966fb07bcd3bca60b6fc4a378af9e4c5d3b09e953c4",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:58/result",
+      "stamp": "2469a4336996a4dd87aaddd38131f582ed66f4ae791c477be375c24310ef047b",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:59/reason",
+      "stamp": "9214127a54817c94b74a527bd3c41906ca1a7cee3abf27b43345552a991b0954",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:59/expectation",
+      "stamp": "ecd630490ad1f548087add35cee80c007d5ebdd962c3df17534dc9656f1a666a",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:59/result",
+      "stamp": "405881f9c2e8eb39a194ac269cacdee0adebf55226fda714d014ea733ccea61b",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:60/reason",
+      "stamp": "c3d744d140d24228254cdbf408dc6c01b6125b2e6965b9c830a6ec31716bf9d3",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:60/expectation",
+      "stamp": "636074a60e850896b71833cb23b49b5813f14e02ace38ee95ff697ba1a2f4103",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:60/result",
+      "stamp": "a6d00993d567d56903b7d6479e948fede0426ae500345647c6094032495ac648",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:61/reason",
+      "stamp": "8cc8ebcbe89bb0b1ccaa7cba916ba016f98912c35bbb0cb7d04694899ffbe9ce",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:61/expectation",
+      "stamp": "d618dea667e4b3a570c0ff32c0b8559dea80988a558950167e9c9579f18bd3b7",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:61/result",
+      "stamp": "8d4692fb6ad4a118da933f6a2b77a983630b7a180dc358c40d31b352a40bbb08",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:62/reason",
+      "stamp": "e5a2e890c0330dbb35d539786241ca69ec20243d8347c82559b56c54d5ebc0b5",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:62/expectation",
+      "stamp": "90207dbb2712e4881b822bcbb1edc89218cbe4a623c4a70046aac514448099c3",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:62/result",
+      "stamp": "1fc737034e5f94811921eae19b6065a2e7ef5271490ba5936a7f2323036b731f",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:63/reason",
+      "stamp": "4a09a7e11623c43360c66864e8e76d2d1810323f8328f24a901b3db08ca6e202",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:63/expectation",
+      "stamp": "34538032a6651bbe4c9caecdb4f79b562728ae80a1d1fa717835cddf2c4dc811",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:63/result",
+      "stamp": "4af5621a678ba1e9b89f0d4cc8bc319b51221d4b7411486de59aca6ecafcf624",
+      "sameText": false,
+      "proofSame": false,
+      "measured": true
+    },
+    {
+      "id": "action:64/reason",
+      "stamp": "c39a33f5f6994e178f82617a5dd7e64f437eb4ce33328d9567a529d96a5f0660",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:64/expectation",
+      "stamp": "78208e4cf8c65878637eb00e9cc7722e540e65c6bf924aef96aba385824a7fab",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    },
+    {
+      "id": "action:64/result",
+      "stamp": "c601bde08093fbc3a0ee848a6c8c88811ebef9e3de30f72849cfc25d34877e5a",
+      "sameText": true,
+      "proofSame": true,
+      "measured": false
+    }
+  ]
+}
