@@ -7,7 +7,7 @@ import gzip
 import hashlib
 import json
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from itertools import pairwise
 from pathlib import Path
 
@@ -71,6 +71,8 @@ def cargo(rows):
     moving = c['subject']
     assert frames == [after] and moving == c['at']['held'] == c['next']['held']
     assert len(forecast['groups']) == 5
+    assert all(len(set(map(tuple, sum(state['cargo'], [])))) == len(sum(state['cargo'], []))
+               for state in [c['at'],c['next']])
     measures = []
     for i, group in enumerate(forecast['groups']):
         measures.append([])
@@ -107,7 +109,12 @@ def catalogue(rows):
     # Les candidats et leurs origines sont ceux des reçus. Le champ visible est
     # comparé séparément, sans déduire un déplacement d'un clic de sélection.
     def options(items):
-        return {p['palette']: (p['origin'], {v['card'] for v in p['options']}) for p in items}
+        # A61 changes the occlusion mask of a surviving card. Its identity is
+        # the palette/card pair. Reject ambiguous alternatives for a card.
+        result = {p['palette']: (p['origin'], {v['card'] for v in p['options']}) for p in items}
+        assert len(result) == len(items)
+        assert all(len(result[p['palette']][1]) == len(p['options']) for p in items)
+        return result
 
     groups = {}
     n = 47
@@ -177,7 +184,10 @@ def serial(rows):
         sequence = [[r['palette'][solid(m, area)] for m in [before,*frames]] for area in [old,clicked]]
         if not result:
             result['colorsBeforeAndFrames'] = {'old': sequence[0], 'clicked': sequence[1]}
-        assert list(result['colorsBeforeAndFrames'].values()) == sequence
+        assert [result['colorsBeforeAndFrames'][name] for name in ('old','clicked')] == sequence
+        a,b = sequence
+        assert a[1:] == [b[0]]*5 and b[2] == b[4] == b[5] == a[0] and b[1] == b[3]
+        assert len({a[0], b[0], b[1]}) == 3
         result[f'A{n}'] = {'oldTopLeft': public((left,top)), 'clickedTopLeft': public((x-1,y-1))}
         prev = clicked
     return result
@@ -262,8 +272,8 @@ def trace(row):
     assert len(route)==len(set(route))==width*height==o['covered']==c['total']==25
     assert [o['from'],o['to']] == c['path'][-2:] and o['to'] == c['chosen'] == c['endpoint']
     assert o['click'] == row['receipt']['clickPosition'] and o['frameIndex']==0
-    # Recover the unique square lattice anchored on the clicked endpoint
-    # with a complete border and the same ink at all earlier midpoints.
+    # Recover the unique square lattice with a complete border anchored on
+    # the click. Check every internal edge in a separate pass below.
     hx,hy = route[-1]
     target_x,target_y = o['click']
     grids = []

@@ -33,3 +33,9 @@ Après 3e49eb1e5b18acce51d7c46af811861f67c63a86, sur LS19, 26 Why raccourcis et 
 ## Série 6 · contrôle des pièces justificatives
 
 Source commune 624869f487da6920fee4a550ab6c0ce8a742c078 vérifiée. [Parcours et Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48798461780) et [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48798461668) en cours. Les contrôles de réception de P10 séparent les cohortes de pertes par position exacte. Leur répétition sur les archives P9 retrouve le témoin LS20 et les 27 parcours de continuité. Pour WA30 le plateau après A327 sert de point de départ. A328 est le premier déplacement et A338 le contact. La trace reste continue dans L6 uniquement. Suite, vérifier les dix ZIP sur la source figée et comparer les trois champs.
+
+## Série 7 · arrêt de WA30 et vingt parcours contrôlés
+
+Après e636ec8cd08ab55dcc08dbaf61d0b32f2f82da4e, neuf groupes réussis sur 624869f487da6920fee4a550ab6c0ce8a742c078. Le premier groupe de WA30 s’arrête en L9 à A609 en 51 001 ms sur 51 000. Les commandes et les images de départ et d’arrivée des 609 gestes concordent avec P9. Le ZIP 16528029117 est exclu de la qualification. Seul ce groupe a été relancé.
+
+Les vingt autres jeux ont passé les contrôles complémentaires. À A11 de SS02 le contrôle natif ne tranche pas. La matrice de neuf pixels établit le remplacement de l’eau par l’appui. À A13 cinq pixels de la pièce recouvrent le centre et les quatre coins gardent le damier. Ne pas confondre les deux observations. Pour LS19 retenir onze Why à deux échéances et garder quinze hérités. 39 ajouts candidats sur les vingt parcours, à qualifier. La continuité a validé 872 tests de contrat. Attendre WA30 et les derniers parcours protégés avant la clôture.
