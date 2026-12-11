@@ -90,7 +90,8 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
     const push = contact.size === 1
       ? action('push', { subject: keyTerm(step), object: block(contact.first), destination: destination(contact.landing), tense: 'can' })
       : action('push', { subject: keyTerm(step), object: count('block', contact.size), manner: 'one cell',
-          location: at(contact.first), tense: 'can' });
+          purpose: action('clear', { object: noun('square', { location: at(contact.first) }),
+            destination: { preposition: 'for', term: actor } }), tense: 'can' });
     if (selection.initialWalkingAccess === false && moves === 0)
       why.push(action('reach',{subject:actor,object:goal,tense:'can',negative:true,
         destination:{preposition:'without',term:noun('push',{article:'a'})}}));
@@ -164,6 +165,8 @@ export function pushAccessFinding(receipt: DirectionalReturn, choice: CapturedCh
   const { contact } = change;
   const reports: Clause[] = [action('move', { subject: actor, origin: at(f.before.actor), tense: 'past',
     destination: { preposition: 'to', term: at(f.after.actor) } })];
+  if (contact && contact.size > 1) reports.push(action('advance', {
+    subject: count('block',contact.size), manner: 'one cell', tense: 'past' }));
   if (!contact) {
     if (f.before.bodies.length) reports.push(still(f.before.bodies.length,true));
     if (q.movesToPush === 1 && q.projectedContact) {
@@ -182,8 +185,6 @@ export function pushAccessFinding(receipt: DirectionalReturn, choice: CapturedCh
       destination: f.marks.includes(contact.landing) ? { preposition: 'onto', term: plate(contact.landing) }
         : { preposition: 'to', term: at(contact.landing) } }));
   }
-  if (contact && contact.size > 1) reports.push(action('advance', {
-    subject: count('block',contact.size), manner: 'one cell', tense: 'past' }));
   if (f.gates.length) {
     const role = f.pressure;
     if (!role || !choice.evidence.includes(role.ref) || !role.closed || !role.open || role.closed === role.open) return;
@@ -215,14 +216,14 @@ export function pushAccessFinding(receipt: DirectionalReturn, choice: CapturedCh
     const matches = measureComponentTranslations(boards.before, boards.after, p => p.area >= 4 && p.area * 4 < area);
     if (matches.length && matches.length <= 2 && matches.every(m => same(m.displacement, change.delta))) {
       const [dx,dy] = change.delta as [number,number];
-      // Read the visual displacement next to the measured move, before
-      // listing the unchanged supports that make the route possible.
-      const visual: Clause[] = [];
-      for (const { from } of matches) visual.push(action('shift', {
-        subject: noun('shape', { article: 'a', modifier: 'matching', ink: from.color,
-          ...(matches.length > 1 ? { location: site(from.bbox[0]+1,from.bbox[1]+1,'pixel') } : {}) }),
+      // Two masks can move together without corresponding one-to-one to
+      // two blocks. Keep each visual origin, sharing only the measured shift.
+      const shapes = matches.map(({ from }) => noun('shape', { article: 'a', ink: from.color,
+        ...(matches.length > 1 ? { location: site(from.bbox[0]+1,from.bbox[1]+1,'pixel') } : { modifier: 'matching' }) }));
+      const visual: Clause[] = [action('shift', {
+        subject: shapes.length === 1 ? shapes[0]! : termList(...shapes),
         object: count('pixel', Math.abs(dx || dy)), manner: dx ? dx > 0 ? 'right' : 'left' : dy > 0 ? 'down' : 'up',
-        tense: 'past' }));
+        tense: 'past' })];
       visual.push(action('remain', { subject: noun('control', { article: undefined, modifier: 'direct',
         of: noun('shape', matches.length === 1 ? { article: 'this' } : { article: 'these', plural: true }) }), state: 'unconfirmed' }));
       reports.splice(contact ? reports.length : 1, 0, ...visual);
