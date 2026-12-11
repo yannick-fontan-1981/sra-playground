@@ -1,0 +1,146 @@
+{
+  "schema": "sic.ebg.production-compilation.v1",
+  "input": "/tmp/ebg07.zip",
+  "corpusCode": "G50T",
+  "source": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "features": [
+    "bound",
+    "sustained",
+    "pulse"
+  ],
+  "label": "choice.facts.intention == commit",
+  "featureVocabularyProvidedByAnalyst": true,
+  "interpreterBindingGuardProvidedByAnalyst": true,
+  "chronologicalPredictionsBeforeLabel": true,
+  "futureReturnFieldsRead": false,
+  "summaryRawDecisionAgreements": 268,
+  "revisions": [
+    {
+      "action": 29,
+      "before": "bound_alone",
+      "prediction": true,
+      "label": false,
+      "after": "no_admitted_event",
+      "rejected": [
+        "bound_alone"
+      ],
+      "features": {
+        "bound": true,
+        "sustained": false,
+        "pulse": false
+      }
+    },
+    {
+      "action": 31,
+      "before": "no_admitted_event",
+      "prediction": false,
+      "label": true,
+      "after": "sustained",
+      "rejected": [
+        "no_admitted_event",
+        "pulse"
+      ],
+      "features": {
+        "bound": true,
+        "sustained": true,
+        "pulse": false
+      }
+    },
+    {
+      "action": 137,
+      "before": "sustained",
+      "prediction": false,
+      "label": true,
+      "after": "sustained_or_pulse",
+      "rejected": [
+        "sustained"
+      ],
+      "features": {
+        "bound": true,
+        "sustained": false,
+        "pulse": true
+      }
+    }
+  ],
+  "eliminated": [
+    {
+      "action": 29,
+      "model": "bound_alone",
+      "label": false,
+      "features": {
+        "bound": true,
+        "sustained": false,
+        "pulse": false
+      }
+    },
+    {
+      "action": 31,
+      "model": "no_admitted_event",
+      "label": true,
+      "features": {
+        "bound": true,
+        "sustained": true,
+        "pulse": false
+      }
+    },
+    {
+      "action": 31,
+      "model": "pulse",
+      "label": true,
+      "features": {
+        "bound": true,
+        "sustained": true,
+        "pulse": false
+      }
+    },
+    {
+      "action": 137,
+      "model": "sustained",
+      "label": true,
+      "features": {
+        "bound": true,
+        "sustained": false,
+        "pulse": true
+      }
+    }
+  ],
+  "online": {
+    "decisions": 268,
+    "mismatches": 3,
+    "confusion": {
+      "positive_negative": 1,
+      "negative_negative": 255,
+      "negative_positive": 2,
+      "positive_positive": 10
+    }
+  },
+  "reconstructionWithFinalProgram": {
+    "decisions": 268,
+    "positive": 12,
+    "mismatches": []
+  },
+  "suffixAfterLastRevision": {
+    "beginsAfterAction": 137,
+    "decisions": 161,
+    "positive": 7,
+    "mismatches": [],
+    "caveat": "Retrospective suffix boundary, not an independently reserved validation set"
+  },
+  "program": [
+    "sustained",
+    "pulse"
+  ],
+  "identifiability": {
+    "absentEventsAtBoundTarget": 137,
+    "eventWithNoBoundTarget": 0,
+    "simultaneousEvents": 0,
+    "conclusions": [
+      "The teacher decisions identify the event disjunction within the declared vocabulary.",
+      "The source family already computed the pending events and target binding.",
+      "No causal necessity of contact, timing, route or either event is identified.",
+      "Unobserved feature combinations and alternative production guards remain unresolved.",
+      "Matching commit labels does not replace preparation, routing, sensing or return verification.",
+      "Native transfer and dependency ablation are required to test operational usefulness."
+    ]
+  }
+}

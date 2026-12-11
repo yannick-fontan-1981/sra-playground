@@ -1,0 +1,111 @@
+name: EBG production dependency
+on:
+  push:
+    branches: [experiment/sic-ebg-production-20261211]
+    paths:
+      - .github/workflows/sic-ebg-production.yml
+      - docs/diagnostics/sic-ebg-production-20261211/request.json
+permissions:
+  contents: read
+concurrency:
+  group: ebg-production-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    name: ${{ matrix.mode }} ${{ matrix.solver }} ${{ matrix.factor }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {mode: reference, solver: sic, factor: coupled}
+          - {mode: candidate, solver: sic, factor: coupled}
+          - {mode: deprived, solver: sic, factor: coupled}
+          - {mode: reference, solver: sic-fallback, factor: coupled}
+          - {mode: candidate, solver: sic-fallback, factor: coupled}
+          - {mode: deprived, solver: sic-fallback, factor: coupled}
+          - {mode: reference, solver: sic-fallback, factor: withdraw-only}
+          - {mode: reference, solver: sic-fallback, factor: priority-only}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            scripts
+            tests
+            reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6
+            public/python
+            public/sic-explainability-progress.json
+            docs/architecture
+            docs/diagnostics/sic-ebg-production-20261211
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: |
+          mkdir -p "$RUNNER_TEMP/ebg"
+          node scripts/prepare-python.mjs
+          node --test tests/sic-production-condition.test.ts tests/sic-witnessed-preview-transfer.test.ts tests/sic-prepared-preview-arrivals.test.ts tests/sic-preview-interface.test.ts > "$RUNNER_TEMP/ebg/unit.log"
+      - name: Replay one chronological cell
+        env:
+          EBG_MODE: ${{ matrix.mode }}
+          EBG_FALLBACK: ${{ matrix.factor }}
+          SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+        run: |
+          export NODE_OPTIONS="--max-old-space-size=2200 --import=$GITHUB_WORKSPACE/scripts/ebg-production-register.mjs"
+          node scripts/check-sic-choice-rationale.mjs G50T 7 "$RUNNER_TEMP/ebg/result.jsonl" 1 ${{ matrix.solver }} > "$RUNNER_TEMP/ebg/replay.log" 2>&1
+          node scripts/ebg-production-measure.mjs "$RUNNER_TEMP/ebg" ${{ matrix.mode }} ${{ matrix.solver }} ${{ matrix.factor }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ebg-${{ matrix.mode }}-${{ matrix.solver }}-${{ matrix.factor }}-${{ github.sha }}
+          path: ${{ runner.temp }}/ebg
+          compression-level: 9
+          retention-days: 30
+  continuity:
+    name: Continuity ${{ matrix.mode }} ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [reference, candidate]
+        group: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            scripts
+            tests
+            reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6
+            public/python
+            public/sic-explainability-progress.json
+            experiments/sinking-star-ss02/src
+            experiments/sinking-star-ss03/src
+            experiments/sinking-star-ss04/src
+            experiments/sinking-star-ss05/src
+            experiments/sinking-star-ss06/src
+            experiments/sinking-star-ss07/src
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Unchanged assertions on the permitted roster
+        env:
+          EBG_MODE: ${{ matrix.mode }}
+        run: |
+          export NODE_OPTIONS="--max-old-space-size=2200 --import=$GITHUB_WORKSPACE/scripts/ebg-production-register.mjs"
+          node scripts/ebg-open-continuity.mjs ${{ matrix.group }} "$RUNNER_TEMP/continuity"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ebg-continuity-${{ matrix.mode }}-${{ matrix.group }}-${{ github.sha }}
+          path: ${{ runner.temp }}/continuity
+          retention-days: 30
+          compression-level: 9
