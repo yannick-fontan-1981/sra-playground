@@ -473,6 +473,14 @@ async function inspect(page,base,report,prior) {
     // Only reviewed wording changes may differ from the C13 ordinary texts.
     const reviewed=json(fileURLToPath(new URL('./dnoi-review.json',import.meta.url)))
       .filter(x=>game==='DNOI' && x.previous!==x.text);
+    const joint=json(fileURLToPath(new URL('../campaign-14/synchronization.json',import.meta.url)))
+      .filter(v=>v.game===game);
+    for(const x of joint){
+      const span=report.rows[x.sequence-1].fields[channels.indexOf(x.field)];
+      assert.equal(span.status,'composed_qualified');
+      assert.equal(span.variant,'exact-'+x.signature);
+      if(x.text) reviewed.push(x);
+    }
     if (game==='CGWL') {
       const accepted=json(fileURLToPath(new URL('../campaign-14/verdicts.json',import.meta.url)));
       for(const x of accepted) {

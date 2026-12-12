@@ -3,8 +3,10 @@ on:
   push:
     branches: [codex/sic-clarity-lot-2]
     paths:
-      - '.github/workflows/sic-lot2-c14.yml'
-      - 'docs/diagnostics/sic-clarity-lot-2/campaign-14/**'
+      - 'src/sic/load-reading.ts'
+      - 'src/sic/load-reviews.json'
+      - 'src/sic/decision-reading.ts'
+      - 'src/sic/preview-compatibility.ts'
 permissions:
   contents: read
   actions: read
@@ -12,12 +14,8 @@ env:
   GH_REPO: ${{ github.repository }}
   D: docs/diagnostics/sic-clarity-lot-2/campaign-14
 jobs:
-  compare:
+  evidence:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    env:
-      GAMES: CWSE,CONN,DNOI
-      GROUP: 6
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,47 +23,35 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-      - name: Build the combined source and bind the original viewer
+      - name: Load signed C13 proof and compare ordinary results
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
         run: |
           mkdir -p /tmp/results
-          git rev-parse HEAD > "/tmp/results/strict-$GROUP.jsonl.sha"
+          git rev-parse HEAD HEAD^{tree}
           gh api "repos/{owner}/{repo}/actions/artifacts/16539490157/zip" > /tmp/c13.zip
           echo '4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02  /tmp/c13.zip' | sha256sum -c -
-          unzip -q /tmp/c13.zip browser/viewer.json field-review-viewer.json -d /tmp/c13
-          node "$D/inspect.mjs"
-          npm ci > /tmp/npm.log
-          for i in 1 2 3; do node scripts/prepare-python.mjs > /tmp/python.log && break; sleep 5; done
-          node scripts/prepare-python.mjs >> /tmp/python.log
-          node_modules/.bin/vite build > /tmp/vite.log
-          git diff --stat
-      - name: Verify the ordinary Summary from L1 without campaign mode
-        env:
-          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
-          C13_DIR: /tmp/c13
+          unzip -Z1 /tmp/c13.zip | grep -iE 'cgwl|viewer.json$' | head -15
+          gh api "repos/{owner}/{repo}/actions/artifacts/16589687240/zip" > /tmp/ordinary.zip
+          unzip -q /tmp/ordinary.zip '*CGWL-ordinary.json' '*ordinary-summary.json' -d /tmp/ref
+          cp "$(find /tmp/ref -name CGWL-ordinary.json | head -1)" /tmp/results/before.json
+          unzip -p /tmp/c13.zip field-review-viewer/CGWL.json.gz | gzip -dc > /tmp/viewer.json
+          gh api "repos/{owner}/{repo}/actions/artifacts/16460431831/zip" > /tmp/public.zip
+          echo '9a8f67d26771c76d6088a6568d5889988235a3b840dd546303ad91779d224a43  /tmp/public.zip' | sha256sum -c -
+          unzip -p /tmp/public.zip 'CGWL/native.jsonl.audit.jsonl.gz' > /tmp/actions.gz
+      - name: Read the public boards and decisions
         run: |
-          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
-          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
-          node "$D/../delivery/ordinary.mjs" run /tmp/results "$GAMES"
-      - if: always()
-        run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          for(const game of process.env.GAMES.split(',')){
-            const file='/tmp/results/'+game+'.miss';
-            if(!fs.existsSync(file))continue;
-            const rows=fs.readFileSync(file,'utf8').trim().split('\n').map(JSON.parse);
-            console.log('MISSES',game,rows.length);
-            for(const {k,n,field,choice,token,digest,raw,plan} of rows.slice(0,65))
-              console.log('SHORT',JSON.stringify([n,field,choice.criterion,token,digest,raw,plan]));
-            if(game==='CGWL')for(const n of [...new Set(rows.map(x=>x.n))]) console.log('ONE',JSON.stringify(rows.find(x=>x.n===n)).slice(0,6000));
-          }
-          NODE
+          test "$(git rev-parse HEAD:src/sic/exact-field-reviews.json)" = 9cf709abaf29702f51e1c85fc20977f2b7fd3a7e
+          test "$(git rev-parse HEAD:src/sic/decision-reading-reviews.json)" = 93b9cf129f93348c50f5310637dc304b16721fb3
+          test "$(git rev-parse HEAD:src/sic/exact-field-lot5-revalidations.json)" = ee28d5c8e45115357c5042e7f60e2c730a26ea18
+          test "$(git rev-parse HEAD:src/sic/exact-field-revalidations.json)" = 2057a9cdbe4f793178e8155bb5f3453adc675c83
+          test "$(git rev-parse HEAD:src/sic/choice-rationale-reviewed.json)" = 8c92978c36e471ad7cb8d97183d55a7b8bf97b0b
+          test "$(git rev-parse HEAD:docs/diagnostics/sic-clarity-lot-2/campaign-12/checks/overlap.json)" = 204d1bf16fa50cfba5e8f59818ac62ff861ab9b3
+          node "$D/read.mjs"
+          node "$D/../campaign-13/supplement/retention.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: before-6
+          name: c14-${{ github.sha }}
           path: /tmp/results/
+          retention-days: 30

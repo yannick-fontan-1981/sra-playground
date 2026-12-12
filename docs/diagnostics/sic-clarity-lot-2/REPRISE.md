@@ -1,22 +1,8 @@
-# C14 · Groupe 6 interrompu pendant le téléchargement Python
+# C14 · Conservation sur la base synchronisée
 
-Réessayer seulement CWSE, CONN et DNOI. Sur la source synchronisée hors C14, COMB, RECR et SK48 perdent 281 champs. Les 281 références de décision et de preuve concordent. Conserver les deux signatures par position lors du rapprochement. CGWL isolé réussit le parcours natif depuis L1 avec les anciens neuf champs rétablis et les 53 textes relus (448 composés, 53 orange). Contrôle intégral encore à faire.
+La branche est synchronisée sur main 405f7fb9a28a0383ff344d6c6210d88adfc98b79 (arbre 9bf78abb92555933629af9819a08e2cfa29d4608 commun avec la v390). Le rendu du run 49004061618 sur 7be4e9013a6320e220bd84cef7ef8d0226ddcae7 compte, sur les 19 jeux disponibles, 605 pertes antérieures à C14. Attendre le complément du groupe 6 (49006644833). BP35 et SS07 sont intacts. CGWL se situe à 388 composés et 113 orange sur main. Le lecteur rétablit neuf champs de transfert et compose 51 champs supplémentaires, dont 24 observations et 27 raisons. A25 a aussi deux reformulations indépendantes.
 
-# C14 · Réconciliation des écarts hérités
-
-Run de mesure de la base 49004061618. SS07 intact. Les écarts SK48 sont antérieurs au lecteur de C14. Rapprocher les choix, preuves, clauses et textes des archives C13. Les jeux témoins gardent leurs notes.
-
-# C14 · Conservation de la projection antérieure
-
-Base hors candidat en mesure 49004061618. Vérifier les trois tests de réemploi de marque où le producteur de main a ajouté à la décision le lieu d’arrivée antérieur et le contrôle du nombre de pièces. Une projection antérieure exige la forme typée nouvelle complète, les mêmes faits et les certificats C13. N'admettre aucune perte.
-
-# C14 · Vérifier la base synchronisée
-
-Essai temporaire 49003483600 sur 9b22ed86. Les 53 champs candidats concordent dans Chromium, dont 51 gains et deux reprises A25. Échec utile du contrôle de conservation, neuf champs supplémentaires sont perdus dès A32. Relire séparément le rendu synchronisé sans lecteur candidat, conserver les signatures originales et vérifier chaque différence avant toute admission.
-
-# Campagne 14 · Candidats à relire avant toute admission
-
-Base synchronisée `938ae96b662f36159e040c21e5e247f74c5689dd` sur main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`. Reçus 49001323491 et 49002096155, puis contrôle des retours publics 49002282820 (archive native 16460431831). A25, le rectangle (43,25) comprend aussi le cadre. Après Space, le motif de 7 × 4 est isolé à (50,27). Deux familles à contrôler, remise et déplacements de collecte. Premier passage 49002746468. 53 propositions dont 51 gains possibles. Affiner le nombre de pixels avant la traversée puis éprouver un registre temporaire contre Chromium et les mutations. Aucun changement des règles de jeu.
+Le contrôle local de join.mjs passe sur les 596 différences hors CGWL (530 formulations identiques et 66 changements du producteur de main). Registres originaux non modifiés. CGWL validé sur le rejeu natif local depuis L1 et les preuves 16460431831. Détails dans campaign-14. Aucune PR C14 avant la fin du rapprochement.
 
 # Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) · v387 vérifiée
 
