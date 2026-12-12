@@ -64,9 +64,35 @@ for(const page of [true,false]) for(const cue of ['rim','inset']) {
   assert.equal(c.outcome.measurement,'conflict');
   assert.deepEqual(c.outcome.facts,[c.pre.facts[1]]);
   passive(conflict,g.initial);
-  assert.equal(step(conflict,first.xy,first.after).outcome.measurement,'disputed');
+  const recheck=step(conflict,first.xy,first.after);
+  assert.equal(recheck.pre.decision,null);
+  assert.equal(recheck.outcome.measurement,'disputed');
   passive(conflict,g.final);
   assert.equal(conflict.consider().decision,null);
+
+  const inert=observe(g.initial);
+  const attempt=step(inert,first.xy,g.initial);
+  assert.equal(attempt.pre.decision.control,String(first.xy));
+  assert.equal(attempt.outcome.link,'unreadable');
+  assert.deepEqual(attempt.outcome.facts,[]);
+  assert.equal(inert.consider().decision.control,String(second.xy));
+
+  // The very same status mark as the mark-only case, now framed.
+  // Giving the bar a closed surround fools the local patch test.
+  // Request the OTHER subject to expose false claims of full coverage.
+  const marked=fixture({fault:'mark',request:1});
+  const patch=marked.reads[0].after;
+  for(let y=28;y<=34;y++) for(let x=34;x<=46;x++) if(patch[y][x]===1) patch[y][x]=14;
+  const provisional=observe(marked.initial);
+  const mimic=step(provisional,first.xy,patch);
+  assert.equal(mimic.outcome.measurement,'confirmed');
+  passive(provisional,marked.initial);
+  step(provisional,second.xy,second.after);
+  passive(provisional,marked.final);
+  const assessment=provisional.consider();
+  assert.equal(assessment.facts.length,2);
+  assert.deepEqual(assessment.support.map(s=>s.matches.length),[0,1]);
+  assert.equal(assessment.decision,null);
 
   // Two capabilities not demonstrated by the balanced positive fixtures.
   // (1) A visible answer for a single measured subject still fails full coverage.
@@ -97,7 +123,8 @@ for(const page of [true,false]) for(const cue of ['rim','inset']) {
   assert.equal(rival.consider().decision.control,String(otherDemand.answer));
   checks.push({page,cue,linkReversal:true,commandReused:trial.pre.decision.control,
     brokenLink:retry.outcome.link,conflict:c.outcome.measurement,
-    preserved:c.outcome.facts.length,missingOther:'abstain',
+    preserved:c.outcome.facts.length,missingOther:'abstain',nextAfterInert:inert.consider().decision.control,
+    framedMark:{localFalsePositive:true,matches:assessment.support.map(s=>s.matches.length),reply:null},
     incompatibleConvention:{selected,expected:reject,falseReply:true,repeatedAfterNoChange:false,otherDemandPreserved:true}});
 }
 function at(s) {return s.split(',').map(Number);}
