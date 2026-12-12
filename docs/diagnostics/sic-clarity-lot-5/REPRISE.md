@@ -1,3 +1,13 @@
+# PR 325 · Paquet de main vérifié avant publication privée
+
+Main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, compilation 48993735627 réussie, archive 16624563242. Même arbre `9bf78abb92555933629af9819a08e2cfa29d4608` que la qualification `d4f3d6b469d2098228b60f97eb5bb8e0861c1876` et que la source locale et poussée du site `fb4887dedcbdcac4ee15caa81985ccb423637e5d`. Les 5 728 entrées de compilation et les trois registres coïncident avec 16598741275. Les 512 fichiers compilés sont identiques aux dix séries de 48931858963, manifeste SHA-256 `c6fb5cfcf23247b5ce7291a7f429d9f263cd7b3e567318709e9a541f1124130a`. L’archive contient ces 512 fichiers vérifiés et le manifeste du site, SHA-256 `1744a2027520207d97e4adadb5089ef638e18a1d17d2d604b6d0707599011d15`. Entrée attendue `/assets/index-MvXq3ook.js`.
+
+[Contrôle des images](delivery/verify-delivery-crops.py) et [comparaison de SS07](delivery/verify-delivery-ss07.py) ajoutés au suivi. Les répétitions sur main 48993735611 et 48993735614 sont lancées. Les mêmes contrôles sur l’arbre de fusion de test sont réussis.
+
+Étape suivante, publier la version suivant v389 sur le projet existant sans changement des accès, rapprocher le SHA source et l’archive, puis tester en ligne les commandes SIC depuis L1 et les sauts des champs dans Resolution Summary.
+
+Suivi précédent `b2c793bc17f1c794003e270b5708b6fe40534410` sur `docs/sic-lot-5-livraison-20261212`.
+
 # PR 325 · Fusion vérifiée et préparation du paquet de main
 
 GitHub confirme la fusion de #325 à `405f7fb9a28a0383ff344d6c6210d88adfc98b79` sur main. Aucune différence de fichier avec la tête `d4f3d6b469d2098228b60f97eb5bb8e0861c1876` de codex/sic-clarity-lot-5. Site v389 `094653f54428c25ce0a52314a46d3d1c19ff869c` préservé pendant la reconstruction. Le suivi hors main conserve ses propres commits pour ne pas déplacer la source de la livraison.
