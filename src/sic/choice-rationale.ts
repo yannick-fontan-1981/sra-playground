@@ -1,3 +1,5 @@
+import { approachReason } from './approach-reason.ts';
+import { measuredStepReason } from './measured-step-reason.ts';
 import { action, count, input, isReasoningClause, noun, reference, sentences, type Clause } from './reasoning-english.ts';
 
 /** A certificate emitted by the branch which selected the command. It is not
@@ -101,6 +103,8 @@ export function captureChoiceRationale(value: unknown, at: CapturedChoiceRationa
 /** This uses only the retained pre-command certificate. Changing the current
  * command's return cannot rewrite the reason why it was selected. */
 export function choiceReasonClause(choice: CapturedChoiceRationale): Clause {
+  const step = approachReason(choice) ?? measuredStepReason(choice);
+  if (step) return step;
   const prior = choice.continuation;
   if (!prior) return choice.clause;
   if (prior.matched === true && prior.reason === 'local_carry_witnessed' && prior.guard === 'local_carry_premises_witnessed'

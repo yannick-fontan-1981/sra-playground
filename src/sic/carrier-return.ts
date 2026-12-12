@@ -72,10 +72,40 @@ function railReturn(f: CarrierChoiceFacts, receipt: DirectionalReturn, { before,
     const ink = rim(before, from);
     if (ink === undefined || rim(after, to) !== ink || rim(before, to) !== undefined || rim(after, from) !== undefined
       || !same(patch(before, from, g.unit), patch(after, to, g.unit))) return;
-    const loaded = [0, 2, 3].some(i => points(a[i]) && points(b[i]) && a[i].some((v: NativePoint) => same(v, p))
-      && b[i].some((v: NativePoint) => same(v, q)) && !b[i].some((v: NativePoint) => same(v, p)));
-    steps.push(action('move', { subject: noun('outline', { modifier: loaded ? 'loaded' : steps.length ? 'other' : undefined }),
-      manner: 'one cell', origin: from.center, destination: { preposition: 'to', term: to.center }, tense: 'past' }));
+    const cargo = [0, 2, 3].filter(i => points(a[i]) && a[i].some((v: NativePoint) => same(v, p)));
+    if (cargo.length) {
+      // The packed columns distinguish a token, a portable support and an
+      // auxiliary piece. The outline alone cannot distinguish these roles.
+      const i = cargo[0]!;
+      if (cargo.length !== 1 || !points(b[i]) || b[i].length !== a[i].length
+        || a[i].some((v: NativePoint) => same(v, q)) || b[i].some((v: NativePoint) => same(v, p))
+        || !b[i].some((v: NativePoint) => same(v, q))
+        || [0, 2, 3].some(k => k !== i && points(b[k]) && b[k].some((v: NativePoint) => same(v, q)))) return;
+      const half = Math.floor(g.unit / 2), paint = before[from.y + half]![from.x + half]!;
+      if (paint === ink || before[to.y + half]![to.x + half] === paint || after[from.y + half]![from.x + half] === paint) return;
+      const object = i === 2 ? noun('support', { ink: paint }) : noun('piece', { ink: paint, modifier: i === 3 ? 'auxiliary' : undefined });
+      const manner = d[0] === 1 ? 'one cell right' : d[0] === -1 ? 'one cell left' : d[1] === 1 ? 'one cell down' : 'one cell up';
+      steps.push(action('carry', { subject: noun('outline', { modifier: 'rail' }), object, manner,
+        origin: from.center, destination: { preposition: 'to', term: to.center }, tense: 'past' }));
+      const jump = f.pendingJump, path = f.path, remaining = jump?.railMoves;
+      if (jump && remaining && Number.isSafeInteger(remaining) && remaining > 0 && Array.isArray(path)
+        && path[remaining]?.[0] === 'jump' && points([path[remaining][1], path[remaining][2]])
+        && same(path[remaining][1], jump.source) && same(path[remaining][2], jump.landing)
+        && path.slice(0, remaining).every(row => row?.[0] === 'move' && points([row[1]])) && same(path[0][1], d)) {
+        const source = carrierCell(g, jump.source);
+        if (remaining === 1 && same(q, jump.source) && i !== 2) {
+          steps.push(action('reach', { subject: object, object: noun('position', { modifier: 'initial', of: noun('jump', { modifier: 'planned' }) }), tense: 'past' }));
+        } else if (remaining > 1) {
+          steps.push(action('require', { subject: noun('plan'), object: count('move', remaining - 1, undefined, 'rail'),
+            destination: { preposition: 'before', term: noun('jump', { modifier: 'next', location: source?.center }) } }));
+        }
+        if (!source) steps.push(action('be', { subject: noun('source', { of: noun('jump') }),
+          destination: { preposition: 'outside', term: noun('region', { modifier: 'visible' }) } }));
+      }
+    } else {
+      steps.push(action('move', { subject: noun('outline', { modifier: steps.length ? 'other' : undefined }),
+        manner: 'one cell', origin: from.center, destination: { preposition: 'to', term: to.center }, tense: 'past' }));
+    }
   }
   return sentences(...steps);
 }
