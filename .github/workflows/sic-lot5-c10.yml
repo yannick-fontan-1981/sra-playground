@@ -1,0 +1,49 @@
+name: SIC lot 5 C10 evidence
+on:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths: ['.github/workflows/sic-lot5-c10.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        game: [SS09, LS20]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          G: ${{ matrix.game }}
+        run: |
+          name="$G"
+          if [[ "$G" = LS20 ]]; then name=LS20,LS19,TR87; fi
+          gh run download 48931859054 -n "reader-$name-1" -D frozen
+          cd frozen
+          python - <<'PY'
+          import json,os
+          g=os.environ['G']
+          assert open('source.sha').read().strip()=='d4f3d6b469d2098228b60f97eb5bb8e0861c1876'
+          ns=[86,94,102,110,111] if g=='SS09' else [108,154]
+          k=0 if g=='SS09' else 2
+          fields={r['n']:r['fields'] for r in json.load(open('fields.json')) if r['game']==g}
+          for n in ns:
+              f=fields[n][k]
+              assert f['display']['status']=='prewritten'
+              print('FIELD',n,json.dumps([f['display']['text'],f['options'],[x['display']['text'] for x in fields[n] if x!=f]],ensure_ascii=False))
+          for line in open('run.jsonl.audit.jsonl'):
+              row=json.loads(line)
+              if row['code']!=g or row['kind']!='action' or row['sequence'] not in ns:continue
+              n=row['sequence']
+              s=row['summary']
+              ch=s['choice']
+              assert ch==row['decision']['resolutionEvidence']['choice']
+              f=ch['facts']
+              print('CHOICE',n,ch['criterion'],json.dumps({a:b for a,b in f.items() if a not in ('model','path','plan','route','budget','steps','layout')},ensure_ascii=False)[:2300])
+              if n in (86,108,111):print('RETURN',n,json.dumps(s['reasoning'].get('result'))[:1100],json.dumps(row['receipt']['nativeCheck'].get('observationFacts'))[:950])
+          PY

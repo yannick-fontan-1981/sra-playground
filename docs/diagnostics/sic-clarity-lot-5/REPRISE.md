@@ -1,3 +1,13 @@
+# Lot 5 · C10 · SS09 et LS20
+
+Branche codex/sic-clarity-lot-5 synchronisée avec main 405f7fb9a28a0383ff344d6c6210d88adfc98b79. PR 325, v390, source fb4887dedcbdcac4ee15caa81985ccb423637e5d, même arbre 9bf78abb92555933629af9819a08e2cfa29d4608. Relevé documentaire docs/sic-lot-5-livraison-20261212 à 6aae68562057856cdd90e6fe1137f508c773525f.
+
+C9 réutilisée, 6 488 blancs, 5 179 orange hors récupérations. Rejeu 48931859054 (SS09 16599350684, LS20 16599181421), Chromium 48931858963 / 16599136936, build 48993735627, stricts 48993735614, continuité 48993735611. Cibles Why SS09 86/94/102/110/111 et Observed LS20 108/154. Témoins SS01, SS05 et SS07.
+
+
+
+Point précédent 405f7fb9a28a0383ff344d6c6210d88adfc98b79. Opération suivante — Contrôler les statuts, décisions antérieures et retours séparés dans les deux archives, sans rejeu.
+
 # Livraison du lot 5 · PR 325 · Réconciliation complète de SS01 avant fusion
 
 Branche `codex/sic-clarity-lot-5`, tête poussée et relue `e17d08b34dd3ec9e19a9b2a9fb508eda4fca6c61`. Main `0831c47de2efed3467355569a24bf52a3ac141e9`. Site v389 inchangé. Le suivi parallèle `docs/sic-lot-5-livraison-20261212` est à `ec6f6e4fe6d4b489aa8dcd4ecaa875e2cd0d1053`. Le suivi de production reprendra sur cette branche après la fusion.
