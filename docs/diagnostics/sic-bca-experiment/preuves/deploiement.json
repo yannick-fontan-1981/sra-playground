@@ -1,0 +1,422 @@
+{
+  "github": {
+    "branch": "experiment/sic-bca-prsm-20261211",
+    "head": "2223efa916ab7c36fc0578a453d536589408455b",
+    "merged": "e2b163365c6dbd3c8e41c51d9d56ef4502ce8864",
+    "nativeReceiptSource": "381182515ce8194b44c19bbd6f0840ea7a8f1c6c",
+    "validated": "284bc68f5730ba0fc7060f0574b21bb614095736",
+    "pr": 328,
+    "checks": [
+      {
+        "run": 48918011006,
+        "success": 2,
+        "artifacts": [
+          {
+            "name": "prismes-browser-284bc68f5730ba0fc7060f0574b21bb614095736",
+            "id": 16592815017,
+            "digest": "sha256:b7539d3034a13c635122fda3651388acb1eeaa457cf40f9b1c3043827a6f8cb0",
+            "expires": "2026-12-26T02:19:49Z",
+            "size": 847377
+          },
+          {
+            "name": "Prismes-BCA-local",
+            "id": 16592815010,
+            "digest": "sha256:ed41253ee2a6956f1ee2c42fe8e1781147eba3296d9f215cafc4501c6a54f9ec",
+            "expires": "2026-12-26T02:19:44Z",
+            "size": 76507731
+          },
+          {
+            "name": "prismes-native-284bc68f5730ba0fc7060f0574b21bb614095736",
+            "id": 16591119685,
+            "digest": "sha256:0f44c4b7e0d7f52d1c8272674fe0991c5f25a9ec15e366b6240a6d7dafb7c3ac",
+            "expires": "2026-12-26T02:16:31Z",
+            "size": 3916
+          }
+        ]
+      },
+      {
+        "run": 48918011015,
+        "success": 30,
+        "artifacts": [
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-support-selection",
+            "id": 16593095263,
+            "digest": "sha256:c0fef791c03350dbe31f48f0654dd620488503803660e05e8a1c5d34290d1a22",
+            "expires": "2026-12-19T02:23:36Z",
+            "size": 33372
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-carrier-preparation",
+            "id": 16593051749,
+            "digest": "sha256:8c0254d63a4036bd9fe319d8c3dd919d567419987e4b01cab988dfb5ad8fba29",
+            "expires": "2026-12-19T02:29:37Z",
+            "size": 79131
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-guarded-passengers",
+            "id": 16593020196,
+            "digest": "sha256:0591cab7998a2f4e9d1de340637fc6e33926a37fc549dbf577a11067f0642014",
+            "expires": "2026-12-19T02:22:15Z",
+            "size": 21268
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-observed-openings",
+            "id": 16592895049,
+            "digest": "sha256:82631e51d60a1887c14c3883fdc31f506325b76d9463df4a7f18a8dc8f6448d2",
+            "expires": "2026-12-19T02:20:45Z",
+            "size": 15414
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-cargo-transport",
+            "id": 16592865197,
+            "digest": "sha256:b7842f9d67fc41e071246601667aea1935f34d04b1bc1b41a756009229a0be32",
+            "expires": "2026-12-19T02:20:53Z",
+            "size": 22785
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-actor-composition",
+            "id": 16592650035,
+            "digest": "sha256:dc533b5c497b9cdd2e8fa41a82297e89ee1df585a4c8d6f00233c123c4ac07a8",
+            "expires": "2026-12-19T02:18:43Z",
+            "size": 18646
+          },
+          {
+            "name": "observed-actor-284bc68f5730ba0fc7060f0574b21bb614095736-SS08",
+            "id": 16592635282,
+            "digest": "sha256:137badcb265546548f5f6589f07b03eebd34f0b3e033206cc9b8ad0cc2b9ae14",
+            "expires": "2026-12-19T02:19:47Z",
+            "size": 8823
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-surface-routes",
+            "id": 16592626002,
+            "digest": "sha256:647570532c26df0ba5bd55a9d3e90cb6c071712fd80bf78c66aa181963c47e95",
+            "expires": "2026-12-19T02:23:47Z",
+            "size": 145332
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-mirror-isles",
+            "id": 16592605046,
+            "digest": "sha256:ba367449fcdccc424ce7cd3e139613be4002ac1bec7678bf29c60057c7a6e8ec",
+            "expires": "2026-12-19T02:18:07Z",
+            "size": 26362
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-public-panel",
+            "id": 16592561723,
+            "digest": "sha256:b090dcd8239e52178c7791e93c9b9a25d504048234c1d31fad92c10b412e747e",
+            "expires": "2026-12-19T02:27:14Z",
+            "size": 149562
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-native-sources",
+            "id": 16592506388,
+            "digest": "sha256:09dda2ff6c48685efeae1b22ba2283a529cf72b82555440a43b70d30c2acf261",
+            "expires": "2026-12-19T02:23:36Z",
+            "size": 2500
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-oriented-delivery",
+            "id": 16592486891,
+            "digest": "sha256:5ce79af18588921226c7ef49ae2b5361c7b042fec866e084beaf57d3628b6c81",
+            "expires": "2026-12-19T02:19:21Z",
+            "size": 40409
+          },
+          {
+            "name": "observed-actor-284bc68f5730ba0fc7060f0574b21bb614095736-SS09",
+            "id": 16592477227,
+            "digest": "sha256:a66719fee432a877d087c45e462d584cef2ac9febfb6b4c0dda743ca9793c691",
+            "expires": "2026-12-19T02:20:48Z",
+            "size": 10560
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-grid-navigation",
+            "id": 16592453158,
+            "digest": "sha256:dc50b6f7b2a48520ba9a80b035406818551363c6ade6e49b9e37e881f7f2e004",
+            "expires": "2026-12-19T02:24:19Z",
+            "size": 14971
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-la-ruse-verte",
+            "id": 16592411909,
+            "digest": "sha256:da2f81af2cd26bbf33ae49aa0e87696153d05c74c7941c25ea2e4ac08a13803a",
+            "expires": "2026-12-19T02:18:02Z",
+            "size": 14725
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-population-preparation",
+            "id": 16592357988,
+            "digest": "sha256:1df3a6c18a98d9081f6ecb5b23c27637ee5cd30013bbef1876b848398dc08f8c",
+            "expires": "2026-12-19T02:21:27Z",
+            "size": 22761
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-profile-preparation",
+            "id": 16592327669,
+            "digest": "sha256:bc88a1e30ec19181efc607d87b6eb6657d39a40e9ac5aaecf9513291487fb916",
+            "expires": "2026-12-19T02:19:56Z",
+            "size": 9420
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-passage-walking",
+            "id": 16592286571,
+            "digest": "sha256:78458ebb97d8da58ee062c54575cbeff495e872722e2bc21e80863b5f11afefe",
+            "expires": "2026-12-19T02:21:05Z",
+            "size": 14797
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-crossing-rows",
+            "id": 16592207017,
+            "digest": "sha256:52aeafed0e3cab7affe8a367c1dd1eb821f0ac5e3e2fb24c653c8d041237c171",
+            "expires": "2026-12-19T02:23:22Z",
+            "size": 34361
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-matching-edges",
+            "id": 16592112080,
+            "digest": "sha256:fdedfb637e6115f2d3797f156caa88f8489b299b83294f82c7c84493e10e5525",
+            "expires": "2026-12-19T02:21:45Z",
+            "size": 17264
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-marked-field",
+            "id": 16592084577,
+            "digest": "sha256:9f7e13944541ec7de90254d99a5d6dce0551671384c3b67bb4ea32829c871fb8",
+            "expires": "2026-12-19T02:20:10Z",
+            "size": 15144
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-queue-receipts",
+            "id": 16591902196,
+            "digest": "sha256:742fce8e88873ea4a92e6344014d35aedbff6dfbbe9ef0ed5aeaeae7c383396e",
+            "expires": "2026-12-19T02:19:51Z",
+            "size": 10464
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-local-carry",
+            "id": 16591888897,
+            "digest": "sha256:f6c8f7a46c2fc0adbabad88fc3fccee0a61c9b430e3a2363156a2ccc569fbcca",
+            "expires": "2026-12-19T02:17:07Z",
+            "size": 12102
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-la-force-rouge",
+            "id": 16591749359,
+            "digest": "sha256:07e61596300b8dbd83da9512acce96d3fcd6d16aa1e588cb9e38ba363222733e",
+            "expires": "2026-12-19T02:18:08Z",
+            "size": 16504
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-workshop-phase",
+            "id": 16591642673,
+            "digest": "sha256:a16b706328ef423a3463c457bdecdd2e3f00e82e1fdadd3c5df91711e5e08c94",
+            "expires": "2026-12-19T02:23:09Z",
+            "size": 25292
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-destination-set",
+            "id": 16591364938,
+            "digest": "sha256:cbbc417acc3b91b060419d6ccb69658f7473db432db4f7079c773cf17365372e",
+            "expires": "2026-12-19T02:19:59Z",
+            "size": 23041
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-pressure-transfer",
+            "id": 16591314891,
+            "digest": "sha256:012af458a04367e2d1298bb29ce77d99fb96284ea4edf7d983a6070c56f2e930",
+            "expires": "2026-12-19T02:19:23Z",
+            "size": 14092
+          },
+          {
+            "name": "sic-continuity-284bc68f5730ba0fc7060f0574b21bb614095736-l-axe-violet",
+            "id": 16591284735,
+            "digest": "sha256:250070458771374cc3d72e504a20674b05a8ca1b555ae02e7e4614a931b62aa4",
+            "expires": "2026-12-19T02:17:29Z",
+            "size": 16284
+          }
+        ]
+      },
+      {
+        "run": 48918011045,
+        "success": 11,
+        "artifacts": [
+          {
+            "name": "sic-strict-part-284bc68f5730ba0fc7060f0574b21bb614095736-SPOR-attempt-1",
+            "id": 16592945132,
+            "digest": "sha256:68ea96c61eb41f9652c8c5c41f5d40634ef0b72226db11d4b03288afd9ac27fc",
+            "expires": "2026-12-19T02:22:06Z",
+            "size": 4783
+          },
+          {
+            "name": "sic-strict-part-284bc68f5730ba0fc7060f0574b21bb614095736-WA30-attempt-1",
+            "id": 16592835028,
+            "digest": "sha256:211d994c23fec2dbc35c95737d90694073d55bd0e470f7edaeba08d7cd2390d4",
+            "expires": "2026-12-19T02:19:58Z",
+            "size": 10712
+          },
+          {
+            "name": "sic-strict-part-284bc68f5730ba0fc7060f0574b21bb614095736-DC22-attempt-1",
+            "id": 16592660704,
+            "digest": "sha256:a47eb1fddb9440e67284f9e92ccc090598603e7952185245b4040c0d0cc45026",
+            "expires": "2026-12-19T02:22:16Z",
+            "size": 9597
+          },
+          {
+            "name": "sic-strict-part-284bc68f5730ba0fc7060f0574b21bb614095736-SK48-attempt-1",
+            "id": 16592630527,
+            "digest": "sha256:0aa386bc60c68868f5c2efceea5738fae4b43be0b034f3bacc5e70d2b76bca92",
+            "expires": "2026-12-19T02:21:15Z",
+            "size": 7898
+          },
+          {
+            "name": "sic-strict-part-284bc68f5730ba0fc7060f0574b21bb614095736-LF52-attempt-1",
+            "id": 16592488285,
+            "digest": "sha256:3ad8730f0a98c82670727c665447f6de39670e89f982344fc81c477a3d471538",
+            "expires": "2026-12-19T02:25:34Z",
+            "size": 12574
+          },
+          {
+            "name": "sic-strict-part-284bc68f5730ba0fc7060f0574b21bb614095736-GRAV-attempt-1",
+            "id": 16592462061,
+            "digest": "sha256:3dd76cc579e73056af9a429222353e3bd0d83556a91db36a10f0ba5c0ece0b95",
+            "expires": "2026-12-19T02:19:47Z",
+            "size": 4270
+          },
+          {
+            "name": "sic-strict-part-284bc68f5730ba0fc7060f0574b21bb614095736-SNAR-attempt-1",
+            "id": 16592368062,
+            "digest": "sha256:1009ef63fa283db29a689796da381adfe07b56c5316a23daecbec2a5a82dd9af",
+            "expires": "2026-12-19T02:22:02Z",
+            "size": 5145
+          },
+          {
+            "name": "sic-strict-284bc68f5730ba0fc7060f0574b21bb614095736",
+            "id": 16592353923,
+            "digest": "sha256:c6b82bf7096408d5b9b6ada5c8f2d969e6b77731eb0dfa937af79630d0e5372c",
+            "expires": "2026-12-19T02:25:44Z",
+            "size": 61642
+          },
+          {
+            "name": "sic-strict-part-284bc68f5730ba0fc7060f0574b21bb614095736-WEAV-attempt-1",
+            "id": 16592232170,
+            "digest": "sha256:ae9bb79b0a8689afa8ae69290d2e13094ba956388356e72c0498ffb4903b4cca",
+            "expires": "2026-12-19T02:23:53Z",
+            "size": 5051
+          },
+          {
+            "name": "sic-strict-part-284bc68f5730ba0fc7060f0574b21bb614095736-CGWL-attempt-1",
+            "id": 16592136642,
+            "digest": "sha256:95dbcdb407e867aeedc0d141a01b471af5c13bc6650e8ef7c1551390d8392057",
+            "expires": "2026-12-19T02:18:36Z",
+            "size": 5142
+          },
+          {
+            "name": "sic-strict-part-284bc68f5730ba0fc7060f0574b21bb614095736-ETAG-attempt-1",
+            "id": 16591517222,
+            "digest": "sha256:1f959cc0791bb58383a35318001bee1af4a01e1b4164b845dd028f004ab92ac8",
+            "expires": "2026-12-19T02:17:48Z",
+            "size": 5035
+          }
+        ]
+      }
+    ]
+  },
+  "tree": "5217a7afa5b641c025d8a1c57a3184a2ae981ec9",
+  "site": {
+    "version": 388,
+    "commit": "52c2469ba97db1009e7bd29a2b7e1c8fec26b207",
+    "previous": 387,
+    "previousCommit": "171a432c7b0ceeea4a728696880b2c874b87c24d",
+    "archiveSha256": "66639d3468ec56e6fd31b3ce68f6c11bff65f227bd65bff0ee1d8acea596dc35",
+    "deploy": "succeeded",
+    "format": [
+      "file",
+      "size",
+      "sha256"
+    ],
+    "matchesBuild": [
+      [
+        "game-worker-Lwhx4L5z.js",
+        688688,
+        "c061de182b34fa8c7df5ffebd3dc769caf6e125adcd3bb6b72f8c6b79b509042"
+      ],
+      [
+        "index-BHweZzi1.js",
+        762469,
+        "ed664bbe4a8d67c44ea1b5a7431ea09603c31acd98afd7d5ca173509d2155c5b"
+      ],
+      [
+        "panel-CFp0-bfM.css",
+        17454,
+        "0f1c852b1ea757e2c3541aa1353d1f27256b47e604f0d15eb8065256df8ec403"
+      ],
+      [
+        "panel-Cx9ZdcKM.js",
+        8156994,
+        "229ad34d0626077ed9ea3c3e34ab0e028c2459a5b54a0fc538a41f8030475c6d"
+      ],
+      [
+        "site-header-MleIjQYK.js",
+        44169,
+        "d7f7a8622d0bbf840b33f79ea35646b08c9e86a8f5b2a95b072f7127859c28bb"
+      ],
+      [
+        "styles-BveUbdwx.js",
+        698,
+        "785597bca2e7dd97a652a20a197c077079e635a5663433448e0e1d9fd8c98a64"
+      ],
+      [
+        "styles-DTHSFyrN.css",
+        50836,
+        "b93a31c131c9bd5faacc941c3da51811ac7ee8defcef0bcff5ab55018227e364"
+      ],
+      [
+        "v6-agent-worker-Dwx3sx7R.js",
+        12623857,
+        "77798e828376556dfd5d73d3a8623674754c3d13a823e7b922f2fb269270f71d"
+      ]
+    ],
+    "previousMatches": [
+      [
+        "game-worker-Lwhx4L5z.js",
+        688688,
+        "c061de182b34fa8c7df5ffebd3dc769caf6e125adcd3bb6b72f8c6b79b509042"
+      ],
+      [
+        "index-CpAOIKJr.js",
+        762469,
+        "7995ba495b0e2260ac8222cf31c7125383c2644c0318911687e80acb3f61264b"
+      ],
+      [
+        "panel-CFp0-bfM.css",
+        17454,
+        "0f1c852b1ea757e2c3541aa1353d1f27256b47e604f0d15eb8065256df8ec403"
+      ],
+      [
+        "panel-Cx9ZdcKM.js",
+        8156994,
+        "229ad34d0626077ed9ea3c3e34ab0e028c2459a5b54a0fc538a41f8030475c6d"
+      ],
+      [
+        "site-header-MleIjQYK.js",
+        44169,
+        "d7f7a8622d0bbf840b33f79ea35646b08c9e86a8f5b2a95b072f7127859c28bb"
+      ],
+      [
+        "styles-BveUbdwx.js",
+        698,
+        "785597bca2e7dd97a652a20a197c077079e635a5663433448e0e1d9fd8c98a64"
+      ],
+      [
+        "styles-DTHSFyrN.css",
+        50836,
+        "b93a31c131c9bd5faacc941c3da51811ac7ee8defcef0bcff5ab55018227e364"
+      ],
+      [
+        "v6-agent-worker-4egi2bdh.js",
+        12605293,
+        "88971e0891c40ea90a5660309060269fb08979c2c01844578f168ad0fb8fe366"
+      ]
+    ]
+  }
+}

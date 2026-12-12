@@ -1,0 +1,98 @@
+{
+  "twins": 128,
+  "lateRechecked": 96,
+  "totals": {
+    "borrowChanged_right": 64,
+    "rawOrderChanged_abstain": 64,
+    "changedProofOnly": 64,
+    "borrowChanged_wrong": 64,
+    "changedClick": 64,
+    "rawOrderChanged_right": 64,
+    "borrowLate_right": 32,
+    "borrowLate_wrong": 32,
+    "borrowLate_abstain": 32
+  },
+  "digest": "68833cfacfc07c0d15b46a0816155f914b48a9350f927d348d71ede91e5abc7d",
+  "examples": [
+    {
+      "params": {
+        "page": true,
+        "cue": "rim",
+        "request": 0,
+        "gate": "one",
+        "cross": true,
+        "swap": false,
+        "values": [
+          0,
+          0
+        ]
+      },
+      "prefix": "52edeeb86bfc384362f8c78fca41c18fa895e16cb43ccd6580ea09d1720d37d7",
+      "first": [
+        48,
+        54
+      ],
+      "raw": [
+        15,
+        54
+      ],
+      "stable": "15,40",
+      "changed": "missing_provenance",
+      "shortcut": "right",
+      "rawOnChange": "right",
+      "fullPrefix": "070c86bf7419b55ba3936c4b7ef26cb0052c3062e48ef49585833542dbf4af68",
+      "complete": [
+        {
+          "click": "15,40",
+          "target": "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0",
+          "proof": "025cdfd787d6156d8374c12362e42fa14ba7f47eaca4b912b019845dddd93481"
+        },
+        {
+          "click": "15,40",
+          "target": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+          "proof": "4ce8d7c6b71b7e53caf4ac2d515a461212e5f19bbcca3240ab35a3970a042460"
+        }
+      ]
+    },
+    {
+      "params": {
+        "page": true,
+        "cue": "rim",
+        "request": 0,
+        "gate": "one",
+        "cross": true,
+        "swap": false,
+        "values": [
+          0,
+          1
+        ]
+      },
+      "prefix": "52edeeb86bfc384362f8c78fca41c18fa895e16cb43ccd6580ea09d1720d37d7",
+      "first": [
+        48,
+        54
+      ],
+      "raw": [
+        15,
+        54
+      ],
+      "stable": "15,40",
+      "changed": "missing_provenance",
+      "shortcut": "wrong",
+      "rawOnChange": "right",
+      "fullPrefix": "31bf1f1ac6d69bdd97ebbc8e70f55a7f1de13e2b826d25062d186d5bf9eb1e7b",
+      "complete": [
+        {
+          "click": "15,40",
+          "target": "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0",
+          "proof": "025cdfd787d6156d8374c12362e42fa14ba7f47eaca4b912b019845dddd93481"
+        },
+        {
+          "click": "48,40",
+          "target": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+          "proof": "5fc653ec5e9ca7b6580cc33bb474b60669d3c225f7813ebba9416d0f98878afd"
+        }
+      ]
+    }
+  ]
+}

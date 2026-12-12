@@ -1,0 +1,889 @@
+{
+  "origin": "https://sra-playground.yannick-fontan.chatgpt.site",
+  "chromium": "141.0.7390.37",
+  "levels": [
+    "Level 1 · completed",
+    "Level 2 · completed",
+    "Level 3 · completed",
+    "Level 4 · completed",
+    "Level 5 · completed",
+    "Level 6 · completed"
+  ],
+  "rows": [
+    {
+      "level": 1,
+      "action": 1,
+      "title": "Action 1 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Both readers point to the unread left source. They appear equally informative. Try the left reader first.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the left source changed. Its reading is the cross. The other reader points to the right source.",
+          "visible": true
+        }
+      ],
+      "text": "Action 1 · Click\n\nPlan Identify the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · Both readers point to the unread left source. They appear equally informative. Try the left reader first.\n\nCheck Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the left source changed. Its reading is the cross. The other reader points to the right source.\n\nBoard used to choose this move\n\nEarlier observations cited Board before action 1\n\nBoard evidence"
+    },
+    {
+      "level": 1,
+      "action": 2,
+      "title": "Action 2 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The left source already gave the cross. The right reader now points to the unread right source. The other reader would revisit a known source.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the right source changed. Its reading is the ring. The answers opened with the left source highlighted.",
+          "visible": true
+        }
+      ],
+      "text": "Action 2 · Click\n\nPlan Identify the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · The left source already gave the cross. The right reader now points to the unread right source. The other reader would revisit a known source.\n\nCheck Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the right source changed. Its reading is the ring. The answers opened with the left source highlighted.\n\nBoard used to choose this move\n\nKey earlier observation Action 1\n\nOther cited observations Board before action 1\n\nBoard evidence"
+    },
+    {
+      "level": 1,
+      "action": 3,
+      "title": "Action 3 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the left source. Its recorded reading is the cross. Only the right answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The highlight moved from the left source to the right source. Use the reading saved for that source next.",
+          "visible": true
+        }
+      ],
+      "text": "Action 3 · Click\n\nPlan Match the response to the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · The border highlights the left source. Its recorded reading is the cross. Only the right answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.\n\nObserved Prewritten explanation · The highlight moved from the left source to the right source. Use the reading saved for that source next.\n\nBoard used to choose this move\n\nKey earlier observation Action 1\n\nOther cited observations Action 2 · Board before action 1\n\nBoard evidence"
+    },
+    {
+      "level": 1,
+      "action": 4,
+      "status": "completed",
+      "title": "Action 4 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the right source. Its recorded reading is the ring. Only the left answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the ring should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Outcome",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 21, row 53 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+          "visible": true
+        }
+      ],
+      "text": "Action 4 · Click\n\nPlan Match the response to the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · The border highlights the right source. Its recorded reading is the ring. Only the left answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the ring should move the highlight to another source or complete the level.\n\nOutcome Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 21, row 53 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.\n\nBoard used to choose this move\n\nKey earlier observation Action 2\n\nOther cited observations Action 3 · Action 1 · Board before action 1\n\nCompletion animation\nBefore the winning action\nAnimation frame 1 from the winning action\nEngine check"
+    },
+    {
+      "level": 2,
+      "action": 5,
+      "title": "Action 5 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Both readers point to the right source. The shape of the left reader matches a reader that previously separated their connections. Try it first.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the right source changed. Its reading is the cross. The left reader now points to the left source.",
+          "visible": true
+        }
+      ],
+      "text": "Action 5 · Click\n\nPlan Identify the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · Both readers point to the right source. The shape of the left reader matches a reader that previously separated their connections. Try it first.\n\nCheck Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.\n\nObserved Prewritten explanation · The top edge of the right source changed. Its reading is the cross. The left reader now points to the left source.\n\nBoard used to choose this move\n\nKey earlier observation Level 1, action 1\n\nOther cited observations Level 1, action 4 · Board before action 1 · level 1\n\nBoard evidence"
+    },
+    {
+      "level": 2,
+      "action": 6,
+      "title": "Action 6 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The right source already gave the cross. The left reader now points to the unread left source. The other reader would revisit a known source.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the left source changed. Its reading is the ring. The answers opened with the left source highlighted.",
+          "visible": true
+        }
+      ],
+      "text": "Action 6 · Click\n\nPlan Identify the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · The right source already gave the cross. The left reader now points to the unread left source. The other reader would revisit a known source.\n\nCheck Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the left source changed. Its reading is the ring. The answers opened with the left source highlighted.\n\nBoard used to choose this move\n\nKey earlier observation Action 5\n\nOther cited observations Level 1, action 4\n\nBoard evidence"
+    },
+    {
+      "level": 2,
+      "action": 7,
+      "title": "Action 7 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the left source. Its recorded reading is the ring. Only the left answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the ring should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The highlight moved from the left source to the right source. Use the reading saved for that source next.",
+          "visible": true
+        }
+      ],
+      "text": "Action 7 · Click\n\nPlan Match the response to the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · The border highlights the left source. Its recorded reading is the ring. Only the left answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the ring should move the highlight to another source or complete the level.\n\nObserved Prewritten explanation · The highlight moved from the left source to the right source. Use the reading saved for that source next.\n\nBoard used to choose this move\n\nKey earlier observation Action 6\n\nOther cited observations Action 5 · Level 1, action 4\n\nBoard evidence"
+    },
+    {
+      "level": 2,
+      "action": 8,
+      "status": "completed",
+      "title": "Action 8 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the right source. Its recorded reading is the cross. Only the right answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Outcome",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 36, row 51 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+          "visible": true
+        }
+      ],
+      "text": "Action 8 · Click\n\nPlan Match the response to the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · The border highlights the right source. Its recorded reading is the cross. Only the right answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.\n\nOutcome Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 36, row 51 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.\n\nBoard used to choose this move\n\nKey earlier observation Action 5\n\nOther cited observations Action 7 · Action 6 · Level 1, action 4\n\nCompletion animation\nBefore the winning action\nAnimation frame 2 from the winning action\nEngine check"
+    },
+    {
+      "level": 3,
+      "action": 9,
+      "title": "Action 9 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Both readers point to the right source. The shape of the right reader matches a reader that previously separated their connections. Try it first.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the right source changed. Its reading is the cross. The right reader now points to the left source.",
+          "visible": true
+        }
+      ],
+      "text": "Action 9 · Click\n\nPlan Identify the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · Both readers point to the right source. The shape of the right reader matches a reader that previously separated their connections. Try it first.\n\nCheck Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.\n\nObserved Prewritten explanation · The top edge of the right source changed. Its reading is the cross. The right reader now points to the left source.\n\nBoard used to choose this move\n\nKey earlier observation Level 2, action 5\n\nOther cited observations Level 2, action 8 · Level 1, action 4\n\nBoard evidence"
+    },
+    {
+      "level": 3,
+      "action": 10,
+      "title": "Action 10 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The right source already gave the cross. The right reader now points to the unread left source. The other reader would revisit a known source.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the left source changed. Its reading is the cross. The two sources have separate readings of the same symbol. The answers opened with the left source highlighted.",
+          "visible": true
+        }
+      ],
+      "text": "Action 10 · Click\n\nPlan Identify the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · The right source already gave the cross. The right reader now points to the unread left source. The other reader would revisit a known source.\n\nCheck Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the left source changed. Its reading is the cross. The two sources have separate readings of the same symbol. The answers opened with the left source highlighted.\n\nBoard used to choose this move\n\nKey earlier observation Action 9\n\nOther cited observations Level 2, action 8\n\nBoard evidence"
+    },
+    {
+      "level": 3,
+      "action": 11,
+      "title": "Action 11 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the left source. Both sources gave the cross. The highlight tells us which source to answer for. Only the right answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The highlight moved from the left source to the right source. The new request has the same recorded symbol.",
+          "visible": true
+        }
+      ],
+      "text": "Action 11 · Click\n\nPlan Match the response to the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · The border highlights the left source. Both sources gave the cross. The highlight tells us which source to answer for. Only the right answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.\n\nObserved Prewritten explanation · The highlight moved from the left source to the right source. The new request has the same recorded symbol.\n\nBoard used to choose this move\n\nKey earlier observation Action 10\n\nOther cited observations Action 9 · Level 2, action 8\n\nBoard evidence"
+    },
+    {
+      "level": 3,
+      "action": 12,
+      "status": "completed",
+      "title": "Action 12 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the right source. Both sources gave the cross. The highlight tells us which source to answer for. Only the right answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Outcome",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 36, row 51 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+          "visible": true
+        }
+      ],
+      "text": "Action 12 · Click\n\nPlan Match the response to the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · The border highlights the right source. Both sources gave the cross. The highlight tells us which source to answer for. Only the right answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.\n\nOutcome Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 36, row 51 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.\n\nBoard used to choose this move\n\nKey earlier observation Action 9\n\nOther cited observations Action 11 · Action 10 · Level 2, action 8\n\nCompletion animation\nBefore the winning action\nAnimation frame 2 from the winning action\nEngine check"
+    },
+    {
+      "level": 4,
+      "action": 13,
+      "title": "Action 13 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Both readers point to the left source. The shape of the right reader matches a reader that previously separated their connections. Try it first.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the left source changed. Its reading is the four blocks. The other reader points to the right source.",
+          "visible": true
+        }
+      ],
+      "text": "Action 13 · Click\n\nPlan Identify the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · Both readers point to the left source. The shape of the right reader matches a reader that previously separated their connections. Try it first.\n\nCheck Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.\n\nObserved Prewritten explanation · The top edge of the left source changed. Its reading is the four blocks. The other reader points to the right source.\n\nBoard used to choose this move\n\nKey earlier observation Level 3, action 9\n\nOther cited observations Level 3, action 12 · Level 2, action 8\n\nBoard evidence"
+    },
+    {
+      "level": 4,
+      "action": 14,
+      "title": "Action 14 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The left source already gave the four blocks. The left reader now points to the unread right source. The other reader would revisit a known source.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the right source changed. Its reading is the diamond. The answers opened with the left source highlighted.",
+          "visible": true
+        }
+      ],
+      "text": "Action 14 · Click\n\nPlan Identify the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · The left source already gave the four blocks. The left reader now points to the unread right source. The other reader would revisit a known source.\n\nCheck Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the right source changed. Its reading is the diamond. The answers opened with the left source highlighted.\n\nBoard used to choose this move\n\nKey earlier observation Action 13\n\nOther cited observations Level 3, action 12\n\nBoard evidence"
+    },
+    {
+      "level": 4,
+      "action": 15,
+      "title": "Action 15 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the left source. Its recorded reading is the four blocks. Only the right answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the four blocks should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The highlight moved from the left source to the right source. Use the reading saved for that source next.",
+          "visible": true
+        }
+      ],
+      "text": "Action 15 · Click\n\nPlan Match the response to the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · The border highlights the left source. Its recorded reading is the four blocks. Only the right answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the four blocks should move the highlight to another source or complete the level.\n\nObserved Prewritten explanation · The highlight moved from the left source to the right source. Use the reading saved for that source next.\n\nBoard used to choose this move\n\nKey earlier observation Action 13\n\nOther cited observations Action 14 · Level 3, action 12\n\nBoard evidence"
+    },
+    {
+      "level": 4,
+      "action": 16,
+      "status": "completed",
+      "title": "Action 16 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the right source. Its recorded reading is the diamond. Only the left answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the diamond should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Outcome",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 17, row 51 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+          "visible": true
+        }
+      ],
+      "text": "Action 16 · Click\n\nPlan Match the response to the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · The border highlights the right source. Its recorded reading is the diamond. Only the left answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the diamond should move the highlight to another source or complete the level.\n\nOutcome Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 17, row 51 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.\n\nBoard used to choose this move\n\nKey earlier observation Action 14\n\nOther cited observations Action 15 · Action 13 · Level 3, action 12\n\nCompletion animation\nBefore the winning action\nAnimation frame 2 from the winning action\nEngine check"
+    },
+    {
+      "level": 5,
+      "action": 17,
+      "status": "contradicted",
+      "title": "Action 17 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Both readers point to the left source. The shape of the left reader matches a reader that previously separated their connections. Try it first.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the left source did not change. The displayed symbol cannot be attributed to it. The readers now point to different sources.",
+          "visible": true
+        }
+      ],
+      "text": "Action 17 · Click\n\nPlan Identify the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · Both readers point to the left source. The shape of the left reader matches a reader that previously separated their connections. Try it first.\n\nCheck Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.\n\nObserved Prewritten explanation · The top edge of the left source did not change. The displayed symbol cannot be attributed to it. The readers now point to different sources.\n\nBoard used to choose this move\n\nSee what SIC tried next\n\nKey earlier observation Level 4, action 13\n\nOther cited observations Level 4, action 16 · Level 3, action 12\n\nBoard evidence"
+    },
+    {
+      "level": 5,
+      "action": 18,
+      "status": "contradicted",
+      "title": "Action 18 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Each reader points to a different unread source. Either could add one reading. Start with the left reader.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The change in animation frame 1 was temporary. A patch of 95 connected pixels changed between row 33, column 8 and row 41, column 18. 20 other regions changed. The top edge of the left source did not change. The displayed symbol cannot be attributed to it.",
+          "visible": true
+        }
+      ],
+      "text": "Action 18 · Click\n\nPlan Identify the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · Each reader points to a different unread source. Either could add one reading. Start with the left reader.\n\nCheck Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The change in animation frame 1 was temporary. A patch of 95 connected pixels changed between row 33, column 8 and row 41, column 18. 20 other regions changed. The top edge of the left source did not change. The displayed symbol cannot be attributed to it.\n\nBoard used to choose this move\n\nSee what SIC tried next\n\nPrevious result that refuted a prediction Action 17\n\nObserved animation\nEngine check\nView decision"
+    },
+    {
+      "level": 5,
+      "action": 19,
+      "title": "Action 19 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The left reader has already been tried with these connections. Try the right reader for the right source.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the right source changed. Its reading is the diamond. The right reader now points to the left source.",
+          "visible": true
+        }
+      ],
+      "text": "Action 19 · Click\n\nPlan Identify the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · The left reader has already been tried with these connections. Try the right reader for the right source.\n\nCheck Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the right source changed. Its reading is the diamond. The right reader now points to the left source.\n\nBoard used to choose this move\n\nWhy the plan changed SIC revised the plan because the return of action 18 contradicted the prediction after Click.\n\nSee the return that changed this plan · action 18\n\nBoard evidence\nView decision"
+    },
+    {
+      "level": 5,
+      "action": 20,
+      "status": "contradicted",
+      "title": "Action 20 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The right source already gave the diamond. Both readers point to the unread left source. They appear equally informative. Try the left reader first.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the left source did not change. The displayed symbol cannot be attributed to it. Keep the diamond already confirmed for the right source.",
+          "visible": true
+        }
+      ],
+      "text": "Action 20 · Click\n\nPlan Identify the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · The right source already gave the diamond. Both readers point to the unread left source. They appear equally informative. Try the left reader first.\n\nCheck Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the left source did not change. The displayed symbol cannot be attributed to it. Keep the diamond already confirmed for the right source.\n\nBoard used to choose this move\n\nSee what SIC tried next\n\nKey earlier observation Action 19\n\nOther cited observations Action 18\n\nBoard evidence\nView decision"
+    },
+    {
+      "level": 5,
+      "action": 21,
+      "title": "Action 21 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The right source already gave the diamond. The left reader has already been tried with these connections. Try the right reader for the left source.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the left source changed. Its reading is the diamond. The two sources have separate readings of the same symbol. The answers opened with the left source highlighted.",
+          "visible": true
+        }
+      ],
+      "text": "Action 21 · Click\n\nPlan Identify the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · The right source already gave the diamond. The left reader has already been tried with these connections. Try the right reader for the left source.\n\nCheck Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the left source changed. Its reading is the diamond. The two sources have separate readings of the same symbol. The answers opened with the left source highlighted.\n\nBoard used to choose this move\n\nWhy the plan changed SIC revised the plan because the return of action 20 contradicted the prediction after Click.\n\nSee the return that changed this plan · action 20\n\nKey earlier observation Action 19\n\nOther cited observations Action 18\n\nBoard evidence\nView decision"
+    },
+    {
+      "level": 5,
+      "action": 22,
+      "title": "Action 22 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the left source. Both sources gave the diamond. The highlight tells us which source to answer for. Only the left answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the diamond should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The highlight moved from the left source to the right source. The new request has the same recorded symbol.",
+          "visible": true
+        }
+      ],
+      "text": "Action 22 · Click\n\nPlan Match the response to the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · The border highlights the left source. Both sources gave the diamond. The highlight tells us which source to answer for. Only the left answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the diamond should move the highlight to another source or complete the level.\n\nObserved Prewritten explanation · The highlight moved from the left source to the right source. The new request has the same recorded symbol.\n\nBoard used to choose this move\n\nKey earlier observation Action 21\n\nOther cited observations Action 20 · Action 19 · Action 18\n\nBoard evidence\nView decision"
+    },
+    {
+      "level": 5,
+      "action": 23,
+      "status": "completed",
+      "title": "Action 23 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the right source. Both sources gave the diamond. The highlight tells us which source to answer for. Only the left answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the diamond should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Outcome",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 17, row 51 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+          "visible": true
+        }
+      ],
+      "text": "Action 23 · Click\n\nPlan Match the response to the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · The border highlights the right source. Both sources gave the diamond. The highlight tells us which source to answer for. Only the left answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the diamond should move the highlight to another source or complete the level.\n\nOutcome Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 17, row 51 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.\n\nBoard used to choose this move\n\nKey earlier observation Action 19\n\nOther cited observations Action 22 · Action 21 · Action 20 · Action 18\n\nCompletion animation\nBefore the winning action\nAnimation frame 2 from the winning action\nEngine check\nView decision"
+    },
+    {
+      "level": 6,
+      "action": 24,
+      "status": "contradicted",
+      "title": "Action 24 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Both readers point to the unread right source. They appear equally informative. Try the left reader first.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the right source did not change. The displayed symbol cannot be attributed to it.",
+          "visible": true
+        }
+      ],
+      "text": "Action 24 · Click\n\nPlan Identify the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · Both readers point to the unread right source. They appear equally informative. Try the left reader first.\n\nCheck Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the right source did not change. The displayed symbol cannot be attributed to it.\n\nBoard used to choose this move\n\nSee what SIC tried next\n\nEarlier observations cited Level 5, action 23\n\nBoard evidence\nView decision"
+    },
+    {
+      "level": 6,
+      "action": 25,
+      "status": "contradicted",
+      "title": "Action 25 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The left reader has already been tried with these connections. Try the right reader for the right source.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the right source did not change. The displayed symbol cannot be attributed to it. The readers now point to different sources.",
+          "visible": true
+        }
+      ],
+      "text": "Action 25 · Click\n\nPlan Identify the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · The left reader has already been tried with these connections. Try the right reader for the right source.\n\nCheck Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the right source did not change. The displayed symbol cannot be attributed to it. The readers now point to different sources.\n\nBoard used to choose this move\n\nWhy the plan changed SIC revised the plan because the return of action 24 contradicted the prediction after Click.\n\nSee the return that changed this plan · action 24\n\nSee what SIC tried next\n\nBoard evidence\nView decision"
+    },
+    {
+      "level": 6,
+      "action": 26,
+      "title": "Action 26 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Each reader points to a different unread source. Either could add one reading. Start with the left reader.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the left source changed. Its reading is the four blocks. The left reader now points to the right source.",
+          "visible": true
+        }
+      ],
+      "text": "Action 26 · Click\n\nPlan Identify the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · Each reader points to a different unread source. Either could add one reading. Start with the left reader.\n\nCheck Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the left source changed. Its reading is the four blocks. The left reader now points to the right source.\n\nBoard used to choose this move\n\nPrevious result that refuted a prediction Action 25\n\nBoard evidence\nView decision"
+    },
+    {
+      "level": 6,
+      "action": 27,
+      "title": "Action 27 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The left source already gave the four blocks. Both readers point to the unread right source. They appear equally informative. Try the left reader first.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The top edge of the right source changed. Its reading is the four blocks. The two sources have separate readings of the same symbol. The answers opened with the left source highlighted.",
+          "visible": true
+        }
+      ],
+      "text": "Action 27 · Click\n\nPlan Identify the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · The left source already gave the four blocks. Both readers point to the unread right source. They appear equally informative. Try the left reader first.\n\nCheck Prewritten explanation · Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.\n\nObserved Prewritten explanation · The top edge of the right source changed. Its reading is the four blocks. The two sources have separate readings of the same symbol. The answers opened with the left source highlighted.\n\nBoard used to choose this move\n\nKey earlier observation Action 26\n\nOther cited observations Action 25\n\nBoard evidence\nView decision"
+    },
+    {
+      "level": 6,
+      "action": 28,
+      "title": "Action 28 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the left source. Both sources gave the four blocks. The highlight tells us which source to answer for. Only the right answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the four blocks should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Observed",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The highlight moved from the left source to the right source. The new request has the same recorded symbol.",
+          "visible": true
+        }
+      ],
+      "text": "Action 28 · Click\n\nPlan Match the response to the measurement of the source at pixel (16, 15).\n\nWhy Prewritten explanation · The border highlights the left source. Both sources gave the four blocks. The highlight tells us which source to answer for. Only the right answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the four blocks should move the highlight to another source or complete the level.\n\nObserved Prewritten explanation · The highlight moved from the left source to the right source. The new request has the same recorded symbol.\n\nBoard used to choose this move\n\nKey earlier observation Action 26\n\nOther cited observations Action 27 · Action 25\n\nBoard evidence\nView decision"
+    },
+    {
+      "level": 6,
+      "action": 29,
+      "status": "completed",
+      "title": "Action 29 · Click",
+      "fields": [
+        {
+          "name": "reason",
+          "caption": "Why",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The border highlights the right source. Both sources gave the four blocks. The highlight tells us which source to answer for. Only the right answer matches that reading.",
+          "visible": true
+        },
+        {
+          "name": "expectation",
+          "caption": "Check",
+          "status": "prewritten",
+          "text": "Prewritten explanation · If the highlighted border identifies the request, choosing the four blocks should move the highlight to another source or complete the level.",
+          "visible": true
+        },
+        {
+          "name": "result",
+          "caption": "Outcome",
+          "status": "prewritten",
+          "text": "Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 36, row 51 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+          "visible": true
+        }
+      ],
+      "text": "Action 29 · Click\n\nPlan Match the response to the measurement of the source at pixel (49, 15).\n\nWhy Prewritten explanation · The border highlights the right source. Both sources gave the four blocks. The highlight tells us which source to answer for. Only the right answer matches that reading.\n\nCheck Prewritten explanation · If the highlighted border identifies the request, choosing the four blocks should move the highlight to another source or complete the level.\n\nOutcome Prewritten explanation · The game credited the level after the answer for the right source. The area occupied by the black shape at column 36, row 51 became orange across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.\n\nBoard used to choose this move\n\nKey earlier observation Action 27\n\nOther cited observations Action 28 · Action 26 · Action 25\n\nCompletion animation\nBefore the winning action\nAnimation frame 2 from the winning action\nEngine check\nView decision"
+    }
+  ],
+  "pageErrors": 0,
+  "verified": true,
+  "before": {
+    "game": "PRSM",
+    "mode": "sic",
+    "level": 1,
+    "completed": 0,
+    "clicks": 0,
+    "plans": 0,
+    "status": "idle",
+    "message": "Ready to run from level 1."
+  },
+  "elapsedMs": 81872,
+  "after": {
+    "game": "PRSM",
+    "mode": "sic",
+    "level": 6,
+    "completed": 6,
+    "clicks": 29,
+    "plans": 29,
+    "status": "stopped",
+    "message": "The game reports WIN."
+  }
+}
