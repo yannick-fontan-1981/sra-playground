@@ -50,7 +50,7 @@ export function observer(initial) {
   const core=observe(initial),paused=new Map();
   let rows=initial,waiting=null,subjects=[],current;
   let reports=new Set();
-  function refresh(witnesses=[]) {
+  function refresh(witnesses=[],attempted=false) {
     const plan=core.consider();
     if(plan.board) {
       const next=plan.board.subjects.map(s=>s.source).sort();
@@ -64,6 +64,10 @@ export function observer(initial) {
     const copies=outsideCopies(rows,plan.board);
     const key=o=>o.source+'@'+o.emblem;
     const fresh=new Set(witnesses.map(key));
+    if(attempted) {
+      const previous=new Set(current.copies.map(key));
+      for(const copy of copies) if(!previous.has(key(copy))) fresh.add(key(copy));
+    }
     reports=new Set(copies.map(key).filter(k=>fresh.has(k) || reports.has(k)));
     const cues=copies.filter(o=>!reports.has(key(o))).map(o=>o.source);
     const missing=subjects.filter(s=>!advice.stored.includes(s));
@@ -109,7 +113,7 @@ export function observer(initial) {
       local,reply:reply?(out.changed?'changed_only':'no_immediate_effect'):'untested',
       rejected:out.rejected,disputed:out.disputed,facts:out.facts};
     rows=after; waiting=null;
-    refresh(out.evidence?.witnesses);
+    refresh(out.evidence?.witnesses,p.links.length>0);
     return structuredClone(report);
   }
   return {before,sent,returned};

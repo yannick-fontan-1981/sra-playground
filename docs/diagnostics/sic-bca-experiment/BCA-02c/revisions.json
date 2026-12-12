@@ -1,0 +1,656 @@
+{
+  "records": [
+    {
+      "page": true,
+      "cue": "rim",
+      "kind": "framed",
+      "history": "aa6c81395ed3b1eef64dbf08cfdece5f63706703fe9400b4c048201b4f97ab33",
+      "link": "supported",
+      "local": "provisional",
+      "authenticFirst": false,
+      "represented": [
+        "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+      ],
+      "used": {
+        "source": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+        "value": "011c011540d3bc7a0f2804bc1ae7d432f369560ad8a979b6f4dc6355d82a3413",
+        "prior": "9afd2fc7ce51832725326075d24f294f9d9aad7ff85cd43490f463da904fb35d",
+        "returned": "5fc653ec5e9ca7b6580cc33bb474b60669d3c225f7813ebba9416d0f98878afd",
+        "command": [
+          48,
+          54
+        ],
+        "control": "48,54",
+        "emblem": [
+          18,
+          28,
+          24,
+          34
+        ],
+        "patch": [
+          34,
+          25,
+          46,
+          37
+        ],
+        "format": "5/13x13"
+      },
+      "raw": null,
+      "focus": "48,40",
+      "scores": {
+        "raw": "abstain",
+        "focus": "right",
+        "withoutTarget": "abstain",
+        "withoutOthers": "right",
+        "withoutComparison": "abstain"
+      },
+      "ifInert": "suspended_point"
+    },
+    {
+      "page": true,
+      "cue": "rim",
+      "kind": "absent",
+      "history": "e88e493c16a297746029e3eed1a01b6ae16b946f7a18f733fb67c6ad9ad8b289",
+      "link": "supported",
+      "local": "provisional",
+      "authenticFirst": true,
+      "represented": [
+        "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+      ],
+      "used": {
+        "source": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+        "value": "011c011540d3bc7a0f2804bc1ae7d432f369560ad8a979b6f4dc6355d82a3413",
+        "prior": "9afd2fc7ce51832725326075d24f294f9d9aad7ff85cd43490f463da904fb35d",
+        "returned": "5fc653ec5e9ca7b6580cc33bb474b60669d3c225f7813ebba9416d0f98878afd",
+        "command": [
+          48,
+          54
+        ],
+        "control": "48,54",
+        "emblem": [
+          18,
+          28,
+          24,
+          34
+        ],
+        "patch": [
+          34,
+          25,
+          46,
+          37
+        ],
+        "format": "5/13x13"
+      },
+      "raw": null,
+      "focus": "48,40",
+      "scores": {
+        "raw": "abstain",
+        "focus": "right",
+        "withoutTarget": "abstain",
+        "withoutOthers": "right",
+        "withoutComparison": "abstain"
+      },
+      "ifInert": "suspended_point"
+    },
+    {
+      "page": true,
+      "cue": "inset",
+      "kind": "framed",
+      "history": "63a97302df89b127d1d07aba7c917013c2cf17a8c146f987ffe8889d6e6d905d",
+      "link": "supported",
+      "local": "provisional",
+      "authenticFirst": false,
+      "represented": [
+        "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+      ],
+      "used": {
+        "source": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+        "value": "011c011540d3bc7a0f2804bc1ae7d432f369560ad8a979b6f4dc6355d82a3413",
+        "prior": "a504b21041c65ab000a0c81692c0edf9bb4095db7e3649b80f020de7146a2a6d",
+        "returned": "5fc653ec5e9ca7b6580cc33bb474b60669d3c225f7813ebba9416d0f98878afd",
+        "command": [
+          48,
+          54
+        ],
+        "control": "48,54",
+        "emblem": [
+          18,
+          28,
+          24,
+          34
+        ],
+        "patch": [
+          34,
+          25,
+          46,
+          37
+        ],
+        "format": "5/13x13"
+      },
+      "raw": null,
+      "focus": "48,40",
+      "scores": {
+        "raw": "abstain",
+        "focus": "right",
+        "withoutTarget": "abstain",
+        "withoutOthers": "right",
+        "withoutComparison": "abstain"
+      },
+      "ifInert": "suspended_point"
+    },
+    {
+      "page": true,
+      "cue": "inset",
+      "kind": "absent",
+      "history": "a39970b61c23c3adefda59cfde7c3d694c44eff38a02a8a1b05208fbb9695b81",
+      "link": "supported",
+      "local": "provisional",
+      "authenticFirst": true,
+      "represented": [
+        "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+      ],
+      "used": {
+        "source": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+        "value": "011c011540d3bc7a0f2804bc1ae7d432f369560ad8a979b6f4dc6355d82a3413",
+        "prior": "a504b21041c65ab000a0c81692c0edf9bb4095db7e3649b80f020de7146a2a6d",
+        "returned": "5fc653ec5e9ca7b6580cc33bb474b60669d3c225f7813ebba9416d0f98878afd",
+        "command": [
+          48,
+          54
+        ],
+        "control": "48,54",
+        "emblem": [
+          18,
+          28,
+          24,
+          34
+        ],
+        "patch": [
+          34,
+          25,
+          46,
+          37
+        ],
+        "format": "5/13x13"
+      },
+      "raw": null,
+      "focus": "48,40",
+      "scores": {
+        "raw": "abstain",
+        "focus": "right",
+        "withoutTarget": "abstain",
+        "withoutOthers": "right",
+        "withoutComparison": "abstain"
+      },
+      "ifInert": "suspended_point"
+    },
+    {
+      "page": false,
+      "cue": "rim",
+      "kind": "framed",
+      "history": "75e3b4ce1c1358eec9ecd2068bd0c6c4f4b0c7b90c0f0a2e9e31ccd72f364720",
+      "link": "supported",
+      "local": "provisional",
+      "authenticFirst": false,
+      "represented": [
+        "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+      ],
+      "used": {
+        "source": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+        "value": "011c011540d3bc7a0f2804bc1ae7d432f369560ad8a979b6f4dc6355d82a3413",
+        "prior": "9afd2fc7ce51832725326075d24f294f9d9aad7ff85cd43490f463da904fb35d",
+        "returned": "e7b5a6887dd4a45c8ae82437de50edae2b5700a64df0c262ec8e3122953a6aca",
+        "command": [
+          48,
+          54
+        ],
+        "control": "48,54",
+        "emblem": [
+          18,
+          28,
+          24,
+          34
+        ],
+        "patch": [
+          34,
+          25,
+          46,
+          37
+        ],
+        "format": "5/13x13"
+      },
+      "raw": null,
+      "focus": "48,40",
+      "scores": {
+        "raw": "abstain",
+        "focus": "right",
+        "withoutTarget": "abstain",
+        "withoutOthers": "right",
+        "withoutComparison": "abstain"
+      },
+      "ifInert": "suspended_point"
+    },
+    {
+      "page": false,
+      "cue": "rim",
+      "kind": "absent",
+      "history": "b74e584f9cb2d0fc3bb5d6722cb3e0f55884b9463ad99c90e0267802cc7f7e8f",
+      "link": "supported",
+      "local": "provisional",
+      "authenticFirst": true,
+      "represented": [
+        "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+      ],
+      "used": {
+        "source": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+        "value": "011c011540d3bc7a0f2804bc1ae7d432f369560ad8a979b6f4dc6355d82a3413",
+        "prior": "9afd2fc7ce51832725326075d24f294f9d9aad7ff85cd43490f463da904fb35d",
+        "returned": "e7b5a6887dd4a45c8ae82437de50edae2b5700a64df0c262ec8e3122953a6aca",
+        "command": [
+          48,
+          54
+        ],
+        "control": "48,54",
+        "emblem": [
+          18,
+          28,
+          24,
+          34
+        ],
+        "patch": [
+          34,
+          25,
+          46,
+          37
+        ],
+        "format": "5/13x13"
+      },
+      "raw": null,
+      "focus": "48,40",
+      "scores": {
+        "raw": "abstain",
+        "focus": "right",
+        "withoutTarget": "abstain",
+        "withoutOthers": "right",
+        "withoutComparison": "abstain"
+      },
+      "ifInert": "suspended_point"
+    },
+    {
+      "page": false,
+      "cue": "inset",
+      "kind": "framed",
+      "history": "9630085fa2077fbc42259b1cd64d460b94a6da8c23825bbf481fd478310d72e5",
+      "link": "supported",
+      "local": "provisional",
+      "authenticFirst": false,
+      "represented": [
+        "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+      ],
+      "used": {
+        "source": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+        "value": "011c011540d3bc7a0f2804bc1ae7d432f369560ad8a979b6f4dc6355d82a3413",
+        "prior": "a504b21041c65ab000a0c81692c0edf9bb4095db7e3649b80f020de7146a2a6d",
+        "returned": "f5b029aaf8853408153132ec6a67463a51a497759edfc08539f14ab7b24388b6",
+        "command": [
+          48,
+          54
+        ],
+        "control": "48,54",
+        "emblem": [
+          18,
+          28,
+          24,
+          34
+        ],
+        "patch": [
+          34,
+          25,
+          46,
+          37
+        ],
+        "format": "5/13x13"
+      },
+      "raw": null,
+      "focus": "48,40",
+      "scores": {
+        "raw": "abstain",
+        "focus": "right",
+        "withoutTarget": "abstain",
+        "withoutOthers": "right",
+        "withoutComparison": "abstain"
+      },
+      "ifInert": "suspended_point"
+    },
+    {
+      "page": false,
+      "cue": "inset",
+      "kind": "absent",
+      "history": "735b90ffbac37c2e457add717d3138ff68ae26622ae45cb3ed7fd9138db6e106",
+      "link": "supported",
+      "local": "provisional",
+      "authenticFirst": true,
+      "represented": [
+        "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+      ],
+      "used": {
+        "source": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+        "value": "011c011540d3bc7a0f2804bc1ae7d432f369560ad8a979b6f4dc6355d82a3413",
+        "prior": "a504b21041c65ab000a0c81692c0edf9bb4095db7e3649b80f020de7146a2a6d",
+        "returned": "f5b029aaf8853408153132ec6a67463a51a497759edfc08539f14ab7b24388b6",
+        "command": [
+          48,
+          54
+        ],
+        "control": "48,54",
+        "emblem": [
+          18,
+          28,
+          24,
+          34
+        ],
+        "patch": [
+          34,
+          25,
+          46,
+          37
+        ],
+        "format": "5/13x13"
+      },
+      "raw": null,
+      "focus": "48,40",
+      "scores": {
+        "raw": "abstain",
+        "focus": "right",
+        "withoutTarget": "abstain",
+        "withoutOthers": "right",
+        "withoutComparison": "abstain"
+      },
+      "ifInert": "suspended_point"
+    }
+  ],
+  "reviews": [
+    {
+      "page": true,
+      "cue": "rim",
+      "fault": "wrong",
+      "pre": "5ca76b8b7d57ca003e296300d7bbe24f1753312517d7457d1809a0c6544f0426",
+      "link": "contradicted",
+      "local": "contradicted",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": true,
+      "cue": "rim",
+      "fault": "mark",
+      "pre": "5ca76b8b7d57ca003e296300d7bbe24f1753312517d7457d1809a0c6544f0426",
+      "link": "supported",
+      "local": "unreadable",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": true,
+      "cue": "rim",
+      "fault": "noSubject",
+      "pre": "5ca76b8b7d57ca003e296300d7bbe24f1753312517d7457d1809a0c6544f0426",
+      "link": "unreadable",
+      "local": "unreadable",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": true,
+      "cue": "rim",
+      "fault": "ambiguous",
+      "pre": "cf189d3ac770067a5849d7d4d458620e41d1dde0031fe48a683aecb95c01edc5",
+      "link": "ambiguous",
+      "local": "untested",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": true,
+      "cue": "rim",
+      "fault": "framed",
+      "pre": "5ca76b8b7d57ca003e296300d7bbe24f1753312517d7457d1809a0c6544f0426",
+      "link": "supported",
+      "local": "provisional",
+      "firstRequested": "unmatched_patch",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": true,
+      "cue": "inset",
+      "fault": "wrong",
+      "pre": "1204b202cb6d437bb51ebe12021fdd78bea07fdc272647503f385713791f2b47",
+      "link": "contradicted",
+      "local": "contradicted",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": true,
+      "cue": "inset",
+      "fault": "mark",
+      "pre": "1204b202cb6d437bb51ebe12021fdd78bea07fdc272647503f385713791f2b47",
+      "link": "supported",
+      "local": "unreadable",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": true,
+      "cue": "inset",
+      "fault": "noSubject",
+      "pre": "1204b202cb6d437bb51ebe12021fdd78bea07fdc272647503f385713791f2b47",
+      "link": "unreadable",
+      "local": "unreadable",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": true,
+      "cue": "inset",
+      "fault": "ambiguous",
+      "pre": "d9048727a27dd9a02899c98254fc5f21a9379e05a0e5173d38e6d2c414923286",
+      "link": "ambiguous",
+      "local": "untested",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": true,
+      "cue": "inset",
+      "fault": "framed",
+      "pre": "1204b202cb6d437bb51ebe12021fdd78bea07fdc272647503f385713791f2b47",
+      "link": "supported",
+      "local": "provisional",
+      "firstRequested": "unmatched_patch",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": false,
+      "cue": "rim",
+      "fault": "wrong",
+      "pre": "5ca76b8b7d57ca003e296300d7bbe24f1753312517d7457d1809a0c6544f0426",
+      "link": "contradicted",
+      "local": "contradicted",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": false,
+      "cue": "rim",
+      "fault": "mark",
+      "pre": "5ca76b8b7d57ca003e296300d7bbe24f1753312517d7457d1809a0c6544f0426",
+      "link": "supported",
+      "local": "unreadable",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": false,
+      "cue": "rim",
+      "fault": "noSubject",
+      "pre": "5ca76b8b7d57ca003e296300d7bbe24f1753312517d7457d1809a0c6544f0426",
+      "link": "unreadable",
+      "local": "unreadable",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": false,
+      "cue": "rim",
+      "fault": "ambiguous",
+      "pre": "cf189d3ac770067a5849d7d4d458620e41d1dde0031fe48a683aecb95c01edc5",
+      "link": "ambiguous",
+      "local": "untested",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": false,
+      "cue": "rim",
+      "fault": "framed",
+      "pre": "5ca76b8b7d57ca003e296300d7bbe24f1753312517d7457d1809a0c6544f0426",
+      "link": "supported",
+      "local": "provisional",
+      "firstRequested": "unmatched_patch",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": false,
+      "cue": "inset",
+      "fault": "wrong",
+      "pre": "1204b202cb6d437bb51ebe12021fdd78bea07fdc272647503f385713791f2b47",
+      "link": "contradicted",
+      "local": "contradicted",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": false,
+      "cue": "inset",
+      "fault": "mark",
+      "pre": "1204b202cb6d437bb51ebe12021fdd78bea07fdc272647503f385713791f2b47",
+      "link": "supported",
+      "local": "unreadable",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": false,
+      "cue": "inset",
+      "fault": "noSubject",
+      "pre": "1204b202cb6d437bb51ebe12021fdd78bea07fdc272647503f385713791f2b47",
+      "link": "unreadable",
+      "local": "unreadable",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": false,
+      "cue": "inset",
+      "fault": "ambiguous",
+      "pre": "d9048727a27dd9a02899c98254fc5f21a9379e05a0e5173d38e6d2c414923286",
+      "link": "ambiguous",
+      "local": "untested",
+      "firstRequested": "missing_provenance",
+      "otherRequested": "48,40"
+    },
+    {
+      "page": false,
+      "cue": "inset",
+      "fault": "framed",
+      "pre": "1204b202cb6d437bb51ebe12021fdd78bea07fdc272647503f385713791f2b47",
+      "link": "supported",
+      "local": "provisional",
+      "firstRequested": "unmatched_patch",
+      "otherRequested": "48,40"
+    }
+  ],
+  "scope": [
+    {
+      "page": true,
+      "cue": "rim",
+      "issue": "wrong",
+      "link": "contradicted",
+      "local": "contradicted",
+      "saved": 2,
+      "oldValueUsed": "15,40",
+      "otherPreserved": "5fc653ec5e9ca7b6580cc33bb474b60669d3c225f7813ebba9416d0f98878afd"
+    },
+    {
+      "page": true,
+      "cue": "rim",
+      "issue": "conflict",
+      "link": "supported",
+      "local": "conflict",
+      "saved": 1,
+      "oldValueUsed": null,
+      "otherPreserved": "5fc653ec5e9ca7b6580cc33bb474b60669d3c225f7813ebba9416d0f98878afd"
+    },
+    {
+      "page": true,
+      "cue": "inset",
+      "issue": "wrong",
+      "link": "contradicted",
+      "local": "contradicted",
+      "saved": 2,
+      "oldValueUsed": "15,40",
+      "otherPreserved": "5fc653ec5e9ca7b6580cc33bb474b60669d3c225f7813ebba9416d0f98878afd"
+    },
+    {
+      "page": true,
+      "cue": "inset",
+      "issue": "conflict",
+      "link": "supported",
+      "local": "conflict",
+      "saved": 1,
+      "oldValueUsed": null,
+      "otherPreserved": "5fc653ec5e9ca7b6580cc33bb474b60669d3c225f7813ebba9416d0f98878afd"
+    },
+    {
+      "page": false,
+      "cue": "rim",
+      "issue": "wrong",
+      "link": "contradicted",
+      "local": "contradicted",
+      "saved": 2,
+      "oldValueUsed": "15,40",
+      "otherPreserved": "e7b5a6887dd4a45c8ae82437de50edae2b5700a64df0c262ec8e3122953a6aca"
+    },
+    {
+      "page": false,
+      "cue": "rim",
+      "issue": "conflict",
+      "link": "supported",
+      "local": "conflict",
+      "saved": 1,
+      "oldValueUsed": null,
+      "otherPreserved": "e7b5a6887dd4a45c8ae82437de50edae2b5700a64df0c262ec8e3122953a6aca"
+    },
+    {
+      "page": false,
+      "cue": "inset",
+      "issue": "wrong",
+      "link": "contradicted",
+      "local": "contradicted",
+      "saved": 2,
+      "oldValueUsed": "15,40",
+      "otherPreserved": "f5b029aaf8853408153132ec6a67463a51a497759edfc08539f14ab7b24388b6"
+    },
+    {
+      "page": false,
+      "cue": "inset",
+      "issue": "conflict",
+      "link": "supported",
+      "local": "conflict",
+      "saved": 1,
+      "oldValueUsed": null,
+      "otherPreserved": "f5b029aaf8853408153132ec6a67463a51a497759edfc08539f14ab7b24388b6"
+    }
+  ]
+}
