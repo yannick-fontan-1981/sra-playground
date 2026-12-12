@@ -1,8 +1,10 @@
+import { channelProjectionRecord } from './channel-projection-return.ts';
 import { markApproach, travelTrial } from './mark-approach.ts';
 import { panelChoice, type PanelChoiceFacts } from './choice-panel-rationales.ts';
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import { action as reasonAction, compareTerms, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
 import { inputChoiceRationale } from './choice-input-rationale.ts';
+import { regionRecorder } from './restored-regions.ts';
 import { measureInputReturn } from './input-return.ts';
 import {bindWalkingSeries,describeInterruptedWalk,reviewInterruptedWalk,walkingPremise,walkingReturn,walkingRevision,type BoundWalkingStep} from './verified-walking-series.ts';
 import { acquirePanelService, type PanelServiceAcquisition } from './observed-panel-services.ts';
@@ -37,7 +39,7 @@ import { measureComponentTranslations } from './observed-translation.ts';
 import { componentCenterPoint } from './interior-shape-targets.ts';
 import { observedCommandFrontier, observedCommandKey as commandKey, observedCommandState as interfaceKey, oppositeDirection, rememberCommandReturn,
   stationaryCommandEvidence, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
-import { addressedCommandLabel, boardPixelLocation } from './public-command-label.ts';
+import { addressedCommandLabel, boardPixelLocation, stationaryInputReport } from './public-command-label.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { matchesCollectionEdit, proposeCollectionTrial, type CollectionTrial } from './collection-experiment.ts';
 import { observedRepeatedInputChange, repeatedInputTargets, repeatedRectangleSize, repeatedSitePosition } from './repeated-input-targets.ts';
@@ -657,6 +659,12 @@ function repeatedInteriorMarkers(parts: ReturnType<typeof geometricComponents>, 
   return markers;
 }
 
+function consecutiveReceipts(first: string, next: string) {
+  const parse = (s: string) => /^(.*:epoch:\d+):revision:(\d+):frame:/.exec(s);
+  const a = parse(first), b = parse(next);
+  return !!a && !!b && a[1] === b[1] && Number(a[2]) + 1 === Number(b[2]);
+}
+
 function repeatedClickSites(probe: NonNullable<Proposal['repeatedProbe']>, before: NativeRows): NativeBox[] {
   const parts = geometricComponents(before);
   const selected = parts.find(part => sameBox(part.bbox, probe.target));
@@ -746,6 +754,7 @@ function comparePreviousControlTest(control: AnimatedPanelControl, rows: NativeR
 
 export function createSicPublicInputExploration(fallback = false): NativeFamily<Proposal> {
   let state = initial();
+  const recordRegions = regionRecorder();
   let decide: NativeProgramHandle | undefined;
   const entryReturns = new WeakMap<EntryProposal, Promise<OrderedEntry>>();
   const interruptedWalks = new WeakMap<Proposal, { ref: string; focus: NonNullable<ReturnType<typeof reviewInterruptedWalk>['focus']> }>();
@@ -1391,12 +1400,17 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? [travel.target[0], travel.target[1], travel.target[0] + local.travel.grid.pitch - 1,
           travel.target[1] + local.travel.grid.pitch - 1] : undefined;
       const changedByClick = lastChange?.action.startsWith('ACTION6:') ? lastChange : null;
+      // A panel key can omit the rest of the board. Only a full-frame
+      // self-loop documents a click that left the whole arrangement intact.
+      const stationaryClickRefs = recalledDirection && !panelBounds && !changedByClick
+        ? stationaryClicks.slice(-2).map(edge => edge.evidence) : [];
       const priorDirectionEvidence = recalledDirection?.refs[recalledDirection.inputs.indexOf(frontier.action)];
       const proof: [string, ...string[]] = [ref, ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
         ...(support ? [support.mechanism.evidence] : []),
         ...(selectedPeer ? [selectedPeer.evidence] : []),
         ...(recalledDirection && changedByClick ? [changedByClick.evidence] : []),
         ...(recalledDirection?.refs ?? []).filter(item => item !== ref),
+        ...stationaryClickRefs.filter(item => item !== ref),
         ...(selectedJoint?.evidence ?? []).filter(item => item !== ref),
         ...(selectedProjection?.evidence ?? []).filter(item => item !== ref),
         ...(selectedFocus ? stationaryClicks.map(edge => edge.evidence).filter(item => item !== ref) : []),
@@ -1582,8 +1596,6 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           } : {}),
         }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
-      const comparisonChoice = inputChoice && (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier' || selected.id === 'test_repeated_marker' || selected.id === 'test_repeated_target')
-        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof, 'current', observation.palette, rows) : undefined;
       const inputExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
@@ -1619,6 +1631,21 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const repeatedProbe = box && (selected.id === 'test_repeated_marker' ? { target: box, kind: 'marker' as const }
         : selected.id === 'test_repeated_target' ? { target: box, kind: 'rectangle' as const } : undefined);
       const matchingClickSites = repeatedProbe ? repeatedClickSites(repeatedProbe, rows) : [];
+      // These are the receipts that opened this group in this state. They
+      // need not be the four commands immediately preceding the click.
+      // Only a witnessed arrival from another board establishes a revisit.
+      // A stationary click may have intervened since then. The command graph
+      // retains the first receipt of each edge, never a synthetic action ID.
+      const rectangle = repeatedProbe?.kind === 'rectangle' && !panel && stationaryCommand && matchingClickSites.length
+        ? { source, key: stationaryCommand, clicks: stationaryClicks.slice(-4), peers: matchingClickSites,
+          inks: matchingClickSites.map(([x,y]) => rows[y]![x]!),
+          arrival: Object.entries(local.transitions).flatMap(([from, edges]) => from === source ? []
+            : edges.filter(e => e.destination === source).map(e => ({ ...e, from })))
+            .find(edge => edge.evidence === ref || stationaryClicks.some(c => c.evidence === ref)
+              && consecutiveReceipts(edge.evidence, ref)) } : undefined;
+      if (rectangle?.arrival && !proof.includes(rectangle.arrival.evidence)) proof.push(rectangle.arrival.evidence);
+      const comparisonChoice = inputChoice && (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier' || selected.id === 'test_repeated_marker' || selected.id === 'test_repeated_target')
+        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof, rectangle ?? 'current', observation.palette, rows) : undefined;
       const repeatedTest = repeatedProbe && (repeatedProbe.kind === 'marker' ? {
         goal: `The mark at ${repeatedSitePosition(repeatedProbe.target)} and ${matchingClickSites.length} other marks form repeated squares. They may have related effects.`,
         question: 'Which parts of the board respond to this marked position?',
@@ -1698,7 +1725,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           : contextProbe ? bindPanel(contextProbe.terrain ? 'test_new_terrain_context' : 'measure_direction', { target: contextProbe.terrain,
             actor: contextProbe.actor, source: { contextProbe, terrain, unmeasured, arrival: local.panelArrival } })
           : undefined
-        : recalledDirection ? bindPanel('recheck_prior_level_direction', { previousCommand: changedByClick?.action, source: { recalledDirection, changedByClick } })
+        : recalledDirection ? bindPanel('recheck_prior_level_direction', { previousCommand: changedByClick?.action, source: { recalledDirection, changedByClick, ...(stationaryClickRefs.length === 2 ? { stationaryClickRefs } : {}) } })
         : frontier === directionalProbe && changedByClick ? bindPanel('recheck_direction_after_click', { previousCommand: changedByClick.action, source: { changedByClick } })
         : frontier === panelProbe ? bindPanel(pendingNonPoint ? 'compare_non_point_control' : 'test_panel_control', { target: box ?? undefined,
           source: { pendingNonPoint, panelKeys, attempted: [...attempted] } }) : undefined;
@@ -2353,6 +2380,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const coverageCompletion = proposal.checkCoverageExit && scored
         ? observeCoverageCompletion(state.coverage, state.travel, command, rows, frames ?? []) : undefined;
       const carryCompletion = carry && scored ? observeFieldCarryCompletion(carry, index, rows, frames ?? []) : undefined;
+      const channelRecord = channelProjectionRecord(proposal.fallbackProjection, command, before, after, rows, afterRows, frames ?? []);
       const fallbackCompletion = proposal.fallbackProjection && scored
         ? observeFallbackCompletion(proposal.fallbackProjection, before, after, rows, afterRows, frames ?? []) : undefined;
       const witness = accessCompletion ?? coverageCompletion ?? carryCompletion
@@ -2375,7 +2403,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const completion = evidence ? { events: [], ...evidence } : fallbackCompletion ?? (reaction ? {
         events: [], ...reaction, reviewEvidence: [walked?.reviewEvidence, reaction.reviewEvidence].filter(Boolean).join(' '),
       } : walked);
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { ...(completion ?? { events: [] }), ...channelRecord };
       enterEpoch(before.level_epoch);
       let accessAnimation: ReturnType<typeof observePushAccessAnimation>;
       if (access) {
@@ -2806,7 +2834,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation && !coverageReturn?.animation && !exchangeAnimation && !carryAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
-        ? observeMeasuredProfileDirection(before, command, rows, afterRows, frames ?? [])
+        ? observeMeasuredProfileDirection(before, command, rows, afterRows, frames ?? [], after)
           ?? observeInputMovement(rows, afterRows, frames ?? [], before.palette ?? []) : undefined;
       const interrupted = interruptedWalks.get(proposal);
       const walkChange = interrupted?.ref === after.observation_ref ? interrupted : undefined;
@@ -2816,13 +2844,21 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const inputObservation = !completion && !reviewEvidence && !resolutionFinding && !checkedAnimation
         && !accessAnimation && !visibleMovement && !walkingImage && !proposal.repeatedProbe ? measureInputReturn(inputChoice,
         before, after, command, rows, afterRows, frames ?? []) : undefined;
+      const groupObservation = repeated && inputChoice?.facts.rectangle && !resolutionFinding
+        ? measureInputReturn(inputChoice, before, after, command, rows, afterRows, frames ?? []) : undefined;
+      const restored = recordRegions(inputObservation, rows, afterRows);
       const inputImage = inputObservation ? observedTrackedRegions(frames ?? [], afterRows, [
         { label: 'Board compared before and after the input', box: [0, 0, rows[0]!.length - 1, rows.length - 1] },
         ...(inputObservation.target ? [{ label: 'Clicked shape', box: inputObservation.target.box }] : []),
         ...(inputObservation.rectangle ? [{ label: 'Rectangle whose width changed', box: inputObservation.rectangle.before }] : []),
       ]) : undefined;
-      return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
-        ...(inputObservation ? { resolutionObservation: inputObservation } : framedObservation ? { resolutionObservation:framedObservation } : {}),
+      if (inputImage && command.action_ref !== 'ACTION6' && inputObservation?.changedPixels === 0 && inputObservation.sameCommands
+        && !inputObservation.changedFrames && inputObservation.frames && !reviewEvidence)
+        reviewEvidence = stationaryInputReport(command.action_ref);
+      return completion ? { ...completion, events, ...channelRecord } : { events, ...channelRecord, ...(reviewEvidence ? { reviewEvidence } : {}),
+        ...(groupObservation ? { resolutionObservation: groupObservation }
+          : inputObservation ? { resolutionObservation: restored ? { ...inputObservation, restored } : inputObservation }
+          : framedObservation ? { resolutionObservation: framedObservation } : {}),
         ...(inputImage ? { resolutionAnimation: inputImage } : {}),
         ...(resolutionFinding ? { resolutionFinding } : {}),
         ...(checkedAnimation ? { resolutionAnimation: checkedAnimation } : {}), ...accessAnimation, ...visibleMovement,

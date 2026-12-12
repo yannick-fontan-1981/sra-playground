@@ -1,3 +1,4 @@
+import { refillApproach, stationReading, workshopApproach } from './framed-reserve-reason.ts';
 import { contactSelectionWhy } from './contact-selection.ts';
 import { surfaceCrossingReason } from './choice-surface-crossing.ts';
 import { framedStepChoice } from './framed-step-clarity.ts';
@@ -191,6 +192,25 @@ export function reflectionChoiceRationale(facts: ReflectionChoiceFacts, evidence
   return choiceRationale(criterion, clause, { ...facts }, evidence);
 }
 
+// These are the measured boxes before a probe. Their upper-left pixels
+// locate the comparison without asserting which object is controlled.
+function probeExpectation(inputRef: string, boxes: unknown, coupled: boolean): Clause | undefined {
+  if (!Array.isArray(boxes) || boxes.length !== 2
+    || !boxes.every(b => Array.isArray(b) && b.length === 4 && b.every(Number.isSafeInteger)
+      && b[0] >= 0 && b[1] >= 0 && b[2] >= b[0] && b[3] >= b[1])
+    || boxes[0][0] === boxes[1][0] && boxes[0][1] === boxes[1][1]) return;
+  const at = (box: readonly number[]) => noun(coupled ? 'piece' : 'shape', { location: pixel(box) });
+  const sites = pair(at(boxes[0]), at(boxes[1]));
+  const compare = action('compare', { object: noun('position', { plural: true, of: sites }),
+    destination: { preposition: 'after', term: command(inputRef) } });
+  const moved = check(action('move', { subject: noun(coupled ? 'piece' : 'shape', { article: 'each' }) }));
+  const measure = action('compare', { object: pair(noun('direction'), noun('distance')),
+    destination: { preposition: 'for', term: noun('piece', { modifier: 'both' }) } });
+  return coupled ? sentences(compare, moved, relate('if', measure,
+    action('move', { subject: noun('piece', { modifier: 'both' }) })))
+    : sentences(compare, moved, action('measure', { object: noun('distance', { of: noun('movement', { article: 'each' }) }) }));
+}
+
 export interface CoupledChoiceFacts {
   kind: 'probe' | 'pair' | 'auxiliary' | 'pressure'; input: string; untested?: readonly string[];
   samples?: unknown; previous: unknown; projected?: unknown; route: unknown; remaining: number; retained?: boolean;
@@ -263,7 +283,8 @@ export function coupledChoiceRationale(facts: CoupledChoiceFacts, evidence: read
   }
   if (facts.kind !== 'probe') clause = relate('and', clause, action('project', { subject: noun('route', { modifier: facts.retained ? 'retained' : 'selected' }),
     object: noun('meeting'), extent: count('command', facts.remaining, undefined, 'remaining') }));
-  return choiceRationale(criterion, clause, { ...facts }, evidence);
+  const expected = facts.kind === 'probe' ? probeExpectation(facts.input, facts.previous, true) : undefined;
+  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected });
 }
 
 export interface GaugeChoiceFacts {
@@ -601,12 +622,40 @@ export function contactChoiceRationale(facts: ContactChoiceFacts, evidence: read
 }
 
 export interface FramedChoiceFacts {
+  shown?: { ink: number; mask: string };
+  priorEdit?: { beforeRef: string; afterRef: string; family?: string; command: string; scene: number[] };
   kind: 'initial' | 'managed' | 'cycle' | 'fog'; purpose: string; input: string; contact: boolean;
   inset?: boolean; trials?: readonly string[]; known: { shape: boolean; color: boolean; rotation: boolean };
   current: unknown; target: unknown; step: unknown; model: unknown; route?: unknown; reserve?: number; distance?: number;
   budget?: { nextSteps: number; refills: readonly { steps: number; before: number; after: number }[]; end: string }; index: number;
   tracking?: { role: string; visits: number; candidates: number; lastSeen?: NativePoint }; revealEstimate?: number; band?: boolean;
   rotationContacts?: number; color?: number; targetColor?: number;
+}
+/** A walking prefix is shorter than the plan. Take the command and landing
+ * from this step, but count down from the full, refill-free exit budget. */
+function exitWalkReason(facts: FramedChoiceFacts): Clause | undefined {
+  const { budget, index, reserve, distance, target } = facts;
+  if (facts.kind !== 'cycle' || facts.purpose !== 'exit' || facts.contact || !budget
+    || budget.end !== 'exit' || budget.refills.length || budget.nextSteps !== distance
+    || distance === undefined || reserve === undefined || ![index, distance, reserve].every(Number.isSafeInteger)
+    || index < 0 || index + 1 >= distance || reserve < distance) return;
+  const point = (v: unknown): v is NativePoint => Array.isArray(v) && v.length === 2 && v.every(Number.isSafeInteger);
+  const step = facts.step as { walk?: { action: string; step: unknown }[]; effect?: string | null } | null;
+  const move = step?.walk?.[index];
+  const from = index ? step?.walk?.[index - 1]?.step : facts.current;
+  const layout = (facts.model as { layout?: { exit?: unknown; pitch?: number } } | null)?.layout;
+  const pitch = layout?.pitch;
+  if (step?.effect || !move || move.action !== facts.input || !point(move.step) || !point(from)
+    || !point(target) || !point(layout?.exit) || target[0] !== layout.exit[0] || target[1] !== layout.exit[1]
+    || pitch === undefined || !Number.isSafeInteger(pitch) || pitch <= 0) return;
+  const delta: Record<string, readonly number[]> = { ACTION1: [0, -pitch], ACTION2: [0, pitch], ACTION3: [-pitch, 0], ACTION4: [pitch, 0] };
+  const shift = delta[move.action];
+  if (!shift || move.step[0] - from[0] !== shift[0] || move.step[1] - from[1] !== shift[1]) return;
+  return sentences(
+    action('require', { subject: noun('exit', { location: pixel(target) }), object: noun('motif', { article:'a', modifier:'matching' }) }),
+    action('move', { subject: command(move.action), object: noun('piece'), tense: 'should',
+      destination: { preposition: 'to', term: pixel(move.step) } }),
+    action('use', { subject: noun('route'), object: count('move', distance - index, reserve - index, 'available'), tense: 'should' }));
 }
 export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readonly string[]) {
   let clause: Clause, criterion: string;
@@ -627,7 +676,10 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
       action('reveal', { subject: noun('landing', { modifier: 'selected' }), object: count('tile', facts.revealEstimate ?? 0, undefined, 'unmapped'), tense: 'may' }));
   } else if (purpose === 'recharge') {
     criterion = 'frames.refill_before_required_contacts';
-    clause = action('restore', { subject: noun('refill', { modifier: 'planned' }), object: noun('reserve'), tense: 'may' });
+    const refill = refillApproach(facts, evidence);
+    if (refill) return choiceRationale(criterion, refill, { ...facts }, evidence);
+    clause = relate('so', action('require', { subject: noun('route', { modifier: 'remaining' }), object: noun('reserve', { modifier: 'additional' }) }),
+      action('restore', { subject: noun('refill', { modifier: 'reachable' }), object: noun('reserve'), tense: 'may', purpose: action('complete', { object: noun('contact', { modifier: 'remaining', plural: true }) }) }));
   } else if (['shape', 'color', 'rotation'].includes(purpose)) {
     const property = purpose === 'rotation' ? 'orientation' : purpose === 'shape' ? 'shape' : 'color';
     const known = facts.known[purpose as 'shape' | 'color' | 'rotation'];
@@ -640,6 +692,8 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
     if (facts.rotationContacts !== undefined) clause = relate('and', clause, action('require', { subject: noun('alignment', { modifier: 'modeled' }), object: count('contact', facts.rotationContacts) }));
   } else if (purpose === 'exit') {
     criterion = 'frames.preserve_matching_motif_until_arrival';
+    const walk = evidence.length && (exitWalkReason(facts) ?? workshopApproach(facts, evidence));
+    if (walk) return choiceRationale(criterion, walk, { ...facts }, evidence);
     clause = relate('so', action('match', { subject: noun('motif', { modifier: 'displayed' }), object: noun('exit') }),
       action('preserve', { subject: noun('route', { modifier: 'selected' }), object: noun('motif'), destination: { preposition: 'until', term: noun('arrival') } }));
   } else if (purpose === 'control') {
@@ -647,6 +701,17 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
     clause = relate('so', action('remain', { subject: noun('control', { of: noun('piece') }), state: 'unclear' }),
       action('rank', { subject: command(facts.input), state: 'first', destination: { preposition: 'among', term: noun('command', { modifier: 'untested', plural: true }) },
         purpose: action('measure', { object: noun('translation') }) }));
+    const edit = facts.priorEdit;
+    if (edit?.family === 'sic_verify_sequence_edits' && edit.scene.length === 2 && edit.scene.filter(Boolean).length === 1
+      && edit.scene.every(n => Number.isSafeInteger(n) && n >= 0) && edit.beforeRef !== edit.afterRef
+      && evidence.includes(edit.beforeRef) && evidence.includes(edit.afterRef) && /^ACTION[1-4]$/.test(edit.command)) {
+      clause = sentences(
+        action('change', { subject: command(edit.command), object: noun('pattern', { article: 'a' }), tense: 'past',
+          destination: { preposition: 'during', term: noun('edit', { of: noun('rule') }) } }),
+        action('establish', { subject: noun('change', { article: 'this' }), object: noun('movement', { of: noun('piece', { article: 'a' }) }), negative: true, tense: 'past' }),
+        action('rank', { subject: command(facts.input), state: 'first', destination: { preposition: 'among', term: noun('command', { modifier: 'untested', plural: true }) },
+          purpose: check(action('move', { subject: noun('shape', { modifier: 'either', article: undefined }) })) }));
+    }
   } else {
     criterion = facts.inset ? 'frames.test_inset_fit' : facts.contact ? 'frames.test_matching_contact' : 'frames.test_contrasting_surface';
     clause = facts.inset || facts.contact ? relate('so', action('match', { subject: noun('motif', { modifier: 'visible' }), object: noun(facts.inset ? 'dimension' : 'shape', { ...(facts.inset ? { plural: true as const } : {}), of: noun('piece', { modifier: 'controlled' }) }) }),
@@ -654,7 +719,13 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
       : relate('so', action('differ', { subject: noun('surface', { modifier: 'selected' }), destination: { preposition: 'from', term: noun('floor', { modifier: 'observed' }) } }),
         check(action('change', { subject: noun('contact'), object: noun('motif'), tense: 'may' })));
   }
-  const step = framedStepChoice(facts);
+  // A recorded station budget binds the projected landing and the next
+  // gauge reading together. Do not fall back to an unverified step on a mismatch.
+  const stationBudget = facts.kind === 'cycle' && !!facts.budget && !!(facts.step as {budget?: unknown} | null)?.budget
+    && ['shape', 'color', 'recharge', 'transport'].includes(purpose);
+  const pairedControl = purpose === 'control' && facts.kind === 'initial'
+    && !!(facts.model as {pair?: unknown} | null)?.pair;
+  const step = !stationBudget && !pairedControl ? framedStepChoice(facts) : undefined;
   if (step?.why) return choiceRationale(criterion, step.why, { ...facts }, evidence, { expected: step.expected });
   if (facts.reserve !== undefined && facts.distance !== undefined) {
     const needed = Math.max(0, (facts.budget?.nextSteps ?? facts.distance) - facts.index), available = Math.max(0, facts.reserve - facts.index);
@@ -663,7 +734,12 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
       : relate('so', compareTerms(count('move', needed, undefined, 'required'), 'exceeds', count('move', available, undefined, 'available')),
         action('require', { subject: noun('route', { modifier: 'complete' }), object: noun('refill') })));
   }
-  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected: step?.expected });
+  const station = stationReading(facts, evidence);
+  if (station) return choiceRationale(facts.purpose === 'transport' ? 'frames.test_mapped_transfer' : criterion,
+    station.why ?? clause, { ...facts }, [...evidence, ...(station.support ?? [])], { expected: station.expected });
+  const expected = facts.kind === 'initial' && purpose === 'control'
+    ? probeExpectation(facts.input, (facts.model as { pair?: { sites?: unknown } } | null)?.pair?.sites, false) : step?.expected;
+  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected });
 }
 
 export { replayChoiceRationale, type ReplayChoiceFacts } from './choice-replay-rationale.ts';

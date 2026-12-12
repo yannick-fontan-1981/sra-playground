@@ -241,7 +241,10 @@ export function readCascadeReturn(value: unknown, beforeRef: string, afterRef: s
   if (v.roles !== null && (!object(v.roles) || !['focus', 'source', 'target', 'tip'].every(key => natural(v.roles[key])))) return undefined;
   if (v.completion !== null && (!object(v.completion) || !natural(v.completion.level) || !v.completion.level
     || v.completion.frameIndex !== null && !natural(v.completion.frameIndex))) return undefined;
-  if (!v.samples.length && (!v.completion || v.completion.frameIndex !== null)) return undefined;
+  // A score without an old-board frame cannot support a physical
+  // observation, even if somebody appends a plausible sample later.
+  if (!v.samples.length && (!v.completion || v.completion.frameIndex !== null)
+    || v.samples.length && v.completion && v.completion.frameIndex === null) return undefined;
   const seen = new Set<string>();
   for (const sample of v.samples) {
     const cell = object(sample);

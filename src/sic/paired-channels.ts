@@ -2,7 +2,7 @@ import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-nat
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
-import { colorName } from './contact-discoveries.ts';
+import { channelPigmentName } from './channel-pigment-name.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -483,7 +483,7 @@ export function explainChannelOpening(layout: Layout, threads: Thread[], step: C
   const left = closedChannelCells(layout, threads, step, rows)!.length;
   const sinks = outlets(pair);
   const outletsLabel = sinks.length > 1 ? 'outlets' : 'outlet';
-  const mixture = colorName(pair.color, palette);
+  const mixture = channelPigmentName(pair.color, palette);
   const locations = sinks.length === 1 ? channelCell(sinks[0]!.point)
     : `board positions ${sinks.map(({ point }) => `(${point.join(', ')})`).join(', ')}`;
   const target = `the ${outletsLabel} at ${locations}`;
@@ -495,7 +495,7 @@ export function explainChannelOpening(layout: Layout, threads: Thread[], step: C
   const joined = merging && pair.other;
   const neighbors = joined && otherOutlets(layout, pair).length ? ' Check whether the other outlets keep their colors.' : '';
   return {
-    why: joined ? `The ${colorName(pair.from.color, palette)} and ${colorName(joined.color, palette)} source paths meet at this cell. ${aim}` : `${aim} ${reason}`,
+    why: joined ? `The ${channelPigmentName(pair.from.color, palette)} and ${channelPigmentName(joined.color, palette)} source paths meet at this cell. ${aim}` : `${aim} ${reason}`,
     expected: joined ? `Check whether the selected cell opens and the predicted ${mixture} mixture appears.${neighbors}`
       : completes ? `The selected cell should open and ${target} should turn ${mixture}.`
       : `The selected cell at ${channelCell(step.tile.point)} should open. The plan then has ${closedCells(left - 1)} left before ${target}.`,
@@ -524,7 +524,7 @@ export function observeChannelOpening(before: NativeRows, after: NativeRows, lay
   }).length;
   const previous = filled(before), current = filled(after);
   const opened = measureTile(after, ...step.tile.point, layout.pitch);
-  const mixture = colorName(pair.color, palette);
+  const mixture = channelPigmentName(pair.color, palette);
   const confirmed = merging && mixConfirmed(pair, opened.color, before, after, layout.pitch);
   const mix = confirmed && (opened.color === pair.color
     ? ` The opened cell shows ${mixture}, the predicted mixture.`
@@ -719,8 +719,9 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
         : separated && opened ? observeChannelOpening(first, second, state.layout, proposal, state.threads, after.palette) : undefined;
       const mixProof = reviewEvidence ? observeChannelMixtureProof(state.layout, proposal, second, frames) : undefined;
       const returned = resolutionObservation?.returned, area = state.layout.pitch ** 2 - 1;
-      const outletProof = reviewEvidence && returned?.outlets.some(outlet => outlet.after.ink === outlet.expected && outlet.after.count >= area
-        && (outlet.before.ink !== outlet.expected || outlet.before.count < area))
+      // A branching route still cites the outlet filled on an earlier click.
+      // Include it in this return's own frame even if its color did not change.
+      const outletProof = reviewEvidence && returned?.outlets.some(outlet => outlet.after.ink === outlet.expected && outlet.after.count >= area)
         ? observedTrackedRegions(frames, second, [
           { label: 'Selected cell that extends the connection', box: tile.box },
           ...returned.allOutlets.map(outlet => ({ label: 'Marked outlet compared with its planned color', box: outlet.after.box })),

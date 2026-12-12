@@ -1,0 +1,1684 @@
+{
+  "info": {
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "previous": "3de14dbb0d221b1e67afceb23a12e1e6c876f33b",
+    "previousNativeRun": 48676247688,
+    "previousRenderRun": 48678649782,
+    "previousProjectionRun": 48678715749,
+    "first": "dc1318b36587d08bda6fec87416fdee8b5213d0e",
+    "firstRun": 48690514780,
+    "source": "81d8b01654aafc194574146bbf18473f8182112b",
+    "run": 48690710419,
+    "renderer": "322de52f11b53097d33365ee6b6833c3065a28a1",
+    "renderRun": 48692911994,
+    "reprojection": "b4ccd13cae2b8dc68a0558b7119193441b2e686e",
+    "reprojectionRun": 48693043021,
+    "targeted": 48690769757,
+    "targetedSource": "9735386c40fa207d279369be1b023de8ab55d7b8"
+  },
+  "counts": {
+    "nGames": 21,
+    "levels": 134,
+    "actions": 3889,
+    "white": 5761,
+    "orange": 5906,
+    "absent": 0,
+    "reviewed": 938,
+    "levelsRead": 90,
+    "gains": 241,
+    "channels": {
+      "reason": 101,
+      "expectation": 16,
+      "result": 124
+    },
+    "renewed": 359,
+    "rewritten": 53,
+    "controls": 11,
+    "controlLevels": 79,
+    "controlActions": 3628,
+    "images": 2774,
+    "linksFollowed": 928
+  },
+  "all32": {
+    "images": 3491,
+    "linksFollowed": 1167,
+    "renewed": 555,
+    "rewritten": 53,
+    "signatures": 2076
+  },
+  "publication": {
+    "direct": 735,
+    "recordedLater": 458
+  },
+  "games": [
+    {
+      "game": "CASC",
+      "levels": 6,
+      "actions": 95,
+      "nativeWallMs": 51571,
+      "prefixes": [
+        "63fea697ab7a9cf49ec307c8e414721b652088f33255fb132c6a7a600579e1e8",
+        "b795352edc9003c7e87d1865d359e5df23f225e8539cdc1736e4aef2e24161d6",
+        "b8af04f5713f1bd4f0bbde6b4a647c4060cc373da24eac81d0f7baa5ff7649a6",
+        "4c32ba79d154a214812ec65da21f181ef1337fc6d7a81a40f63bc6be75a56844",
+        "bb142b72d25bfbf3ca115390f787cf12d309572a075a0dd44962293260efc9cf",
+        "d760eeb17cd88c742dcb734046aa5be55463a407446f777ad0d33f4e61c03814"
+      ],
+      "budgetMarginsMs": [
+        8484,
+        10611,
+        15451,
+        13462,
+        8531,
+        8357
+      ],
+      "effectsSha256": "d3cd7c19d3e551faecd9ba9c70fa5bb33829d075bcb946b432b1a3223bd59536",
+      "publicHash": "5bd296e64541c6105baa479d9edbc66f02980172f6e3e525c1fea54b931a06a1",
+      "reader": "nCASC.zip",
+      "white": [
+        93,
+        93,
+        92
+      ],
+      "proofs": [
+        20,
+        8
+      ],
+      "browser": [
+        95,
+        95,
+        0,
+        [],
+        351,
+        354
+      ]
+    },
+    {
+      "game": "GRAV",
+      "levels": 6,
+      "actions": 80,
+      "nativeWallMs": 22651,
+      "prefixes": [
+        "f3330d8522da2fe8685ba3455147104d7e453800590d69d67ed4cd449f84f3fa",
+        "51fa5b495232886c6412908885fd863bb64c8fdf3ebb8a3790a17b32c2d1a692",
+        "eeccddef0a19d0e3e040fb0bd1d4764bb8d30f1588e46c3fc90202de5ce780ca",
+        "09d4cdf02413576af479fbb5363efbf1fdd2da36751d77130ec6d98cc1075246",
+        "01fbdeee9d7b0bb8d282f838ebc4c3f8305ba3c7bad9bb5f47bba50c201710a0",
+        "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e"
+      ],
+      "budgetMarginsMs": [
+        11351,
+        42910,
+        6848,
+        7326,
+        20130,
+        7196
+      ],
+      "effectsSha256": "cc5d3371ace6430571bc3cf79d5f779a46cf7a25f31358cf68561c8d8fdc143c",
+      "publicHash": "041cff98c116cfbc506ee66a4fbb6c1045324547ac9b08f079c385d742a4938d",
+      "reader": "nCASC.zip",
+      "white": [
+        58,
+        58,
+        38
+      ],
+      "proofs": [
+        24,
+        8
+      ],
+      "browser": [
+        80,
+        80,
+        0,
+        [],
+        240,
+        356
+      ]
+    },
+    {
+      "game": "KATA",
+      "levels": 6,
+      "actions": 144,
+      "nativeWallMs": 28264,
+      "prefixes": [
+        "cce7cd4d173da4bd2f683c32d9d6ea147073a58eb1b7b202e6b64a483a8e7109",
+        "625b79627307d964187322f85bcc10ba98156ccb224cfb11a997a47b612426df",
+        "8b160b23a2c9df024d7885523d1481ae1d41973150786e275484d191ab44a458",
+        "a9769b5069871504d9ec662c4a408643200a54f5e8663ac2546ddbcedbca7d6f",
+        "b18fe017024893cd258964f1077f0e7e5fe41f4d0f446792b6f228b9739f7680",
+        "3051eefe0e4d0e49933a6b78fa99a43d3872fb20b931fedb3e4652db6c2cc101"
+      ],
+      "budgetMarginsMs": [
+        10609,
+        10705,
+        9104,
+        10814,
+        12380,
+        9524
+      ],
+      "effectsSha256": "ac86f10b49dbba8e85547079383cdc69ef1dd86580bcf42b308a000e75b6bde8",
+      "publicHash": "fa6bdf1bf8de3f0e7d33ad8688a17ec2ef32f50efde087d4e005447839f97f4c",
+      "reader": "nCASC.zip",
+      "white": [
+        144,
+        144,
+        144
+      ],
+      "proofs": [
+        315,
+        105
+      ],
+      "browser": [
+        144,
+        144,
+        0,
+        [],
+        432,
+        996
+      ]
+    },
+    {
+      "game": "TRCP",
+      "levels": 6,
+      "actions": 240,
+      "nativeWallMs": 127163,
+      "prefixes": [
+        "c4d142041c4232e1450fba1dd7cb84369a50cdfe0429ec34645db062c4a71cfd",
+        "68d58349d9159e8d251391ba922df30807e75adf432ef67249ed733ab8098c3d",
+        "352b52b6328fbff43a5c8b06ab75ed5656f254e58b17365a20807aab578542f4",
+        "5a0f483b7866fabe8ebb1a6872ac9ce455e35eb3eb015ae0b6be3fd79968fb4a",
+        "057b8c4cc54cf5bbb09b53aa4bf40072faf83afcf9b7619c8839ad6b152bfb40",
+        "b5a80210ff4c118daa17bc9c3135b033d3ffecd28aae393f4cbf982d01f41bac"
+      ],
+      "budgetMarginsMs": [
+        79888,
+        76814,
+        71353,
+        66345,
+        65974,
+        173283
+      ],
+      "effectsSha256": "187a7235a3806b043301328af16e55707a400189d5f3c58e9efdf00b86d7af6e",
+      "publicHash": "a3f1804798e2d5020498a4bbd71f73ebeeb63fba95f5c7b73487c60814a62d12",
+      "reader": "nCASC.zip",
+      "white": [
+        237,
+        240,
+        240
+      ],
+      "proofs": [
+        243,
+        81
+      ],
+      "browser": [
+        240,
+        240,
+        0,
+        [],
+        720,
+        1295
+      ]
+    },
+    {
+      "game": "MOTO",
+      "levels": 6,
+      "actions": 57,
+      "nativeWallMs": 16223,
+      "prefixes": [
+        "f1b25c0dc6a07cdb445d0f68b3e29242b52ca6483076b16fb165b88c6355f7d7",
+        "5789d17b2dffbd1ba7f787e0e4ce7a4f59cbf675221328a99db4de1c42e53730",
+        "0558f5ec0d8fde1dbb2fd1178d5608dc4605e999645252bfddf555b4d829745c",
+        "49c9bf157438f4af33b6a4a502d3c0b13c806e4dc458d97681d09b561950d959",
+        "8f769646eb8e27df4310a70d3204d51cd4026fb5034f8fbdaf42b31aef38983a",
+        "2088630b2dbb2bf2d98549f296398d2054914f72066a87380313db3f30e7bf77"
+      ],
+      "budgetMarginsMs": [
+        87922,
+        88529,
+        87891,
+        87513,
+        87462,
+        34778
+      ],
+      "effectsSha256": "4568572849d8b9606f0676f0ec5ffe7efe615659de16f086ec9fcae1cf669a0a",
+      "publicHash": "34b2788a09e7e7f44078e4b8f273db3b02f1f53587cfb183198187f4d14b4ddb",
+      "reader": "nCASC.zip",
+      "white": [
+        57,
+        57,
+        57
+      ],
+      "proofs": [
+        24,
+        8
+      ],
+      "browser": [
+        57,
+        57,
+        0,
+        [],
+        171,
+        247
+      ]
+    },
+    {
+      "game": "GLOB",
+      "levels": 6,
+      "actions": 79,
+      "nativeWallMs": 32612,
+      "prefixes": [
+        "54d50a3885a54b0b067441a982bb6174afec6c8114d0c84053e5bc15467f336b",
+        "e50c0f6ff49fa9c4a3cbdbed01b39c68ba2f5731002ca5cf216e265927705b41",
+        "caf31dc2e6d66333347ceba31b8b8a3b145f35a3ebaee048cd706a3ac1202b46",
+        "bf4324c0ea5ce24cc80bbc645ff8b3f84202d9c2eedade589e7674d762d0bd6c",
+        "833d2457646aa4aaea21774710c817d62543881fc151027214204d79d492fec3",
+        "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382"
+      ],
+      "budgetMarginsMs": [
+        87691,
+        89347,
+        88434,
+        89391,
+        83605,
+        71104
+      ],
+      "effectsSha256": "cb3974aed60c380bef6e893ca4aa9101c19d952cef19c5a77e06183a3007587b",
+      "publicHash": "d517987e32b093b3cb2287aa30a46860288df054ad2d48e3c81f0cbcf82c8201",
+      "reader": "nGLOB.zip",
+      "white": [
+        67,
+        66,
+        64
+      ],
+      "proofs": [
+        66,
+        22
+      ],
+      "browser": [
+        79,
+        79,
+        0,
+        [],
+        237,
+        204
+      ]
+    },
+    {
+      "game": "GMAP",
+      "levels": 6,
+      "actions": 69,
+      "nativeWallMs": 19367,
+      "prefixes": [
+        "2965646b168ce1b7f5b9723472b246d71d61d09e1782ba63c58793fa3ca11ef3",
+        "5ac70b0ee99dec70947791f985a0053b4b0555723ed3ef9c744ae860ce54a16c",
+        "eee85e4c16e55d1c9482787b8bd967b8a73ba110edd6c6372906135df21ced9d",
+        "a64100d155b553300443bae1aacdac57abfd1204ef640b4f4cb4e7a412482b6e",
+        "b351ef56bedd09cece423b3a639f0f6537b015bd13adfdc75a63a839afda3d06",
+        "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2"
+      ],
+      "budgetMarginsMs": [
+        8120,
+        8400,
+        12572,
+        8757,
+        10602,
+        9413
+      ],
+      "effectsSha256": "2354c5831cbc48101f99f35cbc9e0a72b7cd4f6a1c8c0d44e35a8ceaf81d4fa4",
+      "publicHash": "f63ed311cfb67de154dabcfe365822604e5b42568377eb0106b05dba8297650c",
+      "reader": "nGLOB.zip",
+      "white": [
+        65,
+        65,
+        69
+      ],
+      "proofs": [
+        30,
+        10
+      ],
+      "browser": [
+        69,
+        69,
+        0,
+        [],
+        267,
+        295
+      ]
+    },
+    {
+      "game": "TRIA",
+      "levels": 6,
+      "actions": 119,
+      "nativeWallMs": 51424,
+      "prefixes": [
+        "143f8d35f8ce3e84a9a2e283d23fe60eed868189040699b6dda9531b97bb8a69",
+        "813e6dc97683808cb931868a8baaf1a893f6446a737b1408653191232a7a58f3",
+        "d2fb81dd7c4b3b21b297d927d830d5da5525445eb8932ffa8c8f12e73e5745e7",
+        "022ddd711211cbc4b260bf065d7234dbe7c2cef4c3d187c5f87d3eea89a62a0d",
+        "0ce79bdbf914b29aed65f5895751f8e28a3fcd387448093b8f7477700f828616",
+        "a9caf95fb7ff83ca12b79cd6cec12221b434193de9fbbe1c3106a6c144f145b6"
+      ],
+      "budgetMarginsMs": [
+        19609,
+        9163,
+        6784,
+        17452,
+        12497,
+        10554
+      ],
+      "effectsSha256": "777b016f5e7f884552c07ba1dcd0dd1687ba7f40d4ad69d3542972b84f6be6cd",
+      "publicHash": "07dd90f9ddc98c390fb56a97ce753ba3bf403da6f65001b33a38f88e60f13e8f",
+      "reader": "nGLOB.zip",
+      "white": [
+        108,
+        111,
+        114
+      ],
+      "proofs": [
+        48,
+        16
+      ],
+      "browser": [
+        119,
+        119,
+        0,
+        [],
+        357,
+        822
+      ]
+    },
+    {
+      "game": "ONDE",
+      "levels": 6,
+      "actions": 44,
+      "nativeWallMs": 13718,
+      "prefixes": [
+        "ed596954104e490a2902ebed569251be05b10a68a53334cb5ef055156ea67e10",
+        "252ca670301a10bfb7cfd53934996d124d102b34e207fddd2a42fe5c4d7679c7",
+        "653a733d885222175dce8b42515cd0922add6b50f70656005409e5159a9cf6b4",
+        "fc43fc0e58c0cf68f84c83585518a1114ee73f00f672dba9349201470a1c2a6f",
+        "c711abdc69d402e8893ea3d1ce0834b72230730b4d1474a096c1562c8ff7f277",
+        "4726ae331e4ae3dfb7a0e084d8b4577e2754384724a1f191fa507b56b79afc59"
+      ],
+      "budgetMarginsMs": [
+        87191,
+        84942,
+        89430,
+        88790,
+        88853,
+        88775
+      ],
+      "effectsSha256": "de4e64e66b46764ca5a39489fc2ac59e097f54c3fc7704ea2f9e478a2695d62e",
+      "publicHash": "4ee36eb48e6ab8062e2c5e1021ba4944f65da3469b6cb2b21a5d00858917214f",
+      "reader": "nGLOB.zip",
+      "white": [
+        32,
+        32,
+        34
+      ],
+      "proofs": [
+        78,
+        26
+      ],
+      "browser": [
+        44,
+        44,
+        0,
+        [],
+        132,
+        134
+      ]
+    },
+    {
+      "game": "DICO",
+      "levels": 6,
+      "actions": 71,
+      "nativeWallMs": 23215,
+      "prefixes": [
+        "935fd2f68db9be830769323777f4ba80424a0c356ff25877816bc6d990acaad7",
+        "63ddb4c0d6e34195c72fb8019b05d6947d1dccf5e40d26bfbf6d3a34fc814c17",
+        "ceb287c68f88178eb3d5fdf858e4985111b681e603670a38f91d2b9bdf1ef019",
+        "1c3625b1d4ce831fe490dd0dd7d9b032d7ea0a96639cf3f96a5e96eb6228305f",
+        "d878770be0f4747c0a0a9fcfdff364d45205c171143fede15e65fdf8aaf15fe0",
+        "c4db97549bee424946d6c9d03e8f4a0b70011f823ba85dc75bafa53943fcbc0c"
+      ],
+      "budgetMarginsMs": [
+        88243,
+        88575,
+        87765,
+        87804,
+        87791,
+        78161
+      ],
+      "effectsSha256": "8ae5cbc201f6ccc7a5c639fd1cf8fb8b5acd9c5dfa16c69be7aa22a6c40cfee6",
+      "publicHash": "f96180d10f67324f78ac5e53aa7921f7482a19a42bbcffb9ba1d8450723d0f0d",
+      "reader": "nGLOB.zip",
+      "white": [
+        10,
+        7,
+        20
+      ],
+      "proofs": [
+        72,
+        24
+      ],
+      "browser": [
+        71,
+        71,
+        0,
+        [],
+        213,
+        132
+      ]
+    },
+    {
+      "game": "LP85",
+      "levels": 8,
+      "actions": 189,
+      "nativeWallMs": 39690,
+      "prefixes": [
+        "5fd87809ca31d185f273cae83fa67b11a89ceaa30ada9d48143e1bc5374e9eb2",
+        "bea227afb52808b7f792bf0fd5d7ed290a69dc4e0ad48420f290cb4842cc2de8",
+        "c12f9e793e639725712e4c48236375e23d7c3d6268061daebf798a14ad25cbba",
+        "6ff208ee7a85bb9964b9c9f532c999ce0511edefbb508d0f45abaae34cf89129",
+        "fc8681ef397db75c1f3421e4b61bc60df2ec40ad4104420f9c63ed8c9b5ef6bb",
+        "4ad804933315cc6f4a02e13a870507fe4fe735e676a5c527765a8e5b732219de",
+        "f0d21ea155e19b3ffd354463aba91674e2fe421457bc5c50b954f5e25f16af3d",
+        "81489e6173ef277917d6facc42d8a08a11c33db880ce90638d47a7fb04e1469b"
+      ],
+      "budgetMarginsMs": [
+        7842,
+        10562,
+        8530,
+        7683,
+        8846,
+        9262,
+        7594,
+        29663
+      ],
+      "effectsSha256": "a3608e27436ff625b6fa680d4912e1f12f61c84e7a3f8df2183cb6e13fa67f60",
+      "publicHash": "6aec32274c596980fdec25787f124717dce572c1120e1fb1f992e07f792ce4d3",
+      "reader": "nLP85.zip",
+      "white": [
+        20,
+        23,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        189,
+        189,
+        0,
+        [],
+        567,
+        632
+      ]
+    },
+    {
+      "game": "LS20",
+      "levels": 7,
+      "actions": 393,
+      "nativeWallMs": 129630,
+      "prefixes": [
+        "eab5c5ece8ff78982cdfb2f38b8f7767352f841cb73e0c9f845b6296b26c7601",
+        "fa2a88a93402f946d7a614b8a884acc52b06c1ba30082d66a1d0ace0635d8069",
+        "29982e1fbb8de3f9e1e0918554d2a58fdd3357790cb6cb33ecae7ae073d3be8b",
+        "77379c2a7097fc6c42ec64b81c2c150b309090c3586734114ff7432347aab1c2",
+        "8e87218811f5398f19da154312cc56e3f08f2eb0fc3565bdc516e45814b2790a",
+        "e1723b549c1947acc6b4fedbcab81a4bc7c7a91debdb4f9c52cd33168d7b45c4",
+        "6541166c4d64796d06e108954750d594316b53e70ce94d0f11001fadce5d2eb7"
+      ],
+      "budgetMarginsMs": [
+        9072,
+        12645,
+        14562,
+        13039,
+        13588,
+        13878,
+        21210
+      ],
+      "effectsSha256": "14561ef772e8acacc52f7441673ed2577ecbf2fd1a0cc128cd2253989d7ed9fb",
+      "publicHash": "15771f3bd44b7a12c22128d902357301a26858b9bcf441833181432ccf9d33da",
+      "reader": "nLS20.zip",
+      "white": [
+        37,
+        57,
+        55
+      ],
+      "proofs": [
+        180,
+        60
+      ],
+      "browser": [
+        393,
+        393,
+        0,
+        [],
+        1179,
+        2923
+      ]
+    },
+    {
+      "game": "LS19",
+      "levels": 8,
+      "actions": 332,
+      "nativeWallMs": 71134,
+      "prefixes": [
+        "873ad01cc34d5b61e4b7435c6da535142bb5a7c785a4a97d88d548b252313c6c",
+        "0290f34f93881e7c97c33f430296335b1c3459c25db70828b733625df654e130",
+        "352406e80076f9c5e6ef18c2f6e07bd49f907aa2a2cf8078e1e6794a3648757c",
+        "57b173302fd85c2daebf82f6190a89553ffdcc7d45f34a02f1b7ee13b0959f08",
+        "022f0546341f5c8b2d8bc7071a07fe16584bd2d3ee66771ce6301292b44e733f",
+        "5e2b3528be4e13dba658f4dae6de604f02338993221c4e5b6f5bbc81661d1255",
+        "e0c49b57b5839d7dc6b97d71e69c051af3aeba4c09c1fe90a4718aece472301a",
+        "04353a68c6e193db09d36d861d7dcf6bfe6c6dd8e92cf61b53f8316b84f2ee3c"
+      ],
+      "budgetMarginsMs": [
+        6805,
+        7045,
+        7236,
+        7736,
+        7642,
+        7295,
+        21743,
+        41187
+      ],
+      "effectsSha256": "ba3c927956c99382e96b5ed14e0248db321e5282b99a6d5ae0486963f2edad5c",
+      "publicHash": "3b43545f882259ba39975a2b374f333fa1652413dda405914f1efd102036ae88",
+      "reader": "nLS20.zip",
+      "white": [
+        0,
+        0,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        332,
+        332,
+        0,
+        [],
+        996,
+        2285
+      ]
+    },
+    {
+      "game": "TR87",
+      "levels": 6,
+      "actions": 199,
+      "nativeWallMs": 41771,
+      "prefixes": [
+        "c3949e5f90cec59eeedb15838f1549a6abdc6129ead20cc909bc33aca3d8d708",
+        "7614050836b6961bd471361c3a0ef7233bc5a215c0be7624c410b68ccabcb8a5",
+        "c9688e0ff1cc288725043c3051f60c4ea796a9732fa0b12f23d8594f925053dc",
+        "f9b04d9689d1f7c194fa6d61fbebcb690ef8f5ff8f8089ceb2be08f2ebd7d9a0",
+        "9970a2fb14c4cf1605275fe476a23d821d895f0b40dee50c2ed5fbaf4564866e",
+        "da1a1431f1d20b498106ee42a92a3aaef12ac2d2b10c1b90a8475209f4e27628"
+      ],
+      "budgetMarginsMs": [
+        12047,
+        13372,
+        12196,
+        11997,
+        15152,
+        14121
+      ],
+      "effectsSha256": "ced2350fd63645f15742761ac9713ef9503fa82d2f9f808000a84f01ec7f1139",
+      "publicHash": "e4969e7a485a27363f6cbf31d56639885882bf1d79f4731aa4ed111033c8cc7b",
+      "reader": "nLS20.zip",
+      "white": [
+        196,
+        199,
+        98
+      ],
+      "proofs": [
+        48,
+        16
+      ],
+      "browser": [
+        199,
+        199,
+        0,
+        [],
+        597,
+        1164
+      ]
+    },
+    {
+      "game": "REGN",
+      "levels": 6,
+      "actions": 132,
+      "nativeWallMs": 65710,
+      "prefixes": [
+        "b00a56adad8180b9427c0ca84381383b025d051ab96a5c8ec1e9f01a1090c26c",
+        "f2864f915cf19426bc41c71361b247a363cb76d51d8252e23f814e38aef879ee",
+        "dee893afe0971cf764557d0b0aec960e61395f6bad1f017f20ea11d7c7c02ccb",
+        "8216a5a899ed063ab3b803d2effccb56496ec5b0c91924fa88952bfb5463c2b9",
+        "73f7e1a058f29438a1796ea0af78f4b12d61288a3364945360c525f6460d178b",
+        "da4ea6f5c5907f172d7ba57c080bb7ba44d6cad3bed85579c19a7808e0885807"
+      ],
+      "budgetMarginsMs": [
+        88500,
+        87398,
+        85962,
+        62395,
+        78460,
+        76819
+      ],
+      "effectsSha256": "849e576d1264462d9fc246452acdb36eafb034176d1ff79c5a6a781244707dcd",
+      "publicHash": "0fbb534efcf6b1a7b654492a48d275ec6bd72152b6d7a4da802f55c9d22c8ad6",
+      "reader": "nREGN.zip",
+      "white": [
+        1,
+        0,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        132,
+        132,
+        0,
+        [],
+        396,
+        496
+      ]
+    },
+    {
+      "game": "DC22",
+      "levels": 6,
+      "actions": 630,
+      "nativeWallMs": 435918,
+      "prefixes": [
+        "b1b5c16f11a012560f0638c481b4b7d346e4fa119ef5fb943357f3185d5e0c8e",
+        "8773b34b1edba0ca44544949307c9a563b9d9af493488a916c795912a161b910",
+        "0750b95ce856e9bedf3cc4ec9662c081823559bdc232b23788eefe5bf677c11f",
+        "87e1c51418d91b86058950faeac3bbb2dd173f92191a3def59b435a0d2d72cbe",
+        "58c84f6d809d7558184d9a844e5a1058874644183e7f7bf25e5861ea07918509",
+        "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36"
+      ],
+      "budgetMarginsMs": [
+        10825,
+        18535,
+        13009,
+        30510,
+        90977,
+        229020
+      ],
+      "effectsSha256": "56901aac70fe21c00e8e187cadaa855106b656b6fa3b6b36cd53c577cbcf3246",
+      "publicHash": "7f4f9dd1bb811f1e118ca2fcb9f0aab37377411f13357455bee11e922ee927c5",
+      "reader": "nREGN.zip",
+      "white": [
+        1,
+        0,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        630,
+        630,
+        0,
+        [],
+        1933,
+        4834
+      ]
+    },
+    {
+      "game": "RSWP",
+      "levels": 6,
+      "actions": 110,
+      "nativeWallMs": 44868,
+      "prefixes": [
+        "53e34526abf02d4311004a9ad726c131b277a7e995f552afc95913845d7fbecf",
+        "3e5a439ee548d4ce05185253a0e860ed2241a544b006259151442ad61766d68d",
+        "5c8f55ae67b9ab24c3e41cdd500779455ac8a3c3fbbc6631bcabc320cc84ac0d",
+        "565788ba4d9be48b86e7a6c9e4174e3595a3e1bf778c926b2d71d44bf9252d35",
+        "4b122ce71cbb1ab1aa480931f1af3def7036062e3fa5d01bdeb27ab6dcc56da5",
+        "4fb20580a611b668663c3bac9fdb83ffb0454a6541c53edb59572be442d5659d"
+      ],
+      "budgetMarginsMs": [
+        7493,
+        9581,
+        9551,
+        11062,
+        24642,
+        26916
+      ],
+      "effectsSha256": "795be15b02a2b0f697c1ee42fb36e698fd589b4c78aac8da21454af7f25d13c9",
+      "publicHash": "bade2ac23962439c420ebe1e5985a9031bb8959c269e581f7ecb925ff6c88836",
+      "reader": "nRSWP.zip",
+      "white": [
+        48,
+        75,
+        49
+      ],
+      "proofs": [
+        249,
+        84
+      ],
+      "browser": [
+        110,
+        110,
+        0,
+        [],
+        327,
+        671
+      ]
+    },
+    {
+      "game": "REWI",
+      "levels": 6,
+      "actions": 31,
+      "nativeWallMs": 10799,
+      "prefixes": [
+        "9a758416241620fd41236df69fbde31454b3b418d370b8159e8f6a1ce34b2c52",
+        "fb56912090fb57291051eb349e895925e2fc42932d87b4f375aeb24f2648716e",
+        "140370ba497753478491e7956b080d2d19f308eda5ffb479f322fa43e161977d",
+        "a5db02741f1dd61f55e345b8a3308e67a5b67ee8a6ce957cc8cc960a6ce4ebbc",
+        "a66cffe3f8a801c95c979f0b587d9d646ecefc7ac6aead2e9ea54bad4f4302fa",
+        "4d436c65678db38e0ab4a753940ddfba737cecd3e9a68c69898bd6d42c021044"
+      ],
+      "budgetMarginsMs": [
+        88708,
+        88722,
+        89209,
+        87727,
+        87775,
+        88605
+      ],
+      "effectsSha256": "ef1cbfd14bd86594b19b936421eae309725e13d4e71119a2b26dc8bf69e92eff",
+      "publicHash": "268ef5feee1b425f02145a693ea9fadcffe27297e4c48d501b099b35429da6e5",
+      "reader": "nRSWP.zip",
+      "white": [
+        15,
+        12,
+        12
+      ],
+      "proofs": [
+        45,
+        16
+      ],
+      "browser": [
+        31,
+        31,
+        0,
+        [],
+        99,
+        106
+      ]
+    },
+    {
+      "game": "UPST",
+      "levels": 6,
+      "actions": 72,
+      "nativeWallMs": 29571,
+      "prefixes": [
+        "b9a472bb8aa301eade8c569bb94842e2c1b6cd6a4892dad50a5096106b932907",
+        "b692dc25bfdf15f91f20f35961fdc939a5cf8427827a62fba28b0c38471381fb",
+        "386657c5535819ccdb1180e909b4be05a8c91018fd84e8a0c9f74ae1de6b7afc",
+        "ebc1b3986db3bc4d9c8d20c08649348049bd0ab39ad8531119918d0823990569",
+        "a0b29acd7a7320f062e396ff384f26c13141f7750db2bff745f60743f424c15d",
+        "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091"
+      ],
+      "budgetMarginsMs": [
+        31641,
+        9181,
+        16726,
+        11265,
+        18343,
+        11842
+      ],
+      "effectsSha256": "c1d509834861ea8b695e6fab39da79373791aa5df1c92189e8a3a7845a3804fc",
+      "publicHash": "9feec038d17f2dbc72acc3773f7b695d008b66cbe5db89eee6c48479fd65d106",
+      "reader": "nRSWP.zip",
+      "white": [
+        50,
+        59,
+        15
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        72,
+        72,
+        0,
+        [],
+        216,
+        557
+      ]
+    },
+    {
+      "game": "CATR",
+      "levels": 6,
+      "actions": 121,
+      "nativeWallMs": 58467,
+      "prefixes": [
+        "76cf26b6347cf72bc7ef34d416298a035313e2e0036c3c09de6777eabf264aa0",
+        "5f50b6ea4655513f0684c33236c38c136c5704bd26630f8bcd182c509a1c6907",
+        "a4b45900acec9bcb0329095b379187f0b24ce309fb41834b86ddbe420c75cdd5",
+        "d2ca24050cc125bd6fba45447e6688be60957c7183839f6a38a485ff6b533f9a",
+        "01384d1c7dfb30a1c061e4c4825447853144220962a663c96c99966719e2c163",
+        "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93"
+      ],
+      "budgetMarginsMs": [
+        79740,
+        89148,
+        88691,
+        88328,
+        50434,
+        86927
+      ],
+      "effectsSha256": "3a7004cfb9b528544a3e8035bd7170555b47c11ae9cc040f4ef2c1656af945c8",
+      "publicHash": "75407315ef2df79b10eecfd52b60116a062acedff1c89fe169ed55456ed738e6",
+      "reader": "nRSWP.zip",
+      "white": [
+        38,
+        101,
+        36
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        121,
+        121,
+        0,
+        [],
+        363,
+        528
+      ]
+    },
+    {
+      "game": "SC25",
+      "levels": 6,
+      "actions": 153,
+      "nativeWallMs": 43929,
+      "prefixes": [
+        "899f9857e7f597a81d5e01597818e973f420a9b178315717b582e35b4bfde1b9",
+        "7f88d1436f776cceedfc5491cbe6a47103a22334dce04533fb11da5ee7d66735",
+        "c567bb842d2c8cc5d9c0fe7aed26548db15038f4318f928ee8a6743cadc52830",
+        "560ca3a17f27aa6a3f5aa695e90dc98b3543c0cfeec5efda50096f0947ee4de2",
+        "1b88de8cea871a0787acb9a146c3b17fcb87b333c11b2d766cb7c59cd9b08417",
+        "6743f1973788f1eede609cadb43601837687215dfa6f384f2158dfe5aa7d05fd"
+      ],
+      "budgetMarginsMs": [
+        10791,
+        7058,
+        8736,
+        12517,
+        20974,
+        11786
+      ],
+      "effectsSha256": "57942403647a0ef5071bf4261033885fe41f5ba7bb3477687a66372d70ef8eed",
+      "publicHash": "ada26e56c450b607d0be4f3c5bede606f2756a87974cec38ec67dddc682e7d9a",
+      "reader": "nSC25.zip",
+      "white": [
+        151,
+        151,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        153,
+        153,
+        0,
+        [],
+        483,
+        1944
+      ]
+    },
+    {
+      "game": "SS01",
+      "levels": 8,
+      "actions": 444,
+      "nativeWallMs": 98244,
+      "prefixes": [
+        "8c3b44dc69ee37c7eaccdec679323d3c862d14bda80b61aaaa08e4017e5fbe40",
+        "c7663bc2c446a1985c786790a15303093989753c6ee658dcb5b86e58a12d6406",
+        "9c75f359d15392809f063f07d6fa47aa156460df848cc1435ae936cdd309d182",
+        "41bef22c1250ba32c61b5495a62dd72d60f3ce79bac3c38a5b2fd157d7a2dfbf",
+        "96f7be54cbeb0407c80f6369e3a9d092da290419666235ec9298663c05ebbb08",
+        "fb0c8a6de3c932b9b7cf75297eeb24f01ac1e6813ae26e2215bad8aa4d611895",
+        "6fdb2480ae628efaffd35b66f2932e0b4531d57d00d09be8bbdca9c2cb572d80",
+        "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044"
+      ],
+      "budgetMarginsMs": [
+        65731,
+        60504,
+        78786,
+        147659,
+        107731,
+        206013,
+        66913,
+        76551
+      ],
+      "effectsSha256": "76e64251c9cc534a395b97252ad9449411b3fd46eb55bdf21002ff58f2e3d5c4",
+      "publicHash": "d71fc3a77bd7085622d098cc8946e1b6c8f1d49ab2a04ee0ee6e19e074b5b384",
+      "reader": "nSS01.zip",
+      "white": [
+        6,
+        8,
+        8
+      ],
+      "proofs": [
+        24,
+        8
+      ],
+      "browser": [
+        444,
+        444,
+        0,
+        [],
+        1292,
+        2411
+      ]
+    },
+    {
+      "game": "SS05",
+      "levels": 8,
+      "actions": 393,
+      "nativeWallMs": 46290,
+      "prefixes": [
+        "dc8e6b703554964fe38ce6ffd12e38be25c6b4390f6e7e0ea6c65dc0662894fb",
+        "6caab37eb1055492318aef8333ac32dd7241344ebfe8210eeb029455f5c521f5",
+        "8b8e6d359a949a58def35cceef7910ce015c57f9f91cd14aa46d829655c0758b",
+        "2c03c6f9087ab0e57a6632f39a09b5fb93c98e0c17369e54e3a718bd2fefff20",
+        "2abb36726ba80c29432edea110de9ba6310173e52165a4bf053a4dbdbb9d1e40",
+        "de89af8c8774c1384beadcd64e4ab1c4fce0aabe1c63f55a9e24e6ad72247ec9",
+        "bd6ea578ecc1f72c4e0c8e505dbbe85b76519472b94cfef6d2864bc638dd5a33",
+        "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7"
+      ],
+      "budgetMarginsMs": [
+        67440,
+        126889,
+        100276,
+        170456,
+        60480,
+        51048,
+        111540,
+        71740
+      ],
+      "effectsSha256": "85c620ffdfd72803600127cf548c99879e284f88a680356284ef9776044fcaf0",
+      "publicHash": "c8ae03ed2ed96a9cda206d6e2699d2b7faca44d6bca5d61a62be1760eabf6eed",
+      "reader": "nSS05.zip",
+      "white": [
+        3,
+        3,
+        3
+      ],
+      "proofs": [
+        9,
+        3
+      ],
+      "browser": [
+        393,
+        393,
+        0,
+        [],
+        1179,
+        4030
+      ]
+    },
+    {
+      "game": "SS06",
+      "levels": 8,
+      "actions": 405,
+      "nativeWallMs": 147480,
+      "prefixes": [
+        "4506778bbf1f45803b15e6d90083a2b3c6209eea76e0b7a4caf29de0210d29a0",
+        "f35a0d7f2d25fb19b129bb400408554a8db3332e816a537a14accaff5ad4e259",
+        "82cff5c5dff1a4c7df7dcdd60b8f1495753430ceea68679fbfd3300d6e72e114",
+        "673ecd8d37a3c554feea3eec98f91c1b3fccb76fc04ad9046df58b74f708eeb6",
+        "44c3be7e41c42a6b6163acadf25a0027f5e3d62663bc2791d65bc8c691d705ed",
+        "b95bac29a49b04399db122eb3362677870f8516ec62d95dc8c3b511908c38426",
+        "3b834557e25a8e093bda1bf10fedabf85a17682873e2d12d247124bcf72131d0",
+        "e7b6540731de85c2552ca5b3a3f37f19f8106ea8dd68bf49572a11a245cf9760"
+      ],
+      "budgetMarginsMs": [
+        61411,
+        62075,
+        199740,
+        53766,
+        74599,
+        65242,
+        118814,
+        106935
+      ],
+      "effectsSha256": "f8c43eaccffe224f7a367cd18fc9abbde65e775287ff1f322668688a54c2d1e1",
+      "publicHash": "880131b6aa7fd53d2f925d8372cc4f4b836425278b01ff100812999648a3f7c9",
+      "reader": "nSS06.zip",
+      "white": [
+        4,
+        130,
+        130
+      ],
+      "proofs": [
+        390,
+        130
+      ],
+      "browser": [
+        405,
+        405,
+        0,
+        [],
+        1215,
+        5270
+      ]
+    },
+    {
+      "game": "SS07",
+      "levels": 8,
+      "actions": 549,
+      "nativeWallMs": 177882,
+      "prefixes": [
+        "c121bd4eb3393fe8cdd66311d018520af89f3fbae2790466ff8c61fa45412440",
+        "7ee6147d5dc68ddb7e1805b1aabd50ba041b37806588122133f29a6069d87ec8",
+        "f828e600fdd6315c233e3a9892929fda200d7c85274bf7740c02f1a6a561060e",
+        "bef903b563b4e55b8fce779ad7f2d7c905c32346ea7757d1bd34fd35fe114c38",
+        "c41bb4e4d97ca20a538c217301ae143348b29bc61f5e3dde680ebf34cb0cdbdb",
+        "ed575b238178822b6dd9f1940c8bfdb2acbf56e7784cb7c0f6d73f7318e6f98f",
+        "645e7887f6c7a17a3d6d12c329d8666051e1a2b59d40f164771a99ca5509a018",
+        "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69"
+      ],
+      "budgetMarginsMs": [
+        108142,
+        108078,
+        51941,
+        172204,
+        126207,
+        90391,
+        152122,
+        227809
+      ],
+      "effectsSha256": "4f611f19f4407326495e649517277c4a2de9b64232e13ca9ba48a73aeae509b3",
+      "publicHash": "d282e39a552b52762d6e2c36d76a9be9d84b185106b3a32d46b7ec98f089bdcd",
+      "reader": "nSS07.zip",
+      "white": [
+        2,
+        340,
+        0
+      ],
+      "proofs": [
+        660,
+        220
+      ],
+      "browser": [
+        549,
+        549,
+        0,
+        [],
+        1647,
+        7053
+      ]
+    },
+    {
+      "game": "SS08",
+      "levels": 8,
+      "actions": 463,
+      "nativeWallMs": 147923,
+      "prefixes": [
+        "b861da554924c9c77fbe3fbd8b6651f6987604657ced8f6b8090138c14a399af",
+        "6ae7e9a77d54cd6ea8eece38355270701b156ce90758ce0fd67b7a2971516d7c",
+        "665dc397b0c9746d763e6748300f0183686003e2b9bee8660c92ad916e0b8bb4",
+        "3f4c7cf95ef8089bd109f9722bf99bb1b5970a5febffbcf7c6eca953626e8d12",
+        "e8e3f8e4593c76b207f804166aac086db4816da7159915c0b7c2f3d043fee503",
+        "3af73a5b00db24499d94fb72004929ba21771236f21a2ba6d5e2540fdc29b23c",
+        "05b6de2450c79dfdfe60fcd1f7a236403ef83a5a65a1f2e05fcb60d16ab1b13d",
+        "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb"
+      ],
+      "budgetMarginsMs": [
+        78100,
+        95752,
+        104572,
+        117693,
+        169938,
+        78549,
+        93534,
+        62838
+      ],
+      "effectsSha256": "d6e28743b9342f39df423566e9debe277441c0fcad73f72653b025d1267dfa53",
+      "publicHash": "bfb7b4ce19d83da557380445addc446ea1272c02d0273bb8858351f2b792fce4",
+      "reader": "nSS08.zip",
+      "white": [
+        45,
+        122,
+        130
+      ],
+      "proofs": [
+        390,
+        130
+      ],
+      "browser": [
+        463,
+        463,
+        0,
+        [],
+        1377,
+        7015
+      ]
+    },
+    {
+      "game": "SS09",
+      "levels": 8,
+      "actions": 739,
+      "nativeWallMs": 329511,
+      "prefixes": [
+        "408aad38593337ff7a9d364fa608020173e0f6e8dfd6cdc2c8099679e9926abc",
+        "bd57d5907f24b2cb064bc92dd4c31752e055b98dd703175564c7663863110d1c",
+        "a2a8ea47909e616dbbc95f4399dac46048dd1d69dc0f886778138fb47c4907b0",
+        "271d388e524b37d0adbd4067eaca3789fa8f5a7b25d68f60d74636d7ce65a65f",
+        "32189f5ccb2e8b2ae3ad3841bdd9fc598cdbe8f841f54751c740ed2b00b8b57c",
+        "911b6fccf4b9550280f5baad82277734bc9c2ae1e8ac3b3c6d38516f1facc288",
+        "97c0775c8010170926c20fa9415808947705064846cb04e62931b59ffccb3880",
+        "aef28ecd11837bac3bbf7fffb606906de16e0b9f2f80908e4379f9007f178eb9"
+      ],
+      "budgetMarginsMs": [
+        262388,
+        57325,
+        87488,
+        195988,
+        34682,
+        196838,
+        177590,
+        209202
+      ],
+      "effectsSha256": "6aef0dc9fdac5b26f05313867828f7d0c97111cb124753aa39ea8703c4c3e989",
+      "publicHash": "b35a11043382545679c73cdbf56c2f104e1a0da69f47c1e797aa25ead796beb2",
+      "reader": "nSS09.zip",
+      "white": [
+        64,
+        138,
+        140
+      ],
+      "proofs": [
+        420,
+        140
+      ],
+      "browser": [
+        739,
+        739,
+        0,
+        [],
+        2224,
+        10105
+      ]
+    },
+    {
+      "game": "VC33",
+      "levels": 7,
+      "actions": 192,
+      "nativeWallMs": 58645,
+      "prefixes": [
+        "f63879ed7ec99ac7338beb9f1c4f8a3edf8cecbf395aa6ae741e32bc344f99da",
+        "3294557bc1f6d716b6801b20dd4dc37493ca4f712cedb0260c47b9c770b0ac60",
+        "84dc8b0cfcdf713cf65db08c98f35fdbf254d0135e86ede20a22c99de202c7a8",
+        "4d8f6265d4166e89ee5fb1c2045faa3efaa542c880e547ea05550d1b91c4b5f1",
+        "ea73a76ab49037c9826b0e4a3bb971446cb03acec6279c557e8c9b798a8d5449",
+        "8206e09d3aaf46c2bb51f794cad89d804c841d67ac30a162f720c12989e064c7",
+        "e12ebb632fd8ac8edf61338c721aa5cf37f52f4b9fdbbf0cd4ec7f82d90518e9"
+      ],
+      "budgetMarginsMs": [
+        6688,
+        7250,
+        7034,
+        11776,
+        19587,
+        7063,
+        10071
+      ],
+      "effectsSha256": "cef4c91bd9a266d07a1654a2d053ba96dc01923dd5638198dd993a513a785673",
+      "publicHash": "02d285ee02554b6866388cc0b4a1204572b95ca9cba9b2633a5f2bf6412d311f",
+      "reader": "nVC33.zip",
+      "white": [
+        192,
+        192,
+        52
+      ],
+      "proofs": [
+        33,
+        11
+      ],
+      "browser": [
+        192,
+        192,
+        0,
+        [],
+        576,
+        1162
+      ]
+    },
+    {
+      "game": "TEQU",
+      "levels": 6,
+      "actions": 106,
+      "nativeWallMs": 58551,
+      "prefixes": [
+        "28eaa8b1bcea3ccb1d747b2b70fb48aa3ad6475f1af0934e7e0d8e112163612d",
+        "896878e475ffe333984abb52b9f1d356d7c3986bf078a943c5125c80ee8b7174",
+        "8235bc1c3efb0cbde00a1cca4d459d414dc6ec15c5d8be1a781c69df5191d762",
+        "9bc4dfb82ab758b40dc106db213460bfe9f3cc53bd533caef14c9012d1595e7a",
+        "d60e8e81ae605e1a37891e3f26c11ad88b5cbb0c25345372758b3eb3848fbfa1",
+        "de2b362c8144006f6f8b20bd60621e8280933e58c594c573ff6e5ebbbd7139b9"
+      ],
+      "budgetMarginsMs": [
+        87004,
+        82865,
+        79333,
+        77761,
+        81195,
+        76282
+      ],
+      "effectsSha256": "9fc65f35832edf61c0fe7560ff63d3c9dd79ee3c1642eef2af66994ea006a177",
+      "publicHash": "99134f1122735c51f217cadfa023bbf44efd77d12cf11fab9979bfcb51ad7cd4",
+      "reader": "nVC33.zip",
+      "white": [
+        106,
+        106,
+        106
+      ],
+      "proofs": [
+        39,
+        13
+      ],
+      "browser": [
+        106,
+        106,
+        0,
+        [],
+        317,
+        599
+      ]
+    },
+    {
+      "game": "VALV",
+      "levels": 6,
+      "actions": 57,
+      "nativeWallMs": 31202,
+      "prefixes": [
+        "d278e7e63c20f293bc809c8a59674e3e9e08dd518a76d76217b477ee71af8947",
+        "73558411f7f3a9f0779a6cd3f13bc368b02e63c9eef1528e9eb15719b11ee618",
+        "ecc6f6195c8bc06a9d5c59ee5e31cb8211008e5f51a6d23ce450ee56726d79c1",
+        "4b3c810e2bc91eb9829a471e62275fbd692904888dda2900aa666f9eec047888",
+        "b5fe2436fe80342609a0504b8665b55cc3bd3ef229c8df1590b8d4e50fe4a2dc",
+        "3679e26e7b98a7acd4abd3f322750cad1dc5acec61550673ee1fc829ae1da50a"
+      ],
+      "budgetMarginsMs": [
+        11124,
+        9212,
+        9389,
+        6653,
+        11393,
+        8184
+      ],
+      "effectsSha256": "39afca2cd42ac42ecea6380426d3ddb119fdb9dd0b17b89526aa2c729cee0597",
+      "publicHash": "49a6e78c878b9c77ccc3de6e1b60da3b66c8a941ead0e494aa43f5f8540de043",
+      "reader": "nVC33.zip",
+      "white": [
+        57,
+        57,
+        57
+      ],
+      "proofs": [
+        24,
+        8
+      ],
+      "browser": [
+        57,
+        57,
+        0,
+        [],
+        171,
+        314
+      ]
+    },
+    {
+      "game": "VOIS",
+      "levels": 6,
+      "actions": 196,
+      "nativeWallMs": 51073,
+      "prefixes": [
+        "cbba416cc9be373a894c1ee08324922d8c0eb71a7dcad2c551a2593bee83f186",
+        "3f135185cabbc08b0b18ba5be3eeb843689afbfafe442b2acd752d6998899439",
+        "a973efa26aeddc92bbc8f941bc11ec99d561fef31953b7e90eb393425150671f",
+        "490c1ffbfc4fe7b94d5bc4d3893c316e7d838c46351399b9400c9481e751cd19",
+        "6548237e4ed5d62b7b38e01186e22a03ec1e283a8e338deeff1d341ed588cf79",
+        "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd"
+      ],
+      "budgetMarginsMs": [
+        11624,
+        11290,
+        10906,
+        9664,
+        13240,
+        8430
+      ],
+      "effectsSha256": "c1591c07595f9d2b4023a1633e3b3e0b481eb382325c53ee0ab0665c9883e757",
+      "publicHash": "a6b6808a3eedbc4f503f651f4e200d74ec3300be6b72b4526511ea2c996abc6b",
+      "reader": "nVC33.zip",
+      "white": [
+        196,
+        196,
+        72
+      ],
+      "proofs": [
+        36,
+        12
+      ],
+      "browser": [
+        196,
+        196,
+        0,
+        [],
+        588,
+        1854
+      ]
+    },
+    {
+      "game": "WA30",
+      "levels": 9,
+      "actions": 613,
+      "nativeWallMs": 273820,
+      "prefixes": [
+        "b8590d9cd1f336a57ab225ee2221c5dad1bb5bc156b281cd9fce79e6b4889dd0",
+        "8719651603c98bc70a2b99158bc36466a6fa7dcebbf5b2c85f7a8f13e4d2680e",
+        "1edf2d53da640199b3f81fa992c683adf76bde5c48dd1f1789c41c94cf9ccd20",
+        "28496b886b71f98917c9d5fc36cc7aa70065aaf39e3e794c0acff950611acd8f",
+        "9accdb2af15f5800704fda20e8ab8e61df1a8a6181e8130f6d97424a64c85f79",
+        "73ffd1e2c54aa69168c2146652a2ad1d8a8a34a80ac8ef01a98aff8f13c12f6f",
+        "9eaad4abd00b3cac9da6b297f2872829cdf8d1425a6bc5154f40c7bb186e5240",
+        "f7087cebfb21f5416cf68869f13a27cf4c92462870f06ecf7677cbef1d5ed8e0",
+        "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9"
+      ],
+      "budgetMarginsMs": [
+        10343,
+        27618,
+        15321,
+        7138,
+        24379,
+        5288,
+        6716,
+        29057,
+        928
+      ],
+      "effectsSha256": "fbf42c086f1c86ca153dbdb6197b49a0b2cd11bfd52495cae242fcc9a297f006",
+      "publicHash": "836b6cbb634c41436ba546d00650145d6c6cb3ec09516562078c5ebdac3a38d6",
+      "reader": "nWA30.zip",
+      "white": [
+        517,
+        592,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        613,
+        613,
+        0,
+        [],
+        1833,
+        7582
+      ]
+    }
+  ],
+  "parallel": {
+    "totals": {
+      "wallSeconds": 886,
+      "peak": 11,
+      "cumulativeReplayMs": 2778316,
+      "minimumMarginMs": 928
+    },
+    "jobs": [
+      {
+        "id": 149665067904,
+        "name": "reader (VC33,TEQU,VALV,VOIS)",
+        "first": "2026-12-11T01:30:38",
+        "last": "2026-12-11T01:38:13"
+      },
+      {
+        "id": 149665067991,
+        "name": "reader (SS07)",
+        "first": "2026-12-11T01:30:57",
+        "last": "2026-12-11T01:35:57"
+      },
+      {
+        "id": 149665068034,
+        "name": "reader (RSWP,REWI,UPST,CATR)",
+        "first": "2026-12-11T01:30:38",
+        "last": "2026-12-11T01:36:44"
+      },
+      {
+        "id": 149665068041,
+        "name": "reader (REGN,DC22)",
+        "first": "2026-12-11T01:31:06",
+        "last": "2026-12-11T01:42:14"
+      },
+      {
+        "id": 149665068058,
+        "name": "reader (GLOB,GMAP,TRIA,ONDE,DICO)",
+        "first": "2026-12-11T01:32:21",
+        "last": "2026-12-11T01:38:19"
+      },
+      {
+        "id": 149665068067,
+        "name": "reader (SC25)",
+        "first": "2026-12-11T01:33:21",
+        "last": "2026-12-11T01:36:13"
+      },
+      {
+        "id": 149665068053,
+        "name": "reader (SS06)",
+        "first": "2026-12-11T01:35:01",
+        "last": "2026-12-11T01:42:28"
+      },
+      {
+        "id": 149665068077,
+        "name": "reader (CASC,GRAV,KATA,TRCP,MOTO)",
+        "first": "2026-12-11T01:32:55",
+        "last": "2026-12-11T01:42:33"
+      },
+      {
+        "id": 149665068159,
+        "name": "reader (SS05)",
+        "first": "2026-12-11T01:36:18",
+        "last": "2026-12-11T01:38:48"
+      },
+      {
+        "id": 149665068162,
+        "name": "reader (SS01)",
+        "first": "2026-12-11T01:35:04",
+        "last": "2026-12-11T01:38:15"
+      },
+      {
+        "id": 149665068132,
+        "name": "reader (SS08)",
+        "first": "2026-12-11T01:35:03",
+        "last": "2026-12-11T01:41:58"
+      },
+      {
+        "id": 149665068129,
+        "name": "reader (SS09)",
+        "first": "2026-12-11T01:33:30",
+        "last": "2026-12-11T01:43:53"
+      },
+      {
+        "id": 149665068211,
+        "name": "reader (WA30)",
+        "first": "2026-12-11T01:38:25",
+        "last": "2026-12-11T01:45:16"
+      },
+      {
+        "id": 149665068569,
+        "name": "reader (LP85)",
+        "first": "2026-12-11T01:39:24",
+        "last": "2026-12-11T01:42:07"
+      },
+      {
+        "id": 149665068206,
+        "name": "reader (LS20,LS19,TR87)",
+        "first": "2026-12-11T01:37:21",
+        "last": "2026-12-11T01:45:24"
+      }
+    ]
+  },
+  "reprojectionResult": {
+    "regenerated": 2076,
+    "missing": 0,
+    "sharedWhite": 31,
+    "sharedChecked": 33,
+    "visibleChanges": 294,
+    "reviewedDelta": 796,
+    "colorChanges": 241,
+    "unexpected": 0,
+    "artifact": 16478019693
+  },
+  "archives": {
+    "native": {
+      "16478040765": {
+        "name": "reader-LP85-1",
+        "sha256": "401686a09e659c4b21c8bda46c8819eb599160d63f72e7082c9292f346d64472"
+      },
+      "16478010183": {
+        "name": "reader-SS05-1",
+        "sha256": "4342d8428a77504fc4a0d144ec65d958504a56273bb82b97e73e07b5139f540c"
+      },
+      "16477656044": {
+        "name": "reader-SS06-1",
+        "sha256": "359ccdd25c27798269553af9b96dba214a2a27c280259fa2652ee6ecf4ca8427"
+      },
+      "16477471388": {
+        "name": "reader-REGN,DC22-1",
+        "sha256": "5a8ee063c55a8155c826ceb2065da7bc650793004b71f97774f0744332f764ab"
+      },
+      "16477455358": {
+        "name": "reader-SS07-1",
+        "sha256": "ed50130e3cca87cb451ce77e081d7199782ac00aee617aebc7f6077fa3f40620"
+      },
+      "16477451870": {
+        "name": "reader-WA30-1",
+        "sha256": "eab59119abd11436b42449a9685b87c3ed5ea2a3c1fae234eb06c8b32ee323f3"
+      },
+      "16477350664": {
+        "name": "reader-SC25-1",
+        "sha256": "a2079a12a77687eaaffef5b9780fe3bcd8fb6b1852c9a1f236dc2e47b43c1d18"
+      },
+      "16477221226": {
+        "name": "reader-VC33,TEQU,VALV,VOIS-1",
+        "sha256": "a1cea993f8ecda07df69cf6952f83c3317b02290b113fdc01f19ab33683ece00"
+      },
+      "16477215955": {
+        "name": "reader-RSWP,REWI,UPST,CATR-1",
+        "sha256": "73620a17837d3528f0458dce7849e7a68df6c18defd6eef834d43f9d70224081"
+      },
+      "16477101320": {
+        "name": "reader-SS01-1",
+        "sha256": "956162564c1ff68b0105ae8687f096adf8f1f87f8a1041d977e9194dfe483026"
+      },
+      "16477032145": {
+        "name": "reader-LS20,LS19,TR87-1",
+        "sha256": "d2986ec23d59477d72fd50ae6e31cd0aedf284be5e069b01655dae0c68c40d68"
+      },
+      "16476879429": {
+        "name": "reader-SS09-1",
+        "sha256": "d44ffe6fa0f64eea24f60fd13981becbe7a18d3b005e063d5e363a4f54610e9f"
+      },
+      "16476828338": {
+        "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
+        "sha256": "2b647fb362cb277e9d8ee9fee882bd8926a3e7d7837210b250a84291f76aed05"
+      },
+      "16476814502": {
+        "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
+        "sha256": "a4ba065977d196e3f700a89a470cd6841a8d40a63b1a30c16b9eab125853cb68"
+      },
+      "16476769392": {
+        "name": "reader-SS08-1",
+        "sha256": "5d4b596d3bd38fb578b6e71fdd8619314283c2e1d72ea2755d5b2029978e5ecd"
+      }
+    },
+    "display": {
+      "16478511745": {
+        "name": "verified-checks-1",
+        "sha256": "92073a1a6e702b0d5633bb9f47c7d86e9e425df5adb9ce9c2ed70a29d78daf9f"
+      },
+      "16478425723": {
+        "name": "verified-gates-1",
+        "sha256": "015542f823aec2b465265e2c2ba6d137fa676d843c75caeefb7d3e74065338ee"
+      },
+      "16478226197": {
+        "name": "verified-route-1",
+        "sha256": "7f4fa3cb6dad8ce2cfa0b5f9c22088cb7d2b708a16716338c1bd14013aa87891"
+      },
+      "16478033295": {
+        "name": "verified-links-1",
+        "sha256": "4bd164b28aae342c7c8ffe44151ca36dfc49505d41a17d93c826e148648fe988"
+      },
+      "16477948188": {
+        "name": "verified-patterns-1",
+        "sha256": "16aa3aff059ec1ffd77d34853b88c980ba85ca9fecfd988df49dcd0e70b275cb"
+      },
+      "16477622912": {
+        "name": "verified-relay-1",
+        "sha256": "2f17fdac5b6ad1156f522b8329bd7ed5b33ebc82a0f4476f070f193a79c1844e"
+      },
+      "16477563417": {
+        "name": "verified-turns-1",
+        "sha256": "e341805f5eb1b45776667b2fce22d84cb53fbf7f6cd39e41dcc56c081d612dec"
+      },
+      "16477194142": {
+        "name": "verified-probes-1",
+        "sha256": "48dda3a810d5166657688c0a27dc2d487f337c17539469d3aa9ef4fbabe01b72"
+      },
+      "16476673268": {
+        "name": "verified-clicks-1",
+        "sha256": "010ec1ffb7a90974ae4c22245c4156e80541854ef4b5a82386aa82649c72b750"
+      },
+      "16476574263": {
+        "name": "verified-contacts-1",
+        "sha256": "1e302f7b61cf1d580625219ce989ee73f95efa7e4aeb3fad97b176f4a04ef41c"
+      }
+    }
+  },
+  "checks": {
+    "typecheck": true,
+    "tests": 837,
+    "targeted": 170,
+    "continuityFiles": 26,
+    "archivedContinuity": 175,
+    "preserved": {
+      "SS01_SS05": 33,
+      "SS07": 23,
+      "SS07_additional": 196
+    }
+  },
+  "firstAttempts": [
+    {
+      "run": 48690514780,
+      "source": "dc1318b3",
+      "finding": "Typage des limites d’une région. Vérification explicite avant lecture des pixels.",
+      "resolvedBy": 48690710419
+    },
+    {
+      "run": 48692976815,
+      "source": "b8f0216b",
+      "finding": "Le premier comptage ignorait les 196 Check déjà blancs de SS07. Contrôle séparé de chaque ancienne signature et du texte.",
+      "resolvedBy": 48693043021
+    }
+  ]
+}
