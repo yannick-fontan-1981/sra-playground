@@ -1,14 +1,12 @@
-# Reprendre Inner Voice · IV-06
+# Reprendre Inner Voice · IV-07
 
-[Bilan IV-05](iv05/README.md) · [Études par jeu](iv05/results.md) · [Prompt à copier](PROMPT-IV-06.md) · [Reprise IV-05 archivée](https://github.com/yannick-fontan-1981/sra-playground/blob/030d4de521e47ea1cdaa62f6b3648a28cd7dfd53/docs/diagnostics/inner-voice/REPRISE.md)
+[Bilan IV-06](iv06/README.md) · [SS11](iv06/ss11.md) · [Vérification](iv06/verification.md) · [Prompt à copier](PROMPT-IV-07.md) · [Reprise IV-06 archivée](https://github.com/yannick-fontan-1981/sra-playground/blob/3351fa261c9a61822d1162bb06c0e510cfbf3159/docs/diagnostics/inner-voice/REPRISE.md)
 
-Dépôt `yannick-fontan-1981/sra-playground`, branche `docs/inner-voice-20261211`. Dernier code de qualification IV-05 `6683adfcf1d8a945558dd8d3798069958654b7f3`, suivi du bilan et de la reprise. Contrôleur commun figé avant révélation. Banc SS11 corrigé à `6ed43138`, 9 campagnes qualifiées dont les retraits séparés. Dernier main vérifié `0831c47de2efed3467355569a24bf52a3ac141e9`. Vérifier les références avant modification. Aucun changement de production, aucune intégration à main, aucune livraison Site.
-
-Le [workflow de qualification](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48985219596) compare les artefacts de 31 campagnes avec les reçus avant expiration. [Historique complet, coûts et commandes](iv05/verification.md). Le [lecteur hors ligne](iv05/IV-05.html) expose les 57 cas sélectionnés du laboratoire. Le panneau ordinaire de la branche reste en observation. Les cas Nef et Saline sont consommés. Ne pas puiser de nouvelles épreuves dans la BCA.
+Branche `docs/inner-voice-20261211` de `yannick-fontan-1981/sra-playground`. Gel SS11 et transfert 9a996bf732e2af4186acc12460d9392082a4c11d. Qualification GitHub 724dce1d2935ed20d160bd3a31be6ab67a93e84b. Dernier code exploratoire vérifié localement et poussé 7026f58a590dd1912af104d5984f2a79866f5ca7, suivi des bilans et de la reprise. Dernier main vérifié 0831c47de2efed3467355569a24bf52a3ac141e9. Vérifier les références distantes avant toute modification. Aucun changement du produit pendant IV-06, aucune intégration sur main, aucun déploiement.
 
 ## Contrôles depuis la racine
 
-Node 24, dépendances npm, Python 3 et Playwright Python 1.56 avec Chromium (ou CHROMIUM_PATH). Le contrôle de continuité relit les manifestes et tickets archivés. Ne pas remplacer les anciennes preuves en exécutant une nouvelle qualification.
+Node 24, npm ci, Python 3, Playwright avec Chromium installé ou variable CHROMIUM_PATH. La continuité réutilise les tickets archivés. Ne pas écraser les preuves historiques. Le rejeu des 48 cas est un contrôle de non-régression sur une réserve consommée.
 
 ```bash
 set -e
@@ -32,9 +30,16 @@ node "$D/iv05/check.mjs"
 python3 -B "$D/iv05/browser-check.py" "$D/iv05/browser-reports.json"
 node "$D/iv05/reader.mjs"
 python3 -B "$D/iv05/reader-test.py"
+node "$D/iv06/compare.mjs"
+node "$D/iv06/effects-check.mjs"
+node "$D/iv06/prsm-verify.mjs"
+node "$D/iv06/transfer.mjs"
+python3 -B "$D/iv06/browser-verify.py"
+node "$D/iv06/reader.mjs"
+python3 -B "$D/iv06/reader-test.py"
 npm run typecheck
 ```
 
-## Premier point à examiner
+## Premier contrôle de compréhension
 
-Suivre [PROMPT-IV-06](PROMPT-IV-06.md). Examiner le retour d'A43 actif et les obligations du plan à A44 et A55, puis remonter jusqu'à leur première apparition. Le premier changement d'action ne suffit pas si l'obligation conduit à refaire le détour. Conserver le témoin de régression A51 → A52 et l'autre côté A70 → A74 de l'exclusion durable. Les neuf sessions restent sans crédit en 240 gestes. La généralité après remise à zéro et le transfert hors famille demeurent ouverts.
+Comparer les deux extrémités du déplacement A53 puis A54 du parcours complet à l'entrée A95. Le premier Up de la préparation échange déjà les deux positions. Il interrompt le second. Première prédiction de l'observateur additionnel à A54. A122 et A184 conservent les coins du support. À A185 le motif composite échappe à la reconnaissance. Aucune règle d'échange n'a encore conduit le choix. Les parcours IC et ICM finissent les trois expériences à A52, aucun ne résout le niveau en 240 gestes. Garder le témoin A56 → A63 et les retards de I et de C seuls. L'épreuve suivante doit distinguer l'effet acquis, son usage et la nécessité de le conserver.
