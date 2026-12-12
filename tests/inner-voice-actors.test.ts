@@ -193,3 +193,23 @@ test('A guarded plan without a choice can establish a crossing, never a consumer
   const incomplete = voice({...sample,plan:{...plan,resolutionEvidence:{observations:[]}}})!;
   assert.equal(incomplete.acquire(after)!.verdicts!.use,'suspended');
 });
+
+import { projectResolutionReasoning } from '../src/sic/resolution-reasoning.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
+test('The plan names the immediate waypoint, independently of the eventual return and terminal command', () => {
+  const goal = (index:number, matched:boolean) => {
+    const final = index === 1;
+    const command = final ? 5 : 4;
+    const strategy = 'test_observed_object_interaction';
+    const choice = {clause:{kind:'action',verb:'test'},criterion:'actors.test_reachable_object_response',capturedAt:{stepIndex:index},
+      evidence:[],facts:{kind:strategy, planned:2, index, command:'ACTION'+command, contact:{at:[4,2],stance:[3,2]},
+        ...(!final && {to:[3,2]})}};
+    const check = {family,matched,reason:'actor_outcome_observed',observationRef:ref(8,stance)};
+    const result = projectResolutionReasoning({sessionId:session,nativeCheck:check,command},
+      {family,reasoningContext:{strategy},resolutionEvidence:{choice}},false);
+    return resolutionSentence(result!.goal);
+  };
+  assert.equal(goal(0,true),'Reach row 3, column 4 with Right.');
+  assert.equal(goal(0,true),goal(0,false));
+  assert.match(goal(1,false)!,/with Space\./);
+});

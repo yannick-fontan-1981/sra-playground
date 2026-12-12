@@ -1,4 +1,4 @@
-IV-04 / 03
-Include executions that have a bound plan and no captured choice.
-Require 63 checked SS10 returns and 31 verified quiet boundaries.
-Protect both Chromium campaigns, all original fields and all native budgets.
+IV-04 / 04
+Distinguish an approach step from its terminal command in Plan.
+Require all 21 waypoint headings, the three terminal inputs and 240 historical fields.
+Preserve the 63 checked returns and 31 quiet boundaries of the SS10 qualification.

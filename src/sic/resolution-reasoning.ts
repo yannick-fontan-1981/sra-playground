@@ -542,11 +542,22 @@ function projectLegacyResolutionReasoning(receipt: DirectionalReturn, plan: Nati
   const actorStrategies = ['calibrate_actor_action', 'test_observed_object_interaction', 'test_complete_destination_arrangement',
     'reserve_a_resource_for_reachable_access', 'build_the_reserved_crossing', 'test_the_reserved_crossing'];
   if (!access && !context?.transfer && !actorStrategies.includes(context?.strategy ?? '')) return;
+  // A route command is the instrument for the selected approach step.
+  // It cannot stand in for a later contact command in the plan heading.
+  const choice = evidence?.choice;
+  const probe = choice?.criterion === 'actors.test_reachable_object_response' ? choice.facts : undefined;
+  const to = probe?.to;
+  const approach = probe?.contact && probe.index === choice?.capturedAt.stepIndex
+    && probe.command === 'ACTION' + receipt.command && typeof probe.index === 'number'
+    && typeof probe.planned === 'number' && probe.index + 1 < probe.planned
+    && Array.isArray(to) && to.length === 2 && to.every(n => Number.isSafeInteger(n) && n >= 0)
+    ? site(to[0] + 1, to[1] + 1) : undefined;
   const goal = receipt.clickPosition ? action('select', { object: movingActor })
     : access?.phase === 'reserve' ? action('reserve', { object, location: pixelSite(access.source) })
     : access?.phase === 'commit' ? action('form', { object: noun('foothold', { article: 'a' }) })
     : access?.phase === 'cross' ? check(action('cross', { subject: movingActor, object: noun('crossing', { modifier: 'planned' }), tense: 'can' }))
     : context?.strategy === 'calibrate_actor_action' ? action('test', { object: noun('command') })
+    : context?.strategy === 'test_observed_object_interaction' && approach ? action('reach', { object: approach })
     : context?.strategy === 'test_observed_object_interaction' ? check(action('move', { subject: movingActor, object, tense: 'can' }))
     : context?.transfer ? check(compareLanding)
     : action('reach', { object: destination });

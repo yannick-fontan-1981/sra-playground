@@ -80,6 +80,7 @@ OBSERVE = """
 COLLECT = """
 list => list.map(r => ({
   n:Number(r.dataset.sicResolutionAction), title:r.querySelector(':scope > strong').textContent,
+  plan:Array.from(r.querySelectorAll(':scope > p')).find(p => p.firstElementChild?.textContent === 'Plan')?.textContent,
   fields:Array.from(r.querySelectorAll('[data-sic-explanation-field]'), f => [
     f.dataset.sicExplanationField, f.dataset.sicExplanation, f.textContent]),
   engine:Array.from(r.querySelectorAll('details p')).find(c => c.textContent.startsWith('Engine check'))?.textContent,
@@ -269,6 +270,13 @@ def check(run):
             counts[field] += 1
         if mode == 'plain':
             assert not row['voice'] and not row['links']
+    if game == 'SS11':
+        for start, terminal in [(18,'Left'),(36,'Right'),(54,'Space')]:
+            for offset in range(7):
+                row = rows[start + offset - 1]
+                assert row.get('plan') == f'Plan Reach row 15, column {7 + offset} with Right.', row
+            assert rows[start + 6]['plan'].endswith('with ' + terminal + '.'), rows[start+6]
+        report['approachPlans'] = 21
     if mode == 'dialogue':
         for pre in run['prepared']:
             before = [v[3] for v in rows[pre['n'] - 1]['voice'] if v[0] == 'before']
