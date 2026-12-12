@@ -1,3 +1,7 @@
+# C14 · Réconciliation des écarts hérités
+
+Run de mesure de la base 49004061618. SS07 intact. Les écarts SK48 sont antérieurs au lecteur de C14. Rapprocher les choix, preuves, clauses et textes des archives C13. Les jeux témoins gardent leurs notes.
+
 # C14 · Conservation de la projection antérieure
 
 Base hors candidat en mesure 49004061618. Vérifier les trois tests de réemploi de marque où le producteur de main a ajouté à la décision le lieu d’arrivée antérieur et le contrôle du nombre de pièces. Une projection antérieure exige la forme typée nouvelle complète, les mêmes faits et les certificats C13. N'admettre aucune perte.

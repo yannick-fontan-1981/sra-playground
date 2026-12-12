@@ -30,37 +30,21 @@ jobs:
           gh api "repos/{owner}/{repo}/actions/artifacts/16539490157/zip" > /tmp/c13.zip
           echo '4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02  /tmp/c13.zip' | sha256sum -c -
           unzip -Z1 /tmp/c13.zip | grep -iE 'cgwl|viewer.json$' | head -15
-          gh api "repos/{owner}/{repo}/actions/artifacts/16589687240/zip" > /tmp/ordinary.zip
-          unzip -q /tmp/ordinary.zip '*CGWL-ordinary.json' '*ordinary-summary.json' -d /tmp/ref
-          cp "$(find /tmp/ref -name CGWL-ordinary.json | head -1)" /tmp/results/before.json
-          unzip -p /tmp/c13.zip field-review-viewer/CGWL.json.gz | gzip -dc > /tmp/viewer.json
-          gh api "repos/{owner}/{repo}/actions/artifacts/16460431831/zip" > /tmp/public.zip
-          echo '9a8f67d26771c76d6088a6568d5889988235a3b840dd546303ad91779d224a43  /tmp/public.zip' | sha256sum -c -
-          unzip -p /tmp/public.zip 'CGWL/native.jsonl.audit.jsonl.gz' > /tmp/actions.gz
-      - name: Read the public boards and decisions
-        run: |
-          cp "$D"/{decision-reading,load-reading,preview-compatibility}.ts src/sic/
-          node -e 'console.log(JSON.stringify(require("./"+process.env.D+"/verdicts.json").map(x=>x.digest)))' > src/sic/load-reviews.json
-          node "$D/read.mjs"
-          cmp /tmp/results/reviews.json "$D/verdicts.json"
-          node -e 'console.log(JSON.stringify(require("/tmp/results/reviews.json").map(x=>x.digest)))' > src/sic/load-reviews.json
-          cp "$D/ordinary.mjs" "$D/../delivery/ordinary.mjs"
-          unzip -q /tmp/c13.zip browser/viewer.json field-review-viewer.json -d /tmp/c13
-          npm ci > /tmp/install.log
-          node scripts/prepare-python.mjs > /tmp/python.log
-          node_modules/.bin/tsc --noEmit
-          node_modules/.bin/vite build > /tmp/build.log
-      - name: Preview CGWL from L1 using only a temporary registry
-        env:
-          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
-          C13_DIR: /tmp/c13
-        run: |
-          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
-          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
-          node "$D/../delivery/ordinary.mjs" run /tmp/results CGWL || {
-            node -e 'const r=require("/tmp/results/CGWL-ordinary.json");console.log(r.delta?.filter(x=>x.before.status==='composed_qualified').map(x=>x.at),r.failure?.slice(0,700),r.counts,r.rows?.[24]?.fields?.map(x=>x.variant),r.transport?.map(x=>x.links.length))'
-            exit 1
-          }
+          unzip -q /tmp/c13.zip 'field-review-viewer/*.json.gz' -d /tmp
+          mkdir /tmp/replay
+          for i in $(seq 1 45); do
+            gh api repos/{owner}/{repo}/actions/runs/49004061618/artifacts > /tmp/jobs.json
+            jq -r '.artifacts[] | [.id,.digest] | @tsv' /tmp/jobs.json | while read -r id sha; do
+              if ! test -e "/tmp/$id.zip"; then
+                gh api "repos/{owner}/{repo}/actions/artifacts/$id/zip" > "/tmp/$id.zip"
+                echo "${sha#sha256:}  /tmp/$id.zip" | sha256sum -c -
+                unzip -qo "/tmp/$id.zip" -d /tmp/replay
+              fi
+            done
+            if [ "$(find /tmp/replay -name '*-ordinary.json' | wc -l)" = 22 ]; then break; fi
+            sleep 30
+          done
+          node "$D/reconcile.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
