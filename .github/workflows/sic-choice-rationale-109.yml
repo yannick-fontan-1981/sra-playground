@@ -11,6 +11,8 @@ permissions:
 concurrency:
   group: sic-choice-rationale-109-${{ github.ref }}
   cancel-in-progress: false
+env:
+  BASELINE_SHA: 405f7fb9a28a0383ff344d6c6210d88adfc98b79
 jobs:
   inventory:
     runs-on: ubuntu-24.04
@@ -31,9 +33,9 @@ jobs:
       - id: inventory
         name: Freeze the 109 games and original limits
         run: |
-          git fetch --no-tags --depth=1 --filter=blob:none origin 0fd59fb43e7c613a619e1eee74c2c8197c44210c
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$BASELINE_SHA"
           mkdir -p qualification
-          matrix="$(node scripts/sic-choice-rationale-campaign-manifest.mjs qualification/manifest.json)"
+          matrix="$(node scripts/sic-choice-rationale-campaign-manifest.mjs qualification/manifest.json "$BASELINE_SHA")"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           node --input-type=module <<'NODE' >> "$GITHUB_OUTPUT"
           import { readFileSync } from 'node:fs';
@@ -61,7 +63,6 @@ jobs:
         include: ${{ fromJSON(needs.inventory.outputs.matrix) }}
     env:
       AUDIT_LOT: ${{ matrix.label }}
-      BASELINE_SHA: 0fd59fb43e7c613a619e1eee74c2c8197c44210c
     steps:
       - uses: actions/checkout@v4
         with:
