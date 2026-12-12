@@ -1,18 +1,17 @@
-# Reprendre Inner Voice · IV-05
+# Reprendre Inner Voice · IV-06
 
-[Bilan IV-04](iv04/README.md) · [Prompt à copier](PROMPT-IV-05.md) · [Lecture comparative](iv04/lecture.md) · [Reprise IV-03 conservée](https://github.com/yannick-fontan-1981/sra-playground/blob/e6fd3546a27fd6a8ce19526489102b744fdb489c/docs/diagnostics/inner-voice/REPRISE.md)
+[Bilan IV-05](iv05/README.md) · [Études par jeu](iv05/results.md) · [Prompt à copier](PROMPT-IV-06.md) · [Reprise IV-05 archivée](https://github.com/yannick-fontan-1981/sra-playground/blob/030d4de521e47ea1cdaa62f6b3648a28cd7dfd53/docs/diagnostics/inner-voice/REPRISE.md)
 
-## État de la branche
+Dépôt `yannick-fontan-1981/sra-playground`, branche `docs/inner-voice-20261211`. Dernier code de qualification IV-05 `6683adfcf1d8a945558dd8d3798069958654b7f3`, suivi du bilan et de la reprise. Contrôleur commun figé avant révélation. Banc SS11 corrigé à `6ed43138`, 9 campagnes qualifiées dont les retraits séparés. Dernier main vérifié `0831c47de2efed3467355569a24bf52a3ac141e9`. Vérifier les références avant modification. Aucun changement de production, aucune intégration à main, aucune livraison Site.
 
-Dépôt `yannick-fontan-1981/sra-playground`, branche `docs/inner-voice-20261211`. Dernier code IV-04 qualifié `27ad31e175ffcbb276251b1712baeb32b729190f` suivi des preuves et du bilan. Arbre src `bbe7be7d65454b114fba840fb458d01710b99ed1`. Vérifier les références distantes avant toute modification. Le dernier main observé est `0831c47de2efed3467355569a24bf52a3ac141e9`. Aucune intégration ni publication pour cette étape.
+Le [workflow de qualification](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48985219596) compare les artefacts de 31 campagnes avec les reçus avant expiration. [Historique complet, coûts et commandes](iv05/verification.md). Le [lecteur hors ligne](iv05/IV-05.html) expose les 57 cas sélectionnés du laboratoire. Le panneau ordinaire de la branche reste en observation. Les cas Nef et Saline sont consommés. Ne pas puiser de nouvelles épreuves dans la BCA.
 
-Les admissions, les stratégies SIC, le runtime et le moteur ont été gardés sur la base IV-03. Les travaux parallèles de main n'ont pas été importés. Les résultats de cette branche ne qualifient pas la projection d'un autre commit. Le [run de qualification](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48934152205) et le [run avec continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48933414067) ont des sources différentes, détaillées dans le bilan. Réutiliser les certificats versionnés avant de recalculer.
+## Contrôles depuis la racine
 
-## Contrôles depuis la racine, Node 24
-
-Conserver les trois contrôles de reprise, les vérifications IV-03 et les vérifications IV-04. Le contrôle Chromium du lecteur historique utilise Playwright Python et, si nécessaire, la variable CHROMIUM_PATH.
+Node 24, dépendances npm, Python 3 et Playwright Python 1.56 avec Chromium (ou CHROMIUM_PATH). Le contrôle de continuité relit les manifestes et tickets archivés. Ne pas remplacer les anciennes preuves en exécutant une nouvelle qualification.
 
 ```bash
+set -e
 D=docs/diagnostics/inner-voice
 node "$D/test.mjs"
 node "$D/lecture.mjs"
@@ -26,18 +25,16 @@ python3 -B "$D/iv03/test-lecture.py"
 node --test --test-concurrency=1 tests/inner-voice-*.test.ts tests/sic-resolution-summary.test.ts
 python3 -B "$D/iv04/receipts.py"
 python3 -B "$D/iv04/continuity.py"
+node "$D/iv05/control.test.mjs"
+node "$D/iv05/reserve.mjs" | diff - "$D/iv05/reserve.json"
+node "$D/iv05/compare-actor.mjs"
+node "$D/iv05/check.mjs"
+python3 -B "$D/iv05/browser-check.py" "$D/iv05/browser-reports.json"
+node "$D/iv05/reader.mjs"
+python3 -B "$D/iv05/reader-test.py"
+npm run typecheck
 ```
 
-Pour reproduire les comparaisons natives, lancer en série dans des processus distincts. Le contrôle LIFE utilise également Python 3. Les durées murales restent indicatives. Réutiliser les reçus avant tout nouveau calcul. Ne pas réécrire les preuves de la base antérieure lors d’une qualification de main.
+## Premier point à examiner
 
-```bash
-D=docs/diagnostics/inner-voice/iv03
-node --max-old-space-size=320 "$D/ss11.mjs"
-node "$D/prsm-test.mjs" --replay
-node --max-old-space-size=512 "$D/life.mjs"
-node "$D/ss10.mjs" --native
-```
-
-## Prochaine étape
-
-Suivre [PROMPT-IV-05](PROMPT-IV-05.md). Priorité à la différence entre répétition physique et nouvelle information sous un autre but. Geler la règle de révision et ses conditions d'abstention avant l'intervention. Ne conférer aucun veto de production. Maintenir la séparation entre essais construits et réserve inédite, indépendante de la BCA.
+Suivre [PROMPT-IV-06](PROMPT-IV-06.md). Examiner le retour d'A43 actif et les obligations du plan à A44 et A55, puis remonter jusqu'à leur première apparition. Le premier changement d'action ne suffit pas si l'obligation conduit à refaire le détour. Conserver le témoin de régression A51 → A52 et l'autre côté A70 → A74 de l'exclusion durable. Les neuf sessions restent sans crédit en 240 gestes. La généralité après remise à zéro et le transfert hors famille demeurent ouverts.
