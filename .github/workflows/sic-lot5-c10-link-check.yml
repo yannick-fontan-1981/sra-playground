@@ -15,7 +15,9 @@ jobs:
         with:
           ref: 31fb80b5d353e564ae18fbd18be3bb48f2927bb6
           persist-credentials: false
-          sparse-checkout: docs/diagnostics/sic-clarity-lot-5/c10
+          sparse-checkout: |
+            docs/diagnostics/sic-clarity-lot-5/c10
+            docs/diagnostics/sic-clarity-lot-5/delivery
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -32,7 +34,8 @@ jobs:
       - name: Compare the same actions
         run: |
           python - <<'PY'
-          import json,pathlib
+          import json,pathlib,runpy
+          normalized=runpy.run_path('docs/diagnostics/sic-clarity-lot-5/delivery/compare-live.py')['normalized']
           def first(a,b,p=''):
               if a==b: return
               if type(a)==type(b) and isinstance(a,(dict,list)) and len(a)==len(b):
@@ -42,10 +45,33 @@ jobs:
               return True
           data=json.load(open('docs/diagnostics/sic-clarity-lot-5/c10/fields.json'))
           data.sort(key=lambda e:(e['game']!='SS09',e['n']))
+          counts={'SS09':[0,0,0],'LS20':[0,0,0]}
           for e in data:
               g=e['game']; n=e['n']
               a=json.load(open(f'before/{g}-ordinary.json'))
               path=next(pathlib.Path('after').glob(f'*-{g}-1'))
               b=json.load((path/(g+'-ordinary.json')).open())
-              if first(a['rows'][n-1],b['rows'][n-1],g+str(n)):break
+              assert a['sha']=='3c3f9891d2cb9acfaf9a9b79e71edb9e8093733c' and b['sha']=='31fb80b5d353e564ae18fbd18be3bb48f2927bb6'
+              assert a['verified'] and b['verified'] and not b['errors'] and b['plan']=='sic'
+              for k in ['game','solved','levels','verdict','actions','actionCounts','counts','recoveries','coverage','composed','orange','absent']:
+                  assert a[k]==b[k],(g,n,k)
+              r=b['rows'][n-1]
+              assert not first(normalized(a['rows'][n-1]),normalized(r),g+str(n))
+              f,=[s for s in r['fields'] if not s['recovery'] and s['field']==e['field']]
+              assert f['caption']==('Why' if e['field']=='reason' else 'Observed')
+              assert f['visible'] and f['status']=='composed_qualified' and f['text']==e['text'] and f['variant']=='exact-'+e['signature']
+              assert f['color']=='rgb(227, 225, 223)' and not f['orange']
+              links,ref=[[l for l in d['links'] if l['from']==n] for d in (b,a)]
+              assert links and all(l['verified'] for l in links) and normalized(links)==normalized(ref)
+              indices={n,*[l['target'] for l in links]}
+              boards=[[p for p in d['proofs'] if p['sequence'] in indices] for d in (a,b)]
+              assert len(boards[1])==len(indices) and normalized(boards[0])==normalized(boards[1])
+              counts[g][1]+=1
+              if e['primary']:
+                  assert len(links)==len(r['links'])
+                  counts[g][0]+=1
+                  counts[g][2]+=len(links)
+                  print('C10LINK',g,n,f['caption'],len(links))
+          assert counts=={'SS09':[5,5,55],'LS20':[2,10,17]}
+          print('C10OK',counts)
           PY
