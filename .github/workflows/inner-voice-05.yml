@@ -210,3 +210,27 @@ jobs:
           name: comparison-prsm
           path: receipts/prsm.json
           retention-days: 10
+  ss11:
+    if: contains(github.event.head_commit.message, '[ss11]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [base, observe, active, withdraw, restore, mute, persistent]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node "$D/iv05/control.test.mjs"
+          node --max-old-space-size=4800 "$D/iv05/ss11.mjs" "${{ matrix.mode }}" receipts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actor-${{ matrix.mode }}
+          path: receipts/
+          retention-days: 10

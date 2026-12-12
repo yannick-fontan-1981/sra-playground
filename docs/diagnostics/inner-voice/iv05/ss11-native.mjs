@@ -68,7 +68,7 @@ export async function run({observer,intervention,limit=80}={}){
   });
   const audit=new ChoiceRationaleRecorder({code:'SS11'});
   audit.write=()=>{};
-  const receipts=[],batches=[];
+  const receipts=[],batches=[],commands=[];
   const transport={async request(op){
     const result=await service.handle(op);
     ticket=result.ticket;
@@ -98,6 +98,7 @@ export async function run({observer,intervention,limit=80}={}){
         binding:p.binding.observation_ref,offer:p.offer,released:p.actions.map(a=>a.action_ref),
         facts:choice.facts,criterion:choice.criterion,evidence:choice.evidence};
       observe('prepare',beforeAct);
+      commands.push(structuredClone(action));
       const issued=performance.now();
       board=await backend.dispatch({type:'action',actionId:action.id,...(action.id===6?{data:action.data}:{})});
       const executionMs=performance.now()-issued;
@@ -158,7 +159,7 @@ export async function run({observer,intervention,limit=80}={}){
       assert.equal(verdict.matched,receipts[action-1].matched);
       return {why,check,observed};
     });
-    return {receipts,triplets,batches,overhead,interventionMs,wall:performance.now()-start,
+    return {commands,receipts,triplets,batches,overhead,interventionMs,wall:performance.now()-start,
       source:agent.snapshot.sourceDigest,trace:audit.eventHash.copy().digest('hex')};
   }finally{agent.dispose()}
 }
