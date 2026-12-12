@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "actions": 322,
+    "credits": [
+      82
+    ],
+    "diagnostic": {
+      "inspected": 112,
+      "eligible": 0,
+      "exclusions": {
+        "empty": 57,
+        "noDirectContact": 24,
+        "missingBinding": 31,
+        "ambiguous": 0
+      }
+    },
+    "sha256": "299286718320243bbf69eff8e8ad507452c23ae66a9aa4a0067f6843672bc5ef"
+  },
+  "projection": {
+    "firstDivergence": 85,
+    "credits": [
+      82,
+      111,
+      128
+    ],
+    "perLevel": [
+      82,
+      29,
+      17
+    ],
+    "sha256": "0213aa30f5069558683ec43030a62a3a311fa8913083d3d7dcaa0116958fa9b7",
+    "projections": [
+      {
+        "n": 83,
+        "source": 53,
+        "count": 33834,
+        "length": 29,
+        "revision": false
+      },
+      {
+        "n": 112,
+        "source": 53,
+        "count": 13827,
+        "length": 17,
+        "revision": false
+      }
+    ]
+  }
+}

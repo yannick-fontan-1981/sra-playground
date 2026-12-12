@@ -22,10 +22,12 @@ export function exchangeCoherence() {
   const probes = [];
   let inspected = 0;
   let eligible = 0;
+  // Exclusive first failure per decision. Never modify the native offers.
+  const exclusions = {empty: 0, noDirectContact: 0, missingBinding: 0, ambiguous: 0};
 
   return {
     probes,
-    counts: () => ({inspected, eligible}),
+    counts: () => ({inspected, eligible, exclusions: {...exclusions}}),
     after(observer, before, effect) {
       if (effect.credit) {
         credit++;
@@ -45,6 +47,7 @@ export function exchangeCoherence() {
     consider(ordinary, offers, scene, observation, remaining) {
       if (!credit || !source) return;
       inspected++;
+      let direct = 0;
       const unique = new Map();
       for (const offer of offers) {
         const [step] = offer.steps;
@@ -52,11 +55,19 @@ export function exchangeCoherence() {
         const relevant = offer.kind === 'test_observed_object_interaction' ||
           offer.supportRoute?.purpose === 'measure_exchange_across_gap';
         if (offer.steps.length !== 1 || remaining < 1 || step.select !== undefined ||
-            !target?.object || !relevant || !offer.evidence?.includes(observation.observation_ref)) continue;
+            !target?.object || !relevant) continue;
+        direct++;
+        if (!offer.evidence?.includes(observation.observation_ref)) continue;
         const signature = JSON.stringify([offer.ink, step.from, step.contact, step.action.action_ref]);
         unique.set(signature, offer);
       }
-      if (unique.size !== 1) return;
+      if (unique.size !== 1) {
+        if (!offers.length) exclusions.empty++;
+        else if (!direct) exclusions.noDirectContact++;
+        else if (!unique.size) exclusions.missingBinding++;
+        else exclusions.ambiguous++;
+        return;
+      }
       eligible++;
       const [[signature, offer]] = unique;
       if (offer === ordinary) return;

@@ -21,6 +21,34 @@ export async function measure(policy,observer,continuation){
     if(url.endsWith('/observed-actor-composition.ts')&&policy){
       const key='const choices=[continued,resumeCalibration,calibration,retained,reverseExchangeOffer';
       insert(key,`globalThis.iv07.offerSource=()=>({
+                joint:(path,evidence)=>{
+          const steps=[];
+          for(const part of path.slice(0,Math.min(16,remaining))){
+            const actor=scene.actors.find(a=>a.ink===part.before.selected);
+            if(!actor||actor.ink!==scene.active.ink)break;
+            if(!part.axis){
+              if(!steps.length&&h.available.includes('ACTION6')){
+                const peer=scene.actors.find(a=>a.ink===part.after.selected);
+                if(peer&&!h.guarded.includes(JSON.stringify([actor.ink,actor.cell,'ACTION6',peer.ink])))steps.push(actorSwitch(scene,h,peer));
+              }
+              break;
+            }
+            const d=observedDirections(h,actor.ink).find(d=>key(d.axis)===key(part.axis));
+            if(!d)break;
+            const i=part.before.actors.indexOf(steps.at(-1)?.to??actor.cell);
+            if(i<0)break;
+            const from=part.before.actors[i],to=part.after.actors[i];
+            const tile=tileKey(scene.tiles.get(to));
+            if(h.guarded.includes(JSON.stringify([actor.ink,from,d.action,tile])))break;
+            const step={action:command(d.action),from,to,actor:actor.ink,tile};
+            if(refutedMovement(scene,h,step))break;
+            steps.push(step);
+            if(part.before.extra!==part.after.extra||part.before.loads.join()!=part.after.loads.join()||part.before.open!==part.after.open||part.before.actors[1-i]!==part.after.actors[1-i])break;
+          }
+          if(!steps.length)return;
+          return {ink:steps[0].select??scene.active.ink,kind:'test_complete_destination_arrangement',score:960-steps.length,
+            steps,destinations:scene.goals,...(steps.at(-1).to?{target:steps.at(-1).to}:{}),evidence};
+        },
         original:[...frontier,...directOffers],
         directions:ink=>observedDirections(h,ink),
         paths:()=>scene.actors.flatMap(actor=>{
