@@ -12,7 +12,6 @@ const colors = [cool,warm];
 export const gateX = [15,48], keyX = [12,51], choiceX = [22,41];
 const lampX = [12,20,28,36,44,52];
 const gems = [[9,10],[14,1],[12,11],[13,8],[6,7],[15,2]];
-const zoomSpot = won=>won?[5,54]:[32,14];
 const center = 32;
 const emblems = [
   [62,99,65,65,65,99,62],
@@ -40,7 +39,6 @@ export function region(x,y,s) {
   };
   if (box(3,3,3,3)) return 'reset';
   if (box(60,3,3,3)) return 'speed';
-  if (box(...zoomSpot(s.round.won),5,5)) return 'zoom';
   if(s.round.won) return key(32,53,8,6) ? 'reset' : null;
   if (box(5,54,4,4)) return s.replay?'replay':null;
   if (box(58,54,4,4)) return 'hint';
@@ -148,12 +146,6 @@ export function raster(s, fx={}) {
     rect(x-1,2,3,1,glint);
     if(n<s.cleared) dot(x-1,3,0);
   });
-
-  // A gesture on this icon changes only the viewing scale.
-  const [zx,zy]=zoomSpot(r.won);
-  beveled(zx,zy,5,5,3); beveled(zx,zy,4,4,4);
-  marks(zx,zy,3,3,0);
-  for(const dx of [-1,1]) for(const dy of [-1,1]) dot(zx+2*dx,zy+2*dy,1);
 
   if (r.won) {
     // Six faceted lights above a trophy. The lower key starts a new run.

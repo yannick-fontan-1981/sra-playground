@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 1e98e07d643287863ee7743ad6dd42fdd2696c3c
+          ref: 7271e91e65121ef433e1ff94d66870b32095aa19
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -20,7 +20,7 @@ jobs:
       - name: Build the exact qualified source
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^{tree})" = "219e2d66f5c960e94b7b917933379e7cfdd9983b"
+          test "$(git rev-parse HEAD^{tree})" = "0fb28498c9512eb4e607d177f7c407fa4e5cb09c"
           npm ci > /tmp/install.log
           npm run build > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log | cut -c1-200; exit 1; }
           git diff --exit-code --stat
@@ -30,7 +30,16 @@ jobs:
           find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > /tmp/bundle/files.sha256
           sha256sum dist/index.html dist/assets/*js
           tar cf /tmp/bundle/dist.tar dist
+      - name: Cross-check both timelines after integration
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-runtime/node_modules/playwright/index.mjs
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > /tmp/playwright.log 2>&1
+          "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install chromium >> /tmp/playwright.log 2>&1
+          node scripts/verify-sic-lot1-ordinary.mjs browser /tmp/bundle/timelines ISOS,GIGO
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: sic-c11-build
           path: /tmp/bundle
