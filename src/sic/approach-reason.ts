@@ -27,9 +27,9 @@ function selectForJump(f: CarrierChoiceFacts) {
     const goal = f.purpose === 'solve' ? action('leave', { object: count('piece', 1),
       destination: { preposition: 'in', term: noun('group', { modifier: 'tracked' }) } })
       : f.purpose === 'reduce' ? action('remove', { object: noun('piece', { article: 'a' }) })
-      : action('reveal', { object: noun('region', { modifier: 'unmeasured', article: 'a' }) });
-    clauses.push(action('require', { subject: noun('route', { modifier: 'lowest-cost' }),
-      object: count('command', comparison.commandCost), purpose: goal }));
+      : action('test', { object: noun('view', { modifier: 'new', article: 'a' }) });
+    clauses.push(action('find', { subject: noun('model'), object: noun('route', { modifier: 'lowest-cost',
+      of: count('command', comparison.commandCost) }), purpose: goal, tense: 'past' }));
     if (comparison.firstOperationCount > 1) clauses.push(action('compare', { subject: noun('search'),
       object: count('move', comparison.firstOperationCount, undefined, 'initial'), tense: 'past' }));
   } else if (!f.retained || f.comparison) return;

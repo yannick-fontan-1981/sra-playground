@@ -67,18 +67,18 @@ function programReason(c: CapturedChoiceRationale) {
       modifier: dx < 0 ? 'leftward' : dx > 0 ? 'rightward' : dy < 0 ? 'upward' : 'downward' }),
       purpose: action('reach', { object: aim }) });
   } else if (turn === 1) {
-    why = action('rotate', { subject: stage, tense: 'should', object: piece,
+    why = action('rotate', { subject: stage, tense: 'should', object: piece, manner: 'clockwise',
       destination: { preposition: 'by', term: count('turn',1,undefined,'quarter') },
-      purpose: action('match', { object: noun('orientation',{of:aim}) }) });
+      purpose: f.goalPose ? action('match', { object: noun('orientation',{of:aim}) }) : action('reach',{object:aim}) });
   } else if (resize === -1 || resize === 1) {
     why = action(resize < 0 ? 'reduce' : 'increase', { subject: stage, tense: 'should', object: noun('size',{of:piece}),
-      destination: { preposition: 'by', term: count('cell',1) }, purpose: action('match',{object:noun('size',{of:aim})}) });
+      destination: { preposition: 'by', term: count('cell',1) }, purpose: f.goalPose ? action('match',{object:noun('size',{of:aim})}) : action('reach',{object:aim}) });
   } else return;
-  const control = noun('switch', { location: site(selected[0]+1, selected[1]+1) });
+  const control = reference('switch', f.bit! + 1);
   return sentences(why, action('remain', { subject: count('edit',current),
     destination: { preposition: 'in', term: noun('instruction', {article:'this'}) } }),
-    action(nextOn ? 'activate' : 'deactivate', { object: control,
-      ...(current > 1 ? {state:'first' as const} : {purpose:action('complete',{object:noun('pattern',{modifier:'measured'})})}) }));
+    action(nextOn ? 'activate' : 'deactivate', { object: control, location: site(selected[0]+1, selected[1]+1),
+      ...(current > 1 ? {} : {purpose:action('complete',{object:noun('pattern',{modifier:'measured'})})}) }));
 }
 
 // Agreement on a repair is independent of the number of earlier clicks
@@ -96,7 +96,7 @@ function repairReason(c: CapturedChoiceRationale) {
     && (o.point[0] > x || o.point[0] === x && o.point[1] >= y))
     || new Set(f.candidates.map(o=>o.point.join())).size !== f.candidates.length) return;
   const trials = f.priorRewrites;
-  if (!trials.every(t => t?.address && t.ref && c.evidence.includes(t.ref) && t.actual === t.expected
+  if (!trials.every(t => t?.address && t.ref && c.evidence.includes(t.ref) && natural(t.expected) && t.actual === t.expected
     && t.expected !== f.before && Array.isArray(t.hypotheses) && t.hypotheses.includes('observed_local_rewrite'))
     || new Set(trials.map(t=>t.address)).size !== trials.length) return;
   const matches = trials.filter(t=>t.expected === f.expected).length;
@@ -106,8 +106,10 @@ function repairReason(c: CapturedChoiceRationale) {
       destination:{preposition:'for',term:selected}}),
     action('rank',{subject:noun('boardOrder',{article:undefined}),object:noun('cell',{article:'this'}),state:'first',
       destination:{preposition:'among',term:count('repair',f.candidates.length,undefined,'tied')}}),
-    ...(trials.length ? [action('produce',{subject:count('click', matches, trials.length > matches ? trials.length : undefined, 'earlier'),
-      object:color(f.expected),origin:color(f.before),tense:'past'})] : []),
+    ...(trials.length === 1 ? [action('produce', { subject: noun('click', { article: 'a', modifier: 'earlier' }),
+      object: color(trials[0].expected), origin: color(f.before), tense: 'past' })]
+      : trials.length ? [action('produce', { subject: count('click', matches, trials.length > matches ? trials.length : undefined, 'earlier'),
+        object: color(f.expected), origin: color(f.before), tense: 'past' })] : []),
     f.stepEffectKnown ? action('use',{object:noun('change',{modifier:'measured'}),purpose:action('restore',{object:noun('pattern')})})
       : action('test',{subject:noun('click',{article:'this'}),object:noun('change',{modifier:'predicted'}),manner:'in place'}));
 }

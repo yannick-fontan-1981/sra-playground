@@ -3,6 +3,8 @@
 
 Branche `codex/sic-clarity-lot-3` à `e11361ea`. Dernier main observé `405f7fb9`, après les lots 2, 4, 5 et Prismes. Avant tout rejeu, [baseline-26.py](baseline-26.py) rapproche les 18 archives du manifeste S25, les lectures appariées, le préfixe Chromium, ses 12 témoins et les 62 compléments. [Référence](series-26-baseline.json) des 3 583 blancs. Les candidats restent orange tant que leur preuve et leur lecture ne sont pas toutes deux qualifiées.
 
+Rapprochement GitHub 49001346747 réussi. [Cartographie par famille](series-26-families.json). Première lecture des trois champs sur les reçus S25 à `a436f86a`, run 49001779428. Projection réussie, deux erreurs de typage à corriger dans la passe suivante, aucun nouveau blanc à ce stade. Les retours à plusieurs clauses doivent être comparés intégralement.
+
 ## Série 25 · Qualifiée · 21 jeux
 
 Branche `codex/sic-clarity-lot-3`, reprise à `a892ea9f7bde40ee8f3b8d13615660591a5d0441`, production qualifiée `086fb05d8d0edc80edbd45ade523a50928c49cff`. La [base](series-25-baseline.json) et les archives de S24 ont été relues avant les rejeux. Le [manifeste](series-25-manifest.json) contient les sources, les empreintes et les identifiants à réutiliser. Dernier `main` synchronisé `7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6` avec les apports de la PR 321 et de la PR 326. La [relecture des 19 jeux intégrés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48878044304) reprend le code commun à `7c2d701f31a36be5a2ae26c659b527cc5245bbd3`.

@@ -72,7 +72,7 @@ function railReturn(f: CarrierChoiceFacts, receipt: DirectionalReturn, { before,
     const ink = rim(before, from);
     if (ink === undefined || rim(after, to) !== ink || rim(before, to) !== undefined || rim(after, from) !== undefined
       || !same(patch(before, from, g.unit), patch(after, to, g.unit))) return;
-    const cargo = [0, 2, 3].filter(i => points(a[i]) && a[i].some((v: NativePoint) => same(v, p)));
+    const cargo: number[] = [0, 2, 3].filter(i => points(a[i]) && a[i].some((v: NativePoint) => same(v, p)));
     if (cargo.length) {
       // The packed columns distinguish a token, a portable support and an
       // auxiliary piece. The outline alone cannot distinguish these roles.
@@ -87,7 +87,8 @@ function railReturn(f: CarrierChoiceFacts, receipt: DirectionalReturn, { before,
       const manner = d[0] === 1 ? 'one cell right' : d[0] === -1 ? 'one cell left' : d[1] === 1 ? 'one cell down' : 'one cell up';
       steps.push(action('carry', { subject: noun('outline', { modifier: 'rail' }), object, manner,
         origin: from.center, destination: { preposition: 'to', term: to.center }, tense: 'past' }));
-      const jump = f.pendingJump, path = f.path, remaining = jump?.railMoves;
+      const jump: CarrierChoiceFacts['pendingJump'] = f.pendingJump;
+      const path: unknown = f.path, remaining: number | undefined = jump?.railMoves;
       if (jump && remaining && Number.isSafeInteger(remaining) && remaining > 0 && Array.isArray(path)
         && path[remaining]?.[0] === 'jump' && points([path[remaining][1], path[remaining][2]])
         && same(path[remaining][1], jump.source) && same(path[remaining][2], jump.landing)

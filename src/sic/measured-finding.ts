@@ -1,3 +1,4 @@
+import { observedRouteStep } from './visible-route-step.ts';
 import { observedLayoutStep } from './layout-return.ts';
 import { measuredPointReturn } from './measured-point-return.ts';
 import { observedContactSelection } from './contact-selection.ts';
@@ -90,6 +91,10 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
   if (!previous || !next || Number(previous[1]) + 1 !== Number(next[1])
     || (check.boardFingerprint && check.boardFingerprint !== next[2])) return;
   try {
+    if (!won && boards && /^(?:lattice|highlighted-route|indicated-jump|layered-fit|orientation)\./.test(choice.criterion)) {
+      const step = observedRouteStep(choice, receipt, boards);
+      if (step && isReasoningClause(step)) return step;
+    }
     if (!won && boards && (check.family === 'sic_compose_measured_supports' || check.family === 'sic_match_observed_pattern_layout')) {
       const step = observedLayoutStep(choice, receipt, boards);
       if (step && isReasoningClause(step)) return step;

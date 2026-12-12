@@ -9,7 +9,7 @@ type Candidate = { member?: NativePoint; receptor?: NativeBox; gap: number; inpu
   sharedClickUnavailable?: boolean; recipe?: Recipe };
 type Selection = { compared: Candidate[]; criterion: string; gap: number; immediate?: boolean; reserved?: number; supplyPreserved?: boolean };
 const natural = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0;
-const box = (b: unknown): b is NativeBox => Array.isArray(b) && b.length === 4 && b.every(natural) && b[0]<=b[2] && b[1]<=b[3];
+const box = (b: unknown): b is NativeBox => Array.isArray(b) && b.length === 4 && b.every(natural) && b[0]! <= b[2]! && b[1]! <= b[3]!;
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const center = ([x,y,r,b]: NativeBox): NativePoint => [(x+r)/2,(y+b)/2];
 const valid = (s: Square) => !!s && box(s.box) && natural(s.color) && s.side === s.box[2]-s.box[0]+1
@@ -47,7 +47,8 @@ export function splitMaterialStep(c: CapturedChoiceRationale) {
     || distance(a.point,b.point)!==s.gap || !same(first,a) && !same(first,b) || r.input!==a.color || r.inputSide!==a.side) return;
   const second=same(first,a) ? b : a;
   if (f.intent==='merge') {
-    if (!s.immediate || removed.length!==2 || !same(removed[1],second) || selected.sharedClickUnavailable!==false
+    if (s.compared.some(o=>o.gap<s.gap && !o.sharedClickUnavailable)
+      || !s.immediate || removed.length!==2 || !same(removed[1],second) || selected.sharedClickUnavailable!==false
       || r.output!==next.color || r.outputSide!==next.side || next.side<=first.side) return;
   } else if (f.intent!=='approach' || s.immediate!==false || removed.length!==1 || !match(first,next)
     || !s.compared.every(o=>o.sharedClickUnavailable) || distance(next.point,second.point)>=s.gap) return;
@@ -63,7 +64,9 @@ export function splitReason(c: CapturedChoiceRationale) {
     ? action('form',{subject:squares,tense:'should',object:noun('square',{ink:next.color,article:'a',location:at(next.box)})})
     : action('lack',{subject:squares,object:noun('click',{article:'a',modifier:'shared'})});
   const plan=c.facts.intent==='merge'
-    ? action('use',{object:noun('click',{modifier:'shared'}),purpose:action('prepare',{object:noun('material',{modifier:'required'})})})
+    ? action('have', { subject: noun('pair', { article:'this' }), object: noun('gap', { modifier:'smallest' }),
+      destination: { preposition:'among', term:noun('pair', { plural:true, modifier:'eligible',
+        with:noun('click',{article:'a',modifier:'shared'}) }) } })
     : action('move',{object:noun('square',{location:at(first.box)}),destination:{preposition:'toward',term:at(second.box)},
         purpose:action('prepare',{object:noun('merge')})});
   return sentences(why,plan,...(reserved ? [action('preserve',{object:count('square',reserved,undefined,'reserved'),
