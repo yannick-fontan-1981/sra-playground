@@ -52,3 +52,63 @@ Le panneau fermé ne fournit aucun texte. Les panneaux ouverts donnent les même
 > **Used at A296** — The next plan relies on the passage staying open without the departing piece.
 
 Ces dialogues sont extraits des journaux Chromium. La vérification automatique couvre le contenu, les couleurs, l’ordre et les liens. Elle ne mesure pas la compréhension par des lecteurs découvrant les jeux. Aucune étude humaine réalisée.
+
+## Témoins natifs après gel
+
+Le [run 48994426693](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48994426693) a démarré sur `e74803e5b3e189911ee6250bb0c112c1394cfb9a`. Les bancs [PRSM](../iv06/prsm.mjs) et [LIFE et SS10](../iv05/protected.mjs) n’importent aucun module expérimental SS11 d’IV-07. Ces témoins vérifient les acquis antérieurs. Ils ne mesurent pas l’effet de la nouvelle politique dans ces trois jeux.
+
+**PRSM**. Neuf processus frais depuis L1, 258 gestes au total. Après les mêmes 23 premiers retours, la référence, l’observation et le retour arrière cliquent à gauche à A24 et terminent en 29 gestes. L’induction, la restauration et la restitution masquée cliquent à droite et terminent en 28. Six crédits partout. Supprimer l’étiquette de séparation à A17, le premier épisode positif ou l’épisode négatif produit chaque fois une absence de règle et rétablit 29 gestes. Le retrait à budget et image identiques modifie bien la proposition. A18 ne teste pas la séparation. La preuve A17 est utilisée à A24. La nouvelle révision à A24 reste sans consommateur prouvé.
+
+> **A20 · Question** — Does this shape always separate the connections?
+>
+> **Answer** — No. They stayed together. This time I already had a reading.
+>
+> **Recorded revision** — Drop the broader claim. Keep the initial tie-break only when no reading is known.
+
+**LIFE**. Les six sessions reproduisent les trois crédits en 14 + 14 + 18 gestes. Le retrait du modèle à la première correspondance supprime la lecture A37 → A38 du registre expérimental. A45 → A46 subsiste. La mémoire propre du spécialiste conserve les deux livraisons et les 46 commandes sont identiques.
+
+**SS10**. Cinq sessions retrouvent les mêmes 307 tickets, 115 séries et cinq crédits en 73 + 114 + 62 + 40 + 18 gestes. L’observation et les trois réparations réussies examinent 63 retours et gardent 31 fins de série silencieuses. La référence sans sonde ne compte aucune inspection. Les contrôles relisent notamment la sélection et sa reprise T244 → T245, la contradiction T254 et la récupération avant T255, le maintien T295 et sa lecture à T296, le transfert T301 et le crédit T307.
+
+Quand on efface l’accès puis qu’on retire au réparateur la seule preuve du maintien indépendant, T296 devient un clic au lieu de *Down*. Le spécialiste retrouve le maintien à T332. La panne provoquée coûte 41 gestes supplémentaires sur le dernier niveau, soit 348 tickets et 140 séries sur la campagne. Cette branche distincte examine 71 retours dont 34 fins silencieuses. Aucun gain de 41 gestes n’est attribuable au contrôleur sur la référence intacte.
+
+> **Question, missing access** — The access record is missing. Can I restore it?
+>
+> **Answer, witness available** — The opening was verified. The reflector held the mark alone when the piece left.
+>
+> **Answer, witness withheld** — The access test succeeded. I cannot verify what kept the passage open.
+
+La [comparaison](controls-native.mjs) retrouve les reçus IV-06 hors durées. Les sept archives relues localement reproduisent à l’octet près le [rapport de 21 sessions](controls-native.json) de l’artefact 16625052591, SHA-256 `17b97c0cb65c8354191b9102f12fdd7ff23e863854899ef6a607a413ecbe4325`. Les temps cumulés des processus natifs atteignent 163,59 s pour PRSM, 104,39 s pour LIFE et 395,08 s pour SS10. Le plus grand temps d’instrumentation directe est de 53,199 ms, sous le plafond de 2 000 ms par parcours. Le run SS11 séparé à ce même commit a rencontré un [échec d’import](ADDENDUM.md).
+
+## Refaire les vérifications
+
+Depuis la racine, avec Node 24, npm ci et Python 3 avec Playwright et Chromium. La première commande vérifie les archives, la continuité et les tests de reprise. Le dernier appel relit les 21 témoins expérimentaux. Les mesures de temps sont celles des reçus et ne sont pas reproduites par cette lecture.
+
+```bash
+set -e
+D=docs/diagnostics/inner-voice
+bash "$D/iv07/controls-resume.sh"
+node "$D/iv07/controls-parent.mjs"
+python3 -B "$D/iv06/browser-verify.py" "$D/iv07/controls-browser.json"
+node "$D/iv07/controls-native.mjs"
+```
+
+Pour les parcours complets, le [workflow](../../../../.github/workflows/inner-voice-iv07-controls.yml) distingue le panneau ordinaire sur le code avant gel et les témoins natifs au gel. Pour produire de nouveaux reçus de ces témoins en série, prévoir également NumPy et Pydantic 2. Le dossier de travail est neuf. Les scripts de comparaison n’interviennent qu’après la dernière partie.
+
+```bash
+set -e
+D=docs/diagnostics/inner-voice
+OUT=$(mktemp -d)
+for m in base observe full proofRemoved positiveRemoved negativeRemoved restore mute rollback
+do
+  node "$D/iv06/prsm.mjs" "$m" "$OUT"
+done
+for g in LIFE SS10
+do
+  for m in base observe active withdraw restore mute
+  do
+    node "$D/iv05/protected.mjs" "$g" "$m" "$OUT"
+  done
+done
+node "$D/iv06/prsm-check.mjs" "$OUT"
+node "$D/iv07/controls-native.mjs" "$OUT"
+```
