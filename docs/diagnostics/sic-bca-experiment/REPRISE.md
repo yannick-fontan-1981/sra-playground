@@ -1,3 +1,7 @@
+# BCA-02d · Série 1 · Reprise et prévisions · 12 décembre 2026
+
+Branche `experiment/sic-bca-02d-reversibilite-20261212` depuis `c9db72b10abd18c2640c11734213450bd06efbea`. [Prévisions avant code et reprise](BCA-02d/PROTOCOLE.md). Contrôles de 02 et 02b réussis, six reçus de 02c reproduits à l’octet. A51 et A52 utilisent le même point dans deux rôles différents. Étape suivante, isoler les candidats résiduels et comparer les prévisions avant les 220 envois. Aucun changement de SIC ni des archives.
+
 # BCA-02c · Clôture hors ligne · 12 décembre 2026
 
 **La seconde visite peut être nécessaire pour ouvrir sans que sa valeur soit nécessaire pour répondre.** [Bilan et reproduction](BCA-02c/README.md) · [Contrat sans autorité de commande](BCA-02c/CONTRAT.md) · [Prompt BCA-02d](BCA-02c/PROMPT-BCA-02d.md).
