@@ -2,7 +2,7 @@
 
 La BCA demande ce que le monde devrait faire après un geste. Inner Voice demande ce que ce retour autorise le solveur à conclure, à conserver et à changer dans son plan. Par exemple, une commande peut ouvrir un accès sans fournir la valeur cherchée. Quelle partie du plan faut-il alors revoir ?
 
-Les douze questions sont des **propositions** pour le *Resolution Summary*. Chaque entrée indique quand intervenir, quelle comparaison faire et quand laisser le plan se poursuivre. Les preuves concernent le moteur de départ à [e2b16336](https://github.com/yannick-fontan-1981/sra-playground/commit/e2b163365c6dbd3c8e41c51d9d56ef4502ce8864).
+Les douze questions sont des **propositions** pour le *Resolution Summary*. [Le prototype](BILAN.md) éprouve CR01, formule CR02 et CR03 et vérifie certains aspects de CR11. Chaque entrée indique quand intervenir, quelle comparaison faire et quand laisser le plan se poursuivre. Les preuves concernent le moteur de départ à [e2b16336](https://github.com/yannick-fontan-1981/sra-playground/commit/e2b163365c6dbd3c8e41c51d9d56ef4502ce8864).
 
 - **Mesuré** renvoie à un retour ou à un essai contrôlé documenté. **Local** indique ce qu'un mécanisme particulier sait déjà faire.
 - **Cas à tester** signale une limite ou un contraste tiré des [lectures de la campagne F][F]. Ces situations servent à construire des tests. Elles ne démontrent aucune intervention d'Inner Voice.
@@ -14,7 +14,7 @@ Les douze questions sont des **propositions** pour le *Resolution Summary*. Chaq
 
 Après un retour mixte, comparer séparément les liaisons avant et après le clic, puis chercher le changement qui attribuerait une valeur à une source. À A17, les lecteurs visent désormais deux sources distinctes. Aucune mesure n’est validée. Conserver cette observation, réexaminer la préférence pour cette commande et laisser la valeur inconnue. Une nouvelle animation sans liaison identifiable ne confirme aucun de ces effets.
 
-**Mesuré.** [PRSM A17][A17] supprime le rappel de séparation dans la [mémoire locale][M]. Le coût de cette suppression reste inconnu. [WA30 A548][F] fournit un second cas à tester. La pièce bouge, mais manque la destination prévue.
+**Mesuré.** [PRSM A17][A17] supprime le rappel de séparation dans la [mémoire locale][M]. Le [banc isolé](BILAN.md) retrouve un gain d’un geste en protégeant le rappel aussi à A18 et A20. Le coût en production reste inconnu. [WA30 A548][F] fournit un second cas à tester. La pièce bouge, mais manque la destination prévue.
 
 ## CR02 · Retrouver la provenance du fait utilisé
 
@@ -102,7 +102,7 @@ Quand **Why** attribue un choix à un fait, vérifier qu’il existait avant le 
 
 Quand la même erreur de méthode revient, proposer une règle révisable avec ses conditions d’emploi. Par exemple, conserver séparément les effets de CR01 si chacun possède sa propre preuve. Prédire un cas de réussite, un cas ambigu et un cas qui impose de retirer le rappel. Comparer ancienne règle, candidate et retrait ciblé sur des situations réservées. Si la candidate persiste malgré une liaison clairement inchangée ou dégrade les acquis, la laisser inactive et archiver le contre-exemple.
 
-**Mesuré localement.** [Le retrait du rappel dans PRSM][T] porte le parcours de 29 à 33 gestes. Il évalue le rappel existant dans son ensemble. L’effet d’une nouvelle règle à A17 et son [transfert en aveugle][B] restent à mesurer.
+**Mesuré localement.** [Le retrait du rappel dans PRSM][T] porte le parcours de 29 à 33 gestes. Il évalue le rappel existant dans son ensemble. Le [gain local d’IV-02](BILAN.md) porte sur une règle conçue à la main. Son acquisition et son [transfert en aveugle][B] restent à mesurer.
 
 [F]: ../sic-bca-experiment/inventaire/lectures.csv
 [G]: ../sic-bca-experiment/LACUNES.md

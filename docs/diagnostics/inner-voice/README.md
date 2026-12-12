@@ -1,0 +1,83 @@
+# Inner Voice · Quand une explication change la décision suivante
+
+**Question directrice.** Le SRA peut-il relire ce qu’il s’était engagé à vérifier, découvrir qu’il a tiré une conclusion trop large et corriger son prochain choix ?
+
+[Essai et résultats](BILAN.md) · [Relecture interactive](Inner-Voice.html) · [12 cohérences du raisonnement](COHERENCES.md) · [Resolution Summary](RESOLUTION-SUMMARY.md) · [Transformation](TRANSFORMATION.md) · [Reprise IV-03](REPRISE.md)
+
+Une première expérience sur Prismes donne **28 gestes contre 29** avec la même famille de décision isolée. Le changement se joue à A24. Le lecteur droit est préféré parce que le SRA a séparé deux conclusions sept gestes auparavant et conservé la portée de l’une d’elles. On peut retirer cette preuve et retrouver le choix de gauche. L’intégration dans SIC, la généralisation et l’apprentissage autonome restent à établir.
+
+## Une explication adressée au lecteur et au solveur
+
+Prenons la phrase « Je vais utiliser ce lecteur pour obtenir la mesure manquante ». Elle cache plusieurs engagements. Le lecteur vise-t-il bien la bonne source ? L’affichage indique-t-il d’où vient le symbole ? Une commande peut-elle rendre la source accessible sans donner sa valeur ? Le travail d’explication oblige le système à représenter ces propositions séparément.
+
+Pour chaque proposition, il faut pouvoir retrouver **qui soutient quoi, sur quelle preuve, à quel moment et jusqu’à quand**. Le texte anglais permet au lecteur de contester une attribution. La structure utilisée pour produire cette phrase donne au contrôleur le moyen d’examiner la même attribution. Une phrase incomplète peut révéler un manque de données, une inférence abusive ou un simple défaut de rédaction. Seuls les deux premiers justifient de rouvrir le raisonnement.
+
+| Moment | Ce que le lecteur trouve dans le résumé | Ce que le contrôleur peut interroger |
+| --- | --- | --- |
+| Intention | **Why** situe le geste dans le plan et expose l’alternative. | Qu’est-ce qui fait préférer ce geste maintenant ? |
+| Prédiction | **Check** indique où regarder et ce qui devrait changer. | Quelle observation départage les hypothèses ? |
+| Confrontation | **Observed** décrit le retour et les limites de ce qu’on peut en déduire. | Quelle proposition est confirmée, contredite ou encore indécidable ? |
+| Dialogue | **Question** et **Answer** donnent une objection et la preuve qui y répond. | L’essai portait-il sur la règle que je suis sur le point d’écarter ? |
+| Autorégulation | **Revision** précise ce que le SRA vient effectivement de modifier. | Quel fait, quelle priorité ou quelle condition de reprise a changé ? |
+| Réemploi | **Used at** relie la révision à la décision qui s’en sert. | Sans cette preuve, le même écran aurait-il produit un autre choix ? |
+
+Dans [la relecture](Inner-Voice.html), commencer à A24, ouvrir **Evidence · A17**, puis revenir par **Used at A24**. Basculer entre « Référence » et « Avec révision ». Examiner aussi A2 et A6. La même question sur la répétition conduit à changer de lecteur dans un cas, à conserver le même dans l’autre. Les formulations préécrites restent orange. Le [contrat de présentation](RESOLUTION-SUMMARY.md) décrit l’intégration au résumé ordinaire et les conditions d’admission du texte dynamique.
+
+## Six travaux qui se rejoignent
+
+### 1. Décrire les cohérences du raisonnement
+
+La morphologie identifie des objets et des indices. La BCA formule ce qui devrait se produire dans le jeu. Les [cohérences du raisonnement](COHERENCES.md) examinent ce que SIC a le droit d’en conclure. Une seule observation peut confirmer un effet et en démentir un autre. Une bonne réponse peut rester compatible avec deux règles.
+
+Le catalogue initial comprend douze contrôles. CR01 intervient dans la mémoire du banc expérimental. CR02 et CR03 formulent des questions de provenance et de répétition sur les choix existants. Pour CR04 à CR12, les exemples documentent des besoins ou des capacités locales à examiner. L’objectif est de trouver les occasions où un contrôle s’applique, les contre-exemples et le coût de ses interventions dans les 109 jeux de référence. Prismes reste extérieur à ce corpus.
+
+### 2. Faire naître les questions au bon moment
+
+Le contrôleur ouvre une question quand une prémisse manque, qu’un retour mêle plusieurs effets, qu’un choix se répète sans progrès établi ou que deux hypothèses prescrivent des gestes différents. Il commence par rechercher les preuves déjà acquises. Si un fait manque, il peut demander au planificateur une expérience qui distinguerait les hypothèses. Une réponse indéterminée est recevable.
+
+Une question doit désigner le choix qu’elle pourrait changer. Priorité aux objections qui empêchent une erreur irréversible ou une perte de preuve. Puis viennent les questions qui départagent deux plans exécutables. Les détails sans incidence sur le choix restent consultables à la demande. Un nouveau passage sur la même question demande une preuve ou une alternative nouvelle. Sinon, rendre la main au moteur en signalant l’incertitude.
+
+### 3. Construire un dialogue intérieur vérifiable
+
+Le raisonnement propose un geste et ses raisons. Le contrôleur formule une objection précise. Le détenteur de la preuve répond. Une objection non résolue peut conduire à rechercher une observation, à conserver deux hypothèses ou à suspendre le plan. Ces rôles peuvent être exécutés par des fonctions symboliques déterministes. Le lecteur doit pouvoir passer d’une réplique à son fait source.
+
+Exemple traduit de l’expérience, au retour d’A18.
+
+> **Question** — Est-ce que je viens de tester une deuxième fois la séparation des lecteurs ?
+>
+> **Réponse** — Ils pointaient déjà vers deux sources différentes avant mon clic.
+>
+> **Révision** — Je garde la preuve précédente. Je pourrai retester la séparation quand les lecteurs viseront de nouveau la même source.
+
+Le lien avec A24 n’apparaît qu’en relecture, après la décision consommatrice. Un système capable de se décrire et de se corriger accomplit ici une fonction métacognitive. L’essai ne donne aucune information sur l’existence d’une expérience subjective.
+
+### 4. Rendre la métacognition transversale
+
+Chaque stratégie possède ses savoirs sur les objets. La partie commune doit pouvoir raisonner sur les **buts, conditions, propositions, preuves et conséquences** sans connaître la forme des lecteurs ou des pièces. Le premier rapprochement proposé est celui de Prismes et [LIFE](../../migration/lot1-retained-material-parent.md). Dans Prismes, établir l’accès ne livre pas la valeur. Dans LIFE, obtenir la bonne orientation ne satisfait pas encore la demande de livraison.
+
+Pour une même règle, conserver le même contrôleur et changer l’interprétation des observations. Un nom de jeu, un niveau, un point ou une séquence de référence restent hors de la règle. Mesurer les fausses objections sur les trajectoires déjà correctes. Vérifier également les abstentions, les stratégies écartées et les récupérations par une autre famille.
+
+### 5. Donner au dialogue une autorité progressive
+
+Commencer en observation, puis comparer la proposition à ce que le moteur fait déjà. Une intervention limitée peut préserver un fait, retirer une préférence, rouvrir un objectif ou demander un test. Chaque opération est portée par le mécanisme qui possède cet état. Un constat de doute ne libère aucune action. L’arbitrage, les gardes et le budget natifs restent responsables du geste.
+
+Réserver la délibération aux frontières des décisions. Une séquence déjà justifiée continue tant que ses prémisses et retours le permettent. Une contradiction ferme la séquence, les gestes exécutés sont réconciliés une fois, puis la question remonte au raisonnement. Comparer le coût en gestes, temps, ruptures de série et effets physiques. Une meilleure explication seule ne justifie aucune régression.
+
+### 6. Transformer la méthode de raisonnement
+
+La question devient « Quelle habitude m’a conduit à cette erreur et dans quelles situations dois-je la changer ? ». Le [protocole de transformation](TRANSFORMATION.md) relie les objections récurrentes aux travaux EBG et G. Le SRA devra extraire lui-même une règle candidate, prédire un échec, conserver la version précédente, tester la nouvelle sur des épisodes réservés et pouvoir la retirer. Effacer la mémoire d’une partie permettra de distinguer une règle acquise d’un simple souvenir. La règle d’IV-02 est écrite par le concepteur.
+
+## Feuille de route et preuves attendues
+
+| Étape | Travail | Condition de passage |
+| --- | --- | --- |
+| IV-01 · Révision | **Mesurée** sur Prismes. Dissocier deux effets à A17. | Le [test initial](PROTOCOLE.md) localise le changement de mémoire et sa disparition à A18. Aucun geste gagné. |
+| IV-02 · Portée | **Mesurée** sur la même famille. Interroger les contre-exemples à A18 et A20. | [Retrait du rôle à A24](BILAN.md) sur une image commune, retour à 29 gestes sans preuve. |
+| IV-03 · Dialogue commun | Relier les explications de Prismes et LIFE à un contrôle commun, en observation. | Même règle sur les deux représentations, contre-exemples, silence justifié et aucune altération des gestes. |
+| IV-04 · Lecture ordinaire | Intégrer les répliques au *Resolution Summary*, y compris les suspensions sans geste. | Vérifier dans Chromium les liens, le temps des phrases et les admissions. Mesurer ce qu’un nouveau lecteur sait expliquer. |
+| IV-05 · Autorégulation native | Comparer l’intervention et ses retraits avec le moteur complet, puis sur deux transferts réservés. | Identifier la première décision différente, son coût, ses effets et le rôle effectif du spécialiste. |
+| IV-06 · Couverture | Rattacher les douze contrôles à l’inventaire des 109 jeux et approfondir les lacunes par lots. | Pour chaque jeu, renseigner les occasions, les preuves, les interventions, les faux positifs et les inconnues. Conserver les échecs. |
+| IV-07 · Transformation | Faire produire une règle révisable à partir d’un épisode et de son explication. | Test à froid sur cas inédits, retrait de l’épisode formateur et de la règle, maintien des acquis et retour arrière vérifié. |
+| IV-08 · Généralisation | Comparer la supervision commune aux stratégies locales. | Décider par famille de l’activation, du secours ou du maintien de l’existant après transfert et contrôles de régression. |
+
+**Premier objectif de la reprise** · [IV-03](REPRISE.md). Le protocole indépendant de provenance de la BCA garde sa réserve. Son résultat pourra éclairer la conception d’Inner Voice sans faire servir sa cible au développement de ce chantier.

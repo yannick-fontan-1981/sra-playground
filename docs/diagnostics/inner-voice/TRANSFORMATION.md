@@ -10,7 +10,7 @@
 
 ## CR01 · Quelle partie de mon attente a échoué ?
 
-Dans [Prismes à A17](https://github.com/yannick-fontan-1981/sra-playground/blob/e25949f24133052bc1c7e2c659191b28da39748e/docs/diagnostics/sic-bca-experiment/LIVRAISON.md), les deux lecteurs passent d’une même source à deux sources distinctes. Aucune mesure n’est validée. Le [mécanisme actuel](../../../src/sic/measure-and-match.ts) supprime alors le rappel de la commande qui avait séparé les liaisons à A13. Le coût éventuel de cette suppression reste inconnu.
+Dans [Prismes à A17](https://github.com/yannick-fontan-1981/sra-playground/blob/e25949f24133052bc1c7e2c659191b28da39748e/docs/diagnostics/sic-bca-experiment/LIVRAISON.md), les deux lecteurs passent d’une même source à deux sources distinctes. Aucune mesure n’est validée. Le [mécanisme actuel](../../../src/sic/measure-and-match.ts) supprime alors le rappel de la commande qui avait séparé les liaisons à A13. Dans le [banc IV-02](BILAN.md), une révision locale écrite à la main change le choix à A24. Le coût dans le moteur complet reste inconnu.
 
 **Avant.** Dans ce cas, le verdict sur la mesure retire aussi la préférence de séparation.
 
