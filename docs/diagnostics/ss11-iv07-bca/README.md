@@ -51,3 +51,10 @@ python -B docs/diagnostics/ss11-iv07-bca/prsm-browser.py dist <dossier-de-sortie
 ```
 
 Le dernier contrôle utilise Playwright et Chromium, avec `CHROMIUM_PATH` facultatif. Il compare les commandes et les retours observés dans l’interface SIC au parcours mesuré par le banc natif.
+
+### Vérification de la branche fusionnée
+
+- **PRSM dans Chromium**. Le jeu affiche le WIN après six crédits et 28 gestes en mode SIC depuis L1. Toutes les commandes et les empreintes publiques avant et après concordent avec le banc natif.
+- **SS11 dans le banc natif**. Les deux bras reproduisent le crédit L1 au geste 82 et continuent 240 gestes au L2. Les 322 commandes et transitions concordent. Le L2 reste sans crédit.
+- **Contrôles**. Le typage, les onze tests ciblés Inner Voice et BCA et les sept rejeux de BCA‑02d passent. La suite élargie a signalé un témoin PRSM encore réglé sur l’ancien parcours. Le témoin relancé dans cette configuration passe. Quinze échecs du lot de tests élargi relancé séparément se reproduisent avec le code de `main` à `405f7fb9` et les mêmes fixtures.
+- **Qualification du catalogue**. La [campagne de continuité SIC](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49002414792) a été lancée sur le commit moteur `275961eb4`. Le comparatif complet des 109 jeux reste à établir.

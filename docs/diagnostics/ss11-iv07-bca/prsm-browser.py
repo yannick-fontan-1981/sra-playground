@@ -18,9 +18,11 @@ assert expected["arm"] == "combined" and expected["credit"] == 6
 with http.server.ThreadingHTTPServer(
     ("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(app.resolve()))
 ) as server, sync_playwright() as playwright:
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+    thread = threading.Thread(target=server.serve_forever)
+    thread.start()
+    browser = None
     try:
+        browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
         page = browser.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -50,4 +52,9 @@ with http.server.ThreadingHTTPServer(
                           "gestures": len(steps), "chromium": browser.version,
                           "source": steps[-1]["source"]}))
     finally:
-        browser.close()
+        try:
+            if browser is not None:
+                browser.close()
+        finally:
+            server.shutdown()
+            thread.join()

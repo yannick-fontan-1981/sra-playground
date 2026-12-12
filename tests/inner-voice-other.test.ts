@@ -12,7 +12,7 @@ import { createMaterialVoice, materialSuspension, type MaterialRequest } from '.
 
 const session='test-session';
 test('Reader comparison, separation and narrow scope use the unmodified public trajectory', async()=>{
-  const family=createMeasureAndMatch(), game=createPrismesBackend(), voice=createDisplayVoice();
+  const family=createMeasureAndMatch('all', false), game=createPrismesBackend(), voice=createDisplayVoice();
   let state=await game.dispatch({type:'load',code:'PRSM'});
   const observe=async(s:typeof state,revision:number)=>measureNativeObservation({
     frame_rows:s.frame,frame_hash:await publicFrameHash(s.frame),level:s.level,
