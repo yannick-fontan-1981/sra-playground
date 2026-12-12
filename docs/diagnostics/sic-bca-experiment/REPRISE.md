@@ -1,3 +1,7 @@
+# BCA-02d · Série 5 · Une suspension dépend des visites
+
+Depuis [58131d36](https://github.com/yannick-fontan-1981/sra-playground/commit/58131d36622df8c5f8a5a5bfab7eae889ab8e07d), [nouvelle condition de reprise](BCA-02d/suspension.md). À grille identique, l’arrivée d’un nouveau sujet autorise 16 reprises utiles et 16 reprises inertes chez leurs jumeaux. Le verrou qui compte les visites répétées échappe au critère. Le second sujet peut ouvrir sans fournir de valeur. Les reçus de coût et de suspension sont recalculés. Suite, déterminer le prix d’une relecture discriminante et le risque du dépôt malgré une banque visible.
+
 # BCA-02d · Série 4 · Coût d’information et engagement
 
 Après [ea9d7b49](https://github.com/yannick-fontan-1981/sra-playground/commit/ea9d7b49cb8da8b58ed91988efcab6aa247a8338), [comparaison des coûts](BCA-02d/cout.md) sur 32 configurations et 12 préfixes publics. Ouvrir d’abord coûte 1, 4 ou 5 gestes jusqu’à une banque justifiable, ou rend la preuve inaccessible. Compléter coûte 3. Les reprises sont imposées. Vérification par `node cout.mjs | cmp - cout.json`. Suite, éprouver la suspension d’un centre après une visite supplémentaire à écran inchangé.

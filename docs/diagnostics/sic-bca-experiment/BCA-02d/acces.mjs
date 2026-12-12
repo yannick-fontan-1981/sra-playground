@@ -35,6 +35,7 @@ const why={
   back:'Un cadre hors du reçu peut rendre les lecteurs. Conserver le motif avant de quitter la vue.',
   reuse:'Ce motif a déjà rendu les lecteurs depuis un reçu. Vérifier les mêmes sujets.',
   open:'Le cadre indépendant a changé après une visite. Chercher les choix et relire la demande.',
+  retry:'Ce centre était sans effet. Un autre sujet a été visité depuis. Tester une seule fois si cette visite a levé le verrou.',
   missing:'Le sujet annoncé manque ou la demande est ambiguë. Chercher un nouveau témoin.',
   protect:'La demande peut changer et le retour depuis les choix est incertain. Préserver une autre lecture.',
   lock:'Aucun changement local du cadre. Tester une autre visite avant de risquer une ouverture.',
@@ -65,19 +66,19 @@ export function decide(p,omit=null) {
     return options.length===1?idea('back',options[0].control,unique.length?'reuse':'back'):stop('uncertain');
   }
   if(phase!=='board') return stop('uncertain');
-  const active=candidates.filter(c=>c.changed && omit!=='change');
+  const active=candidates.filter(c=>c.changed && omit!=='change' && !(c.resume && omit==='visit'));
   const gate=active.length===1?active[0]:null;
   const served=cues.length===1 && facts.some(f=>f.source===cues[0]);
   if(read && !served) return idea('read',read.control,'missing');
   if(read && !gate) return idea('read',read.control,'lock');
   if(read && omit!=='loss') return idea('read',read.control,'protect');
   if(p.missing.length && !read) return stop('uncertain');
-  return gate?idea('open',gate.control,'open'):stop('uncertain');
+  return gate?idea('open',gate.control,gate.resume?'retry':'open'):stop('uncertain');
 }
 
 export function watch(initial) {
   let rows=structuredClone(initial),core=observer(rows),subjects=[],home,lastBoard=[],pending;
-  const trace=[],seen=new Set(),paused=new Set(),learned=new Map();
+  const trace=[],seen=new Set(),paused=new Map(),learned=new Map();
   let current,visit=null;
   function refresh(arrival=null) {
     const p=core.before(),v=analyse(rows),b=bindings(v);
@@ -88,15 +89,21 @@ export function watch(initial) {
       home=identity(b);
       subjects=b.subjects.map(s=>s.source);
     }
-    const phase=b?'board':p.bank?'bank':home && v.patches.length?'receipt':'unknown';
+    const phase=b?'board':p.bank?'bank':home && (v.patches.length || visit?.receipt===p.frame)?'receipt':'unknown';
     const panelsNow=panels(v,b,subjects);
     const candidates=panelsNow.filter(c=>!c.veto).map(c=>{
       const old=lastBoard.find(a=>String(a.box)===String(c.box));
       const initial=old?.initial??c.pattern;
       const activation=b && old && c.pattern!==initial ?
         (old.pattern===c.pattern?old.activation:arrival):null;
-      return {...c,initial,changed:!!activation,activation,
-        reused:learned.get(c.pattern)??null,paused:paused.has(p.frame+'@'+c.control)};
+      const denied=paused.get(p.frame+'@'+c.control);
+      // A negative result can belong to the old visit set, even when
+      // the visible frame is identical. Only relax a board-opening veto.
+      const extra=denied && b && activation && denied.kind==='open'?
+        [...seen].filter(s=>!denied.visits.includes(s)):[];
+      const resume=extra.length?{denied,extra}:null;
+      return {...c,initial,changed:!!activation,activation,...(resume?{resume}:{}),
+        reused:learned.get(c.pattern)??null,paused:!!denied && !resume};
     });
     if(b) lastBoard=candidates;
     const test=b?probe(rows,p,trace):null;
@@ -113,7 +120,7 @@ export function watch(initial) {
   function sent(point) {
     if(pending) throw Error('Missing return');
     const xy=[...point],forecast=core.sent(xy),p=current;
-    const matches=p.candidates.filter(c=>hit(c,xy));
+    const matches=p.options.filter(c=>hit(c,xy));
     const panel=matches.length===1?matches[0]:null;
     const possibleDeposit=p.phase==='bank' && p.panels.some(c=>c.veto==='sample_or_choice' && hit(c,xy));
     const kind=possibleDeposit?'deposit':forecast.prediction.link?'read':!panel?null:
@@ -133,7 +140,9 @@ export function watch(initial) {
     const opened=kind==='open' && !!bank && outcome.changed;
     const requestSeen=opened && bank.requests.length===1;
     if(back) learned.set(panel.pattern,{from:current.frame,xy,to:outcome.after,origin:current.phase});
-    if(panel && !outcome.changed && String(xy)===panel.control) paused.add(current.frame+'@'+panel.control);
+    if(panel && !outcome.changed && String(xy)===panel.control) {
+      paused.set(current.frame+'@'+panel.control,{kind,visits:[...seen],from:current.frame,xy});
+    }
     if(outcome.link==='supported') {
       seen.add(forecast.prediction.link.source);
       visit={source:forecast.prediction.link.source,from:current.frame,xy,receipt:outcome.after};

@@ -1,0 +1,213 @@
+{
+  "cases": 16,
+  "totals": {
+    "active": {
+      "attemptsSuggested": 16,
+      "ignoringVisit": 0,
+      "ignoringLoss": 16,
+      "openOnForcedRetry": 16,
+      "justifiedOnForcedRetry": 16
+    },
+    "inert": {
+      "attemptsSuggested": 16,
+      "ignoringVisit": 0,
+      "ignoringLoss": 16,
+      "openOnForcedRetry": 0,
+      "justifiedOnForcedRetry": 0
+    },
+    "same": {
+      "attemptsSuggested": 0,
+      "ignoringVisit": 0,
+      "ignoringLoss": 0,
+      "openOnForcedRetry": 0,
+      "justifiedOnForcedRetry": 0
+    },
+    "count": {
+      "attemptsSuggested": 0,
+      "ignoringVisit": 0,
+      "ignoringLoss": 0,
+      "openOnForcedRetry": 16,
+      "justifiedOnForcedRetry": 16
+    },
+    "noSample": {
+      "attemptsSuggested": 0,
+      "ignoringVisit": 0,
+      "ignoringLoss": 16,
+      "openOnForcedRetry": 16,
+      "justifiedOnForcedRetry": 16
+    },
+    "changed": {
+      "attemptsSuggested": 0,
+      "ignoringVisit": 0,
+      "ignoringLoss": 16,
+      "openOnForcedRetry": 16,
+      "justifiedOnForcedRetry": 0
+    }
+  },
+  "digest": "9402e0623d6aec91b8f616e99adb497e18b80f37771d1d9e7286ee588a0bfaa1",
+  "example": {
+    "setup": {
+      "cue": "rim",
+      "cross": false,
+      "turn": 0,
+      "request": 0,
+      "swap": false,
+      "lightAt": 1,
+      "gateAt": 2
+    },
+    "active": {
+      "last": "361622bf895e0be182b7bdb6f5e45eadae57e2f313c3dd425f531943c7cda3a5",
+      "role": "open",
+      "why": "Ce centre était sans effet. Un autre sujet a été visité depuis. Tester une seule fois si cette visite a levé le verrou.",
+      "withoutVisit": "hold",
+      "withoutLoss": "open",
+      "before": "527864c9a831bbc9d2d56ceffbc19441a365b9c2e46a0b1bb5bfbbc4f83ad187",
+      "denial": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+      "resumed": {
+        "denied": {
+          "kind": "open",
+          "visits": [
+            "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0"
+          ],
+          "from": "527864c9a831bbc9d2d56ceffbc19441a365b9c2e46a0b1bb5bfbbc4f83ad187",
+          "xy": [
+            31,
+            31
+          ]
+        },
+        "extra": [
+          "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+        ]
+      },
+      "visits": 2,
+      "facts": 2,
+      "opens": true,
+      "response": "15,40",
+      "after": "hold",
+      "paused": false
+    },
+    "inert": {
+      "last": "361622bf895e0be182b7bdb6f5e45eadae57e2f313c3dd425f531943c7cda3a5",
+      "role": "open",
+      "why": "Ce centre était sans effet. Un autre sujet a été visité depuis. Tester une seule fois si cette visite a levé le verrou.",
+      "withoutVisit": "hold",
+      "withoutLoss": "open",
+      "before": "527864c9a831bbc9d2d56ceffbc19441a365b9c2e46a0b1bb5bfbbc4f83ad187",
+      "denial": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+      "resumed": {
+        "denied": {
+          "kind": "open",
+          "visits": [
+            "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0"
+          ],
+          "from": "527864c9a831bbc9d2d56ceffbc19441a365b9c2e46a0b1bb5bfbbc4f83ad187",
+          "xy": [
+            31,
+            31
+          ]
+        },
+        "extra": [
+          "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+        ]
+      },
+      "visits": 2,
+      "facts": 2,
+      "opens": false,
+      "response": null,
+      "after": "hold",
+      "paused": true
+    },
+    "same": {
+      "last": "1c8b67dcf5ae04148850a223a1fe9a6cc96fd72d9e816aa48d98a6d63a7928fd",
+      "role": "read",
+      "why": "Aucun changement local du cadre. Tester une autre visite avant de risquer une ouverture.",
+      "withoutVisit": "read",
+      "withoutLoss": "read",
+      "before": "527864c9a831bbc9d2d56ceffbc19441a365b9c2e46a0b1bb5bfbbc4f83ad187",
+      "denial": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+      "visits": 1,
+      "facts": 1,
+      "opens": false,
+      "response": null,
+      "after": "read",
+      "paused": true
+    },
+    "count": {
+      "last": "1c8b67dcf5ae04148850a223a1fe9a6cc96fd72d9e816aa48d98a6d63a7928fd",
+      "role": "read",
+      "why": "Aucun changement local du cadre. Tester une autre visite avant de risquer une ouverture.",
+      "withoutVisit": "read",
+      "withoutLoss": "read",
+      "before": "527864c9a831bbc9d2d56ceffbc19441a365b9c2e46a0b1bb5bfbbc4f83ad187",
+      "denial": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+      "visits": 1,
+      "facts": 1,
+      "opens": true,
+      "response": "15,40",
+      "after": "hold",
+      "paused": false
+    },
+    "noSample": {
+      "last": "40e2fea9ab6404c2eaca230e730f480a521d308055088eedfbeab4e608118d6e",
+      "role": "read",
+      "why": "La demande peut changer et le retour depuis les choix est incertain. Préserver une autre lecture.",
+      "withoutVisit": "read",
+      "withoutLoss": "open",
+      "before": "527864c9a831bbc9d2d56ceffbc19441a365b9c2e46a0b1bb5bfbbc4f83ad187",
+      "denial": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+      "resumed": {
+        "denied": {
+          "kind": "open",
+          "visits": [
+            "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0"
+          ],
+          "from": "527864c9a831bbc9d2d56ceffbc19441a365b9c2e46a0b1bb5bfbbc4f83ad187",
+          "xy": [
+            31,
+            31
+          ]
+        },
+        "extra": [
+          "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+        ]
+      },
+      "visits": 2,
+      "facts": 1,
+      "opens": true,
+      "response": "15,40",
+      "after": "hold",
+      "paused": false
+    },
+    "changed": {
+      "last": "40e2fea9ab6404c2eaca230e730f480a521d308055088eedfbeab4e608118d6e",
+      "role": "read",
+      "why": "La demande peut changer et le retour depuis les choix est incertain. Préserver une autre lecture.",
+      "withoutVisit": "read",
+      "withoutLoss": "open",
+      "before": "527864c9a831bbc9d2d56ceffbc19441a365b9c2e46a0b1bb5bfbbc4f83ad187",
+      "denial": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+      "resumed": {
+        "denied": {
+          "kind": "open",
+          "visits": [
+            "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0"
+          ],
+          "from": "527864c9a831bbc9d2d56ceffbc19441a365b9c2e46a0b1bb5bfbbc4f83ad187",
+          "xy": [
+            31,
+            31
+          ]
+        },
+        "extra": [
+          "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8"
+        ]
+      },
+      "visits": 2,
+      "facts": 1,
+      "opens": true,
+      "response": null,
+      "after": "hold",
+      "paused": false
+    }
+  }
+}

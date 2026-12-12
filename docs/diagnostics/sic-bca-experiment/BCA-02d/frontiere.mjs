@@ -9,7 +9,7 @@ export function compare(p,horizon=Infinity,remove=null) {
   const stop=idea('hold',null,'budget');
   const baseline=decide(p,remove);
   if(p.phase!=='board') return {choice:baseline};
-  const doors=p.candidates.filter(c=>c.changed && remove!=='change');
+  const doors=p.candidates.filter(c=>c.changed && remove!=='change' && !(c.resume && remove==='visit'));
   const door=doors.length===1?doors[0]:null;
   const open=door?idea('open',door.control,'open'):null;
   const probe=p.contrast?.proposal && remove!=='split'?

@@ -22,6 +22,6 @@ Avec un ou deux gestes jusqu’à la banque, réserver le détour est impossible
 
 ## Une limite qui change la décision
 
-Le parcours de quatre gestes est un témoin de possibilité. La reprise de l’ouverture y est **imposée**. L’observateur initial suspend le centre sans effet sur cette image. Or, dans le montage tardif, les mêmes pixels reviennent après la nouvelle visite. Le banc réussit alors que la proposition reste suspendue. De même, le retour de cinq gestes est vérifié par le banc. Le motif connu d’un reçu apparaît sur la banque dans les trois mondes à demande remplacée. Ni le premier retour, ni sa ressemblance ne garantissent le second. Le calcul s’abstient d’un envoi sur la banque.
+À la série 4, le parcours de quatre gestes est un témoin de possibilité. La reprise de l’ouverture y est **imposée**. L’observateur initial suspend le centre sans effet sur cette image. Or, dans le montage tardif, les mêmes pixels reviennent après la nouvelle visite. Le banc réussit alors que la proposition reste suspendue. De même, le retour de cinq gestes est vérifié par le banc. Le motif connu d’un reçu apparaît sur la banque dans les trois mondes à demande remplacée. Ni le premier retour, ni sa ressemblance ne garantissent le second. Le calcul s’abstient d’un envoi sur la banque. La [série suivante](suspension.md) révise la suspension sur le pupitre. Le reçu actualisé conserve les coûts et les chemins imposés.
 
 Depuis ce dossier, `node cout.mjs | cmp - cout.json`. Le reçu contient une configuration détaillée, les comptages et l’empreinte de l’ensemble recalculé.

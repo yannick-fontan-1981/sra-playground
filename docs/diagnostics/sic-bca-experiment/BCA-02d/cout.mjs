@@ -85,6 +85,11 @@ for(const values of [[0,1],[1,1]]) {
         assert.equal(!!t.status.terminal,name==='switchTrap');
       }
       if(label==='recover'||label==='retry') assert.ok(a.focus);
+      if(label==='retry') {
+        const retry=r.trace.at(-1).pre;
+        assert.equal(retry.advice.control,String(coords.gate));
+        assert.equal(decide(retry,'visit').kind,'hold');
+      }
       if(label==='recover') {
         assert.equal(r.trace[one.length+2].observed.outcome.link,'supported');
         assert.equal(r.pre.facts.length,2);

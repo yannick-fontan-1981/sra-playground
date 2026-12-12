@@ -56,7 +56,7 @@ export function world(options={}) {
     return a;
   };
   const seen=new Set();
-  let phase='board',last,terminal=null,animation=false;
+  let phase='board',last,terminal=null,animation=false,visits=0;
   function grid() {
     let rows;
     if(phase==='board') {
@@ -65,6 +65,9 @@ export function world(options={}) {
     } else if(phase==='receipt') {
       const changed=last===first && seen.size>1 && (conflict || signal==='progress');
       rows=structuredClone(changed?opposite.reads.find(r=>r.source===request).after:last.after);
+      if(last===other && options.hideOther) {
+        for(let y=25;y<=37;y++) rows[y].fill(1,34,47);
+      }
       const moved=last===other && ['competition','tie'].includes(receipt);
       draw(rows,moved?points.moved:points.exit,2);
       if(moved) draw(rows,points.dummy,receipt==='tie'?2:3);
@@ -83,9 +86,10 @@ export function world(options={}) {
       if(which==='first'||which==='other') {
         last=which==='first'?first:other;
         seen.add(last.source);
+        visits++;
         phase='receipt';
         animation=false;
-      } else if(which==='gate' && seen.size>=gateAt) phase='bank';
+      } else if(which==='gate' && (options.countVisits?visits:seen.size)>=gateAt) phase='bank';
       else if(which==='banner') animation=!animation;
     } else if(phase==='receipt') {
       const moved=last===other && ['competition','tie'].includes(receipt);
