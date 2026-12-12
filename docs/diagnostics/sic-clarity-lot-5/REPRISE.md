@@ -1,3 +1,13 @@
+# PR 325 · SS09 en ligne et contrôles finaux de main réussis
+
+[Livraison et liens des 21 jeux](delivery/LIVRAISON-390.md) · [Références](delivery/qualification-390.json). GitHub `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, site v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, compilation 48993735627. Sur main les 30 jobs de continuité 48993735611 et les 11 jobs stricts 48993735614 réussissent. Les 175 lignes de continuité coïncident avec la PR. 16626120258 contre 16598749294, mêmes 3 308 effets, séries, types de parcours, 69 préfixes, plafonds et résultats. WA30 L9, 50 844 ms décomptées sur 51 000, marge 156 ms, 66 gestes sur 80. Il s’agit du témoin strict, hors lot 5.
+
+SS09 isolé sur le site, résultat officiel WIN, « Les deux destinations sont occupées ». Huit niveaux, 133 / 35 / 49 / 117 / 22 / 120 / 128 / 135 gestes. Les 739 lignes et 10 122 références affichées retrouvent `815125-ea62c6f2-dfa2d72`, les 27 gestes ciblés `30708-9873a3ad-5fb30f7f`. Concordance avec 16599136936. Sur 2 223 champs, récupérations comprises, toutes les couleurs sont conformes. Why 202/539, Check 167/574 et Observed 165/576, aucun absent. Les 27 Check et 23 Observed de C9 sont blancs. Références suivies sur le site A94→93, A110→109, A529→528, A540→539 avec focus et niveau confirmés. À A94, les volets de décision et de preuve s’ouvrent, le Why reste orange. SS06, ONDE et DICO terminés depuis L1, 390/825, 98/34 et 104/109.
+
+Suite en sessions séparées, LS20 puis SS07 en priorité, ainsi que SS01 et les compteurs restants. Les interruptions de Chrome en parallèle, dont KATA, sont exclues des résultats.
+
+Suivi précédent `4a53bd85b013bc00232c1eea3c45585ba35cbcbc` sur `docs/sic-lot-5-livraison-20261212`.
+
 # PR 325 · Premiers résultats de la v390 et reprise des sessions interrompues
 
 GitHub `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, Sites `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, version 390 et mêmes accès revérifiés. Compilation 48993735627, Chromium 48931858963. Sur le domaine publié, SS05 atteint huit niveaux en 393 actions, 1 102 blancs, 77 orange, aucun absent. Les champs des 393 gestes et les 4 030 boutons de référence concordent avec l’archive 16599136936, contrôle `406553-281c0f10-81ddbf14`. A139 vers A138 et A140 vers A139 redonnent le focus au geste cité dans L3. CASC atteint six niveaux en 95 gestes, 284 blancs et un Observed orange.
