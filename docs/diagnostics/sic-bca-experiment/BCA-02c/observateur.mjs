@@ -110,7 +110,7 @@ export function observer(initial) {
     }
     const local=out.measurement==='confirmed'?'provisional':out.measurement;
     const report={before:p.prior,after:out.after,changed:out.changed,link:out.link,
-      local,reply:reply?(out.changed?'changed_only':'no_immediate_effect'):'untested',
+      local,patch:out.evidence?.pair?.value??null,reply:reply?(out.changed?'changed_only':'no_immediate_effect'):'untested',
       rejected:out.rejected,disputed:out.disputed,facts:out.facts};
     rows=after; waiting=null;
     refresh(out.evidence?.witnesses,p.links.length>0);

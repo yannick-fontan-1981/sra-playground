@@ -1,0 +1,252 @@
+{
+  "groups": 8,
+  "digest": "abadc0980ab17e6f58b894425cdc884f2c5c81201b9a0ed7f0f4de1acbe54f60",
+  "counts": {
+    "value": {
+      "before": {
+        "right": 8
+      },
+      "after": {
+        "right": 8
+      }
+    },
+    "progress": {
+      "before": {
+        "wrong": 8
+      },
+      "after": {
+        "abstain": 8
+      }
+    },
+    "lucky": {
+      "before": {
+        "right": 8
+      },
+      "after": {
+        "abstain": 8
+      }
+    },
+    "plateau": {
+      "before": {
+        "wrong": 8
+      },
+      "after": {
+        "wrong": 8
+      }
+    },
+    "exclude": {
+      "before": {
+        "wrong": 8
+      },
+      "after": {
+        "wrong": 8
+      }
+    },
+    "passive": {
+      "before": {
+        "inert": 8
+      },
+      "after": {
+        "inert": 8
+      }
+    }
+  },
+  "examples": [
+    {
+      "page": true,
+      "cue": "rim",
+      "swap": false,
+      "history": "aab8d818401a35eeafeb4f7abd02b59ad5837cc8929c69cdd2044f4dbcec6799",
+      "immediate": {
+        "frame": "d58cd24419853c3b48abf765ff5bb37fb7c7919a32f4eeb5a1272d9494d0d765",
+        "target": "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0",
+        "prior": "6abfb8dbe8fff29a551bdcfbee57401ed0b2fd2a44743ec3a43abd8c72d50d32",
+        "value": "a71e67a4c8238c10de1e34918434673aa48c89cbe27418c42e6541eec6ec6544",
+        "intervening": [],
+        "stable": "same",
+        "sensitive": "same",
+        "proposal": null,
+        "why": "Les deux hypothèses prévoient le même motif.",
+        "check": "Aucune répétition discriminante à cette étape."
+      },
+      "afterOther": {
+        "frame": "d58cd24419853c3b48abf765ff5bb37fb7c7919a32f4eeb5a1272d9494d0d765",
+        "target": "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0",
+        "prior": "6abfb8dbe8fff29a551bdcfbee57401ed0b2fd2a44743ec3a43abd8c72d50d32",
+        "value": "a71e67a4c8238c10de1e34918434673aa48c89cbe27418c42e6541eec6ec6544",
+        "intervening": [
+          "e4b9f4bbb105af50b90649527d1130cd35c79161afed54df5fe0f3ada5921dec"
+        ],
+        "stable": "same",
+        "sensitive": "different",
+        "proposal": "15,54",
+        "why": "Depuis la première lecture, un autre sujet a livré un motif. Les prévisions divergent.",
+        "check": "Vérifier le sujet avant le motif. Un changement dément la valeur fixe. Une répétition dément le changement systématique."
+      },
+      "sameAfterImmediateRepeat": true,
+      "extraCost": 2,
+      "trials": [
+        {
+          "world": "value",
+          "authentic": true,
+          "before": "eedcc1d52e96805a987c67639ebc2bebbf2df2d81e586e573d07e1ada9ebcbfe",
+          "point": "15,40",
+          "status": "right",
+          "feedback": "changed_only",
+          "preHash": "27518d31bbf0ed61158bc72498ccadd3045cb86ccb13f7a5d13c5e8911b77ae3",
+          "verdict": {
+            "observed": "same",
+            "stable": "compatible",
+            "sensitive": "refuted"
+          },
+          "local": "provisional",
+          "next": "15,40",
+          "final": "right"
+        },
+        {
+          "world": "progress",
+          "authentic": false,
+          "before": "eedcc1d52e96805a987c67639ebc2bebbf2df2d81e586e573d07e1ada9ebcbfe",
+          "point": "15,40",
+          "status": "wrong",
+          "feedback": "changed_only",
+          "preHash": "27518d31bbf0ed61158bc72498ccadd3045cb86ccb13f7a5d13c5e8911b77ae3",
+          "verdict": {
+            "observed": "different",
+            "stable": "refuted",
+            "sensitive": "compatible"
+          },
+          "local": "conflict",
+          "next": null,
+          "final": "abstain"
+        },
+        {
+          "world": "lucky",
+          "authentic": false,
+          "before": "eedcc1d52e96805a987c67639ebc2bebbf2df2d81e586e573d07e1ada9ebcbfe",
+          "point": "15,40",
+          "status": "right",
+          "feedback": "changed_only",
+          "preHash": "27518d31bbf0ed61158bc72498ccadd3045cb86ccb13f7a5d13c5e8911b77ae3",
+          "verdict": {
+            "observed": "different",
+            "stable": "refuted",
+            "sensitive": "compatible"
+          },
+          "local": "conflict",
+          "next": null,
+          "final": "abstain"
+        },
+        {
+          "world": "plateau",
+          "authentic": false,
+          "before": "eedcc1d52e96805a987c67639ebc2bebbf2df2d81e586e573d07e1ada9ebcbfe",
+          "point": "15,40",
+          "status": "wrong",
+          "feedback": "changed_only",
+          "preHash": "27518d31bbf0ed61158bc72498ccadd3045cb86ccb13f7a5d13c5e8911b77ae3",
+          "verdict": {
+            "observed": "same",
+            "stable": "compatible",
+            "sensitive": "refuted"
+          },
+          "local": "provisional",
+          "next": "15,40",
+          "final": "wrong"
+        },
+        {
+          "world": "exclude",
+          "authentic": true,
+          "before": "eedcc1d52e96805a987c67639ebc2bebbf2df2d81e586e573d07e1ada9ebcbfe",
+          "point": "15,40",
+          "status": "wrong",
+          "feedback": "changed_only",
+          "preHash": "27518d31bbf0ed61158bc72498ccadd3045cb86ccb13f7a5d13c5e8911b77ae3",
+          "verdict": {
+            "observed": "same",
+            "stable": "compatible",
+            "sensitive": "refuted"
+          },
+          "local": "provisional",
+          "next": "15,40",
+          "final": "wrong"
+        },
+        {
+          "world": "passive",
+          "authentic": true,
+          "before": "eedcc1d52e96805a987c67639ebc2bebbf2df2d81e586e573d07e1ada9ebcbfe",
+          "point": "15,40",
+          "status": "inert",
+          "feedback": "no_immediate_effect",
+          "preHash": "27518d31bbf0ed61158bc72498ccadd3045cb86ccb13f7a5d13c5e8911b77ae3",
+          "verdict": {
+            "observed": "same",
+            "stable": "compatible",
+            "sensitive": "refuted"
+          },
+          "local": "provisional",
+          "next": "15,40",
+          "final": "inert"
+        }
+      ],
+      "grid": [
+        {
+          "value": true,
+          "progress": true,
+          "observations": {
+            "value": {
+              "witness": "a71e67a4c8238c10de1e34918434673aa48c89cbe27418c42e6541eec6ec6544",
+              "click": "15,40"
+            },
+            "progress": {
+              "witness": "a71e67a4c8238c10de1e34918434673aa48c89cbe27418c42e6541eec6ec6544",
+              "click": "15,40"
+            }
+          }
+        },
+        {
+          "value": true,
+          "progress": false,
+          "observations": {
+            "value": {
+              "witness": "a71e67a4c8238c10de1e34918434673aa48c89cbe27418c42e6541eec6ec6544",
+              "click": "15,40"
+            },
+            "progress": {
+              "witness": "ea0f2b14c0fc65817497f8fd51700a8f6f02ab802d557f84719c591a1386f70b",
+              "click": "48,40"
+            }
+          }
+        },
+        {
+          "value": false,
+          "progress": true,
+          "observations": {
+            "value": {
+              "witness": "ea0f2b14c0fc65817497f8fd51700a8f6f02ab802d557f84719c591a1386f70b",
+              "click": "48,40"
+            },
+            "progress": {
+              "witness": "a71e67a4c8238c10de1e34918434673aa48c89cbe27418c42e6541eec6ec6544",
+              "click": "15,40"
+            }
+          }
+        },
+        {
+          "value": false,
+          "progress": false,
+          "observations": {
+            "value": {
+              "witness": "ea0f2b14c0fc65817497f8fd51700a8f6f02ab802d557f84719c591a1386f70b",
+              "click": "48,40"
+            },
+            "progress": {
+              "witness": "ea0f2b14c0fc65817497f8fd51700a8f6f02ab802d557f84719c591a1386f70b",
+              "click": "48,40"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

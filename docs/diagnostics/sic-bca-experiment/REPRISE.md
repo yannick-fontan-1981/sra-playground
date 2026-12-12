@@ -1,3 +1,7 @@
+# BCA-02c · Série 6 · Un échantillon identique peut encore tromper
+
+[Huit préfixes, six interprétations](BCA-02c/barres.md) après [cdc13539](https://github.com/yannick-fontan-1981/sra-playground/commit/cdc135392972ad6cdaf7b8a2e3da1792c20692e9). Deux gestes pour relire après une autre acquisition. Le conflit déjà traité par BCA-02b supprime huit erreurs et huit réussites fortuites. Seize erreurs subsistent. Le premier contrôle immédiat ne départage rien. `bash docs/diagnostics/sic-bca-experiment/BCA-02c/verifier.sh` reproduit les cinq reçus. Le journal des conduites inclut désormais l’empreinte du motif observé au retour. Étape suivante, synthèse, contrat de l’observateur et prompt.
+
 # BCA-02c · Série 5 · Quand compléter les connaissances
 
 [768 configurations](BCA-02c/ouverture.md) après [6ea24555](https://github.com/yannick-fontan-1981/sra-playground/commit/6ea24555c71cf0696e0c5a1d4068f5bc2199a9ad). Sous reproduction directe, 288 réponses ciblées après une visite sur 384 banques ouvertes, 96 refus utiles. Après deux visites, 768 réponses contre 512 strictes. L’indice précoce fait gagner 96 décisions sur le verrou précoce et change l’ordre sans gain de réponse sur le verrou tardif. Reçu vérifié avec `node ouverture.mjs | cmp - ouverture.json`. Étape suivante, tenter de réfuter la valeur du motif demandé même quand il réapparaît à l’identique.
