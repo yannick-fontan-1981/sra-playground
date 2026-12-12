@@ -1,3 +1,4 @@
+import { confirmedTransfer, guardedApproach } from './guarded-route-reading.ts';
 import { outlineReading } from './outline-reading.ts';
 import { routeReading } from './object-route-reading.ts';
 import { transferReading } from './transfer-probe-reading.ts';
@@ -203,6 +204,19 @@ function portableOperand(input: FieldInput, choice: CapturedChoiceRationale): Fi
   return { ...input, choice: { ...choice, facts: { ...choice.facts, operand } } };
 }
 
+/** Bind a second reading to the full original proof, including its own
+ * channel, captured decision, legacy wording and (only for Observed) return. */
+export function guardedRouteReading(input: FieldInput) {
+  if (!input.choice || !input.clause || input.field === 'expectation') return;
+  const digest = exactFieldDigest(input);
+  if (!digest) return;
+  const text = input.field === 'reason' ? guardedApproach(input.choice, input.palette ?? [])
+    : confirmedTransfer(input.choice, input.clause);
+  if (!text || text === input.legacy?.trim()) return;
+  const bytes = new TextEncoder().encode(JSON.stringify(['guarded-route.v1', digest, text]));
+  return { text, signature: sha256Bytes(bytes) };
+}
+
 export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSignatures): ExplanationPresentation | undefined {
   const { gameCode, field, choice } = input;
   if (!gameCode || !choice?.capturedAt || !Object.hasOwn(registry, gameCode)) return;
@@ -238,8 +252,9 @@ export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSi
       && (lot5Revalidations as Readonly<Record<string, string>>)[token] !== digest
       && (reviewedRevalidations as Readonly<Record<string, string>>)[token] !== digest)) {
     const planned = planReading(input);
-    if (!planned || planned.signature !== token) return;
-    return { status: 'composed_qualified', text: planned.text, variant: 'exact-' + token };
+    const reading = planned?.signature === token ? planned : guardedRouteReading(input);
+    if (!reading || reading.signature !== token) return;
+    return { status: 'composed_qualified', text: reading.text, variant: 'exact-' + token };
   }
 
   return { status: 'composed_qualified', text: resolutionSentence(input.clause, input.palette, choice)!,

@@ -1,0 +1,137 @@
+[
+  {
+    "game": "SS09",
+    "n": 86,
+    "level": 1,
+    "field": "reason",
+    "signature": "ea9333c2f5114c085b9d2fca7808bd7ffa7f40edbfe93d5b5cb54212ccdcb40a",
+    "text": "Left should bring the magenta piece into column 7, in line with the reflector at row 7, column 7. From row 14, column 7, the reflector could send it to row 7, column 14. Reaching column 7 still helps with alignment even if the pattern at row 10, column 7 has changed. Recheck that square before moving down.",
+    "primary": true
+  },
+  {
+    "game": "SS09",
+    "n": 94,
+    "level": 1,
+    "field": "reason",
+    "signature": "a5956206eb1cfc008398510526c4455bc72c5b5b36c60343f189110602176bfb",
+    "text": "Left should bring the magenta piece into column 7, in line with the reflector at row 7, column 7. From row 14, column 7, the reflector could send it to row 7, column 14. Reaching column 7 still helps with alignment even if the pattern at row 10, column 7 has changed. Recheck that square before moving down.",
+    "primary": true
+  },
+  {
+    "game": "SS09",
+    "n": 102,
+    "level": 1,
+    "field": "reason",
+    "signature": "d5c2c19bc7876294be64190ca950c7565172f32da58a807112f25907d3e539cc",
+    "text": "Left should bring the magenta piece into column 7, in line with the reflector at row 7, column 7. From row 14, column 7, the reflector could send it to row 7, column 14. Reaching column 7 still helps with alignment even if the pattern at row 10, column 7 has changed. Recheck that square before moving down.",
+    "primary": true
+  },
+  {
+    "game": "SS09",
+    "n": 110,
+    "level": 1,
+    "field": "reason",
+    "signature": "11b41a4ef46d574400916294c3d47b4512dae2699a6d6013ff2e65427f7a6568",
+    "text": "Left should bring the magenta piece into column 7, in line with the reflector at row 7, column 7. From row 14, column 7, the reflector could send it to row 7, column 14. Reaching column 7 still helps with alignment even if the pattern at row 10, column 7 has changed. Recheck that square before moving down.",
+    "primary": true
+  },
+  {
+    "game": "SS09",
+    "n": 111,
+    "level": 1,
+    "field": "reason",
+    "signature": "433066633a1ebd1523d9a47c76d615ed5af062e6be6e24b4bd044c8a88cdcc2b",
+    "text": "Left should put the magenta piece at row 9, column 6, beside the pattern at row 9, column 5. That sets up a test with Left. If the pattern changes during the approach, check what is there before trying contact.",
+    "primary": true
+  },
+  {
+    "game": "LS20",
+    "n": 108,
+    "level": 4,
+    "field": "result",
+    "signature": "90694e3a900eaa2f38b37a4bc4e9ea65498d7678e6a3e42cb82c08e63e429837",
+    "text": "Left targeted the entry at pixel (35, 21). The piece moved from pixel (40, 21) to the predicted landing at pixel (55, 21), confirming the transfer. The displayed motif stayed the same. The reserve fell from 36 to 35 moves, as forecast.",
+    "primary": true
+  },
+  {
+    "game": "LS20",
+    "n": 113,
+    "level": 4,
+    "field": "result",
+    "signature": "5ed507f70bdf5b7c0d8056e169fee337ed31078b7595fe214df0b49ef4b5fc0f",
+    "text": "Up targeted the entry at pixel (45, 26). The piece moved from pixel (45, 31) to the predicted landing at pixel (35, 26), confirming the transfer. The displayed motif stayed the same. The reserve fell from 31 to 30 moves, as forecast.",
+    "primary": false
+  },
+  {
+    "game": "LS20",
+    "n": 120,
+    "level": 4,
+    "field": "result",
+    "signature": "d4db88b11f7bbec61957eeafdda8d255b2d3240fcedd026b30d6744ae2ddd37c",
+    "text": "Up targeted the entry at pixel (35, 21). The piece moved from pixel (35, 26) to the predicted landing at pixel (55, 21), confirming the transfer. The displayed motif stayed the same. The reserve fell from 24 to 23 moves, as forecast.",
+    "primary": false
+  },
+  {
+    "game": "LS20",
+    "n": 122,
+    "level": 4,
+    "field": "result",
+    "signature": "9761fb07fe95a45ddb32a43b6a7607e189f8ae2d270220b4b5915e2dac4b3949",
+    "text": "Left targeted the entry at pixel (45, 21). The piece moved from pixel (50, 21) to the predicted landing at pixel (45, 46), confirming the transfer. The displayed motif stayed the same. The reserve fell from 22 to 21 moves, as forecast.",
+    "primary": false
+  },
+  {
+    "game": "LS20",
+    "n": 123,
+    "level": 4,
+    "field": "result",
+    "signature": "0a344252fc66569b5e9012cccaaa99da88873d70d7963e02fcd7d97307ef416c",
+    "text": "Up targeted the entry at pixel (45, 41). The piece moved from pixel (45, 46) to the predicted landing at pixel (35, 41), confirming the transfer. The displayed motif stayed the same. The reserve fell from 21 to 20 moves, as forecast.",
+    "primary": false
+  },
+  {
+    "game": "LS20",
+    "n": 127,
+    "level": 4,
+    "field": "result",
+    "signature": "52dcefcccc7b2c2ae6661a6e4355af2e7d901843cfd1445d7bdaa56e818c4407",
+    "text": "Up targeted the entry at pixel (25, 41). The piece moved from pixel (25, 46) to the predicted landing at pixel (10, 41), confirming the transfer. The displayed motif stayed the same. The reserve fell from 17 to 16 moves, as forecast.",
+    "primary": false
+  },
+  {
+    "game": "LS20",
+    "n": 128,
+    "level": 4,
+    "field": "result",
+    "signature": "0ec2bea4c291145e2e8f1b203d479963535d8e501a15d26760e783be47f937fc",
+    "text": "Up targeted the entry at pixel (10, 36). The piece moved from pixel (10, 41) to the predicted landing at pixel (25, 36), confirming the transfer. The displayed motif stayed the same. The reserve fell from 16 to 15 moves, as forecast.",
+    "primary": false
+  },
+  {
+    "game": "LS20",
+    "n": 131,
+    "level": 4,
+    "field": "result",
+    "signature": "35bc4620b13c38a4b45a40f2edcfe1ed42ddc07b9612622bc17b70dc6404927d",
+    "text": "Down targeted the entry at pixel (25, 41). The piece moved from pixel (25, 36) to the predicted landing at pixel (10, 41), confirming the transfer. The displayed motif stayed the same. The reserve fell from 13 to 12 moves, as forecast.",
+    "primary": false
+  },
+  {
+    "game": "LS20",
+    "n": 154,
+    "level": 5,
+    "field": "result",
+    "signature": "f183c4d083c397dafafb2e6b06b8765ab38cd986b5e5fce6b92ed5f812a6f905",
+    "text": "Up targeted the entry at pixel (35, 6). The piece moved from pixel (35, 11) to the predicted landing at pixel (35, 26), confirming the transfer. The displayed motif stayed the same. The reserve fell from 12 to 11 moves, as forecast.",
+    "primary": true
+  },
+  {
+    "game": "LS20",
+    "n": 161,
+    "level": 5,
+    "field": "result",
+    "signature": "1672b0993ea1117eced15ee71e5fdccc7a8c824bf3f4ea5a499727383e390431",
+    "text": "Right targeted the entry at pixel (40, 26). The piece moved from pixel (35, 26) to the predicted landing at pixel (40, 6), confirming the transfer. The displayed motif stayed the same. The reserve fell from 5 to 4 moves, as forecast.",
+    "primary": false
+  }
+]
