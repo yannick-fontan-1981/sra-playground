@@ -1,3 +1,13 @@
+# PR 325 · Version 390 publiée · contrôle des parcours en ligne
+
+Déploiement `appgdep_6b1d6e10ad5c8191bf0cdcf1bda88a8f` réussi. Sites confirme la v390, version `appgprj_6adbc388d79081918581b93b919d7258~appgver_c8d57c9a9da881919dbefc5dff47fc83`, source poussée `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, main `405f7fb9a28a0383ff344d6c6210d88adfc98b79` et arbre `9bf78abb92555933629af9819a08e2cfa29d4608`. Même URL https://sra-playground.yannick-fontan.chatgpt.site et même politique d’accès que v389. L’empreinte de contenu enregistrée par Sites est `sha256:c62bd6d150719d7bf44615145b59bc5690a86b6fc453b888cf8dea5739945a86`. L’empreinte du fichier tar local est indiquée séparément ci-dessous.
+
+Paquet 48993735627, archive 16624563242. Référence Chromium 48931858963, archive 16599136936. Continuité et stricts du même arbre passés en PR, répétitions 48993735611 et 48993735614 suivies sur main.
+
+Étape suivante, exécuter les parcours ordinaires SIC depuis L1 sur le domaine privé, avec SS09 et SS07 jusqu’à L8, LS20 jusqu’à L7. Vérifier les 50 et 29 nouvelles admissions, les 23 critères de SS07, les champs de récupération, les couleurs et les liens. Compléter avec SS01 et SS05 et réconcilier le tableau des 21 jeux, sans réévaluer les notes.
+
+Suivi précédent `2c0f8008c17e39716ae4f24328ec35205c555798` sur `docs/sic-lot-5-livraison-20261212`.
+
 # PR 325 · Paquet de main vérifié avant publication privée
 
 Main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, compilation 48993735627 réussie, archive 16624563242. Même arbre `9bf78abb92555933629af9819a08e2cfa29d4608` que la qualification `d4f3d6b469d2098228b60f97eb5bb8e0861c1876` et que la source locale et poussée du site `fb4887dedcbdcac4ee15caa81985ccb423637e5d`. Les 5 728 entrées de compilation et les trois registres coïncident avec 16598741275. Les 512 fichiers compilés sont identiques aux dix séries de 48931858963, manifeste SHA-256 `c6fb5cfcf23247b5ce7291a7f429d9f263cd7b3e567318709e9a541f1124130a`. L’archive contient ces 512 fichiers vérifiés et le manifeste du site, SHA-256 `1744a2027520207d97e4adadb5089ef638e18a1d17d2d604b6d0707599011d15`. Entrée attendue `/assets/index-MvXq3ook.js`.
