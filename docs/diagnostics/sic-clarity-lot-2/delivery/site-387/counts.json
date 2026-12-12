@@ -1,0 +1,896 @@
+{
+  "qualified": "791e5049a46dad4c87213974bbb8f651fd29130e",
+  "integrated": "1aca148b794b27b4e699af46651722af6b4e7bb0",
+  "siteSource": "171a432c7b0ceeea4a728696880b2c874b87c24d",
+  "tree": "d552a0a3c686a778c961f94c255c1886c7b619dc",
+  "siteVersion": 387,
+  "entryScripts": [
+    "/assets/index-CpAOIKJr.js"
+  ],
+  "totals": {
+    "composed": 10369,
+    "orange": 1295,
+    "addedC13": 110,
+    "levels": 143,
+    "actions": 3888,
+    "reworded": 118
+  },
+  "channels": {
+    "reason": {
+      "composed": 3463,
+      "orange": 425
+    },
+    "expectation": {
+      "composed": 3779,
+      "orange": 109
+    },
+    "result": {
+      "orange": 761,
+      "composed": 3127
+    }
+  },
+  "ordinary": {
+    "parallel": 9,
+    "replayMs": 1937742,
+    "elapsedMs": 492106
+  },
+  "strict": {
+    "games": 22,
+    "levels": 143,
+    "actions": 3888,
+    "ms": 1204629
+  },
+  "strictScoredMs": 1154096,
+  "receipts": [
+    [
+      "strict-1.jsonl",
+      "59ca47ddcfb7bdd34571e60b476ee72afed45aeff2eafa4a7b89e21ce5a9e460"
+    ],
+    [
+      "strict-10.jsonl",
+      "1cfeaff25bc49f570fbffde4a9ca20f93c5cbf7824fe02de7ffd9c8f8c1dce63"
+    ],
+    [
+      "strict-2.jsonl",
+      "122428dae98c70277b2ec7d4eb7fb5cc653a7f11ae3b89d47f70706de1f49268"
+    ],
+    [
+      "strict-3.jsonl",
+      "be88c2a866341cacce7ea8b1e1b60e35940c4b648769036c4afd9930891705b6"
+    ],
+    [
+      "strict-4.jsonl",
+      "506665e94e380db9d33d945a8986906f920ae9ce6b5caa68ee2d135366074ab0"
+    ],
+    [
+      "strict-5.jsonl",
+      "73b34b4537f9561825abc4341efdc67ce347285fce66074bdea73847ddfdf21a"
+    ],
+    [
+      "strict-6.jsonl",
+      "97d21259bd5b71c583400a7537d55f6f122583d70ac3f8d7db516cb2e3869ae1"
+    ],
+    [
+      "strict-7.jsonl",
+      "8ded3c8c5c48ef316d8069be3b09ef0554db8db6264e90376c7ec4ac784e8df6"
+    ],
+    [
+      "strict-8.jsonl",
+      "a78b442e8b2460ae4078e2d3184f8b617ed11ff3e94c2cfd76d6aa6de91a7529"
+    ],
+    [
+      "strict-9.jsonl",
+      "226c440f52c4e2eb6dd6d22f72b92086b7a0ae608a413770e3b0bf7486343181"
+    ]
+  ],
+  "columns": [
+    "composed",
+    "prewritten",
+    "absent"
+  ],
+  "games": [
+    {
+      "game": "SS07",
+      "scoreC13": 4.7,
+      "composed": 1329,
+      "orange": 318,
+      "addedC13": 18,
+      "reworded": 0,
+      "actionsByLevel": [
+        54,
+        59,
+        28,
+        73,
+        69,
+        45,
+        87,
+        134
+      ],
+      "channels": {
+        "reason": [
+          314,
+          235,
+          0
+        ],
+        "expectation": [
+          508,
+          41,
+          0
+        ],
+        "result": [
+          507,
+          42,
+          0
+        ]
+      },
+      "trace": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+      "receiptSha256": "ee10edef9cc6d2a24f3cc7d1f3c692fd97d6d908a0c5f6576cfdf5140f739a3d",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "M0R0",
+      "scoreC13": 4.6,
+      "composed": 494,
+      "orange": 136,
+      "addedC13": 22,
+      "reworded": 0,
+      "actionsByLevel": [
+        19,
+        27,
+        57,
+        11,
+        49,
+        47
+      ],
+      "channels": {
+        "reason": [
+          137,
+          73,
+          0
+        ],
+        "expectation": [
+          210,
+          0,
+          0
+        ],
+        "result": [
+          147,
+          63,
+          0
+        ]
+      },
+      "trace": "d52f4f1d457c15cef26f2e207f68d5aa33b6df93ca2d756f9a095580200dfa53",
+      "receiptSha256": "7084b02094d4b1f2d52f3c2752f8952ef3c81e48f85e2d0c4aff4f5ed40fe456",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "BP35",
+      "scoreC13": 4.6,
+      "composed": 1005,
+      "orange": 186,
+      "addedC13": 30,
+      "reworded": 0,
+      "actionsByLevel": [
+        16,
+        47,
+        34,
+        19,
+        32,
+        42,
+        46,
+        51,
+        110
+      ],
+      "channels": {
+        "reason": [
+          352,
+          45,
+          0
+        ],
+        "expectation": [
+          345,
+          52,
+          0
+        ],
+        "result": [
+          308,
+          89,
+          0
+        ]
+      },
+      "trace": "2bb8a8821410f494a366540b02717f15aa4324f6038e8440742ed5a748419735",
+      "receiptSha256": "453f396b72cd28a894bb1034b7665dcef3befb738d79a697d0fe23cc6a9bb933",
+      "additionalReferencesAtActions": 217
+    },
+    {
+      "game": "RE86",
+      "scoreC13": 4.8,
+      "composed": 1450,
+      "orange": 233,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        26,
+        47,
+        61,
+        52,
+        76,
+        46,
+        98,
+        155
+      ],
+      "channels": {
+        "reason": [
+          561,
+          0,
+          0
+        ],
+        "expectation": [
+          561,
+          0,
+          0
+        ],
+        "result": [
+          328,
+          233,
+          0
+        ]
+      },
+      "trace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+      "receiptSha256": "dc69c432f84d8f8a5a438b60790c94d2327040d1a55059cb7b4003c152c043be",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "SK48",
+      "scoreC13": 4.6,
+      "composed": 928,
+      "orange": 116,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        19,
+        39,
+        33,
+        33,
+        33,
+        69,
+        80,
+        42
+      ],
+      "channels": {
+        "reason": [
+          336,
+          12,
+          0
+        ],
+        "expectation": [
+          344,
+          4,
+          0
+        ],
+        "result": [
+          248,
+          100,
+          0
+        ]
+      },
+      "trace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+      "receiptSha256": "26f911b2183647d7af1b3f2a6a7c64d78a6b3394bdb02b007420858616601b0f",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "CGWL",
+      "scoreC13": 4.7,
+      "composed": 397,
+      "orange": 104,
+      "addedC13": 14,
+      "reworded": 0,
+      "actionsByLevel": [
+        15,
+        16,
+        15,
+        18,
+        61,
+        42
+      ],
+      "channels": {
+        "reason": [
+          134,
+          33,
+          0
+        ],
+        "expectation": [
+          167,
+          0,
+          0
+        ],
+        "result": [
+          96,
+          71,
+          0
+        ]
+      },
+      "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+      "receiptSha256": "465a8df7b7f8edd9c36c658019e1a080147b74deef881d4c55da6ddb9ea18dac",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "AR25",
+      "scoreC13": 4.6,
+      "composed": 718,
+      "orange": 47,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        17,
+        11,
+        40,
+        22,
+        28,
+        53,
+        37,
+        47
+      ],
+      "channels": {
+        "reason": [
+          255,
+          0,
+          0
+        ],
+        "expectation": [
+          255,
+          0,
+          0
+        ],
+        "result": [
+          208,
+          47,
+          0
+        ]
+      },
+      "trace": "943997fc739b7cbe9c9361daacf563489df89aebd5ac2ed638de23a1d57a7a90",
+      "receiptSha256": "6e197c01ae3e2934ec5603f6fe3c8efc0c55e6bb9590b26c34b9320d9a8b14ec",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "DNOI",
+      "scoreC13": 4.3,
+      "composed": 177,
+      "orange": 0,
+      "addedC13": 0,
+      "reworded": 118,
+      "actionsByLevel": [
+        3,
+        6,
+        8,
+        12,
+        18,
+        12
+      ],
+      "channels": {
+        "reason": [
+          59,
+          0,
+          0
+        ],
+        "expectation": [
+          59,
+          0,
+          0
+        ],
+        "result": [
+          59,
+          0,
+          0
+        ]
+      },
+      "trace": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393",
+      "receiptSha256": "08633020e31e3c4b621c1481d04e36e03a938a2c5e6988696fe186524571bfbf",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "SNAR",
+      "scoreC13": 4.6,
+      "composed": 489,
+      "orange": 0,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        16,
+        24,
+        23,
+        36,
+        35,
+        29
+      ],
+      "channels": {
+        "reason": [
+          163,
+          0,
+          0
+        ],
+        "expectation": [
+          163,
+          0,
+          0
+        ],
+        "result": [
+          163,
+          0,
+          0
+        ]
+      },
+      "trace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+      "receiptSha256": "96bc03a6329dd826edfdec7bc5071a2d54319c1d7b8604487779c4ab158a296b",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "COMB",
+      "scoreC13": 4.4,
+      "composed": 268,
+      "orange": 2,
+      "addedC13": 2,
+      "reworded": 0,
+      "actionsByLevel": [
+        8,
+        7,
+        11,
+        15,
+        23,
+        26
+      ],
+      "channels": {
+        "reason": [
+          90,
+          0,
+          0
+        ],
+        "expectation": [
+          90,
+          0,
+          0
+        ],
+        "result": [
+          88,
+          2,
+          0
+        ]
+      },
+      "trace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+      "receiptSha256": "9189de0d9955da489cf3c5ded57343c3a7f7662f5ec9aefca773d7d8b1cf0ae4",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "CWSE",
+      "scoreC13": 4.7,
+      "composed": 571,
+      "orange": 14,
+      "addedC13": 8,
+      "reworded": 0,
+      "actionsByLevel": [
+        4,
+        5,
+        40,
+        31,
+        36,
+        79
+      ],
+      "channels": {
+        "reason": [
+          186,
+          9,
+          0
+        ],
+        "expectation": [
+          195,
+          0,
+          0
+        ],
+        "result": [
+          190,
+          5,
+          0
+        ]
+      },
+      "trace": "6c91655b9494547ad9303fcb7e0199842229e8d173816885f4ad25bef53f4682",
+      "receiptSha256": "6a85b7a7e3920e4d26098a394c25c0793e8871c7ab26c8ba5ec462dc77bc09e3",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "CATL",
+      "scoreC13": 4.4,
+      "composed": 144,
+      "orange": 0,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "channels": {
+        "reason": [
+          48,
+          0,
+          0
+        ],
+        "expectation": [
+          48,
+          0,
+          0
+        ],
+        "result": [
+          48,
+          0,
+          0
+        ]
+      },
+      "trace": "af1f95da9d4c8f1b78b2fd1124321b7dddf89c7e5296a10ccb11a94e49f17bd4",
+      "receiptSha256": "92b2440ed6e26bafd0663bdfdb4bc0ac52c9cbb0a12065abfe27b08655cc7a00",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "UPST",
+      "scoreC13": 4.5,
+      "composed": 207,
+      "orange": 9,
+      "addedC13": 10,
+      "reworded": 0,
+      "actionsByLevel": [
+        19,
+        4,
+        11,
+        7,
+        14,
+        17
+      ],
+      "channels": {
+        "reason": [
+          72,
+          0,
+          0
+        ],
+        "expectation": [
+          70,
+          2,
+          0
+        ],
+        "result": [
+          65,
+          7,
+          0
+        ]
+      },
+      "trace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
+      "receiptSha256": "b98e1ddcfddb5f3557a3f09913c164dee3511cf220547497e143b86e5f745482",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "CATR",
+      "scoreC13": 4.4,
+      "composed": 343,
+      "orange": 20,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        32,
+        4,
+        5,
+        6,
+        66,
+        8
+      ],
+      "channels": {
+        "reason": [
+          114,
+          7,
+          0
+        ],
+        "expectation": [
+          121,
+          0,
+          0
+        ],
+        "result": [
+          108,
+          13,
+          0
+        ]
+      },
+      "trace": "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93",
+      "receiptSha256": "11c31674eed6654df59b46df233aa752688e4c47a7ffc3fba529ba6be0f42683",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "COLM",
+      "scoreC13": 4.5,
+      "composed": 266,
+      "orange": 43,
+      "addedC13": 6,
+      "reworded": 0,
+      "actionsByLevel": [
+        17,
+        17,
+        20,
+        23,
+        10,
+        16
+      ],
+      "channels": {
+        "reason": [
+          101,
+          2,
+          0
+        ],
+        "expectation": [
+          103,
+          0,
+          0
+        ],
+        "result": [
+          62,
+          41,
+          0
+        ]
+      },
+      "trace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+      "receiptSha256": "7f478df44333ffa18bf3538d7fa4bd4de36d61f96e9cbbd05953192a4f485073",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "SELE",
+      "scoreC13": 4.2,
+      "composed": 335,
+      "orange": 16,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        36,
+        11,
+        23,
+        12,
+        14,
+        21
+      ],
+      "channels": {
+        "reason": [
+          117,
+          0,
+          0
+        ],
+        "expectation": [
+          107,
+          10,
+          0
+        ],
+        "result": [
+          111,
+          6,
+          0
+        ]
+      },
+      "trace": "6aff4e85b7cebed8180d46dd14bdb1ce481d4afc3887f83b37e8435787f69022",
+      "receiptSha256": "066b67572a40f506188656b26fee70bab296b2f0197695c702961c63878b8d8b",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "CONN",
+      "scoreC13": 4.1,
+      "composed": 171,
+      "orange": 27,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        29,
+        5,
+        10,
+        4,
+        9,
+        9
+      ],
+      "channels": {
+        "reason": [
+          61,
+          5,
+          0
+        ],
+        "expectation": [
+          66,
+          0,
+          0
+        ],
+        "result": [
+          44,
+          22,
+          0
+        ]
+      },
+      "trace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+      "receiptSha256": "2bc8696ed577609c222e617ab0dd47bbae5ee3d8c1aa3c44fbfa1737dbc6b982",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "RECR",
+      "scoreC13": 4.6,
+      "composed": 378,
+      "orange": 24,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        3,
+        29,
+        31,
+        11,
+        15,
+        45
+      ],
+      "channels": {
+        "reason": [
+          130,
+          4,
+          0
+        ],
+        "expectation": [
+          134,
+          0,
+          0
+        ],
+        "result": [
+          114,
+          20,
+          0
+        ]
+      },
+      "trace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+      "receiptSha256": "3fa7163b7579a52ea459a62203fc989947b8e6cb5769e3d95fc33a530a377e4f",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "MEMO",
+      "scoreC13": 4.5,
+      "composed": 180,
+      "orange": 0,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "channels": {
+        "reason": [
+          60,
+          0,
+          0
+        ],
+        "expectation": [
+          60,
+          0,
+          0
+        ],
+        "result": [
+          60,
+          0,
+          0
+        ]
+      },
+      "trace": "07bdf38a8695e76c7c529246c227239f9bd089dfe53b732945fe94f8823d4968",
+      "receiptSha256": "7f25f52b6a32ac7d9bae89e27079e7ac2d83d70c4b3697395c0f8ce62a8b26ce",
+      "additionalReferencesAtActions": 18
+    },
+    {
+      "game": "LOGI",
+      "scoreC13": 4.4,
+      "composed": 90,
+      "orange": 0,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        2,
+        2,
+        3,
+        9,
+        5,
+        9
+      ],
+      "channels": {
+        "reason": [
+          30,
+          0,
+          0
+        ],
+        "expectation": [
+          30,
+          0,
+          0
+        ],
+        "result": [
+          30,
+          0,
+          0
+        ]
+      },
+      "trace": "b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d",
+      "receiptSha256": "bbc633f791227489e45dea48f33f4191587ca5f8869d1ff9b304f0b18d858f24",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "SEQN",
+      "scoreC13": 4.6,
+      "composed": 138,
+      "orange": 0,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        4,
+        7,
+        7,
+        9,
+        10,
+        9
+      ],
+      "channels": {
+        "reason": [
+          46,
+          0,
+          0
+        ],
+        "expectation": [
+          46,
+          0,
+          0
+        ],
+        "result": [
+          46,
+          0,
+          0
+        ]
+      },
+      "trace": "01c45fc26789501146653109c428564964299ce525dbf0e0e36c9f68eedf838e",
+      "receiptSha256": "c24d05dab8feb4c5140ed7b8417a24470884dcb2630d1cac0366755c5842ce96",
+      "additionalReferencesAtActions": 0
+    },
+    {
+      "game": "R11L",
+      "scoreC13": 4.5,
+      "composed": 291,
+      "orange": 0,
+      "addedC13": 0,
+      "reworded": 0,
+      "actionsByLevel": [
+        3,
+        12,
+        20,
+        17,
+        19,
+        26
+      ],
+      "channels": {
+        "reason": [
+          97,
+          0,
+          0
+        ],
+        "expectation": [
+          97,
+          0,
+          0
+        ],
+        "result": [
+          97,
+          0,
+          0
+        ]
+      },
+      "trace": "9d722ffd662f7dafcbf0182fcc14344246915ade70812874646a1385c02a9092",
+      "receiptSha256": "7b0e4847cda7d83bfaf1d9e0689919d0a08f5b41e3fda3b8e23a7e11c18226ec",
+      "additionalReferencesAtActions": 1
+    }
+  ]
+}

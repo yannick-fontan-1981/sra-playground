@@ -1,0 +1,187 @@
+{
+  "game": "COLM",
+  "sha": "1aca148b794b27b4e699af46651722af6b4e7bb0",
+  "site": true,
+  "chromium": "141.0.7390.37",
+  "c13Compared": true,
+  "errors": [],
+  "delta": [],
+  "links": [
+    {
+      "from": 56,
+      "label": "Action 55",
+      "target": 55,
+      "targetLevel": 4,
+      "observation": ":epoch:4:revision:56:frame:1619258219f2d7fb",
+      "focus": true,
+      "verified": true
+    }
+  ],
+  "proofs": [
+    {
+      "sequence": 56,
+      "level": 4,
+      "titles": [
+        "Board used to choose this move",
+        "Alternatives and evidence"
+      ],
+      "canvases": [
+        {
+          "width": 64,
+          "height": 64,
+          "rgba": "7ab4358570f73e6863046f54672790dff08b51605b53e762755255e1a51a6e32",
+          "visible": true,
+          "label": "Board before the command"
+        },
+        {
+          "width": 3,
+          "height": 3,
+          "rgba": "94d099ff6a08f940165bd81019f5dc3c9c1449fb0097746bf1597f0ced8dacca",
+          "visible": true,
+          "label": "Controlled piece 1 before action 56"
+        },
+        {
+          "width": 3,
+          "height": 3,
+          "rgba": "94d099ff6a08f940165bd81019f5dc3c9c1449fb0097746bf1597f0ced8dacca",
+          "visible": true,
+          "label": "Controlled piece 1 after action 56"
+        }
+      ],
+      "capture": "COLM-A56.png"
+    },
+    {
+      "sequence": 55,
+      "level": 4,
+      "titles": [
+        "Board used to choose this move",
+        "Alternatives and evidence"
+      ],
+      "canvases": [
+        {
+          "width": 64,
+          "height": 64,
+          "rgba": "65b3103339610908b0c8138988fc51e32b00920d273ccb7662abdc93d3f237d3",
+          "visible": true,
+          "label": "Board before the command"
+        },
+        {
+          "width": 3,
+          "height": 3,
+          "rgba": "94d099ff6a08f940165bd81019f5dc3c9c1449fb0097746bf1597f0ced8dacca",
+          "visible": true,
+          "label": "Controlled piece 1 before action 55"
+        },
+        {
+          "width": 3,
+          "height": 3,
+          "rgba": "94d099ff6a08f940165bd81019f5dc3c9c1449fb0097746bf1597f0ced8dacca",
+          "visible": true,
+          "label": "Controlled piece 1 after action 55"
+        }
+      ],
+      "capture": "COLM-A55.png"
+    }
+  ],
+  "verified": true,
+  "start": 1797040080857,
+  "url": "https://sra-playground.yannick-fontan.chatgpt.site/?game=COLM&runThrough=6#playground",
+  "entryScripts": [
+    "/assets/index-CpAOIKJr.js"
+  ],
+  "replayEnd": 1797040165321,
+  "plan": "sic",
+  "solved": 6,
+  "actions": 103,
+  "message": "The game reports WIN.",
+  "verdict": "VICTORY",
+  "levels": [
+    "Level 1 · completed",
+    "Level 2 · completed",
+    "Level 3 · completed",
+    "Level 4 · completed",
+    "Level 5 · completed",
+    "Level 6 · completed"
+  ],
+  "coverage": {
+    "reason": [
+      101,
+      2,
+      0
+    ],
+    "expectation": [
+      103,
+      0,
+      0
+    ],
+    "result": [
+      62,
+      41,
+      0
+    ]
+  },
+  "counts": {
+    "reason": [
+      101,
+      2,
+      0
+    ],
+    "expectation": [
+      103,
+      0,
+      0
+    ],
+    "result": [
+      62,
+      41,
+      0
+    ]
+  },
+  "actionCounts": [
+    17,
+    17,
+    20,
+    23,
+    10,
+    16
+  ],
+  "composed": 266,
+  "orange": 43,
+  "absent": 0,
+  "lost": 0,
+  "gained": 0,
+  "target": {
+    "sequence": 56,
+    "level": 4,
+    "fields": [
+      {
+        "field": "reason",
+        "text": "Up left both matching squares in place. Down comes next in the test order. SIC needs to know how each square responds before planning how to bring them together.",
+        "status": "composed_qualified",
+        "color": "rgb(227, 225, 223)",
+        "variant": "exact-f61083db2d370a7e713474d7a1ec3ed079259f3ca3299cf730b1dfa44f9f7f57"
+      },
+      {
+        "field": "expectation",
+        "text": "Start at the top left corners of the 3×3 squares at pixels (4, 29) and (19, 29). After Down, can you still identify both? Compare how far and in which direction each moved, if at all.",
+        "status": "composed_qualified",
+        "color": "rgb(227, 225, 223)",
+        "variant": "exact-aa0b4f63bc563f7c5c738e01676b86c13e90a08bc8f2ea406aa0e63ba586c986"
+      },
+      {
+        "field": "result",
+        "text": "The first piece at pixel (4, 29) stayed in place. The second piece at pixel (19, 29) stayed in place.",
+        "status": "composed_qualified",
+        "color": "rgb(227, 225, 223)",
+        "variant": "exact-917dcff78982744e54f3b36d0f6b2dc166f5754229a815d92a9ce9e688e79b27"
+      }
+    ]
+  },
+  "end": 1797040171390,
+  "trace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+  "rawSha256": "0dac4deee64feb10aa4991c7e5f6099daae1a7a5da881ebee524d9c769599679",
+  "imageHashes": {
+    "COLM-A56.png": "ce009ae1400673e1a8675c45673f66fc1c3a65211a06d13be74cfe9b450ba249",
+    "COLM-A55.png": "c656873ed8b048bda115f90f61c7f9717e71c6200448ffe26fca22e28be80263"
+  }
+}

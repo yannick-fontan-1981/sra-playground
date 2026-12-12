@@ -16,6 +16,8 @@ SERI · Les 33 nouveaux Why et cinq Check modifiés ont été revus contre la co
 
 [f23e89ac](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49013329389) · 512 fichiers vérifiés, 19 captures identiques, 331 champs composés et 53 orange après #329. 113 tests. Budgets 49013333336 et continuité 49013333372 réussis. Arrivée de #332 sur main à a89ff0b3177bc2a110f6f2897311c7a4fb417103. La fusion automatique des deux lecteurs dans resolution-explanation-migration.ts préserve les apports du lot 5. Arbre comparé à git merge-tree. Requalification du build commun avant publication.
 
+57e4e043 · [Chromium et rejeux 49016851476](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49016851476), 113 tests et 331 champs blancs. Les 512 fichiers et les 19 captures de l'archive concordent. Contrôles 49016856139 et 49016856115 réussis. PR #333 arrivée depuis ces contrôles, site v392 b851339fed51b759bf68bcca80f0289c1e2dfdf7. Réintégration du lot 2 avant fusion. Nouvelle base a22b9f0d2ca7e84a5db92985772c2870cb44f06c, arbre de fusion Git vérifié 88cb268c0e9a0618d5620b957d92b807404464f6.
+
 # SIC · lot 4 · livraison v389
 
 [PR 323 fusionnée](https://github.com/yannick-fontan-1981/sra-playground/pull/323) et [site privé publié](https://sra-playground.yannick-fontan.chatgpt.site). La branche `codex/sic-clarity-lot-4` a livré les 21 jeux. [Main intégré](https://github.com/yannick-fontan-1981/sra-playground/commit/0831c47de2efed3467355569a24bf52a3ac141e9) `0831c47de2efed3467355569a24bf52a3ac141e9`. Commit local et distant Sites `094653f54428c25ce0a52314a46d3d1c19ff869c`. Arbre partagé `53bd9a3992537a4d307cbd331a1f27c966c7f5d1`. Accès privé inchangé, révision 3.
