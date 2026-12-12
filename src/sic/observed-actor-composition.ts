@@ -1,4 +1,5 @@
 import { findFrameContactTrial } from './frame-contact-trial.ts';
+import {projectExchange,type ExchangeProof,type Projection} from './exchange-projection.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { loadControlHoldingPolicy } from '../logos-engine/v6-control-language.ts';
@@ -139,6 +140,7 @@ type Direction = {
 type CalibrationMove = { actor: number; command: string; from: Cell; to: Cell; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
 type Role = {
+  transpose?:ExchangeProof;
   moved: boolean;
   contact: boolean;
   capacity: number;
@@ -234,6 +236,10 @@ type LoadHeldGate = {
   retained?: string;
 };
 type History = {
+  accessChange?:{actor:number;control:Cell;site:Cell;opened:string;closed?:string;blocked?:string};
+  individualArrivals?:Record<string,string>;
+  exchangePath?:Projection[];
+  exchangeSuspended?:boolean;
   riskExperiment?: RiskExperimentMemory;
   openingContactEpoch?: number;
   loadHeldGate?: LoadHeldGate;
@@ -500,6 +506,7 @@ type Offer = {
   test?: string;
   target?: Cell;
   destinations?:Cell[];
+  exchangeProjection?:Projection[];
   cargoDestinations?:Cell[];
   evidence?:string[];
   testsAccessTo?:AccessTrial[];
@@ -651,6 +658,123 @@ function learnParallelMotion(h: History, before: Scene, after: Scene, action: Na
   if (!role.parallel || role.parallel.radius < witnessedRadius) {
     role.parallel = {radius:witnessedRadius,evidence:observation.observation_ref};
   }
+}
+
+// Keep evidence of an interrupted joint placement separate from the local
+// action model. Visiting every destination separately does not close it.
+function noteExchangeEvidence(h:History,before:Scene,after:Scene,step:Step,ref:string) {
+  const {active}=before;
+  if(before.actors.length!==2 || before.goals.length!==2 || !h.shape ||
+     active.ink!==after.active.ink || step.select!==undefined)return;
+  const learned=h.roles[active.ink];
+  if(!learned)return;
+  const reached=after.active.cell;
+  if(active.cell!==reached && before.goals.includes(reached)){
+    (h.individualArrivals??={})[active.ink+':'+reached]=ref;
+  }
+  for(const [site,tile] of before.tiles){
+    if(!tile.gate)continue;
+    const state=after.tiles.get(site)?.gate;
+    if(!state)continue;
+    if(!tile.gate.open && state.open && before.plates.includes(reached)){
+      h.accessChange={actor:active.ink,control:reached,site,opened:ref};
+    }
+    const known=h.accessChange;
+    if(known?.site!==site||known.actor!==active.ink)continue;
+    if(tile.gate.open&&!state.open&&active.cell===known.control)known.closed=ref;
+    if(known.closed&&!state.open&&step.to===site&&reached===active.cell)known.blocked=ref;
+  }
+  if(!h.accessChange?.blocked||learned.transpose||reached===active.cell||
+    (step.contact!==reached&&(!step.to||step.to===reached)))return;
+  const d=observedDirections(h,active.ink).find(d=>d.action===step.action.action_ref);
+  const motif=before.tiles.get(reached);
+  if(!d||!motif?.object||motif.mirror||motif.gate||before.goals.includes(reached)||
+    tileKey(motif)!==tileKey(after.tiles.get(active.cell)))return;
+  for(let c=next(active.cell,d.axis);c!==reached;c=next(c,d.axis)){
+    const tile=before.tiles.get(c);
+    if(!tile?.passable||tile.object)return;
+  }
+  for(const [c,tile] of before.tiles)if(c!==active.cell&&c!==reached&&tileKey(tile)!==tileKey(after.tiles.get(c)))return;
+  learned.transpose={reference:ref,pattern:[...motif.pixels],mask:[...h.shape.mask]};
+}
+
+// If both destinations were already visited and the other actor is still
+// blocked, inspect a different object before repeating a destination test.
+function contactForMissingAccess(scene:Scene,h:History,pool:Offer[],remaining:number){
+  const link=h.accessChange, actor=scene.active;
+  if(!link?.blocked||link.actor===actor.ink||h.roles[actor.ink]?.transpose||
+     !scene.goals.every(c=>h.individualArrivals?.[actor.ink+':'+c])||
+     scene.actors.some(a=>a.ink!==actor.ink&&scene.goals.includes(a.cell)))return;
+  const probe=pool.find(candidate=>candidate.ink===actor.ink&&candidate.target&&
+    !scene.goals.includes(candidate.target)&&scene.tiles.get(candidate.target)?.object&&
+    candidate.steps.length*2<=remaining&&!candidate.steps.some(s=>s.select!==undefined)&&
+    !candidate.testsAccessTo?.length);
+  if(!probe)return;
+  return {...probe,evidence:[...probe.evidence??[],link.opened,link.closed!,link.blocked,...scene.goals.map(c=>h.individualArrivals![actor.ink+':'+c]!)]};
+}
+
+// Only the observed core travels with a motif. A control can change the rim.
+// A new surface is provisional until a later step binds the actor on it.
+function exchangeReturn(scene:Scene,prior:Scene,h:History,part:Projection):boolean {
+  const expected=part.after;
+  const agents=scene.actors.filter(a=>h.roles[a.ink]?.transpose);
+  if(agents.length!==1||scene.actors.length!==2||scene.active.ink!==expected.selected)return false;
+  const agent=agents[0]!.ink, proof=h.roles[agent]!.transpose!;
+  if(scene.actors.some(a=>a.cell!==expected.actors[Number(a.ink!==agent)]))return false;
+  if(expected.loads.some(c=>!proof.mask.every(i=>scene.tiles.get(c)?.pixels[i]===proof.pattern[i])))return false;
+  if(expected.extra&&part.before.extra&&expected.extra!==part.before.extra){
+    const old=prior.tiles.get(part.before.extra), moved=scene.tiles.get(expected.extra);
+    if(!old||!moved||!proof.mask.every(i=>old.pixels[i]===moved.pixels[i]))return false;
+  }
+  for(const cell of expected.supports){
+    if(part.before.supports.includes(cell))continue;
+    const old=prior.tiles.get(cell),surface=scene.tiles.get(cell);
+    if(!old?.uniform||old.passable||!surface||surface.uniform||surface.preview||tileKey(old)===tileKey(surface))return false;
+  }
+  return true;
+}
+
+function projectJointAccess(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined {
+  const known=scene.actors.filter(a=>h.roles[a.ink]?.transpose);
+  if(known.length!==1||!h.shape||!remaining||h.exchangeSuspended)return;
+  const agent=known[0]!.ink, proof=h.roles[agent]!.transpose!;
+  const directions=observedDirections(h,agent);
+  if(!h.exchangePath){
+    const path=projectExchange(scene,h.shape.backing,{...proof,agent},directions.map(d=>d.axis),remaining);
+    if(!path){h.exchangeSuspended=true;return;}
+    h.exchangePath=path;
+  }
+  const path=h.exchangePath;
+  const step=path[0];
+  const actor=scene.active;
+  if(!step||actor.ink!==step.before.selected||scene.actors.some(a=>a.cell!==step.before.actors[Number(a.ink!==agent)])){
+    h.exchangeSuspended=true;
+    return;
+  }
+  const steps:Step[]=[];
+  for(const part of path.slice(0,Math.min(remaining,16))){
+    if(part.before.selected!==actor.ink)break;
+    if(!part.axis){
+      if(!steps.length&&h.available?.includes('ACTION6')){
+        const peer=scene.actors.find(a=>a.ink===part.after.selected);
+        if(peer&&!h.guarded.includes(JSON.stringify([actor.ink,actor.cell,'ACTION6',peer.ink])))steps.push(actorSwitch(scene,h,peer));
+      }
+      break;
+    }
+    const dir=observedDirections(h,actor.ink).find(d=>key(d.axis)===key(part.axis!));
+    if(!dir)break;
+    const i=Number(actor.ink!==agent),from=part.before.actors[i]!,to=part.after.actors[i]!;
+    const tile=tileKey(scene.tiles.get(to));
+    const motion={action:command(dir.action),from,to,actor:actor.ink,tile};
+    if(h.guarded.includes(JSON.stringify([actor.ink,from,dir.action,tile]))||refutedMovement(scene,h,motion))break;
+    steps.push(motion);
+    if(part.before.extra!==part.after.extra||part.before.loads.join()!==part.after.loads.join()||
+      part.before.open!==part.after.open||part.before.actors[1-i]!==part.after.actors[1-i])break;
+  }
+  if(!steps.length)return;
+  const target=steps.at(-1)!.to;
+  return {ink:steps[0]!.select??actor.ink,steps,kind:'test_complete_destination_arrangement',score:960-steps.length,
+    exchangeProjection:path.slice(0,steps.length),destinations:scene.goals,...(target?{target}:{}),evidence:[proof.reference,o.observation_ref]};
 }
 
 function learnDirectionalExchange(h:History,before:Scene,after:Scene,action:string,o:NativeObservation) {
@@ -3298,7 +3422,7 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
       ??active.find(offer=>offer.target===continuation.target)
       ??active[0]??opportunities[0];
   }
-  return opportunities[0];
+  return contactForMissingAccess(scene,h,opportunities,remaining)??opportunities[0];
 }
 
 function objectTrialClass(scene: Scene, step: Step, motion: Point | undefined) {
@@ -7019,7 +7143,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if (pending && !retained) delete h.deferredContact;
       const contact = retained ?? interaction;
       const calibration = !continued && !planned && !continuing ? measureBeforeContact(scene,h,direct,contact) : undefined;
-      const choices=[continued,resumeCalibration,calibration,retained,reverseExchangeOffer(scene,h,o),gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const exchange=projectJointAccess(scene,h,o,remaining);
+      const choices=[exchange,continued,resumeCalibration,calibration,retained,reverseExchangeOffer(scene,h,o),gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const summarize = (candidate:Offer) => ({ kind:candidate.kind,score:candidate.score,commands:candidate.steps.length,
         actor:candidate.ink,...(candidate.target?{target:candidate.target}:{}) });
       const excluded: { offer:ReturnType<typeof summarize>; reason:string }[] = [];
@@ -7256,7 +7381,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           ?'element_responses_measured':matched?'return_step_verified':'return_prediction_refuted', ...(observed ? { observed } : {})};
       }
       const reversed = step.exchangeTrial && prior && scene && reversedExchange(prior,scene,step.exchangeTrial);
-      const matched=boundary|| (step.exchangeTrial ? !!reversed : step.circuitTrial!==undefined?!!circuitPressed:step.pressureTrial?!!moved
+      const projection=p.offer.exchangeProjection?.[index];
+      const matched=boundary|| (projection ? !!scene&&!!prior&&exchangeReturn(scene,prior,h,projection)
+        :step.exchangeTrial ? !!reversed : step.circuitTrial!==undefined?!!circuitPressed:step.pressureTrial?!!moved
         :platform?!!scene&&!!h.platformField&&platformAgreement(scene,h,a,h.platformField,platform.after)
         :control?!!scene&&releasedPressure(scene,control)
         :forecast!==undefined?forecast:joint!==undefined?joint:step.select!==undefined?selected:step.to!==undefined?moved&&othersStayed:b.frame_hash!==a.frame_hash);
@@ -7536,6 +7663,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if (step.select !== undefined && p.offer.test && (p.offer.kind === 'compare_controller_for_cooperative_coverage'
         || p.offer.kind === 'verify_controller_for_cooperative_coverage')) h.guarded.push(p.offer.test);
       learnParallelMotion(h,before,after,action,a);
+      if(sameBoard){
+        noteExchangeEvidence(h,before,after,step,a.observation_ref);
+        const prediction=p.offer.exchangeProjection?.[index];
+        if(prediction){
+          if(exchangeReturn(after,before,h,prediction))h.exchangePath?.shift();
+          else {delete h.exchangePath;h.exchangeSuspended=true;}
+        }
+      }
       learnDirectionalExchange(h,before,after,action.action_ref,a);
       if(step.hydraulicTrial&&(after.active.cell===step.hydraulicTrial||step.hydraulicRelease))
         learnPlatformPhase(before,after,h,b,a,step.hydraulicTrial);
