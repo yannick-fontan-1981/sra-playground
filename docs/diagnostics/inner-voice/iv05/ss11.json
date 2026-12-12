@@ -1,0 +1,5511 @@
+{
+ "summaries": [
+  {
+   "mode": "base",
+   "at80": {
+    "count": 80,
+    "credits": 0,
+    "closed": 20,
+    "unique": 48,
+    "commands": "b1749443ebaab685c7b2f32aac0671850c0ac1fb69f5020a38de69aecc223cb6",
+    "tickets": "8e9b53eb2c3c042d46e60d760b55403a121e41516136e3b109abeed594e8ead5",
+    "fields": "65f39d088c9083c7c4feb2945b084e7972beefc076b8d667db78c978b733209a",
+    "retrospective": "c902be9fb0b26df626bf1cf73ed6621422b41ac9cae184fa611ed50c5f814818",
+    "contradictions": [
+     16,
+     61,
+     70
+    ],
+    "information": null,
+    "silent": null
+   },
+   "at160": {
+    "count": 160,
+    "credits": 0,
+    "closed": 45,
+    "unique": 121,
+    "commands": "1910733bd136217a1876bdbde279f6fe3ebc8346de731c92ccf15ef6a575c89d",
+    "tickets": "310da15b4d7b4ab2314441d35c81e33cd712b22acdced6599402ce2f0540b523",
+    "fields": "c2a5a955d2a1a6064f6ea2416b13b4b3bd99a09187b33109e39ac1a36bed1106",
+    "retrospective": "e1b472816308c5814f0d5ec436e3ab63ad8f3a3bd9c68c0d9713da0a85078e64",
+    "contradictions": [
+     16,
+     61,
+     70,
+     93,
+     102,
+     114,
+     125
+    ],
+    "information": null,
+    "silent": null
+   },
+   "final": {
+    "count": 240,
+    "credits": 0,
+    "closed": 55,
+    "unique": 157,
+    "commands": "8d78f1bd496f653c1141cad287b6b1982571a3171abd4c8006affa8bc70e14d0",
+    "tickets": "3f55d01968c89c4c04e9fc2be577f860fb6db1424902f44019ca9acfdec7afe3",
+    "fields": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+    "retrospective": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+    "contradictions": [
+     16,
+     61,
+     70,
+     93,
+     102,
+     114,
+     125,
+     164,
+     180,
+     229
+    ],
+    "information": null,
+    "silent": null
+   },
+   "revisions": [
+    {
+     "at": 72,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 73,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 44, column 23.",
+     "later": "The purple piece moved from row 14, column 6 to row 14, column 7."
+    },
+    {
+     "at": 74,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (20, 41) to (23, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 7 to row 14, column 8."
+    },
+    {
+     "at": 75,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (23, 41) to (26, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 8 to row 14, column 9."
+    },
+    {
+     "at": 76,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 41) to (29, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 9 to row 14, column 10."
+    },
+    {
+     "at": 77,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (29, 41) to (32, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 10 to row 14, column 11."
+    },
+    {
+     "at": 78,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (32, 41) to (35, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 11 to row 14, column 12."
+    },
+    {
+     "at": 79,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (35, 41) to (38, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 12 to row 14, column 13."
+    },
+    {
+     "at": 80,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (38, 41) to (41, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 13 to row 14, column 14."
+    },
+    {
+     "at": 158,
+     "count": "160",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 159,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 41) to (17, 38) in board pixels.",
+     "later": "The purple piece moved from row 14, column 6 to row 13, column 6."
+    },
+    {
+     "at": 160,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 38) to (17, 35) in board pixels.",
+     "later": "The purple piece moved from row 13, column 6 to row 12, column 6."
+    }
+   ],
+   "firstCredit": null,
+   "landmarks": [
+    61,
+    70
+   ],
+   "wall": 35345.11786,
+   "observerMs": 0,
+   "probeMs": 0,
+   "trace": "460f338808b171e303cf89c712b223740580364f4211986e632220f964480139",
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "questions": [],
+   "firstPlan": null,
+   "firstCommand": null,
+   "changed": [],
+   "transitionDifferences": 0,
+   "lastTransitionDifference": null,
+   "firstDelay": null,
+   "event": null
+  },
+  {
+   "mode": "observe",
+   "at80": {
+    "count": 80,
+    "credits": 0,
+    "closed": 20,
+    "unique": 48,
+    "commands": "b1749443ebaab685c7b2f32aac0671850c0ac1fb69f5020a38de69aecc223cb6",
+    "tickets": "8e9b53eb2c3c042d46e60d760b55403a121e41516136e3b109abeed594e8ead5",
+    "fields": "65f39d088c9083c7c4feb2945b084e7972beefc076b8d667db78c978b733209a",
+    "retrospective": "c902be9fb0b26df626bf1cf73ed6621422b41ac9cae184fa611ed50c5f814818",
+    "contradictions": [
+     16,
+     61,
+     70
+    ],
+    "information": {
+     "contacts": 6,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70
+     ],
+     "entries": [
+      35
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70
+     ],
+     "externalSignals": []
+    },
+    "silent": 73
+   },
+   "at160": {
+    "count": 160,
+    "credits": 0,
+    "closed": 45,
+    "unique": 121,
+    "commands": "1910733bd136217a1876bdbde279f6fe3ebc8346de731c92ccf15ef6a575c89d",
+    "tickets": "310da15b4d7b4ab2314441d35c81e33cd712b22acdced6599402ce2f0540b523",
+    "fields": "c2a5a955d2a1a6064f6ea2416b13b4b3bd99a09187b33109e39ac1a36bed1106",
+    "retrospective": "e1b472816308c5814f0d5ec436e3ab63ad8f3a3bd9c68c0d9713da0a85078e64",
+    "contradictions": [
+     16,
+     61,
+     70,
+     93,
+     102,
+     114,
+     125
+    ],
+    "information": {
+     "contacts": 18,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150
+     ],
+     "externalSignals": []
+    },
+    "silent": 149
+   },
+   "final": {
+    "count": 240,
+    "credits": 0,
+    "closed": 55,
+    "unique": 157,
+    "commands": "8d78f1bd496f653c1141cad287b6b1982571a3171abd4c8006affa8bc70e14d0",
+    "tickets": "3f55d01968c89c4c04e9fc2be577f860fb6db1424902f44019ca9acfdec7afe3",
+    "fields": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+    "retrospective": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+    "contradictions": [
+     16,
+     61,
+     70,
+     93,
+     102,
+     114,
+     125,
+     164,
+     180,
+     229
+    ],
+    "information": {
+     "contacts": 24,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150,
+      164,
+      180,
+      191,
+      205,
+      217,
+      229
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139,
+      205,
+      217
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150,
+      164,
+      180,
+      191,
+      229
+     ],
+     "externalSignals": []
+    },
+    "silent": 225
+   },
+   "revisions": [
+    {
+     "at": 72,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 73,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 44, column 23.",
+     "later": "The purple piece moved from row 14, column 6 to row 14, column 7."
+    },
+    {
+     "at": 74,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (20, 41) to (23, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 7 to row 14, column 8."
+    },
+    {
+     "at": 75,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (23, 41) to (26, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 8 to row 14, column 9."
+    },
+    {
+     "at": 76,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 41) to (29, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 9 to row 14, column 10."
+    },
+    {
+     "at": 77,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (29, 41) to (32, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 10 to row 14, column 11."
+    },
+    {
+     "at": 78,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (32, 41) to (35, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 11 to row 14, column 12."
+    },
+    {
+     "at": 79,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (35, 41) to (38, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 12 to row 14, column 13."
+    },
+    {
+     "at": 80,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (38, 41) to (41, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 13 to row 14, column 14."
+    },
+    {
+     "at": 158,
+     "count": "160",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 159,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 41) to (17, 38) in board pixels.",
+     "later": "The purple piece moved from row 14, column 6 to row 13, column 6."
+    },
+    {
+     "at": 160,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 38) to (17, 35) in board pixels.",
+     "later": "The purple piece moved from row 13, column 6 to row 12, column 6."
+    }
+   ],
+   "firstCredit": null,
+   "landmarks": [
+    61,
+    70
+   ],
+   "wall": 37066.355183,
+   "observerMs": 39.88854600001878,
+   "probeMs": 543.6795139999886,
+   "trace": "460f338808b171e303cf89c712b223740580364f4211986e632220f964480139",
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "questions": [
+    16,
+    36,
+    44,
+    54,
+    61,
+    63,
+    70,
+    93,
+    102,
+    114,
+    125,
+    164,
+    180,
+    229,
+    231
+   ],
+   "firstPlan": null,
+   "firstCommand": null,
+   "changed": [],
+   "transitionDifferences": 0,
+   "lastTransitionDifference": null,
+   "firstDelay": null,
+   "event": {
+    "applied": false,
+    "at": 36,
+    "source": 27,
+    "comparison": [
+     "avoid",
+     "avoid"
+    ],
+    "remaining": 565
+   }
+  },
+  {
+   "mode": "active",
+   "at80": {
+    "count": 80,
+    "credits": 0,
+    "closed": 20,
+    "unique": 48,
+    "commands": "acb558c6ff261da5a5a0bac4859f25ac15c45272235320ae431db8f511424256",
+    "tickets": "1e862c3dd1e003d80f3301ec7d99e614fe9c33b9e221c5bf43d726dcd394c36f",
+    "fields": "362b085cb72bfbe0261a51d8fee5e1a5a0677e720c6b66d1717ed02adfcc2907",
+    "retrospective": "ffa26db038c5883bc32ca68819e0681edf0aa397b6b7e73155954b84a396f551",
+    "contradictions": [
+     16,
+     43,
+     70
+    ],
+    "information": {
+     "contacts": 6,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      70
+     ],
+     "entries": [
+      35
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      70
+     ],
+     "externalSignals": []
+    },
+    "silent": 73
+   },
+   "at160": {
+    "count": 160,
+    "credits": 0,
+    "closed": 45,
+    "unique": 121,
+    "commands": "67f232e0fb0b35a8470f5c969abdad4f9433a8bdb0f2c83bbf03043f99009228",
+    "tickets": "6ca5757008eac5a638feeee40cf56f48d4c12caf8767590dc20c0631cc0c82c4",
+    "fields": "d3428fa392bc3e3a514240bcc2691414c0e811caae9584347a03ab9601e37cd0",
+    "retrospective": "7894b5fc5c7eee4f55db53c2e07aec4f1656bd91f18d04d4a3c756bef137bfde",
+    "contradictions": [
+     16,
+     43,
+     70,
+     93,
+     102,
+     114,
+     125
+    ],
+    "information": {
+     "contacts": 18,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150
+     ],
+     "externalSignals": []
+    },
+    "silent": 149
+   },
+   "final": {
+    "count": 240,
+    "credits": 0,
+    "closed": 55,
+    "unique": 157,
+    "commands": "af28a1d9bae61b6525444ecbe76ba08d1771815bba547f9ed04cc764b4ddab78",
+    "tickets": "2c0e0bd6d80396405182a08441182db50874814de013e96a2ec34540eda86216",
+    "fields": "ba3197d1763be0b29176ebed45beaa8e577d3350bc125e11c80cd9e6cc2bc143",
+    "retrospective": "ba3197d1763be0b29176ebed45beaa8e577d3350bc125e11c80cd9e6cc2bc143",
+    "contradictions": [
+     16,
+     43,
+     70,
+     93,
+     102,
+     114,
+     125,
+     164,
+     180,
+     229
+    ],
+    "information": {
+     "contacts": 24,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150,
+      164,
+      180,
+      191,
+      205,
+      217,
+      229
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139,
+      205,
+      217
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150,
+      164,
+      180,
+      191,
+      229
+     ],
+     "externalSignals": []
+    },
+    "silent": 225
+   },
+   "revisions": [
+    {
+     "at": 72,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 73,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 44, column 23.",
+     "later": "The purple piece moved from row 14, column 6 to row 14, column 7."
+    },
+    {
+     "at": 74,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (20, 41) to (23, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 7 to row 14, column 8."
+    },
+    {
+     "at": 75,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (23, 41) to (26, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 8 to row 14, column 9."
+    },
+    {
+     "at": 76,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 41) to (29, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 9 to row 14, column 10."
+    },
+    {
+     "at": 77,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (29, 41) to (32, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 10 to row 14, column 11."
+    },
+    {
+     "at": 78,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (32, 41) to (35, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 11 to row 14, column 12."
+    },
+    {
+     "at": 79,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (35, 41) to (38, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 12 to row 14, column 13."
+    },
+    {
+     "at": 80,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (38, 41) to (41, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 13 to row 14, column 14."
+    },
+    {
+     "at": 158,
+     "count": "160",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 159,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 41) to (17, 38) in board pixels.",
+     "later": "The purple piece moved from row 14, column 6 to row 13, column 6."
+    },
+    {
+     "at": 160,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 38) to (17, 35) in board pixels.",
+     "later": "The purple piece moved from row 13, column 6 to row 12, column 6."
+    }
+   ],
+   "firstCredit": null,
+   "landmarks": [
+    43,
+    70
+   ],
+   "wall": 44953.524524,
+   "observerMs": 49.075294000052054,
+   "probeMs": 750.1570370000113,
+   "trace": "953502978506b2b00e5dbe2273d99550cb8ecfa5de2273b1cd1016c1efbc6e6c",
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "questions": [
+    16,
+    36,
+    43,
+    45,
+    55,
+    63,
+    70,
+    93,
+    102,
+    114,
+    125,
+    164,
+    180,
+    229,
+    231
+   ],
+   "firstPlan": 36,
+   "firstCommand": 43,
+   "changed": [
+    43,
+    44,
+    51,
+    52,
+    54,
+    61
+   ],
+   "transitionDifferences": 19,
+   "lastTransitionDifference": 61,
+   "firstDelay": {
+    "at": 51,
+    "actual": 52,
+    "transition": "69e2e9178dbcdba6"
+   },
+   "event": {
+    "applied": true,
+    "at": 36,
+    "source": 27,
+    "comparison": [
+     "avoid",
+     "avoid"
+    ],
+    "remaining": 565
+   }
+  },
+  {
+   "mode": "withdraw",
+   "at80": {
+    "count": 80,
+    "credits": 0,
+    "closed": 20,
+    "unique": 48,
+    "commands": "b1749443ebaab685c7b2f32aac0671850c0ac1fb69f5020a38de69aecc223cb6",
+    "tickets": "8e9b53eb2c3c042d46e60d760b55403a121e41516136e3b109abeed594e8ead5",
+    "fields": "65f39d088c9083c7c4feb2945b084e7972beefc076b8d667db78c978b733209a",
+    "retrospective": "c902be9fb0b26df626bf1cf73ed6621422b41ac9cae184fa611ed50c5f814818",
+    "contradictions": [
+     16,
+     61,
+     70
+    ],
+    "information": {
+     "contacts": 6,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70
+     ],
+     "entries": [
+      35
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70
+     ],
+     "externalSignals": []
+    },
+    "silent": 73
+   },
+   "at160": {
+    "count": 160,
+    "credits": 0,
+    "closed": 45,
+    "unique": 121,
+    "commands": "1910733bd136217a1876bdbde279f6fe3ebc8346de731c92ccf15ef6a575c89d",
+    "tickets": "310da15b4d7b4ab2314441d35c81e33cd712b22acdced6599402ce2f0540b523",
+    "fields": "c2a5a955d2a1a6064f6ea2416b13b4b3bd99a09187b33109e39ac1a36bed1106",
+    "retrospective": "e1b472816308c5814f0d5ec436e3ab63ad8f3a3bd9c68c0d9713da0a85078e64",
+    "contradictions": [
+     16,
+     61,
+     70,
+     93,
+     102,
+     114,
+     125
+    ],
+    "information": {
+     "contacts": 18,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150
+     ],
+     "externalSignals": []
+    },
+    "silent": 149
+   },
+   "final": {
+    "count": 240,
+    "credits": 0,
+    "closed": 55,
+    "unique": 157,
+    "commands": "8d78f1bd496f653c1141cad287b6b1982571a3171abd4c8006affa8bc70e14d0",
+    "tickets": "3f55d01968c89c4c04e9fc2be577f860fb6db1424902f44019ca9acfdec7afe3",
+    "fields": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+    "retrospective": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+    "contradictions": [
+     16,
+     61,
+     70,
+     93,
+     102,
+     114,
+     125,
+     164,
+     180,
+     229
+    ],
+    "information": {
+     "contacts": 24,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150,
+      164,
+      180,
+      191,
+      205,
+      217,
+      229
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139,
+      205,
+      217
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150,
+      164,
+      180,
+      191,
+      229
+     ],
+     "externalSignals": []
+    },
+    "silent": 225
+   },
+   "revisions": [
+    {
+     "at": 72,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 73,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 44, column 23.",
+     "later": "The purple piece moved from row 14, column 6 to row 14, column 7."
+    },
+    {
+     "at": 74,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (20, 41) to (23, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 7 to row 14, column 8."
+    },
+    {
+     "at": 75,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (23, 41) to (26, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 8 to row 14, column 9."
+    },
+    {
+     "at": 76,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 41) to (29, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 9 to row 14, column 10."
+    },
+    {
+     "at": 77,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (29, 41) to (32, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 10 to row 14, column 11."
+    },
+    {
+     "at": 78,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (32, 41) to (35, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 11 to row 14, column 12."
+    },
+    {
+     "at": 79,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (35, 41) to (38, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 12 to row 14, column 13."
+    },
+    {
+     "at": 80,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (38, 41) to (41, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 13 to row 14, column 14."
+    },
+    {
+     "at": 158,
+     "count": "160",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 159,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 41) to (17, 38) in board pixels.",
+     "later": "The purple piece moved from row 14, column 6 to row 13, column 6."
+    },
+    {
+     "at": 160,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 38) to (17, 35) in board pixels.",
+     "later": "The purple piece moved from row 13, column 6 to row 12, column 6."
+    }
+   ],
+   "firstCredit": null,
+   "landmarks": [
+    61,
+    70
+   ],
+   "wall": 43306.471119,
+   "observerMs": 49.078139999965515,
+   "probeMs": 641.4969300000207,
+   "trace": "460f338808b171e303cf89c712b223740580364f4211986e632220f964480139",
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "questions": [
+    16,
+    36,
+    44,
+    54,
+    61,
+    63,
+    70,
+    93,
+    102,
+    114,
+    125,
+    164,
+    180,
+    229,
+    231
+   ],
+   "firstPlan": null,
+   "firstCommand": null,
+   "changed": [],
+   "transitionDifferences": 0,
+   "lastTransitionDifference": null,
+   "firstDelay": null,
+   "event": {
+    "applied": false,
+    "at": 36,
+    "source": 27,
+    "comparison": [
+     "keep",
+     "keep"
+    ],
+    "remaining": 565
+   }
+  },
+  {
+   "mode": "restore",
+   "at80": {
+    "count": 80,
+    "credits": 0,
+    "closed": 20,
+    "unique": 48,
+    "commands": "acb558c6ff261da5a5a0bac4859f25ac15c45272235320ae431db8f511424256",
+    "tickets": "1e862c3dd1e003d80f3301ec7d99e614fe9c33b9e221c5bf43d726dcd394c36f",
+    "fields": "362b085cb72bfbe0261a51d8fee5e1a5a0677e720c6b66d1717ed02adfcc2907",
+    "retrospective": "ffa26db038c5883bc32ca68819e0681edf0aa397b6b7e73155954b84a396f551",
+    "contradictions": [
+     16,
+     43,
+     70
+    ],
+    "information": {
+     "contacts": 6,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      70
+     ],
+     "entries": [
+      35
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      70
+     ],
+     "externalSignals": []
+    },
+    "silent": 73
+   },
+   "at160": {
+    "count": 160,
+    "credits": 0,
+    "closed": 45,
+    "unique": 121,
+    "commands": "67f232e0fb0b35a8470f5c969abdad4f9433a8bdb0f2c83bbf03043f99009228",
+    "tickets": "6ca5757008eac5a638feeee40cf56f48d4c12caf8767590dc20c0631cc0c82c4",
+    "fields": "d3428fa392bc3e3a514240bcc2691414c0e811caae9584347a03ab9601e37cd0",
+    "retrospective": "7894b5fc5c7eee4f55db53c2e07aec4f1656bd91f18d04d4a3c756bef137bfde",
+    "contradictions": [
+     16,
+     43,
+     70,
+     93,
+     102,
+     114,
+     125
+    ],
+    "information": {
+     "contacts": 18,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150
+     ],
+     "externalSignals": []
+    },
+    "silent": 149
+   },
+   "final": {
+    "count": 240,
+    "credits": 0,
+    "closed": 55,
+    "unique": 157,
+    "commands": "af28a1d9bae61b6525444ecbe76ba08d1771815bba547f9ed04cc764b4ddab78",
+    "tickets": "2c0e0bd6d80396405182a08441182db50874814de013e96a2ec34540eda86216",
+    "fields": "ba3197d1763be0b29176ebed45beaa8e577d3350bc125e11c80cd9e6cc2bc143",
+    "retrospective": "ba3197d1763be0b29176ebed45beaa8e577d3350bc125e11c80cd9e6cc2bc143",
+    "contradictions": [
+     16,
+     43,
+     70,
+     93,
+     102,
+     114,
+     125,
+     164,
+     180,
+     229
+    ],
+    "information": {
+     "contacts": 24,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150,
+      164,
+      180,
+      191,
+      205,
+      217,
+      229
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139,
+      205,
+      217
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150,
+      164,
+      180,
+      191,
+      229
+     ],
+     "externalSignals": []
+    },
+    "silent": 225
+   },
+   "revisions": [
+    {
+     "at": 72,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 73,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 44, column 23.",
+     "later": "The purple piece moved from row 14, column 6 to row 14, column 7."
+    },
+    {
+     "at": 74,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (20, 41) to (23, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 7 to row 14, column 8."
+    },
+    {
+     "at": 75,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (23, 41) to (26, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 8 to row 14, column 9."
+    },
+    {
+     "at": 76,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 41) to (29, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 9 to row 14, column 10."
+    },
+    {
+     "at": 77,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (29, 41) to (32, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 10 to row 14, column 11."
+    },
+    {
+     "at": 78,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (32, 41) to (35, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 11 to row 14, column 12."
+    },
+    {
+     "at": 79,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (35, 41) to (38, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 12 to row 14, column 13."
+    },
+    {
+     "at": 80,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (38, 41) to (41, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 13 to row 14, column 14."
+    },
+    {
+     "at": 158,
+     "count": "160",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 159,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 41) to (17, 38) in board pixels.",
+     "later": "The purple piece moved from row 14, column 6 to row 13, column 6."
+    },
+    {
+     "at": 160,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 38) to (17, 35) in board pixels.",
+     "later": "The purple piece moved from row 13, column 6 to row 12, column 6."
+    }
+   ],
+   "firstCredit": null,
+   "landmarks": [
+    43,
+    70
+   ],
+   "wall": 44810.888353,
+   "observerMs": 51.295512999887706,
+   "probeMs": 703.6451920000072,
+   "trace": "953502978506b2b00e5dbe2273d99550cb8ecfa5de2273b1cd1016c1efbc6e6c",
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "questions": [
+    16,
+    36,
+    43,
+    45,
+    55,
+    63,
+    70,
+    93,
+    102,
+    114,
+    125,
+    164,
+    180,
+    229,
+    231
+   ],
+   "firstPlan": 36,
+   "firstCommand": 43,
+   "changed": [
+    43,
+    44,
+    51,
+    52,
+    54,
+    61
+   ],
+   "transitionDifferences": 19,
+   "lastTransitionDifference": 61,
+   "firstDelay": {
+    "at": 51,
+    "actual": 52,
+    "transition": "69e2e9178dbcdba6"
+   },
+   "event": {
+    "applied": true,
+    "at": 36,
+    "source": 27,
+    "comparison": [
+     "avoid",
+     "avoid"
+    ],
+    "remaining": 565
+   }
+  },
+  {
+   "mode": "mute",
+   "at80": {
+    "count": 80,
+    "credits": 0,
+    "closed": 20,
+    "unique": 48,
+    "commands": "acb558c6ff261da5a5a0bac4859f25ac15c45272235320ae431db8f511424256",
+    "tickets": "1e862c3dd1e003d80f3301ec7d99e614fe9c33b9e221c5bf43d726dcd394c36f",
+    "fields": "362b085cb72bfbe0261a51d8fee5e1a5a0677e720c6b66d1717ed02adfcc2907",
+    "retrospective": "ffa26db038c5883bc32ca68819e0681edf0aa397b6b7e73155954b84a396f551",
+    "contradictions": [
+     16,
+     43,
+     70
+    ],
+    "information": {
+     "contacts": 6,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      70
+     ],
+     "entries": [
+      35
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      70
+     ],
+     "externalSignals": []
+    },
+    "silent": null
+   },
+   "at160": {
+    "count": 160,
+    "credits": 0,
+    "closed": 45,
+    "unique": 121,
+    "commands": "67f232e0fb0b35a8470f5c969abdad4f9433a8bdb0f2c83bbf03043f99009228",
+    "tickets": "6ca5757008eac5a638feeee40cf56f48d4c12caf8767590dc20c0631cc0c82c4",
+    "fields": "d3428fa392bc3e3a514240bcc2691414c0e811caae9584347a03ab9601e37cd0",
+    "retrospective": "7894b5fc5c7eee4f55db53c2e07aec4f1656bd91f18d04d4a3c756bef137bfde",
+    "contradictions": [
+     16,
+     43,
+     70,
+     93,
+     102,
+     114,
+     125
+    ],
+    "information": {
+     "contacts": 18,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150
+     ],
+     "externalSignals": []
+    },
+    "silent": null
+   },
+   "final": {
+    "count": 240,
+    "credits": 0,
+    "closed": 55,
+    "unique": 157,
+    "commands": "af28a1d9bae61b6525444ecbe76ba08d1771815bba547f9ed04cc764b4ddab78",
+    "tickets": "2c0e0bd6d80396405182a08441182db50874814de013e96a2ec34540eda86216",
+    "fields": "ba3197d1763be0b29176ebed45beaa8e577d3350bc125e11c80cd9e6cc2bc143",
+    "retrospective": "ba3197d1763be0b29176ebed45beaa8e577d3350bc125e11c80cd9e6cc2bc143",
+    "contradictions": [
+     16,
+     43,
+     70,
+     93,
+     102,
+     114,
+     125,
+     164,
+     180,
+     229
+    ],
+    "information": {
+     "contacts": 24,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150,
+      164,
+      180,
+      191,
+      205,
+      217,
+      229
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139,
+      205,
+      217
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150,
+      164,
+      180,
+      191,
+      229
+     ],
+     "externalSignals": []
+    },
+    "silent": null
+   },
+   "revisions": [
+    {
+     "at": 72,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 73,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 44, column 23.",
+     "later": "The purple piece moved from row 14, column 6 to row 14, column 7."
+    },
+    {
+     "at": 74,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (20, 41) to (23, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 7 to row 14, column 8."
+    },
+    {
+     "at": 75,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (23, 41) to (26, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 8 to row 14, column 9."
+    },
+    {
+     "at": 76,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 41) to (29, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 9 to row 14, column 10."
+    },
+    {
+     "at": 77,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (29, 41) to (32, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 10 to row 14, column 11."
+    },
+    {
+     "at": 78,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (32, 41) to (35, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 11 to row 14, column 12."
+    },
+    {
+     "at": 79,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (35, 41) to (38, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 12 to row 14, column 13."
+    },
+    {
+     "at": 80,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (38, 41) to (41, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 13 to row 14, column 14."
+    },
+    {
+     "at": 158,
+     "count": "160",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 159,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 41) to (17, 38) in board pixels.",
+     "later": "The purple piece moved from row 14, column 6 to row 13, column 6."
+    },
+    {
+     "at": 160,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 38) to (17, 35) in board pixels.",
+     "later": "The purple piece moved from row 13, column 6 to row 12, column 6."
+    }
+   ],
+   "firstCredit": null,
+   "landmarks": [
+    43,
+    70
+   ],
+   "wall": 34894.737598,
+   "observerMs": 39.66822799997317,
+   "probeMs": 477.327874000006,
+   "trace": "953502978506b2b00e5dbe2273d99550cb8ecfa5de2273b1cd1016c1efbc6e6c",
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "questions": [],
+   "firstPlan": 36,
+   "firstCommand": 43,
+   "changed": [
+    43,
+    44,
+    51,
+    52,
+    54,
+    61
+   ],
+   "transitionDifferences": 19,
+   "lastTransitionDifference": 61,
+   "firstDelay": {
+    "at": 51,
+    "actual": 52,
+    "transition": "69e2e9178dbcdba6"
+   },
+   "event": {
+    "applied": true,
+    "at": 36,
+    "source": 27,
+    "comparison": [
+     "avoid",
+     "avoid"
+    ],
+    "remaining": 565
+   }
+  },
+  {
+   "mode": "persistent",
+   "at80": {
+    "count": 80,
+    "credits": 0,
+    "closed": 21,
+    "unique": 52,
+    "commands": "0405132aeda6d87f5c146212ea16f4d7370eb355503573375cd618beba00d89a",
+    "tickets": "1a748b83a8322343327b731d4af49038eac65096fc0304b67aacf5b5c343aad2",
+    "fields": "985a6101b260089a4e80bb781d2c6ec28d04515085ef80ad1b4622fefa02f847",
+    "retrospective": "d9d98c13aba0e2ad462703fede26c3673237f84cf19e8a101ff963c3ea5dc5cd",
+    "contradictions": [
+     16,
+     43,
+     74
+    ],
+    "information": {
+     "contacts": 6,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      64,
+      74
+     ],
+     "entries": [
+      35
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      64,
+      74
+     ],
+     "externalSignals": []
+    },
+    "silent": 74
+   },
+   "at160": {
+    "count": 160,
+    "credits": 0,
+    "closed": 44,
+    "unique": 123,
+    "commands": "03cae27e71ab266b078ef6dcf79a461a0754deb8a8843a56d8739b850117ddc3",
+    "tickets": "420fe97217c70e2a622dd5bf28f85e6023e08fc9e6b6b4b4e310e08c6e42cd70",
+    "fields": "ad2357fa2be8449a68a0d321e4a7ae4f62e489676b53585115a78c83a736db85",
+    "retrospective": "cf8e1b7de0b8d049b0dc080592e60f4f6cc4bdead7e668b0bc9197c5d5c584d3",
+    "contradictions": [
+     16,
+     43,
+     74,
+     85,
+     106,
+     118,
+     129
+    ],
+    "information": {
+     "contacts": 18,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      64,
+      74,
+      85,
+      98,
+      101,
+      106,
+      109,
+      113,
+      118,
+      123,
+      128,
+      135,
+      143,
+      154
+     ],
+     "entries": [
+      35,
+      98,
+      101,
+      113,
+      123,
+      143
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      64,
+      74,
+      85,
+      106,
+      109,
+      118,
+      128,
+      135,
+      154
+     ],
+     "externalSignals": []
+    },
+    "silent": 150
+   },
+   "final": {
+    "count": 240,
+    "credits": 0,
+    "closed": 58,
+    "unique": 162,
+    "commands": "ffe4fbc6eb4082ef9eb6a63996c38b5c48767c22df6bc169b94c9e5bcae6bb94",
+    "tickets": "4b7045c4b40eb00bfee74d8896d0b67e9648563167b765ce88a58d24af4a5f5b",
+    "fields": "cd5a79a4440b6c9c084eabf4d6d5cd171bdc7efa01de9e4cd1af92fedf672d05",
+    "retrospective": "cd5a79a4440b6c9c084eabf4d6d5cd171bdc7efa01de9e4cd1af92fedf672d05",
+    "contradictions": [
+     16,
+     43,
+     74,
+     85,
+     106,
+     118,
+     129,
+     168,
+     210,
+     221,
+     235
+    ],
+    "information": {
+     "contacts": 25,
+     "novel": [
+      25,
+      35,
+      43,
+      52,
+      64,
+      74,
+      85,
+      98,
+      101,
+      106,
+      109,
+      113,
+      118,
+      123,
+      128,
+      135,
+      143,
+      154,
+      168,
+      186,
+      196,
+      210,
+      221,
+      227,
+      235
+     ],
+     "entries": [
+      35,
+      98,
+      101,
+      113,
+      123,
+      143,
+      186
+     ],
+     "excludedEntries": [
+      25,
+      43,
+      52,
+      64,
+      74,
+      85,
+      106,
+      109,
+      118,
+      128,
+      135,
+      154,
+      168,
+      196,
+      210,
+      221,
+      227,
+      235
+     ],
+     "externalSignals": []
+    },
+    "silent": 225
+   },
+   "revisions": [
+    {
+     "at": 76,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 77,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 44, column 23.",
+     "later": "The purple piece moved from row 14, column 6 to row 14, column 7."
+    },
+    {
+     "at": 78,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (20, 41) to (23, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 7 to row 14, column 8."
+    },
+    {
+     "at": 79,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (23, 41) to (26, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 8 to row 14, column 9."
+    },
+    {
+     "at": 80,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 41) to (29, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 9 to row 14, column 10."
+    },
+    {
+     "at": 155,
+     "count": "160",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 33, column 27 and row 38, column 29.",
+     "later": "The purple piece moved from row 11, column 9 to row 12, column 9."
+    },
+    {
+     "at": 156,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 35) to (26, 38) in board pixels.",
+     "later": "The purple piece moved from row 12, column 9 to row 13, column 9."
+    },
+    {
+     "at": 157,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 38) to (26, 41) in board pixels.",
+     "later": "The purple piece moved from row 13, column 9 to row 14, column 9."
+    },
+    {
+     "at": 158,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 41) to (26, 44) in board pixels.",
+     "later": "The purple piece moved from row 14, column 9 to row 15, column 9."
+    },
+    {
+     "at": 159,
+     "count": "160",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 45, column 24 and row 47, column 29.",
+     "later": "The purple piece moved from row 15, column 9 to row 15, column 8."
+    },
+    {
+     "at": 160,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (23, 44) to (20, 44) in board pixels.",
+     "later": "The purple piece moved from row 15, column 8 to row 15, column 7."
+    }
+   ],
+   "firstCredit": null,
+   "landmarks": [
+    43,
+    74
+   ],
+   "wall": 46535.969361999996,
+   "observerMs": 49.32564499998307,
+   "probeMs": 694.6830909999953,
+   "trace": "cd4cb15301d28c18060bc61cc46bebad2a4e5f53c4f681fc8213982d3edc1a0b",
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "questions": [
+    16,
+    36,
+    43,
+    45,
+    74,
+    76,
+    85,
+    106,
+    118,
+    129,
+    168,
+    210,
+    212,
+    221,
+    235
+   ],
+   "firstPlan": 36,
+   "firstCommand": 43,
+   "changed": [
+    43,
+    44,
+    51,
+    52,
+    54,
+    55,
+    61,
+    63,
+    64,
+    65,
+    66,
+    70,
+    72,
+    73,
+    74,
+    75,
+    76,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    109,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    123,
+    124,
+    125,
+    126,
+    127,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    144,
+    145,
+    146,
+    147,
+    148,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    187,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    212,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    227,
+    229,
+    232,
+    233,
+    234,
+    235,
+    237,
+    238,
+    239,
+    240
+   ],
+   "transitionDifferences": 198,
+   "lastTransitionDifference": 240,
+   "firstDelay": {
+    "at": 51,
+    "actual": 52,
+    "transition": "69e2e9178dbcdba6"
+   },
+   "event": {
+    "applied": true,
+    "at": 36,
+    "source": 27,
+    "comparison": [
+     "avoid",
+     "avoid"
+    ],
+    "remaining": 565
+   }
+  }
+ ],
+ "observation": {
+  "event": {
+   "at": 36,
+   "command": "Right",
+   "prior": [
+    27
+   ],
+   "source": 27,
+   "oldGoal": "bring_actor_to_unoccupied_destination",
+   "candidate": [
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right"
+   ],
+   "replacement": [
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Space"
+   ],
+   "rationale": {
+    "test": {
+     "session": "sra-v6-921d1a78-508f-4020-b989-5f2ef1286ea1",
+     "epoch": "1",
+     "subject": "15",
+     "view": "15b6378929145be59440c8b970636e1275f959a368737d6ab939c97efc7c46e7",
+     "command": "ACTION4",
+     "conditions": "0d3c189d7d2494e71c1bf310e4813c09ce55d5cf4223f19addfe5d3ab5ef8f89",
+     "goal": "test_observed_object_interaction",
+     "cost": 8,
+     "remaining": 565,
+     "purpose": "information",
+     "alternatives": 2
+    },
+    "all": [
+     {
+      "decision": "avoid",
+      "reason": "answered",
+      "sources": [
+       "session:epoch:1:revision:28:frame:871b04a0144d5447"
+      ]
+     },
+     {
+      "decision": "avoid",
+      "reason": "answered",
+      "sources": [
+       "session:epoch:1:revision:28:frame:871b04a0144d5447"
+      ]
+     }
+    ],
+    "cut": [
+     {
+      "decision": "keep",
+      "reason": "unanswered",
+      "sources": []
+     },
+     {
+      "decision": "keep",
+      "reason": "unanswered",
+      "sources": []
+     }
+    ],
+    "restored": [
+     {
+      "decision": "avoid",
+      "reason": "answered",
+      "sources": [
+       "session:epoch:1:revision:28:frame:871b04a0144d5447"
+      ]
+     },
+     {
+      "decision": "avoid",
+      "reason": "answered",
+      "sources": [
+       "session:epoch:1:revision:28:frame:871b04a0144d5447"
+      ]
+     }
+    ],
+    "oneAtATime": [
+     [
+      {
+       "decision": "keep",
+       "reason": "unanswered",
+       "sources": []
+      },
+      {
+       "decision": "avoid",
+       "reason": "answered",
+       "sources": [
+        "session:epoch:1:revision:28:frame:871b04a0144d5447"
+       ]
+      }
+     ],
+     [
+      {
+       "decision": "avoid",
+       "reason": "answered",
+       "sources": [
+        "session:epoch:1:revision:28:frame:871b04a0144d5447"
+       ]
+      },
+      {
+       "decision": "keep",
+       "reason": "unanswered",
+       "sources": []
+      }
+     ]
+    ],
+    "eligible": true
+   },
+   "applied": false,
+   "temporary": true,
+   "decision": [
+    {
+     "decision": "avoid",
+     "reason": "answered",
+     "sources": [
+      "session:epoch:1:revision:28:frame:871b04a0144d5447"
+     ]
+    },
+    {
+     "decision": "avoid",
+     "reason": "answered",
+     "sources": [
+      "session:epoch:1:revision:28:frame:871b04a0144d5447"
+     ]
+    }
+   ]
+  },
+  "contracts": [
+   {
+    "at": 17,
+    "goal": "test_observed_object_interaction",
+    "parent": "official-completion",
+    "property": "entry-and-visible-external-change",
+    "terminal": "ACTION3",
+    "actor": 15,
+    "stance": "12,14",
+    "target": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "rivals": [
+     [
+      "enters",
+      "stays-out"
+     ],
+     [
+      "outside-change",
+      "outside-unchanged"
+     ]
+    ],
+    "cost": 9,
+    "released": 1,
+    "remaining": 584,
+    "origin": "17:frame:762abb68200a9cb5",
+    "when": 0,
+    "selection": true
+   },
+   {
+    "at": 18,
+    "goal": "test_observed_object_interaction",
+    "parent": "official-completion",
+    "property": "entry-and-visible-external-change",
+    "terminal": "ACTION3",
+    "actor": 15,
+    "stance": "12,14",
+    "target": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "rivals": [
+     [
+      "enters",
+      "stays-out"
+     ],
+     [
+      "outside-change",
+      "outside-unchanged"
+     ]
+    ],
+    "cost": 8,
+    "released": 8,
+    "remaining": 583,
+    "origin": "18:frame:16a6e51151061084",
+    "when": 0,
+    "selection": false
+   },
+   {
+    "at": 36,
+    "goal": "test_observed_object_interaction",
+    "parent": "official-completion",
+    "property": "entry-and-visible-external-change",
+    "terminal": "ACTION4",
+    "actor": 15,
+    "stance": "12,14",
+    "target": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "rivals": [
+     [
+      "enters",
+      "stays-out"
+     ],
+     [
+      "outside-change",
+      "outside-unchanged"
+     ]
+    ],
+    "cost": 8,
+    "released": 8,
+    "remaining": 565,
+    "origin": "36:frame:16a6e51151061084",
+    "when": 0,
+    "selection": false
+   },
+   {
+    "at": 54,
+    "goal": "test_observed_object_interaction",
+    "parent": "official-completion",
+    "property": "entry-and-visible-external-change",
+    "terminal": "ACTION5",
+    "actor": 15,
+    "stance": "12,14",
+    "target": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "rivals": [
+     [
+      "enters",
+      "stays-out"
+     ],
+     [
+      "outside-change",
+      "outside-unchanged"
+     ]
+    ],
+    "cost": 8,
+    "released": 8,
+    "remaining": 547,
+    "origin": "54:frame:16a6e51151061084",
+    "when": 0,
+    "selection": false
+   },
+   {
+    "at": 63,
+    "goal": "test_observed_object_interaction",
+    "parent": "official-completion",
+    "property": "entry-and-visible-external-change",
+    "terminal": "ACTION5",
+    "actor": 15,
+    "stance": "6,14",
+    "target": "5,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "rivals": [
+     [
+      "enters",
+      "stays-out"
+     ],
+     [
+      "outside-change",
+      "outside-unchanged"
+     ]
+    ],
+    "cost": 8,
+    "released": 8,
+    "remaining": 538,
+    "origin": "63:frame:871b04a0144d5447",
+    "when": 0,
+    "selection": false
+   }
+  ],
+  "rows": [
+   {
+    "n": 16,
+    "before": "16:frame:762abb68200a9cb5",
+    "after": "17:frame:762abb68200a9cb5",
+    "cited": [
+     "14:frame:15a4cfc759a821b2",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "5:frame:1ff4e0fc6fb55ff7"
+    ],
+    "from": [
+     9,
+     8
+    ],
+    "to": [
+     9,
+     8
+    ],
+    "verdicts": {
+     "immediate": "contradicted",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": "after",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 10 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the red piece at row 10, column 10 and check that the pieces already in position stay there.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The red piece stayed at row 9, column 10. Its predicted position was row 10, column 10. The purple piece stayed at row 15, column 6.",
+      "status": "orange"
+     },
+     "question": {
+      "text": "Did this stop disprove the entire route?",
+      "status": "orange"
+     },
+     "answer": {
+      "text": "Down left the piece at row 9, column 10. It did not reach row 10, column 10. The remaining steps have not been tested in this plan.",
+      "status": "orange"
+     },
+     "revision": {
+      "text": "Reconsider this step and leave the destination open.",
+      "status": "orange"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 17,
+    "before": "17:frame:762abb68200a9cb5",
+    "after": "18:frame:16a6e51151061084",
+    "cited": [
+     "17:frame:762abb68200a9cb5",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "5:frame:1ff4e0fc6fb55ff7",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     9,
+     8
+    ],
+    "to": [
+     9,
+     8
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The purple piece can approach the object at row 15, column 14 using the measured controls. Select this piece to test whether contact allows entry or moves the object.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for the selection mark on the purple piece while the pieces stay where they are.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The selection mark is on the purple piece at row 15, column 6. It left the red piece. The pieces stayed on their squares.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": "A18 used the confirmed selection to resume the planned test.",
+      "status": "orange"
+     }
+    }
+   },
+   {
+    "n": 18,
+    "before": "18:frame:16a6e51151061084",
+    "after": "19:frame:9f8d2a9ff7b04419",
+    "cited": [
+     "18:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "forecast": {
+     "at": 18,
+     "terminal": "Left",
+     "stance": [
+      12,
+      14
+     ],
+     "target": [
+      13,
+      14
+     ],
+     "testedAsContact": [],
+     "samePhysicalInput": [],
+     "underPlan": "first",
+     "physicalNovelty": "first"
+    },
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The click confirmed which piece receives the controls. Continue the intended test with that piece. The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 7 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 6 to row 15, column 7.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 25,
+    "before": "25:frame:15b6378929145be5",
+    "after": "26:frame:287f6027d2d287b9",
+    "cited": [
+     "18:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "confirmed",
+     "entry": "contradicted",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The click confirmed which piece receives the controls. Continue the intended test with that piece. The object is within reach. Its response to contact at this position is still open.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for entry into the marked square, movement of the object, or another visible change.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 13 to row 15, column 12.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 27,
+    "before": "27:frame:15b6378929145be5",
+    "after": "28:frame:871b04a0144d5447",
+    "cited": [
+     "26:frame:287f6027d2d287b9",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 1 command remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 14 and check that the pieces already in position stay there.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 13 to row 15, column 14.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 36,
+    "before": "36:frame:16a6e51151061084",
+    "after": "37:frame:9f8d2a9ff7b04419",
+    "cited": [
+     "36:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "forecast": {
+     "at": 36,
+     "terminal": "Right",
+     "stance": [
+      12,
+      14
+     ],
+     "target": [
+      13,
+      14
+     ],
+     "testedAsContact": [
+      25
+     ],
+     "samePhysicalInput": [
+      27
+     ],
+     "underPlan": "new",
+     "physicalNovelty": "unknown"
+    },
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": "before",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 7 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 6 to row 15, column 7.",
+      "status": "orange"
+     },
+     "question": {
+      "status": "orange",
+      "text": "What could Right still tell me after the earlier entry?"
+     },
+     "answer": {
+      "status": "orange",
+      "text": "At A27 the piece entered the mark. No other square changed on the final board. I still cannot see what lies under the piece."
+     },
+     "revision": {
+      "status": "orange",
+      "text": "Consider a different test after this approach. The current plan still ends with Right."
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 43,
+    "before": "43:frame:15b6378929145be5",
+    "after": "44:frame:871b04a0144d5447",
+    "cited": [
+     "36:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "confirmed",
+     "entry": "confirmed",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The object is within reach. Its response to contact at this position is still open.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for entry into the marked square, movement of the object, or another visible change.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 13 to row 15, column 14.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 44,
+    "before": "44:frame:871b04a0144d5447",
+    "after": "45:frame:373ebc782cc79ad3",
+    "cited": [
+     "44:frame:871b04a0144d5447",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "forecast": {
+     "at": 44,
+     "terminal": "Right",
+     "stance": [
+      6,
+      14
+     ],
+     "target": [
+      5,
+      14
+     ],
+     "testedAsContact": [
+      35
+     ],
+     "samePhysicalInput": [],
+     "underPlan": "new",
+     "physicalNovelty": "new"
+    },
+    "from": [
+     13,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": "before",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "The measured route next reaches row 15, column 13 on the way to row 15, column 6. It has 8 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 13 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 14 to row 15, column 13.",
+      "status": "orange"
+     },
+     "question": {
+      "text": "I have taken this route before. What would I try from row 15, column 7?",
+      "status": "orange"
+     },
+     "answer": {
+      "text": "I tried Left at A35. The plan now ends with Right, a command I have not tried from that view.",
+      "status": "orange"
+     },
+     "revision": {
+      "text": "Keep the approach. Wait for the final command before judging the test.",
+      "status": "orange"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 51,
+    "before": "51:frame:6e5541e3d5e6b10e",
+    "after": "52:frame:08ea293a897dd8b1",
+    "cited": [
+     "44:frame:871b04a0144d5447",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "confirmed",
+     "entry": "contradicted",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The object is within reach. Its response to contact at this position is still open.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for entry into the marked square, movement of the object, or another visible change.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 7 to row 15, column 8.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 52,
+    "before": "52:frame:08ea293a897dd8b1",
+    "after": "53:frame:6e5541e3d5e6b10e",
+    "cited": [
+     "52:frame:08ea293a897dd8b1",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "A marked destination at row 15, column 6 is still empty. Earlier movement tests provide a route with 2 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 7 and check that the pieces already in position stay there.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 8 to row 15, column 7.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 54,
+    "before": "54:frame:16a6e51151061084",
+    "after": "55:frame:9f8d2a9ff7b04419",
+    "cited": [
+     "54:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "forecast": {
+     "at": 54,
+     "terminal": "Space",
+     "stance": [
+      12,
+      14
+     ],
+     "target": [
+      13,
+      14
+     ],
+     "testedAsContact": [
+      25,
+      43
+     ],
+     "samePhysicalInput": [],
+     "underPlan": "new",
+     "physicalNovelty": "new"
+    },
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": "before",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 7 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 6 to row 15, column 7.",
+      "status": "orange"
+     },
+     "question": {
+      "text": "I have taken this route before. What would I try from row 15, column 13?",
+      "status": "orange"
+     },
+     "answer": {
+      "text": "I tried Left at A25 and Right at A43. The plan now ends with Space, a command I have not tried from that view.",
+      "status": "orange"
+     },
+     "revision": {
+      "text": "Keep the approach. Wait for the final command before judging the test.",
+      "status": "orange"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 55,
+    "before": "55:frame:9f8d2a9ff7b04419",
+    "after": "56:frame:08ea293a897dd8b1",
+    "cited": [
+     "54:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The measured route next reaches row 15, column 8 on the way to row 15, column 14. It has 7 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 8 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 7 to row 15, column 8.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 61,
+    "before": "61:frame:15b6378929145be5",
+    "after": "62:frame:15b6378929145be5",
+    "cited": [
+     "54:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "verdicts": {
+     "immediate": "contradicted",
+     "testPerformed": "confirmed",
+     "entry": "contradicted",
+     "goal": "not-tested"
+    },
+    "phase": "after",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "The object is within reach. Its response to contact at this position is still open.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for entry into the marked square, movement of the object, or another visible change.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece stayed at row 15, column 13.",
+      "status": "orange"
+     },
+     "question": {
+      "text": "Does staying here rule out reaching the mark?",
+      "status": "orange"
+     },
+     "answer": {
+      "text": "Space left the piece at row 15, column 13. At A43, Right took the piece onto the mark from this same view.",
+      "status": "orange"
+     },
+     "revision": {
+      "text": "Keep the result specific to this command and position. Leave access to the mark open.",
+      "status": "orange"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 62,
+    "before": "62:frame:15b6378929145be5",
+    "after": "63:frame:871b04a0144d5447",
+    "cited": [
+     "62:frame:15b6378929145be5",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 1 command remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 14 and check that the pieces already in position stay there.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 13 to row 15, column 14.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 63,
+    "before": "63:frame:871b04a0144d5447",
+    "after": "64:frame:373ebc782cc79ad3",
+    "cited": [
+     "63:frame:871b04a0144d5447",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "forecast": {
+     "at": 63,
+     "terminal": "Space",
+     "stance": [
+      6,
+      14
+     ],
+     "target": [
+      5,
+      14
+     ],
+     "testedAsContact": [
+      35,
+      51
+     ],
+     "samePhysicalInput": [],
+     "underPlan": "new",
+     "physicalNovelty": "new"
+    },
+    "from": [
+     13,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": "before",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "The measured route next reaches row 15, column 13 on the way to row 15, column 6. It has 8 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 13 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 14 to row 15, column 13.",
+      "status": "orange"
+     },
+     "question": {
+      "text": "I have taken this route before. What would I try from row 15, column 7?",
+      "status": "orange"
+     },
+     "answer": {
+      "text": "I tried Left at A35 and Right at A51. The plan now ends with Space, a command I have not tried from that view.",
+      "status": "orange"
+     },
+     "revision": {
+      "text": "Keep the approach. Wait for the final command before judging the test.",
+      "status": "orange"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 70,
+    "before": "70:frame:6e5541e3d5e6b10e",
+    "after": "71:frame:6e5541e3d5e6b10e",
+    "cited": [
+     "63:frame:871b04a0144d5447",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "verdicts": {
+     "immediate": "contradicted",
+     "testPerformed": "confirmed",
+     "entry": "contradicted",
+     "goal": "not-tested"
+    },
+    "phase": "after",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "The object is within reach. Its response to contact at this position is still open.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for entry into the marked square, movement of the object, or another visible change.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece stayed at row 15, column 7.",
+      "status": "orange"
+     },
+     "question": {
+      "text": "Does staying here rule out reaching the mark?",
+      "status": "orange"
+     },
+     "answer": {
+      "text": "Space left the piece at row 15, column 7. At A53, Left took the piece onto the mark from this same view.",
+      "status": "orange"
+     },
+     "revision": {
+      "text": "Keep the result specific to this command and position. Leave access to the mark open.",
+      "status": "orange"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   }
+  ],
+  "firstPlans": [
+   [
+    1,
+    [
+     "Up"
+    ]
+   ],
+   [
+    2,
+    [
+     "Down"
+    ]
+   ],
+   [
+    3,
+    [
+     "Left"
+    ]
+   ],
+   [
+    4,
+    [
+     "Click"
+    ]
+   ],
+   [
+    5,
+    [
+     "Down",
+     "Down",
+     "Left",
+     "Left",
+     "Left",
+     "Left"
+    ]
+   ],
+   [
+    11,
+    [
+     "Click"
+    ]
+   ],
+   [
+    12,
+    [
+     "Right"
+    ]
+   ],
+   [
+    13,
+    [
+     "Right"
+    ]
+   ],
+   [
+    14,
+    [
+     "Down",
+     "Down",
+     "Down",
+     "Down",
+     "Down",
+     "Down",
+     "Down",
+     "Down",
+     "Right",
+     "Right",
+     "Right",
+     "Right"
+    ]
+   ],
+   [
+    17,
+    [
+     "Click"
+    ]
+   ],
+   [
+    18,
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Left"
+    ]
+   ],
+   [
+    26,
+    [
+     "Right",
+     "Right"
+    ]
+   ],
+   [
+    28,
+    [
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left"
+    ]
+   ],
+   [
+    36,
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right"
+    ]
+   ],
+   [
+    44,
+    [
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Right"
+    ]
+   ],
+   [
+    52,
+    [
+     "Left",
+     "Left"
+    ]
+   ],
+   [
+    54,
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Space"
+    ]
+   ],
+   [
+    62,
+    [
+     "Right"
+    ]
+   ],
+   [
+    63,
+    [
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Space"
+    ]
+   ],
+   [
+    71,
+    [
+     "Left"
+    ]
+   ],
+   [
+    72,
+    [
+     "Up",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Up"
+    ]
+   ]
+  ]
+ },
+ "active": {
+  "event": {
+   "at": 36,
+   "command": "Right",
+   "prior": [
+    27
+   ],
+   "source": 27,
+   "oldGoal": "bring_actor_to_unoccupied_destination",
+   "candidate": [
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right"
+   ],
+   "replacement": [
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Right",
+    "Space"
+   ],
+   "rationale": {
+    "test": {
+     "session": "sra-v6-810fcdef-5e99-435a-be57-c1cd75e84c2c",
+     "epoch": "1",
+     "subject": "15",
+     "view": "15b6378929145be59440c8b970636e1275f959a368737d6ab939c97efc7c46e7",
+     "command": "ACTION4",
+     "conditions": "0d3c189d7d2494e71c1bf310e4813c09ce55d5cf4223f19addfe5d3ab5ef8f89",
+     "goal": "test_observed_object_interaction",
+     "cost": 8,
+     "remaining": 565,
+     "purpose": "information",
+     "alternatives": 2
+    },
+    "all": [
+     {
+      "decision": "avoid",
+      "reason": "answered",
+      "sources": [
+       "session:epoch:1:revision:28:frame:871b04a0144d5447"
+      ]
+     },
+     {
+      "decision": "avoid",
+      "reason": "answered",
+      "sources": [
+       "session:epoch:1:revision:28:frame:871b04a0144d5447"
+      ]
+     }
+    ],
+    "cut": [
+     {
+      "decision": "keep",
+      "reason": "unanswered",
+      "sources": []
+     },
+     {
+      "decision": "keep",
+      "reason": "unanswered",
+      "sources": []
+     }
+    ],
+    "restored": [
+     {
+      "decision": "avoid",
+      "reason": "answered",
+      "sources": [
+       "session:epoch:1:revision:28:frame:871b04a0144d5447"
+      ]
+     },
+     {
+      "decision": "avoid",
+      "reason": "answered",
+      "sources": [
+       "session:epoch:1:revision:28:frame:871b04a0144d5447"
+      ]
+     }
+    ],
+    "oneAtATime": [
+     [
+      {
+       "decision": "keep",
+       "reason": "unanswered",
+       "sources": []
+      },
+      {
+       "decision": "avoid",
+       "reason": "answered",
+       "sources": [
+        "session:epoch:1:revision:28:frame:871b04a0144d5447"
+       ]
+      }
+     ],
+     [
+      {
+       "decision": "avoid",
+       "reason": "answered",
+       "sources": [
+        "session:epoch:1:revision:28:frame:871b04a0144d5447"
+       ]
+      },
+      {
+       "decision": "keep",
+       "reason": "unanswered",
+       "sources": []
+      }
+     ]
+    ],
+    "eligible": true
+   },
+   "applied": true,
+   "temporary": true,
+   "decision": [
+    {
+     "decision": "avoid",
+     "reason": "answered",
+     "sources": [
+      "session:epoch:1:revision:28:frame:871b04a0144d5447"
+     ]
+    },
+    {
+     "decision": "avoid",
+     "reason": "answered",
+     "sources": [
+      "session:epoch:1:revision:28:frame:871b04a0144d5447"
+     ]
+    }
+   ]
+  },
+  "contracts": [
+   {
+    "at": 17,
+    "goal": "test_observed_object_interaction",
+    "parent": "official-completion",
+    "property": "entry-and-visible-external-change",
+    "terminal": "ACTION3",
+    "actor": 15,
+    "stance": "12,14",
+    "target": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "rivals": [
+     [
+      "enters",
+      "stays-out"
+     ],
+     [
+      "outside-change",
+      "outside-unchanged"
+     ]
+    ],
+    "cost": 9,
+    "released": 1,
+    "remaining": 584,
+    "origin": "17:frame:762abb68200a9cb5",
+    "when": 0,
+    "selection": true
+   },
+   {
+    "at": 18,
+    "goal": "test_observed_object_interaction",
+    "parent": "official-completion",
+    "property": "entry-and-visible-external-change",
+    "terminal": "ACTION3",
+    "actor": 15,
+    "stance": "12,14",
+    "target": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "rivals": [
+     [
+      "enters",
+      "stays-out"
+     ],
+     [
+      "outside-change",
+      "outside-unchanged"
+     ]
+    ],
+    "cost": 8,
+    "released": 8,
+    "remaining": 583,
+    "origin": "18:frame:16a6e51151061084",
+    "when": 0,
+    "selection": false
+   },
+   {
+    "at": 36,
+    "goal": "test_observed_object_interaction",
+    "parent": "official-completion",
+    "property": "entry-and-visible-external-change",
+    "terminal": "ACTION5",
+    "actor": 15,
+    "stance": "12,14",
+    "target": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "rivals": [
+     [
+      "enters",
+      "stays-out"
+     ],
+     [
+      "outside-change",
+      "outside-unchanged"
+     ]
+    ],
+    "cost": 8,
+    "released": 8,
+    "remaining": 565,
+    "origin": "36:frame:16a6e51151061084",
+    "when": 0,
+    "selection": false
+   },
+   {
+    "at": 63,
+    "goal": "test_observed_object_interaction",
+    "parent": "official-completion",
+    "property": "entry-and-visible-external-change",
+    "terminal": "ACTION5",
+    "actor": 15,
+    "stance": "6,14",
+    "target": "5,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "rivals": [
+     [
+      "enters",
+      "stays-out"
+     ],
+     [
+      "outside-change",
+      "outside-unchanged"
+     ]
+    ],
+    "cost": 8,
+    "released": 8,
+    "remaining": 538,
+    "origin": "63:frame:871b04a0144d5447",
+    "when": 0,
+    "selection": false
+   }
+  ],
+  "rows": [
+   {
+    "n": 16,
+    "before": "16:frame:762abb68200a9cb5",
+    "after": "17:frame:762abb68200a9cb5",
+    "cited": [
+     "14:frame:15a4cfc759a821b2",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "5:frame:1ff4e0fc6fb55ff7"
+    ],
+    "from": [
+     9,
+     8
+    ],
+    "to": [
+     9,
+     8
+    ],
+    "verdicts": {
+     "immediate": "contradicted",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": "after",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 10 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the red piece at row 10, column 10 and check that the pieces already in position stay there.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The red piece stayed at row 9, column 10. Its predicted position was row 10, column 10. The purple piece stayed at row 15, column 6.",
+      "status": "orange"
+     },
+     "question": {
+      "text": "Did this stop disprove the entire route?",
+      "status": "orange"
+     },
+     "answer": {
+      "text": "Down left the piece at row 9, column 10. It did not reach row 10, column 10. The remaining steps have not been tested in this plan.",
+      "status": "orange"
+     },
+     "revision": {
+      "text": "Reconsider this step and leave the destination open.",
+      "status": "orange"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 17,
+    "before": "17:frame:762abb68200a9cb5",
+    "after": "18:frame:16a6e51151061084",
+    "cited": [
+     "17:frame:762abb68200a9cb5",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "5:frame:1ff4e0fc6fb55ff7",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     9,
+     8
+    ],
+    "to": [
+     9,
+     8
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The purple piece can approach the object at row 15, column 14 using the measured controls. Select this piece to test whether contact allows entry or moves the object.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for the selection mark on the purple piece while the pieces stay where they are.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The selection mark is on the purple piece at row 15, column 6. It left the red piece. The pieces stayed on their squares.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": "A18 used the confirmed selection to resume the planned test.",
+      "status": "orange"
+     }
+    }
+   },
+   {
+    "n": 18,
+    "before": "18:frame:16a6e51151061084",
+    "after": "19:frame:9f8d2a9ff7b04419",
+    "cited": [
+     "18:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "forecast": {
+     "at": 18,
+     "terminal": "Left",
+     "stance": [
+      12,
+      14
+     ],
+     "target": [
+      13,
+      14
+     ],
+     "testedAsContact": [],
+     "samePhysicalInput": [],
+     "underPlan": "first",
+     "physicalNovelty": "first"
+    },
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The click confirmed which piece receives the controls. Continue the intended test with that piece. The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 7 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 6 to row 15, column 7.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 25,
+    "before": "25:frame:15b6378929145be5",
+    "after": "26:frame:287f6027d2d287b9",
+    "cited": [
+     "18:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "confirmed",
+     "entry": "contradicted",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The click confirmed which piece receives the controls. Continue the intended test with that piece. The object is within reach. Its response to contact at this position is still open.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for entry into the marked square, movement of the object, or another visible change.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 13 to row 15, column 12.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 27,
+    "before": "27:frame:15b6378929145be5",
+    "after": "28:frame:871b04a0144d5447",
+    "cited": [
+     "26:frame:287f6027d2d287b9",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 1 command remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 14 and check that the pieces already in position stay there.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 13 to row 15, column 14.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "status": "orange",
+      "text": "A36 used this entry and the unchanged surrounding board to compare two tests."
+     }
+    }
+   },
+   {
+    "n": 36,
+    "before": "36:frame:16a6e51151061084",
+    "after": "37:frame:9f8d2a9ff7b04419",
+    "cited": [
+     "36:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "forecast": {
+     "at": 36,
+     "terminal": "Space",
+     "stance": [
+      12,
+      14
+     ],
+     "target": [
+      13,
+      14
+     ],
+     "testedAsContact": [
+      25
+     ],
+     "samePhysicalInput": [],
+     "underPlan": "new",
+     "physicalNovelty": "new"
+    },
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": "before",
+    "revision": "applied",
+    "fields": {
+     "why": {
+      "text": "The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 7 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 6 to row 15, column 7.",
+      "status": "orange"
+     },
+     "question": {
+      "status": "orange",
+      "text": "What could Right still tell me after the earlier entry?"
+     },
+     "answer": {
+      "status": "orange",
+      "text": "At A27 the piece entered the mark. No other square changed on the final board. I still cannot see what lies under the piece."
+     },
+     "revision": {
+      "status": "orange",
+      "text": "I set this option aside. The new plan tests Space after the same approach."
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 43,
+    "before": "43:frame:15b6378929145be5",
+    "after": "44:frame:15b6378929145be5",
+    "cited": [
+     "36:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "verdicts": {
+     "immediate": "contradicted",
+     "testPerformed": "confirmed",
+     "entry": "contradicted",
+     "goal": "not-tested"
+    },
+    "phase": "after",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "The object is within reach. Its response to contact at this position is still open.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for entry into the marked square, movement of the object, or another visible change.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece stayed at row 15, column 13.",
+      "status": "orange"
+     },
+     "question": {
+      "text": "Does staying here rule out reaching the mark?",
+      "status": "orange"
+     },
+     "answer": {
+      "text": "Space left the piece at row 15, column 13. At A27, Right took the piece onto the mark from this same view.",
+      "status": "orange"
+     },
+     "revision": {
+      "text": "Keep the result specific to this command and position. Leave access to the mark open.",
+      "status": "orange"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 44,
+    "before": "44:frame:15b6378929145be5",
+    "after": "45:frame:871b04a0144d5447",
+    "cited": [
+     "44:frame:15b6378929145be5",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 1 command remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 14 and check that the pieces already in position stay there.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 13 to row 15, column 14.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 51,
+    "before": "51:frame:db88917a83105eac",
+    "after": "52:frame:6e5541e3d5e6b10e",
+    "cited": [
+     "45:frame:871b04a0144d5447",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The measured route next reaches row 15, column 7 on the way to row 15, column 6. It has 2 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 7 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 8 to row 15, column 7.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 52,
+    "before": "52:frame:6e5541e3d5e6b10e",
+    "after": "53:frame:08ea293a897dd8b1",
+    "cited": [
+     "45:frame:871b04a0144d5447",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "confirmed",
+     "entry": "contradicted",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The object is within reach. Its response to contact at this position is still open.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for entry into the marked square, movement of the object, or another visible change.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 7 to row 15, column 8.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 54,
+    "before": "54:frame:6e5541e3d5e6b10e",
+    "after": "55:frame:16a6e51151061084",
+    "cited": [
+     "53:frame:08ea293a897dd8b1",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     5,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "A marked destination at row 15, column 6 is still empty. Earlier movement tests provide a route with 1 command remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 6 and check that the pieces already in position stay there.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 7 to row 15, column 6.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 55,
+    "before": "55:frame:16a6e51151061084",
+    "after": "56:frame:9f8d2a9ff7b04419",
+    "cited": [
+     "55:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "forecast": {
+     "at": 55,
+     "terminal": "Right",
+     "stance": [
+      12,
+      14
+     ],
+     "target": [
+      13,
+      14
+     ],
+     "testedAsContact": [
+      25,
+      43
+     ],
+     "samePhysicalInput": [
+      27,
+      44
+     ],
+     "underPlan": "new",
+     "physicalNovelty": "unknown"
+    },
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": "before",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 7 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 6 to row 15, column 7.",
+      "status": "orange"
+     },
+     "question": {
+      "text": "I have taken this route before. What would I try from row 15, column 13?",
+      "status": "orange"
+     },
+     "answer": {
+      "text": "The plan ends with Right. I tried Left at A25 and Space at A43 as a contact test. At A27, Right already took this piece onto the mark from the same view.",
+      "status": "orange"
+     },
+     "revision": {
+      "text": "Check whether testing contact here would reveal anything beyond that earlier entry.",
+      "status": "orange"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 61,
+    "before": "61:frame:c2c60adf48703faf",
+    "after": "62:frame:15b6378929145be5",
+    "cited": [
+     "55:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The measured route next reaches row 15, column 13 on the way to row 15, column 14. It has 2 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 13 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 12 to row 15, column 13.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 62,
+    "before": "62:frame:15b6378929145be5",
+    "after": "63:frame:871b04a0144d5447",
+    "cited": [
+     "55:frame:16a6e51151061084",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "confirmed",
+     "entry": "confirmed",
+     "goal": "not-tested"
+    },
+    "phase": null,
+    "revision": null,
+    "fields": {
+     "why": {
+      "text": "The object is within reach. Its response to contact at this position is still open.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for entry into the marked square, movement of the object, or another visible change.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 13 to row 15, column 14.",
+      "status": "orange"
+     },
+     "question": {
+      "text": null,
+      "status": "missing"
+     },
+     "answer": {
+      "text": null,
+      "status": "missing"
+     },
+     "revision": {
+      "text": null,
+      "status": "missing"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 63,
+    "before": "63:frame:871b04a0144d5447",
+    "after": "64:frame:373ebc782cc79ad3",
+    "cited": [
+     "63:frame:871b04a0144d5447",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "forecast": {
+     "at": 63,
+     "terminal": "Space",
+     "stance": [
+      6,
+      14
+     ],
+     "target": [
+      5,
+      14
+     ],
+     "testedAsContact": [
+      35,
+      52
+     ],
+     "samePhysicalInput": [],
+     "underPlan": "new",
+     "physicalNovelty": "new"
+    },
+    "from": [
+     13,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "verdicts": {
+     "immediate": "confirmed",
+     "testPerformed": "not-tested",
+     "entry": "not-tested",
+     "goal": "not-tested"
+    },
+    "phase": "before",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "The measured route next reaches row 15, column 13 on the way to row 15, column 6. It has 8 commands remaining.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Check the purple piece at row 15, column 13 before continuing to the interaction.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece moved from row 15, column 14 to row 15, column 13.",
+      "status": "orange"
+     },
+     "question": {
+      "text": "I have taken this route before. What would I try from row 15, column 7?",
+      "status": "orange"
+     },
+     "answer": {
+      "text": "I tried Left at A35 and Right at A52. The plan now ends with Space, a command I have not tried from that view.",
+      "status": "orange"
+     },
+     "revision": {
+      "text": "Keep the approach. Wait for the final command before judging the test.",
+      "status": "orange"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   },
+   {
+    "n": 70,
+    "before": "70:frame:6e5541e3d5e6b10e",
+    "after": "71:frame:6e5541e3d5e6b10e",
+    "cited": [
+     "63:frame:871b04a0144d5447",
+     "2:frame:078701596064f62e",
+     "3:frame:52420b49d3b1cc93",
+     "4:frame:651a15dc3f9a3494",
+     "13:frame:2c172e8052413d95",
+     "12:frame:8e8655adf72d1902",
+     "18:frame:16a6e51151061084",
+     "14:frame:15a4cfc759a821b2"
+    ],
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "verdicts": {
+     "immediate": "contradicted",
+     "testPerformed": "confirmed",
+     "entry": "contradicted",
+     "goal": "not-tested"
+    },
+    "phase": "after",
+    "revision": "proposed",
+    "fields": {
+     "why": {
+      "text": "The object is within reach. Its response to contact at this position is still open.",
+      "status": "orange"
+     },
+     "check": {
+      "text": "Look for entry into the marked square, movement of the object, or another visible change.",
+      "status": "orange"
+     },
+     "observed": {
+      "text": "The purple piece stayed at row 15, column 7.",
+      "status": "orange"
+     },
+     "question": {
+      "text": "Does staying here rule out reaching the mark?",
+      "status": "orange"
+     },
+     "answer": {
+      "text": "Space left the piece at row 15, column 7. At A54, Left took the piece onto the mark from this same view.",
+      "status": "orange"
+     },
+     "revision": {
+      "text": "Keep the result specific to this command and position. Leave access to the mark open.",
+      "status": "orange"
+     },
+     "usedAt": {
+      "text": null,
+      "status": "missing"
+     }
+    }
+   }
+  ],
+  "firstPlans": [
+   [
+    1,
+    [
+     "Up"
+    ]
+   ],
+   [
+    2,
+    [
+     "Down"
+    ]
+   ],
+   [
+    3,
+    [
+     "Left"
+    ]
+   ],
+   [
+    4,
+    [
+     "Click"
+    ]
+   ],
+   [
+    5,
+    [
+     "Down",
+     "Down",
+     "Left",
+     "Left",
+     "Left",
+     "Left"
+    ]
+   ],
+   [
+    11,
+    [
+     "Click"
+    ]
+   ],
+   [
+    12,
+    [
+     "Right"
+    ]
+   ],
+   [
+    13,
+    [
+     "Right"
+    ]
+   ],
+   [
+    14,
+    [
+     "Down",
+     "Down",
+     "Down",
+     "Down",
+     "Down",
+     "Down",
+     "Down",
+     "Down",
+     "Right",
+     "Right",
+     "Right",
+     "Right"
+    ]
+   ],
+   [
+    17,
+    [
+     "Click"
+    ]
+   ],
+   [
+    18,
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Left"
+    ]
+   ],
+   [
+    26,
+    [
+     "Right",
+     "Right"
+    ]
+   ],
+   [
+    28,
+    [
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left"
+    ]
+   ],
+   [
+    36,
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Space"
+    ]
+   ],
+   [
+    44,
+    [
+     "Right"
+    ]
+   ],
+   [
+    45,
+    [
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Right"
+    ]
+   ],
+   [
+    53,
+    [
+     "Left",
+     "Left"
+    ]
+   ],
+   [
+    55,
+    [
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right"
+    ]
+   ],
+   [
+    63,
+    [
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Left",
+     "Space"
+    ]
+   ],
+   [
+    71,
+    [
+     "Left"
+    ]
+   ],
+   [
+    72,
+    [
+     "Up",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Right",
+     "Up"
+    ]
+   ]
+  ]
+ },
+ "review": {
+  "at": 61,
+  "contract": {
+   "goal": "entry",
+   "premises": {
+    "bound": true,
+    "identified": true,
+    "contact": true,
+    "visible": true,
+    "check": true,
+    "destination": true
+   },
+   "claims": [
+    {
+     "id": "immediate",
+     "needs": [
+      "bound",
+      "identified",
+      "check"
+     ],
+     "tested": true,
+     "witness": false
+    },
+    {
+     "id": "performed",
+     "needs": [
+      "bound",
+      "identified",
+      "contact"
+     ],
+     "tested": true,
+     "witness": true
+    },
+    {
+     "id": "entry",
+     "needs": [
+      "bound",
+      "identified",
+      "contact",
+      "destination"
+     ],
+     "tested": true,
+     "witness": false
+    },
+    {
+     "id": "external",
+     "needs": [
+      "bound",
+      "identified",
+      "contact",
+      "visible"
+     ],
+     "tested": true,
+     "witness": false
+    }
+   ]
+  },
+  "review": {
+   "verdicts": {
+    "immediate": "contradicted",
+    "performed": "confirmed",
+    "entry": "contradicted",
+    "external": "contradicted"
+   },
+   "missing": {
+    "immediate": [],
+    "performed": [],
+    "entry": [],
+    "external": []
+   },
+   "selective": [
+    "performed"
+   ],
+   "global": [],
+   "retract": [
+    "immediate",
+    "entry",
+    "external"
+   ],
+   "suspend": []
+  },
+  "ablations": {
+   "bound": {
+    "verdicts": {
+     "immediate": "suspended",
+     "performed": "suspended",
+     "entry": "suspended",
+     "external": "suspended"
+    },
+    "missing": {
+     "immediate": [
+      "bound"
+     ],
+     "performed": [
+      "bound"
+     ],
+     "entry": [
+      "bound"
+     ],
+     "external": [
+      "bound"
+     ]
+    },
+    "selective": [],
+    "global": [],
+    "retract": [],
+    "suspend": [
+     "immediate",
+     "performed",
+     "entry",
+     "external"
+    ]
+   },
+   "identified": {
+    "verdicts": {
+     "immediate": "suspended",
+     "performed": "suspended",
+     "entry": "suspended",
+     "external": "suspended"
+    },
+    "missing": {
+     "immediate": [
+      "identified"
+     ],
+     "performed": [
+      "identified"
+     ],
+     "entry": [
+      "identified"
+     ],
+     "external": [
+      "identified"
+     ]
+    },
+    "selective": [],
+    "global": [],
+    "retract": [],
+    "suspend": [
+     "immediate",
+     "performed",
+     "entry",
+     "external"
+    ]
+   },
+   "contact": {
+    "verdicts": {
+     "immediate": "contradicted",
+     "performed": "suspended",
+     "entry": "suspended",
+     "external": "suspended"
+    },
+    "missing": {
+     "immediate": [],
+     "performed": [
+      "contact"
+     ],
+     "entry": [
+      "contact"
+     ],
+     "external": [
+      "contact"
+     ]
+    },
+    "selective": [],
+    "global": [],
+    "retract": [
+     "immediate"
+    ],
+    "suspend": [
+     "performed",
+     "entry",
+     "external"
+    ]
+   },
+   "visible": {
+    "verdicts": {
+     "immediate": "contradicted",
+     "performed": "confirmed",
+     "entry": "contradicted",
+     "external": "suspended"
+    },
+    "missing": {
+     "immediate": [],
+     "performed": [],
+     "entry": [],
+     "external": [
+      "visible"
+     ]
+    },
+    "selective": [
+     "performed"
+    ],
+    "global": [],
+    "retract": [
+     "immediate",
+     "entry"
+    ],
+    "suspend": [
+     "external"
+    ]
+   },
+   "check": {
+    "verdicts": {
+     "immediate": "suspended",
+     "performed": "confirmed",
+     "entry": "contradicted",
+     "external": "contradicted"
+    },
+    "missing": {
+     "immediate": [
+      "check"
+     ],
+     "performed": [],
+     "entry": [],
+     "external": []
+    },
+    "selective": [
+     "performed"
+    ],
+    "global": [],
+    "retract": [
+     "entry",
+     "external"
+    ],
+    "suspend": [
+     "immediate"
+    ]
+   },
+   "destination": {
+    "verdicts": {
+     "immediate": "contradicted",
+     "performed": "confirmed",
+     "entry": "suspended",
+     "external": "contradicted"
+    },
+    "missing": {
+     "immediate": [],
+     "performed": [],
+     "entry": [
+      "destination"
+     ],
+     "external": []
+    },
+    "selective": [
+     "performed"
+    ],
+    "global": [],
+    "retract": [
+     "immediate",
+     "external"
+    ],
+    "suspend": [
+     "entry"
+    ]
+   }
+  },
+  "from": [
+   12,
+   14
+  ],
+  "to": [
+   12,
+   14
+  ],
+  "changes": [],
+  "command": "ACTION5",
+  "goal": "test_observed_object_interaction"
+ }
+}

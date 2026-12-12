@@ -264,3 +264,39 @@ jobs:
           reports=json.loads(Path('docs/diagnostics/inner-voice/iv05/browser-reports.json').read_text())
           assert len(got)==len(reports)==12 and all(r in got for r in reports)
           PY
+  qualify:
+    if: contains(github.event.head_commit.message, '[qualify]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/diagnostics/inner-voice
+            src/sic
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48984430187
+          github-token: ${{ github.token }}
+          pattern: actor-*
+          merge-multiple: true
+          path: receipts/
+      - run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install chromium --only-shell
+          cd "$D/iv05"
+          node control.test.mjs
+          node reserve.mjs | diff - reserve.json
+          node compare-actor.mjs "$GITHUB_WORKSPACE/receipts"
+          git diff --exit-code -- ss11.json
+          node check.mjs
+          python3 -B browser-check.py browser-reports.json
+          node reader.mjs
+          python3 -B reader-test.py
