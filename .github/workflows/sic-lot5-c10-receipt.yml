@@ -1,0 +1,33 @@
+name: C10 · Premier écart du reçu LS20
+on:
+  push:
+    branches: [diagnostic/sic-lot5-c10-ls20-332]
+    paths: [.github/workflows/sic-lot5-c10-receipt.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49002491517
+          name: reader-LS20-1
+          path: reader
+      - run: |
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('reader')
+          assert (p/'source.sha').read_text().strip()=='3c3f9891d2cb9acfaf9a9b79e71edb9e8093733c'
+          r=json.loads((p/'run.jsonl').read_text())
+          print('C10RECEIPT', {k:r.get(k) for k in ('code','reason','status','message','levels','actions','target','error','exitCode')})
+          print('C10LEVEL', str(r.get('levelStats',[{}])[-1:])[:420])
+          for line in (p/'run.jsonl.audit.jsonl').open():
+              s=json.loads(line)
+              if s['kind']=='action' and s['sequence']==1: print('C10FIRST', s.get('projectionError'), s['audit']['reasons'])
+              if s['kind']=='projection-error': print('C10ERROR',s.get('error')); break
+          print('C10END', (p/'native.log').read_text()[-440:])
+          PY
