@@ -1,5 +1,7 @@
 # Relecture de la campagne F · 109 jeux
 
+[Catalogue interactif autonome](catalogue.html) · Ouvrir le fichier HTML dans un navigateur. Filtrer par jeu, lot, mot-clé ou désaccord. Les critères identifiés couvrent 104 jeux. GARE, KLOT, MOTO, R11L et VALV ont uniquement des gestes sans identifiant. La vue bascule alors vers ces gestes. Pour régénérer le fichier, lancer `python -B docs/diagnostics/sic-bca-experiment/extraction-109/afficher.py` après le contrôle des tables.
+
 **Après le [premier lot](README.md)** · [Catalogue des 609 critères](catalogue-609.csv) · [359 à interpréter](a-lire-359.csv) · [708 niveaux](couverture-708.csv) · [636 gestes sans critère](sans-identifiant.csv)
 
 Les 26 archives GitHub de [F](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648) contiennent les preuves qui manquaient aux extraits initiaux. Les 359 critères de la liste historique « à retrouver » ont maintenant un témoin avec ses faits, sa question et son retour. Leur attente logique reste à formuler. Un critère est un identifiant de décision. Plusieurs décisions portant le même identifiant peuvent avoir des attentes différentes.

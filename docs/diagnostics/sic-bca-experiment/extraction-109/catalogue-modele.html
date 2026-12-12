@@ -1,0 +1,70 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohérences attendues · Inventaire F</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:auto;background:#f5f5ef;color:#182e30;max-width:1380px;padding:28px 4vw}
+h1{font:clamp(29px,4vw,53px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:8px 0 15px}h2{font:27px/1.24 Georgia,serif;margin:12px 0 18px}h3{font-size:15px;margin:20px 0 4px}
+p{margin:5px 0 10px}header p{max-width:880px}small,footer{font-size:14px;color:#4f6665}
+.tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#006959;font-weight:bold}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:18px 0 14px}button,input,select{font:inherit;border:1px solid #b9c7c2;background:white;border-radius:6px;padding:9px 12px;color:inherit;cursor:pointer}
+input{min-width:10em;flex:1;cursor:text}
+main{display:grid;grid-template-columns:minmax(280px,40%) 1fr;gap:24px;margin:10px 0 24px}
+#rows{max-height:68vh;overflow:auto}#rows button{display:block;width:100%;margin-bottom:4px;text-align:left;border:1px solid #d4ded8;border-left:5px solid transparent;padding:13px;overflow-wrap:anywhere}
+#rows button:hover{border-color:#96aaa5}#rows button[aria-pressed=true]{border-left-color:#04766a;background:#dff1e9}
+#rows small,code{display:block;margin-top:6px;overflow-wrap:anywhere;font-size:13px}
+article{border-top:4px solid #17685e;padding:21px;background:white;overflow-wrap:anywhere;align-self:start;border-radius:5px}
+table{font-size:14px;width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid #e2e7e5;padding:7px 6px 7px 0}
+aside{border-top:1px solid #c5d3ca;padding-top:12px;color:#435459}label{display:flex;gap:4px;margin-right:8px}label input{min-width:1.1em;accent-color:#006959}strong{color:#93431f}
+@media(max-width:780px){main{display:block}#rows{max-height:32vh;margin-bottom:14px}article{padding:14px}nav>*{max-width:100%}body{padding:18px}}
+</style>
+<header><div class=tag>SIC / Bibliothèque de cohérences attendues · Campagne F</div>
+<h1>Quelles relations tester ?</h1>
+<p>109 jeux · 708 niveaux · 19 768 gestes. Chaque entrée relie un critère de décision aux indices à observer. Les attentes proposées restent à tester. Un contrôle positif sur la marche ne prouve pas le contact.</p></header>
+<nav><select aria-label="Lot" id="scope"><option value="lot">138 critères du lot</option><option value="suite">359 à interpréter</option><option value="historique">112 déjà abordés</option><option value="">Les 609 critères</option><option value="sans">636 gestes sans critère</option></select>
+<select aria-label="Jeu" id="game"><option value="">Tous les jeux</option></select>
+<input type="search" id="search" aria-label="Recherche" placeholder="Rechercher une relation, un critère…">
+<label><input type="checkbox" id="neg">Avec désaccord</label><button id="reset">Réinitialiser</button></nav>
+<small id="count" role="status"></small>
+<main><div id="rows"></div><article aria-live="polite" id="detail"></article></main>
+<aside>Le filtre par jeu sélectionne les critères présents dans ce jeu. Les chiffres et les comparaisons portent sur l’ensemble de la campagne. Les 636 gestes sans identifiant sont suivis séparément. Les essais SS10, SS11 et PRSM sont indépendants de F.</aside>
+<script>
+const data=/*DONNEES*/[];
+const $=id=>document.getElementById(id);
+function el(parent,tag,t){const n=document.createElement(tag);n.textContent=t;parent.append(n);return n}
+function clean(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+const games=r=>r.g.split(' ').map(p=>p.split('=')[0]);
+for(const code of [...new Set(data.flatMap(games))].sort())el($('game'),'option',code).value=code;
+function choose(b,r){
+ for(const line of $('rows').children)line.setAttribute('aria-pressed',String(line===b));
+ const d=$('detail');d.replaceChildren();
+ el(d,'div',r.a?'Attente à examiner':'Interprétation à construire').className='tag';
+ el(d,'h2',r.a||r.k);if(r.a)el(d,'code',r.k);
+ if(r.group==='sans'){
+ el(d,'small','Contrôle natif · '+r.status+' '+r.reason);
+ el(d,'h3','Question native');el(d,'p',r.q||'Non renseignée');
+ el(d,'h3','Attente du résumé archivé');el(d,'p',r.expected||'Non renseignée');
+ el(d,'h3','Retour natif');el(d,'p',r.observed||'Non renseigné');return}
+ el(d,'p',r.total+' gestes · '+r.n+' niveaux · '+r.lecture+' lectures · '+r.neg+' contrôles négatifs');
+ el(d,'small',r.g.split(' ').join('   /   ').replaceAll('=',' × '));
+ if(r.b){el(d,'h3',r.group==='lot'?'Expérience proposée':'Limite ou contrôle');el(d,'p',r.b)}
+ el(d,'h3','Repère retenu');el(d,'p',r.t);
+ if(r.q){el(d,'h3','Question native du critère');el(d,'p',r.q)}
+ if(r.cases.length){
+ el(d,'h3','Question à isoler');el(d,'p',r.cases[0][3]);
+ const tab=el(d,'table',''),tr=el(tab,'tr','');
+ for(const h of ['Désaccord','Positif proche','Motif du contrôle'])el(tr,'th',h);
+ for(const row of r.cases){const line=el(tab,'tr','');for(const col of row.slice(0,3))el(line,'td',col)}
+ el(d,'small','Même critère et même jeu. La cause du désaccord reste à établir.')}
+ el(d,'h3','Champs de faits du témoin du catalogue');el(d,'code',r.fields)
+}
+function refresh(){
+ const q=clean($('search').value.trim()),g=$('game').value,s=$('scope').value;
+ const found=data.filter(r=>(s?r.group===s:r.group!=='sans')&&(!g||games(r).includes(g))&&(!$('neg').checked||r.neg)&&clean([r.k,r.a,r.b,r.q,r.g,r.fields,r.observed,r.expected].join(' ')).includes(q));
+ const lines=$('rows');lines.replaceChildren();$('detail').textContent='Aucun critère avec ces filtres.';
+ $('count').textContent=found.length+' résultats · '+found.reduce((a,r)=>a+r.neg,0)+' désaccords dans F';
+ for(const r of found){const b=el(lines,'button',r.a||r.k);el(b,'small',r.g.replaceAll('=',' × ')+' · '+r.neg+' désaccords');b.onclick=()=>choose(b,r)}
+ if(found.length)lines.firstChild.click();lines.scrollTop=0;
+}
+for(const i of ['game','scope','search','neg'])$(i).oninput=refresh;
+$('game').oninput=()=>{const g=$('game').value;if(g&&!data.some(r=>r.group!=='sans'&&games(r).includes(g)))$('scope').value='sans';refresh()};
+$('reset').onclick=()=>{$('scope').value='lot';$('game').value=$('search').value='';$('neg').checked=false;refresh()};refresh()
+</script></html>
