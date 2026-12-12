@@ -1,3 +1,13 @@
+# PR 325 · Les cinq chronologies prioritaires concordent avec le site
+
+État revérifié après les sessions, main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, politique et adresse identiques. Source 48993735627, contrôles 48931858963, 48993735611 et 48993735614. SS01, SS05, SS07, LS20 et SS09 terminés. Les contrôles rapides sur les 2 518 lignes et leurs 26 545 boutons concordent avec les archives de Chromium, y compris les 84 gestes ciblés. Les 36 sauts testés en ligne retrouvent la bonne action et le bon niveau. Les arrêts du navigateur lors du premier passage parallèle n’ont pas été comptés.
+
+SS01, huit niveaux depuis L1, 36 / 32 / 42 / 79 / 61 / 116 / 37 / 41. Les 444 lignes et 2 406 références retrouvent `349266-cc5c5ef3-357ca98d`, les 9 témoins `7854-1cd848f6-d892bb92`. A37 orange/blanc/blanc, A69 et A376 tout blanc, renvois A37→L1 A22, A69→L2 A68 et A376→L7 A375. SS08, victoire après 463 gestes et une récupération, Why 105/359, Check 150/314 et Observed 156/308. Les 411 blancs et 981 orange du panneau incluent cette récupération. Hors récupération on retrouve exactement 409/980.
+
+Étape suivante, compléter les relevés par canal des 14 autres parties du lot dont KATA et REWI, puis rapprocher les données du site des [24 références](delivery/qualification-390.json). Les sept jeux du lot déjà relevés donnent 2 210 gestes, 2 148 blancs et 4 482 orange hors récupération.
+
+Suivi précédent `24a381f31799606b9e2fa74630d8ebba08b574b8` sur `docs/sic-lot-5-livraison-20261212`.
+
 # PR 325 · SS07 · les 23 critères partagés sont confirmés en ligne
 
 GitHub main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, paquet 48993735627, continuité 48993735611 et stricts 48993735614 réussis. Chromium 48931858963 / 16599136936. [SS07](https://sra-playground.yannick-fontan.chatgpt.site/?game=SS07&runThrough=8#playground) sur le site privé, résultat WIN, « Les deux destinations sont occupées », 54 / 59 / 28 / 73 / 69 / 45 / 87 / 134 gestes par niveau. Les 549 lignes et 7 053 boutons de référence retrouvent `614537-aaf9cc53-d179a841`. Les 23 témoins retrouvent `26676-600ab538-d3618de4`. Why 314/235, Check 508/41, Observed 507/42. Aucun absent ni désaccord entre préfixe et couleur. A39 et A547 tout blanc. A289 Why orange, Check et Observed blancs.
