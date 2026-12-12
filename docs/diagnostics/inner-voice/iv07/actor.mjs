@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const [mode,out]=process.argv.slice(2);
 const modes=['base','observe','IC','ICM','shadow','prediction','memory','narrow','full','position','glyph',
-  'outside','opening','release','parent','material','permeable','restore','mute','rollback'];
+  'outside','opening','release','parent','material','permeable','restore','mute','rollback','defer','once','handoff'];
 assert.ok(modes.includes(mode)&&out);
 const read=f=>JSON.parse(readFileSync(new URL(f,import.meta.url)));
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');

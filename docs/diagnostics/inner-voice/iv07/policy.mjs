@@ -79,6 +79,14 @@ export function setup(mode){
     Object.assign(forecast,{selected:desc(best),path:result.path.slice(0,best.path.length),cost:result.path.length,
       stored:mode!=='shadow'&&mode!=='prediction',authority:enabled});
     if(!active)return;
+    // Supplementary controls after the initial run. Never instruct an
+    // inversion. Let the ordinary admissible choice through for one turn.
+    if(mode==='defer'&&events.length===1){forecast.deferred=true;return;}
+    if(mode==='once'&&trialCount>0){forecast.deferred=true;return;}
+    if(mode==='handoff'&&log.some(r=>r.n>learned.n&&r.actor===link.agent&&
+      cell(r.to)===link.control&&r.dst&&r.left&&learned.mask.every(i=>r.left[i]===link.owner))){
+      forecast.deferred=true;return;
+    }
     // All guards and arbitration run after this preference. Never edit an
     // existing offer. Only an actual candidate enters the common ranking.
     trialCount++;

@@ -36,6 +36,11 @@ export async function measure(policy,observer){
       }); `+key);
     }
     if(url.endsWith('/iv05/ss11-native.mjs')&&policy){
+      // No comparable pair of within-level patches on a level transition.
+      insert('pixels:receipt.changes.totalPixels', 'pixels:receipt.changes?.totalPixels??null');
+      insert('if(effect.from&&effect.to){', 'if(effect.credit){effect.to=null;} if(effect.from&&effect.to){');
+      insert('assert.equal(verdict.matched,receipts[action-1].matched);',
+        'if(verdict||!receipts[action-1].credit)assert.equal(verdict.matched,receipts[action-1].matched);');
       const start="observe('prepare',beforeAct);",end="observe('acquire',effect);";
       insert(start,'globalThis.iv07.before(beforeAct,board.frame); '+start);
       insert(end,end+' globalThis.iv07.after(iv,effect,draft.before.frame,board.frame);');

@@ -5,6 +5,7 @@ on:
     paths:
       - 'docs/diagnostics/inner-voice/iv07/PROTOCOL.md'
       - 'docs/diagnostics/inner-voice/iv07/ADDENDUM.md'
+      - 'docs/diagnostics/inner-voice/iv07/CREDIT.md'
 permissions:
   contents: read
 jobs:
@@ -14,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [base, observe, IC, ICM, shadow, prediction, memory, narrow, full, position, glyph, outside, opening, release, parent, material, permeable, restore, mute, rollback]
+        mode: [base, observe, IC, ICM, shadow, prediction, memory, narrow, full, position, glyph, outside, opening, release, parent, material, permeable, restore, mute, rollback, defer, once, handoff]
     steps:
       - uses: actions/checkout@v4
         with:

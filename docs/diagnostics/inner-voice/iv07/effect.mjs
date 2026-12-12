@@ -47,6 +47,13 @@ export function collect(){
         const row={n:p.n,actor:f.actor,from,to,expected:f.to,select:f.select,remote:e.otherChanges,
           matched:e.matched,contact:p.offer.steps[p.index].contact,credit:e.credit,begin:p.startFrame,end:e.endFrame};
         log.push(row);
+        // Additional visibility only. No reader in ranking or induction.
+        const pressure=log.find(x=>x.remote?.length===1&&x.to&&x.matched&&x.select===undefined);
+        if(pressure&&p.shape&&!e.credit){
+          const gate=pressure.remote[0].split(',').map(Number);
+          row.gate=tile(a,gate,p.shape);
+          row.pad=tile(a,pressure.to,p.shape);
+        }
         if(!from||!to||!p.shape)return;
         const src=tile(b,from,p.shape),dst=tile(b,to,p.shape),left=tile(a,from,p.shape),right=tile(a,to,p.shape);
         const dir=axis(p);
