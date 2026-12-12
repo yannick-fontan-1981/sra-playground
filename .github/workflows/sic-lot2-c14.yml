@@ -12,8 +12,12 @@ env:
   GH_REPO: ${{ github.repository }}
   D: docs/diagnostics/sic-clarity-lot-2/campaign-14
 jobs:
-  evidence:
+  compare:
     runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GAMES: CWSE,CONN,DNOI
+      GROUP: 6
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,33 +25,47 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Load signed C13 proof and compare ordinary results
+          cache: npm
+      - name: Build the combined source and bind the original viewer
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           mkdir -p /tmp/results
-          git rev-parse HEAD HEAD^{tree}
+          git rev-parse HEAD > "/tmp/results/strict-$GROUP.jsonl.sha"
           gh api "repos/{owner}/{repo}/actions/artifacts/16539490157/zip" > /tmp/c13.zip
           echo '4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02  /tmp/c13.zip' | sha256sum -c -
-          unzip -Z1 /tmp/c13.zip | grep -iE 'cgwl|viewer.json$' | head -15
-          unzip -q /tmp/c13.zip 'field-review-viewer/*.json.gz' -d /tmp
-          mkdir /tmp/replay
-          for i in $(seq 1 45); do
-            gh api repos/{owner}/{repo}/actions/runs/49004061618/artifacts > /tmp/jobs.json
-            jq -r '.artifacts[] | [.id,.digest] | @tsv' /tmp/jobs.json | while read -r id sha; do
-              if ! test -e "/tmp/$id.zip"; then
-                gh api "repos/{owner}/{repo}/actions/artifacts/$id/zip" > "/tmp/$id.zip"
-                echo "${sha#sha256:}  /tmp/$id.zip" | sha256sum -c -
-                unzip -qo "/tmp/$id.zip" -d /tmp/replay
-              fi
-            done
-            if [ "$(find /tmp/replay -name '*-ordinary.json' | wc -l)" = 22 ]; then break; fi
-            sleep 30
-          done
-          node "$D/reconcile.mjs"
+          unzip -q /tmp/c13.zip browser/viewer.json field-review-viewer.json -d /tmp/c13
+          node "$D/inspect.mjs"
+          npm ci > /tmp/npm.log
+          for i in 1 2 3; do node scripts/prepare-python.mjs > /tmp/python.log && break; sleep 5; done
+          node scripts/prepare-python.mjs >> /tmp/python.log
+          node_modules/.bin/vite build > /tmp/vite.log
+          git diff --stat
+      - name: Verify the ordinary Summary from L1 without campaign mode
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+          C13_DIR: /tmp/c13
+        run: |
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          node "$D/../delivery/ordinary.mjs" run /tmp/results "$GAMES"
+      - if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          for(const game of process.env.GAMES.split(',')){
+            const file='/tmp/results/'+game+'.miss';
+            if(!fs.existsSync(file))continue;
+            const rows=fs.readFileSync(file,'utf8').trim().split('\n').map(JSON.parse);
+            console.log('MISSES',game,rows.length);
+            for(const {k,n,field,choice,token,digest,raw,plan} of rows.slice(0,65))
+              console.log('SHORT',JSON.stringify([n,field,choice.criterion,token,digest,raw,plan]));
+            if(game==='CGWL')for(const n of [...new Set(rows.map(x=>x.n))]) console.log('ONE',JSON.stringify(rows.find(x=>x.n===n)).slice(0,6000));
+          }
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: c14-${{ github.sha }}
+          name: before-6
           path: /tmp/results/
-          retention-days: 30

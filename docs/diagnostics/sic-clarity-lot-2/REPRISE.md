@@ -1,3 +1,7 @@
+# C14 · Groupe 6 interrompu pendant le téléchargement Python
+
+Réessayer seulement CWSE, CONN et DNOI. Sur la source synchronisée hors C14, COMB, RECR et SK48 perdent 281 champs. Les 281 références de décision et de preuve concordent. Conserver les deux signatures par position lors du rapprochement. CGWL isolé réussit le parcours natif depuis L1 avec les anciens neuf champs rétablis et les 53 textes relus (448 composés, 53 orange). Contrôle intégral encore à faire.
+
 # C14 · Réconciliation des écarts hérités
 
 Run de mesure de la base 49004061618. SS07 intact. Les écarts SK48 sont antérieurs au lecteur de C14. Rapprocher les choix, preuves, clauses et textes des archives C13. Les jeux témoins gardent leurs notes.
