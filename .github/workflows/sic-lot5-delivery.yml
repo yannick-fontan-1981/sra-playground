@@ -27,8 +27,8 @@ jobs:
           git ls-files -s -- src scripts public content reference experiments .openai package.json package-lock.json vite.config.ts tsconfig.json > delivery/inputs.txt
           sha256sum src/sic/exact-field-lot5-revalidations.json src/sic/exact-field-reviews.json src/sic/choice-rationale-reviewed.json > delivery/registry.sha256
           npm ci
-          git fetch --depth=1 --no-tags origin 0831c47de2efed3467355569a24bf52a3ac141e9
-          git diff --quiet 0831c47de2efed3467355569a24bf52a3ac141e9 HEAD -- public content package.json package-lock.json
+          git fetch --depth=1 --no-tags origin 405f7fb9a28a0383ff344d6c6210d88adfc98b79
+          git diff --quiet 405f7fb9a28a0383ff344d6c6210d88adfc98b79 HEAD -- public content package.json package-lock.json
           node scripts/validate-sic-clarity-lot-3-admissions.mjs
           npm run build
           git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json
@@ -42,6 +42,14 @@ jobs:
           bound=json.load(open('src/sic/exact-field-lot5-revalidations.json'))
           isolation=json.load(open('src/sic/isolation-key-revalidations.json'))
           installed={s for fields in registry.values() for tokens in fields.values() for s in tokens if s}
+          c10=json.load(open('docs/diagnostics/sic-clarity-lot-5/c10/fields.json'))
+          original=json.loads(__import__('subprocess').check_output(['git','show','405f7fb9a28a0383ff344d6c6210d88adfc98b79:src/sic/exact-field-reviews.json']))
+          assert len(c10)==15
+          for r in c10:
+              cells=original[r['game']][r['field']]
+              assert cells[r['n']-1] is None and r['signature'] in all_keys
+              cells[r['n']-1]=r['signature']
+          assert original==registry
           assert len(bound)==449 and len(isolation)==27
           assert not set(bound).intersection(isolation)
           for mapping in (bound,isolation):
