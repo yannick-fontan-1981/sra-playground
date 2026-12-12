@@ -8,6 +8,12 @@ Après clôture expérimentale, l’auteur demande l’intégration sur main et 
 
 La série d’explication relie la source, le lecteur et la mesure utilisée au choix avant le clic, puis le retour à la validation ou à la révision. Les noms géométriques sont des aides à la lecture. La comparaison continue à utiliser l’échantillon entier. Avant fusion, contrôler le résultat natif, la continuité et le résumé Chromium complet sur le résultat de l’intégration. Après fusion, comparer les arbres de sources et refaire le contrôle depuis L1 sur le Site publié. Ne déduire aucune admission formelle de la visibilité des phrases.
 
+### Contrôle intermédiaire sur la PR [328](https://github.com/yannick-fontan-1981/sra-playground/pull/328)
+
+La première version `d0ebb4214fac9cb299cd4bfd4b5c47d9ad821463` avec le lot 2 réussit le [contrôle PRSM](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48915228405). Onze tests, TypeScript, jeu manuel et deux sessions SIC Chromium depuis L1. Le contrôle de lecture retrouve les 109 jeux, les 119 familles, les 609 critères, les 113 lectures et les 1 561 gestes des six parcours PRSM. La comparaison locale des 87 champs au programme de décision retrouve 29 raisons, 29 contrôles et 29 constats inclus.
+
+**Correction avant publication.** À A17 et A25, les lecteurs se séparent et la mesure échoue. La phrase « la source ne change pas » prêtait à confusion. Nommer le bord qui rend compte de la mesure selon l’orientation, puis signaler la séparation des commandes. Vérifier également son absence à A18, A20, A24. Cette correction ne modifie ni la perception ni le choix. Refaire les contrôles de la PR sur cette dernière source et vérifier l’arbre correspondant avant la publication.
+
 ## Clôture expérimentale historique · 11 décembre 2026, heure de Recife
 
 **Expérience terminée.** La [source moteur vérifiée sur cette branche](https://github.com/yannick-fontan-1981/sra-playground/commit/4f77fab42b9dcc02ee7f7533954dfdd91181dbad) est `4f77fab42b9dcc02ee7f7533954dfdd91181dbad`. Le [run 48905292694](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48905292694) est terminé avec succès. TypeScript, neuf tests BCA, PRSM natif et Chromium, contrats, 26 cohortes de continuité, deux parcours complets SS08 et SS09 et réconciliation finale réussis. [Métadonnées et empreintes des 30 archives](preuves/github.json) relevées sur GitHub, avec dates d’expiration. Les reçus locaux des six sessions et du test apparié sont conservés dans le dépôt.

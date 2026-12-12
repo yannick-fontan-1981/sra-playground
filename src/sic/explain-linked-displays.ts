@@ -45,6 +45,12 @@ export function describeSample(value:string,background:number):string {
   return 'symbol';
 }
 
+// The link marks and the measurement occupy opposite edges of a field.
+// A new connection can be visible even when the field supplied no reading.
+function stateEdge(m:Interface) {
+  return m.fields[0]?.vertical?(m.direction<0?'left':'right'):(m.direction<0?'top':'bottom');
+}
+
 function focus(label:string,b:Cell) {
   return {label,box:[b.x-b.w-1,b.y-b.h-1,b.x+b.w+1,b.y+b.h+1]};
 }
@@ -89,7 +95,7 @@ export function explainSelection(m:Interface,q:Trial,prior:{after:string}|null|u
     } else {
       why=remembered+mark+(alternative?' The other reader would revisit a known source.':'');
     }
-    expected='Watch the '+source+' at '+at(q.source)+'. Its border should change while the display shows a symbol. '+
+    expected='Watch the '+source+' at '+at(q.source)+'. Its '+stateEdge(m)+' edge should change while the display shows a symbol. '+
       (prior?'Check whether the readers then point to different sources.':'A symbol alone cannot confirm which source it came from.');
   }
   return {why,expected,primaryEvidence:[...(fact?[fact.returned]:peer?[peer.returned]:[]),...(prior?[prior.after]:[])],
@@ -118,19 +124,25 @@ export function explainReturn(m:Interface,q:Trial,status:string,first:NativeRows
   const links=next?.links.filter(l=>l.control===q.control);
   const rerouted=links?.length===1 && links[0]!.source!==q.source;
   const route=rerouted?' The '+reader+' now points to the '+name(m.fields,links![0]!.source,'source')+'.':'';
+  const edge='The '+stateEdge(m)+' edge of the '+source;
   if(status==='confirmed' && value) {
     const identical=q.known.some(f=>f.source!==q.source && f.value===value);
     const opening=next?.requests.length===1?' The answers opened with the '+name(m.fields,next.requests[0]!,'source')+' highlighted.':'';
     const other=next?.links.find(l=>l.control!==q.control);
     const split=!rerouted && other && other.source!==q.source && next?.links.length===2?
       ' The other reader points to the '+name(m.fields,other.source,'source')+'.':'';
-    return 'The '+source+' changed. Its reading is the '+describeSample(value,m.background)+'.'+
+    return edge+' changed. Its reading is the '+describeSample(value,m.background)+'.'+
       (identical?' The two sources have separate readings of the same symbol.':'')+(opening || route || split);
   }
   const ix=m.fields.findIndex(f=>key(f)===q.source);
   const stable=fieldState(first,m)[ix]===fieldState(second,m)[ix];
   const held=q.known.find(f=>f.source!==q.source);
-  return (stable?'The '+source+' did not change.':'The change did not confirm the '+source+'.')+
+  const before=observeLinks(first,m);
+  const single=before?.links.length===2 && new Set(before.links.map(l=>l.source)).size===1;
+  const separated=single && next?.links.length===2 && next.links[0]!.control!==next.links[1]!.control &&
+    next.links[0]!.source!==next.links[1]!.source;
+  const update=separated?' The readers now point to different sources.':route;
+  return (stable?edge+' did not change.':'The change did not confirm the '+source+'.')+
     (value?' The displayed symbol cannot be attributed to it.':' No reading was confirmed.')+
-    (held?' Keep the '+describeSample(held.value,m.background)+' already confirmed for the '+name(m.fields,held.source,'source')+'.':'')+route;
+    (held?' Keep the '+describeSample(held.value,m.background)+' already confirmed for the '+name(m.fields,held.source,'source')+'.':'')+update;
 }

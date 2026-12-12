@@ -10,7 +10,7 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE
 const origin = new URL(process.env.BCA_URL || 'http://127.0.0.1:4173').origin;
 const out = process.env.BCA_OUTPUT || 'artifacts/prismes';
 const site = 'https://sra-playground.yannick-fontan.chatgpt.site';
-const select = [2, 6, 7, 20, 21, 24, 29];
+const select = [2, 6, 7, 17, 20, 21, 24, 25, 29];
 const counts = [4, 4, 4, 4, 7, 6];
 
 // Keep the optional credential out of argv, browser traffic to other origins,
@@ -130,9 +130,11 @@ try {
   const field = (action, index) => report.rows[action-1].fields[index].text;
   assert.match(field(2,0), /right reader.*unread right source/);
   assert.match(field(6,0), /right source.*cross.*left reader.*unread left source/);
-  assert.match(field(6,1), /border should change/);
+  assert.match(field(6,1), /top edge should change/);
   assert.match(field(6,2), /left source changed.*ring/);
   assert.match(field(7,0), /left source.*ring.*left answer/);
+  for (const a of [17,25]) assert.match(field(a,2), /top edge.*did not change.*cannot be attributed.*now point to different sources/);
+  assert.doesNotMatch(field(24,2), /now point to different sources/);
   assert.match(field(18,2), /displayed symbol cannot be attributed/);
   assert.match(field(20,2), /left source did not change.*cannot be attributed.*diamond.*right source/);
   assert.match(field(21,0), /already been tried.*right reader/);

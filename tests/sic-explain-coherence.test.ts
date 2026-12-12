@@ -36,6 +36,9 @@ test('Forecast explanations use prior evidence and outcomes follow public return
   assert.match(at(6).why,/right source.*cross.*left reader.*unread left source/);
   assert.match(at(7).why,/left source.*ring.*left answer/);
   assert.match(at(11).observed,/same recorded symbol/);
+  assert.match(at(6).expected,/top edge should change/);
+  for(const a of [17,25]) assert.match(at(a).observed,/top edge.*did not change.*cannot be attributed.*now point to different sources/);
+  for(const a of [18,20,24]) assert.doesNotMatch(at(a).observed,/now point to different sources/);
   assert.match(at(20).observed,/left source did not change.*cannot be attributed.*diamond.*right source/);
   assert.match(at(21).why,/already been tried.*right reader/);
   assert.equal(at(21).revision?.observationRef,events[19].outcome.after);
