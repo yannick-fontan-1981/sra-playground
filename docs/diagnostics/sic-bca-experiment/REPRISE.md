@@ -1,3 +1,7 @@
+# BCA-02d · Série 8 · Échéance et hypothèses
+
+Après `939a0eb7`, [calcul des délais](BCA-02d/delais.md). Sur les 32 configurations, la demande stable seule laisse une ouverture bloquée possible, coût maximal quatre contre trois. Le pari à un geste devient le choix le moins coûteux dans le pire cas en supposant aussi l’accès précoce. Le constat de récupération demande le nouveau témoin et sa correspondance après réouverture. Reçu delais vérifié. Étape suivante, vérifier le protocole d’échange et la portée des échecs puis clore.
+
 # BCA-02d · Série 7 · Valeur du contrôle avant dépôt
 
 Après `632e4bc1`, [32 préfixes et six règles stipulées](BCA-02d/engagement.md). La relecture après une acquisition distincte supprime 32 erreurs et 32 succès. Les 32 erreurs sous exclusion avec valeur stable subsistent. Le conseil prudent suspend les soumissions, copie conditionnelle conservée. Reçu engagement reproduit à l’octet. Suite, distinguer les décisions garanties de celles simplement possibles dans le budget.
