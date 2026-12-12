@@ -1,0 +1,20 @@
+{
+  "SS07": {
+    "axes": [4.3, 4.7, 4.5, 4.8],
+    "comments": [
+      "La position relative du poids explique pourquoi le déplacement le pousse ou le tire. Aux cinq essais sur le damier, les coordonnées se répètent dans le contrôle.",
+      "Les croix confirment les positions malgré une prédiction globale contredite. La case recouverte ne permet pas de conclure que l’appui subsiste.",
+      "Le geste suivant sert de repère pour reprendre le passage. À A181 il s’agit de pousser un autre poids. Le choix du détour complet reste peu visible.",
+      "Les deux positions sont mesurées sur les grilles. À A193, le partenaire a changé de case depuis le début du plan. La cause précise du désaccord global reste inconnue."
+    ]
+  },
+  "CWSE": {
+    "axes": [4.4, 4.7, 4.6, 4.8],
+    "comments": [
+      "Le lecteur peut suivre le curseur, les deux pièces puis le cadran. Le Check conservé à A50 demande encore de suivre de nombreux changements.",
+      "A2 sépare les deux correspondances temporaires de la nouvelle disposition. A50 compare douze autres premiers gestes à suite identique sans conclure à l’unicité du plan.",
+      "A1 prépare le second pas, A2 appelle un ajustement de couleur, A3 laisse le côté droit à traiter. La colonne 8 annoncée à A50 est vérifiable à A51.",
+      "La pénultième image et la dernière sont nécessaires pour A2. A50 compare des couleurs par case. Ces mesures ne tracent pas chaque identité à travers un déplacement."
+    ]
+  }
+}

@@ -1,8 +1,12 @@
-import type { NativeCommand } from '../logos-engine/v6-native-types.ts';
+import { oppositeDirection } from './observed-command-frontier.ts';
+import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
+import type { NativeCommand, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, compareTerms, count, input, noun, pair, relate, renderTerm, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
 import type { ObservedCommandChoice } from './observed-command-frontier.ts';
 
+type Edge = { action: string; destination: string | null; evidence: string };
+export type RectangleTest = { source: string; arrival?: Edge & { from: string }; inks?: number[]; key: Edge; clicks: Edge[]; peers: readonly (readonly [number,number,number,number])[] };
 type Target = { command?: NativeCommand; marker: boolean; repeated: boolean; markerDistanceToCenter?: number; shape?: { color: number; area: number }; box?: readonly [number, number, number, number] | null };
 export function commandTerm(key: string): Term | undefined {
   const found = /^ACTION(\d+)(?::(\d+),(\d+))?$/.exec(key);
@@ -24,29 +28,106 @@ function measuredClick(target: Target | undefined, term: Term | '' | undefined):
     && area > 0 && area <= (right - left + 1) * (bottom - top + 1);
 }
 
+// A palette may include colors absent from this arrangement. Use a
+// finer vocabulary only if two visible inks would share a name.
+function resolvesAmbiguity(palette: readonly string[], rows?: NativeRows): boolean {
+  const inks = new Set<number>();
+  if (rows) for (const row of rows) for (const ink of row) inks.add(ink);
+  else palette.forEach((_, ink) => inks.add(ink));
+  const names = new Map<string, string>();
+  for (const ink of inks) {
+    if (!palette[ink]) continue;
+    const name = renderTerm({ kind: 'color', ink }, palette);
+    const tint = renderTerm({ kind: 'color', ink, distinguishTint: true }, palette);
+    if (names.has(name) && names.get(name) !== tint) return true;
+    names.set(name, tint);
+  }
+  return false;
+}
+
+// When an outline frames the initial scene, keep both position and
+// appearance in the directional comparison, before any response is known.
+function hasOutline(rows: NativeRows): boolean {
+  return geometricComponents(rows).some(({ bbox: [x,y,u,v], area, mask }) => {
+    const w = u - x + 1, h = v - y + 1;
+    return h >= 3 && w > h && area === 2 * (w + h) - 4
+      && mask.every(([i,j]) => !i || !j || i === w - 1 || j === h - 1);
+  });
+}
+
 /** The frontier selector supplies the comparison it actually used. No ranking
  * is rerun and no return of the selected command is inspected here. */
 export function inputChoiceRationale(choice: ObservedCommandChoice, depth: number,
   change: { readonly action: string; readonly evidence: string; readonly destination?: string } | null | undefined,
   candidates: ReadonlyMap<string, Target> | undefined, evidence: readonly string[],
-  edition: 'current' | 'original' = 'current') {
+  form: 'current' | 'original' | RectangleTest = 'current', palette?: readonly string[], rows?: NativeRows) {
+  const group = typeof form === 'object' ? form : undefined;
+  const edition = typeof form === 'string' ? form : 'current';
   const probe = commandTerm(choice.probe), alternate = choice.alternative && commandTerm(choice.alternative);
   if (!probe || choice.alternative && !alternate) return;
   const target = depth === 0 ? candidates?.get(choice.probe) : undefined;
   const peer = depth === 0 && choice.alternative ? candidates?.get(choice.alternative) : undefined;
+  const key = group && commandTerm(group.key.action);
+  const rectangle = group && key && depth === 0 && probe.kind === 'input' && probe.point && target?.repeated && target.box
+    && group.peers.length && group.clicks.length === 4 && new Set(group.clicks.map(edge => edge.action)).size === 4
+    && group.clicks.every(edge => edge.action.startsWith('ACTION6:')) && /^ACTION[1-5]$/.test(group.key.action)
+    && [group.key, ...group.clicks].every(edge => edge.destination === group.source && evidence.includes(edge.evidence))
+    ? group : undefined;
+  const arrival = rectangle?.arrival;
+  const order = (s: string) => /^(.*:epoch:\d+):revision:(\d+):frame:/.exec(s);
+  const original = rectangle && order(rectangle.key.evidence);
+  const back = arrival && order(arrival.evidence);
+  const returnedBy = arrival && original && back && original[1] === back[1] && Number(original[2]) < Number(back[2])
+    && evidence.includes(arrival.evidence) && rectangle && arrival.destination === rectangle.source && arrival.from !== rectangle.source
+    ? commandTerm(arrival.action) : undefined;
+  const mixedInks = rectangle?.inks && rectangle.inks.length === rectangle.peers.length && target?.shape
+    && rectangle.inks.some(ink => ink !== target.shape!.color);
+  const address = (term: Term) => term.kind === 'input' && term.point
+    ? noun('click', { article: 'a', location: site(term.point[0]+1, term.point[1]+1, 'pixel') }) : term;
   const goal = action(depth ? 'prepare' : 'test', { object: noun('effect', { of: probe }) });
-  const shape = (candidate: Target, command: Term, larger = false) => noun('shape', { ...(edition==='current' ? { distinguishTint: true as const } : {}), ink: candidate.shape?.color,
+  const tinted = edition === 'current' && !!target?.shape && (palette === undefined || resolvesAmbiguity(palette, rows));
+  // Repeated candidates are identified by their position in the pattern.
+  // Keep the unqualified color term in both Why and Check. Measured,
+  // independent shapes retain their opt-in tint distinction.
+  const shape = (candidate: Target, command: Term, larger = false) => noun('shape', {
+    ...(tinted && !candidate.repeated ? { distinguishTint: true as const } : {}), ink: candidate.shape?.color,
     ...(larger ? { modifier: 'larger' as const } : {}),
     ...(command.kind === 'input' && command.point ? { location: site(command.point[0] + 1, command.point[1] + 1, 'pixel') } : {}) });
   const unknown = action('be', { subject: noun('effect', { of: target?.shape && probe.kind === 'input' ? input(probe.command) : probe,
       ...(target?.shape ? { location: shape(target, probe) } : {}) }), state: 'unknown',
     destination: { preposition: 'in', term: noun('arrangement', { article: 'this' }) } });
+  // At an untested locus the comparison orders probes. It supplies no
+  // evidence that the selected shape is a card, or that a click will work.
+  const directProbe = choice.criterion === 'encounter_order' && !choice.witnessedReturns
+    && !choice.alternativeReturns && evidence.length && probe.kind === 'input';
+  const question = directProbe && target?.shape && probe.command === 6 && probe.point
+    ? check(relate('or', action('change', { subject: input(6), object: shape(target, probe), tense: 'can' }),
+        action('affect', { object: noun('region', { article: 'a', modifier: 'different' }) })))
+    : directProbe && [1, 2, 3, 4].includes(probe.command)
+      ? action('compare', { object: noun('position', { plural:true, of:noun('shape',{modifier:'visible',plural:true}) }),
+        purpose:check(action('move',{subject:probe,object:noun('shape',{article:'a'})})) })
+      : directProbe && probe.command===5
+        ? check(relate('or', action('change',{subject:probe,tense:'can',object:noun('board')}),
+          action('produce',{object:noun('response',{article:'a',modifier:'visible'}),
+            destination:{preposition:'during',term:noun('animation')}})))
+        : unknown;
   // Use the observation's arrangement only for a direct probe. A route is a
   // preparation for the nearest *known* arrangement with an untested input.
   let location: Clause = depth ? relate('so', action('have', { subject: noun('arrangement', { modifier: 'nearest' }),
     object: noun('inputValue', { modifier: 'untested', of: probe }) }),
-    action('require', { subject: noun('test', { of: probe }), object: count('step', depth, undefined, 'observed') })) : unknown;
-  let rank: Clause;
+    action('require', { subject: noun('test', { of: probe }), object: count('step', depth, undefined, 'observed') })) : question;
+  if (rectangle && key) location = relate('so', returnedBy ? sentences(
+    action('restore', { subject: returnedBy.kind === 'input' && returnedBy.point
+      ? noun('click', { location:site(returnedBy.point[0]+1,returnedBy.point[1]+1,'pixel') }) : returnedBy, object: noun('layout', { modifier: 'earlier' }), tense: 'past' }),
+    action('leave', { subject: key, object: noun('layout', { article: 'this' }), state: 'unchanged', tense: 'past',
+      destination: { preposition: 'on', term: noun('visit', { article: 'a', modifier: 'earlier' }) } }),
+    action('leave', { subject: count('click', rectangle.clicks.length), object: noun('layout', { article: 'this' }),
+      state: 'unchanged', tense: 'past' }))
+    : action('leave', { subject: pair(key, count('click', rectangle.clicks.length, undefined, 'earlier')),
+    object: noun('board', { article: 'this', modifier: 'settled' }), state: 'unchanged', tense: 'past' }),
+    action('test', { subject: such('SIC'), object: noun('shape', { modifier: 'repeated', article: 'a',
+      location: probe.kind === 'input' && probe.point ? site(probe.point[0]+1, probe.point[1]+1, 'pixel') : undefined }) }), 'comma');
+  let rank: Clause, detailed = false;
   let remaining = choice.otherInputs > 1 ? action('have', { subject: noun('comparison', { article: 'this' }),
     object: count('inputValue', choice.otherInputs, undefined, 'other'), purpose: action('test') }) : undefined;
   let criterion = 'input.' + choice.criterion;
@@ -60,13 +141,31 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
         action('rank', { subject: probe, state: 'first', destination: { preposition: 'before', term: alternate } })));
   } else if (choice.criterion === 'fewer_returns') {
     if (!alternate) return;
-    rank = relate('because', action('rank', { subject: probe, state: 'first', destination: { preposition: 'before', term: alternate } }),
+    rank = rectangle ? relate('so', relate('while',
+      action('have', { subject: address(probe), object: count('test', choice.witnessedReturns, undefined, 'recorded'),
+        destination: { preposition: 'in', term: noun('comparison', { article: 'this' }) } }),
+      action('have', { subject: address(alternate), object: count('test', choice.alternativeReturns) })),
+      action('test', { subject: such('SIC'), object: address(probe), state: 'first' }), 'comma')
+      : relate('because', action('rank', { subject: probe, state: 'first', destination: { preposition: 'before', term: alternate } }),
       compareTerms(count('test', choice.witnessedReturns), 'is less than', count('test', choice.alternativeReturns)));
   } else {
-    const equal = choice.witnessedReturns === 0 && choice.alternativeReturns === 0 && alternate
-      ? action('have', { subject: pair(probe, alternate), object: noun('test', { article: 'no', modifier: 'recorded' }),
-        destination: { preposition: 'in', term: noun('comparison', { article: 'this' }) } })
-      : compareTerms(count('test', choice.witnessedReturns), 'equals', count('test', choice.alternativeReturns));
+    const addressed = !!rectangle || (choice.witnessedReturns > 0 && alternate && alternate.kind === 'input'
+      && !!alternate.point && !!peer?.shape && !peer.repeated && !peer.marker);
+    if (addressed && (!alternate || choice.witnessedReturns !== choice.alternativeReturns)) return;
+    const inComparison = { preposition: 'in' as const, term: noun('comparison', { article: 'this' }) };
+    let equal: Clause;
+    if (addressed && alternate && choice.witnessedReturns) {
+      equal = relate('and', action('have', { subject: address(probe), object: count('test', choice.witnessedReturns, undefined, 'recorded'),
+        destination: inComparison }),
+        action('have', { subject: address(alternate), object: count('test', choice.alternativeReturns, undefined, 'recorded') }), 'comma');
+    } else if (alternate && !choice.witnessedReturns && !choice.alternativeReturns) {
+      equal = action('have', { subject: rectangle ? pair(address(probe), address(alternate)) : pair(probe, alternate),
+        object: noun('test', { article: 'no', modifier: 'recorded', ...(rectangle ? { plural: true } : {}) }), destination: inComparison });
+    } else if (alternate && choice.witnessedReturns === choice.alternativeReturns) {
+      equal = action('have', { subject: pair(probe, alternate), object: count('test', choice.witnessedReturns, undefined, 'recorded'), manner: 'each' });
+    } else {
+      equal = compareTerms(count('test', choice.witnessedReturns), 'equals', count('test', choice.alternativeReturns));
+    }
     const nearer = target?.markerDistanceToCenter !== undefined && peer?.markerDistanceToCenter !== undefined
       && target.markerDistanceToCenter < peer.markerDistanceToCenter;
     const larger = target?.shape && peer?.shape && !target.repeated && !peer.repeated && !target.marker && !peer.marker
@@ -77,16 +176,23 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
       : larger && alternate ? relate('because', action('rank', { subject: shape(target, probe, true),
           destination: { preposition: 'before', term: shape(peer!, alternate) } }),
         compareTerms(count('pixel', target.shape!.area), 'exceeds', count('pixel', peer!.shape!.area)))
-      : action('rank', { subject: noun('testOrder'), object: probe, state: 'first' });
+      : action('rank', { subject: noun('testOrder'), object: rectangle ? address(probe) : probe, state: 'first',
+          ...(!rectangle && alternate && choice.witnessedReturns === choice.alternativeReturns
+            ? { purpose: action('resolve', { object: noun('tie') }) } : {}) });
     criterion += nearer ? '.central_mark' : larger ? '.larger_shape' : '.input_order';
-    rank = sentences(equal, tiebreak);
+    detailed = !!(addressed && larger && probe.kind === 'input' && probe.point);
+    rank = detailed && target
+      ? sentences(equal, tiebreak, action('use', { subject: such('SIC'), object: noun('click', { article: 'this' }),
+        purpose: check(relate('or', action('change', { subject: shape(target, probe) }),
+          action('change', { subject: noun('region', { article: 'a', modifier: 'remote' }) }))) }))
+      : sentences(equal, tiebreak);
     const next = choice.nearestAlternatives?.[0];
     const previous = change && commandTerm(change.action);
     const hash = change && /:frame:([0-9a-f]+)$/.exec(change.evidence)?.[1];
     const transition = depth === 0 && change && previous && hash && evidence[0] === change.evidence
       && change.destination?.startsWith(hash + ':') && action('change', { subject: noun('arrangement'), tense: 'past',
         destination: { preposition: 'after', term: previous } });
-    if (edition === 'current' && depth === 0 && evidence.length && alternate && choice.probe !== choice.alternative
+    if (tinted && depth === 0 && evidence.length && alternate && choice.probe !== choice.alternative
       && choice.witnessedReturns === 0 && choice.alternativeReturns === 0 && choice.otherInputs > 0
       && next && next.action === choice.alternative && next.returns === 0 && next.deferred === false
       && measuredClick(target, probe) && measuredClick(peer, alternate) && target.shape.area >= peer.shape.area) {
@@ -121,6 +227,14 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
         action('rank', { subject: noun('testOrder'), object: probe, state: 'first' }), 'comma');
     }
   }
+  // When a visible outline competes with clickable shapes, retain both
+  // position and appearance in the test. A click in the shortlist alone
+  // cannot displace a witnessed directional comparison on an open board.
+  const mixed = !depth && probe.kind === 'input' && probe.command >= 1 && probe.command <= 4
+    && choice.criterion === 'encounter_order' && choice.otherInputs > 3
+    && choice.witnessedReturns === 0 && choice.alternativeReturns === 0 && !target?.shape
+    && choice.nearestAlternatives?.some(item=>item.action.startsWith('ACTION6:'))
+    && (!rows || hasOutline(rows));
   // A fresh, direct key test may reveal a moving shape or a change in
   // appearance. Do not infer control from the key label, or describe an
   // earlier change unless the current observation is its destination.
@@ -130,14 +244,66 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   const changed = priorKey && change && frame && evidence[0] === change.evidence
     && change.destination?.startsWith(frame + ':') && /^ACTION[1-4]$/.test(change.action);
   const directions = new Set([choice.probe, ...(choice.nearestAlternatives ?? []).map(v => v.action)]);
+  // Only the nearest alternatives are retained. Other available commands
+  // can lie outside the shortlist even when all four directions appear.
   const firstDirections = !change && ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'].every(key => directions.has(key));
   const visible = noun('shape', { article: 'a', modifier: 'visible' });
-  const freshKey = edition === 'current' && depth === 0 && evidence.length && target?.command?.action_ref === choice.probe
+  const freshKey = edition === 'current' && !mixed && depth === 0 && evidence.length && target?.command?.action_ref === choice.probe
     && !target?.shape && /^ACTION[1-5]$/.test(choice.probe) && alternate && choice.probe !== choice.alternative
     && nextKey && nextKey.action === choice.alternative && nextKey.deferred === false && choice.witnessedReturns === 0
-    && nextKey.returns === choice.alternativeReturns && (changed || firstDirections)
+    && nextKey.returns === choice.alternativeReturns && (changed || firstDirections && (!rows || !hasOutline(rows)))
     && (criterion === 'input.encounter_order.input_order' && !nextKey.returns
       || criterion === 'input.fewer_returns' && nextKey.returns > 0 && choice.evidence?.length === nextKey.returns);
+  const active = [choice.probe,...(choice.nearestAlternatives ?? []).map(item=>item.action)];
+  // A direction with no local target is a fresh control test. Compare the two
+  // recorded alternatives only, even when additional directions are available.
+  if (edition === 'current' && !freshKey && depth === 0 && target && !target.shape && !target.box && alternate
+      && choice.otherInputs === 3 && new Set(active).size === 4 && active.every(key => /^ACTION[1-4]$/.test(key))
+      && choice.witnessedReturns === 0 && (choice.criterion === 'encounter_order' || choice.criterion === 'fewer_returns')
+      && !choice.nearestAlternatives.some(item => item.deferred) && (!rows || !hasOutline(rows))) {
+    const movement = action('move', { subject: probe, object: noun('shape', { article: 'a', modifier: 'visible' }) });
+    const compare = choice.criterion === 'fewer_returns'
+      ? relate('but', action('have', { subject: alternate, object: count('test', choice.alternativeReturns, undefined, 'recorded') }),
+        action('have', { subject: probe, object: noun('test', { article: 'no', modifier: 'recorded' }),
+          destination: { preposition: 'in', term: noun('comparison', { article: 'this' }) } }), 'comma')
+      : rank;
+    return choiceRationale(criterion, sentences(compare, action('test', { object: probe,
+      purpose: check(action('move', { subject: such('it'), object: noun('shape', { article: 'a', modifier: 'visible' }) })) })),
+      { comparison: choice, depth, target, peer: peer ?? null, previousChange: change ?? null },
+      [...evidence, ...(choice.evidence ?? []), ...(change ? [change.evidence] : [])],
+      { goal, expected: sentences(check(relate('or', movement, action('change', { subject: probe,
+          object: noun('appearance', { of: noun('shape', { article:'a' }) }) }))),
+        action('compare', { object: noun('animation'), destination: { preposition: 'with', term: noun('board', { modifier: 'settled' }) } }),
+        check(action('change', { subject: noun('command', { plural: true, modifier: 'available' }) }))) });
+  }
+  // The frontier defers the opposite of the last board-changing direction
+  // before comparing trial counts. Never infer reversal from the command name.
+  if ((!freshKey || choice.nearestAlternatives.some(item => item.deferred))
+    && !depth && !target?.shape && !peer?.shape && alternate && choice.otherInputs===3
+    && choice.witnessedReturns===0 && new Set(active).size===4 && active.every(key=>Object.hasOwn(oppositeDirection,key))
+    && ['encounter_order','fewer_returns'].includes(choice.criterion)) {
+    const previous=change && commandTerm(change.action);
+    const delayed=choice.nearestAlternatives.find(item=>item.deferred);
+    const opposite=delayed && commandTerm(delayed.action);
+    const extra:Clause[]=[];
+    if(previous && change && delayed && opposite && delayed.action===oppositeDirection[change.action] && evidence.includes(change.evidence))
+      extra.push(relate('so', action('change',{subject:previous,object:noun('board'),tense:'past'}),
+        action('defer',{subject:noun('search'),object:opposite,
+          destination:{preposition:'as',term:noun('direction',{modifier:'opposite'})}}),'comma'));
+    const compare=choice.criterion==='fewer_returns'
+      ? relate('but',action('have',{subject:alternate,object:count('test',choice.alternativeReturns,undefined,'recorded')}),
+        action('have',{subject:probe,object:noun('test',{article:'no',modifier:'recorded'})}),'comma')
+      : rank;
+    const purpose=check(action('move',{subject:probe,object:noun('shape',{article:'a',modifier:'visible'})}));
+    return choiceRationale(criterion,sentences(...extra,compare,purpose),
+      {comparison:choice,depth,target:target??null,peer:peer??null,previousChange:change??null},
+      [...evidence,...(choice.evidence??[]),...(change?[change.evidence]:[])],
+      {goal,expected:sentences(
+        action('compare',{object:pair(noun('position',{plural:true}),noun('appearance',{of:noun('shape',{modifier:'visible',plural:true})})),
+          destination:{preposition:'after',term:probe}}),
+        action('compare',{object:noun('animation'),destination:{preposition:'with',term:noun('board',{modifier:'settled'})}}),
+        check(action('change',{subject:noun('command',{plural:true,modifier:'available'})})))});
+  }
   if (freshKey && alternate) {
     const question = choice.probe === 'ACTION5'
       ? action('respond', { subject: noun('board') })
@@ -155,7 +321,16 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
         action('rank', { subject: noun('testOrder'), object: probe, state: 'first' }), 'comma');
     remaining = undefined;
   }
-  const expected = depth === 0 ? sentences(
+  const expected = mixed ? sentences(
+    action('compare',{object:pair(noun('position',{plural:true}),noun('appearance',{of:noun('shape',{modifier:'visible',plural:true})})),
+      destination:{preposition:'after',term:probe}}),
+    action('compare',{object:noun('animation'),destination:{preposition:'with',term:noun('board',{modifier:'settled'})}}),
+    check(action('change',{subject:noun('command',{plural:true,modifier:'available'})}))) : depth === 0 ? sentences(
+    ...(mixedInks && rectangle?.inks && target?.shape ? [action('have', {
+      subject: count('shape', rectangle.peers.length+1, undefined,'same-sized'),
+      object:count('color',new Set([...rectangle.inks,target.shape.color]).size,undefined,'different') })] : []),
+    ...(rectangle && target?.shape ? [action('compare', { object: shape(target, probe),
+      destination: { preposition: 'with', term: count('shape', rectangle.peers.length, undefined, mixedInks ? 'same-sized' : 'matching') } })] : []),
     freshKey ? check(relate('or', action('move', { subject: visible }),
       action('change', { subject: noun('appearance', { article: 'its' }), destination: { preposition: 'after', term: probe } })))
       : target?.shape && probe.kind === 'input' && probe.point
@@ -164,8 +339,8 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
       : check(action('change', { subject: probe, object: noun('board') })),
     action('compare', { object: noun('animation'), destination: { preposition: 'with', term: noun('board', { modifier: 'settled' }) } }),
     check(action('change', { subject: noun('command', { plural: true, modifier: 'available' }) }))) : undefined;
-  return choiceRationale(criterion, sentences(location, rank, ...(remaining ? [remaining] : [])),
-    { comparison: choice, depth, target: target ?? null, peer: peer ?? null, previousChange: change ?? null },
+  return choiceRationale(criterion, sentences(...(detailed ? [] : [location]), rank, ...(remaining ? [remaining] : [])),
+    { comparison: choice, depth, ...(rectangle ? { rectangle } : {}), target: target ?? null, peer: peer ?? null, previousChange: change ?? null },
     [...evidence, ...(choice.evidence ?? []), ...(change ? [change.evidence] : [])], { goal, ...(expected ? { expected } : {}) });
 }
 

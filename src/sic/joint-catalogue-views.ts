@@ -4,10 +4,11 @@ import type { CatalogueSlot, SlottedCatalogue } from './catalogue-slots.ts';
 
 type Alternative = { card: number; above: number };
 type Subject = { palette: number; origin: NativePoint; scale: number; cards: CatalogueSlot[]; options: Alternative[] };
-export type JointCatalogue = { epoch: number; lastRef: string; subjects: Subject[]; submitted: number[];
+export type Exclusion = { before: string; after: string; palette: number; remaining: number; removed: number[] };
+export type JointCatalogue = { exclusions?: Exclusion[]; epoch: number; lastRef: string; subjects: Subject[]; submitted: number[];
   step: number | null; tried: string[]; evidence: string[]; stopped: boolean };
 export type JointCatalogueAction = { kind: 'select' | 'move' | 'submit'; action: NativeCommand; palette: number; box: NativeBox;
-  card?: number; preview?: { gain: number; shifts: number; revealed: number[]; direction: 'left' | 'right' } };
+  card?: number; preview?: { gain: number; shifts: number; revealed: number[]; direction: 'left' | 'right'; oppositeGain?: number } };
 export type JointCatalogueReturn = { local: JointCatalogue; reason: string; matched: boolean };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -148,6 +149,9 @@ export function chooseJointCatalogue(local: JointCatalogue, scene: SlottedCatalo
   }
   let best: { subject: Subject; action: NativeCommand; gain: number; depth: number; revealed: number[] } | null = null;
   const information = catalogueInformation(local, scene, rows);
+  // Retain the actual comparison, including a zero gain. An unavailable or
+  // already attempted direction never supplies a rival view.
+  const firstShifts = new Map<string, number>();
   for (const subject of local.subjects) for (const action_ref of ['ACTION3', 'ACTION4']) {
     const action: NativeCommand = { action_ref, data: {} };
     if (!available.includes(action_ref) || subject.palette === scene.palette && seen(action)) continue;
@@ -157,6 +161,7 @@ export function chooseJointCatalogue(local: JointCatalogue, scene: SlottedCatalo
       const destination = Math.max(left, Math.min(right, subject.origin[0] + sign(action) * stride * depth));
       if (destination === subject.origin[0]) break;
       const { gain, revealed } = information(subject, destination);
+      if (depth === 1 && subject.palette === scene.palette) firstShifts.set(action_ref, gain);
       const rate = gain / (depth + Number(subject.palette !== scene.palette));
       const prior = best ? best.gain / (best.depth + Number(best.subject.palette !== scene.palette)) : 0;
       if (gain && (rate > prior || rate === prior && best && depth < best.depth)) best = { subject, action, gain, depth, revealed };
@@ -165,7 +170,10 @@ export function chooseJointCatalogue(local: JointCatalogue, scene: SlottedCatalo
   }
   if (!best) return null;
   const direction = sign(best.action) < 0 ? 'left' : 'right';
-  const preview = { gain: best.gain, shifts: best.depth, revealed: best.revealed, direction } as const;
+  const rival = best.depth === 1 && best.subject.palette === scene.palette
+    ? firstShifts.get(direction === 'left' ? 'ACTION4' : 'ACTION3') : undefined;
+  const preview = { gain: best.gain, shifts: best.depth, revealed: best.revealed, direction,
+    ...(rival !== undefined && rival < best.gain ? { oppositeGain: rival } : {}) } as const;
   if (best.subject.palette !== scene.palette) {
     const selector = select(best.subject.palette);
     return selector && { ...selector, preview };
@@ -176,9 +184,20 @@ export function chooseJointCatalogue(local: JointCatalogue, scene: SlottedCatalo
 export function recordJointCatalogue(local: JointCatalogue, scene: SlottedCatalogue, returned: SlottedCatalogue | null,
   before: NativeRows, after: NativeRows, action: JointCatalogueAction, ref: string, attempt: string): JointCatalogueReturn {
   const next = { ...local, lastRef: ref, tried: [...local.tried.slice(-100), attempt], evidence: [...local.evidence.slice(-6), ref] };
-  const finish = (current: JointCatalogue | null, reason: string) => ({
-    local: current ?? { ...next, stopped: true }, reason, matched: current !== null,
-  });
+  const finish = (current: JointCatalogue | null, reason: string) => {
+    // The last competing card can disappear long before submission. Keep
+    // that return separately from the sliding window of recent observations.
+    if (current) for (const prior of local.subjects) {
+      const options: Alternative[] | undefined = current.subjects.find(s=>s.palette===prior.palette)?.options;
+      if (prior.options.length < 2 || options?.length !== 1) continue;
+      const remaining: number = options[0]!.card;
+      const removed = prior.options.filter(o=>o.card!==remaining).map(o=>o.card);
+      if (!removed.length || !prior.options.some(o=>o.card===remaining)) continue;
+      current = { ...current, exclusions: [...(current.exclusions??[]),
+        { before:local.lastRef, after:ref, palette:prior.palette, remaining, removed }] };
+    }
+    return { local: current ?? { ...next, stopped:true }, reason, matched:current!==null };
+  };
   if (!returned || !same(returned.field, scene.field) || returned.background !== scene.background
     || !same(returned.controls, scene.controls) || returned.palette !== action.palette) return finish(null, 'catalogue_geometry_changed');
   const [l, t, r, b] = scene.field;

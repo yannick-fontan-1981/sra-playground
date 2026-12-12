@@ -54,7 +54,7 @@ test('the transition must be bound to the current arrangement', () => {
 });
 
 test('archived choices retain their facts, comparison, goal and check without reading a return', () => {
-  let clicks = 0, unchanged = 0, ties = 0;
+  let clicks = 0, opening = 0, ties = 0;
   for (let part = 1; part <= 5; part++) {
     const file = new URL('../docs/diagnostics/sic-clarity-lot-3/series-12-SMLP-' + part + '.json.gz', import.meta.url);
     for (const { summary, before } of JSON.parse(gunzipSync(readFileSync(file)).toString())) {
@@ -79,8 +79,20 @@ test('archived choices retain their facts, comparison, goal and check without re
           }
           ties++;
         } else {
-          assert.deepEqual(clause, original);
-          unchanged++;
+          // The opening question and explicit tie break were introduced after
+          // the archived series. Keep the comparison, goal, proof and Check exact.
+          assert.equal(f.comparison.probe, 'ACTION5');
+          assert.equal(f.comparison.alternative, 'ACTION6:31,7');
+          assert.equal(f.comparison.alternativeReturns, 0);
+          assert.equal(f.comparison.otherInputs, 30);
+          const shared = ' Space and Click at pixel (32, 8) have no recorded test in this comparison. The test order ranks Space first';
+          const remaining = '. This comparison has 30 other inputs to test.';
+          assert.equal(resolutionSentence(original, before.palette),
+            'The effect of Space is unknown in this arrangement.' + shared + remaining);
+          assert.equal(resolutionSentence(clause, before.palette),
+            'Check whether Space can change the board or produce a visible response during the animation.'
+            + shared + ' to resolve the tie' + remaining);
+          opening++;
         }
         continue;
       }
@@ -95,5 +107,5 @@ test('archived choices retain their facts, comparison, goal and check without re
       clicks++;
     }
   }
-  assert.deepEqual([clicks, unchanged, ties], [26, 1, 1]);
+  assert.deepEqual([clicks, opening, ties], [26, 1, 1]);
 });

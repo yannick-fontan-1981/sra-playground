@@ -264,7 +264,7 @@ export function nextSymbolStep(frame: FrameGrid, state: SymbolTransaction, obser
 }
 
 export function verifySymbolStep(step: SymbolStep, workspace: Workspace, first: NativeRows, second: NativeRows,
-  selectionOutline: number): string | null {
+  selectionOutline: number, read?: (stock: { before: number[]; after: number[]; seats: Seat[] }) => void): string | null {
   const { regions, extent } = workspace;
   const outline = measureConcentricFrames(new FrameGrid(second))
     .filter(frame => frame.maximum_equal_padding === 1 && frame.outer_value === selectionOutline && inside(regions.stock, frameBox(frame)));
@@ -282,6 +282,7 @@ export function verifySymbolStep(step: SymbolStep, workspace: Workspace, first: 
   };
   const before = inventory(first), after = inventory(second);
   const thisOutput = subtract(after, [...before, ...step.job.recipe.right_values]);
+  if (thisOutput) read?.({ before, after, seats });
   return thisOutput ? 'operands_consumed_and_recipe_outputs_observed' : null;
 }
 

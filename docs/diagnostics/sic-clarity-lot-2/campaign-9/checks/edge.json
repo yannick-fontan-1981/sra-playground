@@ -1,0 +1,119 @@
+[
+  {
+    "n": 24,
+    "level": 1,
+    "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+    "unseen": 0,
+    "marks": [
+      [
+        7,
+        10
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        16,
+        18
+      ],
+      [
+        25,
+        10
+      ]
+    ],
+    "beforeHash": "f1dd110389e179a2",
+    "afterHash": "86943fe5f25f36a7",
+    "frames": 1,
+    "vector": [
+      0,
+      -3
+    ],
+    "completed": false,
+    "newAdmissions": 0,
+    "missing": [],
+    "overlap": []
+  },
+  {
+    "n": 25,
+    "level": 1,
+    "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+    "unseen": 2,
+    "marks": [
+      [
+        7,
+        10
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        16,
+        18
+      ],
+      [
+        25,
+        10
+      ]
+    ],
+    "beforeHash": "86943fe5f25f36a7",
+    "afterHash": "92927423d4b60f9e",
+    "frames": 1,
+    "vector": [
+      0,
+      -3
+    ],
+    "completed": false,
+    "newAdmissions": 0,
+    "missing": [
+      [
+        19,
+        -1
+      ],
+      [
+        19,
+        0
+      ]
+    ],
+    "overlap": [
+      [
+        25,
+        10
+      ]
+    ]
+  },
+  {
+    "n": 26,
+    "level": 1,
+    "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+    "unseen": 2,
+    "marks": [
+      [
+        7,
+        10
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        16,
+        18
+      ],
+      [
+        25,
+        10
+      ]
+    ],
+    "beforeHash": "92927423d4b60f9e",
+    "afterHash": "c02f4cc539c987cb",
+    "frames": 2,
+    "vector": [
+      -3,
+      0
+    ],
+    "completed": true,
+    "newAdmissions": 0
+  }
+]

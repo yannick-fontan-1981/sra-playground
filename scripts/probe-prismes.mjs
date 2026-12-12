@@ -15,7 +15,9 @@ const load = async path => JSON.parse(await readFile(new URL(path,base),'utf8'))
 const [common,strategy] = await Promise.all([
   load('laya_proto/common_frontier_policy.drm.json'), load('morphology_policy/strategy.drm'),
 ]);
-const service = new V6AgentService(recovery => createNativeV6Runtime({common,strategy},{recovery}));
+const mask = process.argv[2] ?? 'all';
+assert.ok(['all','without-gain','without-value','without-transfer','without-retention'].includes(mask));
+const service = new V6AgentService(recovery => createNativeV6Runtime({common,strategy},mask==='all'?{recovery}:{recovery,coherenceEvidence:mask}));
 const games = createGameDispatcher(async () => {throw Error('Unexpected legacy game');});
 let current = await games.dispatch({type:'load',code:'PRSM'});
 assert.deepEqual([current.level,current.levelsCompleted,current.levelCount,current.availableActionIds],[1,0,6,[6]]);
@@ -48,12 +50,20 @@ const transport = {
   reset(){}, dispose(){},
 };
 
+function outcomes(state) {
+  for(const t of state.trace) {
+    const event = t.kind==='actual_outcome' && events[t.action-1];
+    if(!event?.forecast || event.outcome) continue;
+    assert.equal(t.sic_plan,'sic-plan:'+event.observation);
+    event.outcome={...t.resolutionObservation,matched:t.matched,reason:t.reason,after:t.observation_ref};
+  }
+}
 function record(previous,next,action,authorization) {
   let pixels = 0;
   for (let y=0; y<64; y++) for (let x=0; x<64; x++) pixels+=Number(previous.frame[y][x]!==next.frame[y][x]);
   events.push({level:previous.level,action,...authorization,frames:next.frames.length,pixels,
     frame:digest(next.frame).slice(0,16),completed:next.levelsCompleted});
-  if (events.length<=4 || events.length%50===0) console.error('PRSM_STEP',events.length,JSON.stringify(events.at(-1)));
+  if (events.length<=4 || events.length%50===0) console.error('PRSM_STEP',events.length,previous.level,action,authorization?.family);
   current = next;
 }
 const agent = new BrowserV6Agent({
@@ -67,10 +77,20 @@ const agent = new BrowserV6Agent({
   async dispatch(action) {
     assert.equal(action.id,6);
     const plan = agent.snapshot.trace.findLast(t=>t.kind==='sic_native_plan');
+    outcomes(agent.snapshot);
+    const proof={};
+    if(plan?.coherenceForecast) {
+      assert.equal(plan.observationRef,issued.observationRef);
+      assert.equal(plan.authority,'sicOnly');
+      assert.equal(plan.coherenceForecast.control,[action.data.x,action.data.y].join(','));
+      assert.deepEqual(issued.data,action.data);
+      Object.assign(proof,{observation:plan.observationRef,forecast:structuredClone(plan.coherenceForecast),
+        evidence:plan.need.evidence,ticket:issued.id,executionDigest:issued.nativeExecutionDigest});
+    }
     const start = performance.now();
     const next = await games.dispatch({type:'action',actionId:action.id,data:action.data});
     const executionMs = performance.now()-start;
-    record(current,next,[action.data.x,action.data.y],{family:plan?.family,
+    record(current,next,[action.data.x,action.data.y],{...proof,family:plan?.family,
       revision:issued.decisionRevision,index:issued.actionIndex});
     return {observation:current,executionMs};
   },
@@ -83,6 +103,7 @@ try {
     const before = current, count = acquired;
     await agent.run(V6_MAX_RUN_ACTIONS);
     const state = agent.snapshot;
+    outcomes(state);
     runs.push({level:before.level,actions:acquired-count,status:state.status,
       completed:current.levelsCompleted,reason:state.reason});
     if (state.status==='error' || state.status==='stopped' ||
@@ -92,7 +113,7 @@ try {
   const clicks = events.filter(e=>e.action!=='reset');
   const failure = s.status==='error'||!limits||s.actionCount!==clicks.length||acquired!==clicks.length||s.actions!==acquired;
   const report = {
-    sha:process.env.GITHUB_SHA??null,sourceDigest:s.sourceDigest,initial,recovery,limits,runs,
+    mask,sha:process.env.GITHUB_SHA??null,sourceDigest:s.sourceDigest,initial,recovery,limits,runs,
     outcome:failure?'integration_error':current.state==='WIN'?'win':'unfinished',
     state:current.state,level:current.level,levelsCompleted:current.levelsCompleted,
     status:s.status,reason:s.reason,message:s.message,

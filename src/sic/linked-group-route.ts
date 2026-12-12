@@ -73,6 +73,7 @@ function observeEarlyDestinationReaction(before: NativeObservation, after: Nativ
   if (!witness) return undefined;
   return {
     resolutionCompletion: { ...witness, effectOnly: true as const },
+    changed, earlier: earlier.map(item => item.goal),
     observation: `In the animation, ${changed} destination ${changed === 1 ? 'mark changes' : 'marks change'}. ${earlier.length === 1 ? 'The earlier contact keeps its shade.' : `The ${earlier.length} earlier contacts keep their shades.`}`,
   };
 }
@@ -677,7 +678,11 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
           areaBox(centroid(group.anchors), radius), ...local.groups.filter(item => !!item.contactAt).map(item => item.target),
         ]);
         const witness = observedCompletionFrame(frames ?? [], bounds, frame => verifyMove(proposal, null, first, frame).contactColor !== null);
-        if (witness) return { events: [], resolutionCompletion: witness, reviewEvidence: local.groups.some(item => !!item.contactAt)
+        if (witness) return { events: [], resolutionCompletion: witness,
+          resolutionObservation: { schema: 'sic.linked-finish.v1', kind: 'contact', frame: witness.frameIndex,
+            beforeRef: before.observation_ref, afterRef: after.observation_ref, goal: group.goal, marks: group.marks,
+            earlier: local.groups.filter(item => !!item.contactAt).map(item => item.goal) },
+          reviewEvidence: local.groups.some(item => !!item.contactAt)
           ? 'The winning animation shows the last destination change shade while the earlier contacts stay in place.'
           : 'The winning animation shows the central piece reach its destination and the target marks change shade.' };
       }
@@ -690,7 +695,14 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
         const early = !group.pickups?.length && !same(prediction, target);
         const possibleContact = early ? describeProjectedContact(local.scene, group, prediction) : undefined;
         const reaction = early ? observeEarlyDestinationReaction(before, after, first, second, frames ?? [], local, group) : undefined;
-        return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}), reviewEvidence: [expected,
+        const radius = (local.scene.side - 1) / 2;
+        const pattern = group.bodyPattern ?? group.bodyMask;
+        const overlap = pattern && group.marks.filter(([x,y]) => pattern.some(([dx,dy]) =>
+          prediction[0] - radius + dx === x && prediction[1] - radius + dy === y)).length;
+        return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion,
+          resolutionObservation: { schema: 'sic.linked-finish.v1', kind: 'reaction', frame: reaction.resolutionCompletion.frameIndex,
+            beforeRef: before.observation_ref, afterRef: after.observation_ref, goal: group.goal, marks: group.marks,
+            predicted: prediction, changed: reaction.changed, earlier: reaction.earlier, overlap: overlap ?? null } } : {}), reviewEvidence: [expected,
           reaction?.observation ?? (earlier ? `SIC had already observed contact at ${earlier} other ${earlier === 1 ? 'target' : 'targets'}.` : ''),
           possibleContact,
           'The final position remains unverified.'].filter(Boolean).join(' ') };
@@ -738,6 +750,14 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
       const proof = matched ? observedTrackedRegions(frames ?? [], second, focus)
         ?? observedSettledRegions(first, second, focus) : undefined;
       return { events: [], ...(proof ? { resolutionAnimation: proof } : {}),
+        ...(matched && touching ? { resolutionObservation: {
+          ...observedLink, kind: 'contact', actual: centroid(points), marks: group.marks,
+          ink: contactColor, earlier: local.groups.filter(item => !!item.contactAt).map(item => item.goal),
+        } } : {}),
+        ...(matched && acquired && group.bodyPattern ? { resolutionObservation: {
+          ...observedLink, kind: 'painted', actual: centroid(points), activeMarker: points[move.index]!,
+          before: uniformQuarters(group.bodyPattern, radius), after: uniformQuarters(acquired, radius),
+        } } : {}),
         ...(matched && !touching && !acquired ? { resolutionObservation: {
           ...observedLink, kind: selecting ? 'selected' : 'moved',
           actual: centroid(points), activeMarker: points[move.index]!,

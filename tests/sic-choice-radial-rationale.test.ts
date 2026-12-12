@@ -24,12 +24,12 @@ function read(facts: RadialTurnChoiceFacts = base, refs = evidence) {
 test('the first asymmetric turn locates the tile, retains scan priority and separates both predicted returns', () => {
   const { why, expected, captured } = read();
   assert.match(why, /^Test a quarter turn of the tile at row 2, column 2 with Click at pixel \(17, 29\)\./);
-  assert.match(why, /This tile has an upward opening and a rightward opening\./);
+  assert.match(why, /This tile has upward and rightward openings\./);
   assert.match(why, /direction of the rotation is unknown/);
-  assert.match(why, /connected layout needs a rightward opening and a downward opening/);
+  assert.match(why, /connected layout needs rightward and downward openings/);
   assert.match(why, /scan ranks this tile first among 3 unmatched tiles/);
-  assert.match(expected, /rightward opening and a downward opening if it rotates 1 quarter turn in the clockwise direction/);
-  assert.match(expected, /upward opening and a leftward opening if it rotates 1 quarter turn in the counterclockwise direction/);
+  assert.match(expected, /rightward and downward openings if it rotates 1 quarter turn in the clockwise direction/);
+  assert.match(expected, /upward and leftward openings if it rotates 1 quarter turn in the counterclockwise direction/);
   assert.match(expected, /Compare the returned openings with these predictions/);
   assert.match(expected, /other tiles keep their openings/);
   assert.doesNotMatch(why, /confirmed|connects|completed/);
@@ -39,7 +39,7 @@ test('the first asymmetric turn locates the tile, retains scan priority and sepa
 
 test('a symmetric tile cannot falsely establish clockwise versus counterclockwise rotation', () => {
   const { expected, why } = read({ ...base, before: [0, 2], target: [1, 3] });
-  assert.equal((expected.match(/rightward opening and a leftward opening/g) ?? []).length, 2);
+  assert.equal((expected.match(/rightward and leftward openings/g) ?? []).length, 2);
   assert.match(expected, /direction of the rotation would stay unclear/);
   assert.doesNotMatch(why, /confirmed|measured/);
 });
@@ -50,9 +50,9 @@ test('a known turn names its earlier witness and keeps the projected continuatio
   });
   assert.match(why, /retained plan predicts that this tile has/);
   assert.match(why, /return of action 3 confirmed a clockwise rotation/);
-  assert.match(why, /this turn should supply a rightward opening, a downward opening, and a leftward opening/);
+  assert.match(why, /this turn should supply rightward, downward, and leftward openings/);
   assert.match(why, /predicted orientation matches the planned orientation of this tile/);
-  assert.match(expected, /Check that the tile at row 2, column 2 has a rightward opening, a downward opening, and a leftward opening/);
+  assert.match(expected, /Check that the tile at row 2, column 2 has rightward, downward, and leftward openings/);
   assert.equal(captured.facts.clicksToTarget, 1);
   assert.doesNotMatch(why, /completed level|connect all/);
 });
@@ -86,7 +86,7 @@ test('relocating the same opening pattern and reversing the measured command cha
   });
   assert.match(why, /row 2, column 5 with Click at pixel \(43, 19\)/);
   assert.match(why, /confirmed a counterclockwise rotation/);
-  assert.match(expected, /upward opening and a leftward opening/);
+  assert.match(expected, /upward and leftward openings/);
   assert.doesNotMatch(why, /pixel \(17, 29\)/);
 });
 

@@ -1,0 +1,10 @@
+name: SIC lot 4 continuity before handoff
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: ['docs/diagnostics/sic-clarity-lot-4/continuity-request.json']
+permissions:
+  contents: read
+jobs:
+  continuity:
+    uses: ./.github/workflows/sic-continuity.yml

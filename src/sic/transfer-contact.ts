@@ -8,7 +8,7 @@ import type { DirectionalReturn } from './directional-return.ts';
 import type { RelayStep } from './relay-transport-plan.ts';
 import type { TerminalTrial } from './terminal-contact.ts';
 import { commandTerm } from './choice-input-rationale.ts';
-import { action, check, noun, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, check, count, noun, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 const controlled = noun('piece', { modifier: 'controlled' });
 const natural = (n: unknown): n is number => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0;
@@ -28,6 +28,27 @@ export function terminalTest(t: TerminalTrial, evidence: readonly string[]) {
       action('move', { subject: such('SIC'), tense: 'past', destination: { preposition: 'toward', term: noun('mark', { article: 'a', modifier: 'similar' }) } })),
     action('use', { object: command, purpose: action('test', { object: noun('contact'), destination: { preposition: 'with', term: mark } }) })),
     expected: check(relate('and', action('reach', { subject: controlled, object: cell }), advance)), goal: check(advance) };
+}
+
+// Earlier trials recorded the same one-step contact, but kept the test of
+// advancement in the goal. Rebuild that exact form only for a verified
+// current trial. The caller must still match the signed field and its proof.
+export function priorTerminalForm(choice: CapturedChoiceRationale): CapturedChoiceRationale | undefined {
+  if (choice.criterion !== 'prepared.test_terminal_contact' || choice.invalid || choice.continuation
+    || choice.capturedAt.stepIndex !== 0 || choice.facts.offset !== 0) return;
+  const trial = choice.facts.terminal as TerminalTrial | undefined;
+  if (!trial?.witness || typeof trial.witness !== 'object' || typeof trial.op !== 'string'
+    || trial.op !== choice.facts.a || trial.op !== choice.facts.b || trial.before !== choice.capturedAt.observationRef
+    || ![trial.to, trial.goal, trial.site].every(p => Array.isArray(p) && p.length === 2 && p.every(natural))) return;
+  const test = terminalTest(trial, choice.evidence);
+  if (!test || JSON.stringify([test.why, test.goal, test.expected])
+    !== JSON.stringify([choice.clause, choice.goal, choice.expected])) return;
+  const { expected, ...captured } = choice;
+  const clause = sentences(
+    relate('when', action('complete', { subject: such('SIC'), object: noun('level', { modifier: 'earlier', article: 'a' }), tense: 'past' }),
+      action('reach', { subject: noun('actor'), object: noun('mark', { modifier: 'matching' }), tense: 'past' })),
+    action('have', { subject: noun('route', { modifier: 'measured' }), object: count('move', trial.distance) }));
+  return { ...captured, clause, goal: check(action('complete', { subject: noun('contact'), object: noun('level') })) };
 }
 
 // The transfer, the approach and the next interaction have separate outcomes.

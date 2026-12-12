@@ -6,7 +6,7 @@ import { observedTrackedRegions } from './completion-evidence.ts';
 import { publicActionLabels } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
-import { stableViewChoice } from './choice-view-rationales.ts';
+import { framedSearchExplanation, measureFramedSearchReturn } from './framed-search-explanation.ts';
 
 export const framedSearchId = 'sic_framed_search';
 export const stableReferenceId = 'sic_follow_stable_reference';
@@ -120,8 +120,10 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       const command = viewInput, parent = 'G_official_completion';
       const label = unique ? framedSearchStrategies.point_to_unique_window : stableReferenceStrategies[strategy];
       const explanation = explainStableView(width, height, scene.examined_windows, command, window, repeat, supported, local);
-      const choice = stableViewChoice({ width, height, examined: scene.examined_windows, command: command.action_ref, window,
-        repeat, options: supported, reference, image, checked: checkedViews }, evidence);
+      // A view can be older than the solver’s four recent references. Keep the complete proof in the choice only.
+      const viewEvidence = [...new Set([...evidence, ...checkedViews.map(view => view.ref)])];
+      const choice = framedSearchExplanation({ width, height, examined: scene.examined_windows, command: command.action_ref, window,
+        repeat, options: supported, reference, image, checked: checkedViews, ...(window ? { point: [command.data.x!, command.data.y!] as const } : {}) }, viewEvidence);
       const objective = { kind: 'find_framed_reference', scope: ref.split(':revision:', 1)[0]!, subjects: ['framed_sample', 'search_view'],
         parentObjective: parent, satisfactionContract: 'official_progress_after_pointing_to_exact_reference_match' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
@@ -158,12 +160,14 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       }
       return { matched: proposal.window ? false : null, seal_prefix: true, reason: proposal.window ? 'exact_window_not_accepted' : 'compare_framed_view_return' };
     },
-    async record(before, after, _command, first, second, proposal, _index, frames = []) {
+    async record(before, after, command, first, second, proposal, _index, frames = []) {
       const { local, window } = proposal;
+      const explanationReturn = (revisited = false) => measureFramedSearchReturn({ before, after, command, first, second,
+        image: local.image, reference: local.reference, selected: window, revisited });
       if (after.levels_completed > before.levels_completed && window) {
         const [left, top, right, bottom] = local.reference;
         const sampleBox: NativeBox = [left + 1, top + 1, right - 1, bottom - 1];
-        if (equal(crop(first, sampleBox), crop(first, window))) return { events: [],
+        if (equal(crop(first, sampleBox), crop(first, window))) return { events: [], resolutionObservation: explanationReturn(),
           resolutionCompletion: { frameIndex: null, bounds: encloseReturnRegions(local.reference, [window]), focus: [
             { label: 'Sample inside the frame', box: sampleBox }, { label: 'Only exact match', box: window },
           ] },
@@ -177,13 +181,13 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       if (window) {
         state = updated;
         const observed = 'The click on the measured match did not advance the game in this view.';
-        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed } };
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed }, resolutionObservation: explanationReturn() };
       }
       if (!changed || !preserved) {
         state = updated;
         const observed = preserved ? 'The larger view and the sample both stayed in place.'
           : 'The framed sample changed during this test, so SIC cannot use this input to search while keeping that sample fixed.';
-        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed } };
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed }, resolutionObservation: explanationReturn() };
       }
       const scene = measureFramedWindow(second, true);
       const measured = scene && equal(scene.image_box, local.image) && equal(scene.reference_box, local.reference)
@@ -216,6 +220,7 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
         found ? { label: 'Only exact match', box: found } : { label: 'New view searched for the sample', box: local.image },
       ]);
       return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+        resolutionObservation: explanationReturn(revisited),
         ...(animation ? { resolutionAnimation: animation } : {}) };
     },
     state: () => ({ state }),

@@ -1,0 +1,30 @@
+{
+  "COLM": {
+    "axes": [
+      4.3,
+      4.6,
+      4.2,
+      4.6
+    ],
+    "comments": [
+      "Les coins et la taille des deux carrés précisent le test. La répétition des repères reste marquée.",
+      "La dernière direction est motivée par les essais sans mouvement. Le rapprochement reste hypothétique.",
+      "Les trois essais se suivent. Le passage au groupe de trois cases à A59 reste abrupt.",
+      "Les carrés restent en place, même si la partie supérieure change. Le texte ne prétend pas que rien ne bouge."
+    ]
+  },
+  "BP35": {
+    "axes": [
+      4.3,
+      4.6,
+      4.4,
+      4.7
+    ],
+    "comments": [
+      "Le lecteur sait maintenant à quel support comparer la pièce lorsque le cadre bouge. Le changement de repère reste exigeant sur les longues chutes.",
+      "L’état de la case disparue à A92 reste inconnu. À A197 et A311, le changement de direction est traité comme une prévision.",
+      "La préparation de l’appui puis le passage dessous expliquent l’ordre A85–86. Les inversions successives A350–353 gardent un but lointain peu visible.",
+      "Les cases communes et les positions confirment les déplacements. Les deux plus grandes translations dépendent de la mémoire du terrain."
+    ]
+  }
+}

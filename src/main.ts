@@ -2366,8 +2366,14 @@ function retainResolutionReturn({ sessionId, sequence, action, before, next, dec
     const plan = decision?.level === before.level && decision.phase === 'authorised_not_executed' ? readNativeResolution(decision) : null;
     const outcome = acquired ? readNativeResolution(acquired)?.outcome : null;
     const gate = plan?.explorationTrial?.pressure?.gate;
+    // When a click leaves the 96-action queue, keep the same bounded evidence
+    // as the detailed view. The largest change may be far from the click.
+    const click = plan && action.id === 6 && before.level === next.level && before.state === next.state
+      && plan.subjects.some(subject => subject.label === 'Clicked area')
+      ? captureDecisionSprites(plan, before.frame, next.frame) : undefined;
     const receipt = observeDirectionalReturn({ sessionId, sequence, command: action.id, fromLevel: before.level, toLevel: next.level,
       ...(action.id === 6 ? { clickPosition: [action.data.x, action.data.y] } : {}),
+      ...(click ? { decision: click } : {}),
       frameCount: Math.max(1, next.frames.length),
       explorationTrial: plan?.explorationTrial, explorationStep: plan?.nextIndex ?? undefined,
       completionEvidence: measureCompletionBars(before.frame, next.frames, next.levelsCompleted > before.levelsCompleted),
@@ -2683,7 +2689,7 @@ function updateInterface(): void {
   if (levelCount && observation) levelSelect.value = String(observation.level);
   const nextLevel = Boolean(observation && hasNextLevel(observation));
   const victory = complete && !nextLevel;
-  element('#win-overlay').hidden = selectedGame.code === 'PRSM' || !ready() || !complete || (mode === 'agent' && !victory);
+  element('#win-overlay').hidden = !ready() || !complete || (mode === 'agent' && !victory);
   const gameCode = selectedGame.code;
   const multiHero = isMultiHeroNativeGame(gameCode);
   const solo = selectedGame.code === 'SS06' && ss06Solo;
@@ -3035,7 +3041,6 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
   selectedGame = game;
   const prismes = game.code === 'PRSM';
   element('.player').classList.toggle('prismes', prismes);
-  canvas.classList.remove('native-scale');
   manualReturns = [];
   manualSequence = 0;
   observation = null;
@@ -3060,7 +3065,7 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
     : 'Arrow keys and Space for actions. Click the board to interact. Z or Control Z to undo. R to reset the level. In SS01, C or a click selects a Merchant.';
   if (prismes) {
     canvas.setAttribute('aria-label', 'Prismes. Click the controls on the board.');
-    element('#keyboard-help').textContent = 'The board contains all controls. The four corners toggle the viewing scale.';
+    element('#keyboard-help').textContent = 'Click the controls on the board.';
   }
   document.title = `SRA Playground · ${game.code} — Symbolic Reasoning Agent`;
   setMode(enteringNativeManualGame ? 'manual' : mode);
@@ -3172,18 +3177,6 @@ canvas.addEventListener('click', (event: MouseEvent) => {
   const rect = canvas.getBoundingClientRect();
   const x = Math.max(0, Math.min(canvas.width - 1, Math.floor(((event.clientX - rect.left) / rect.width) * canvas.width)));
   const y = Math.max(0, Math.min(canvas.height - 1, Math.floor(((event.clientY - rect.top) / rect.height) * canvas.height)));
-  if (selectedGame.code === 'PRSM') {
-    const won = observation?.state === 'WIN';
-    const [cx, cy] = won ? [5, 54] as const : [32, 14] as const;
-    if (Math.abs(x - cx) <= 5 && Math.abs(y - cy) <= 5) canvas.classList.toggle('native-scale');
-    // Manual controls on the trophy screen remain clickable. A terminal
-    // observation never offers the solver another command.
-    if (won) {
-      void run(() => runtime.action(6, { x, y }), { action: 6 });
-      focusCanvas();
-      return;
-    }
-  }
   perform(6, { x, y });
   focusCanvas();
 });

@@ -164,8 +164,14 @@ export function composeMatchingEdgesReturn(r: MatchingEdgesReturnFacts): Clause 
     if (f.kind !== 'slide') clauses.push(action(r.attachmentEnabled ? 'enable' : 'release', { subject: noun('control'), object: noun('attachment'), tense: 'past' }));
     else if(!r.attachmentEnabled)clauses.push(action('be',{subject:noun('attachment'),state:'active',negative:true,tense:'past'}));
     const clearance = clearedNextSlide(f);
-    if (clearance) clauses.push(action('clear', { subject: noun('movement', { of: piece(f.grid, clearance.moved.from) }),
-      object: noun('route', { of: piece(f.grid, clearance.recipient) }), tense: 'past' }));
+    if (clearance) {
+      const next = f.nextContact!;
+      const target = { x: next.point[0], y: next.point[1], ink: next.ink };
+      clauses.push(action('clear', { subject: noun('movement', { of: piece(f.grid, clearance.moved.from) }),
+        object: noun('route', { of: piece(f.grid, clearance.recipient) }), tense: 'past' }),
+        action('touch', { subject: piece(f.grid, clearance.recipient), object: edge(f.grid, next.side), tense: 'may',
+          destination: { preposition: 'on', term: noun('move', { modifier: 'next' }) }, location: at(f.grid, target) }));
+    }
     const next = f.nextContact;
     if (!r.attachmentEnabled && next && f.after[next.index]!.x === next.point[0] && f.after[next.index]!.y === next.point[1]) {
       clauses.push(action(f.conditionalSwitch ? 'test' : 'enable', { subject: such('SIC'), object: noun('attachment'), tense: 'can',
@@ -206,8 +212,12 @@ export function readMatchingEdgesReturn(value: unknown, beforeRef: string, after
     if (!next || !integer(next.index) || next.index >= f.before.length || !integer(next.side) || next.side > 3
       || !integer(next.inMoves) || next.inMoves < 1 || next.ink !== f.before[next.index]!.ink
       || !Array.isArray(next.point) || next.point.length !== 2 || !next.point.every(integer)
-      || next.point[0]! >= Number(g.cols) || next.point[1]! >= Number(g.rows)) return;
+      || next.point[0]! >= Number(g.cols) || next.point[1]! >= Number(g.rows)
+      || g.edges[next.side] !== next.ink || ![next.point[1] === 0, next.point[1] === Number(g.rows)-1,
+        next.point[0] === 0, next.point[0] === Number(g.cols)-1][next.side]) return;
   }
+  if (r.completedLevel !== null && (r.completedLevel === 0 || r.observed === 'contradicted')
+    || r.completedLevel === null && r.observed === 'unverified_completion') return;
   if (r.observed === 'matched_positions') {
     if (!Array.isArray(r.positions) || !r.positions.every(isPiece) || signature(r.positions) !== signature(candidate.choice.after)
       || typeof r.attachmentEnabled !== 'boolean' || r.attachmentEnabled !== f.attached

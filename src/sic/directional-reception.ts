@@ -703,7 +703,10 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
           known = { ...known, completed: after.levels_completed, pitch: local.scene.pitch, ref: after.observation_ref };
           photo = { ...photo, epoch: before.level_epoch };
         }
-        const proof = after.levels_completed > before.levels_completed ? observeExposureCompletion(proposal, index, frames) : undefined;
+        const closing = after.levels_completed > before.levels_completed ? observeExposureCompletion(proposal, index, frames) : undefined;
+        const proof = closing && { ...closing, resolutionObservation: { schema: 'sic.receivers-full.v1',
+          beforeRef: before.observation_ref, afterRef: after.observation_ref, frame: closing.resolutionCompletion.frameIndex,
+          total: local.board.goals.length } };
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...proof };
         const matched = observeExposure(second, local, expected);
         if (learns && observations?.calibrated && !matched) {
@@ -733,7 +736,10 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
             ...local.evidence, before.observation_ref, after.observation_ref])],
           ...(transferObservedReception ? { measuredAt: local.evidence.at(-1) ?? before.observation_ref } : {}) };
       }
-      const proof = after.levels_completed > before.levels_completed ? observeMatchedReceivers(_first, frames) : undefined;
+      const closing = after.levels_completed > before.levels_completed ? observeMatchedReceivers(_first, frames) : undefined;
+      const proof = closing && { ...closing, resolutionObservation: { schema: 'sic.receivers-full.v1',
+        beforeRef: before.observation_ref, afterRef: after.observation_ref, frame: closing.resolutionCompletion.frameIndex,
+        total: proposal.scene.slots.length } };
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...proof };
       const { scene, choice } = proposal.aims?.[index] ?? proposal;
       const attempt = index > 0 ? JSON.stringify([before.frame_hash, issued]) : proposal.attempt;

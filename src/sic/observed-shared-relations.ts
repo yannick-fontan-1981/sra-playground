@@ -293,7 +293,7 @@ function readRelationTrial(before: NativeObservation, action: NativeCommand, fir
 }
 
 export function observeSharedTrialReturn(before: NativeObservation, after: NativeObservation, action: NativeCommand,
-  first: NativeRows, second: NativeRows) {
+  first: NativeRows, second: NativeRows, retain?: (facts: Record<string,unknown>)=>void) {
   if (after.level_epoch !== before.level_epoch) return undefined;
   const trial = readRelationTrial(before, action, first);
   if (!trial) return undefined;
@@ -301,6 +301,11 @@ export function observeSharedTrialReturn(before: NativeObservation, after: Nativ
   if (!result) return undefined;
   if (selected < 0) {
     const { moved, seated, targets } = countRoomPositions(scene, result.rooms.map(room => room.position));
+    if (retain && targets && !moved && scene.rooms.length===result.rooms.length
+      && scene.rooms.every((room,i)=>room.pigment===result.rooms[i]!.pigment)) {
+      retain({schema:'sic.framed-trial.v1',beforeRef:before.observation_ref,afterRef:after.observation_ref,
+        rooms:scene.rooms.map((room,i)=>({from:room.position,to:result.rooms[i]!.position,frame:room.destination}))});
+    }
     return `${movedRoomCount(moved)} moved after this click. ${seated} of the ${targets} framed positions are occupied.`;
   }
   const expected = project(scene.rooms, scene.relations, scene.settings, scene.grid.pitch, 1 << selected);

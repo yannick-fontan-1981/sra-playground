@@ -1,0 +1,103 @@
+--- a/src/sic/reasoning-english.ts
++++ b/src/sic/reasoning-english.ts
+@@ -204,7 +204,7 @@
+   | { kind: 'input'; command: number; point?: readonly [number, number] }
+   | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step'; index: number }
+   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
+-  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
++  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' | 'exactly' }
+   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
+   | { kind: 'list'; items: readonly Term[] }
+   | { kind: 'pair'; left: Term; right: Term };
+@@ -391,7 +391,8 @@
+       case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
+         && (t.ink === undefined || finite(t.ink))
+         && (t.total === undefined || finite(t.total))
+-        && (t.quantity === undefined || t.quantity === 'at most' || t.quantity === 'no' && t.count === 0);
++        && (t.quantity === undefined || t.quantity === 'at most' || t.quantity === 'no' && t.count === 0
++          || t.quantity === 'exactly' && typeof t.count === 'number' && Number.isSafeInteger(t.count) && t.count >= 0 && t.total === undefined);
+       case 'such': return ['SIC', 'it', 'them', 'its place', 'the same color', 'level completion'].includes(String(t.value));
+       case 'pair': return term(t.left, n + 1) && term(t.right, n + 1);
+       case 'list': return Array.isArray(t.items) && t.items.length > 0 && t.items.every(item => term(item, n + 1));
+--- a/src/sic/choice-labeled-rule-rationale.ts
++++ b/src/sic/choice-labeled-rule-rationale.ts
+@@ -67,7 +67,8 @@
+   if ((comparator === 'EQ' || comparator === 'LE') && required === 0)
+     return action('contain', { subject: sequence, object: { ...count('symbol', 0), quantity: 'no', ...(ink === undefined ? {} : { ink }) } });
+   const measuredCount = noun('count', { of: symbols(ink) }), requiredCount = quantity(required);
+-  if (comparator === 'EQ') return compareTerms(measuredCount, 'equals', requiredCount);
++  if (comparator === 'EQ') return action('contain', { subject: sequence,
++    object: { ...count('symbol', required), quantity: 'exactly', ...(ink === undefined ? {} : { ink }) } });
+   if (comparator === 'NE') return action('differ', { subject: measuredCount, destination: { preposition: 'from', term: requiredCount } });
+   if (comparator === 'LT') return compareTerms(measuredCount, 'is less than', requiredCount);
+   if (comparator === 'LE') return compareTerms(measuredCount, 'is at most', requiredCount);
+@@ -161,12 +162,19 @@
+   for (const selected of facts.compatible) {
+     const rule = describe(selected.predicate_ref, grammar, features);
+     if (!rule || (rule.truth ? facts.positiveLabel : facts.negativeLabel) !== facts.label) continue;
++    const exact = rule.evaluations.filter(({ comparator, negated, required }) =>
++      (negated ? comparator === 'NE' : comparator === 'EQ') && typeof required === 'number' && required > 0);
++    if (!exact.every(({ feature_ref, actual }) => {
++      if (feature_ref === 'LENGTH') return facts.queryValues.length === actual;
++      const ink = /^COUNT:(\d+)$/.exec(String(feature_ref));
++      return !!ink && facts.queryValues.filter(value => value === Number(ink[1])).length === actual;
++    })) continue;
+     const label = noun('label', { ink: facts.label, location: site(facts.controlPoint[0] + 1, facts.controlPoint[1] + 1, 'pixel') });
+     const clauses: Clause[] = [];
+     if (facts.reused) clauses.push(action('stay', { subject: noun('example', { plural: true }), state: 'unchanged' }));
+     clauses.push(
+       action('fit', { subject: count('rule', facts.models, undefined, 'compatible'), object: count('example', facts.examples, facts.examples) }),
+-      relate('when', action('select', { subject: noun('rule', { article: 'a', modifier: 'compatible' }),
++      relate('when', action('select', { subject: exact.length && facts.models === 1 ? noun('rule') : noun('rule', { article: 'a', modifier: 'compatible' }),
+         object: noun('label', { ink: facts.positiveLabel }) }), rule.condition),
+       ...rule.measured,
+       relate('so', action('hold', { subject: noun('condition', { article: 'this' }), ...(rule.truth ? {} : { negative: true as const }) }),
+--- a/tests/sic-labeled-rule-clarity.test.ts
++++ b/tests/sic-labeled-rule-clarity.test.ts
+@@ -2,7 +2,7 @@
+ import test from 'node:test';
+ import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+ import { labeledRuleChoiceRationale, type LabeledPredicate, type LabeledRuleChoiceFacts } from '../src/sic/choice-labeled-rule-rationale.ts';
+-import { renderSentence } from '../src/sic/reasoning-english.ts';
++import { renderSentence, isReasoningClause, action, count } from '../src/sic/reasoning-english.ts';
+
+ const current = 'labeled-clarity:epoch:1:revision:5:frame:abcdef02';
+ const palette = ['#FFFFFF', '#CCCCCC', '#999999', '#666666', '#333333', '#000000',
+@@ -37,7 +37,7 @@
+     grammar: [atom('equal-ends', 'ENDPOINT_EQUAL', 'EQ', true), atom('one-yellow', 'COUNT:11', 'EQ', 1),
+       { node_ref: 'both-conditions', kind: 'AND', child_refs: ['equal-ends', 'one-yellow'], feature_ref: null, comparator: null, value: null }],
+     features: [{ feature_ref: 'ENDPOINT_EQUAL', value: equal }, { feature_ref: 'COUNT:11', value: yellow }],
+-    queryValues: equal ? [9, 11, 9] : [9, 11, 8],
++    queryValues: [9, ...Array(yellow).fill(11), equal ? 9 : 8],
+   };
+ }
+
+@@ -78,7 +78,7 @@
+   const choice = labeledRuleChoiceRationale(conjunctionCase(false, 1), [current]);
+   assert.ok(choice);
+   const why = renderSentence(choice.clause, palette);
+-  assert.match(why, /first symbol and the last symbol have the same color and the count of the yellow symbols equals 1 symbol/);
++  assert.match(why, /first symbol and the last symbol have the same color and the sequence contains exactly 1 yellow symbol/);
+   assert.match(why, /first symbol and the last symbol have different colors/);
+   assert.match(why, /This sequence contains 1 yellow symbol/);
+   assert.match(why, /condition does not hold.*orange label/);
+@@ -159,3 +159,19 @@
+   assert.equal(witness.features[0]!.value, false);
+   assert.deepEqual(split.facts.queryValues, [8, 9, 9, 8, 11]);
+ });
++
++test('an exact count must agree with the symbols visible before the choice', () => {
++  const rule = conjunctionCase(true, 1);
++  const asked = { ...rule, grammar: rule.grammar.map(node =>
++    node.feature_ref === 'COUNT:11' ? { ...node, value: 2 } : node),
++    features: rule.features.map(feature => feature.feature_ref === 'COUNT:11' ? { ...feature, value: 2 } : feature) };
++  assert.equal(labeledRuleChoiceRationale(asked, [current]), undefined);
++  const reason = labeledRuleChoiceRationale({ ...asked, queryValues: [9,11,11,9] }, [current]);
++  assert.ok(reason && isReasoningClause(reason.clause));
++  assert.match(renderSentence(reason.clause, palette), /The rule selects.*contains exactly 2 yellow symbols/);
++  const opposite = { ...asked, queryValues: [9,11,11,9], grammar: asked.grammar.map(node =>
++    node.feature_ref === 'COUNT:11' ? { ...node, comparator: 'NE' } : node) };
++  assert.equal(labeledRuleChoiceRationale(opposite, [current]), undefined);
++  for (const n of [-1, 1.5]) assert.equal(isReasoningClause(action('contain', {
++    object: { ...count('symbol', n), quantity: 'exactly' } })), false);
++});

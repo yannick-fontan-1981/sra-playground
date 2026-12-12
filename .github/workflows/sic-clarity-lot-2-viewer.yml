@@ -1,0 +1,67 @@
+name: Lot 2 retained proof and Playground
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-2/campaign-2/validated.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-2/playground.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-2/live.mjs
+      - .github/workflows/sic-clarity-lot-2-viewer.yml
+permissions:
+  contents: read
+  actions: read
+env:
+  C: docs/diagnostics/sic-clarity-lot-2/campaign-2
+  P: /tmp/receipts
+  OUT: /tmp/lot2-release
+  PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install the existing runtime and Chromium
+        run: |
+          mkdir -p "$OUT"
+          git rev-parse HEAD > "$OUT/source.sha"
+          npm ci > "$OUT/npm.log" 2>&1
+          npm install --prefix /tmp/pw playwright@1.56.1 > "$OUT/playwright.log" 2>&1
+          /tmp/pw/node_modules/.bin/playwright install chromium >> "$OUT/playwright.log" 2>&1 || { tail -20 "$OUT/playwright.log"; exit 1; }
+      - name: Check retained archives including the continuity witnesses
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python "$C/acquire.py" "$P" "$C/validated.json" --continuity
+      - name: Verify the exact registry, command stream and all public returns
+        id: registry
+        run: |
+          node "$C/compare.mjs" "$P/v382" "$P/latest" "$OUT" "$C/validated.json"
+          cmp src/sic/exact-field-reviews.json "$OUT/field-reviews.json"
+      - name: Check SIC continuity and the common counterexamples
+        run: |
+          npm run test:sic-continuity -- "$P"/continuity/*.jsonl > "$OUT/continuity.log" 2>&1 || { tail -c 850 "$OUT/continuity.log"; exit 1; }
+          SIC_LOT2_RECEIPTS="$P/v382" node --test --test-concurrency=1 "$C"/common-integration/*.test.mjs > "$OUT/controls.log" 2>&1 || { tail -c 1300 "$OUT/controls.log"; exit 1; }
+          tail -8 "$OUT/controls.log"
+      - name: Run a fresh Solve All on the built Playground
+        if: always() && steps.registry.outcome == 'success'
+        run: |
+          node scripts/prepare-python.mjs > "$OUT/prepare.log" 2>&1
+          npm run typecheck > "$OUT/types.log" 2>&1 || { tail -c 750 "$OUT/types.log"; exit 1; }
+          node_modules/.bin/vite build > "$OUT/build.log" 2>&1 || { tail -c 750 "$OUT/build.log"; exit 1; }
+          node "$C/live.mjs" "$OUT/live"
+      - name: Check rendered explanations, colors, image pixels and evidence links
+        if: always() && steps.registry.outcome == 'success'
+        run: node "$C/playground.mjs" "$OUT" "$OUT/browser"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-playground-${{ github.sha }}
+          path: /tmp/lot2-release/
+          retention-days: 30

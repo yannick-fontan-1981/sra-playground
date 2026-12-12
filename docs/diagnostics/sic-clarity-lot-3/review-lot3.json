@@ -21,7 +21,7 @@
     },
     {
       "path": "src/sic/choice-route-rationales.ts",
-      "sha256": "a37bcb05ff9dcf7710ac7e9e171eb35c016f8d503636532e6c127dce32df91f1"
+      "sha256": "80ea191f1e27c53c73ce640c0e409a3bfc2fefe60395b5bc96769a4f237f6971"
     },
     {
       "path": "src/sic/periodic-relay-dependency.ts",

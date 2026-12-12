@@ -1,0 +1,253 @@
+{
+  "M0R0": {
+    "archiveSha256": "2ae6fd99cf2e0257201d7fd58eb3244bd1333dbe9c0f10bef31b86a12bfec4b2",
+    "checks": {
+      "115": {
+        "gap": [
+          12,
+          12
+        ],
+        "motion": [
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        "gateCells": 12,
+        "plateCells": 4
+      },
+      "116": {
+        "gap": [
+          12,
+          12
+        ],
+        "motion": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "gateCells": 12,
+        "plateCells": 4
+      },
+      "117": {
+        "gap": [
+          12,
+          10
+        ],
+        "motion": [
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        "gateCells": 12,
+        "plateCells": 4
+      },
+      "118": {
+        "gap": [
+          10,
+          12
+        ],
+        "motion": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gateCells": 12,
+        "plateCells": 4
+      },
+      "164": {
+        "gap": [
+          6,
+          6
+        ],
+        "motion": [
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        "gateCells": 6,
+        "plateCells": 3
+      },
+      "165": {
+        "gap": [
+          6,
+          6
+        ],
+        "motion": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "gateCells": 6,
+        "plateCells": 3
+      },
+      "166": {
+        "gap": [
+          6,
+          8
+        ],
+        "motion": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gateCells": 6,
+        "plateCells": 3
+      },
+      "167": {
+        "gap": [
+          8,
+          6
+        ],
+        "motion": [
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        "gateCells": 6,
+        "plateCells": 3
+      }
+    }
+  },
+  "CGWL": {
+    "archiveSha256": "e9bfefe939e47c0d3197973e714e615e54c7d35663e7b3dbdba392d2ce021fa5",
+    "checks": {
+      "32": {
+        "witnessAction": 23,
+        "witnessLevel": 2,
+        "mark": [
+          17,
+          27
+        ],
+        "frames": 22,
+        "settledUnchanged": true,
+        "firstRegions": [
+          160,
+          33,
+          33
+        ]
+      },
+      "126": {
+        "witnessAction": 104,
+        "witnessLevel": 5,
+        "mark": [
+          17,
+          12
+        ],
+        "frames": 22,
+        "settledUnchanged": true,
+        "firstRegions": [
+          160,
+          33,
+          33
+        ]
+      },
+      "127": {
+        "witnessAction": 103,
+        "witnessLevel": 5,
+        "mark": [
+          17,
+          11
+        ],
+        "frames": 22,
+        "settledUnchanged": true,
+        "firstRegions": [
+          160,
+          33,
+          33
+        ]
+      }
+    }
+  },
+  "display": {
+    "decisiveWhiteC10": 735,
+    "decisiveWhiteC11": 743,
+    "orangeFieldsPerAction": {
+      "0": 2645,
+      "1": 1025,
+      "2": 190,
+      "3": 28
+    },
+    "fullyOrange": {
+      "BP35": [
+        361
+      ],
+      "SS07": [
+        115,
+        162,
+        174,
+        180,
+        182,
+        204,
+        249,
+        272,
+        287,
+        293,
+        331,
+        392
+      ],
+      "COLM": [
+        39
+      ],
+      "CWSE": [
+        10
+      ],
+      "RECR": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "CATR": [
+        110
+      ]
+    }
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "source": "9b4b83149e5f086ef7ccc928326b9d7ff6005264",
+  "archive": 16597054487,
+  "fields": [
+    {
+      "game": "SS01",
+      "action": 3,
+      "label": "Observed",
+      "approved": false,
+      "prior": "51a67c095cf49868fd7f1d033386bcc483ddfc5084174b800c30255e0fb36fde",
+      "successor": "ae1d394a273387da9c42b8a8fb737bb44921d61198964e08dfcaba24eae00d10",
+      "priorTextHash": "6d6f0790d94c7069b4e1caad3b839c4be141ab9f11be41cf1722524d6712dd1e",
+      "text": "10 connected pixels changed between pixel (12, 33) and pixel (14, 38). The movement of a shape remains unconfirmed after Up."
+    },
+    {
+      "game": "SS01",
+      "action": 37,
+      "label": "Why",
+      "approved": false,
+      "prior": "5b08e9970a349bf8176857fa34ec0f6c101a2049ad02599b1ca4fba6eb8779c5",
+      "successor": "b5baed069b0990001b15b3de6b9b16858db763ae54af096bf193ab75671cde93",
+      "priorTextHash": "1e1b498f817c2c88d98ed7fb01473f5bdad8a5a37be8534035a00c509126a12c",
+      "text": "Right produced an arrival at pixel (45.5, 25). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (43, 31), so test Right to check whether the piece at pixel (28, 16.5) covers the current mark."
+    },
+    {
+      "game": "SS01",
+      "action": 37,
+      "label": "Check",
+      "approved": true,
+      "prior": "2a8fbde0e94dfa528e2f6b659dff6a214b8d989c790bd7f7c61916b7b72974d8",
+      "successor": "62d9cd38bd0f097bdbe55e64d496c566fd437291ffe9c2e88bef916ae5580a43",
+      "priorTextHash": "ad9ae5979674d6f0967c580ad41fd6780599ea2a90a23ffcee6728f78ba4f1ff",
+      "text": "Check whether the piece at pixel (28, 16.5) covers pixel (43, 31) while the count of the matching pieces stays unchanged."
+    },
+    {
+      "game": "SS01",
+      "action": 37,
+      "label": "Observed",
+      "approved": true,
+      "prior": "cefda86e4a3de3dfbd2720bc3186af9ef4326ef1a696da7163b038d0812d8ea3",
+      "successor": "4854fa8fda5712193262e78aa1a5a9085c250e2da47af44f617d83cd7519b467",
+      "priorTextHash": "db1b8e558172fc9e5197e31325980c51a94db8a333e0218c202aa2ced3c83fbe",
+      "text": "The tracked piece at pixel (28, 16.5) moved to pixel (30.5, 16). It did not cover the indicated position at pixel (43, 31). Both boards showed 1 matching piece."
+    },
+    {
+      "game": "SS01",
+      "action": 69,
+      "label": "Why",
+      "approved": true,
+      "prior": "2d81c7757f629a5cb11307ffdaf4a42e769662c96b537dec117819fda45004b8",
+      "successor": "51a897ec55f66bc910716e19e619e1670bd1386ee1202c9871132d0a00c16959",
+      "priorTextHash": "362c24abc6342a327339ea6779aa4d6cc4a81576e858baf8f9f141193a2cb481",
+      "text": "The first piece at pixel (27, 21) and the second piece at pixel (21, 39) share the same appearance. Up, Down, Left, and Right are the untested directions. The test order ranks Up first. Compare the movement of each piece after Up to check whether the pieces can meet."
+    },
+    {
+      "game": "SS01",
+      "action": 69,
+      "label": "Check",
+      "approved": true,
+      "prior": "76846ecf332ed03bc399716ce99f473a892953c07454d894912e68e64d8dc81f",
+      "successor": "bf7c67c83deb5b5f433805ea00d31b1ed89be3e87c10a946efdff80c7cd9317e",
+      "priorTextHash": "5b0718b99788697e9ee69966cd83d75a9d98bb2a81188ea44e7bd3c4fbff194e",
+      "text": "Check whether the first piece at pixel (27, 21) moves. Check whether the second piece at pixel (21, 39) moves. Compare the distance and the direction for each piece."
+    },
+    {
+      "game": "SS01",
+      "action": 69,
+      "label": "Observed",
+      "approved": true,
+      "prior": "87259bc254d115e6c74947cbac8b65b672b549ebffd44a9df97af5bcfaa97ee3",
+      "successor": "a56a6906b7228653814e0c62b6192bcf7bd51732bb09d42605cf6080052801e8",
+      "priorTextHash": "ff8d1fb6e53ad6533f3e4102fa851e45c8291a24765f6516127c329d7ac32df9",
+      "text": "The piece at pixel (27, 21) and the piece at pixel (21, 39) stayed in place. A separate pattern moved from pixel (27, 39) to pixel (27, 36)."
+    },
+    {
+      "game": "SS01",
+      "action": 190,
+      "label": "Why",
+      "approved": false,
+      "prior": "388a764388c1e6edfef49d1c407912c105980070ce4236445df5a8d4c39777b0",
+      "successor": "da0709a6acedd83aa2690239af922a69f85372fe48f7f99092edb6c69e16ac1a",
+      "priorTextHash": "95d1e06bcde808c8b9fff164a979d13c516066d279240a5587a5da14dac562cc",
+      "text": "Down produced an arrival at pixel (31, 33.5). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (43.5, 37.5), so test Down to check whether the piece at pixel (22, 40.5) covers the current mark."
+    },
+    {
+      "game": "SS01",
+      "action": 190,
+      "label": "Check",
+      "approved": true,
+      "prior": "df297045d63e2b225e676fd759b5c75848bd6c6a6f3e3db2951e2b625c591b26",
+      "successor": "ebf26d9bea7533d23cefb65cdce26b091fdbe82b2ed7c828d7520dff2c9b7924",
+      "priorTextHash": "6e40a2a2cf36f8092c987dd5a7ebf616b5ae94963ed367f9304bf1e10c07d65e",
+      "text": "Check whether the piece at pixel (22, 40.5) covers pixel (43.5, 37.5) while the count of the matching pieces stays unchanged."
+    },
+    {
+      "game": "SS01",
+      "action": 190,
+      "label": "Observed",
+      "approved": true,
+      "prior": "abc93650d0031b598ea154208a3da1317e75eda88be020dad894310cd5e6869d",
+      "successor": "c3a99f5dcdf670596c1528aac445c2da8c36d715278c9c9edd2ea1ed737a7d01",
+      "priorTextHash": "1d6371ac32ee5ba47a3fdf37099f556ed90d7338154bc63e538c91d8b81d8266",
+      "text": "The tracked piece at pixel (22, 40.5) moved to pixel (22, 42.5). It did not cover the indicated position at pixel (43.5, 37.5). Both boards showed 1 matching piece."
+    },
+    {
+      "game": "SS01",
+      "action": 199,
+      "label": "Why",
+      "approved": false,
+      "prior": "e6ccde4abb662e8320d06634ea527e2b62936f43b17057316e37fa24bfe9addb",
+      "successor": "034027436ab8c9bab9380036b24ae715f4777c5ae853ccd1fd9579d36ec83834",
+      "priorTextHash": "e27d47679cae7f1b54e120488ce5b0c2795c1718e7e465b5317df96aa0dbb2d7",
+      "text": "Use Up to approach the cell at row 12, column 8. This cell is 5 cells from the nearest mark. The projected landing enables a test of the control. The route with 22 points ranks before the route with 24 points at row 12, column 7."
+    },
+    {
+      "game": "SS01",
+      "action": 199,
+      "label": "Check",
+      "approved": true,
+      "prior": "429f73634903776fdd13ab5db44e5d1378c585065afdeaa27226d688b63831d4",
+      "successor": "c59203c13b7ffde2647315e945147d425da01eb37e35d70747206faaff2b8a0f",
+      "priorTextHash": "704f67a48b3654932d996fe7f95f0186aac7b7f7d57bcc6397ccc5ebcf0099da",
+      "text": "Check whether the controlled piece moves from row 14, column 7 to row 13, column 7."
+    },
+    {
+      "game": "SS01",
+      "action": 199,
+      "label": "Observed",
+      "approved": true,
+      "prior": "fa09fab8e262ba6a1eeb65203b8d3f635029af1c760ff40e53d12d5b4be82296",
+      "successor": "b9fb30a3ab50d5b0f1295f0400f98f442ca5973f5ede0fe9ef7f72f9f6aa788c",
+      "priorTextHash": "6fab7fe2b2dd118395ad337319ef54c5fa344e4ed968dbc9af615d81692c26ad",
+      "text": "The controlled piece moved from row 14, column 7 to row 13, column 7. The route requires a move toward row 12, column 8."
+    },
+    {
+      "game": "SS01",
+      "action": 200,
+      "label": "Why",
+      "approved": false,
+      "prior": "dc7c178d53edd901f9b4497ad75a17d5afdaa6b11c1c5a7bd093e854b4383a54",
+      "successor": "c188ca4003d605c594421aac22418694189a2cd109c85e918b8d5e93e1c14e89",
+      "priorTextHash": "c74a1b66bbfbb8314d90aaf545732acc5f8bfa68f5d783f99bec254d286d6232",
+      "text": "Use Up to approach the cell at row 12, column 8. This cell is 5 cells from the nearest mark. The projected landing enables a test of the control. The route with 20 points ranks before the route with 22 points at row 12, column 7."
+    },
+    {
+      "game": "SS01",
+      "action": 200,
+      "label": "Check",
+      "approved": true,
+      "prior": "5b39f0d29a33b92b58cfaced4921ea51ca647b338ffab4e0ea43785983044465",
+      "successor": "01eaf4b70b26781a5cbe28907ef0d260e4cd139ad19e2bf60ca4984c0e783dd3",
+      "priorTextHash": "863dcd6512409a42fb754fb3451541ab3c1289ba83e8195e429f55d6a45c5273",
+      "text": "Check whether the controlled piece moves from row 13, column 7 to row 12, column 7."
+    },
+    {
+      "game": "SS01",
+      "action": 200,
+      "label": "Observed",
+      "approved": true,
+      "prior": "3e063cb6a9fa3fdd592db0978a5a1b0c71cc6ccf52649d166741c3632aea6371",
+      "successor": "9157b0d0921e1290e0350883605b23b1d63c50af942f3d62b9e00e61336e3fc3",
+      "priorTextHash": "f3c3a5d6e236019d41a5b770d628c7761c26bd0340c16964857239d490fdcd00",
+      "text": "The controlled piece moved from row 13, column 7 to row 12, column 7. The route requires a move toward row 12, column 8."
+    },
+    {
+      "game": "SS01",
+      "action": 202,
+      "label": "Why",
+      "approved": false,
+      "prior": "c46bd2936eca142ff5cdc24e6847848810181e4d948efa4f182176bc89f531f1",
+      "successor": "b97ed3592f2dca6139f25585cb7bb2d3aba835e5726abf10c6bbe0938bd767cf",
+      "priorTextHash": "0b318ed29bec0cb3b4543cae67d1dc2497f7c6555bd70d500a20bcc2e2980d53",
+      "text": "Use Right to reach the cell at row 12, column 8. This cell is 5 cells from the nearest mark. The projected landing enables a test of the control. The route with 18 points ranks before the route with 20 points at row 10, column 7."
+    },
+    {
+      "game": "SS01",
+      "action": 202,
+      "label": "Check",
+      "approved": true,
+      "prior": "eff6fd1ca9823822384eb1af229676f7deb3b4f2cf8f641955b0ebdd4f1c2d54",
+      "successor": "bc4234e3c9b95a6a63168dc3e45f1c275a27ad4f141e97c31e6a808556ba6aaf",
+      "priorTextHash": "05cfb3ce351ca836dbdfcbc87792dbdb261c5827c34f374ed7323ea92fe9fb18",
+      "text": "Check whether the controlled piece moves from row 12, column 7 to the planned cell at row 12, column 8."
+    },
+    {
+      "game": "SS01",
+      "action": 202,
+      "label": "Observed",
+      "approved": false,
+      "prior": "b24fcf1526af4a32ab8c57af3907fa1ed03692aac210c740bd748561f6df3e34",
+      "successor": "bd85b56df9df887c529c576cceafc1587f33d6a1831c978abed6ba8930e9df63",
+      "priorTextHash": "9215482ff41917bf58888c7e9a027d8538e8466b3c84fde91ce386af9143daec",
+      "text": "The controlled piece moved from row 12, column 7 to row 12, column 8. Test the access from row 12, column 8."
+    },
+    {
+      "game": "SS01",
+      "action": 204,
+      "label": "Why",
+      "approved": false,
+      "prior": "a1785b78bbc93242714c6d0781aedbae528e209b1c4cf7b62d720b63b0ebbd66",
+      "successor": "5896803937ae0cc43ed35c37c9907024cbc69a1edc27645b381219e17ffcfea8",
+      "priorTextHash": "11c91c50ffd730819d86df3cba7d965d58482547f8f3ec76ca1131c369999cba",
+      "text": "Use Up to reach the cell at row 11, column 8. This cell is 4 cells from the nearest mark. The route with 18 points ranks before the route with 22 points at row 12, column 9."
+    },
+    {
+      "game": "SS01",
+      "action": 204,
+      "label": "Check",
+      "approved": true,
+      "prior": "59273dd841bc16d29da2483fe1d5604f8d09e6ce0e6b485246afd2a2a4bfb82e",
+      "successor": "5f5b310e022eabf4bbb3d16d815498b8fc2d9df55b5f893bbfeacdd9bf4434e2",
+      "priorTextHash": "50cab12cc6616035482de674766be1762f832e133843bb3876afe4b6dccc46bc",
+      "text": "Check whether the controlled piece moves from row 12, column 8 to the planned cell at row 11, column 8."
+    },
+    {
+      "game": "SS01",
+      "action": 204,
+      "label": "Observed",
+      "approved": false,
+      "prior": "337681d77dd92c1353bf504928187fc4bf524d1eaca5b3fe2aa240085d1c6acf",
+      "successor": "304292de40ef5236abb8d853b0f38938791cc404bc82d57eeff92e9a3409010f",
+      "priorTextHash": "5e622e8acc2cd297f4662d056246bf74d9fa4bbac3d60fe1c6f49b635a82aa2b",
+      "text": "The controlled piece moved from row 12, column 8 to row 11, column 8. Test the access from row 11, column 8."
+    },
+    {
+      "game": "SS01",
+      "action": 205,
+      "label": "Why",
+      "approved": false,
+      "prior": "2af029e53945650e7c9806032dec51fe8b87f5dd8e0005d0ddd57e5027bd02bc",
+      "successor": "852c4f23e16ddd28d1eb4c3b815774fe10a59b7caa4cb3866d1c09cc0bc6bf25",
+      "priorTextHash": "9505ed56afdf4b63ef23c2688c90adff7ccbeccf1850139ec573a73415a9015d",
+      "text": "Use Left to approach the cell at row 10, column 7. This cell is 4 cells from the nearest mark. The route with 20 points ranks before the route with 22 points at row 11, column 7."
+    },
+    {
+      "game": "SS01",
+      "action": 205,
+      "label": "Check",
+      "approved": true,
+      "prior": "cfb427b7b3f22caaba9b0fd09bae6ab2d5702c6fbd1f3cc3bd18b36f93f84a58",
+      "successor": "279021835f83d1236914654be5823adeb1aafc39457ec5514f2bb519ecce7087",
+      "priorTextHash": "99272766258653c82218bd6d05eb24ead0069133b633e1d23f79d0c55a0a2a23",
+      "text": "Check whether the controlled piece moves from row 11, column 8 to row 11, column 7."
+    },
+    {
+      "game": "SS01",
+      "action": 205,
+      "label": "Observed",
+      "approved": true,
+      "prior": "bd78790c2c898741d3a82bac6f81c30160caa0e3e97d6400b263eb5c5b55ac25",
+      "successor": "a2b602a0708ae3099e66bd12c86ad1e2d7c468c9d84918e67eb46ec6ec6e8fac",
+      "priorTextHash": "3ae22ca728ecdb0de5c51cba34234ff85199a4c8ceea2878dfff0049acd49d5e",
+      "text": "The controlled piece moved from row 11, column 8 to row 11, column 7. The route requires a move toward row 10, column 7."
+    },
+    {
+      "game": "SS01",
+      "action": 206,
+      "label": "Why",
+      "approved": false,
+      "prior": "14622caf932150c79546bcd06abb500d655d7b08de0909312e4404ad83b60d5e",
+      "successor": "146d2e08616305a87e5c79a204df07191c184701a1764ee9b6177b1dda6ea044",
+      "priorTextHash": "f4edadf966c024d66371666290c2b1ffc1411bc5dc485b9eb1952bfbf2b1bf36",
+      "text": "Use Up to reach the cell at row 10, column 7. This cell is 4 cells from the nearest mark. The route with 18 points ranks before the route with 24 points at row 10, column 6."
+    },
+    {
+      "game": "SS01",
+      "action": 206,
+      "label": "Check",
+      "approved": true,
+      "prior": "3ae46fffe38869184a749912bfd64e047cf89834d2f152b8c94f223755ebbb21",
+      "successor": "68167072e7a5a820efb80e890fe5f0f65cb7578cdffb9d7e332328c834d64275",
+      "priorTextHash": "a1ab6f27036fcd9797fa56ef7aed28a18b3b5e7b293143b0b820a89a10d7da31",
+      "text": "Check whether the controlled piece moves from row 11, column 7 to the planned cell at row 10, column 7."
+    },
+    {
+      "game": "SS01",
+      "action": 206,
+      "label": "Observed",
+      "approved": false,
+      "prior": "225e173261f8b8bae23b6bfe4a9cb2cdf8c545b684a55fa4881a166ff9f1a1bb",
+      "successor": "bed1e088d691d457c6f62cadae75d167420ec57837f56c234f546eef5032d673",
+      "priorTextHash": "58b10de75e857d45546594d7e157c4ad1a06e56d0613ff82965ea4a57ba2f427",
+      "text": "The controlled piece moved from row 11, column 7 to row 10, column 7. Test the access from row 10, column 7."
+    },
+    {
+      "game": "SS01",
+      "action": 207,
+      "label": "Why",
+      "approved": false,
+      "prior": "27c1523b7babab830c196a034a0e9678cdfa0d8f47bcc8b719184072db7c1582",
+      "successor": "9a2008c42aa71947590f22221137c4ce3de2060538d01619b9af8323be4546ab",
+      "priorTextHash": "3d282dc355b6c87c459fd1b1f16e71e56b065c31aee419e3580a6f3c1876eeb0",
+      "text": "Use Left to reach the cell at row 10, column 6. This cell is 5 cells from the nearest mark. The route with 22 points ranks before the route with 28 points at row 11, column 6."
+    },
+    {
+      "game": "SS01",
+      "action": 207,
+      "label": "Check",
+      "approved": true,
+      "prior": "619101f94004d1b33aa029cdcd275a1706eb2efdab217419dc9ffddb321c51f8",
+      "successor": "6e172249df4dce89beee30c0c10b3813361b4baa766035822668577ebe03fba6",
+      "priorTextHash": "15b5fd324653c2424250f9f6c51fbe1cb8278200fd54f0c48c35520922538bf9",
+      "text": "Check whether the controlled piece moves from row 10, column 7 to the planned cell at row 10, column 6."
+    },
+    {
+      "game": "SS01",
+      "action": 207,
+      "label": "Observed",
+      "approved": false,
+      "prior": "76ebb137c8b1bd16b00b92fd0c8d6c1a82c48db2d8dccd3d8371ddf4fdbc3544",
+      "successor": "8e1c6d3252f216fb7a13fdf10d08089c93c3ce6ba1fd33164543a8893f4f3454",
+      "priorTextHash": "ef6151499a435ad214f73b02b13b15c4d2a41612deebcb486f42ecba44b2c0a2",
+      "text": "The controlled piece moved from row 10, column 7 to row 10, column 6. Test the access from row 10, column 6."
+    },
+    {
+      "game": "SS01",
+      "action": 208,
+      "label": "Why",
+      "approved": false,
+      "prior": "af0472e6a53e0d1a2a603696a66ddc2a1c5a4020154e6bf377182c755d4c99ec",
+      "successor": "3872f5b4d703af8d78a37963783d73fdfc009918b2daed1c2f7b2f72af2ce3af",
+      "priorTextHash": "a3aa4d066493db44a97c4f1b5417ead95aa5b365e4cddd24aacb9f8a73f10b7a",
+      "text": "Use Down to reach the cell at row 11, column 6. This cell is 6 cells from the nearest mark. The route with 26 points ranks before the route with 28 points at row 12, column 6."
+    },
+    {
+      "game": "SS01",
+      "action": 208,
+      "label": "Check",
+      "approved": true,
+      "prior": "727cffabafe1ede9c55d0825f607d3e0ec525efe26bd8493d06a1a0c896725d7",
+      "successor": "a6b4397e1937007adfdb09cdea5212d127bfe65931a7b945b847e038def54385",
+      "priorTextHash": "23b1dffb54296806051aa44ee27f689eca3f32d20f7a5e28ffc31c18fb3b9e8e",
+      "text": "Check whether the controlled piece moves from row 10, column 6 to the planned cell at row 11, column 6."
+    },
+    {
+      "game": "SS01",
+      "action": 208,
+      "label": "Observed",
+      "approved": false,
+      "prior": "6ad63451b68dc3e4e37a9a5fb51382fa202dcd70ca653c0794a05a28949e3c32",
+      "successor": "57c1a61589decadf3d415695fcc53bc70494e118bc335ac25fa7c36168373398",
+      "priorTextHash": "130f37853d8f5f6f320bc4b690e960adbe872cb2744fa5799ca908022a41d453",
+      "text": "The controlled piece moved from row 10, column 6 to row 11, column 6. Test the access from row 11, column 6."
+    },
+    {
+      "game": "SS01",
+      "action": 209,
+      "label": "Why",
+      "approved": false,
+      "prior": "a8e3f080c49c5ac4b9dfc70cd9ba9148c2a725be76d7929faa4eb0b687b5439d",
+      "successor": "2296b72a2895aceb22177932e1c746980e04afd41f829f83990c015c19b3c20e",
+      "priorTextHash": "31021e1aa48df1f609cfe630e2b1b85f141febfb50f379e7792f93ec9d5c8447",
+      "text": "Use Down to reach the cell at row 12, column 6. This cell is 7 cells from the nearest mark. The projected landing enables a test of the control. The route with 26 points ranks before the route with 28 points at row 12, column 9."
+    },
+    {
+      "game": "SS01",
+      "action": 209,
+      "label": "Check",
+      "approved": true,
+      "prior": "4a6517dce8632a7c997a3191a82776c6b48f6818065ef6e7fbb111c52f346f72",
+      "successor": "6a268c794ee0cb53f57d96537ba8d547f53c8c3e39349f8dee9cd02be42c2f66",
+      "priorTextHash": "bfa1232c7fd76943ac4dfd9e457522021251c2c8fc8c4f2c261819a86857dbdf",
+      "text": "Check whether the controlled piece moves from row 11, column 6 to the planned cell at row 12, column 6."
+    },
+    {
+      "game": "SS01",
+      "action": 209,
+      "label": "Observed",
+      "approved": false,
+      "prior": "e73586aead3e363af1c8f5c7bab485ff468db4fad3cd4017b5be5f60093b9111",
+      "successor": "8c4376f8a80c70f6a86be946ea8e7f40225bae3570953c9e345f5593d65ab387",
+      "priorTextHash": "fb8a171328cc56e2f8ba15ef409e9095c84d2337555c7fc1ef027b5725c0b010",
+      "text": "The controlled piece moved from row 11, column 6 to row 12, column 6. Test the access from row 12, column 6."
+    },
+    {
+      "game": "SS01",
+      "action": 211,
+      "label": "Why",
+      "approved": false,
+      "prior": "18541affb9fcaacb4c7d7a8d44f675af7c9ccd5657e79f799c89d69e9223e66e",
+      "successor": "d03b75ec1d7929722ecebc7b8175a23a31900faba2183c821ef3719fbc8ac883",
+      "priorTextHash": "fee6acfa5dcc5e0c0da5f65265a98d63dbc538e4bc270cc5022bd15dc6662253",
+      "text": "Use Right to approach the cell at row 12, column 9. This cell is 6 cells from the nearest mark. The projected landing enables a test of the control. The route with 28 points ranks before the route with 30 points at row 13, column 8."
+    },
+    {
+      "game": "SS01",
+      "action": 211,
+      "label": "Check",
+      "approved": true,
+      "prior": "4aab6b223db2885a943d748a1c9f0bcf29af01273f88b2ceb74766a4d5bafcf6",
+      "successor": "104c2fa5feaf4cf38192fab0dcdd17dee4d587fb72902ffa70dfc7c208728bbb",
+      "priorTextHash": "0cef1fa445c91392101721788f9372c538d428ffb4fe177ccfa3fd77d43bf221",
+      "text": "Check whether the controlled piece moves from row 12, column 6 to row 12, column 7."
+    },
+    {
+      "game": "SS01",
+      "action": 211,
+      "label": "Observed",
+      "approved": true,
+      "prior": "cd7b42cb1ed38ce2445bae5aa7e2e5a6ba7759e34cc7660af4e80aaedcb1b401",
+      "successor": "220c918d0686fc210c3091e42a7b7eb67ec49ce346cb38b5e304d2bad2e804a4",
+      "priorTextHash": "f9f393a8b55fa4bb3b38bcbc6e92d72dfe501507f3ec48250df81c0f636b3731",
+      "text": "The controlled piece moved from row 12, column 6 to row 12, column 7. The route requires a move toward row 12, column 9."
+    },
+    {
+      "game": "SS01",
+      "action": 212,
+      "label": "Why",
+      "approved": false,
+      "prior": "35366d37856ddd67b162d9ba73be2708aa29e72afd5926db28c39d252d7f3531",
+      "successor": "e9c0265334e2b55d4b17ab4e69752a485da5bd34f620f41fce4bf72ea070e105",
+      "priorTextHash": "e5846d7826146450ac9de03a1e02c1ae0af761da1ab2cc25aa3bbd5633d4f4fd",
+      "text": "Use Right to approach the cell at row 12, column 9. This cell is 6 cells from the nearest mark. The projected landing enables a test of the control. The route with 24 points ranks before the route with 28 points at row 13, column 8."
+    },
+    {
+      "game": "SS01",
+      "action": 212,
+      "label": "Check",
+      "approved": true,
+      "prior": "7f587369e320d1bfebbc0063c48dddceeba6a7f0490d7a29434824eba367231b",
+      "successor": "d1f8b4cd5679936b0871b1378a8772de3ed92784025b1fd9cfaae01475cd0d89",
+      "priorTextHash": "f71e3867718e3a0c1b944a1e6a47e5f6dcdbb2ca896aae2819f50aad0116c25f",
+      "text": "Check whether the controlled piece moves from row 12, column 7 to row 12, column 8."
+    },
+    {
+      "game": "SS01",
+      "action": 212,
+      "label": "Observed",
+      "approved": true,
+      "prior": "1f7c6270c67419adcbf0af40bb3abff75d58c706f235cb3798d5bdcff22a2772",
+      "successor": "e894dc2f893fc77b357fe31f9c69f15088fffaba7536528b67f6ea25a80aef3f",
+      "priorTextHash": "349f01f601d86107d1ae0cbd3d8616ccc1bedc82e89ad40cc2a2eceb678308eb",
+      "text": "The controlled piece moved from row 12, column 7 to row 12, column 8. The route requires a move toward row 12, column 9."
+    },
+    {
+      "game": "SS01",
+      "action": 213,
+      "label": "Why",
+      "approved": false,
+      "prior": "cf1975de9cba3330abd4924e5e5984c256d1be70658ecca875e721b3d8fbdfa1",
+      "successor": "73ef4a74381febd44b53e678022ea1c1ec8972818e3d91849505cfbe5e6e38d3",
+      "priorTextHash": "4ab801d764b06eaba03f1b1c880b521855d25fabf6a629672e22a913e4808196",
+      "text": "Right produced an arrival at pixel (34, 22). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (24.5, 37), so test Right to check whether the piece at pixel (43, 16) covers the current mark."
+    },
+    {
+      "game": "SS01",
+      "action": 213,
+      "label": "Check",
+      "approved": true,
+      "prior": "4b687ccd60ca858aff2ebb4912679200f483bb3c74acd35e9cee49e14f48e179",
+      "successor": "d4a887647793d8ab1159215743fb66dcae324f62f61ff3dfbacf85d3af758daf",
+      "priorTextHash": "f87bc05f575d7d4e4ada00a894cf0dfc03aee091933739796ed3dd3bb2c9b6bc",
+      "text": "Check whether the piece at pixel (43, 16) covers pixel (24.5, 37) while the count of the matching pieces stays unchanged."
+    },
+    {
+      "game": "SS01",
+      "action": 213,
+      "label": "Observed",
+      "approved": false,
+      "prior": "1766280db613a7643c9657aac498f8218b01af268cc3a12d51a880b976894d94",
+      "successor": "0c5f339897e7bb47f1892a98168a4b7f8f715be4aa1067802cb68953570614c5",
+      "priorTextHash": "961c4a97d325a047124416861599e5bff570dfaf4462cc3928a0dff4afa531f3",
+      "text": "SIC did not identify the tracked piece at pixel (43, 16) in the return board. The predicted arrival at pixel (24.5, 37) remains unconfirmed."
+    },
+    {
+      "game": "SS01",
+      "action": 214,
+      "label": "Why",
+      "approved": false,
+      "prior": "ac46e3f37a7d34cfe32fef78c4f3eff42b196bfb10645e672ec9199a8f60ec05",
+      "successor": "3da59c6f5ae020f7420468f2873972b3b94a241e01086ca179f20ae2098b5d83",
+      "priorTextHash": "adbe63fce8a35ce7e0b8770dc6ea766df2a7605484d54c52dd47892a67f1afeb",
+      "text": "Space produced an arrival at pixel (46, 33.5). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (43, 22), so test Space to check whether the piece at pixel (27.5, 37) covers the current mark."
+    },
+    {
+      "game": "SS01",
+      "action": 214,
+      "label": "Check",
+      "approved": true,
+      "prior": "eb7d5108ebf718a15f51a451151f02131e5aba50b2e49d7416b08f13d628c91c",
+      "successor": "6564803e615b205d0815d5ac80b236538323de059f3a7725626a8cbcfbe412d3",
+      "priorTextHash": "413ca0f980ca26a09c4ce945d63cda6a856ad6a1e79e49127a5b78ddbc3cfc74",
+      "text": "Check whether the piece at pixel (27.5, 37) covers pixel (43, 22) while the count of the matching pieces stays unchanged."
+    },
+    {
+      "game": "SS01",
+      "action": 214,
+      "label": "Observed",
+      "approved": true,
+      "prior": "6e43974ab60afc21c9cd889cbb7301a434c089df331de5587dc9c397722228fb",
+      "successor": "367ccc18f214006256913144f1abc795e20a45e814cf31a50869668584c30627",
+      "priorTextHash": "b67f80efe00fb9a44392baf6cb43661ba54420c0b8cb729e3fa26ee7f16f8f85",
+      "text": "The tracked piece at pixel (27.5, 37) moved to pixel (42.5, 22). It covered the indicated position at pixel (43, 22). Both boards showed 1 matching piece."
+    },
+    {
+      "game": "SS01",
+      "action": 319,
+      "label": "Why",
+      "approved": false,
+      "prior": "7fb397f3e869ab64e25814b6739a68a9d475d2aa3721b3870307031136207164",
+      "successor": "d3d76321b25dd77e400b2a9f1ef7d6c8c16705ab2d53bedff00994d182b9028e",
+      "priorTextHash": "f3e6ff3a62637400cfbf8e7d7a796aac6cc727a2450c5d52d3c1f5a3f583ff43",
+      "text": "Down produced an arrival at pixel (18.5, 27.5). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (28, 20), so test Down to check whether the piece at pixel (12.5, 18.5) covers the current mark."
+    },
+    {
+      "game": "SS01",
+      "action": 319,
+      "label": "Check",
+      "approved": true,
+      "prior": "8a43704c2343993aa56effbdcd8edcfe1d457f4e81ca20ad9ba4b37104929464",
+      "successor": "d95449f451fc70c2a1b17f3ba52482334129adb275286df6f29240cd769b760d",
+      "priorTextHash": "028ded0f5021df842955c59c93fc1e6a83795e88c92199aaeee49208c26d9600",
+      "text": "Check whether the piece at pixel (12.5, 18.5) covers pixel (28, 20) while the count of the matching pieces stays unchanged."
+    },
+    {
+      "game": "SS01",
+      "action": 319,
+      "label": "Observed",
+      "approved": false,
+      "prior": "a8b2512e6acc199bac78a3ed9cc482b8cfd0e5aea3c93d66df2d412b488442af",
+      "successor": "b7c7e9002fcddb1bfc61f263b333039595429d5879db6e24f7708626a33f654b",
+      "priorTextHash": "608ac58a113b9dfee595c67d426043f79f323bf9488e2563f539cb5d54e123fe",
+      "text": "The tracked piece at pixel (12.5, 18.5) stayed in place. It did not cover the indicated position at pixel (28, 20). Both boards showed 1 matching piece."
+    }
+  ]
+}

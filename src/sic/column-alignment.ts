@@ -264,7 +264,11 @@ export function createSicColumnAlignment(): NativeFamily<Proposal> {
           const returned = cellsOf(frame, grid);
           return !!returned && lineAt(normalized(returned, colors, memory.empty), choice.cell, 1).length >= minimum;
         });
-        if (witness) return { events: [], resolutionCompletion: witness,
+        const measured = witness && cellsOf(frames[witness.frameIndex]!, grid);
+        if (witness && measured) return { events: [], resolutionCompletion: witness,
+          resolutionObservation: { schema:'sic.drop-turn.v1', beforeRef:before.observation_ref, afterRef:after.observation_ref,
+            player:choice.cell, ink:colors.player, frame:witness.frameIndex,
+            line:lineAt(normalized(measured, colors, memory.empty), choice.cell, 1) },
           reviewEvidence: `The winning animation shows the new piece complete a line of at least ${minimum} matching pieces.` };
       }
       if (turn) {
@@ -274,7 +278,10 @@ export function createSicColumnAlignment(): NativeFamily<Proposal> {
           { label: 'Opponent’s observed reply', box: box(memory.grid, turn.opponent.cell) },
           ...choice.line.map(cell => ({ label: 'Line used for this choice', box: box(memory.grid, cell) })),
         ]);
-        return { events: [], reviewEvidence: observed, ...(animation ? { resolutionAnimation: animation } : {}) };
+        return { events: [], reviewEvidence: observed,
+          resolutionObservation: { schema:'sic.drop-turn.v1', beforeRef:before.observation_ref, afterRef:after.observation_ref,
+            player:turn.player.cell, ink:turn.player.color, reply:turn.opponent.cell, replyInk:turn.opponent.color },
+          ...(animation ? { resolutionAnimation: animation } : {}) };
       }
       return won ? { events: [] } : { events: [], reviewEvidence: 'The returned drop or reply differed from the forecast. The current plan stops.' };
     },

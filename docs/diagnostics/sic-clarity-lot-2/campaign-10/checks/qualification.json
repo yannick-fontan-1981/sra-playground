@@ -1,0 +1,150 @@
+{
+  "code": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+  "runs": {
+    "campaign": 48718117651,
+    "retained": 48718116497
+  },
+  "artifacts": {
+    "campaign": 16488887354,
+    "retained": 16487904370,
+    "contact": 16489486926
+  },
+  "sync": {
+    "before": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "after": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "ahead_by": 81,
+    "behind_by": 0,
+    "mergeBase": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "status": "ahead"
+  },
+  "tests": 586,
+  "historicalTests": 20,
+  "continuity": {
+    "games": 27,
+    "levels": 175,
+    "commands": 8551
+  },
+  "nativeReplayed": [],
+  "live": {
+    "game": "R11L",
+    "fromLevel": 1,
+    "levels": 6,
+    "actions": 97,
+    "won": true,
+    "inspected": [
+      3,
+      15,
+      35,
+      42,
+      43,
+      44,
+      52,
+      71,
+      97
+    ]
+  },
+  "browser": {
+    "fields": 11664,
+    "images": 11656,
+    "links": 544,
+    "jumps": 726,
+    "captures": 62,
+    "destinations": 33095,
+    "errors": []
+  },
+  "passages": {
+    "images": 8,
+    "actions": [
+      347,
+      367,
+      368
+    ],
+    "noReleaseLaw": true
+  },
+  "joint": {
+    "fields": 33,
+    "images": 33,
+    "links": 73,
+    "errors": []
+  },
+  "timing": {
+    "firstJob": "2026-12-11T05:06:08.6577783Z",
+    "lastJob": "2026-12-11T05:16:56.8091318Z",
+    "wallSeconds": 648.151,
+    "peakJobs": 3,
+    "jobs": {
+      "contact": {
+        "job": 149757577569,
+        "first": "2026-12-11T05:06:10.3298556Z",
+        "last": "2026-12-11T05:09:45.8941342Z"
+      },
+      "render": {
+        "job": 149757578161,
+        "first": "2026-12-11T05:06:09.7411878Z",
+        "last": "2026-12-11T05:16:56.8091318Z"
+      },
+      "retained": {
+        "job": 149757571810,
+        "first": "2026-12-11T05:06:08.6577783Z",
+        "last": "2026-12-11T05:08:20.6274767Z"
+      }
+    },
+    "note": "Aucun rejeu natif neuf des 22 jeux. L’essai R11L ne dispose pas d’un chronomètre autonome."
+  },
+  "reviewsSha256": "0ac9430e1b86ad1fb8275e90dad06e4fc528bf5467b2b645ddc6f89ef5659395",
+  "archiveSha256": "b6695de76b1e1e194d63f5f7f77f3c2181c319bb2e5d12ba53d3d33a99c55cd2",
+  "zipSha256": {
+    "campaign": "b6695de76b1e1e194d63f5f7f77f3c2181c319bb2e5d12ba53d3d33a99c55cd2",
+    "retained": "eae994228e8145992838634743df6a6c338f4552e04486f95216e3d009735d64",
+    "contact": "0ab16963d8f5ce5e1d012ddc0437dad5554a410f8d95e55d778dc659de584c5f"
+  },
+  "registry": "ac99a5f7ab2d4dbfb32f6a2e490e6335d8e6c1c2058a5a0abcd5057c26d8d1e4",
+  "dom": {
+    "from": "ed26a001489fe6e70c69c6dd5435d7292d3516bc",
+    "to": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "unchangedWhite": 10130,
+    "unchangedOrange": 1522,
+    "newWhite": 8,
+    "reworded": 4,
+    "fields": 11664,
+    "images": 11656,
+    "links": 544,
+    "jumps": 726,
+    "captures": 62,
+    "destinations": 33095,
+    "verified": true
+  },
+  "reviewShaByCampaign": {
+    "5": "0681ed52370085531e6fdb374808fb13a671be38",
+    "6": "aef7f570d551eafd49ea096ce5afdb9737707901",
+    "7": "65b49920dac684b0dc04302c22f362f60b296436",
+    "8": "adb559af3c176092e2fef0861d8f1d1a743052b0",
+    "9": "ed26a001489fe6e70c69c6dd5435d7292d3516bc",
+    "10": "69491465ac3511f0f5d14b43fdd1098a4f01bf69"
+  },
+  "reviewVersionByGame": {
+    "SS07": "ed26a001489fe6e70c69c6dd5435d7292d3516bc",
+    "M0R0": "65b49920dac684b0dc04302c22f362f60b296436",
+    "BP35": "ed26a001489fe6e70c69c6dd5435d7292d3516bc",
+    "RE86": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "SK48": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "CGWL": "adb559af3c176092e2fef0861d8f1d1a743052b0",
+    "AR25": "0681ed52370085531e6fdb374808fb13a671be38",
+    "DNOI": "0681ed52370085531e6fdb374808fb13a671be38",
+    "SNAR": "0681ed52370085531e6fdb374808fb13a671be38",
+    "COMB": "0681ed52370085531e6fdb374808fb13a671be38",
+    "CWSE": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "CATL": "0681ed52370085531e6fdb374808fb13a671be38",
+    "UPST": "0681ed52370085531e6fdb374808fb13a671be38",
+    "CATR": "aef7f570d551eafd49ea096ce5afdb9737707901",
+    "COLM": "adb559af3c176092e2fef0861d8f1d1a743052b0",
+    "SELE": "0681ed52370085531e6fdb374808fb13a671be38",
+    "CONN": "0681ed52370085531e6fdb374808fb13a671be38",
+    "RECR": "65b49920dac684b0dc04302c22f362f60b296436",
+    "MEMO": "0681ed52370085531e6fdb374808fb13a671be38",
+    "LOGI": "aef7f570d551eafd49ea096ce5afdb9737707901",
+    "SEQN": "0681ed52370085531e6fdb374808fb13a671be38",
+    "R11L": "0681ed52370085531e6fdb374808fb13a671be38"
+  }
+}

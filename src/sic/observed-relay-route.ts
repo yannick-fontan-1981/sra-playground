@@ -193,14 +193,14 @@ export function observeRecalledRelay(proposal: Pick<Proposal, 'decision' | 'loca
   const state = proposal.local, decision = proposal.decision, slot = decision.slot;
   const returned = inspectRelayReturn(proposal, witness, first, second);
   const next: Local = { ...state, stopped: !returned.valid, facts: [...state.facts.slice(-5), observationRef] };
-  if (!returned.valid || slot === null) return { matched: returned.valid, local: next };
+  if (!returned.valid || slot === null) return { matched: returned.valid, local: next, returned };
   next.selected = slot;
   if (returned.body) { next.bindings = { ...state.bindings, [slot]: returned.body }; next.bindingRefs = { ...state.bindingRefs, [slot]: observationRef }; }
   if (returned.direction !== undefined && returned.direction !== null) {
     next.directions = { ...state.directions, [slot]: returned.direction }; next.directionRefs = { ...state.directionRefs, [slot]: observationRef }; }
   if (decision.phase) next.seen = { ...state.seen, [slot]: [...(state.seen[slot] ?? []), decision.phase] };
   Object.assign(next, rememberRelayPhases(state, decision, returned, slot, witness.count));
-  return { matched: returned.valid, local: next };
+  return { matched: returned.valid, local: next, returned };
 }
 
 export function createSicObservedRelayRoute(): NativeFamily<Proposal> {
@@ -282,15 +282,23 @@ export function createSicObservedRelayRoute(): NativeFamily<Proposal> {
       const reviewed = witness && after.levels_completed > before.levels_completed && proposal.decision.strategy === 'launch_configured_relay_route'
         ? retainScoredRelay(witness, proposal.local.route, before, after, first, frames, proposal.local.phaseDirections, proposal.local.scene) : null;
       witness = reviewed?.retained ?? witness;
+      let resolutionObservation: NativeRecord | undefined;
       if (witness && before.level_epoch === after.level_epoch) {
-        local = observeRecalledRelay(proposal, witness, first, second, after.observation_ref).local;
+        const result = observeRecalledRelay(proposal, witness, first, second, after.observation_ref);
+        local = result.local;
+        const { returned } = result, { slot } = proposal.decision;
+        if (returned.valid && slot !== null && returned.phase && local.bindings[slot]) {
+          resolutionObservation = { schema: 'sic.relay-observation.v1', beforeRef: before.observation_ref,
+            afterRef: after.observation_ref, slot, body: local.bindings[slot], phase: returned.phase,
+            direction: returned.direction ?? null, recognized: !!returned.recognized };
+        }
       }
       const focus = relayFocus(proposal.local.scene, proposal.local.route);
       if (reviewed?.proof?.resolutionCompletion) return { events: [], ...reviewed.proof,
         resolutionCompletion: { ...reviewed.proof.resolutionCompletion, bounds: focus[0]!.box, focus } };
       const resolutionAnimation = before.level_epoch === after.level_epoch
         ? observedTrackedRegions(frames, second, focus) ?? observedSettledRegions(first, second, focus) : undefined;
-      return { events: [], ...reviewed?.proof, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      return { events: [], ...reviewed?.proof, ...(resolutionObservation ? { resolutionObservation } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ calibration, witness, local }),
     restore(value: NativeRecord) {

@@ -96,7 +96,7 @@ function orderedBefore(a: number[], b: number[]) {
 type RankedInput = { command: NativeCommand; score: number[] };
 
 export function chooseSequence(history: Step[], current: string, inputs: readonly NativeCommand[],
-  reportChoice?: (chosen: RankedInput, alternative: RankedInput | undefined, depth: number) => void) {
+  reportChoice?: (chosen: RankedInput, alternative: RankedInput | undefined, depth: number, suffix: readonly string[]) => void) {
   const previous = history.at(-1),
     symbols = history.map((s) => s.key.split(':')[0]!);
   const contexts = new Map<string, number>();
@@ -129,7 +129,7 @@ export function chooseSequence(history: Step[], current: string, inputs: readonl
       best = { command, score };
     } else if (reportChoice && (!alternative || orderedBefore(score, alternative.score))) alternative = { command, score };
   }
-  if (reportChoice && best) reportChoice(best, alternative, depth);
+  if (reportChoice && best) reportChoice(best, alternative, depth, symbols.slice(-depth));
   return best?.command;
 }
 
@@ -272,8 +272,11 @@ export function createCompositionTrials(): NativeFamily<Offer> {
       // The input domain decides which unaddressed controls can be composed.
       // An advertised command with no admitted input can have a recovery effect.
       let sequenceChoice: Parameters<typeof explainSequence> | undefined;
-      const sequence = chooseSequence(history, scene(observation), inputs,
-        (...choice) => { sequenceChoice = choice; });
+      let suffix: readonly string[] = [];
+      const sequence = chooseSequence(history, scene(observation), inputs, (best, other, depth, symbols) => {
+        sequenceChoice = [best, other, depth];
+        suffix = symbols;
+      });
       let program=state.pendingProgram;
       if(program&&!readyStep(program.steps[program.index]!,rows))program=undefined;
       if(follow&&!program&&!continuing)return null;
@@ -336,7 +339,7 @@ export function createCompositionTrials(): NativeFamily<Offer> {
       const sourceChoice = operand ? operandCompositionChoice(operand, sourceEvidence)
         : program ? rewriteCompositionChoice(program, sourceEvidence)
         : relational ? relationalCompositionChoice(relational, sourceEvidence)
-        : sequenceChoice ? sequenceCompositionChoice(...sequenceChoice, sourceEvidence) : undefined;
+        : sequenceChoice ? sequenceCompositionChoice(...sequenceChoice, sourceEvidence, suffix) : undefined;
       const parent = 'G_official_completion',
         ref = observation.observation_ref;
       const question = {

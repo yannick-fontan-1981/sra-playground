@@ -9,6 +9,14 @@ La [relecture](series-26-review.json) porte sur les reçus stricts de S25 avec l
 
 Le [bilan de lecture](series-26.md) et les [cinq axes](SCORES.md) distinguent la projection de la validation finale. Le run 49004898849 porte sur `d75d1c04035d2855e897a3fd99e69b4bfd5d96a2`. Un problème de téléchargement dans le groupe de continuité actor-composition précède le rejeu. Reprendre ce groupe à budget constant. Les 14 tests S26 passent en local. Le contrôle TypeScript est à confirmer sur GitHub, la mémoire disponible a interrompu le contrôle local. Le site v390 correspond à l’arbre de `405f7fb9`.
 
+### Synchronisation et qualification commune
+
+Sur `d75d1c04`, TypeScript, 872 tests de continuité et 328 tests du lot passent. L’essai 49004898849 est partiel. Le téléchargement du moteur Python a échoué avant plusieurs jeux et la recompilation du catalogue a rejeté les trois empreintes de producteurs communs. Le rapprochement complémentaire sur les archives de S25 a contrôlé les 21 jeux, les 5 026 blancs prévus, 14 921 retraits de preuves et les 847 moments. Le périmètre Chromium compte 1 729 gestes distincts.
+
+Le dernier main `180c8213` inclut #329 ainsi que les lots 1, 2, 4 et 5. La synchronisation conserve les additions communes. Les quatre catalogues historiques ont été rattachés aux nouvelles empreintes des trois producteurs. La restitution de chaque parent et les vérifications sur les 314 actions historiques, les cinq resets et le registre navigateur `838d5d8b` réussissent en local. Un départage de deux entrées sans essais peut déjà justifier la priorité de la touche. Conserver cette justification rétablit SMLP A4 sur son reçu antérieur. Les comparaisons sur les neuf groupes réussissent après cette correction.
+
+La qualification native sur la source synchronisée reste nécessaire car les lots intégrés peuvent modifier les certificats avant le geste. [Rapprocher](join-26.mjs) les textes et empreintes sans admission automatique. Réutiliser ces reçus pour les vérifications et l’affichage. Toute divergence exige une relecture.
+
 ## Série 25 · Qualifiée · 21 jeux
 
 Branche `codex/sic-clarity-lot-3`, reprise à `a892ea9f7bde40ee8f3b8d13615660591a5d0441`, production qualifiée `086fb05d8d0edc80edbd45ade523a50928c49cff`. La [base](series-25-baseline.json) et les archives de S24 ont été relues avant les rejeux. Le [manifeste](series-25-manifest.json) contient les sources, les empreintes et les identifiants à réutiliser. Dernier `main` synchronisé `7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6` avec les apports de la PR 321 et de la PR 326. La [relecture des 19 jeux intégrés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48878044304) reprend le code commun à `7c2d701f31a36be5a2ae26c659b527cc5245bbd3`.

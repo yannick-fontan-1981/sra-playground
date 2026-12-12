@@ -52,6 +52,7 @@ export function nativePlanReceipt(family: string, proposal: NativeProposal, obse
     ...(proposal.terminalContactForecast?{terminalContactForecast:proposal.terminalContactForecast}:{}),
     ...(proposal.contactFrontierForecast?{contactFrontierForecast:proposal.contactFrontierForecast}:{}),
     ...(proposal.localCapacityForecast ? {localCapacityForecast:proposal.localCapacityForecast} : {}),
+    ...(proposal.coherenceForecast ? {coherenceForecast:proposal.coherenceForecast} : {}),
     ...(proposal.configurationForecast ? {configurationForecast:proposal.configurationForecast} : {}),
     ...(proposal.cursorSelectionForecast ? {cursorSelectionForecast:proposal.cursorSelectionForecast} : {}),
     ...(proposal.cooperativeTransportForecast ? {cooperativeTransportForecast:proposal.cooperativeTransportForecast} : {}),

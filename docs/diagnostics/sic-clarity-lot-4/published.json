@@ -1,0 +1,427 @@
+{
+  "sourceSha": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+  "runId": 48573613590,
+  "renderer": "de5de44c8b2c38b6753ed5469a3ea9751202bd7a",
+  "games": {
+    "WA30": {
+      "name": "choice-rationale-lot-02-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "36a7e5102ac646843f6c078c0cdd1b3ecb6fd3e63db58c15bf5e9deb3f27dc57",
+        "bytes": 195009864
+      },
+      "actions": 613,
+      "hash": "c6a70f7aa6b6a23b3bed4ddb8e9e2e4ad660ac098c5912fa926a8325ea6b1540",
+      "white": [
+        517,
+        592,
+        6
+      ],
+      "missing": [
+        0,
+        3,
+        0
+      ],
+      "missingFacts": 607
+    },
+    "SKBN": {
+      "name": "choice-rationale-lot-04-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "9c455bf9fb728f9f0c178e77a66ffb3d86f6b4497c4db68c8890eecfd201f0df",
+        "bytes": 370161009
+      },
+      "actions": 109,
+      "hash": "766ee7353ea2711351ff0c3ec57deec6023bca5f6a21422f5d0adf9a5ed8b5b8",
+      "white": [
+        0,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        109,
+        0
+      ],
+      "missingFacts": 109
+    },
+    "GARE": {
+      "name": "choice-rationale-lot-06-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "d7725567098df619bbe193feae79867315a4fcd63834ab95b2e80e49dbcaab8c",
+        "bytes": 319902078
+      },
+      "actions": 56,
+      "hash": "15702e3ae5b68c4dfe38b404a47a629f2b4febf3fffdb4c580c1d2c0e0bf651d",
+      "white": [
+        0,
+        0,
+        0
+      ],
+      "missing": [
+        16,
+        16,
+        0
+      ],
+      "missingFacts": 16
+    },
+    "HPDL": {
+      "name": "choice-rationale-lot-07-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "3fa882a035decb81e0b5b48b3a7a88a436e870dacb786bbf557da0c159402fd6",
+        "bytes": 261524404
+      },
+      "actions": 54,
+      "hash": "cb833673d4e030245d10392839c432722b8146d98b647adaf8f95dbac0def3f4",
+      "white": [
+        35,
+        38,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 54
+    },
+    "SERI": {
+      "name": "choice-rationale-lot-08-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "674ee6c95d7c6e87e3af2a848e54f8437de08c3f2a9ab8012316f8d1842c0fc2",
+        "bytes": 265536724
+      },
+      "actions": 54,
+      "hash": "fbe268d01a6576b15619079205ca17601254f997613f06faba47a64f102739c9",
+      "white": [
+        7,
+        49,
+        12
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 24
+    },
+    "ZIPP": {
+      "name": "choice-rationale-lot-11-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "87930357a8a81545294f871b060005cc02e7039f6686648e9e65904335c92ff2",
+        "bytes": 245625692
+      },
+      "actions": 101,
+      "hash": "15a0c908d64b23078d3ec7d625969181b0b40ceeee665cb12683e15eb9947b49",
+      "white": [
+        100,
+        100,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 100
+    },
+    "SS02": {
+      "name": "choice-rationale-lot-12-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "9f5f4e0ff3efc2975ea2f958476ef95621a0d2f1f058de60a7f2b3b66566bb63",
+        "bytes": 330759228
+      },
+      "actions": 546,
+      "hash": "b1901e2fbb727d0af9d34f7d1b7591d4453e7c02b4e5c05447e6d81e4aaa30bd",
+      "white": [
+        0,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        541,
+        0
+      ],
+      "missingFacts": 541
+    },
+    "FOGW": {
+      "name": "choice-rationale-lot-13-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "b7cc5e6df569d28931859536e09484aaf793506d4924e1670198a3e3830b1c19",
+        "bytes": 316066419
+      },
+      "actions": 173,
+      "hash": "242f07a5a20b7aab44b73fe0b52c34ff14ce86394659d7fc23a69ecdff2a8bf6",
+      "white": [
+        167,
+        167,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 173
+    },
+    "PIPE": {
+      "name": "choice-rationale-lot-15-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "b046c7432857fd8bacd78da7472ca1dbe67c274ed86241226d825673ab528db0",
+        "bytes": 278953178
+      },
+      "actions": 84,
+      "hash": "46340b32923c91e4db35b2e287d036294c53f66f77781adbf0a9eecba8d484ad",
+      "white": [
+        12,
+        83,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 49
+    },
+    "GRIL": {
+      "name": "choice-rationale-lot-15-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "b046c7432857fd8bacd78da7472ca1dbe67c274ed86241226d825673ab528db0",
+        "bytes": 278953178
+      },
+      "actions": 74,
+      "hash": "2e51ac67f8268f3543ee6f8c341b6a13be384af86d66b1d383731700ab8b032c",
+      "white": [
+        31,
+        48,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 0
+    },
+    "TICT": {
+      "name": "choice-rationale-lot-16-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "2e49b4b15bbe1968637f870d16c998aab4ab68ddd88f54a1d6448029d59305a4",
+        "bytes": 319658505
+      },
+      "actions": 58,
+      "hash": "e1d3203a76ef50f9da2460ba42a4a51f2e9512cacd73c42ecb31eee8ab1f3fe7",
+      "white": [
+        51,
+        54,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 54
+    },
+    "HANO": {
+      "name": "choice-rationale-lot-19-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "8ba69137e8d2eca3b29e95f988d197853a0ea391be7dbf03b61e21734abc1008",
+        "bytes": 356851772
+      },
+      "actions": 60,
+      "hash": "cc73e9e4fee81ac772abf4b9a50d73a3d25fd81b9a2a1c6f7ed08bd34b143a8f",
+      "white": [
+        60,
+        60,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 60
+    },
+    "GABA": {
+      "name": "choice-rationale-lot-20-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "c0e7540dc915137eddf5b02527cee8f5a546b6a4b3d0cc22c98d5dbb370714b3",
+        "bytes": 326646662
+      },
+      "actions": 447,
+      "hash": "7706072b10cfe12ff9624df64afcde43fd6bcc2128207619acf952551c6cdbaf",
+      "white": [
+        219,
+        447,
+        2
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 445
+    },
+    "PORT": {
+      "name": "choice-rationale-lot-20-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "c0e7540dc915137eddf5b02527cee8f5a546b6a4b3d0cc22c98d5dbb370714b3",
+        "bytes": 326646662
+      },
+      "actions": 116,
+      "hash": "0db27fc16f3dee261173d825f0ccfda643b6ce9bcbd389caef7b9c89be42aa14",
+      "white": [
+        110,
+        116,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 65
+    },
+    "MIND": {
+      "name": "choice-rationale-lot-20-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "c0e7540dc915137eddf5b02527cee8f5a546b6a4b3d0cc22c98d5dbb370714b3",
+        "bytes": 326646662
+      },
+      "actions": 93,
+      "hash": "f0d3eb38ec3bbcde624408eea54d2394a7bd8e55c050f4cd0db99a241bc871f5",
+      "white": [
+        93,
+        93,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 93
+    },
+    "CRAF": {
+      "name": "choice-rationale-lot-21-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "f0d6b99b1923978c58b8af0e791e07a39778da756ac7b66c8bf72e58e1df3200",
+        "bytes": 401123513
+      },
+      "actions": 106,
+      "hash": "8932f6a1927c0006db3fe0a4c7f86284427332b8ee0601dc9426b6f55f4ea845",
+      "white": [
+        106,
+        106,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 106
+    },
+    "LS19": {
+      "name": "choice-rationale-lot-22-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "bd1df056b2090df1a3747372315ff4ca32435c83c05a54c14c4181302fd8e2a6",
+        "bytes": 321290003
+      },
+      "actions": 332,
+      "hash": "505bd79a7137bf9e4e712fed11a18b5bf2bbe8802e507c570bbcae31fc5aff9d",
+      "white": [
+        0,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        331,
+        0
+      ],
+      "missingFacts": 332
+    },
+    "CN04": {
+      "name": "choice-rationale-lot-23-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "1ff785eed8734bea062abc9885e40de62ea9d35162ee21c6714ab3a46a2f45ee",
+        "bytes": 180316562
+      },
+      "actions": 240,
+      "hash": "dd19b9c071c6b3ea457af28782b2fd8fca7443769e52cee135b4a9abf84c2b96",
+      "white": [
+        215,
+        222,
+        0
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 240
+    },
+    "S5I5": {
+      "name": "choice-rationale-lot-25-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "2ce8b76ee9b51847b1f05cfc82bb548e0dd7c45e9fcac208b5e5c882e53f6ef4",
+        "bytes": 216223468
+      },
+      "actions": 252,
+      "hash": "b9d881fdf6d8e85df30f62d8c492d52351cd8540256ca0ef065bf50dda2e9e6c",
+      "white": [
+        252,
+        252,
+        3
+      ],
+      "missing": [
+        0,
+        0,
+        0
+      ],
+      "missingFacts": 252
+    },
+    "AS66": {
+      "name": "choice-rationale-lot-25-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "2ce8b76ee9b51847b1f05cfc82bb548e0dd7c45e9fcac208b5e5c882e53f6ef4",
+        "bytes": 216223468
+      },
+      "actions": 161,
+      "hash": "a8825765e75d9500a66f5dd212b437d725ff7f02cceddbbfb955520e6cc0398c",
+      "white": [
+        0,
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        58,
+        0
+      ],
+      "missingFacts": 161
+    },
+    "SC25": {
+      "name": "choice-rationale-lot-26-fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5-attempt-1",
+      "stamp": {
+        "sha256": "c2be9966b144cca01f9312b20b3508e06494b5a46df19bb24b8021462b0d00e3",
+        "bytes": 267716915
+      },
+      "actions": 153,
+      "hash": "34374650f6529ac112b323c6e96fb11869c48cbb6c2d9295a53ddcec1a24f217",
+      "white": [
+        151,
+        151,
+        0
+      ],
+      "missing": [
+        0,
+        2,
+        0
+      ],
+      "missingFacts": 153
+    }
+  }
+}

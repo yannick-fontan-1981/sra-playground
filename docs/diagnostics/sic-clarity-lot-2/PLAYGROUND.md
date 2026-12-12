@@ -1,4 +1,84 @@
+# Playground · Contrôle de la troisième campagne
+
+## Contrôle après intégration de main
+
+Le [contrôle après la PR #320](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48644790579) sur [dfc9453d](https://github.com/yannick-fontan-1981/sra-playground/commit/dfc9453d1c973d88ac7532e786c061facee5f08d) utilise le registre de la fusion [ee25188f](https://github.com/yannick-fontan-1981/sra-playground/commit/ee25188fd76ad129dad35f9a6eaae93462fd54e6). Les [captures et relevés du lot 2](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48644790579/artifacts/16456757582) et le [reçu consolidé](campaign-3/post-main.json) confirment les mêmes décomptes pour chacun des 22 jeux. R11L lancé depuis L1 termine les six niveaux en 97 gestes. Les neuf actions ciblées ont été inspectées en direct. Les 11 664 champs de la relecture dans Chromium conservent leur texte attendu, leur couleur et leur statut. Les 11 656 comparaisons de pixels portent sur les images de décision et les images avant et après présentes dans les reçus. Le nombre d’images disponibles varie selon le geste.
+
+En dehors du lot, les [preuves de la PR #320](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48644790579/artifacts/16456642025) couvrent SS01 A37, 41, 56, 376, 434, 438, 439, 440 et SS05 A90, 139, 140. Sur ces onze gestes, 31 champs blancs et deux orange, 33 images et 73 liens concordent. Les quatre témoins de CASC A67–68 et SC25 A152–153 ne déclenchent pas la nouvelle justification. Ces nombres sont exclus des totaux du lot 2.
+
+## Contrôle avant synchronisation
+
+Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642399265) porte sur le registre de [8e8e62bf](https://github.com/yannick-fontan-1981/sra-playground/commit/8e8e62bfe27d3a11ce58c4e096d0c4fb77dd167c) avec le code de [7576efdb](https://github.com/yannick-fontan-1981/sra-playground/commit/7576efdb6a6cf08755e43a14c8e11c0f26736b0a). Les [résultats par jeu](campaign-3/browser.json) séparent la session exécutée dans la version compilée et l’affichage de toutes les actions à partir des journaux. Les [captures et le relevé détaillé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642399265/artifacts/16453634552) restent dans les artefacts GitHub Actions.
+
+## Session exécutée en direct
+
+Sur la version compilée de la branche, ouvrir R11L dans Playground, sélectionner SIC et lancer **Solve All** depuis le niveau 1. Ouvrir ensuite **Resolution Summary** et saisir le numéro d’action dans le niveau correspondant. La session part de zéro et termine les six niveaux en 97 gestes. Les neuf repères ci-dessous contrôlent 27 champs composés, leur couleur et leur signature.
+
+| Niveau | Actions | Ce que le lecteur peut vérifier |
+|---|---|---|
+| 1 | 3 | Le centre des marqueurs coïncide avec la cible pointillée à l’image 4. |
+| 2–3 | 15, 35 | Le contact change la nuance, le précédent reste stable. |
+| 4 | 42–44 | Le milieu calculé est encore une prévision. Le retour refuse un placement et le choix suivant exclut celui-ci. |
+| 4 | 52 | Neuf marques changent. La projection en recouvre quatre. Le niveau avance sans preuve de la position finale. |
+| 5–6 | 71, 97 | L’animation et la réussite officielle sont distinguées. |
+
+## Composant de production sur les reçus des 22 jeux
+
+Le contrôle charge dans Chromium les niveaux issus des exécutions natives, les feuilles de style du projet et le composant de production de Resolution Summary. Chaque page de la chronologie complète est parcourue. Les textes, signatures et couleurs sont comparés pour **11664 champs sur 3888 actions**. Le résultat est de **8421 blancs** en RVB (227, 225, 223) et **3243 orange** en RVB (232, 149, 56) portant le libellé « Prewritten explanation ».
+
+Le test compare les pixels de 11656 images de décision et de preuve avec la palette du reçu. Il utilise 617 sauts vers une action et réalise 43 captures ciblées. Parmi 33095 destinations de liens contrôlées dans les chronologies, 435 liens sont aussi activés. Les clics couvrent les repères ciblés et des débuts de niveau. Le contrôle vérifie le niveau, l’action et le focus. Une preuve de motif doit ouvrir son panneau et présenter les correspondances attendues.
+
+Les décomptes rendent compte de la concordance du rendu et du journal. L’évaluation de la cohérence entre les gestes figure dans les [22 notes de lecture](campaign-3/lecture.md). Le contrôle des journaux n’exécute pas une seconde session de jeu par titre. La référence publiée au début de la campagne était la v382. Cette campagne ne publie aucune version.
+
+## Autres passages à examiner
+
+* SS07 A7, A320, A446 et A498 pour distinguer le mouvement testé, la libération, l’obligation de maintien et la transformation attendue.
+* BP35 A237 et A242 pour distinguer supports nouveaux et changement de repère. M0R0 A198 pour séparer action de la plaque et traversée future.
+* RE86 A419, SK48 A12–13 et CWSE A39–42 pour repérer les changements inattendus, les corrections et les pertes temporaires.
+* SNAR A121–126 pour la patrouille, SELE A82 pour le signal partiellement visible, DNOI A42 puis A59 pour le motif et la fin de niveau.
+* SEQN A1–4 pour l’ordre des essais. UPST A28 et A38–41 pour la différence entre accès, croissance et rencontre.
+
+| Jeu | Actions | Blancs | Orange | Images | Liens activés |
+|---|---:|---:|---:|---:|---:|
+| BP35 | 397 | 772 | 419 | 1191 | 20 |
+| SEQN | 46 | 138 | 0 | 138 | 14 |
+| MEMO | 60 | 180 | 0 | 180 | 12 |
+| SS07 | 549 | 881 | 766 | 1647 | 79 |
+| RE86 | 561 | 1269 | 414 | 1683 | 22 |
+| COLM | 103 | 198 | 111 | 309 | 14 |
+| R11L | 97 | 291 | 0 | 291 | 22 |
+| LOGI | 30 | 90 | 0 | 90 | 12 |
+| SELE | 117 | 292 | 59 | 351 | 22 |
+| CWSE | 195 | 549 | 36 | 585 | 25 |
+| M0R0 | 210 | 171 | 459 | 630 | 14 |
+| COMB | 90 | 254 | 16 | 266 | 8 |
+| RECR | 134 | 327 | 75 | 402 | 8 |
+| CGWL | 167 | 294 | 207 | 501 | 13 |
+| DNOI | 59 | 175 | 2 | 177 | 17 |
+| SK48 | 348 | 832 | 212 | 1040 | 17 |
+| SNAR | 163 | 473 | 16 | 489 | 36 |
+| UPST | 72 | 172 | 44 | 216 | 24 |
+| AR25 | 255 | 641 | 124 | 765 | 14 |
+| CATL | 48 | 96 | 48 | 144 | 6 |
+| CATR | 121 | 209 | 154 | 363 | 24 |
+| CONN | 66 | 117 | 81 | 198 | 12 |
+
+## Historique des campagnes 1 et 2
+
 # Playground — où regarder dans les 22 jeux du lot 2
+## Deuxième campagne · Rendu contrôlé sur la branche du lot
+
+Le [run 48608536952](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608536952) sur `ea1d227e` a vérifié le composant de Playground sur les reçus des 22 jeux et une partie complète de R11L lancée avec **Solve All** depuis L1. Les [21 captures et les contrôles détaillés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608536952/artifacts/16437228007) concernent la version compilée de la branche. La publication v382 reste inchangée.
+
+Les [592 repères vérifiés](campaign-2/browser.json) donnent la couleur de Why, Check puis Observed dans cet ordre. W désigne le blanc et O l’orange avec **Prewritten explanation**. Les 1 163 blancs et 613 orange concordent avec le registre. Les 1 772 comparaisons d’images et 3 846 vérifications de liens ont réussi. L’[index par jeu](campaign-2/review-index.json) sépare les contrôles du rendu et les admissions sur le parcours complet.
+
+- **R11L L4 A42–44** · Sur le retour d’A42, chercher le centre prévu en (33, 56). Le placement du marqueur en (20, 59) a été refusé. A43 sélectionne l’autre marqueur. À A44, le lien de preuve ramène à A42 et le nouveau calcul donne (25, 44) après arrondi vers le bas. Les neuf champs sont blancs. À A52, Observed reste orange car la position finale ne peut pas se déduire du plateau suivant.
+- **UPST L4 A40–41** · La pièce rouge en (39, 42) passe de 9 à 13 pixels. Elle atteint la taille de la référence violette. Le passage en (50, 42) reste fermé, ce qui explique le prochain essai.
+- **CATR A52–55** · Les cinq cadres connus ont été occupés sans progression officielle. A54 a libéré le cadre en (53, 21). À A55, distinguer le retour attendu de la pièce dans le cadre et la validation du niveau par le jeu.
+
+## Archive du premier passage · Navigation et repères de la v382
+
+Les indications sur les limites des contrôles et les propositions en attente ci-dessous décrivent la première revue, avant l’intégration commune.
 
 **Les numéros A sont les numéros à saisir dans Action number.** Le nombre entre parenthèses donne seulement le rang à l’intérieur du niveau. Exemple : CATR, L5 **A111** (64) signifie saisir **111**, et non 64.
 

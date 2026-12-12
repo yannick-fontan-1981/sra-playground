@@ -277,12 +277,13 @@ function observePaletteExchange(before: NativeRows, frames: readonly NativeRows[
     const bounds = encloseReturnRegions(regions[0]!, regions.slice(1));
     const [from, to] = distinctColors(entry.from, entry.to, palette);
     return { resolutionCompletion: { frameIndex: index - 1, bounds, effectOnly: true as const },
+      exchange: [entry, opposite].map(({ from, to, points }) => ({ from, to, size: points.length })),
       reviewEvidence: `Two groups of pixels swapped colors before the level advanced. ${entry.points.length} ${from} pixels became ${to}, and ${opposite.points.length} ${to} pixels became ${from}. The exact winning condition remains open.` };
   }
   return undefined;
 }
 
-function observeWholeShapeRecolor(before: NativeRows, frames: readonly NativeRows[], palette: readonly string[],
+export function observeWholeShapeRecolor(before: NativeRows, frames: readonly NativeRows[], palette: readonly string[],
   click?: NativePoint) {
   const height = before.length, width = before[0]!.length, maxArea = height * width / 8;
   // Edges can contain score ticks or a victory border rather than a part of the interaction.
@@ -306,7 +307,8 @@ function observeWholeShapeRecolor(before: NativeRows, frames: readonly NativeRow
     const { shape, ink } = changed;
     const [from, to] = distinctColors(shape.color, ink, palette);
     const [l, t] = shape.bbox;
-    return { resolutionCompletion: { frameIndex: index - 1, bounds: shape.bbox, effectOnly: true as const },
+    return { recolor: { from:shape.color, to:ink, area:shape.area },
+      resolutionCompletion: { frameIndex: index - 1, bounds: shape.bbox, effectOnly: true as const },
       reviewEvidence: `The area occupied by the ${from} shape at column ${l + 1}, row ${t + 1} became ${to} across its full outline in two consecutive frames. The exact winning condition remains open.` };
   }
   return undefined;

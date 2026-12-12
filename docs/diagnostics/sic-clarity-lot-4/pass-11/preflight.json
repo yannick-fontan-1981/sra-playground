@@ -1,0 +1,1 @@
+{"P1–P7": {"expectation": 958, "reason": 847, "renewedSinceP9": 12, "result": 12, "sameSignatureSinceP9": 1805, "total": 1817}, "P8": {"expectation": 59, "reason": 59, "sameSignatureSinceP9": 118, "total": 118}, "added": 39, "kept": 10026, "newLossesP10": 0, "newLossesP9": 0, "outside": 12285}

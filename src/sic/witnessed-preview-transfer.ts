@@ -1,3 +1,5 @@
+import { count } from './reasoning-english.ts';
+import { witnessedSelector, type SelectorWitness } from './selector-evidence.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -19,6 +21,7 @@ export type VisualLayout = Record<string, Body[]>;
 type Gesture = { op: string; point?: 'indicator' | 'subject' };
 type PreviewInterface = { subject: string[]; indicator: string[] };
 export type PreviewWitness = {
+  selector?: SelectorWitness;
   interface?: PreviewInterface;
   geometry?: WitnessGeometry;
   before: string;
@@ -221,7 +224,8 @@ export function observePreviewBindings(
   a: NativeObservation,
   before: VisualLayout,
   after: VisualLayout,
-  command: string
+  command: string,
+  boards?: { before: NativeRows; after: NativeRows }
 ) {
   if (
     scope(a) !== scope(b) ||
@@ -292,6 +296,10 @@ export function observePreviewBindings(
         indicatorChanged: !member(after[indicator] ?? [], r.at),
         geometry: { pivots: stationaryPivots(actor, indicator, motion.from.at, motion.to.at, before, after, b) },
       };
+      if (boards) {
+        const selector = witnessedSelector(witness,boards.before,boards.after);
+        if (selector) witness.selector = selector;
+      }
       binding.witnesses.push(witness);
       // Keep a bounded, diverse set. Preserve the first observation from each still represented epoch when possible.
       if (binding.witnesses.length > 12) {
@@ -462,6 +470,48 @@ function calibrateVisibleReadings(
     }
   }
 }
+/** Read the same exclusion ledger as visibleReadings. A single rejection
+ * is attributable to the previous request only with exactly one recorded
+ * context for that binding. Never infer a new association from a retry alone. */
+export function previousPreviewContrast(learned: PreviewLearning | undefined, o: NativeObservation, next?: ReadOffer) {
+  if (!learned || !next || next.before !== o.observation_ref || next.epoch !== o.level_epoch
+    || learned.seen[contextKey(next.key, next.from, next.indicated)] !== undefined) return;
+  const entries = Object.keys(learned.seen);
+  for (const [key, prior] of Object.entries(learned.bindings)) {
+    if (key === next.key || learned.rejected[key] !== 1 || prior.gesture.op !== next.gesture.op
+      || prior.gesture.point !== next.gesture.point) continue;
+    const context = contextKey(key, next.from, next.indicated);
+    if (learned.seen[context] !== o.revision || entries.some(id => id !== context && id.startsWith('[' + JSON.stringify(key) + ','))) continue;
+    const actor = prior.actor !== next.actor, mark = prior.indicator !== next.indicator;
+    if (actor || mark) {
+      // Both hypotheses must still have a visible referent at this centre.
+      // A different binding digest alone is not a perceptible distinction.
+      const contrast = (oldRole:string, newRole:string, center:XY) => {
+        if (!o.entities || oldRole === newRole) return;
+        const local = o.entities.filter(({bbox:[x,y,u,v]}) => x+u===center[0] && y+v===center[1]);
+        const old = local.filter(e=>poseRole(e)===oldRole), current = local.filter(e=>poseRole(e)===newRole);
+        if (old.length!==1 || current.length!==1) return;
+        const widths = [old[0]!,current[0]!].map(e=>e.bbox[2]-e.bbox[0]+1);
+        if (widths[0]!==widths[1]) return { previous:{widthPixels:widths[0]!}, current:{widthPixels:widths[1]!} };
+        const inks = [old[0]!.palette_value,current[0]!.palette_value];
+        if (o.palette?.[inks[0]!] && o.palette?.[inks[1]!] && colorName(inks[0]!,o.palette)!==colorName(inks[1]!,o.palette))
+          return { previous:{ink:inks[0]!}, current:{ink:inks[1]!} };
+        // Pose families compare the full coloured footprint. Pixel count
+        // survives rotation and reflection. It describes each visible shape,
+        // not a change between frames or a difference in bounding-box area.
+        const [a,b] = [old[0]!.mask,current[0]!.mask] as const;
+        if (a.length && b.length && a.length !== b.length
+          && [a,b].every(mask => new Set(mask.map(point=>point.join(','))).size === mask.length))
+          return { previous:{containing:count('pixel',a.length)}, current:{containing:count('pixel',b.length)} };
+      };
+      const body = contrast(prior.actor,next.actor,next.from);
+      const cue = contrast(prior.indicator,next.indicator,next.indicated);
+      const visible = (!actor || body) && (!mark || cue) ? { body, cue } : undefined;
+      return { actor, mark, previous: key, current: next.key, after: o.observation_ref, ...(visible ? { visible } : {}) };
+    }
+  }
+}
+
 export function offerWitnessedPreview(
   learned: PreviewLearning,
   o: NativeObservation,
@@ -516,7 +566,11 @@ export function measureWitnessedArrival(
       : !same(subject.at, x.from) && covers(subject, x.indicated)
         ? 'realized'
         : 'contradicted';
-  return { forecast: x, status, actual: subject?.at ?? null, actualBox: subject?.box ?? null };
+  // The prediction lists peers. Count the actor independently on both boards
+  // before saying that it was the only matching piece.
+  const counts = live && subject && !x.peers.length && prior.length === 1 && now.length === 1
+    ? { before: prior.length, after: now.length } : undefined;
+  return { forecast: x, status, actual: subject?.at ?? null, actualBox: subject?.box ?? null, counts };
 }
 
 const visibleAtRecordedPosition = (frame: NativeRows, item: NativeObservation['entities'][number]) => item.mask.every(([dx, dy]) =>

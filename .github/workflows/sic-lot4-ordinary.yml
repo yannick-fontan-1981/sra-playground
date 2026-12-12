@@ -1,0 +1,95 @@
+name: SIC lot 4 · Ordinary Resolution Summary from L1
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths:
+      - '.github/workflows/sic-lot4-ordinary.yml'
+      - 'docs/diagnostics/sic-clarity-lot-4/delivery/ordinary.mjs'
+      - 'docs/diagnostics/sic-clarity-lot-4/delivery/ordinary-request.json'
+permissions:
+  contents: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-4/delivery
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      groups: ${{ steps.plan.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: plan
+        run: |
+          node "$D/ordinary.mjs" plan 10 > /tmp/plan
+          echo "groups=$(cat /tmp/plan)" >> "$GITHUB_OUTPUT"
+  replay:
+    name: Ordinary Chromium / ${{ matrix.games }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.groups) }}
+    env:
+      GAMES: ${{ matrix.games }}
+      GROUP: ${{ matrix.group }}
+      PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the combined source
+        run: |
+          mkdir -p /tmp/results
+          npm ci > /tmp/npm.log
+          node scripts/prepare-python.mjs > /tmp/python.log
+          node_modules/.bin/vite build > /tmp/vite.log
+          git diff --exit-code --stat
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > "/tmp/results/build-$GROUP.sha256"
+      - name: Inspect the ordinary summary and follow cited observations
+        run: |
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          node "$D/ordinary.mjs" run /tmp/results "$GAMES"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot4-ordinary-${{ github.sha }}-${{ matrix.group }}
+          path: /tmp/results/
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true
+  combine:
+    if: ${{ !cancelled() }}
+    needs: replay
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lot4-ordinary-${{ github.sha }}-*
+          path: /tmp/results
+          merge-multiple: true
+      - run: node "$D/ordinary.mjs" collect /tmp/results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot4-ordinary-totals-${{ github.sha }}
+          path: /tmp/results/
+          retention-days: 30
+          overwrite: true
+

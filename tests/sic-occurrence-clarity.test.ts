@@ -66,3 +66,11 @@ test('the relation and prior-board location are captured before the action', () 
   assert.equal(captureChoiceRationale({ ...raw,evidence:['memo-review:epoch:6:revision:61:frame:ee61'] },
     { observationRef:ref,sequence:59,level:6,stepIndex:0 }),undefined);
 });
+
+test('a measured strip identifies both ends before the change, never the future segment', () => {
+  const measured = occurrenceClarityChoice(f,{...d,indicatorRange:[[3,5],[39,5]]},[ref,before]);
+  const expected = renderSentence(measured.expected!,palette);
+  assert.match(expected,/row of indicators from pixel \(4, 6\) to pixel \(40, 6\)/);
+  assert.match(expected,/1 of 10 indicators changes color/);
+  assert.doesNotMatch(renderSentence(occurrenceClarityChoice(f,d,[ref,before]).expected!,palette),/row of indicators/);
+});

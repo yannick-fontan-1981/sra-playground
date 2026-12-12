@@ -1,0 +1,1720 @@
+{
+  "scope": "Editorial comparison of growth and route results. Prior native boards, current record producer applied offline. No registry or browser verdict.",
+  "game": "UPST",
+  "field": "result",
+  "source": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+  "artifactId": 16406863294,
+  "runId": 48550034475,
+  "path": "UPST/native.jsonl.audit.jsonl.gz",
+  "sha256": "acf1853d605542795aeb2259c54853ee828b8042829bfbb44f79b9556eb3a14a",
+  "positions": "Native coordinates in the evidence start at zero. English coordinates start at one.",
+  "rows": [
+    {
+      "action": 29,
+      "level": 3,
+      "before": "0d5162616acf4de978f96354bcc17af9a33cd31f9f6984cb24a71eb48f3b7954",
+      "after": "bd1cb4fcf61ffa25ccaaf3d9465ab21bfdc67dd80c6bc1fd6eabab3dcb042440",
+      "inherited": "The passage at column 36, row 49 opened. The reserve went from 8 to 7 turns. The largest piece in the tracked growth state now covers 9 pixels, up from 5.",
+      "previous": "34 pixels changed.",
+      "proposed": "The passage at pixel (36, 49) opened. The largest red piece at pixel (60, 35) increased from 5 pixels to 9 pixels. It matches the purple reference piece in size, but the planned route has 4 closed passages. The reserve changed from 8 turns to 7 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          35,
+          48
+        ],
+        "opened": true,
+        "turnsBefore": 8,
+        "turnsAfter": 7,
+        "slot": [
+          16,
+          1
+        ],
+        "largest": {
+          "box": [
+            58,
+            33,
+            60,
+            35
+          ],
+          "color": 8,
+          "area": 9
+        },
+        "closed": [
+          [
+            49,
+            48
+          ],
+          [
+            21,
+            48
+          ],
+          [
+            10,
+            38
+          ],
+          [
+            10,
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "action": 31,
+      "level": 3,
+      "before": "bd1cb4fcf61ffa25ccaaf3d9465ab21bfdc67dd80c6bc1fd6eabab3dcb042440",
+      "after": "c86db300566e1964d128816ce26186387f1440f5a0c5816a53b09dc8ab626ce4",
+      "inherited": "The passage at column 22, row 49 opened. The reserve went from 7 to 6 turns. The largest piece in the tracked growth state now covers 13 pixels, up from 9.",
+      "previous": "39 pixels changed.",
+      "proposed": "The passage at pixel (22, 49) opened. The largest red piece at pixel (39, 35) increased from 9 pixels to 13 pixels. The planned route has 3 closed passages. The reserve changed from 7 turns to 6 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          21,
+          48
+        ],
+        "opened": true,
+        "turnsBefore": 7,
+        "turnsAfter": 6,
+        "slot": [
+          14,
+          1
+        ],
+        "largest": {
+          "box": [
+            36,
+            32,
+            40,
+            36
+          ],
+          "color": 8,
+          "area": 13
+        },
+        "closed": [
+          [
+            49,
+            48
+          ],
+          [
+            10,
+            38
+          ],
+          [
+            10,
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "action": 32,
+      "level": 3,
+      "before": "c86db300566e1964d128816ce26186387f1440f5a0c5816a53b09dc8ab626ce4",
+      "after": "37a0eb382623eaaefa0229c151a6b17bcb20ada4abae4b8f887f9394901f3969",
+      "inherited": "The passage at column 11, row 39 opened. The reserve went from 6 to 5 turns. Growth is still unconfirmed.",
+      "previous": "44 pixels changed.",
+      "proposed": "The passage at pixel (11, 39) opened. The largest red piece at pixel (25, 28) remained at 13 pixels. The planned route has 2 closed passages. The reserve changed from 6 turns to 5 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          10,
+          38
+        ],
+        "opened": true,
+        "turnsBefore": 6,
+        "turnsAfter": 5,
+        "slot": [
+          12,
+          1
+        ],
+        "largest": {
+          "box": [
+            22,
+            25,
+            26,
+            29
+          ],
+          "color": 8,
+          "area": 13
+        },
+        "closed": [
+          [
+            49,
+            48
+          ],
+          [
+            10,
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "action": 33,
+      "level": 3,
+      "before": "37a0eb382623eaaefa0229c151a6b17bcb20ada4abae4b8f887f9394901f3969",
+      "after": "dcbe80165df358eddf7f467c9a7919bdb266cc88d99c96ad42b1b14b317a7fcb",
+      "inherited": "The passage at column 11, row 25 opened. The reserve went from 5 to 4 turns. Growth is still unconfirmed.",
+      "previous": "46 pixels changed.",
+      "proposed": "The passage at pixel (11, 25) opened. The largest red piece at pixel (25, 14) remained at 13 pixels. The passage at pixel (50, 49) remains closed. The reserve changed from 5 turns to 4 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          10,
+          24
+        ],
+        "opened": true,
+        "turnsBefore": 5,
+        "turnsAfter": 4,
+        "slot": [
+          10,
+          1
+        ],
+        "largest": {
+          "box": [
+            22,
+            11,
+            26,
+            15
+          ],
+          "color": 8,
+          "area": 13
+        },
+        "closed": [
+          [
+            49,
+            48
+          ]
+        ]
+      }
+    },
+    {
+      "action": 38,
+      "level": 4,
+      "before": "78098997fdb771015f49b5878fff995a407adc64d8bcc7ef94fd6b7e687520e2",
+      "after": "6c9fcbe29374e866d572397e6e356aa5da28467c4d29ca42a966b4a86395d8fc",
+      "inherited": "The passage at column 39, row 18 opened. The reserve went from 14 to 13 turns. The largest piece in the tracked growth state now covers 5 pixels, up from 4.",
+      "previous": "31 pixels changed.",
+      "proposed": "The passage at pixel (39, 18) opened. The largest red piece at pixel (32, 7) increased from 4 pixels to 5 pixels. The planned route has 2 closed passages. The reserve changed from 14 turns to 13 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          38,
+          17
+        ],
+        "opened": true,
+        "turnsBefore": 14,
+        "turnsAfter": 13,
+        "slot": [
+          28,
+          1
+        ],
+        "largest": {
+          "box": [
+            30,
+            5,
+            32,
+            7
+          ],
+          "color": 8,
+          "area": 5
+        },
+        "closed": [
+          [
+            38,
+            31
+          ],
+          [
+            49,
+            41
+          ]
+        ]
+      }
+    },
+    {
+      "action": 39,
+      "level": 4,
+      "before": "6c9fcbe29374e866d572397e6e356aa5da28467c4d29ca42a966b4a86395d8fc",
+      "after": "cff3c8f0a144be9e32e359e216161cfbed6b9c554093fcefa660a4fee298fdba",
+      "inherited": "The passage at column 39, row 32 opened. The reserve went from 13 to 12 turns. The largest piece in the tracked growth state now covers 9 pixels, up from 5.",
+      "previous": "37 pixels changed.",
+      "proposed": "The passage at pixel (39, 32) opened. The largest red piece at pixel (46, 28) increased from 5 pixels to 9 pixels. The passage at pixel (50, 42) remains closed. The reserve changed from 13 turns to 12 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          38,
+          31
+        ],
+        "opened": true,
+        "turnsBefore": 13,
+        "turnsAfter": 12,
+        "slot": [
+          26,
+          1
+        ],
+        "largest": {
+          "box": [
+            44,
+            26,
+            46,
+            28
+          ],
+          "color": 8,
+          "area": 9
+        },
+        "closed": [
+          [
+            49,
+            41
+          ]
+        ]
+      }
+    },
+    {
+      "action": 40,
+      "level": 4,
+      "before": "cff3c8f0a144be9e32e359e216161cfbed6b9c554093fcefa660a4fee298fdba",
+      "after": "afda213dff9359d7e1977fea01fa46caf364200219020591c3212eafa84d5b3d",
+      "inherited": "The passage at column 39, row 18 closed. The reserve went from 12 to 11 turns. The largest piece in the tracked growth state now covers 13 pixels, up from 9.",
+      "previous": "40 pixels changed.",
+      "proposed": "The passage at pixel (39, 18) closed. The largest red piece at pixel (39, 42) increased from 9 pixels to 13 pixels. It matches the purple reference piece in size, but the passage at pixel (50, 42) remains closed. The reserve changed from 12 turns to 11 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          38,
+          17
+        ],
+        "opened": false,
+        "turnsBefore": 12,
+        "turnsAfter": 11,
+        "slot": [
+          24,
+          1
+        ],
+        "largest": {
+          "box": [
+            36,
+            39,
+            40,
+            43
+          ],
+          "color": 8,
+          "area": 13
+        },
+        "closed": [
+          [
+            49,
+            41
+          ]
+        ]
+      }
+    },
+    {
+      "action": 44,
+      "level": 5,
+      "before": "97b0d7c624197a31a07028e5ae599dc8536313502c8c1ca730ef6ed7c1a1084f",
+      "after": "e992e8d9c17cbacfad064c6c985b37ec8abe5ad3760dbfecc77a2b3bde82757e",
+      "inherited": "The passage at column 43, row 49 opened. The reserve went from 16 to 15 turns. Growth is still unconfirmed.",
+      "previous": "29 pixels changed.",
+      "proposed": "The passage at pixel (43, 49) opened. The largest red piece at pixel (39, 49) remained at 4 pixels. The planned route has 11 closed passages. The reserve changed from 16 turns to 15 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          42,
+          48
+        ],
+        "opened": true,
+        "turnsBefore": 16,
+        "turnsAfter": 15,
+        "slot": [
+          32,
+          1
+        ],
+        "largest": {
+          "box": [
+            38,
+            48,
+            39,
+            49
+          ],
+          "color": 8,
+          "area": 4
+        },
+        "closed": [
+          [
+            56,
+            48
+          ],
+          [
+            59,
+            45
+          ],
+          [
+            42,
+            34
+          ],
+          [
+            38,
+            31
+          ],
+          [
+            42,
+            20
+          ],
+          [
+            56,
+            20
+          ],
+          [
+            59,
+            17
+          ],
+          [
+            56,
+            6
+          ],
+          [
+            42,
+            6
+          ],
+          [
+            28,
+            6
+          ],
+          [
+            14,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "action": 45,
+      "level": 5,
+      "before": "e992e8d9c17cbacfad064c6c985b37ec8abe5ad3760dbfecc77a2b3bde82757e",
+      "after": "0b65173b93e94b7939d8e469a076dddb594c54b541847b76f95433eab1200deb",
+      "inherited": "The passage at column 57, row 49 opened. The reserve went from 15 to 14 turns. The largest piece in the tracked growth state now covers 5 pixels, up from 4.",
+      "previous": "34 pixels changed.",
+      "proposed": "The passage at pixel (57, 49) opened. The largest red piece at pixel (46, 56) increased from 4 pixels to 5 pixels. The planned route has 10 closed passages. The reserve changed from 15 turns to 14 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          56,
+          48
+        ],
+        "opened": true,
+        "turnsBefore": 15,
+        "turnsAfter": 14,
+        "slot": [
+          30,
+          1
+        ],
+        "largest": {
+          "box": [
+            44,
+            54,
+            46,
+            56
+          ],
+          "color": 8,
+          "area": 5
+        },
+        "closed": [
+          [
+            59,
+            45
+          ],
+          [
+            42,
+            34
+          ],
+          [
+            38,
+            31
+          ],
+          [
+            42,
+            20
+          ],
+          [
+            56,
+            20
+          ],
+          [
+            59,
+            17
+          ],
+          [
+            56,
+            6
+          ],
+          [
+            42,
+            6
+          ],
+          [
+            28,
+            6
+          ],
+          [
+            14,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "action": 46,
+      "level": 5,
+      "before": "0b65173b93e94b7939d8e469a076dddb594c54b541847b76f95433eab1200deb",
+      "after": "b8625533599286e499ebee547327a8ae0187d8cba4bd05fa75ec4bfc03f2f8f9",
+      "inherited": "The passage at column 60, row 46 opened. The reserve went from 14 to 13 turns. The largest piece in the tracked growth state now covers 9 pixels, up from 5.",
+      "previous": "32 pixels changed.",
+      "proposed": "The passage at pixel (60, 46) opened. The largest red piece at pixel (60, 56) increased from 5 pixels to 9 pixels. The planned route has 9 closed passages. The reserve changed from 14 turns to 13 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          59,
+          45
+        ],
+        "opened": true,
+        "turnsBefore": 14,
+        "turnsAfter": 13,
+        "slot": [
+          28,
+          1
+        ],
+        "largest": {
+          "box": [
+            58,
+            54,
+            60,
+            56
+          ],
+          "color": 8,
+          "area": 9
+        },
+        "closed": [
+          [
+            42,
+            34
+          ],
+          [
+            38,
+            31
+          ],
+          [
+            42,
+            20
+          ],
+          [
+            56,
+            20
+          ],
+          [
+            59,
+            17
+          ],
+          [
+            56,
+            6
+          ],
+          [
+            42,
+            6
+          ],
+          [
+            28,
+            6
+          ],
+          [
+            14,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "action": 47,
+      "level": 5,
+      "before": "b8625533599286e499ebee547327a8ae0187d8cba4bd05fa75ec4bfc03f2f8f9",
+      "after": "18dbfe24d94a096994caeb7d211b4f2edc0f42f451e247c61c3e096ecb613ec7",
+      "inherited": "The passage at column 43, row 35 opened. The reserve went from 13 to 12 turns. The largest piece in the tracked growth state now covers 13 pixels, up from 9.",
+      "previous": "45 pixels changed.",
+      "proposed": "The passage at pixel (43, 35) opened. The largest red piece at pixel (60, 42) increased from 9 pixels to 13 pixels. The planned route has 8 closed passages. The reserve changed from 13 turns to 12 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          42,
+          34
+        ],
+        "opened": true,
+        "turnsBefore": 13,
+        "turnsAfter": 12,
+        "slot": [
+          26,
+          1
+        ],
+        "largest": {
+          "box": [
+            57,
+            39,
+            61,
+            43
+          ],
+          "color": 8,
+          "area": 13
+        },
+        "closed": [
+          [
+            38,
+            31
+          ],
+          [
+            42,
+            20
+          ],
+          [
+            56,
+            20
+          ],
+          [
+            59,
+            17
+          ],
+          [
+            56,
+            6
+          ],
+          [
+            42,
+            6
+          ],
+          [
+            28,
+            6
+          ],
+          [
+            14,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "action": 49,
+      "level": 5,
+      "before": "448806b46b45230e762ce41c254f70640a2f763166bdd64fdf09868bd4a7100b",
+      "after": "e21b71f3d622af805be29615f670a5bf335cb480ef29736facd8d759afca3dd5",
+      "inherited": "The passage at column 39, row 32 opened. The reserve went from 11 to 10 turns. The largest piece in the tracked growth state now covers 21 pixels, up from 13.",
+      "previous": "48 pixels changed.",
+      "proposed": "The passage at pixel (39, 32) opened. The largest red piece at pixel (32, 35) increased from 13 pixels to 21 pixels. It matches the purple reference piece in size, but the planned route has 6 closed passages. The reserve changed from 11 turns to 10 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          38,
+          31
+        ],
+        "opened": true,
+        "turnsBefore": 11,
+        "turnsAfter": 10,
+        "slot": [
+          22,
+          1
+        ],
+        "largest": {
+          "box": [
+            29,
+            32,
+            33,
+            36
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            42,
+            20
+          ],
+          [
+            56,
+            20
+          ],
+          [
+            59,
+            17
+          ],
+          [
+            56,
+            6
+          ],
+          [
+            42,
+            6
+          ],
+          [
+            14,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "action": 50,
+      "level": 5,
+      "before": "e21b71f3d622af805be29615f670a5bf335cb480ef29736facd8d759afca3dd5",
+      "after": "912c2097eac2960302d435f1292b630fc6e1f26924d32ef71652274b706c91b4",
+      "inherited": "The passage at column 43, row 21 opened. The reserve went from 10 to 9 turns. Growth is still unconfirmed.",
+      "previous": "62 pixels changed.",
+      "proposed": "The passage at pixel (43, 21) opened. The largest red piece at pixel (32, 21) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 5 closed passages. The reserve changed from 10 turns to 9 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          42,
+          20
+        ],
+        "opened": true,
+        "turnsBefore": 10,
+        "turnsAfter": 9,
+        "slot": [
+          20,
+          1
+        ],
+        "largest": {
+          "box": [
+            29,
+            18,
+            33,
+            22
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            56,
+            20
+          ],
+          [
+            59,
+            17
+          ],
+          [
+            56,
+            6
+          ],
+          [
+            42,
+            6
+          ],
+          [
+            14,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "action": 51,
+      "level": 5,
+      "before": "912c2097eac2960302d435f1292b630fc6e1f26924d32ef71652274b706c91b4",
+      "after": "30269fa51ea5d8ee2879aed6cf31362bd336b3a1eb8116205370caec06ef7002",
+      "inherited": "The passage at column 57, row 21 opened. The reserve went from 9 to 8 turns. Growth is still unconfirmed.",
+      "previous": "63 pixels changed.",
+      "proposed": "The passage at pixel (57, 21) opened. The largest red piece at pixel (46, 28) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 4 closed passages. The reserve changed from 9 turns to 8 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          56,
+          20
+        ],
+        "opened": true,
+        "turnsBefore": 9,
+        "turnsAfter": 8,
+        "slot": [
+          18,
+          1
+        ],
+        "largest": {
+          "box": [
+            43,
+            25,
+            47,
+            29
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            59,
+            17
+          ],
+          [
+            56,
+            6
+          ],
+          [
+            42,
+            6
+          ],
+          [
+            14,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "action": 52,
+      "level": 5,
+      "before": "30269fa51ea5d8ee2879aed6cf31362bd336b3a1eb8116205370caec06ef7002",
+      "after": "b095d06ab1b4ee2800bd8b2b8df13368b6d409f4f8d26f4c932769a302312056",
+      "inherited": "The passage at column 60, row 18 opened. The reserve went from 8 to 7 turns. Growth is still unconfirmed.",
+      "previous": "55 pixels changed.",
+      "proposed": "The passage at pixel (60, 18) opened. The largest red piece at pixel (60, 28) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 3 closed passages. The reserve changed from 8 turns to 7 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          59,
+          17
+        ],
+        "opened": true,
+        "turnsBefore": 8,
+        "turnsAfter": 7,
+        "slot": [
+          16,
+          1
+        ],
+        "largest": {
+          "box": [
+            57,
+            25,
+            61,
+            29
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            56,
+            6
+          ],
+          [
+            42,
+            6
+          ],
+          [
+            14,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "action": 53,
+      "level": 5,
+      "before": "b095d06ab1b4ee2800bd8b2b8df13368b6d409f4f8d26f4c932769a302312056",
+      "after": "ec198f0daa8f1b125f1810a00e733e4fdb0a05d04b5f097dfa3334bdd64cb37f",
+      "inherited": "The passage at column 57, row 7 opened. The reserve went from 7 to 6 turns. Growth is still unconfirmed.",
+      "previous": "62 pixels changed.",
+      "proposed": "The passage at pixel (57, 7) opened. The largest red piece at pixel (60, 7) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 2 closed passages. The reserve changed from 7 turns to 6 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          56,
+          6
+        ],
+        "opened": true,
+        "turnsBefore": 7,
+        "turnsAfter": 6,
+        "slot": [
+          14,
+          1
+        ],
+        "largest": {
+          "box": [
+            57,
+            4,
+            61,
+            8
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            42,
+            6
+          ],
+          [
+            14,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "action": 54,
+      "level": 5,
+      "before": "ec198f0daa8f1b125f1810a00e733e4fdb0a05d04b5f097dfa3334bdd64cb37f",
+      "after": "1f803bb13ea4bea5b34c2456351f4dde111bc4e9d5c18a2a4b952891d9c42d10",
+      "inherited": "The passage at column 43, row 7 opened. The reserve went from 6 to 5 turns. Growth is still unconfirmed.",
+      "previous": "67 pixels changed.",
+      "proposed": "The passage at pixel (43, 7) opened. The largest red piece at pixel (53, 7) remained at 21 pixels. It matches the purple reference piece in size, but the passage at pixel (15, 7) remains closed. The reserve changed from 6 turns to 5 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          42,
+          6
+        ],
+        "opened": true,
+        "turnsBefore": 6,
+        "turnsAfter": 5,
+        "slot": [
+          12,
+          1
+        ],
+        "largest": {
+          "box": [
+            50,
+            4,
+            54,
+            8
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            14,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "action": 58,
+      "level": 6,
+      "before": "46be210ac37ff20439f04d7a32c323d78af1bd60ea62f36251903222859af92e",
+      "after": "a2c9ce573f1ab5369d6b3816eadb8c6d252c345d73d3adcbdcb8259eaa5f8060",
+      "inherited": "The passage at column 43, row 14 opened. The reserve went from 18 to 17 turns. Growth is still unconfirmed.",
+      "previous": "30 pixels changed.",
+      "proposed": "The passage at pixel (43, 14) opened. The largest red piece at pixel (39, 14) remained at 5 pixels. The planned route has 13 closed passages. The reserve changed from 18 turns to 17 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          42,
+          13
+        ],
+        "opened": true,
+        "turnsBefore": 18,
+        "turnsAfter": 17,
+        "slot": [
+          36,
+          1
+        ],
+        "largest": {
+          "box": [
+            37,
+            12,
+            39,
+            14
+          ],
+          "color": 8,
+          "area": 5
+        },
+        "closed": [
+          [
+            56,
+            13
+          ],
+          [
+            59,
+            17
+          ],
+          [
+            56,
+            27
+          ],
+          [
+            42,
+            27
+          ],
+          [
+            38,
+            31
+          ],
+          [
+            42,
+            41
+          ],
+          [
+            56,
+            41
+          ],
+          [
+            59,
+            45
+          ],
+          [
+            59,
+            52
+          ],
+          [
+            56,
+            55
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 59,
+      "level": 6,
+      "before": "a2c9ce573f1ab5369d6b3816eadb8c6d252c345d73d3adcbdcb8259eaa5f8060",
+      "after": "a5196087be871e64afea288c348ddf5ec92dffee5cb52194dcbf40111c2be8ea",
+      "inherited": "The passage at column 57, row 14 opened. The reserve went from 17 to 16 turns. The largest piece in the tracked growth state now covers 9 pixels, up from 5.",
+      "previous": "35 pixels changed.",
+      "proposed": "The passage at pixel (57, 14) opened. The largest red piece at pixel (53, 14) increased from 5 pixels to 9 pixels. The planned route has 12 closed passages. The reserve changed from 17 turns to 16 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          56,
+          13
+        ],
+        "opened": true,
+        "turnsBefore": 17,
+        "turnsAfter": 16,
+        "slot": [
+          34,
+          1
+        ],
+        "largest": {
+          "box": [
+            51,
+            12,
+            53,
+            14
+          ],
+          "color": 8,
+          "area": 9
+        },
+        "closed": [
+          [
+            59,
+            17
+          ],
+          [
+            56,
+            27
+          ],
+          [
+            42,
+            27
+          ],
+          [
+            38,
+            31
+          ],
+          [
+            42,
+            41
+          ],
+          [
+            56,
+            41
+          ],
+          [
+            59,
+            45
+          ],
+          [
+            59,
+            52
+          ],
+          [
+            56,
+            55
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 60,
+      "level": 6,
+      "before": "a5196087be871e64afea288c348ddf5ec92dffee5cb52194dcbf40111c2be8ea",
+      "after": "cfacd21168861170e35ea4409d57928fdc0528f2c0f321f09688c6419cea61b9",
+      "inherited": "The passage at column 60, row 18 opened. The reserve went from 16 to 15 turns. The largest piece in the tracked growth state now covers 13 pixels, up from 9.",
+      "previous": "39 pixels changed.",
+      "proposed": "The passage at pixel (60, 18) opened. The largest red piece at pixel (60, 14) increased from 9 pixels to 13 pixels. The planned route has 11 closed passages. The reserve changed from 16 turns to 15 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          59,
+          17
+        ],
+        "opened": true,
+        "turnsBefore": 16,
+        "turnsAfter": 15,
+        "slot": [
+          32,
+          1
+        ],
+        "largest": {
+          "box": [
+            57,
+            11,
+            61,
+            15
+          ],
+          "color": 8,
+          "area": 13
+        },
+        "closed": [
+          [
+            56,
+            27
+          ],
+          [
+            42,
+            27
+          ],
+          [
+            38,
+            31
+          ],
+          [
+            42,
+            41
+          ],
+          [
+            56,
+            41
+          ],
+          [
+            59,
+            45
+          ],
+          [
+            59,
+            52
+          ],
+          [
+            56,
+            55
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 61,
+      "level": 6,
+      "before": "cfacd21168861170e35ea4409d57928fdc0528f2c0f321f09688c6419cea61b9",
+      "after": "d7851a5c7d16b5b60515c2ed77571e3e987f52dd649b11a8b4112f6cd6857042",
+      "inherited": "The passage at column 57, row 28 opened. The reserve went from 15 to 14 turns. The largest piece in the tracked growth state now covers 21 pixels, up from 13.",
+      "previous": "54 pixels changed.",
+      "proposed": "The passage at pixel (57, 28) opened. The largest red piece at pixel (60, 28) increased from 13 pixels to 21 pixels. It matches the purple reference piece in size, but the planned route has 10 closed passages. The reserve changed from 15 turns to 14 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          56,
+          27
+        ],
+        "opened": true,
+        "turnsBefore": 15,
+        "turnsAfter": 14,
+        "slot": [
+          30,
+          1
+        ],
+        "largest": {
+          "box": [
+            57,
+            25,
+            61,
+            29
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            42,
+            27
+          ],
+          [
+            38,
+            31
+          ],
+          [
+            42,
+            41
+          ],
+          [
+            56,
+            41
+          ],
+          [
+            59,
+            45
+          ],
+          [
+            59,
+            52
+          ],
+          [
+            56,
+            55
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 62,
+      "level": 6,
+      "before": "d7851a5c7d16b5b60515c2ed77571e3e987f52dd649b11a8b4112f6cd6857042",
+      "after": "384a501119a4e53031306c45fb5a3d78147eb8058cfe258662932f7c4d642f36",
+      "inherited": "The passage at column 43, row 28 opened. The reserve went from 14 to 13 turns. Growth is still unconfirmed.",
+      "previous": "66 pixels changed.",
+      "proposed": "The passage at pixel (43, 28) opened. The largest red piece at pixel (53, 28) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 9 closed passages. The reserve changed from 14 turns to 13 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          42,
+          27
+        ],
+        "opened": true,
+        "turnsBefore": 14,
+        "turnsAfter": 13,
+        "slot": [
+          28,
+          1
+        ],
+        "largest": {
+          "box": [
+            50,
+            25,
+            54,
+            29
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            38,
+            31
+          ],
+          [
+            42,
+            41
+          ],
+          [
+            56,
+            41
+          ],
+          [
+            59,
+            45
+          ],
+          [
+            59,
+            52
+          ],
+          [
+            56,
+            55
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 63,
+      "level": 6,
+      "before": "384a501119a4e53031306c45fb5a3d78147eb8058cfe258662932f7c4d642f36",
+      "after": "f17c1361266748008f68deccc5f218ed47fefa27ae0feee1bca8de1254b1d500",
+      "inherited": "The passage at column 39, row 32 opened. The reserve went from 13 to 12 turns. Growth is still unconfirmed.",
+      "previous": "56 pixels changed.",
+      "proposed": "The passage at pixel (39, 32) opened. The largest red piece at pixel (39, 28) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 8 closed passages. The reserve changed from 13 turns to 12 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          38,
+          31
+        ],
+        "opened": true,
+        "turnsBefore": 13,
+        "turnsAfter": 12,
+        "slot": [
+          26,
+          1
+        ],
+        "largest": {
+          "box": [
+            36,
+            25,
+            40,
+            29
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            42,
+            41
+          ],
+          [
+            56,
+            41
+          ],
+          [
+            59,
+            45
+          ],
+          [
+            59,
+            52
+          ],
+          [
+            56,
+            55
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 64,
+      "level": 6,
+      "before": "f17c1361266748008f68deccc5f218ed47fefa27ae0feee1bca8de1254b1d500",
+      "after": "a15c55002fb6c8fbcaf65cf0cada6aab5a5d77d1d33bc80ab2449ada4c15f432",
+      "inherited": "The passage at column 43, row 42 opened. The reserve went from 12 to 11 turns. Growth is still unconfirmed.",
+      "previous": "65 pixels changed.",
+      "proposed": "The passage at pixel (43, 42) opened. The largest red piece at pixel (39, 21) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 7 closed passages. The reserve changed from 12 turns to 11 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          42,
+          41
+        ],
+        "opened": true,
+        "turnsBefore": 12,
+        "turnsAfter": 11,
+        "slot": [
+          24,
+          1
+        ],
+        "largest": {
+          "box": [
+            36,
+            18,
+            40,
+            22
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            56,
+            41
+          ],
+          [
+            59,
+            45
+          ],
+          [
+            59,
+            52
+          ],
+          [
+            56,
+            55
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 65,
+      "level": 6,
+      "before": "a15c55002fb6c8fbcaf65cf0cada6aab5a5d77d1d33bc80ab2449ada4c15f432",
+      "after": "628534c648b5ced823c50269da17263ff5178e7148b5a1d1f0a70d308bef06ad",
+      "inherited": "The passage at column 57, row 42 opened. The reserve went from 11 to 10 turns. Growth is still unconfirmed.",
+      "previous": "70 pixels changed.",
+      "proposed": "The passage at pixel (57, 42) opened. The largest red piece at pixel (39, 42) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 6 closed passages. The reserve changed from 11 turns to 10 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          56,
+          41
+        ],
+        "opened": true,
+        "turnsBefore": 11,
+        "turnsAfter": 10,
+        "slot": [
+          22,
+          1
+        ],
+        "largest": {
+          "box": [
+            36,
+            39,
+            40,
+            43
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            59,
+            45
+          ],
+          [
+            59,
+            52
+          ],
+          [
+            56,
+            55
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 66,
+      "level": 6,
+      "before": "628534c648b5ced823c50269da17263ff5178e7148b5a1d1f0a70d308bef06ad",
+      "after": "7cbbcf5f1ad9248959f593aa77036dade1023313f25b4ef1dc24e32fa557d450",
+      "inherited": "The passage at column 60, row 46 opened. The reserve went from 10 to 9 turns. Growth is still unconfirmed.",
+      "previous": "58 pixels changed.",
+      "proposed": "The passage at pixel (60, 46) opened. The largest red piece at pixel (53, 42) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 5 closed passages. The reserve changed from 10 turns to 9 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          59,
+          45
+        ],
+        "opened": true,
+        "turnsBefore": 10,
+        "turnsAfter": 9,
+        "slot": [
+          20,
+          1
+        ],
+        "largest": {
+          "box": [
+            50,
+            39,
+            54,
+            43
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            59,
+            52
+          ],
+          [
+            56,
+            55
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 67,
+      "level": 6,
+      "before": "7cbbcf5f1ad9248959f593aa77036dade1023313f25b4ef1dc24e32fa557d450",
+      "after": "3dd8a5cb9a0aa8f2024a6c7844434de9fc7b2b6bb958caa51d8b7c0d407c3b60",
+      "inherited": "The passage at column 60, row 53 opened. The reserve went from 9 to 8 turns. Growth is still unconfirmed.",
+      "previous": "67 pixels changed.",
+      "proposed": "The passage at pixel (60, 53) opened. The largest red piece at pixel (60, 42) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 4 closed passages. The reserve changed from 9 turns to 8 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          59,
+          52
+        ],
+        "opened": true,
+        "turnsBefore": 9,
+        "turnsAfter": 8,
+        "slot": [
+          18,
+          1
+        ],
+        "largest": {
+          "box": [
+            57,
+            39,
+            61,
+            43
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            56,
+            55
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 68,
+      "level": 6,
+      "before": "3dd8a5cb9a0aa8f2024a6c7844434de9fc7b2b6bb958caa51d8b7c0d407c3b60",
+      "after": "587eee4015260828f3d9d9c0595ffe068585927c1b52a728e13084f25fc52719",
+      "inherited": "The passage at column 57, row 56 opened. The reserve went from 8 to 7 turns. Growth is still unconfirmed.",
+      "previous": "73 pixels changed.",
+      "proposed": "The passage at pixel (57, 56) opened. The largest red piece at pixel (60, 49) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 3 closed passages. The reserve changed from 8 turns to 7 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          56,
+          55
+        ],
+        "opened": true,
+        "turnsBefore": 8,
+        "turnsAfter": 7,
+        "slot": [
+          16,
+          1
+        ],
+        "largest": {
+          "box": [
+            57,
+            46,
+            61,
+            50
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            52,
+            52
+          ],
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 69,
+      "level": 6,
+      "before": "587eee4015260828f3d9d9c0595ffe068585927c1b52a728e13084f25fc52719",
+      "after": "5ec22b3d013ce94493c1df1df73664e57fb3a2dc988f7126c6b8d2fbfb1074ec",
+      "inherited": "The passage at column 53, row 53 opened. The reserve went from 7 to 6 turns. Growth is still unconfirmed.",
+      "previous": "82 pixels changed.",
+      "proposed": "The passage at pixel (53, 53) opened. The largest red piece at pixel (60, 56) remained at 21 pixels. It matches the purple reference piece in size, but the planned route has 2 closed passages. The reserve changed from 7 turns to 6 turns.",
+      "review": "propose",
+      "grounds": "sole largest piece, measured size, gate, reserve, and remaining route",
+      "measurements": {
+        "gate": [
+          52,
+          52
+        ],
+        "opened": true,
+        "turnsBefore": 7,
+        "turnsAfter": 6,
+        "slot": [
+          14,
+          1
+        ],
+        "largest": {
+          "box": [
+            57,
+            53,
+            61,
+            57
+          ],
+          "color": 8,
+          "area": 21
+        },
+        "closed": [
+          [
+            42,
+            48
+          ],
+          [
+            38,
+            52
+          ]
+        ]
+      }
+    },
+    {
+      "action": 70,
+      "level": 6,
+      "before": "5ec22b3d013ce94493c1df1df73664e57fb3a2dc988f7126c6b8d2fbfb1074ec",
+      "after": "dd057af1fb77d4486269f4c74c3d56bbd4a10d8b57ff168c7150acb71148105c",
+      "inherited": "The passage at column 43, row 49 opened. The reserve went from 6 to 5 turns. Growth is still unconfirmed.",
+      "previous": "95 pixels changed.",
+      "proposed": null,
+      "review": "retain",
+      "grounds": "two largest red components (21 pixels each), no unique location"
+    }
+  ]
+}

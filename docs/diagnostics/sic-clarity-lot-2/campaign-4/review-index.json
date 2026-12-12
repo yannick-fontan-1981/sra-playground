@@ -1,0 +1,1096 @@
+{
+  "fields": [
+    "reason",
+    "expectation",
+    "result"
+  ],
+  "registrySha256": "b5fcb64b8ecbd7cc147fed6cecdf683b5965d3dff3334a359cf36ff439ccc239",
+  "prior": "59d8700bc3d945bf59907c57efd8cf6580f050d9",
+  "totals": {
+    "levels": 143,
+    "actions": 3888,
+    "newWhite": 1428,
+    "reworded": 243,
+    "rebound": 1269,
+    "before": {
+      "white": [
+        2661,
+        3489,
+        2271
+      ],
+      "orange": [
+        1227,
+        399,
+        1617
+      ],
+      "count": [
+        251,
+        373,
+        1744,
+        1520
+      ],
+      "totalWhite": 8421,
+      "totalOrange": 3243,
+      "coverage": 72.1965,
+      "mean": 4.0591
+    },
+    "after": {
+      "white": [
+        3333,
+        3683,
+        2833
+      ],
+      "orange": [
+        555,
+        205,
+        1055
+      ],
+      "count": [
+        108,
+        164,
+        1163,
+        2453
+      ],
+      "totalWhite": 9849,
+      "totalOrange": 1815,
+      "coverage": 84.4393,
+      "mean": 4.2318
+    }
+  },
+  "rows": [
+    {
+      "game": "SS07",
+      "levels": 8,
+      "actions": 549,
+      "scoreBefore": 3.3,
+      "scoreAfter": 3.9,
+      "before": {
+        "white": [
+          92,
+          462,
+          327
+        ],
+        "orange": [
+          457,
+          87,
+          222
+        ],
+        "count": [
+          86,
+          65,
+          378,
+          20
+        ]
+      },
+      "after": {
+        "white": [
+          283,
+          486,
+          448
+        ],
+        "orange": [
+          266,
+          63,
+          101
+        ],
+        "count": [
+          51,
+          47,
+          183,
+          268
+        ]
+      },
+      "newWhite": 336,
+      "reworded": 0,
+      "rebound": 867,
+      "artifact": 16461656309
+    },
+    {
+      "game": "M0R0",
+      "levels": 6,
+      "actions": 210,
+      "scoreBefore": 3.3,
+      "scoreAfter": 3.8,
+      "before": {
+        "white": [
+          16,
+          52,
+          103
+        ],
+        "orange": [
+          194,
+          158,
+          107
+        ],
+        "count": [
+          102,
+          58,
+          37,
+          13
+        ]
+      },
+      "after": {
+        "white": [
+          115,
+          202,
+          103
+        ],
+        "orange": [
+          95,
+          8,
+          107
+        ],
+        "count": [
+          8,
+          17,
+          152,
+          33
+        ]
+      },
+      "newWhite": 249,
+      "reworded": 0,
+      "rebound": 35,
+      "artifact": 16460451199
+    },
+    {
+      "game": "BP35",
+      "levels": 9,
+      "actions": 397,
+      "scoreBefore": 3.8,
+      "scoreAfter": 4.1,
+      "before": {
+        "white": [
+          162,
+          336,
+          274
+        ],
+        "orange": [
+          235,
+          61,
+          123
+        ],
+        "count": [
+          1,
+          61,
+          294,
+          41
+        ]
+      },
+      "after": {
+        "white": [
+          337,
+          336,
+          274
+        ],
+        "orange": [
+          60,
+          61,
+          123
+        ],
+        "count": [
+          1,
+          44,
+          153,
+          199
+        ]
+      },
+      "newWhite": 175,
+      "reworded": 2,
+      "rebound": 349,
+      "artifact": 16460795533
+    },
+    {
+      "game": "RE86",
+      "levels": 8,
+      "actions": 561,
+      "scoreBefore": 4.5,
+      "scoreAfter": 4.6,
+      "before": {
+        "white": [
+          561,
+          561,
+          147
+        ],
+        "orange": [
+          0,
+          0,
+          414
+        ],
+        "count": [
+          0,
+          0,
+          414,
+          147
+        ]
+      },
+      "after": {
+        "white": [
+          561,
+          561,
+          258
+        ],
+        "orange": [
+          0,
+          0,
+          303
+        ],
+        "count": [
+          0,
+          0,
+          303,
+          258
+        ]
+      },
+      "newWhite": 111,
+      "reworded": 0,
+      "rebound": 0,
+      "artifact": 16461315000
+    },
+    {
+      "game": "SK48",
+      "levels": 8,
+      "actions": 348,
+      "scoreBefore": 4.2,
+      "scoreAfter": 4.4,
+      "before": {
+        "white": [
+          332,
+          338,
+          162
+        ],
+        "orange": [
+          16,
+          10,
+          186
+        ],
+        "count": [
+          6,
+          0,
+          194,
+          148
+        ]
+      },
+      "after": {
+        "white": [
+          332,
+          338,
+          242
+        ],
+        "orange": [
+          16,
+          10,
+          106
+        ],
+        "count": [
+          6,
+          0,
+          114,
+          228
+        ]
+      },
+      "newWhite": 80,
+      "reworded": 0,
+      "rebound": 0,
+      "artifact": 16460451199
+    },
+    {
+      "game": "CGWL",
+      "levels": 6,
+      "actions": 167,
+      "scoreBefore": 3.8,
+      "scoreAfter": 4,
+      "before": {
+        "white": [
+          107,
+          149,
+          38
+        ],
+        "orange": [
+          60,
+          18,
+          129
+        ],
+        "count": [
+          18,
+          40,
+          73,
+          36
+        ]
+      },
+      "after": {
+        "white": [
+          107,
+          149,
+          75
+        ],
+        "orange": [
+          60,
+          18,
+          92
+        ],
+        "count": [
+          18,
+          40,
+          36,
+          73
+        ]
+      },
+      "newWhite": 37,
+      "reworded": 0,
+      "rebound": 0,
+      "artifact": 16460431831
+    },
+    {
+      "game": "AR25",
+      "levels": 8,
+      "actions": 255,
+      "scoreBefore": 4.5,
+      "scoreAfter": 4.6,
+      "before": {
+        "white": [
+          255,
+          255,
+          131
+        ],
+        "orange": [
+          0,
+          0,
+          124
+        ],
+        "count": [
+          0,
+          0,
+          124,
+          131
+        ]
+      },
+      "after": {
+        "white": [
+          255,
+          255,
+          208
+        ],
+        "orange": [
+          0,
+          0,
+          47
+        ],
+        "count": [
+          0,
+          0,
+          47,
+          208
+        ]
+      },
+      "newWhite": 77,
+      "reworded": 0,
+      "rebound": 0,
+      "artifact": 16460431831
+    },
+    {
+      "game": "DNOI",
+      "levels": 6,
+      "actions": 59,
+      "scoreBefore": 4.1,
+      "scoreAfter": 4.2,
+      "before": {
+        "white": [
+          57,
+          59,
+          59
+        ],
+        "orange": [
+          2,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          2,
+          57
+        ]
+      },
+      "after": {
+        "white": [
+          59,
+          59,
+          59
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          0,
+          59
+        ]
+      },
+      "newWhite": 2,
+      "reworded": 0,
+      "rebound": 4,
+      "artifact": 16460431831
+    },
+    {
+      "game": "SNAR",
+      "levels": 6,
+      "actions": 163,
+      "scoreBefore": 4.5,
+      "scoreAfter": 4.6,
+      "before": {
+        "white": [
+          163,
+          163,
+          147
+        ],
+        "orange": [
+          0,
+          0,
+          16
+        ],
+        "count": [
+          0,
+          0,
+          16,
+          147
+        ]
+      },
+      "after": {
+        "white": [
+          163,
+          163,
+          163
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          0,
+          163
+        ]
+      },
+      "newWhite": 16,
+      "reworded": 0,
+      "rebound": 0,
+      "artifact": 16459728108
+    },
+    {
+      "game": "COMB",
+      "levels": 6,
+      "actions": 90,
+      "scoreBefore": 4.1,
+      "scoreAfter": 4.2,
+      "before": {
+        "white": [
+          86,
+          86,
+          82
+        ],
+        "orange": [
+          4,
+          4,
+          8
+        ],
+        "count": [
+          2,
+          2,
+          6,
+          80
+        ]
+      },
+      "after": {
+        "white": [
+          90,
+          89,
+          87
+        ],
+        "orange": [
+          0,
+          1,
+          3
+        ],
+        "count": [
+          0,
+          1,
+          2,
+          87
+        ]
+      },
+      "newWhite": 12,
+      "reworded": 4,
+      "rebound": 2,
+      "artifact": 16459728108
+    },
+    {
+      "game": "CWSE",
+      "levels": 6,
+      "actions": 195,
+      "scoreBefore": 4.3,
+      "scoreAfter": 4.3,
+      "before": {
+        "white": [
+          180,
+          193,
+          176
+        ],
+        "orange": [
+          15,
+          2,
+          19
+        ],
+        "count": [
+          2,
+          6,
+          18,
+          169
+        ]
+      },
+      "after": {
+        "white": [
+          180,
+          193,
+          181
+        ],
+        "orange": [
+          15,
+          2,
+          14
+        ],
+        "count": [
+          2,
+          5,
+          15,
+          173
+        ]
+      },
+      "newWhite": 5,
+      "reworded": 0,
+      "rebound": 0,
+      "artifact": 16460240699
+    },
+    {
+      "game": "CATL",
+      "levels": 6,
+      "actions": 48,
+      "scoreBefore": 4.1,
+      "scoreAfter": 4.3,
+      "before": {
+        "white": [
+          48,
+          48,
+          0
+        ],
+        "orange": [
+          0,
+          0,
+          48
+        ],
+        "count": [
+          0,
+          0,
+          48,
+          0
+        ]
+      },
+      "after": {
+        "white": [
+          48,
+          48,
+          48
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          0,
+          48
+        ]
+      },
+      "newWhite": 48,
+      "reworded": 0,
+      "rebound": 0,
+      "artifact": 16460240699
+    },
+    {
+      "game": "UPST",
+      "levels": 6,
+      "actions": 72,
+      "scoreBefore": 3.8,
+      "scoreAfter": 4,
+      "before": {
+        "white": [
+          53,
+          62,
+          57
+        ],
+        "orange": [
+          19,
+          10,
+          15
+        ],
+        "count": [
+          10,
+          3,
+          8,
+          51
+        ]
+      },
+      "after": {
+        "white": [
+          72,
+          65,
+          58
+        ],
+        "orange": [
+          0,
+          7,
+          14
+        ],
+        "count": [
+          0,
+          7,
+          7,
+          58
+        ]
+      },
+      "newWhite": 23,
+      "reworded": 9,
+      "rebound": 0,
+      "artifact": 16460240699
+    },
+    {
+      "game": "CATR",
+      "levels": 6,
+      "actions": 121,
+      "scoreBefore": 3.7,
+      "scoreAfter": 3.9,
+      "before": {
+        "white": [
+          47,
+          116,
+          46
+        ],
+        "orange": [
+          74,
+          5,
+          75
+        ],
+        "count": [
+          5,
+          64,
+          11,
+          41
+        ]
+      },
+      "after": {
+        "white": [
+          109,
+          116,
+          107
+        ],
+        "orange": [
+          12,
+          5,
+          14
+        ],
+        "count": [
+          5,
+          0,
+          16,
+          100
+        ]
+      },
+      "newWhite": 123,
+      "reworded": 0,
+      "rebound": 0,
+      "artifact": 16458204205
+    },
+    {
+      "game": "COLM",
+      "levels": 6,
+      "actions": 103,
+      "scoreBefore": 3.8,
+      "scoreAfter": 4,
+      "before": {
+        "white": [
+          67,
+          96,
+          35
+        ],
+        "orange": [
+          36,
+          7,
+          68
+        ],
+        "count": [
+          4,
+          20,
+          59,
+          20
+        ]
+      },
+      "after": {
+        "white": [
+          94,
+          96,
+          35
+        ],
+        "orange": [
+          9,
+          7,
+          68
+        ],
+        "count": [
+          4,
+          3,
+          66,
+          30
+        ]
+      },
+      "newWhite": 27,
+      "reworded": 0,
+      "rebound": 0,
+      "artifact": 16459728108
+    },
+    {
+      "game": "SELE",
+      "levels": 6,
+      "actions": 117,
+      "scoreBefore": 4.1,
+      "scoreAfter": 4.2,
+      "before": {
+        "white": [
+          88,
+          93,
+          111
+        ],
+        "orange": [
+          29,
+          24,
+          6
+        ],
+        "count": [
+          2,
+          23,
+          7,
+          85
+        ]
+      },
+      "after": {
+        "white": [
+          117,
+          107,
+          111
+        ],
+        "orange": [
+          0,
+          10,
+          6
+        ],
+        "count": [
+          0,
+          0,
+          16,
+          101
+        ]
+      },
+      "newWhite": 43,
+      "reworded": 5,
+      "rebound": 12,
+      "artifact": 16459931942
+    },
+    {
+      "game": "CONN",
+      "levels": 6,
+      "actions": 66,
+      "scoreBefore": 3.7,
+      "scoreAfter": 4,
+      "before": {
+        "white": [
+          7,
+          66,
+          44
+        ],
+        "orange": [
+          59,
+          0,
+          22
+        ],
+        "count": [
+          0,
+          22,
+          37,
+          7
+        ]
+      },
+      "after": {
+        "white": [
+          61,
+          66,
+          44
+        ],
+        "orange": [
+          5,
+          0,
+          22
+        ],
+        "count": [
+          0,
+          0,
+          27,
+          39
+        ]
+      },
+      "newWhite": 54,
+      "reworded": 2,
+      "rebound": 0,
+      "artifact": 16458204205
+    },
+    {
+      "game": "RECR",
+      "levels": 6,
+      "actions": 134,
+      "scoreBefore": 4,
+      "scoreAfter": 4.1,
+      "before": {
+        "white": [
+          107,
+          121,
+          99
+        ],
+        "orange": [
+          27,
+          13,
+          35
+        ],
+        "count": [
+          13,
+          9,
+          18,
+          94
+        ]
+      },
+      "after": {
+        "white": [
+          117,
+          121,
+          99
+        ],
+        "orange": [
+          17,
+          13,
+          35
+        ],
+        "count": [
+          13,
+          0,
+          26,
+          95
+        ]
+      },
+      "newWhite": 10,
+      "reworded": 69,
+      "rebound": 0,
+      "artifact": 16459931942
+    },
+    {
+      "game": "MEMO",
+      "levels": 6,
+      "actions": 60,
+      "scoreBefore": 4.3,
+      "scoreAfter": 4.4,
+      "before": {
+        "white": [
+          60,
+          60,
+          60
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          0,
+          60
+        ]
+      },
+      "after": {
+        "white": [
+          60,
+          60,
+          60
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          0,
+          60
+        ]
+      },
+      "newWhite": 0,
+      "reworded": 52,
+      "rebound": 0,
+      "artifact": 16458629794
+    },
+    {
+      "game": "LOGI",
+      "levels": 6,
+      "actions": 30,
+      "scoreBefore": 4.3,
+      "scoreAfter": 4.3,
+      "before": {
+        "white": [
+          30,
+          30,
+          30
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          0,
+          30
+        ]
+      },
+      "after": {
+        "white": [
+          30,
+          30,
+          30
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          0,
+          30
+        ]
+      },
+      "newWhite": 0,
+      "reworded": 19,
+      "rebound": 0,
+      "artifact": 16458629794
+    },
+    {
+      "game": "SEQN",
+      "levels": 6,
+      "actions": 46,
+      "scoreBefore": 4.6,
+      "scoreAfter": 4.7,
+      "before": {
+        "white": [
+          46,
+          46,
+          46
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          0,
+          46
+        ]
+      },
+      "after": {
+        "white": [
+          46,
+          46,
+          46
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          0,
+          46
+        ]
+      },
+      "newWhite": 0,
+      "reworded": 42,
+      "rebound": 0,
+      "artifact": 16458204205
+    },
+    {
+      "game": "R11L",
+      "levels": 6,
+      "actions": 97,
+      "scoreBefore": 4.5,
+      "scoreAfter": 4.5,
+      "before": {
+        "white": [
+          97,
+          97,
+          97
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          0,
+          97
+        ]
+      },
+      "after": {
+        "white": [
+          97,
+          97,
+          97
+        ],
+        "orange": [
+          0,
+          0,
+          0
+        ],
+        "count": [
+          0,
+          0,
+          0,
+          97
+        ]
+      },
+      "newWhite": 0,
+      "reworded": 39,
+      "rebound": 0,
+      "artifact": 16458629794
+    }
+  ]
+}

@@ -124,6 +124,10 @@ function findBoard(rows: NativeRows, known?: Grid): Board | null {
   return boards.length === 1 ? boards[0]! : null;
 }
 
+// Re-read the exact public frame for a displayed observation using the
+// same geometry as record(). No planning or future command enters this read.
+export { findBoard as readRailReturnBoard };
+
 function moves(board: Board): Move[] {
   const rail = new Set(board.rails.map(key));
   const occupied = (cell: Cell) => board.trains.some(t => t.row === cell.row && t.col <= cell.col && cell.col < t.col + t.length);

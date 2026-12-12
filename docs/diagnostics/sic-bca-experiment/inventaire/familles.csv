@@ -1,0 +1,120 @@
+famille,jeux,gestes,detail
+sic_test_prepared_effects,34,581,CASC=2 CATR=12 CAVA=2 CGWL=3 COLM=3 CONN=5 CWSE=2 DC22=14 ESCT=1 ETAG=2 G50T=6 GABA=2 GIGO=2 GLOB=6 GRIL=3 HOLE=1 LF52=2 LKEY=3 PORT=6 PRTL=8 RECR=10 REGN=52 SC25=2 SK48=6 SPOR=6 SS01=389 SS04=10 TEQU=4 TICT=4 TN36=4 TRIA=1 TU93=1 WA30=6 ZIPP=1
+sic_public_input_exploration,28,2785,CATR=64 COMB=8 CONN=29 DC22=237 FITE=8 GLOB=58 GMAP=5 GORI=14 GRAV=48 LF52=2 LS20=1 ONDE=23 RECR=86 REGN=66 SELE=36 SEQN=4 SERI=33 SMLP=28 SPOR=12 SS01=54 SS02=546 SS03=491 SS04=432 SS05=393 THER=21 TRCP=54 TRIA=4 UPST=28
+sic_verify_coupled_route,10,265,AS66=13 CN04=17 COLM=6 GMAP=4 LS19=1 M0R0=210 SS01=1 SS04=1 TR87=4 TU93=8
+sic_cavity_access,7,195,AS66=148 CN04=1 DC22=4 FITE=22 THER=4 TRIA=9 WA30=7
+sic_observed_actor_composition,4,2156,SS06=405 SS07=549 SS08=463 SS09=739
+sic_framed_contact,4,734,LS19=331 LS20=392 TR87=8 WA30=3
+sic_test_observed_compositions,4,7,CATR=2 DC22=1 GLOB=1 REGN=3
+sic_field_repair,3,138,DNOI=59 SYME=78 TRIA=1
+sic_follow_stable_reference,3,35,CATR=1 REWI=31 UPST=3
+sic_subset_experiment,2,106,DICO=71 LP85=35
+sic_animation_contact,2,33,GORI=32 PIPE=1
+sic_recheck_directional_controls,2,4,GLOB=2 REGN=2
+sic_learn_transport_access,2,3,SK48=1 SKBN=2
+sic_transport_and_reduce_visible_population,1,701,LF52=701
+sic_verify_oriented_delivery,1,597,WA30=597
+sic_verify_marker_placement,1,561,RE86=561
+sic_pivot_cargo,1,445,GABA=445
+sic_remote_support_route,1,372,DC22=372
+sic_verify_contact_order,1,341,SK48=341
+sic_protect_gravity_route,1,334,BP35=334
+sic_translate_coupled_pieces,1,311,KA59=311
+sic_verify_remote_replay,1,295,G50T=295
+sic_switched_surface,1,272,ETAG=272
+sic_verify_marked_lattice,1,271,SIGN=271
+sic_reflected_placement,1,255,AR25=255
+sic_route_by_measured_extensions,1,239,S5I5=239
+sic_match_observed_pattern_layout,1,235,ELAS=235
+sic_port_pairing,1,222,CN04=222
+sic_verify_crossing_rows,1,199,WEAV=199
+sic_verify_frame_contact,1,198,SWCH=198
+sic_verify_connected_route,1,196,TU93=196
+sic_learn_reference_placement,1,195,VOIS=195
+sic_directional_reception,1,193,CWSE=193
+sic_verify_band_transfer,1,192,VC33=192
+sic_verify_reactive_motion,1,190,FUIT=190
+sic_verify_sequence_edits,1,187,TR87=187
+sic_verify_channel_access,1,186,TRCP=186
+sic_reception_access,1,173,FOGW=173
+sic_carry_to_frame,1,164,CGWL=164
+sic_navigate_revealed_grid,1,163,SNAR=163
+sic_verify_inventory_transfer,1,153,KEYD=153
+sic_reproduce_cue,1,151,SC25=151
+sic_verify_preview_placement,1,144,KATA=144
+sic_material_assembly,1,139,LIFE=139
+sic_verify_program_configuration,1,134,TN36=134
+sic_verify_matching_slot_transfers,1,124,SB26=124
+sic_verify_slot_permutation,1,119,LP85=119
+sic_verify_profile_transfer,1,116,LKEY=116
+sic_merge_to_meet_visible_demand,1,115,SU15=115
+sic_surface_copy,1,111,CD82=111
+sic_paired_passage,1,110,PORT=110
+sic_verify_branch_alignment,1,110,SP80=110
+sic_verify_matching_panel_configuration,1,110,RSWP=110
+sic_transport_contact,1,107,SKBN=107
+sic_follow_and_verify_visible_instruction,1,106,CRAF=106
+sic_compose_observed_actuator_effects,1,104,TRIA=104
+sic_follow_observed_compartment_readiness,1,103,SPOR=103
+sic_verify_combined_marks,1,102,TEQU=102
+sic_intervene_on_observed_route,1,101,ESCT=101
+sic_link_openings,1,100,PRTL=100
+sic_move_masked_pieces,1,100,KLOT=100
+sic_verify_trace_coverage,1,100,ZIPP=100
+sic_queued_placement,1,94,COLM=94
+sic_route_by_linked_groups,1,94,R11L=94
+sic_gated_cascade,1,93,CASC=93
+sic_verify_ordered_feedback,1,93,MIND=93
+sic_lit_route,1,86,EVAS=86
+sic_layered_fit,1,84,CLRS=84
+sic_radial_connection,1,83,PIPE=83
+sic_cover_visible_configurations,1,82,COMB=82
+sic_configure_observed_relay_route,1,81,SELE=81
+sic_highlighted_route,1,81,CAVA=81
+sic_legend_recolor,1,77,HOLE=77
+sic_reconcile_observed_fields,1,75,FT09=75
+sic_catalogue_comparison,1,71,GRIL=71
+sic_nested_passage,1,68,GIGO=68
+sic_verify_capture_route,1,65,DAME=65
+sic_verify_removable_support,1,63,BP35=63
+sic_chart_route,1,60,GMAP=60
+sic_ordered_support_transfer,1,60,HANO=60
+sic_verify_occurrence_from_feedback,1,60,MEMO=60
+sic_arrange_turn_posts,1,57,MOTO=57
+sic_field_isolation,1,57,VALV=57
+sic_window_coverage,1,54,HPDL=54
+sic_marked_collection,1,52,STCK=52
+sic_prepare_line_from_observed_responses,1,51,TICT=51
+sic_labeled_sequence,1,48,CATL=48
+sic_verify_parallel_symbol_prefixes,1,42,SEQN=42
+sic_adjust_observed_shared_relations,1,41,CATR=41
+sic_verify_compartment_growth,1,41,UPST=41
+sic_follow_visible_rail_transfers,1,40,GARE=40
+sic_ordered_replenishment,1,38,RECR=38
+sic_reorient_observed_coupled_pair,1,38,POLA=38
+sic_learn_scope_effects,1,35,LP85=35
+sic_indicated_jump,1,34,AMZE=34
+sic_preserve_room_to_survive,1,34,FITE=34
+sic_compose_measured_supports,1,33,ELAS=33
+sic_facet_growth,1,33,ISOS=33
+sic_defend_or_complete_observed_line,1,32,CONN=32
+sic_settle_pieces_at_matching_edges,1,32,GRAV=32
+sic_verify_shared_arrival_configuration,1,31,SMLP=31
+sic_display_coupling,1,30,LOGI=30
+sic_satisfy_observed_prefix_quotas,1,22,THER=22
+sic_verify_pattern_choice,1,21,SERI=21
+sic_verify_periodic_profile_alignment,1,21,ONDE=21
+sic_framed_reception,1,16,GARE=16
+sic_outline_service,1,16,ESCT=16
+sic_verify_gauge_effect,1,13,S5I5=13
+sic_program_origin,1,12,GLOB=12
+sic_compare_available_controls,1,9,REGN=9
+sic_compose_visible_reductions,1,8,LF52=8
+sic_verify_measured_point_access,1,7,SU15=7
+sic_verify_linked_motion,1,3,R11L=3
+sic_align_opposing_faces,1,2,POLA=2
+sic_contrast_controls,1,2,TICT=2
+sic_cursor_role_memory,1,2,DC22=2
+sic_probe_control_grid,1,1,TICT=1
+sic_trial_repeated_linear_controls,1,1,CATR=1
+sic_verify_reference_placement,1,1,VOIS=1

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { renderSentence } from '../src/sic/reasoning-english.ts';
 import assert from 'node:assert/strict';
 import { panelChoice, type PanelChoiceFacts, type PanelChoicePhase } from '../src/sic/choice-panel-rationales.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
@@ -47,4 +48,17 @@ test('bridge access retains the additional reachable floor and measured preparat
   assert.match(changed.why,/access of 3 additional footings/);
   assert.match(changed.why,/selected route has 8 commands/);
   assert.notEqual(original.why,changed.why);
+});
+
+test('a recalled direction needs the preceding measurement and both unchanged returns',()=>{
+  const prior='panel-review:epoch:1:revision:4:frame:def', click='panel-review:epoch:2:revision:11:frame:abc';
+  const facts: PanelChoiceFacts = {phase:'recheck_prior_level_direction',command:{action_ref:'ACTION3',data:{}},
+    source:{recalledDirection:{inputs:['ACTION3'],refs:[prior]},stationaryClickRefs:[click,ref]}};
+  const draft=panelChoice(facts,[prior,click,ref]);
+  assert.ok(draft.expected);
+  const why=renderSentence(draft.clause);
+  assert.match(why ?? '',/Left changed the board.*[2Tt].*clicks left this board unchanged.*SIC tests Left to check whether a shape moves/);
+  assert.match(renderSentence(draft.expected) ?? '',/after Left.*a shape moves.*appearance.*board stays unchanged/);
+  for (const evidence of [[prior,ref],[click,ref]]) assert.equal(panelChoice(facts,evidence).expected,undefined);
+  assert.equal(panelChoice({...facts,source:{...facts.source,stationaryClickRefs:[ref,ref]}},[prior,ref]).expected,undefined);
 });

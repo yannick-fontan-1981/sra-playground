@@ -1,15 +1,18 @@
+import { compartmentProgress } from './compartment-progress-return.ts';
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import type { LinkedGroupFacts } from './choice-linked-marker-rationale.ts';
+import type { LinkedGroupFacts, LinkedMarkerFacts } from './choice-linked-marker-rationale.ts';
 import type { SharedRelationChoiceFacts } from './choice-shared-relation-rationale.ts';
 import type { CompartmentGrowthChoiceFacts } from './choice-compartment-growth-rationale.ts';
-import { action, count, noun, pair, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
+import { action, color, count, noun, pair, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
 
 type Check = NonNullable<DirectionalReturn['nativeCheck']>;
 type Link = {
   marker: NativePoint; from: NativePoint; actual: NativePoint; plannedPlacement: NativePoint; predicted: NativePoint;
 } & ({ kind: 'selected' | 'moved'; activeMarker: NativePoint; stationaryCenters: NativePoint[] }
+    | { kind: 'contact'; marks: NativePoint[]; ink: number; earlier: NativePoint[] }
+    | { kind: 'painted'; activeMarker: NativePoint; before: number[]; after: number[] }
     | { kind: 'refused_pattern'; testedCenter: NativePoint; excluded: boolean });
 type Passage = {
   kind: 'joined_compartments'; gate: NativePoint; opened: boolean; turnsBefore: number; turnsAfter: number;
@@ -38,8 +41,10 @@ const move = (subject: Term, from: NativePoint, end: NativePoint) => past('move'
 const distinct = (xs: readonly unknown[]) => new Set(xs.map(x=>JSON.stringify(x))).size === xs.length;
 const changed = (subject: Term, from: Term, end: Term) => past('change',subject,{origin:from,destination:to(end)});
 
-function linked(c: Check, r: DirectionalReturn, f: Link, q: LinkedGroupFacts) {
-  if (c.family !== 'sic_route_by_linked_groups' || c.reason !== 'compare_both_linked_groups_after_click'
+function linked(c: Check, r: DirectionalReturn, f: Link, q: LinkedGroupFacts, before: NativeRows, after: NativeRows) {
+  if (c.family !== 'sic_route_by_linked_groups' || c.reason !== (f.kind === 'painted'
+      ? 'partial_signature_added_and_previous_colors_preserved'
+      : f.kind === 'contact' ? 'linked_group_contact_observed' : 'compare_both_linked_groups_after_click')
     || ![f.marker,f.from,f.actual,f.plannedPlacement,f.predicted].every(point)
     || !same(f.marker,q.anchor) || !same(f.from,q.center) || !same(f.plannedPlacement,q.move)
     || !same(r.clickPosition,q.selecting ? f.marker : f.plannedPlacement)) return;
@@ -61,6 +66,32 @@ function linked(c: Check, r: DirectionalReturn, f: Link, q: LinkedGroupFacts) {
       past('remain',noun('piece'),{location:at(f.actual)}),
       past('exclude',such('SIC'),{object:noun('placement',{of:noun('marker'),location:at(f.plannedPlacement)}),
         origin:noun('search',{modifier:'next'})}));
+  }
+  if (f.kind === 'contact') {
+    if (c.matched !== true || q.pickupQuarters !== null || !same(f.actual,q.goal)
+      || !same(f.actual,f.predicted) || !same(f.earlier,q.earlierContacts)
+      || !Array.isArray(f.marks) || !f.marks.length || !distinct(f.marks) || !f.marks.every(point)
+      || !Number.isSafeInteger(f.ink) || f.ink < 0
+      || !f.marks.every(([x,y]) => after[y]?.[x] === f.ink && Number.isSafeInteger(before[y]?.[x]))
+      || !f.marks.some(([x,y]) => before[y]?.[x] !== f.ink)) return;
+    return sentences(past('reach',noun('piece',{location:at(f.from)}),
+        {object:noun('destination',{modifier:'marked',location:at(f.actual)})}),
+      past('change',noun('mark',{article:'its',plural:true}),{destination:to(color(f.ink))}),
+      ...f.earlier.map(p => past('remain',noun('contact',{modifier:'earlier',location:at(p)}),{state:'unchanged'})));
+  }
+  if (f.kind === 'painted') {
+    if (c.matched !== true || q.pickupQuarters?.length !== 4 || q.beforeQuarters?.length !== 4
+      || !same(f.actual,q.destination) || !same(f.actual,f.predicted) || !same(f.activeMarker,q.move)
+      || !same(f.before,q.beforeQuarters) || same(f.before,f.after) || !Array.isArray(f.after)
+      || !f.after.every(ink => Number.isSafeInteger(ink) && ink >= 0)
+      || !same(f.after,q.pickupQuarters.map((ink,i) => ink === q.color ? f.before[i] : ink))) return;
+    const quarters = ['upper left', 'upper right', 'lower left', 'lower right'] as const;
+    const parts = quarters.map(modifier => noun('quarter',{modifier}));
+    const kept = parts.filter((_,i) => f.before[i] === f.after[i]);
+    return sentences(past('reach', noun('piece',{location:at(f.from)}),
+      {object:noun('source',{location:at(f.actual)})}),
+      ...f.after.flatMap((ink,i) => ink === f.before[i] ? [] : [changed(parts[i]!,color(f.before[i]!),color(ink))]),
+      ...(kept.length ? [past('remain',{kind:'list',items:kept},{state:'unchanged'})] : []));
   }
   if (f.kind !== 'moved' || c.matched !== true || !same(f.actual,f.predicted)
     || same(f.from,f.actual) || !same(f.activeMarker,f.plannedPlacement)) return;
@@ -145,12 +176,35 @@ export function locatedReturn(receipt: DirectionalReturn, choice: CapturedChoice
     || facts.beforeObservationRef !== choice.capturedAt.observationRef || facts.afterObservationRef !== check.observationRef) return;
   const { criterion, facts: decision } = choice;
   switch (facts.schema) {
+    case 'sic.midpoint-return.v1': {
+      const q = decision as unknown as LinkedMarkerFacts;
+      const selected = q.intent === 'select';
+      if (check.family !== 'sic_verify_linked_motion' || check.matched !== true
+        || !['select','measure','align'].includes(q.intent) || criterion !== 'linked_marker.' + q.intent
+        || check.reason !== (selected ? 'active_marker_switched' : 'linked_midpoint_observed')
+        || ![q.actor,q.active,q.passive,q.target,q.prediction,facts.active,facts.passive,facts.center].every(point)
+        || !same(receipt.clickPosition,q.target) || !same(facts.active,q.target)
+        || !same(facts.passive,selected ? q.active : q.passive) || !same(facts.center,q.prediction)
+        || same(q.active,q.passive) || same(q.active,q.target)
+        || !q.prediction.every((n,i) => Math.floor((q.target[i]! + (selected ? q.active : q.passive)[i]!) / 2) === n)) return;
+      const central = noun('piece',{modifier:'central',location:at(q.actor)});
+      if (selected) return same(q.target,q.passive) && same(q.actor,q.prediction)
+        ? sentences(past('become',noun('marker',{location:at(q.target)}),{state:'active'}),
+            past('stay',central,{manner:'in place'})) : undefined;
+      if (same(q.actor,q.prediction)) return;
+      return sentences(move(noun('marker',{modifier:'active'}),q.active,q.target),
+        past('stay',noun('marker',{modifier:'other',location:at(q.passive)}),{manner:'in place'}),
+        past('move',noun('piece',{modifier:'central'}),{origin:at(q.actor),
+          destination:to(noun('midpoint',{modifier:'predicted',location:at(q.prediction)}))}));
+    }
     case 'sic.linked-group-return.v1':
       if (decision.selecting ? criterion === 'linked_group.select_for_next_move'
         : ['linked_group.test_projected_route','linked_group.reuse_measured_route','linked_group.prepare_required_colors'].includes(criterion)) {
-        return linked(check, receipt, facts as unknown as Link, decision as unknown as LinkedGroupFacts);
+        return linked(check, receipt, facts as unknown as Link, decision as unknown as LinkedGroupFacts, before, after);
       }
       break;
+    case 'sic.compartment-progress.v1':
+      return compartmentProgress(receipt, choice, before, after);
     case 'sic.growth-access-return.v1':
       if (criterion === 'growth_compartment.join_candidates') {
         return access(check, receipt, facts as unknown as Passage, decision as unknown as CompartmentGrowthChoiceFacts);

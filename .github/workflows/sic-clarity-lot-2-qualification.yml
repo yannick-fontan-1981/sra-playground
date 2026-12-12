@@ -1,0 +1,45 @@
+name: SIC lot 2 retained qualification
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-2/campaign-2/selection.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: lot2-qualification-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  C: docs/diagnostics/sic-clarity-lot-2/campaign-2
+  P: /tmp/receipts
+  OUT: /tmp/lot2-qualification
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Select the hosted Node 24 runtime
+        run: |
+          base=$(find "$RUNNER_TOOL_CACHE/node" -path '*/24.*/x64/bin' | sort -V | tail -1)
+          if [ -n "$base" ]; then echo "$base" >> "$GITHUB_PATH"; fi
+      - name: Verify archived native evidence without replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$OUT"
+          python "$C/acquire.py" "$P" "$C/selection.json"
+      - name: Project only the individually proposed fields on the retained actions
+        run: |
+          node --version
+          node --experimental-strip-types "$C/compare.mjs" "$P/v382" "$P/latest" "$OUT" "$C/selection.json" --project
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-receipt-comparisons-${{ github.sha }}
+          path: /tmp/lot2-qualification/
+          retention-days: 30
