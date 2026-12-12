@@ -29,6 +29,7 @@ import operandRevalidations from './operand-key-revalidations.json' with { type:
 import repairRevalidations from './field-repair-revalidations.json' with { type: 'json' };
 import lot5Revalidations from './exact-field-lot5-revalidations.json' with { type: 'json' };
 import reviewedRevalidations from './exact-field-revalidations.json' with { type: 'json' };
+import currentFieldSignatures from './exact-field-lot4-reviews.json' with { type: 'json' };
 import fieldSignatures from './exact-field-reviews.json' with { type: 'json' };
 import reviews from './choice-rationale-reviewed.json' with { type: 'json' };
 
@@ -251,7 +252,10 @@ export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSi
 export function explanationPresentation(input: FieldInput): ExplanationPresentation {
   const { field, clause, legacy, choice, knownEvidence = new Set<string>(), palette = [], criteria = browserCriteria } = input;
   if (!input.criteria) {
-    const exact = exactFieldPresentation(input, signatures);
+    // Preserve prior decisions. A new reading must independently match the
+    // entire captured choice, this channel's text and its evidence.
+    const exact = exactFieldPresentation(input, signatures)
+      ?? exactFieldPresentation(input, currentFieldSignatures);
     if (exact) return exact;
   }
   const text = clause && resolutionSentence(clause, palette, choice);
