@@ -1,17 +1,13 @@
+import {createGunzip} from 'node:zlib';
+import {createInterface} from 'node:readline';
 import fs from 'node:fs';
-const v=JSON.parse(fs.readFileSync('/tmp/viewer.json'));
+import {geometricComponents} from '../../../../src/logos-engine/v6-native-observer.ts';
 const before=JSON.parse(fs.readFileSync('/tmp/results/before.json'));
-console.log('Keys',Object.keys(v),Object.keys(v.levels[1]));
-const steps=v.levels.flatMap(x=>x.timeline??x.phases);
-const selected=steps.filter(s=>s.action>=16&&s.action<=64&&s.choice&&!s.choice.invalid);
-console.log('Steps',steps.length,selected.length,Object.keys(steps.find(s=>s.action===25)??{}));
-for(const s of selected){
- const c=s.choice;
- const n=s.action;
- const f=c.facts;
- console.log('FACT',JSON.stringify([n,c.criterion,f?.phase,f?.actor,f?.held,f?.object,f?.frame,f?.alignment,f?.display,f?.movedTogether,f?.delivered,f?.command,!!c.continuation,s.check?.reason]));
- if([17,21,25,26,27,28,29,30,37,40,55,58].includes(n)){
-   console.log('CTX',n,JSON.stringify([s.check,c.facts,c.capturedAt,c.continuation&&Object.keys(c.continuation)]).slice(0,1800));
-   console.log('TXT',n,JSON.stringify(before.rows[n-1].fields.map(x=>x.text)));
- }
+for await(const line of createInterface({input:fs.createReadStream('/tmp/actions.gz').pipe(createGunzip())})){
+ const row=JSON.parse(line), n=row.sequence;
+ if(row.kind!=='action'||n<16||n>64||n===32)continue;
+ const {summary:s,publicBefore:b,publicAfter:a,receipt:r}=row,c=s.choice,f=c.facts;
+ const comps=m=>geometricComponents(m).filter(x=>x.bbox[2]-x.bbox[0]<32&&x.bbox[3]-x.bbox[1]<38).map(x=>[x.color,...x.bbox,x.mask?.length]).slice(0,15);
+ console.log('POS',n,JSON.stringify([f.phase,r.nativeCheck?.reason,r.nativeCheck?.matched,r.frameCount,r.toLevel,r.fromLevel,comps(b.frame),comps(a.frame),s.result?.slice?.(0,140)]));
+ if(n===25)console.log('DEPOSIT',JSON.stringify([r.nativeCheck,Object.keys(s),r.publicBoundary]).slice(0,1300));
 }

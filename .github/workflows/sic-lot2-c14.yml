@@ -34,7 +34,11 @@ jobs:
           unzip -q /tmp/ordinary.zip '*CGWL-ordinary.json' '*ordinary-summary.json' -d /tmp/ref
           cp "$(find /tmp/ref -name CGWL-ordinary.json | head -1)" /tmp/results/before.json
           unzip -p /tmp/c13.zip field-review-viewer/CGWL.json.gz | gzip -dc > /tmp/viewer.json
-          node "$D/read.mjs"
+          gh api "repos/{owner}/{repo}/actions/artifacts/16460431831/zip" > /tmp/public.zip
+          echo '9a8f67d26771c76d6088a6568d5889988235a3b840dd546303ad91779d224a43  /tmp/public.zip' | sha256sum -c -
+          unzip -p /tmp/public.zip 'CGWL/native.jsonl.audit.jsonl.gz' > /tmp/actions.gz
+      - name: Read the public boards and decisions
+        run: node "$D/read.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
