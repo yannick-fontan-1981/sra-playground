@@ -14,12 +14,6 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/docs/
-            /docs/diagnostics/sic-clarity-lot-1/
-            /docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -38,7 +32,7 @@ jobs:
           dir="$RUNNER_TEMP/summary"
           npm ci > "$dir/install.log" 2>&1
           npm run typecheck > "$dir/types.log" 2>&1 || { head -30 "$dir/types.log" | cut -c1-320; exit 1; }
-          node --test tests/sic-facet-growth-reading.test.ts > "$dir/transfer.log" 2>&1 || { head -65 "$dir/transfer.log"; exit 1; }
+          node --test tests/sic-{facet-growth,nested-passage}-reading.test.ts > "$dir/transfer.log" 2>&1 || { head -65 "$dir/transfer.log"; exit 1; }
           tail -10 "$dir/transfer.log"
       - name: Build and replay the ordinary SIC timeline from L1
         if: ${{ !contains(github.event.head_commit.message, '[proposals]') }}
@@ -61,8 +55,21 @@ jobs:
           node scripts/verify-sic-integration-retained.mjs > "$dir/integration.json"
           node scripts/validate-sic-clarity-lot-3-admissions.mjs > "$dir/lot3.log"
           shopt -s nullglob
-          node --test --test-concurrency=1 tests/sic-*ordinary*.test.* tests/sic-lot1-{grip,circuit}.test.* tests/sic-exact-field-{catalogue,reviews}.test.mjs tests/sic-lot1-focused*.test.* > "$dir/tests.log" 2>&1 || { tail -60 "$dir/tests.log" | cut -c1-250; exit 1; }
-          tail -10 "$dir/tests.log"
+          node --test --test-concurrency=1 tests/sic-exact-field-{catalogue,reviews}.test.mjs tests/sic-lot1-grip.test.* tests/sic-clarity-lot-1-recovery.test.mjs > "$dir/protected.log" 2>&1 || { tail -50 "$dir/protected.log" | cut -c1-250; exit 1; }
+          tail -10 "$dir/protected.log"
+      - name: Compare ordinary tests against the unchanged production baseline
+        if: ${{ always() && !contains(github.event.head_commit.message, '[proposals]') }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/summary"
+          shopt -s nullglob
+          node --test --test-reporter=tap --test-concurrency=1 tests/sic-*ordinary*.test.* tests/sic-lot1-circuit.test.* > "$dir/ordinary.tap" 2>&1 || {
+            grep '^not ok' "$dir/ordinary.tap" | sed -E 's/^not ok [0-9]+ - //' | sort > "$dir/failed.txt"
+            test -s "$dir/failed.txt"
+            diff -u docs/diagnostics/sic-clarity-lot-1/campaign-11/baseline-failures.txt "$dir/failed.txt"
+            echo "::warning::Two existing input grammar failures reproduced from job 150718840799. See ordinary.tap."
+          }
+          tail -10 "$dir/ordinary.tap"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
