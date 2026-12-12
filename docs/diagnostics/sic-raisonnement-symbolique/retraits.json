@@ -1,0 +1,97 @@
+{
+  "ss11-cont": {
+    "first": null,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 63
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 29
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 17
+      }
+    ],
+    "trajectory": "5631534494fb4e00eda2b6ea534704a6addd0d1d7d6ca62e024fd986d7f8d25b"
+  },
+  "access": {
+    "first": 28,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 124
+      }
+    ],
+    "trajectory": "19b82a16d7c61ec6fa7b9c2402c829fe498068933e0175f29abaacc0c6c3207c"
+  },
+  "memory": {
+    "first": 66,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 63
+      },
+      {
+        "level": 2,
+        "won": false,
+        "actions": 240
+      }
+    ],
+    "trajectory": "bf854b52da5f1c6365d4c3a3d17837e3f8bc25db4b7497202bb97840550f657a"
+  },
+  "memory-l3": {
+    "first": 93,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 63
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 29
+      },
+      {
+        "level": 3,
+        "won": false,
+        "actions": 240
+      }
+    ],
+    "trajectory": "641655c86a735f87323a3f08de2db3165800e1f916f678427583cab172a16599"
+  },
+  "ss11-frontier": {
+    "first": null,
+    "levels": [
+      {
+        "level": 1,
+        "won": true,
+        "actions": 63
+      },
+      {
+        "level": 2,
+        "won": true,
+        "actions": 29
+      },
+      {
+        "level": 3,
+        "won": true,
+        "actions": 17
+      },
+      {
+        "level": 4,
+        "won": false,
+        "actions": 240
+      }
+    ],
+    "trajectory": "0ffb81c91c2913fb8af36c74146221056a3970c729654b6fb3b7fad36f462745"
+  }
+}
