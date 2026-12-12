@@ -1583,7 +1583,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
       const comparisonChoice = inputChoice && (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier' || selected.id === 'test_repeated_marker' || selected.id === 'test_repeated_target')
-        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof, observation.palette, rows) : undefined;
+        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof, 'current', observation.palette, rows) : undefined;
       const inputExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;

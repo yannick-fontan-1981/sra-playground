@@ -13,7 +13,7 @@ import { resolutionSentence, resultClauses } from '../../../src/sic/resolution-l
 
 const root = process.argv[2], read = path => JSON.parse(readFileSync(join(root,path)));
 const report = read('report.json'), source = report.sourceSha;
-assert.ok(report.verified && ['series-18','series-19','series-20','series-21','series-22','series-23','series-24'].includes(report.series));
+assert.ok(report.verified && ['series-18','series-19','series-20','series-21','series-22','series-23','series-24','series-25'].includes(report.series));
 const series = report.series.slice('series-'.length);
 const revision = Number(series) >= 19;
 assert.deepEqual(report.games.map(g=>g.code),['SS01','SS05']);
@@ -31,7 +31,10 @@ const fields={Why:'reason',Check:'expectation',Observed:'result'}, coverage={};
 // are compared to the S20 review, the command timeline to both replays.
 // S21 signed decisions (review ZIP) were reconciled against strict artifact 16482769258.
 // Keep their exact wording and anchors. S16 independently pins commands and completions.
-const reference = series === '24' ? {
+const reference = series === '25' ? {
+  number:24, source:'7b44decb1b85317c1c0a2ebad02f95e69a4fc78c', approved:{SS01:1216,SS05:1099},
+  reviewSha256:'96d52cfba548c839575324d5d400339c1409bd14f6e6104e67bcc103a90fd255',
+} : series === '24' ? {
   number:23, source:'045d0fcb40ab6174304b82b8a14b5593e4eb9d51', approved:{SS01:1210,SS05:1075},
   reviewSha256:'c60908d6f75ec181a397860937da7d2f799c44014f0669c86bf0ed19b404af1a',
 } : series === '23' ? {
@@ -210,6 +213,7 @@ for(const {code:game,actions,verified,comparison} of report.games) {
       missing:absent,lost:absent.filter(id=>!fixed.missing.some(m=>m.id===id))};
   }
   writeFileSync(join(root,game+'-fields.json'),JSON.stringify(decisions));
+  if(series==='25') assert.deepEqual(coverage[game].series24Panel.lost,[]);
   if(series==='24') assert.deepEqual(coverage[game].series23Panel.lost,[]);
   if(series==='23') assert.deepEqual(coverage[game].series22Panel.lost,[]);
   if(series==='22') {

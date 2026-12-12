@@ -1,0 +1,95 @@
+{
+  "run": 48641856266,
+  "artifacts": [
+    {
+      "name": "crossing",
+      "id": 16453823384,
+      "digest": "sha256:248ee12a01046dd7450b661155d3ad7ee14cb58e232cd5a35af44c94b296c02b",
+      "games": [
+        "ETAG"
+      ]
+    }
+  ],
+  "games": {
+    "ETAG": {
+      "game": "ETAG",
+      "sha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "levels": 6,
+      "commands": 274,
+      "verified": true,
+      "fields": 822,
+      "previous": 231,
+      "unchangedWhite": 231,
+      "measured": 220,
+      "changed": 472,
+      "seal": "5f124867d8c3170c792dc94192bf1c00825e3cc640688c97c66644a154183bf0",
+      "axes": [
+        3.5,
+        4,
+        3.5,
+        4
+      ],
+      "highlights": "A131 compte quatre pas de préparation. A135 est le test. Le précédent du L2 est unique. À A170, la position sur l’autre surface justifie l’hypothèse d’une connexion.",
+      "limits": "Les transitions entre surfaces restent peu décrites. À A196, la phrase ne dit plus explicitement qu’une seule ouverture non testée est accessible.",
+      "next": "Conserver le nombre de passages encore accessibles et rattacher l’arrivée à l’entrée effectivement testée.",
+      "choices": {
+        "result": [
+          [
+            "9-12,15-24,26-30,32-40,44-48,50-54,56-68,70-74,76-80,84-89,91-94,96-97,99-107,109-114,116-119,121-126,130-134,136-140,142-146,148-152,154-168,170-174,176-180,182-186,188-192,196-200,202-207,209-212,214-218,220-225,227-241,243-247,249-254,256-259,261-265,267-272",
+            "The additional origin identifies the preparatory step. The native guard verifies the destination and the unchanged surface signature together."
+          ]
+        ],
+        "reason": [
+          [
+            "15-24,26-30,44-48,50-54,84-89,130-134,136-140,142-146,148-152",
+            "The named direction prepares the opening, with an explicit number of steps before the test. The retained success on the earlier level and the number of alternatives justify this approach."
+          ],
+          [
+            "25,31,43,49,55,90,135,141,147,153",
+            "The probe is due now. A single earlier crossing with the same surroundings made progress. The next surface remains to be identified."
+          ],
+          [
+            "32-40,56-68,70-74,76-80,91-94,96-97,99-107,109-114,116-119,121-126,154-168,170-174,176-180,182-186,188-192,209-212,214-218,220-225,227-241,243-247,249-254,256-259,261-265,267-272",
+            "The matching opening on a different surface explains the route. The sentence identifies the preparatory command and leaves the connection unconfirmed."
+          ],
+          [
+            "41,69,75,81,95,98,108,115,120,127,169,175,181,187,193,213,219,226,242,248,255,260,266,273",
+            "The action now tests the opening. Equal positions and opposite orientations justify the hypothesis. Only the return can establish where the crossing leads."
+          ]
+        ]
+      },
+      "actions": [
+        1,
+        8,
+        9,
+        13,
+        14,
+        15,
+        24,
+        25,
+        32,
+        41,
+        83,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        170,
+        175,
+        196,
+        201,
+        208,
+        272,
+        273,
+        274
+      ],
+      "rejected": {
+        "reason": "The earlier trial is traceable, but the new wording leaves the reader to infer that no other untested crossing is reachable."
+      },
+      "expectedWhite": 690
+    }
+  }
+}

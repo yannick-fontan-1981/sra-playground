@@ -1,0 +1,31 @@
+{
+  "sourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+  "CD82": {
+    "projections": [
+      [
+        45,
+        10
+      ],
+      [
+        55,
+        0
+      ]
+    ],
+    "firstMatch": 9
+  },
+  "DC22": {
+    "clicks": [
+      569,
+      570
+    ],
+    "delta": [
+      0,
+      -4
+    ]
+  },
+  "ETAG": {
+    "witness": 8,
+    "step": 131,
+    "crossing": 135
+  }
+}

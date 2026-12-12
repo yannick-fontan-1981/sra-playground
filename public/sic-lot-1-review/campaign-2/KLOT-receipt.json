@@ -1,0 +1,2196 @@
+{
+  "code": "KLOT",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "frozenSourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "instrumentationSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 30459,
+  "rationaleAudit": {
+    "actions": 100,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 100,
+    "qualified": 0,
+    "gaps": 100,
+    "operations": 100,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 100,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 14,
+        "timeline": 14,
+        "completedAt": 14
+      },
+      {
+        "level": 2,
+        "actions": 16,
+        "timeline": 16,
+        "completedAt": 30
+      },
+      {
+        "level": 3,
+        "actions": 17,
+        "timeline": 17,
+        "completedAt": 47
+      },
+      {
+        "level": 4,
+        "actions": 16,
+        "timeline": 16,
+        "completedAt": 63
+      },
+      {
+        "level": 5,
+        "actions": 18,
+        "timeline": 18,
+        "completedAt": 81
+      },
+      {
+        "level": 6,
+        "actions": 19,
+        "timeline": 19,
+        "completedAt": 100
+      }
+    ]
+  },
+  "eventTrace": "a84fefc60c3deee06534e138ebcd8b10656469610f7a3cb33c8e1c16e53152c2",
+  "auditMs": 730,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 79,
+  "gaps": {
+    "continued": {
+      "count": 20,
+      "median": 35
+    },
+    "boundary": {
+      "count": 79,
+      "median": 332
+    }
+  },
+  "series": [
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    4,
+    3,
+    2,
+    3
+  ],
+  "pathKinds": [
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 4,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 4,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    }
+  ],
+  "effects": [
+    [
+      6,
+      {
+        "x": 28,
+        "y": 31
+      },
+      46,
+      [
+        3,
+        0,
+        39,
+        34
+      ],
+      1,
+      0,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      1
+    ],
+    [
+      1,
+      null,
+      2,
+      [
+        6,
+        0,
+        7,
+        0
+      ],
+      2,
+      0,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      1
+    ],
+    [
+      2,
+      null,
+      2,
+      [
+        9,
+        0,
+        10,
+        0
+      ],
+      2,
+      0,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      2
+    ],
+    [
+      3,
+      null,
+      2,
+      [
+        12,
+        0,
+        13,
+        0
+      ],
+      2,
+      0,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      3
+    ],
+    [
+      4,
+      null,
+      153,
+      [
+        15,
+        0,
+        47,
+        34
+      ],
+      5,
+      0,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      4
+    ],
+    [
+      1,
+      null,
+      2,
+      [
+        18,
+        0,
+        19,
+        0
+      ],
+      2,
+      0,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      5
+    ],
+    [
+      2,
+      null,
+      258,
+      [
+        21,
+        0,
+        47,
+        42
+      ],
+      5,
+      0,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 31
+      },
+      74,
+      [
+        16,
+        0,
+        47,
+        42
+      ],
+      1,
+      0,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      1,
+      null,
+      130,
+      [
+        16,
+        0,
+        28,
+        34
+      ],
+      5,
+      0,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 39
+      },
+      74,
+      [
+        16,
+        0,
+        31,
+        42
+      ],
+      1,
+      0,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      1,
+      null,
+      258,
+      [
+        16,
+        0,
+        34,
+        42
+      ],
+      5,
+      0,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 39
+      },
+      90,
+      [
+        16,
+        0,
+        47,
+        42
+      ],
+      1,
+      0,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      3,
+      null,
+      153,
+      [
+        24,
+        0,
+        47,
+        42
+      ],
+      5,
+      0,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      744,
+      [
+        2,
+        0,
+        47,
+        62
+      ],
+      7,
+      1,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 23
+      },
+      46,
+      [
+        3,
+        0,
+        31,
+        26
+      ],
+      1,
+      1,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      1
+    ],
+    [
+      1,
+      null,
+      258,
+      [
+        6,
+        0,
+        31,
+        26
+      ],
+      5,
+      1,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 31
+      },
+      90,
+      [
+        9,
+        0,
+        31,
+        34
+      ],
+      1,
+      1,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      2
+    ],
+    [
+      1,
+      null,
+      258,
+      [
+        12,
+        0,
+        31,
+        34
+      ],
+      5,
+      1,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 39
+      },
+      90,
+      [
+        15,
+        0,
+        39,
+        42
+      ],
+      1,
+      1,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      4
+    ],
+    [
+      1,
+      null,
+      258,
+      [
+        18,
+        0,
+        39,
+        42
+      ],
+      5,
+      1,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      258,
+      [
+        21,
+        0,
+        39,
+        42
+      ],
+      5,
+      1,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      5
+    ],
+    [
+      1,
+      null,
+      258,
+      [
+        24,
+        0,
+        39,
+        42
+      ],
+      5,
+      1,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      3,
+      null,
+      142,
+      [
+        16,
+        0,
+        39,
+        34
+      ],
+      5,
+      1,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      5
+    ],
+    [
+      4,
+      null,
+      142,
+      [
+        16,
+        0,
+        39,
+        34
+      ],
+      5,
+      1,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      4,
+      null,
+      142,
+      [
+        24,
+        0,
+        47,
+        34
+      ],
+      5,
+      1,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 23
+      },
+      90,
+      [
+        16,
+        0,
+        47,
+        34
+      ],
+      1,
+      1,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      2,
+      null,
+      258,
+      [
+        16,
+        0,
+        40,
+        34
+      ],
+      5,
+      1,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      258,
+      [
+        16,
+        0,
+        43,
+        42
+      ],
+      5,
+      1,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      4,
+      null,
+      153,
+      [
+        16,
+        0,
+        46,
+        42
+      ],
+      5,
+      1,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      983,
+      [
+        3,
+        0,
+        47,
+        62
+      ],
+      7,
+      2,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 39
+      },
+      46,
+      [
+        3,
+        0,
+        39,
+        42
+      ],
+      1,
+      2,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      1
+    ],
+    [
+      1,
+      null,
+      2,
+      [
+        6,
+        0,
+        7,
+        0
+      ],
+      2,
+      2,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      1
+    ],
+    [
+      2,
+      null,
+      2,
+      [
+        9,
+        0,
+        10,
+        0
+      ],
+      2,
+      2,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      2
+    ],
+    [
+      3,
+      null,
+      142,
+      [
+        12,
+        0,
+        39,
+        42
+      ],
+      5,
+      2,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      3
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 31
+      },
+      90,
+      [
+        15,
+        0,
+        47,
+        42
+      ],
+      1,
+      2,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      4
+    ],
+    [
+      1,
+      null,
+      2,
+      [
+        18,
+        0,
+        19,
+        0
+      ],
+      2,
+      2,
+      "P05",
+      "sic_move_masked_pieces",
+      "Distinguish the possible directional effects on the selected piece",
+      5
+    ],
+    [
+      2,
+      null,
+      258,
+      [
+        21,
+        0,
+        47,
+        42
+      ],
+      5,
+      2,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 15
+      },
+      90,
+      [
+        24,
+        0,
+        47,
+        42
+      ],
+      1,
+      2,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      1,
+      null,
+      142,
+      [
+        27,
+        0,
+        39,
+        26
+      ],
+      5,
+      2,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 23
+      },
+      106,
+      [
+        16,
+        0,
+        39,
+        34
+      ],
+      1,
+      2,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      4,
+      null,
+      286,
+      [
+        16,
+        0,
+        39,
+        34
+      ],
+      5,
+      2,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      4,
+      null,
+      286,
+      [
+        24,
+        0,
+        47,
+        34
+      ],
+      5,
+      2,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 39
+      },
+      106,
+      [
+        16,
+        0,
+        47,
+        42
+      ],
+      1,
+      2,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      1,
+      null,
+      258,
+      [
+        16,
+        0,
+        43,
+        42
+      ],
+      5,
+      2,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 39
+      },
+      90,
+      [
+        16,
+        0,
+        47,
+        42
+      ],
+      1,
+      2,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      3,
+      null,
+      153,
+      [
+        24,
+        0,
+        49,
+        42
+      ],
+      5,
+      2,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      1327,
+      [
+        3,
+        0,
+        49,
+        62
+      ],
+      7,
+      3,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 39
+      },
+      46,
+      [
+        3,
+        0,
+        31,
+        42
+      ],
+      1,
+      3,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      4,
+      null,
+      142,
+      [
+        6,
+        0,
+        39,
+        42
+      ],
+      5,
+      3,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      4,
+      null,
+      142,
+      [
+        9,
+        0,
+        47,
+        42
+      ],
+      5,
+      3,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 23
+      },
+      105,
+      [
+        12,
+        0,
+        47,
+        42
+      ],
+      1,
+      3,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      2,
+      null,
+      277,
+      [
+        15,
+        0,
+        31,
+        42
+      ],
+      5,
+      3,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 15
+      },
+      105,
+      [
+        16,
+        0,
+        31,
+        42
+      ],
+      1,
+      3,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      3,
+      null,
+      258,
+      [
+        16,
+        0,
+        31,
+        26
+      ],
+      5,
+      3,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 23
+      },
+      106,
+      [
+        16,
+        0,
+        47,
+        34
+      ],
+      1,
+      3,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      3,
+      null,
+      286,
+      [
+        24,
+        0,
+        47,
+        34
+      ],
+      5,
+      3,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      1,
+      null,
+      286,
+      [
+        24,
+        0,
+        39,
+        34
+      ],
+      5,
+      3,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 39
+      },
+      106,
+      [
+        24,
+        0,
+        47,
+        42
+      ],
+      1,
+      3,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      1,
+      null,
+      258,
+      [
+        32,
+        0,
+        47,
+        42
+      ],
+      5,
+      3,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 31
+      },
+      105,
+      [
+        16,
+        0,
+        47,
+        42
+      ],
+      1,
+      3,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      4,
+      null,
+      288,
+      [
+        16,
+        0,
+        43,
+        42
+      ],
+      5,
+      3,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      264,
+      [
+        24,
+        0,
+        46,
+        50
+      ],
+      5,
+      3,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      1043,
+      [
+        3,
+        0,
+        61,
+        62
+      ],
+      7,
+      4,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 31
+      },
+      30,
+      [
+        3,
+        0,
+        31,
+        34
+      ],
+      1,
+      4,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      2,
+      null,
+      130,
+      [
+        6,
+        0,
+        31,
+        42
+      ],
+      5,
+      4,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 15
+      },
+      89,
+      [
+        9,
+        0,
+        31,
+        42
+      ],
+      1,
+      4,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      2,
+      null,
+      277,
+      [
+        12,
+        0,
+        31,
+        34
+      ],
+      5,
+      4,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 7
+      },
+      121,
+      [
+        15,
+        0,
+        39,
+        34
+      ],
+      1,
+      4,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      3,
+      null,
+      286,
+      [
+        16,
+        0,
+        39,
+        18
+      ],
+      5,
+      4,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 23
+      },
+      106,
+      [
+        16,
+        0,
+        39,
+        34
+      ],
+      1,
+      4,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      1,
+      null,
+      142,
+      [
+        24,
+        0,
+        39,
+        34
+      ],
+      5,
+      4,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 39
+      },
+      90,
+      [
+        27,
+        0,
+        47,
+        42
+      ],
+      1,
+      4,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      1,
+      null,
+      258,
+      [
+        30,
+        0,
+        47,
+        42
+      ],
+      5,
+      4,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 39
+      },
+      74,
+      [
+        24,
+        0,
+        47,
+        42
+      ],
+      1,
+      4,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      4,
+      null,
+      130,
+      [
+        24,
+        0,
+        39,
+        42
+      ],
+      5,
+      4,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      4,
+      null,
+      130,
+      [
+        32,
+        0,
+        47,
+        42
+      ],
+      5,
+      4,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 23
+      },
+      89,
+      [
+        16,
+        0,
+        47,
+        42
+      ],
+      1,
+      4,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      2,
+      null,
+      277,
+      [
+        16,
+        0,
+        46,
+        42
+      ],
+      5,
+      4,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      4,
+      null,
+      288,
+      [
+        16,
+        0,
+        49,
+        42
+      ],
+      5,
+      4,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      264,
+      [
+        24,
+        0,
+        52,
+        50
+      ],
+      5,
+      4,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      1062,
+      [
+        3,
+        0,
+        52,
+        62
+      ],
+      7,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 23
+      },
+      30,
+      [
+        3,
+        0,
+        39,
+        26
+      ],
+      1,
+      5,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      4,
+      null,
+      130,
+      [
+        6,
+        0,
+        47,
+        26
+      ],
+      5,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 39
+      },
+      74,
+      [
+        9,
+        0,
+        47,
+        42
+      ],
+      1,
+      5,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      4,
+      null,
+      142,
+      [
+        12,
+        0,
+        47,
+        42
+      ],
+      5,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 28,
+        "y": 23
+      },
+      105,
+      [
+        15,
+        0,
+        47,
+        42
+      ],
+      1,
+      5,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      4,
+      null,
+      277,
+      [
+        18,
+        0,
+        47,
+        34
+      ],
+      5,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 7
+      },
+      120,
+      [
+        16,
+        0,
+        47,
+        34
+      ],
+      1,
+      5,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      2,
+      null,
+      277,
+      [
+        16,
+        0,
+        31,
+        26
+      ],
+      5,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      277,
+      [
+        16,
+        0,
+        31,
+        34
+      ],
+      5,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      277,
+      [
+        16,
+        0,
+        31,
+        42
+      ],
+      5,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 23
+      },
+      120,
+      [
+        16,
+        0,
+        47,
+        42
+      ],
+      1,
+      5,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      3,
+      null,
+      277,
+      [
+        24,
+        0,
+        47,
+        34
+      ],
+      5,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      1,
+      null,
+      277,
+      [
+        24,
+        0,
+        40,
+        34
+      ],
+      5,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 36,
+        "y": 39
+      },
+      105,
+      [
+        24,
+        0,
+        47,
+        42
+      ],
+      1,
+      5,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      1,
+      null,
+      258,
+      [
+        32,
+        0,
+        47,
+        42
+      ],
+      5,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 31
+      },
+      105,
+      [
+        16,
+        0,
+        49,
+        42
+      ],
+      1,
+      5,
+      "P05",
+      "sic_move_masked_pieces",
+      "Select the piece needed to clear or reach the opening",
+      5
+    ],
+    [
+      4,
+      null,
+      288,
+      [
+        16,
+        0,
+        52,
+        42
+      ],
+      5,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      264,
+      [
+        24,
+        0,
+        55,
+        50
+      ],
+      5,
+      5,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ],
+    [
+      2,
+      null,
+      287,
+      [
+        24,
+        0,
+        58,
+        62
+      ],
+      7,
+      6,
+      "P07",
+      "sic_move_masked_pieces",
+      "Follow the route while checking the full outline of each piece",
+      5
+    ]
+  ],
+  "decisions": {
+    "P05": 46,
+    "P07": 54
+  },
+  "usage": {
+    "sic_move_masked_pieces": 100
+  },
+  "actions": 100,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 100,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 3767,
+      "budget": {
+        "actions": 19,
+        "activeTimeMs": 15000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KLOT; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 14,
+      "ms": 4068,
+      "gameMs": 73,
+      "costs": {
+        "init": {
+          "ms": 741,
+          "count": 1
+        },
+        "advance": {
+          "ms": 2011,
+          "count": 14
+        },
+        "resume": {
+          "ms": 1032,
+          "count": 12
+        }
+      },
+      "graph": "19390f16d61caf478991a82279c5f5b759b37e0ebfb199cbba4ce95fd1cdd373",
+      "deltas": 3334,
+      "acquiredRecords": 14,
+      "nodes": 565,
+      "traceEvents": 80,
+      "prefixHash": "dc4a9799c3c3d1f25446955162c206dbfde15290e5f5e694e8d969fcb61174f3",
+      "scoredMs": 3875,
+      "settlementMs": 192
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 3481,
+      "budget": {
+        "actions": 21,
+        "activeTimeMs": 14000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KLOT; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 16,
+      "ms": 3883,
+      "gameMs": 95,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 2260,
+          "count": 16
+        },
+        "resume": {
+          "ms": 1253,
+          "count": 12
+        }
+      },
+      "graph": "c403bb05e7ce8355d8c3c9fd89183b5b1f23917f11d664fb8a406ecfdee49e26",
+      "deltas": 6062,
+      "acquiredRecords": 30,
+      "nodes": 731,
+      "traceEvents": 128,
+      "prefixHash": "9416bf3003337f9e38eb99b6892b76b45d7134a8f87d9314abeaae061256c57e",
+      "scoredMs": 3429,
+      "settlementMs": 454
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 4298,
+      "budget": {
+        "actions": 22,
+        "activeTimeMs": 15000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KLOT; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 17,
+      "ms": 4742,
+      "gameMs": 88,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 2923,
+          "count": 17
+        },
+        "resume": {
+          "ms": 1447,
+          "count": 15
+        }
+      },
+      "graph": "da5718fd27759b8b85981e89018d3c2ef32f14f129de85fc880336901b8ef391",
+      "deltas": 9488,
+      "acquiredRecords": 47,
+      "nodes": 954,
+      "traceEvents": 128,
+      "prefixHash": "c4c20c4ced12b62261e77cd66661f00f3746586967f7fca08a55ba81d575c6ca",
+      "scoredMs": 4412,
+      "settlementMs": 331
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 4209,
+      "budget": {
+        "actions": 21,
+        "activeTimeMs": 14000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KLOT; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 16,
+      "ms": 4632,
+      "gameMs": 85,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 2975,
+          "count": 16
+        },
+        "resume": {
+          "ms": 1284,
+          "count": 12
+        }
+      },
+      "graph": "d54c33c48d915a12886d94ece313004943a3c6beae2b777ce64c20e599f83805",
+      "deltas": 12248,
+      "acquiredRecords": 63,
+      "nodes": 1150,
+      "traceEvents": 128,
+      "prefixHash": "47159ed8850e996d250f4ef4ffcb2061223b8e9fdc7d69352e72c6053d9f50f7",
+      "scoredMs": 4266,
+      "settlementMs": 366
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 5185,
+      "budget": {
+        "actions": 23,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KLOT; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 18,
+      "ms": 5711,
+      "gameMs": 93,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 3728,
+          "count": 18
+        },
+        "resume": {
+          "ms": 1546,
+          "count": 14
+        }
+      },
+      "graph": "dc99b424b06c220c32f632faacd329f3c797bc851b2d0ebe2470db2bb9f5d9fe",
+      "deltas": 15467,
+      "acquiredRecords": 81,
+      "nodes": 1378,
+      "traceEvents": 128,
+      "prefixHash": "f2a2d4d687b76bf14af8d27c1c24e190087bc5e647bb57aa4d3cd7a572a5014f",
+      "scoredMs": 5189,
+      "settlementMs": 523
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 6056,
+      "budget": {
+        "actions": 24,
+        "activeTimeMs": 14000,
+        "source": "docs/architecture/sic-v8-validation.md :: KLOT niveau 6, préserver la marge de la réserve",
+        "timeBasis": "measured"
+      },
+      "actions": 19,
+      "ms": 6786,
+      "gameMs": 102,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 4246,
+          "count": 19
+        },
+        "resume": {
+          "ms": 1966,
+          "count": 14
+        }
+      },
+      "graph": "cecedd35baf75f095afa0d9e6b01a5f55af1d32bada1d166f82fdcf792bb98d9",
+      "deltas": 18702,
+      "acquiredRecords": 100,
+      "nodes": 1622,
+      "traceEvents": 128,
+      "prefixHash": "807f9bf3b61077499cc88a3bece0298d9b5cdd920dfbbc04f08848dbc556639c",
+      "scoredMs": 6368,
+      "settlementMs": 418
+    }
+  ],
+  "trace": "807f9bf3b61077499cc88a3bece0298d9b5cdd920dfbbc04f08848dbc556639c",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

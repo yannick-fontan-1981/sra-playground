@@ -1,0 +1,105 @@
+[
+  {
+    "game": "SS03",
+    "anchors": [
+      65,
+      66
+    ],
+    "fields": 6,
+    "changed": [],
+    "digests": {
+      "C5": "9f5db5dab8ed758449f49ed176e9f260f434053896f4f912a29fb8839f163f1b",
+      "C6": "9f5db5dab8ed758449f49ed176e9f260f434053896f4f912a29fb8839f163f1b"
+    }
+  },
+  {
+    "game": "DC22",
+    "anchors": [
+      194,
+      195,
+      196,
+      373,
+      374,
+      375,
+      376,
+      377,
+      378,
+      379,
+      380,
+      381,
+      382,
+      383,
+      384,
+      460,
+      461,
+      462
+    ],
+    "fields": 54,
+    "changed": [],
+    "digests": {
+      "C5": "62159ce693b1d78164db6608482f52f1266fcacd03b74b0a8ba40e3f7b8e93cb",
+      "C6": "62159ce693b1d78164db6608482f52f1266fcacd03b74b0a8ba40e3f7b8e93cb"
+    }
+  },
+  {
+    "game": "REGN",
+    "anchors": [
+      31
+    ],
+    "fields": 3,
+    "changed": [],
+    "digests": {
+      "C5": "16e451203933efb922edfa3ce76cf0198b160bb373b9f8d482f6b57e34eb63f9",
+      "C6": "16e451203933efb922edfa3ce76cf0198b160bb373b9f8d482f6b57e34eb63f9"
+    }
+  },
+  {
+    "game": "G50T",
+    "anchors": [
+      280
+    ],
+    "fields": 3,
+    "changed": [],
+    "digests": {
+      "C5": "6eb4ddfdea7db51fc208d46758e10b9b56ad036956a244a9ed0092a8a905164f",
+      "C6": "6eb4ddfdea7db51fc208d46758e10b9b56ad036956a244a9ed0092a8a905164f"
+    }
+  },
+  {
+    "game": "SS04",
+    "anchors": [
+      130,
+      131
+    ],
+    "fields": 9,
+    "changed": [],
+    "digests": {
+      "C5": "ae2d0ae7b3f75ba7b19a0bb0327c7f1127f4313951dc7fe9be8ff4a6d3a7a7ea",
+      "C6": "ae2d0ae7b3f75ba7b19a0bb0327c7f1127f4313951dc7fe9be8ff4a6d3a7a7ea"
+    }
+  },
+  {
+    "game": "GORI",
+    "anchors": [
+      13
+    ],
+    "fields": 3,
+    "changed": [],
+    "digests": {
+      "C5": "46e4a38de5e8b0306f4265967b4e13040a4d177847cddbb58142ac15c8af6fe6",
+      "C6": "46e4a38de5e8b0306f4265967b4e13040a4d177847cddbb58142ac15c8af6fe6"
+    }
+  },
+  {
+    "game": "KLOT",
+    "anchors": [
+      14
+    ],
+    "fields": 3,
+    "changed": [],
+    "digests": {
+      "C5": "cb7376a3410114c0763812cd6c5a3cedcb1bdaeceadb0fc63fc67f7cf7e5313b",
+      "C6": "cb7376a3410114c0763812cd6c5a3cedcb1bdaeceadb0fc63fc67f7cf7e5313b"
+    }
+  }
+]

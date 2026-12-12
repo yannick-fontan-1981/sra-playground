@@ -1,0 +1,2514 @@
+{
+  "code": "REGN",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "frozenSourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
+  "instrumentationSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 50124,
+  "rationaleAudit": {
+    "actions": 132,
+    "unavailable": 2,
+    "missingWhy": 2,
+    "restatedPlan": 0,
+    "missingChoice": 2,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 132,
+    "qualified": 0,
+    "gaps": 132,
+    "operations": 132,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 132,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 2,
+        "timeline": 2,
+        "completedAt": 2
+      },
+      {
+        "level": 2,
+        "actions": 7,
+        "timeline": 7,
+        "completedAt": 9
+      },
+      {
+        "level": 3,
+        "actions": 10,
+        "timeline": 10,
+        "completedAt": 19
+      },
+      {
+        "level": 4,
+        "actions": 59,
+        "timeline": 59,
+        "completedAt": 78
+      },
+      {
+        "level": 5,
+        "actions": 26,
+        "timeline": 26,
+        "completedAt": 104
+      },
+      {
+        "level": 6,
+        "actions": 28,
+        "timeline": 28,
+        "completedAt": 132
+      }
+    ]
+  },
+  "eventTrace": "413c2dd54c102fee9c72e00e2f2ad7b101d69c4d2a7aef52f9196b73dfa236bb",
+  "auditMs": 1909,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 131,
+  "gaps": {
+    "continued": {
+      "count": 0,
+      "median": null
+    },
+    "boundary": {
+      "count": 131,
+      "median": 342
+    }
+  },
+  "series": [],
+  "pathKinds": [],
+  "effects": [
+    [
+      3,
+      null,
+      141,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      21,
+      0,
+      "probe_unmeasured_input",
+      "sic_compare_available_controls",
+      "Test a visible input before assigning its effect",
+      1
+    ],
+    [
+      4,
+      null,
+      243,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      36,
+      1,
+      "compare_alternative",
+      "sic_compare_available_controls",
+      "Test the other input after a distinct observed displacement",
+      2
+    ],
+    [
+      3,
+      null,
+      174,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      26,
+      1,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      174,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      35,
+      1,
+      "compare_alternative",
+      "sic_compare_available_controls",
+      "Test the other input after a distinct observed displacement",
+      2
+    ],
+    [
+      3,
+      null,
+      174,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      26,
+      1,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      174,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      35,
+      1,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      181,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      29,
+      1,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      154,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      42,
+      1,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      269,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      64,
+      2,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      0,
+      null,
+      30,
+      2,
+      "probe_unmeasured_input",
+      "sic_compare_available_controls",
+      "Test a visible input before assigning its effect",
+      1
+    ],
+    [
+      3,
+      null,
+      0,
+      null,
+      30,
+      2,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      227,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      29,
+      2,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      202,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      42,
+      2,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      96,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      54,
+      2,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      260,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      65,
+      2,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      227,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      29,
+      2,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      232,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      42,
+      2,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      93,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      54,
+      2,
+      "compare_alternative",
+      "sic_compare_available_controls",
+      "Test the other input after a distinct observed displacement",
+      2
+    ],
+    [
+      3,
+      null,
+      314,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      71,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      0,
+      null,
+      38,
+      3,
+      "probe_unmeasured_input",
+      "sic_compare_available_controls",
+      "Test a visible input before assigning its effect",
+      1
+    ],
+    [
+      3,
+      null,
+      0,
+      null,
+      38,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      188,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      47,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      249,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      63,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      3,
+      null,
+      188,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      47,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      249,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      66,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      3,
+      null,
+      188,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      47,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      249,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      66,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      0,
+      null,
+      38,
+      3,
+      "confirmControl",
+      "sic_test_prepared_effects",
+      "Predict and independently repeat the B-only control",
+      4
+    ],
+    [
+      7,
+      null,
+      0,
+      null,
+      1,
+      3,
+      "frontierProbe",
+      "sic_test_prepared_effects",
+      "Try a previously unmeasured control at its selected configuration",
+      1
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "frontierRoute",
+      "sic_test_prepared_effects",
+      "Return along witnessed edges to an unanswered experiment",
+      2
+    ],
+    [
+      3,
+      null,
+      188,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      47,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      249,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      66,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "frontierRoute",
+      "sic_test_prepared_effects",
+      "Return along witnessed edges to an unanswered experiment",
+      2
+    ],
+    [
+      3,
+      null,
+      188,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      47,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      7,
+      null,
+      249,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      1,
+      3,
+      "testMechanismMobility",
+      "sic_test_prepared_effects",
+      "Test an untried control for moving a persistent part after a repeated return",
+      3
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "frontierRoute",
+      "sic_test_prepared_effects",
+      "Return along witnessed edges to an unanswered experiment",
+      2
+    ],
+    [
+      4,
+      null,
+      264,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      41,
+      3,
+      "testMechanismMobility",
+      "sic_test_prepared_effects",
+      "Test an untried control for moving a persistent part after a repeated return",
+      3
+    ],
+    [
+      3,
+      null,
+      214,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      52,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      196,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      67,
+      3,
+      "test_composition",
+      "sic_test_observed_compositions",
+      "Test an underexplored continuation of the observed action sequence",
+      4
+    ],
+    [
+      4,
+      null,
+      342,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      77,
+      3,
+      "test_composition",
+      "sic_test_observed_compositions",
+      "Test an underexplored continuation of the observed action sequence",
+      4
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      188,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      47,
+      3,
+      "reconfigureMechanism",
+      "sic_test_prepared_effects",
+      "Test whether moving a mechanism opens access beyond a stagnant return",
+      4
+    ],
+    [
+      3,
+      null,
+      249,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      66,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      188,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      47,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      249,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      66,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      188,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      47,
+      3,
+      "reconfigureMechanism",
+      "sic_test_prepared_effects",
+      "Test whether moving a mechanism opens access beyond a stagnant return",
+      4
+    ],
+    [
+      3,
+      null,
+      249,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      66,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      188,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      47,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      249,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      66,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      0,
+      null,
+      38,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      0,
+      null,
+      38,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "frontierRoute",
+      "sic_test_prepared_effects",
+      "Return along witnessed edges to an unanswered experiment",
+      2
+    ],
+    [
+      7,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      1,
+      3,
+      "testMechanismMobility",
+      "sic_test_prepared_effects",
+      "Test an untried control for moving a persistent part after a repeated return",
+      3
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "frontierRoute",
+      "sic_test_prepared_effects",
+      "Return along witnessed edges to an unanswered experiment",
+      2
+    ],
+    [
+      4,
+      null,
+      264,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      41,
+      3,
+      "frontierRoute",
+      "sic_test_prepared_effects",
+      "Return along witnessed edges to an unanswered experiment",
+      2
+    ],
+    [
+      7,
+      null,
+      265,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      1,
+      3,
+      "unreadIndicator",
+      "sic_test_prepared_effects",
+      "Test a command while the possible arrival of this subject is displayed",
+      3
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "frontierRoute",
+      "sic_test_prepared_effects",
+      "Return along witnessed edges to an unanswered experiment",
+      2
+    ],
+    [
+      4,
+      null,
+      264,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      41,
+      3,
+      "frontierRoute",
+      "sic_test_prepared_effects",
+      "Return along witnessed edges to an unanswered experiment",
+      2
+    ],
+    [
+      4,
+      null,
+      201,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      49,
+      3,
+      "unreadIndicator",
+      "sic_test_prepared_effects",
+      "Test a command while the possible arrival of this subject is displayed",
+      3
+    ],
+    [
+      3,
+      null,
+      222,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      63,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "confirmA",
+      "sic_test_prepared_effects",
+      "Recreate the preparation of the controlled experiment",
+      5
+    ],
+    [
+      3,
+      null,
+      188,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      47,
+      3,
+      "confirmB",
+      "sic_test_prepared_effects",
+      "Test the prediction for B after the preparation",
+      6
+    ],
+    [
+      3,
+      null,
+      249,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      66,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      7,
+      null,
+      0,
+      null,
+      1,
+      3,
+      "confirmControl",
+      "sic_test_prepared_effects",
+      "Predict and independently repeat the B-only control",
+      4
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "frontierRoute",
+      "sic_test_prepared_effects",
+      "Return along witnessed edges to an unanswered experiment",
+      2
+    ],
+    [
+      3,
+      null,
+      188,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      47,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      249,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      66,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      4,
+      null,
+      245,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      34,
+      3,
+      "frontierRoute",
+      "sic_test_prepared_effects",
+      "Return along witnessed edges to an unanswered experiment",
+      2
+    ],
+    [
+      4,
+      null,
+      264,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      41,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      214,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      52,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      159,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      64,
+      3,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      356,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      78,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      0,
+      null,
+      46,
+      4,
+      "probe_unmeasured_input",
+      "sic_compare_available_controls",
+      "Test a visible input before assigning its effect",
+      1
+    ],
+    [
+      3,
+      null,
+      0,
+      null,
+      46,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      276,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      39,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      276,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      53,
+      4,
+      "compare_alternative",
+      "sic_compare_available_controls",
+      "Test the other input after a distinct observed displacement",
+      2
+    ],
+    [
+      3,
+      null,
+      0,
+      null,
+      46,
+      4,
+      "P05",
+      "sic_recheck_directional_controls",
+      "Test an available control in the current interface",
+      1
+    ],
+    [
+      4,
+      null,
+      276,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      39,
+      4,
+      "P05",
+      "sic_recheck_directional_controls",
+      "Test an available control in the current interface",
+      1
+    ],
+    [
+      3,
+      null,
+      276,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      53,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      276,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      39,
+      4,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      262,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      46,
+      4,
+      "testMechanismMobility",
+      "sic_test_prepared_effects",
+      "Test an untried control for moving a persistent part after a repeated return",
+      3
+    ],
+    [
+      4,
+      null,
+      344,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      61,
+      4,
+      "test_composition",
+      "sic_test_observed_compositions",
+      "Test an underexplored continuation of the observed action sequence",
+      4
+    ],
+    [
+      7,
+      null,
+      0,
+      null,
+      1,
+      4,
+      "testMechanismMobility",
+      "sic_test_prepared_effects",
+      "Test an untried control for moving a persistent part after a repeated return",
+      4
+    ],
+    [
+      4,
+      null,
+      276,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      39,
+      4,
+      "territorialAccess",
+      "sic_test_prepared_effects",
+      "Test an access to a region beyond the measured walking boundary",
+      3
+    ],
+    [
+      7,
+      null,
+      276,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      1,
+      4,
+      "territorialAccess",
+      "sic_test_prepared_effects",
+      "Test an access to a region beyond the measured walking boundary",
+      3
+    ],
+    [
+      4,
+      null,
+      276,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      39,
+      4,
+      "configuredTransfer",
+      "sic_test_prepared_effects",
+      "Test the predicted destination and next move after configuring two sites",
+      3
+    ],
+    [
+      4,
+      null,
+      262,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      46,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      274,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      57,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      321,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      73,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      276,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      39,
+      4,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      262,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      46,
+      4,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      344,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      61,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      276,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      39,
+      4,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      262,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      46,
+      4,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      3,
+      null,
+      274,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      57,
+      4,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      3,
+      null,
+      181,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      63,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      174,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      69,
+      4,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      425,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      89,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      321,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      42,
+      5,
+      "probe_unmeasured_input",
+      "sic_compare_available_controls",
+      "Test a visible input before assigning its effect",
+      1
+    ],
+    [
+      3,
+      null,
+      321,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      61,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      0,
+      null,
+      40,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      321,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      42,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      4,
+      null,
+      266,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      54,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      382,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      71,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      321,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      42,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      266,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      54,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      190,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      67,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      412,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      86,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      321,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      42,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      266,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      54,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      190,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      67,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      255,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      82,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      358,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      98,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      321,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      42,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      266,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      54,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      190,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      67,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      255,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      82,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      94,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      88,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      373,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      98,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      321,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      42,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      266,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      54,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      190,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      67,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      255,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      82,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      94,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      88,
+      5,
+      "revisit_input_frontier",
+      "sic_public_input_exploration",
+      "Revisit a board with an untested command",
+      2
+    ],
+    [
+      4,
+      null,
+      149,
+      [
+        1,
+        1,
+        62,
+        62
+      ],
+      97,
+      5,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      153,
+      [
+        0,
+        1,
+        63,
+        63
+      ],
+      115,
+      6,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ]
+  ],
+  "decisions": {
+    "probe_unmeasured_input": 5,
+    "compare_alternative": 4,
+    "witnessedPreview": 25,
+    "compare_public_input": 43,
+    "revisit_input_frontier": 23,
+    "confirmControl": 2,
+    "frontierProbe": 1,
+    "frontierRoute": 10,
+    "testMechanismMobility": 5,
+    "test_composition": 3,
+    "reconfigureMechanism": 2,
+    "unreadIndicator": 2,
+    "confirmA": 1,
+    "confirmB": 1,
+    "P05": 2,
+    "territorialAccess": 2,
+    "configuredTransfer": 1
+  },
+  "usage": {
+    "sic_compare_available_controls": 9,
+    "sic_test_prepared_effects": 52,
+    "sic_public_input_exploration": 66,
+    "sic_test_observed_compositions": 3,
+    "sic_recheck_directional_controls": 2
+  },
+  "actions": 132,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 132,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 1049,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 2,
+      "ms": 1171,
+      "gameMs": 78,
+      "costs": {
+        "init": {
+          "ms": 638,
+          "count": 1
+        },
+        "advance": {
+          "ms": 290,
+          "count": 2
+        },
+        "resume": {
+          "ms": 85,
+          "count": 1
+        }
+      },
+      "graph": "a94977e558e1ba47f3e1826e2420aef13d44ea0ed9fb1a0e98522e88a8ec547b",
+      "deltas": 853,
+      "acquiredRecords": 2,
+      "nodes": 433,
+      "traceEvents": 12,
+      "prefixHash": "b00a56adad8180b9427c0ca84381383b025d051ab96a5c8ec1e9f01a1090c26c",
+      "scoredMs": 1001,
+      "settlementMs": 170
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 1690,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 7,
+      "ms": 2215,
+      "gameMs": 277,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 964,
+          "count": 7
+        },
+        "resume": {
+          "ms": 582,
+          "count": 7
+        }
+      },
+      "graph": "9dc188f9aebc03989ebc37c680e7002a7295b6e59c20f50be7ff737450108133",
+      "deltas": 2412,
+      "acquiredRecords": 9,
+      "nodes": 502,
+      "traceEvents": 57,
+      "prefixHash": "f2864f915cf19426bc41c71361b247a363cb76d51d8252e23f814e38aef879ee",
+      "scoredMs": 1926,
+      "settlementMs": 289
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 2616,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 10,
+      "ms": 3524,
+      "gameMs": 476,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1551,
+          "count": 10
+        },
+        "resume": {
+          "ms": 808,
+          "count": 10
+        }
+      },
+      "graph": "ec85e3e9e447c6d75437b7059781aef48f4ea546a29e3edcd8c64159e1dfccec",
+      "deltas": 4662,
+      "acquiredRecords": 19,
+      "nodes": 621,
+      "traceEvents": 118,
+      "prefixHash": "dee893afe0971cf764557d0b0aec960e61395f6bad1f017f20ea11d7c7c02ccb",
+      "scoredMs": 3212,
+      "settlementMs": 313
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 16894,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 59,
+      "ms": 22236,
+      "gameMs": 4135,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 9170,
+          "count": 59
+        },
+        "resume": {
+          "ms": 4865,
+          "count": 59
+        }
+      },
+      "graph": "97f6925f3035701b8d8d2ae2749e7f23418148792ebe995fd3a00e0f86657f43",
+      "deltas": 17863,
+      "acquiredRecords": 78,
+      "nodes": 1273,
+      "traceEvents": 128,
+      "prefixHash": "8216a5a899ed063ab3b803d2effccb56496ec5b0c91924fa88952bfb5463c2b9",
+      "scoredMs": 21876,
+      "settlementMs": 360
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 7131,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 26,
+      "ms": 9691,
+      "gameMs": 1550,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 4334,
+          "count": 26
+        },
+        "resume": {
+          "ms": 1851,
+          "count": 26
+        }
+      },
+      "graph": "97a4b7533003cdbc1f9dbd76fea06942f488d553fe953ed2a54e2b190d2cd3d1",
+      "deltas": 23678,
+      "acquiredRecords": 104,
+      "nodes": 1554,
+      "traceEvents": 128,
+      "prefixHash": "73f7e1a058f29438a1796ea0af78f4b12d61288a3364945360c525f6460d178b",
+      "scoredMs": 9272,
+      "settlementMs": 419
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 7019,
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "actions": 28,
+      "ms": 10657,
+      "gameMs": 1674,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 4775,
+          "count": 28
+        },
+        "resume": {
+          "ms": 1462,
+          "count": 28
+        }
+      },
+      "graph": "a425a68b17732a6879a5e814d937a262af1a3614af384f0202b7994d21426b4b",
+      "deltas": 29928,
+      "acquiredRecords": 132,
+      "nodes": 1840,
+      "traceEvents": 128,
+      "prefixHash": "da4ea6f5c5907f172d7ba57c080bb7ba44d6cad3bed85579c19a7808e0885807",
+      "scoredMs": 10093,
+      "settlementMs": 565
+    }
+  ],
+  "trace": "da4ea6f5c5907f172d7ba57c080bb7ba44d6cad3bed85579c19a7808e0885807",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

@@ -1,0 +1,918 @@
+{
+  "source": "6e3dd6d361a2ec8b8777997a60adaec6c9e80d42",
+  "run": 48863777262,
+  "panelSource": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+  "panelRun": 48861673390,
+  "centerRun": 48862095903,
+  "sources": {
+    "AMZE": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "CAVA": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "CLRS": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "DAME": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "ELAS": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "KA59": "cd957c95092a98fb74feb2cf9cf8b2ace0dbf1a9",
+    "LF52": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "LIFE": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "LKEY": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "LP85": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "POLA": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "PRTL": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "SIGN": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "SMLP": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "SS01": "6e3dd6d361a2ec8b8777997a60adaec6c9e80d42",
+    "SS05": "6e3dd6d361a2ec8b8777997a60adaec6c9e80d42",
+    "STCK": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "SU15": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "SYME": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "TN36": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "WEAV": "c390dfdcac24d9c75791ca1767e735ce235ab267"
+  },
+  "trees": {
+    "AMZE": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "CAVA": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "CLRS": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "DAME": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "ELAS": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "KA59": "e2a099273290a9b65c2fa279015776445a51319f230fa709424776efaf1983db",
+    "LF52": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "LIFE": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "LKEY": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "LP85": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "POLA": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "PRTL": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "SIGN": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "SMLP": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "SS01": "eba446215fb77e985ccd6ecfb3d795b34548bffbcf00197450c20d0c7e878dbe",
+    "SS05": "eba446215fb77e985ccd6ecfb3d795b34548bffbcf00197450c20d0c7e878dbe",
+    "STCK": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "SU15": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "SYME": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "TN36": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3",
+    "WEAV": "6f73fba40cc8c0a8f0200441a5e07e7778dcc041adea4462a4a7e9d652ec7df3"
+  },
+  "renewed": {
+    "PRTL": {
+      "Observed": [
+        102
+      ]
+    },
+    "STCK": {
+      "Observed": [
+        27
+      ]
+    },
+    "KA59": {
+      "Check": [
+        1,
+        3,
+        14
+      ]
+    }
+  },
+  "rechecked": {
+    "PRTL": {
+      "Observed": [
+        102
+      ]
+    },
+    "STCK": {
+      "Observed": [
+        27
+      ]
+    },
+    "KA59": {
+      "Check": [
+        3,
+        14
+      ]
+    },
+    "SS01": {
+      "Why": [
+        434
+      ],
+      "Check": [
+        440
+      ],
+      "Observed": []
+    },
+    "SS05": {
+      "Why": [
+        19,
+        314,
+        391,
+        392,
+        393
+      ],
+      "Check": [
+        383,
+        388
+      ],
+      "Observed": [
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        385,
+        386,
+        387,
+        388,
+        390
+      ]
+    }
+  },
+  "renewals": {
+    "PRTL": {
+      "Observed": "La position de la charge complète l’alignement sans perdre la plaque ni le passage à A102."
+    },
+    "STCK": {
+      "Observed": "La base et ses trois couches distinguent le déplacement du retrait."
+    },
+    "KA59": {
+      "Check": "Le clic et les marques utilisent le même centre. A1 conserve son texte. A3 et A14 identifient les deux centres."
+    },
+    "SS01": {
+      "Why": "Les deux positions de poussée et le rôle du partenaire restent explicites dans la version plus courte.",
+      "Check": "La case libérée est celle du départ de l’objet. La position du partenaire est conservée."
+    },
+    "SS05": {
+      "Why": "L’action situe le prochain alignement ou l’approche du passage dans la séquence. Les conditions restent explicites.",
+      "Check": "Les correspondances entre objets et positions restent ordonnées. Les marques maintenues et la condition de passage sont vérifiées.",
+      "Observed": "La position et le rôle de chaque occupant complètent le décompte des appuis."
+    }
+  },
+  "reserves": {
+    "LF52": {
+      "Observed": "La formule « loaded outline » omet l’alternative entre pièce et appui et ne nomme plus la direction. Conserver le texte hérité."
+    }
+  },
+  "votes": [
+    {
+      "game": "KA59",
+      "channel": "Why",
+      "actions": [
+        1,
+        3,
+        14
+      ],
+      "reason": "Le centre cliqué identifie la pièce utile au prochain pas. La commande et la destination donnent la raison de sélectionner maintenant."
+    },
+    {
+      "game": "KA59",
+      "channel": "Observed",
+      "actions": [
+        1,
+        3,
+        14
+      ],
+      "reason": "Les deux centres changent, les deux silhouettes restent fixes. Le pixel séparé est signalé sans lui attribuer de fonction."
+    },
+    {
+      "game": "PRTL",
+      "channel": "Observed",
+      "actions": [
+        84,
+        90,
+        92,
+        107
+      ],
+      "reason": "Le retour situe la charge tenue ou transférée et sépare les appuis attestés du passage éventuellement masqué. À A107 l'ouverture reste incertaine."
+    },
+    {
+      "game": "STCK",
+      "channel": "Observed",
+      "actions": [
+        28,
+        38,
+        39
+      ],
+      "reason": "Une base libérée ne prouve pas une disparition. A38 suit les dix couches déplacées. A28 et A39 exigent une séquence stable avant la transition."
+    },
+    {
+      "game": "LF52",
+      "channel": "Observed",
+      "actions": [
+        24,
+        26,
+        28,
+        51,
+        53,
+        55,
+        57,
+        69,
+        71,
+        73,
+        75,
+        77,
+        79,
+        81,
+        92,
+        111,
+        142,
+        163,
+        217,
+        224,
+        257,
+        259,
+        282,
+        318,
+        332,
+        578
+      ],
+      "reason": "Le départ, le milieu vidé et l'arrivée sont vérifiés séparément. Le décompte avant et après porte sur le groupe suivi et distingue les pièces hors champ."
+    },
+    {
+      "game": "LF52",
+      "channel": "Observed",
+      "actions": [
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        49,
+        99,
+        339,
+        358
+      ],
+      "reason": "Un ou deux contours sans charge sont suivis entre deux positions précises. La translation d'une case respecte la direction de l'hérité."
+    },
+    {
+      "game": "SU15",
+      "channel": "Why",
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "reason": "Le premier essai mesure portée et coût. Ensuite la distance atteinte et la dépense précédente justifient le point choisi vers le cadre."
+    },
+    {
+      "game": "SU15",
+      "channel": "Check",
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reason": "Le centre prévu, la barre à regarder et la dépense mesurée sont distingués. Le test de fin n'intervient qu'à l'approche du cadre."
+    },
+    {
+      "game": "SU15",
+      "channel": "Observed",
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "reason": "L'arrivée du carré, la réduction de la barre et le solde sont mesurés sur les deux images. Un changement de pixels seul ne suffirait pas."
+    },
+    {
+      "game": "SU15",
+      "channel": "Check",
+      "actions": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "reason": "Le test nomme les deux carrés à suivre ou le carré et le récepteur. Il ne présuppose ni fusion ni fin de niveau."
+    },
+    {
+      "game": "SU15",
+      "channel": "Observed",
+      "actions": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "reason": "Les deux entrées et le résultat, ou les positions et l'écart, expliquent la suite. Les fusions qui contredisent le rapprochement prévu sont signalées."
+    },
+    {
+      "game": "SYME",
+      "channel": "Why",
+      "actions": [
+        1,
+        10,
+        11,
+        22,
+        24
+      ],
+      "reason": "La couleur à corriger et sa correspondance sont localisées. La règle départage les réparations à égalité et le clic reste un essai."
+    },
+    {
+      "game": "SYME",
+      "channel": "Check",
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "reason": "Le lecteur peut viser la cellule exacte et contrôler la transition de couleur et l'invariance du reste du motif."
+    },
+    {
+      "game": "SYME",
+      "channel": "Observed",
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "reason": "Chaque image citée montre la recoloration complète. Les pixels périphériques changés sont comptés à part, y compris aux six fins de niveau."
+    },
+    {
+      "game": "TN36",
+      "channel": "Check",
+      "actions": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        66,
+        67,
+        68,
+        69,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        133,
+        134,
+        135,
+        136,
+        137
+      ],
+      "reason": "L'étape, le rang du réglage et ses coordonnées associent l'état demandé au bon interrupteur. La pièce et les autres réglages doivent rester fixes."
+    },
+    {
+      "game": "TN36",
+      "channel": "Check",
+      "actions": [
+        20,
+        50,
+        72,
+        98
+      ],
+      "reason": "Le contrôle situe le contour bleu et le bouton visé, sans confondre changement de sélection et déplacement des symboles."
+    },
+    {
+      "game": "TN36",
+      "channel": "Observed",
+      "actions": [
+        20,
+        50,
+        72,
+        98
+      ],
+      "reason": "Le contour de sélection rejoint effectivement le bouton prévu et les symboles restent visibles aux mêmes positions."
+    },
+    {
+      "game": "WEAV",
+      "channel": "Why",
+      "actions": [
+        27,
+        55,
+        79,
+        119,
+        159,
+        199
+      ],
+      "reason": "Le choix du sens est relié à un mouvement observé, à la case à terminer et à la couleur attendue."
+    },
+    {
+      "game": "WEAV",
+      "channel": "Check",
+      "actions": [
+        19,
+        22,
+        25,
+        27,
+        46,
+        47,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        69,
+        70,
+        71,
+        73,
+        74,
+        75,
+        78,
+        79,
+        101,
+        102,
+        104,
+        107,
+        108,
+        111,
+        113,
+        114,
+        116,
+        117,
+        119,
+        141,
+        142,
+        143,
+        147,
+        148,
+        149,
+        151,
+        153,
+        154,
+        156,
+        157,
+        159,
+        181,
+        183,
+        184,
+        186,
+        187,
+        188,
+        192,
+        193,
+        194,
+        196,
+        197,
+        199
+      ],
+      "reason": "La coordonnée du croisement et la couleur centrale permettent de distinguer l'arrivée du trait du résultat visuel."
+    },
+    {
+      "game": "WEAV",
+      "channel": "Observed",
+      "actions": [
+        19,
+        22,
+        25,
+        27,
+        46,
+        47,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        69,
+        70,
+        71,
+        73,
+        74,
+        75,
+        78,
+        79,
+        101,
+        102,
+        104,
+        107,
+        108,
+        111,
+        113,
+        114,
+        116,
+        117,
+        119,
+        141,
+        142,
+        143,
+        147,
+        148,
+        149,
+        151,
+        153,
+        154,
+        156,
+        157,
+        159,
+        181,
+        183,
+        184,
+        186,
+        187,
+        188,
+        192,
+        193,
+        194,
+        196,
+        197,
+        199
+      ],
+      "reason": "Le retour situe le croisement et la couleur obtenue. Quand les centres correspondent déjà, il sépare cette observation de la validation officielle."
+    },
+    {
+      "game": "WEAV",
+      "channel": "Observed",
+      "actions": [
+        58,
+        65,
+        66,
+        81,
+        84,
+        87,
+        92,
+        98,
+        123,
+        126,
+        129,
+        133,
+        137,
+        139,
+        162,
+        168,
+        169,
+        173,
+        176,
+        179
+      ],
+      "reason": "La ligne a avancé. La couleur encore requise de l'autre ligne rend explicite ce qui reste à réaliser."
+    },
+    {
+      "game": "LIFE",
+      "channel": "Check",
+      "actions": [
+        35,
+        36
+      ],
+      "reason": "La pièce est repérée et doit rester fixe pendant la rotation interne. Seul le second essai annonce le sens et l'angle."
+    },
+    {
+      "game": "LP85",
+      "channel": "Check",
+      "actions": [
+        184
+      ],
+      "reason": "Le point de clic permet de relier la permutation à tester au contrôle effectivement choisi."
+    },
+    {
+      "game": "SIGN",
+      "channel": "Check",
+      "actions": [
+        16
+      ],
+      "reason": "Le départ et l'arrivée apparaissent en même temps que la condition de compteur inchangé."
+    },
+    {
+      "game": "POLA",
+      "channel": "Observed",
+      "actions": [
+        28
+      ],
+      "reason": "Le quart de tour est localisé, la nouvelle case est distinguée de la cible restée vide sur cinq images."
+    },
+    {
+      "game": "DAME",
+      "channel": "Why",
+      "actions": [
+        44,
+        57
+      ],
+      "reason": "Les deux marques appariées, la position de départ et la sortie possible distinguent la capture d'un transfert encore à éprouver."
+    },
+    {
+      "game": "SMLP",
+      "channel": "Why",
+      "actions": [
+        1
+      ],
+      "reason": "Les deux trajets sont inégaux. Conserver le réglage permet de comparer les arrivées au même récepteur."
+    },
+    {
+      "game": "SMLP",
+      "channel": "Observed",
+      "actions": [
+        1,
+        59
+      ],
+      "reason": "Les couleurs relient les 49e et 65e images aux deux arrivées. À la fin, les cinq couleurs sont rapprochées sur les images 72 et 73."
+    },
+    {
+      "game": "CAVA",
+      "channel": "Check",
+      "actions": [
+        1
+      ],
+      "reason": "Le point d'arrivée est situé et le contrôle compare les nouveaux repères lumineux aux précédents."
+    },
+    {
+      "game": "SS01",
+      "channel": "Why",
+      "actions": [
+        13,
+        15,
+        26,
+        28
+      ],
+      "reason": "La direction rapproche la pièce de la marque. L'arrivée de ce pas est explicitement séparée du contact encore à tester."
+    },
+    {
+      "game": "SS01",
+      "channel": "Check",
+      "actions": [
+        13,
+        15,
+        26,
+        28
+      ],
+      "reason": "Le départ, la case attendue et le contrôle des autres changements sont vérifiables avant de poursuivre."
+    },
+    {
+      "game": "SS01",
+      "channel": "Observed",
+      "actions": [
+        15,
+        26,
+        28
+      ],
+      "reason": "Le déplacement mesuré est retrouvé. Les autres cellules modifiées sont situées, ce qui impose de recontrôler le trajet sans présumer l'effet du contact."
+    },
+    {
+      "game": "SS05",
+      "channel": "Why",
+      "actions": [
+        320,
+        329
+      ],
+      "reason": "Une marque est libérée pour permettre un alignement. A329 part de la marque déjà libre après A328 et garde l'ouverture conditionnelle."
+    },
+    {
+      "game": "SS05",
+      "channel": "Observed",
+      "actions": [
+        384
+      ],
+      "reason": "La pièce en ligne 15, colonne 7 et le motif en ligne 7, colonne 8 occupent toujours les deux marques en plus de la nouvelle occupation."
+    }
+  ]
+}

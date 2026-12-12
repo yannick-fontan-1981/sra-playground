@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { operationKey } from './sic-lot1-proof-operations.mjs';
 
 export const hash = s => createHash('sha256').update(s).digest('hex');
 const read = file => {
@@ -26,7 +27,34 @@ export const address=(game,sequence,channel)=>[game,sequence,channel].join('/');
 const base = 'docs/diagnostics/sic-choice-rationale-109';
 const integration='docs/diagnostics/sic-clarity-integration-109';
 
+// Recoveries are reviewed on the same sequence number as the preceding command.
+// Keep their original verdicts for audit only. Their admission still belongs to
+// verify-sic-integration-retained.mjs, never to the command signature registry.
+export function lot1CommandReviews(examples, recoveryReviews) {
+  const commands=[];
+  for(const row of examples) {
+    const key=operationKey(row);
+    const {game,level,channel,sequence,proof}=row;
+    if(row.operation!=null || row.kind==='recovery' || row.occurrence!=null ||
+        proof?.kind==='recovery' || proof?.operation!=null || proof?.locations?.recovery) {
+      assert.equal(row.kind,'recovery',row.id);
+      assert.ok(['reset','undo'].includes(row.operation),row.id);
+      assert.ok(Number.isSafeInteger(row.occurrence) && row.occurrence>0,row.id);
+      assert.equal(proof?.kind,'recovery',row.id);
+      assert.equal(operationKey(proof),key,row.id);
+      assert.equal(row.id,[game,level,key,channel].join(':'),row.id);
+      assert.ok(!recoveryReviews.has(row.id),'Duplicate recovery field '+row.id);
+      recoveryReviews.set(row.id,row);
+      continue;
+    }
+    assert.equal(row.id,[game,level,sequence,channel].join(':'),row.id);
+    commands.push(row);
+  }
+  return commands;
+}
+
 export function readFieldReviews() {
+  const recoveryReviews = new Map();
   const records = new Map(), omitted = {}, sources = new Map();
   function put(lot, file, game, row, sourceSha, key, approval, legacy, composed, extra={}) {
     const channel = channels[key], sequence = row.sequence ?? row.globalAction ?? row.action;
@@ -54,7 +82,8 @@ export function readFieldReviews() {
   }
   function editorial(lot,file,allowed) {
     const doc=read(file);
-    for(const r of doc.examples) {
+    const rows=lot===1 ? lot1CommandReviews(doc.examples,recoveryReviews) : doc.examples;
+    for(const r of rows) {
       const key=names.find(n=>channels[n]===r.channel);
       const verdict=r.verdict==='approved' && r.sourceDirty!==true && doc.sourceDirty!==true &&
         r.grammaticalEnglish===true && r.improvesExplanation===true && r.faithfulToDecision===true &&
@@ -81,7 +110,7 @@ export function readFieldReviews() {
     editorial(0,file,allowed);
   }
   const one=folder(1);
-  for(const rev of ['0ebd49b4','475de557','42e7cd34','17ead5ea','1cbf184b','73aa8ed0']) {
+  for(const rev of ['0ebd49b4','475de557','42e7cd34','17ead5ea','1cbf184b','73aa8ed0','9cd99f85','7deb0a6a']) {
     const dir=join(one,'reviews-'+rev);
     for(const name of readdirSync(dir).sort())if(/^[A-Z0-9]{4}-editorial-[a-f0-9]{8}\.json$/.test(name))
       editorial(1,join(dir,name));
@@ -172,6 +201,7 @@ export function readFieldReviews() {
   if (existsSync(join(three,'series-22-review.json'))) rounds.push('series-22-review.json');
   if (existsSync(join(three,'series-23-review.json'))) rounds.push('series-23-review.json');
   if (existsSync(join(three,'series-24-review.json'))) rounds.push('series-24-review.json');
+  if (existsSync(join(three,'series-25-review.json'))) rounds.push('series-25-review.json');
   for (const filename of rounds) {
     const positions=join(three,filename);
     const physical=read(positions);
@@ -187,7 +217,7 @@ export function readFieldReviews() {
 
   // Complementary lot-three decisions only grant individually reviewed new fields.
   // A reserve here leaves the existing historical vote in place.
-  for (const panel of ['series-22-panel-review.json','series-23-panel-review.json','series-24-panel-review.json'].map(name=>join(three,name)))
+  for (const panel of ['series-22-panel-review.json','series-23-panel-review.json','series-24-panel-review.json','series-25-panel-review.json'].map(name=>join(three,name)))
   if (existsSync(panel)) for (const row of read(panel).decisions) {
     if (!row.approved) continue;
     assert.ok(!['SS01','SS05'].includes(row.game));
@@ -267,5 +297,5 @@ export function readFieldReviews() {
     put(2,more,r.game,r,r.sourceSha,'observed',r.verdict==='approved' && !!r.reviewNotes,
       r.legacyText,r.composedText,{alternative:true});
   }
-  return {records,omitted,sources:Object.fromEntries(sources)};
+  return {records,recoveryReviews,omitted,sources:Object.fromEntries(sources)};
 }

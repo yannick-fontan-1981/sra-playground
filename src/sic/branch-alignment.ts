@@ -191,7 +191,14 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       subjects: ['sources', 'directional_receiver_openings', 'branching_and_turning_contributors'], parentObjective: parent,
       satisfactionContract: 'official_progress_after_directional_receivers_fill' };
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = 'branch-alignment:' + need.id;
-    const location = (cell: number) => gridSquare([cell % layout.width, Math.floor(cell / layout.width)]);
+    const gridPoint = (cell: number): NativePoint => [cell % layout.width, Math.floor(cell / layout.width)];
+    const location = (cell: number) => gridSquare(gridPoint(cell));
+    // An elbow can have an empty upper-left corner. Follow the same occupied
+    // square as directedBranchSelection throughout this walk.
+    const anchor = (cell: number): NativePoint => {
+      const [x, y] = gridPoint(cell), [dx, dy] = subject!.offsets[0]!;
+      return [x + dx, y + dy];
+    };
     const planned = current === undefined ? null : location(placements[current]!);
     const witness: DirectedBranchWitness | undefined = current === undefined ? undefined : { piece: current };
     const finalFlow = witness ? projectDirectedBranches(layout, placements, witness) : undefined;
@@ -204,6 +211,7 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
     ].join(' ');
     const steps = actions.map((action, i) => {
       const projection = moving ? projectDirectedBranches(layout, moves[i]!.positions) : undefined;
+      const before = i ? moves[i - 1]!.positions : positions;
       const landing = current === undefined ? undefined : moves[i]!.positions[current];
       const toGo = movesToPlacement - i;
       const following = order.length - 1;
@@ -224,7 +232,19 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
             final: finalFlow?.served.size ?? (launching ? layout.targets.length : null), remainingPieces: following,
             moves: moving ? toGo : null, emitting: emission !== undefined, deflecting: !!deflection,
             measuredControls: Object.keys(controls).length, untestedControls: keys.filter(key => !controls[key]).length, carried: false,
-            model: layout, positions: i ? moves[i - 1]!.positions : positions, placements,
+            model: layout, positions: before, placements,
+            step: {
+              command: action.action_ref,
+              ...(current !== undefined && subject ? { piece: {
+                shape: subject.emitter ? 'marked' : subject.turn ? 'turn'
+                  : subject.offsets.every(([x]) => x === 0) ? 'vertical'
+                  : subject.offsets.every(([, y]) => y === 0) ? 'horizontal' : 'bar',
+                from: anchor(before[current]!), target: anchor(placements[current]!),
+                ...(moving && landing !== undefined ? { landing: anchor(landing) } : {}),
+              } } : {}),
+              ...(emission === undefined ? {} : { emission: gridPoint(emission) }),
+              ...(deflection ? { deflection: { obstacle: gridPoint(deflection.obstacle), exits: deflection.exits.map(gridPoint) } } : {}),
+            },
             projection: { emission: emission ?? null, deflection: deflection ?? null,
               served: projection ? [...projection.served] : null, trace: projection?.trace ?? null }, minimumCost: null }, evidence) }, ...(pointBinding ? { point_binding: pointBinding } : {}) };
     });
@@ -306,6 +326,10 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
           moves: moving ? Math.abs(position[0] - destination[0]) + Math.abs(position[1] - destination[1]) : null,
           emitting: false, deflecting: false, measuredControls: Object.keys(controls).length,
           untestedControls: keys.filter(key => !controls[key]).length, carried: plannedFocus === layout.carried,
+          step: { command: action.action_ref, ...(!launching ? { piece: {
+            shape: plannedFocus === layout.carried ? 'marked' : 'horizontal', from: positions[plannedFocus]!,
+            target: placements[plannedFocus]!, ...(moving ? { landing: next[plannedFocus]! } : {}),
+          } } : {}) },
           model: layout, positions, placements, projection: next, minimumCost: null }, evidence) }, ...(binding ? { point_binding: binding } : {}) }],
       binding: { observation_ref: ref, level_epoch: epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -460,6 +484,10 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
             remainingPieces: Math.max(0, (displaced?.length ?? 0) - 1), moves: magnitude ? Math.abs(magnitude) / model.unit - i : null,
             emitting: false, deflecting: false, measuredControls: Object.keys(local.controls).length,
             untestedControls: unused.length, carried: false, model, positions: i ? approach[i - 1]?.[0] ?? positions : positions,
+            step: { command: input.action_ref, ...(probeExplanation ? { untested: unused } : {}),
+              ...(!launching ? { piece: { shape: model.tangent === 0 ? 'horizontal' : 'vertical',
+                from: (i ? approach[i - 1]![0] : positions)[index]!, ...(displacements ? { target: planned } : {}),
+                ...(projected ? { landing: projected[0][index]! } : {}) } } : {}) },
             placements: displacements ?? null, projection: projected ?? null, minimumCost: minimumCost === null ? null : minimumCost - i }, evidence) },
           ...(binding ? { point_binding: binding } : {}) };
       });

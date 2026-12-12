@@ -1,49 +1,90 @@
 {
   "schema": "sic.clarity-lot-1-viewer-request.v1",
-  "requestId": "series-06-exact-fields",
-  "scope": "Check the retained editorial decisions, both images and the four linked files per game. No native replay or site publication.",
+  "requestId": "series-07-08-both-modes-frames-and-reset",
+  "scope": "Verify every retained field, frame and evidence link in both modes in order, including independent recoveries. Take screenshots and test the summary at the selected decisions. No replay or publication.",
   "actions": {
-    "ISOS": [
+    "SP80": [
       1,
-      2,
-      3,
-      6,
-      7,
-      12,
-      20,
-      24,
-      32,
-      33
-    ],
-    "KEYD": [
-      1,
-      6,
-      19,
-      38,
-      60,
-      66,
+      8,
+      75,
       81,
-      117,
-      132,
-      133,
-      153
+      82,
+      83,
+      109,
+      110
     ],
-    "SB26": [
+    "SS03": [
       1,
-      2,
-      9,
-      44,
+      37,
+      47,
+      272,
+      331,
+      342,
+      343,
+      344,
+      347,
+      483,
+      490,
+      491
+    ],
+    "SS04": [
+      1,
+      119,
+      120,
+      129,
+      130,
+      131,
+      132,
+      166,
+      363,
+      364,
+      442,
+      443
+    ],
+    "SWCH": [
+      1,
+      151,
+      158,
+      159,
+      160,
+      161,
+      162,
+      165,
+      168,
+      169,
+      198
+    ],
+    "THER": [
+      1,
+      25,
+      41,
       45,
-      57,
-      86,
-      87,
-      123,
-      124
+      46,
+      47
+    ],
+    "TU93": [
+      1,
+      30,
+      176,
+      190,
+      191,
+      193,
+      194,
+      196,
+      197,
+      203,
+      204,
+      205
     ]
   },
   "nativeSources": {
-    "ISOS": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
-    "KEYD": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
-    "SB26": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817"
-  }
+    "SP80": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+    "SS03": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+    "SS04": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+    "SWCH": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+    "THER": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+    "TU93": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2"
+  },
+  "checkComparisonOrder": true,
+  "checkReadingOrder": true
 }

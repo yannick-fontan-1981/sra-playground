@@ -1,0 +1,386 @@
+{
+  "series": 1,
+  "scope": {
+    "commands": 592,
+    "games": 4,
+    "editorialAnchors": 113,
+    "editorialFields": 339,
+    "method": "Parcours chronologiques conservés depuis L1, extraction du rendu eighth par champ et lecture des ancrages listés. Les 592 commandes ont été passées au lecteur candidat; la revue éditoriale porte exactement sur les ancrages listés, sans prétendre à une nouvelle lecture humaine des 1 776 champs.",
+    "nativeProofsReused": true,
+    "newNativeReplay": false
+  },
+  "tests": {
+    "file": "tests/sic-resource-chain-reading.test.mjs",
+    "passed": 10,
+    "failed": 0,
+    "transfers": [
+      "positions et couleurs changées",
+      "approche inversée et commandes adaptées"
+    ],
+    "negativeCases": [
+      "preuve absente",
+      "inventaire contradictoire",
+      "emplacement ambigu",
+      "affichage masqué",
+      "dépôt réfuté",
+      "rupture de séquence ou de niveau",
+      "ancienne libération antérieure au nouveau dépôt"
+    ],
+    "futureSuccessIndependence": true
+  },
+  "games": [
+    {
+      "game": "KEYD",
+      "anchors": [
+        5,
+        8,
+        20,
+        43,
+        44,
+        51,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        114,
+        115,
+        116,
+        117,
+        118,
+        126,
+        144
+      ],
+      "axes": [
+        4.6,
+        4.7,
+        4.8,
+        4.7
+      ],
+      "axisReasons": [
+        "La place unique, la prochaine prise nommée à A54 et l'objet effectivement porté aux approches réduisent les renvois implicites. Gain limité de 0,1; les Why masqués A126 et A144 et certaines formulations héritées restent plus difficiles.",
+        "A54 qualifie le dépôt inconnu comme essai; A60 garde conditionnelle la libération prévue. A61 n'emploie que la traversée déjà observée. La mémoire exige états, images, niveau et palette continus; un fait antérieur au dépôt ne suffit pas. Gain de 0,1 sans généraliser A8 ni anticiper A105.",
+        "A54–62 relie dépôt, autre objet, ouverture et reprise dans l'ordre utile. L'axe était déjà à 4,8: ce resserrement ne justifie pas 4,9. A43–44 et A51 conservent le coût, la réserve et la recharge déjà explicités.",
+        "La reprise du cyan renvoie désormais au dépôt effectivement suivi et à la traversée qui a vidé la place. Gain de 0,1; l'écart de jauge A107 (18 mesurés contre 22 prévus) et l'opacité de L6 restent visibles et empêchent une certitude uniforme."
+      ],
+      "gain": "16 Why proposés. A54 nomme la prochaine prise et présente le dépôt comme un essai; A60–62 relie la place libérée, le cyan laissé au sol et sa reprise. Les approches A58–59, A63–65, A100–104 et A115–116 nomment l'objet et le slot portés sans répéter toute la chaîne.",
+      "limits": "A8 reste la première consommation observable. A99 prépare le passage; A105 atteste la conservation et A118 la réemploie. Le nouveau lecteur ne touche aucun de ces faits. A107 garde l'écart 18/22; L6 garde l'incertitude du contenu masqué. La réévaluation proposée suppose les raisons A54, A60, A61 et A62 retenues; si l'arbitrage protège ces champs, reconsidérer les hausses.",
+      "decisions": [
+        {
+          "action": 54,
+          "field": "reason",
+          "reason": "La place unique et la prochaine prise expliquent le dépôt inconnu comme essai, avec maintien conditionnel de la disponibilité de l'objet."
+        },
+        {
+          "action": 58,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        },
+        {
+          "action": 59,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        },
+        {
+          "action": 60,
+          "field": "reason",
+          "reason": "La traversée projetée est reliée conditionnellement à la place requise pour l'objet dont le dépôt a été observé."
+        },
+        {
+          "action": 61,
+          "field": "reason",
+          "reason": "La place libre résulte de la traversée précédente vérifiée; l'objet déposé et le retour pour le reprendre sont nommés."
+        },
+        {
+          "action": 62,
+          "field": "reason",
+          "reason": "La reprise réemploie le dépôt antérieur et une ouverture postérieure à ce dépôt; elle ne devient pas une règle de consommation."
+        },
+        {
+          "action": 63,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        },
+        {
+          "action": 64,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        },
+        {
+          "action": 65,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        },
+        {
+          "action": 100,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        },
+        {
+          "action": 101,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        },
+        {
+          "action": 102,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        },
+        {
+          "action": 103,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        },
+        {
+          "action": 104,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        },
+        {
+          "action": 115,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        },
+        {
+          "action": 116,
+          "field": "reason",
+          "reason": "L'objet et le slot observés lors de la prise sont conservés à travers les états continus jusqu'au passage visé; la prochaine case reste une prévision."
+        }
+      ],
+      "retained": [
+        {
+          "actions": [
+            8,
+            43,
+            44,
+            51,
+            57,
+            66,
+            99,
+            105,
+            106,
+            107,
+            114,
+            117,
+            118,
+            126,
+            144
+          ],
+          "reason": "Les preuves et formulations C8 restent nécessaires; pas de variante produite pour ces positions. A107 distingue déjà le modèle de la mesure et le lecteur purge sa mémoire si le nouvel état diffère."
+        }
+      ]
+    },
+    {
+      "game": "SP80",
+      "anchors": [
+        5,
+        14,
+        35,
+        67,
+        68,
+        69,
+        70,
+        74,
+        75,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        109,
+        110
+      ],
+      "axes": [
+        4.6,
+        4.5,
+        4.7,
+        4.5
+      ],
+      "axisReasons": [
+        "A95–99 répète la destination du premier coude; les nombres 5→1 puis le choix A100 restent intelligibles. Aucun gain nouveau vérifié ne justifie une hausse de 4,6.",
+        "La prévision de quatre ouvertures appartient à la disposition finale; les Check comptent séparément zéro ou une ouverture à la disposition courante. Le chemin précis laissé au dernier coude n'est pas rendu explicite: maintien 4,5.",
+        "A99 finit le premier déplacement, A100 sélectionne le second coude, A101 reprend le trajet et A110 lance seulement après le dernier placement. Cette chaîne soutient 4,7; pas d'amélioration nouvelle.",
+        "Les retours localisent le coude et les trois autres pièces stables. Le coin du rectangle et la cellule effectivement occupée restent à distinguer et le passage détaillé du dernier coude manque: maintien 4,5."
+      ],
+      "gain": "Relecture de A95–110 et des ancrages antérieurs: la fin de placement du premier coude et la sélection du dernier restent distinctes. Aucun champ candidat nouveau retenu dans cette série.",
+      "limits": "La répétition des Why A95–99 demeure. Une phrase plus courte sans géométrie du chemin restant supprimerait une comparaison utile ou romprait une concordance potentielle; le contour de la pièce ne se réduit pas à son coin.",
+      "decisions": [],
+      "retained": [
+        {
+          "actions": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            109,
+            110
+          ],
+          "reason": "Conserver les distances restantes, les destinations de déviation et le compte courant des ouvertures. Aucun raccourci supplémentaire n'est justifié par une nouvelle lecture de la géométrie."
+        }
+      ]
+    },
+    {
+      "game": "TU93",
+      "anchors": [
+        1,
+        4,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        55,
+        56,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        74,
+        142,
+        143,
+        156,
+        160,
+        161,
+        175,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198
+      ],
+      "axes": [
+        4.5,
+        4.6,
+        4.7,
+        4.8
+      ],
+      "axisReasons": [
+        "A178–198 conserve une longue énumération des trajectoires. Retirer leurs départs ferait perdre l'identité quand une patrouille arrive à la place quittée par une autre; aucun gain nouveau pour dépasser 4,5.",
+        "La fin prévue du pas est explicitement une projection. A190/A196 laissent le poursuivant non confirmé sous une patrouille; A191/A197 ne supposent pas qu'il était visible avant. Maintien 4,6.",
+        "A177 mesure l'ordre image6/image7/image12. A193 approche de côté; A194 révèle le sol au point couvert. Les deux phases restent nécessaires pour comprendre la suite: maintien 4,7.",
+        "Les ancrages d'image, l'incertitude du marquage superposé et la révélation de la case après contact sont précis. La preuve n'exclut pas un croisement intermédiaire sur le seul état final; pas de hausse au-delà de 4,8."
+      ],
+      "gain": "Relecture intégrale de l'intervalle A178–198 et des ancrages antérieurs. Les croisements de positions, l'occlusion du poursuivant et la révélation du sol restent explicitement bornés; aucun remplacement proposé.",
+      "limits": "La densité des Check persiste. Un regroupement des seules positions finales détruirait des associations départ/arrivée utiles, notamment A183. L'absence de patrouille visible sur une case ne démontre pas une disparition physique.",
+      "decisions": [],
+      "retained": [
+        {
+          "actions": [
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198
+          ],
+          "reason": "Conserver les départs et arrivées des trois patrouilles, puis des deux restantes visibles, ainsi que les réserves sur le poursuivant masqué. Le présent module d'inventaire n'apporte aucune donnée propre aux trajectoires."
+        }
+      ]
+    },
+    {
+      "game": "SB26",
+      "anchors": [
+        1,
+        13,
+        14,
+        15,
+        44,
+        45,
+        55,
+        57,
+        58,
+        74,
+        75,
+        76,
+        108,
+        110,
+        112,
+        123
+      ],
+      "axes": [
+        4.6,
+        4.6,
+        4.7,
+        4.7
+      ],
+      "axisReasons": [
+        "A44/A57 nomment les jetons creux et leur séquence; A74 nomme au contraire un jeton jaune plein. Les comparaisons 49/56 et 4/25 sont lisibles. Pas d'amélioration nouvelle au-delà de 4,6.",
+        "Le premier choix suit la première place vide et l'ordre d'inventaire en cas d'égalité. A44, A57 et A74 ne présentent pas la sélection comme un transfert. Maintien 4,6.",
+        "Les couples A44–45, A57–58 et A74–75 séparent bord sélectionné, place encore vide, puis placement. A76 montre le second jeton jaune disponible après A75. Maintien 4,7.",
+        "Les Observed conservent le contour creux/plein et la place inchangée à la sélection. La séquence pointée n'est pas entièrement déroulée dans le Why, ce qui borne toujours 4,7."
+      ],
+      "gain": "Les trois priorités sont relues avec le geste de placement qui suit; A74 est bien un jeton plein, distinct des liens creux A44/A57. Aucun changement du texte signé ni proposition supplémentaire.",
+      "limits": "Un jeton creux ne suffit pas à expliquer à lui seul toute la séquence référencée. Ajouter les éléments internes exige les preuves de cette correspondance; les coordonnées de sélection ne les remplacent pas.",
+      "decisions": [],
+      "retained": [
+        {
+          "actions": [
+            44,
+            45,
+            57,
+            58,
+            74,
+            75
+          ],
+          "reason": "Les textes conservent déjà le motif de choix, le départage et la distinction sélection/placement. Une variante serait répétitive ou toucherait une signature sans preuve nouvelle."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "reference": {
+    "branch": "codex/sic-clarity-lot-1",
+    "head": "599d440013c2493fa43a7ce2388c7b08261c877c",
+    "testedSource": "0b42d55215b144f0ff29d485df2f6f305367c5a8",
+    "run": 48711166137,
+    "artifact": 16485954246
+  },
+  "archiveSha256": "df5f83f130995242e5e116b7ce1601fe61239c9cf9c1170616dbb244cb3975fc",
+  "registriesEqual": [
+    "notes",
+    "concordances",
+    "resume-ordinaire",
+    "temoins",
+    "refus",
+    "mesures",
+    "rapprochement",
+    "rapprochement-plus",
+    "counts",
+    "decisions"
+  ],
+  "comparisons": [
+    {
+      "game": "CD82",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "game": "DC22",
+      "sha256": "344c61ed21de5adcb35a61d245ee7c6f7856e4d2887e3a736ffe22b3c3ffb2c9"
+    },
+    {
+      "game": "ETAG",
+      "sha256": "f032cc730637a1457d2b98a316da07573ac17286eaec50bf7f6c72c9597304a9"
+    },
+    {
+      "game": "EVAS",
+      "sha256": "47f4271659af38bfcdaa1733ea495b49dd64b3b5ec206a64cc331f2702afc4c3"
+    },
+    {
+      "game": "FITE",
+      "sha256": "ea17443a67bbe4afa81a72b75f3ca4cc8f4646625659f1ab2c70a8039a2ea99e"
+    },
+    {
+      "game": "FUIT",
+      "sha256": "f55d31de390b540f461f485ca5b5d21d312a4d7aeaa16021619450f1709256d6"
+    },
+    {
+      "game": "G50T",
+      "sha256": "899bdf15f272dfd264a470c234d4ae608e825d19a7976fc128c8c6bf4d17ac1c"
+    },
+    {
+      "game": "GIGO",
+      "sha256": "9221f10597b4009b94a55c5b2fbfc71139e58135b63dcfe143f03b09bbaff622"
+    },
+    {
+      "game": "GORI",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "game": "HOLE",
+      "sha256": "3d22d1f6972baf92b06633a8e3257c86bda56234a250d90ac5bef8bfc2059524"
+    },
+    {
+      "game": "ISOS",
+      "sha256": "86a2639b5cc2438d6a1147b38f859df1a8335689bc42cde1e75bfb349aca179b"
+    },
+    {
+      "game": "KEYD",
+      "sha256": "49b6a6ad01747f0e5c1bb65978666d53114cc0550f69b562a52c1bd007097ac9"
+    },
+    {
+      "game": "KLOT",
+      "sha256": "3bf2f1989c02e5f0e8783072229490dbbd6e8719984f5c7497ad60fc29fb02b6"
+    },
+    {
+      "game": "REGN",
+      "sha256": "392618f543e8a6f3208f0d7a0ee7a4cc90746632989fc8ac5db7cce35ad7cf06"
+    },
+    {
+      "game": "SB26",
+      "sha256": "3371ee1a8555ea9fd045edf648fabf4596f864a27009aac1187f63dd686b8e26"
+    },
+    {
+      "game": "SP80",
+      "sha256": "ede7473bf91685d5efacd4e27c40a8875433134dd3982606e216386db3b81f91"
+    },
+    {
+      "game": "SS03",
+      "sha256": "69b2159cbec044b536734975c9a82e3d5abfe8a335200c040e255e220ef17940"
+    },
+    {
+      "game": "SS04",
+      "sha256": "ba446151e541d3ee037ac77cdfe64fb51cccda3a124c89e22b40e9090b679a8b"
+    },
+    {
+      "game": "SWCH",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "game": "THER",
+      "sha256": "964f6077cecaff605769e3276b7fa8479286d107595c2c6011503a51434ea60f"
+    },
+    {
+      "game": "TU93",
+      "sha256": "805717fad75c94b0602626092522d9a71b14fe7479e0a9f2d9607f4ecdbaa83a"
+    }
+  ]
+}

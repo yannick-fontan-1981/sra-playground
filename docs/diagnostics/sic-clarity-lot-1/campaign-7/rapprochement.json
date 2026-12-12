@@ -1,0 +1,285 @@
+{
+  "domain": "isolated-review-comparison.v1",
+  "scope": "Diagnostic only. No production grammar, signature or admission.",
+  "totals": {
+    "tested": 13,
+    "identical": 13,
+    "rejectedAlterations": 91,
+    "newAdmissions": 0
+  },
+  "cases": [
+    {
+      "gameCode": "THER",
+      "action": 11,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the black shape at pixel (19, 22) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "58babf77fbe9b96c51d4d2ea96c1f78cc73f14a785c642e09054bd5965b0a825",
+      "experimental": "65bc898d3c1609c861bc1bc23e93d41e7ee399e143df80c7c84d220a14407160",
+      "text": "Watch the black shape at row 22, column 19 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "ac6e9c666e2d2947c647e4baade9fae9cc77d48cf4169e49c46856b8bfef1a6f",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "THER",
+      "action": 12,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the black shape at pixel (33, 22) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "4aa709512dc1518ed37384abbfab5dd6c52270fc2dc50094f06d817c3206d5b8",
+      "experimental": "00bbbb486efcbf3bff548846ddc085f7cd2c0b90b9fb5c3c80e65a706141d000",
+      "text": "Watch the black shape at row 22, column 33 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "2589a262e3b9c46ebe37c036f82c4149a1f483f94f7a4852ff4f895f1d8c35b8",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "THER",
+      "action": 13,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the black shape at pixel (47, 22) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "491dd5773088f764b3e3c4b6bef02c0b69b1a070911944f8414eef2cf175afa0",
+      "experimental": "cd4bd7bf9afa570fa745065e07edec2cc95ced60eb12ddba7fb20ff02c971fc6",
+      "text": "Watch the black shape at row 22, column 47 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "9fa0716ab13eeef68740595c85f5a9198b2a323f50d9a6f7ff83511b0b1f5f2e",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "THER",
+      "action": 14,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the black shape at pixel (18, 50) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "c94c110fb8af04428118d75500a52242450c5999d4cc814e9fd39d78c8e3e730",
+      "experimental": "3d1f31bdd6aa0a56660a46a31e192236da98b74d9292d885c06c327e46bee733",
+      "text": "Watch the black shape at row 50, column 18 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "13d55cb2be8fc76816e6a7f906b249b33b20b92847154d2a642e2e891b5ee625",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "THER",
+      "action": 15,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the black shape at pixel (32, 50) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "c15ed34775aaec597b2a85bdf8461338edf83e81e6cfc84c1dd0834797df9c42",
+      "experimental": "5008fb4b819e085269ed2a3600439b30d34a8f535e13970c85d173181f528ec4",
+      "text": "Watch the black shape at row 50, column 32 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "3274967a134909d5afd782dcdf94988813caba1067c3f477199eb0185623124c",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "THER",
+      "action": 16,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the black shape at pixel (46, 50) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "def9aa95f5c7b43e49c4e6497f193bc5a41b60530bd461685905bd7b5534124e",
+      "experimental": "3d1f03a7cd93293ebb674d388490d893c72106fa38de87562e3585fa71a580b8",
+      "text": "Watch the black shape at row 50, column 46 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "a5e2c189f5c5d3d94903a3f7a92c2380ad0db05c09b93c529151062e5acae6e4",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "THER",
+      "action": 20,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the gray shape at pixel (20, 33) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "8596c68024fd4f4e2ee6b3661b1c59c9f99b04121a57b7e755d7a0a2bf5156ed",
+      "experimental": "77839cc79f40d8a8ac4f13a3d4646da8125774e8857893f27ef591bca07e83f1",
+      "text": "Watch the gray shape at row 33, column 20 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "dad75469ca349fe467fcf28f2fe03d588268866ad0d8416a4115edfda65368ba",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "THER",
+      "action": 21,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the gray shape at pixel (34, 33) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "2af243c46d26cdafc57a0de80d51108df06686a450eaeff5bbd888c3a76b8677",
+      "experimental": "91f030dbf1f5ae47d6f18a86e3ab5d046e2b92cb5d35204caf7abb999ad8442f",
+      "text": "Watch the gray shape at row 33, column 34 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "fd9bde9c9d430a41a3184031ac316b15344969e78208196643c6138563003196",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "THER",
+      "action": 22,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the gray shape at pixel (48, 33) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "da7eba1c8e953376fb11b2ae8cb446c7955501a418f411c2e08c021e33d8fce3",
+      "experimental": "ae3a055b98de2a72b17b1c43aaf6f45e249f3c20245f4d36f9a0ebd617181bdb",
+      "text": "Watch the gray shape at row 33, column 48 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "62bbe838e923b622c37a8312e6ce7d49f1f88295f230eca60270fc3cfa1c67d3",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "THER",
+      "action": 23,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the black shape at pixel (17, 36) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "7097e4e796530dafaca621d7ef4fb8832f4159503a7af5b856f61be4c438a4b5",
+      "experimental": "3df084f0f4b48ce78e457b89eecb40c775e5f7d18a5235ccf70f31b623e52415",
+      "text": "Watch the black shape at row 36, column 17 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "1a792ee4540f1488a5a07544d9701a0706621f36bc328394c416e4c0d3fb55e1",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "THER",
+      "action": 24,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the black shape at pixel (31, 36) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "27cff712656a7cdbee745d5ad0e8a564debea7d94b4bcdc3291338b3eef04fb8",
+      "experimental": "6894912ebffa17a78f15ca885599d82568b433640039fe0c2add52db95cafcf6",
+      "text": "Watch the black shape at row 36, column 31 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "04d9441434d2480689b95181a7ae150bae00727ba36290c60a65241633b9473c",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "THER",
+      "action": 25,
+      "field": "expectation",
+      "status": "prewritten",
+      "ordinaryCandidate": "Check whether the black shape at pixel (26, 36) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "ordinary": "76b8959a6547122ce9ec79fe88d8be52391884faf3da1b049ffb3ec8120d02f5",
+      "experimental": "098e5eac790fdad730839dde22391e74d88215e485333e1a1603264be50e62c5",
+      "text": "Watch the black shape at row 36, column 26 and the surrounding shapes during the click. Compare what remains after the animation and check whether the available commands change.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "shape",
+        "address",
+        "rival"
+      ],
+      "c6TextSha256": "a25d14aefeb6f1e38ba952be70f2fb786b0628a8cb06ef301827a805bcb5fa89",
+      "identicalToC6": true
+    },
+    {
+      "gameCode": "SS03",
+      "action": 69,
+      "field": "reason",
+      "status": "prewritten",
+      "ordinaryCandidate": "The return of action 68 supported the prediction. The upper passage at row 9, column 10 can shift the movable piece to row 9, column 12 when it closes. The movable piece can hold the control at row 9, column 12.",
+      "ordinary": "e9637d7acefc909c298076b6575a01c8f9681192c7b45e19b3346ca74b5716ca",
+      "experimental": "8b8783e24f0bd43acdd30aa46e74384aa913e8ae19fba8ec5d48d718ebc08266",
+      "text": "Down presses the control at row 11, column 9. As the barrier at row 9, column 10 closes, it should push the line of 2 pieces one square, bringing the front piece to the control at row 9, column 12. That should open the passage at row 12, column 12.",
+      "negativeControls": [
+        "command",
+        "clause",
+        "evidence",
+        "frame",
+        "continuation",
+        "displacement",
+        "step"
+      ],
+      "c6TextSha256": "e4b5994547e60b4c8b585a68451a203ac803cdf601dec8395558c88f416e4b3e",
+      "identicalToC6": true
+    }
+  ]
+}

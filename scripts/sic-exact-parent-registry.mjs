@@ -8,7 +8,7 @@ import {readFileSync} from 'node:fs';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const hash = value => digest(JSON.stringify(value) + '\n');
 const delta = readFileSync(new URL('./sic-exact-parent-registry.json', import.meta.url));
-assert.equal(digest(delta), 'a3c82e2170a5b52cbba4e45eddae8348a8038e36dc1737106a0578756e58eb33');
+assert.equal(digest(delta), 'd5c9438b2f978279cda460362e516c7da1eefd1745ad27de586dca3379f67a22');
 const {joint, common, parents} = JSON.parse(delta);
 
 function restore(registry, changes) {

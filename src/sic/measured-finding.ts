@@ -4,6 +4,8 @@ import { linkedFinish } from './linked-finish.ts';
 import { symbolRowFinding } from './symbol-row-return.ts';
 import { measureLineReturn, composeLineReturn } from './repeated-line-return.ts';
 import type { RepeatedLinearChoiceFacts } from './choice-repeated-linear-rationale.ts';
+import { measuredPointReturn } from './measured-point-return.ts';
+import { observedContactSelection } from './contact-selection.ts';
 import { observedLinkedSupport } from './linked-support-return.ts';
 import { observedCarrierReturn } from './carrier-return.ts';
 import { coupledProbeReturn } from './coupled-probe-return.ts';
@@ -94,6 +96,14 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
   if (!previous || !next || Number(previous[1]) + 1 !== Number(next[1])
     || (check.boardFingerprint && check.boardFingerprint !== next[2])) return;
   try {
+    if (!won && boards && check.family === 'sic_verify_measured_point_access') {
+      const point = measuredPointReturn(choice, receipt, boards);
+      if (point && isReasoningClause(point)) return point;
+    }
+    if (!won && boards && check.family === 'sic_translate_coupled_pieces') {
+      const selection = observedContactSelection(choice, receipt, boards);
+      if (selection && isReasoningClause(selection)) return selection;
+    }
     if (!won && boards && check.family === 'sic_verify_coupled_route') {
       const probe = coupledProbeReturn(choice, receipt, boards);
       if (probe && isReasoningClause(probe)) return probe;

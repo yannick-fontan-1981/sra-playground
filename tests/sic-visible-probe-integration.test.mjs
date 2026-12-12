@@ -7,7 +7,7 @@ const direct=(keys,options,palette,rows)=>{
  const [probe,alternative]=keys;
  const order={probe,alternative,criterion:'encounter_order',witnessedReturns:0,alternativeReturns:0,
    otherInputs:keys.length-1,nearestAlternatives:keys.slice(1).map(action=>({action,deferred:false,returns:0}))};
- return inputChoiceRationale(order,0,null,new Map(keys.map((key,i)=>[key,options[i]])),[ref],palette,rows);
+ return inputChoiceRationale(order,0,null,new Map(keys.map((key,i)=>[key,options[i]])),[ref],'current',palette,rows);
 };
 test('a shared name is ambiguous only if both inks are in the observed image',()=>{
  const palette=['#BAA0E8','#8CCDAB','#FFFFFF','#000000'];

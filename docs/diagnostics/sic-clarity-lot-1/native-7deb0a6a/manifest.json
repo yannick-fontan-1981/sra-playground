@@ -1,0 +1,329 @@
+{
+  "schema": "sic.clarity-lot-1-manifest.v1",
+  "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+  "sourcePolicy": "Exact pushed commit measured before and after; one worker and serial games from L1",
+  "sourceDirty": false,
+  "checkoutDirty": false,
+  "request": {
+    "schema": "sic.clarity-lot-1-request.v1",
+    "requestId": "series-08-seated-contact-prefix-counts-patrols",
+    "branch": "codex/sic-clarity-lot-1",
+    "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+    "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "games": [
+      "SWCH",
+      "THER",
+      "TU93"
+    ],
+    "references": {
+      "path": "docs/architecture/sic-replay-reference-levels-20261126.json",
+      "sha256": "6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56"
+    },
+    "unitTests": [
+      "tests/sic-choice-lot1-contact-quota-encounter.test.ts",
+      "tests/sic-choice-route-rationales.test.ts",
+      "tests/sic-choice-motion-rationales.test.ts",
+      "tests/sic-choice-transport-rationales.test.ts",
+      "tests/sic-material-route-patrol.test.ts",
+      "tests/sic-clarity-lot-1-recovery.test.mjs",
+      "tests/sic-lot1-viewer-admission.test.mjs"
+    ],
+    "scope": "Verify the retained contact, tube and patrol explanations on the final three lot 1 routes, one worker in order from level 1 with the original F limits. Editorial decisions remain separate.",
+    "nextAction": "Compare 21 prefixes, budgets, traces and event traces against F. Read SWCH A160, THER A47 and TU93 A205 in chronological context. Separate each observed change from the projection before the command.",
+    "printChronologicalReading": false,
+    "previousRun": {
+      "id": 48395000648,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "nativeStarted": true,
+      "result": "F receipts verified for SWCH 6/198, THER 6/47 and TU93 9/205. No prior lot receipt for the three prepared explanations."
+    }
+  },
+  "requestSha256": "abcb14eba41a6e6a3c47f65c3b5b20b510f07a2b1fc8876b504460345df23ed8",
+  "frozenSource": {
+    "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+    "sourceTreeFingerprint": "5abff8f1a1ae34d1790f965ccfe11f227d440aaae027eeac2c530857dbe3e52f",
+    "files": 1787,
+    "paths": [
+      "src",
+      "scripts",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "baselines": [
+    {
+      "code": "SWCH",
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SWCH.json",
+      "sha256": "7c525411defdac8dd2468447a4df00015aabe559df26b63d35478a5a784e300e",
+      "levels": 6,
+      "actions": 198,
+      "trace": "f56ccebadc1cf91f371ed680b44e7075a52447e40c4cd38fee9c10405ada7b77",
+      "eventTrace": "85a7a660e9543e5b103f18d0991cb8b1275f2e2c3fa012819f9e78838411dc8f",
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "operations": 198,
+      "levelStats": [
+        {
+          "level": 1,
+          "actions": 25,
+          "prefixHash": "c73007473fee951eb29663e83927e436f8c26b83c12e2fd88c90da2979355d07",
+          "budget": {
+            "actions": 30,
+            "activeTimeMs": 17000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 20,
+          "prefixHash": "07f47a6df260de8a13d6cc8476fb3e427358bc61a90a3e7c974ed9d6930fe21a",
+          "budget": {
+            "actions": 25,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 30,
+          "prefixHash": "f9a2e8f773a32b383a5b3d25ce047aeb894607188ba13c05a8b3e4535647ad48",
+          "budget": {
+            "actions": 36,
+            "activeTimeMs": 24000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 28,
+          "prefixHash": "b9e6c8a82b2978e03508b3998e7f5176cf9b89f9ca060ae75f6e38c6188b4cbe",
+          "budget": {
+            "actions": 34,
+            "activeTimeMs": 23000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 48,
+          "prefixHash": "daf38b600ea4261a9b774f9f358af7068dcdb840dd8e5a99cf18ffd90935a3f0",
+          "budget": {
+            "actions": 58,
+            "activeTimeMs": 41000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 47,
+          "prefixHash": "f56ccebadc1cf91f371ed680b44e7075a52447e40c4cd38fee9c10405ada7b77",
+          "budget": {
+            "actions": 57,
+            "activeTimeMs": 37000,
+            "source": "docs/architecture/sic-v8-validation.md :: SWCH niveau 6, traverser une salle sans éclairage",
+            "timeBasis": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "code": "THER",
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/THER.json",
+      "sha256": "d771c9a83f26549a9f1ac746dc71f05858805f11f4ff54ebcbeef50d92cc6e9e",
+      "levels": 6,
+      "actions": 47,
+      "trace": "66111506c0d9f385cd78a979aed9b75cdb85dfaab7ea09bdcf334143af74cd16",
+      "eventTrace": "b7d9e6272136ecbe03fe4b8ca1dd9356891dbf2a1e1b7f895c61c9f6d46f0eb5",
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "operations": 47,
+      "levelStats": [
+        {
+          "level": 1,
+          "actions": 25,
+          "prefixHash": "4a30b3d9ed344cc3e67c989728a733fd88729729c63f4ea7b9ee46587d14eb49",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 3,
+          "prefixHash": "8e20f712c41eb306130762b22743a40b00a0380e37a4f72af26e7ac0c2869d42",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 4,
+          "prefixHash": "b5950ff4c0afb7a6775062134a8b91b2cff4b6120ed0dcb277c73b640a06c0fc",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 4,
+          "prefixHash": "3f39b4bf8bba8c110e298964e850d557c725a201e5033c47af8b6a2e3571218a",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 5,
+          "prefixHash": "efc200a4019775e7049d78f834094f3fbf6fdf642a0830e5b17d815f2211b968",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 6,
+          "prefixHash": "66111506c0d9f385cd78a979aed9b75cdb85dfaab7ea09bdcf334143af74cd16",
+          "budget": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          }
+        }
+      ]
+    },
+    {
+      "code": "TU93",
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/TU93.json",
+      "sha256": "19017a9ac3431acfa2c3b849a21b2690f2acdb2d39078d11141a7644eef14c9f",
+      "levels": 9,
+      "actions": 205,
+      "trace": "13696000201593c382a25091dfeaa3f4ccf1ba6a08cd92c06ea440f14de2a292",
+      "eventTrace": "273ad7e83205e237f5e269dfca55652e02bc391c6b989c1aab876c0b7847ef5d",
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "operations": 205,
+      "levelStats": [
+        {
+          "level": 1,
+          "actions": 30,
+          "prefixHash": "e58c1f6d1b8809ff3ee0f739703b06e7e30fdccc2182d968b603a05cdab4f569",
+          "budget": {
+            "actions": 36,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=TU93; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 2,
+          "actions": 15,
+          "prefixHash": "f1010b2ec2336755015863034097e80ee33f26f90a943ba0211461b48ec8f5f6",
+          "budget": {
+            "actions": 19,
+            "activeTimeMs": 11000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=TU93; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 3,
+          "actions": 19,
+          "prefixHash": "0724ca310dceb3a7d1d1b2053e897da9e30e1d0060a4bc5f101cc82a8dec70f6",
+          "budget": {
+            "actions": 24,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=TU93; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 4,
+          "actions": 20,
+          "prefixHash": "5162825ef923c1a65e227db314869dbe7bc19baae325ca536b98ac17d9a95287",
+          "budget": {
+            "actions": 25,
+            "activeTimeMs": 17000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=TU93; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 5,
+          "actions": 29,
+          "prefixHash": "06e72bf96694ef6a733bbc338990f7ffe979ffe9c19b5eecc6dbd505c02127b2",
+          "budget": {
+            "actions": 35,
+            "activeTimeMs": 27000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=TU93; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 6,
+          "actions": 28,
+          "prefixHash": "983abd997d91ea6299e4033b479151565e7d56ba3c46703ac6ab7502318d7570",
+          "budget": {
+            "actions": 34,
+            "activeTimeMs": 19000,
+            "source": "docs/architecture/sic-v8-validation.md :: TU93 niveau 6, combiner les prises latérales et les patrouilles",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 7,
+          "actions": 14,
+          "prefixHash": "1e1b8bfe72c6d67dbde0cfe56162179eb94e43f34184d90910dcb5c8ebb9f842",
+          "budget": {
+            "actions": 19,
+            "activeTimeMs": 11000,
+            "source": "docs/architecture/sic-v8-validation.md :: TU93 niveau 7, distinguer le réveil du garde de son déplacement",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 8,
+          "actions": 21,
+          "prefixHash": "51d471902204f8c1211428ec3e68d5110133a036ec7addee0fd431cfc752461c",
+          "budget": {
+            "actions": 26,
+            "activeTimeMs": 17000,
+            "source": "docs/architecture/sic-v8-validation.md :: TU93 niveau 8",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "level": 9,
+          "actions": 29,
+          "prefixHash": "13696000201593c382a25091dfeaa3f4ccf1ba6a08cd92c06ea440f14de2a292",
+          "budget": {
+            "actions": 35,
+            "activeTimeMs": 19000,
+            "source": "docs/architecture/sic-v8-validation.md :: TU93 niveau 9 — Traverser avec les patrouilles et le poursuivant dans la même prévision",
+            "timeBasis": "measured"
+          }
+        }
+      ]
+    }
+  ],
+  "preparedAt": "2026-12-10T15:02:44.589Z"
+}

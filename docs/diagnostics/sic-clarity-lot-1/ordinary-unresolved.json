@@ -1,0 +1,878 @@
+{
+  "signaturesSha256": "3e945524c60c3e7fb3c06c81d81dc7c58996167e471d171d8d3e55a596705e76",
+  "fields": [
+    "Why",
+    "Check",
+    "Observed"
+  ],
+  "rules": {
+    "pendingReading": "Candidat structuré du lecteur, différent de C10. Équivalence à établir, même si la clause native est aussi disponible.",
+    "pendingNativeOnly": "Clause native admissible à l’examen, distincte du texte C10. Aucun candidat du lecteur.",
+    "template": "Capture reliée mais aucune reformulation structurée distincte du texte de repli ne passe les filtres de signature.",
+    "insufficientProof": "Capture antérieure, références disponibles ou lien au retour natif non établis.",
+    "identicalUnsigned": "Candidat lié identique au texte C10, sans signature active."
+  },
+  "totals": {
+    "pendingReading": [
+      78,
+      5,
+      9
+    ],
+    "pendingNativeOnly": [
+      2117,
+      1109,
+      1463
+    ],
+    "template": [
+      0,
+      249,
+      0
+    ],
+    "insufficientProof": [
+      4,
+      4,
+      4
+    ],
+    "identicalUnsigned": [
+      0,
+      0,
+      0
+    ],
+    "orange": [
+      2199,
+      1367,
+      1476
+    ],
+    "composed": [
+      1688,
+      2520,
+      2411
+    ]
+  },
+  "gaps": {
+    "capture": 6,
+    "history": 6
+  },
+  "unsigned": [],
+  "games": [
+    {
+      "game": "KLOT",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        21,
+        11,
+        6
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        21,
+        11,
+        6
+      ],
+      "composed": [
+        79,
+        89,
+        94
+      ],
+      "detailsSha256": "86b601598e0d5edeacd8e2c6b96205981eca110b81e700ed90ea60e1e94498e8"
+    },
+    {
+      "game": "GORI",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        14,
+        3,
+        22
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        14,
+        3,
+        22
+      ],
+      "composed": [
+        32,
+        43,
+        24
+      ],
+      "detailsSha256": "981e7432a9f9c4ca68467f1ecf98199cf7b6a1dfd21f5d6bc90e61236a06ae1d"
+    },
+    {
+      "game": "REGN",
+      "pendingReading": [
+        0,
+        0,
+        9
+      ],
+      "pendingNativeOnly": [
+        126,
+        50,
+        105
+      ],
+      "template": [
+        0,
+        59,
+        0
+      ],
+      "insufficientProof": [
+        4,
+        4,
+        4
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        130,
+        113,
+        118
+      ],
+      "composed": [
+        2,
+        19,
+        14
+      ],
+      "detailsSha256": "12be40c530c3766c16cfe0817ddac4e700065d929755a2f7f0cd7b871a8bdda7"
+    },
+    {
+      "game": "CD82",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        53,
+        24,
+        105
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        53,
+        24,
+        105
+      ],
+      "composed": [
+        58,
+        87,
+        6
+      ],
+      "detailsSha256": "691fd59b9abb106cf4ecd49f4c0cef6e70aacc87094548a4109298c53fa86a04"
+    },
+    {
+      "game": "DC22",
+      "pendingReading": [
+        8,
+        5,
+        0
+      ],
+      "pendingNativeOnly": [
+        63,
+        16,
+        242
+      ],
+      "template": [
+        0,
+        47,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        71,
+        68,
+        242
+      ],
+      "composed": [
+        559,
+        562,
+        388
+      ],
+      "detailsSha256": "1a34e4a6e2f68e2c06f83bbf16f5b12e9d7676ac620f5c36fd593b6288c31580"
+    },
+    {
+      "game": "ETAG",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        30,
+        48,
+        54
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        30,
+        48,
+        54
+      ],
+      "composed": [
+        244,
+        226,
+        220
+      ],
+      "detailsSha256": "fdc0e4aaf9ff761af30611998982b6f96f3667bb75582079ea5b82d9266a2b3e"
+    },
+    {
+      "game": "EVAS",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        70,
+        67,
+        81
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        70,
+        67,
+        81
+      ],
+      "composed": [
+        16,
+        19,
+        5
+      ],
+      "detailsSha256": "03c12752515e3119b791b29f2e9a4648eb6cc7982c006582720f4cf825e08b84"
+    },
+    {
+      "game": "FITE",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        52,
+        30,
+        39
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        52,
+        30,
+        39
+      ],
+      "composed": [
+        12,
+        34,
+        25
+      ],
+      "detailsSha256": "97043fd6769d0b2cefd0656f93a2c0561be1ef70f29183163e384d0e0e1aa8eb"
+    },
+    {
+      "game": "FUIT",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        174,
+        1,
+        53
+      ],
+      "template": [
+        0,
+        48,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        174,
+        49,
+        53
+      ],
+      "composed": [
+        16,
+        141,
+        137
+      ],
+      "detailsSha256": "c829f2a6613fda9a0d2c991043d88538318c269d8b5407ea69a8290edfb22fdb"
+    },
+    {
+      "game": "G50T",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        294,
+        224,
+        101
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        294,
+        224,
+        101
+      ],
+      "composed": [
+        7,
+        77,
+        200
+      ],
+      "detailsSha256": "12cf74ffe1a67d964854a0265e3666b558206185f913fe424d23e6c35ed8d868"
+    },
+    {
+      "game": "GIGO",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        63,
+        52,
+        68
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        63,
+        52,
+        68
+      ],
+      "composed": [
+        7,
+        18,
+        2
+      ],
+      "detailsSha256": "36a6572fa2daaba69618ac5111d9c3a472237e0f2acf078e37891e362a3ffac6"
+    },
+    {
+      "game": "HOLE",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        14,
+        1,
+        37
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        14,
+        1,
+        37
+      ],
+      "composed": [
+        64,
+        77,
+        41
+      ],
+      "detailsSha256": "cad1037e44ab8fe8e2eefa9249a767e3b2ad7afabf9bf25a7c57f956ee8f046b"
+    },
+    {
+      "game": "ISOS",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        28,
+        32,
+        28
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        28,
+        32,
+        28
+      ],
+      "composed": [
+        5,
+        1,
+        5
+      ],
+      "detailsSha256": "07e480e00c9cba2984e4cb542d2937abfb032089d0cdfebb5a8aba1c7325d297"
+    },
+    {
+      "game": "KEYD",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        151,
+        64,
+        35
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        151,
+        64,
+        35
+      ],
+      "composed": [
+        2,
+        89,
+        118
+      ],
+      "detailsSha256": "53adb6f2ae79897f213c4476db574b7968d0e203854d52b700a8bc3dd619dabe"
+    },
+    {
+      "game": "SB26",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        123,
+        18,
+        8
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        123,
+        18,
+        8
+      ],
+      "composed": [
+        1,
+        106,
+        116
+      ],
+      "detailsSha256": "20371acf671497d207be0254e561b2c5c93acf02b28af1794d1f0b334bc6a74b"
+    },
+    {
+      "game": "SP80",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        55,
+        22,
+        19
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        55,
+        22,
+        19
+      ],
+      "composed": [
+        55,
+        88,
+        91
+      ],
+      "detailsSha256": "97429421b07b99104bec9bc4d7204cc82fa8c0f9d29b1fc44b5389e8c1520670"
+    },
+    {
+      "game": "SS03",
+      "pendingReading": [
+        70,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        50,
+        5,
+        21
+      ],
+      "template": [
+        0,
+        42,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        120,
+        47,
+        21
+      ],
+      "composed": [
+        371,
+        444,
+        470
+      ],
+      "detailsSha256": "8cf01f3374b9ced49ec88cba32d9367183c7cefcf5ee9dfe77902fb6733c4103"
+    },
+    {
+      "game": "SS04",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        414,
+        335,
+        69
+      ],
+      "template": [
+        0,
+        48,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        414,
+        383,
+        69
+      ],
+      "composed": [
+        30,
+        61,
+        375
+      ],
+      "detailsSha256": "9780a6021ef52251ee7f9e52a878bf70c4a9a85ffef8decf3a8ece548bb81fd8"
+    },
+    {
+      "game": "SWCH",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        184,
+        28,
+        168
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        184,
+        28,
+        168
+      ],
+      "composed": [
+        14,
+        170,
+        30
+      ],
+      "detailsSha256": "b6183afbe9f9c9110c40d4fb7f5ded2453068cb88f79a22a27527e95c634f58d"
+    },
+    {
+      "game": "THER",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        24,
+        12,
+        23
+      ],
+      "template": [
+        0,
+        0,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        24,
+        12,
+        23
+      ],
+      "composed": [
+        23,
+        35,
+        24
+      ],
+      "detailsSha256": "b5facd2cb075f90a95ed2d3032c8985a5bbb002ed05b574c564a890768f7afc5"
+    },
+    {
+      "game": "TU93",
+      "pendingReading": [
+        0,
+        0,
+        0
+      ],
+      "pendingNativeOnly": [
+        114,
+        66,
+        179
+      ],
+      "template": [
+        0,
+        5,
+        0
+      ],
+      "insufficientProof": [
+        0,
+        0,
+        0
+      ],
+      "identicalUnsigned": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        114,
+        71,
+        179
+      ],
+      "composed": [
+        91,
+        134,
+        26
+      ],
+      "detailsSha256": "d92a30a9014c2845d0ff5712ea0e254ecbc6d418837fb9c178fb87a8cf814e43"
+    }
+  ]
+}

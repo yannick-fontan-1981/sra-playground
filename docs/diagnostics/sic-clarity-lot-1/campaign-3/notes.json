@@ -1,0 +1,516 @@
+{
+  "schema": "sic.clarity-lot-1.grades.v3",
+  "readingSha": "ef61a589714b6446ec59e583307cb57c209cd317",
+  "run": 48656647822,
+  "provisional": true,
+  "axes": [
+    "clarity",
+    "fidelity",
+    "continuity",
+    "evidence",
+    "decisiveCoverage"
+  ],
+  "reviews": [
+    {
+      "game": "DC22",
+      "source": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "anchorActions": [
+        42,
+        349,
+        515,
+        518,
+        550,
+        570
+      ],
+      "anchorDigest": "9e815039010e02c5ac2061c48f2c1d0f4aae2945b69b8b1aa6202ed2e9ff430e",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        3.9
+      ],
+      "first": 1.7,
+      "second": 2.4,
+      "third": 4,
+      "gain": "Le marqueur révèle un bouton. La surface modifiée explique le nouvel essai. L’attache et le déplacement ont chacun leur contrôle.",
+      "limits": "Quelques approches de prise et des phases intermédiaires restent difficiles à relier au dernier essai."
+    },
+    {
+      "game": "REGN",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        1,
+        2,
+        11,
+        19,
+        91,
+        92,
+        93
+      ],
+      "anchorDigest": "59a1be12a02673d43c93a37a9f9de56b2244e29eb27d36cd146d6ac28251c91e",
+      "scores": [
+        3.5,
+        3.5,
+        3,
+        3.5,
+        1.9
+      ],
+      "first": 2,
+      "second": 2.2,
+      "third": 3.1,
+      "gain": "Les essais comparés ont un ordre, un nombre et un précédent. À A92, le lecteur distingue la position de départ, la prévision et la perte de suivi.",
+      "limits": "Les retours identifient rarement une seule silhouette. Le mouvement et le transfert restent indécidables à A92."
+    },
+    {
+      "game": "SS03",
+      "source": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "anchorActions": [
+        48,
+        49,
+        64,
+        71,
+        483
+      ],
+      "anchorDigest": "f8893b88b2b33d234270f893f2971ea5b8cf8a25c10eddee3648ebd76765602e",
+      "scores": [
+        4,
+        4,
+        3.5,
+        4,
+        4.2
+      ],
+      "first": 3,
+      "second": 3.2,
+      "third": 3.9,
+      "gain": "La marche prépare une traction. À A483, la fermeture pousse six pièces à gauche, puis une pièce vers le haut.",
+      "limits": "Les liens vers les barrières plus tardives manquent sur certains trajets. A48 garde son Why hérité."
+    },
+    {
+      "game": "SS04",
+      "source": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "anchorActions": [
+        95,
+        129,
+        130,
+        131,
+        132,
+        239,
+        319,
+        364
+      ],
+      "anchorDigest": "9605e2d36e5eb4ca788dc7d0761b86bcb842d27f0d6fc3fa758367b2c4a836bf",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        4.2
+      ],
+      "first": 2.8,
+      "second": 3.6,
+      "third": 4,
+      "gain": "Le poids, la pièce commandée et la porte sont suivis séparément. Le résumé distingue la tentative, le reset et la reprise.",
+      "limits": "L’effet de plusieurs contrôles simultanés et quelques échanges de rôle restent difficiles à attribuer."
+    },
+    {
+      "game": "G50T",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        6,
+        29,
+        37,
+        45,
+        143,
+        147,
+        154
+      ],
+      "anchorDigest": "48726ec7daac7284b4af85f96bac9e406afc6c33ae6110d3fb141a921855ea5f",
+      "scores": [
+        3.5,
+        4,
+        3.5,
+        4,
+        5
+      ],
+      "first": 3,
+      "second": 3.2,
+      "third": 4,
+      "gain": "La durée du trajet et celle du détour se comparent. Les contacts enregistrés et la fenêtre de franchissement sont situés dans le temps.",
+      "limits": "Certains signaux brefs et les superpositions de trajets ne permettent pas de départager les pièces."
+    },
+    {
+      "game": "ISOS",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        6,
+        12,
+        28,
+        33
+      ],
+      "anchorDigest": "f53da34cfb35087efe38e50505e3567d8a0c860d82dadeb02142a65931abd32a",
+      "scores": [
+        4,
+        4,
+        3,
+        4,
+        5
+      ],
+      "first": 2.8,
+      "second": 3.1,
+      "third": 4,
+      "gain": "Le côté exposé et le modèle permettent de comprendre pourquoi cette face est essayée.",
+      "limits": "Le résultat de croissance de chaque face reste souvent hérité."
+    },
+    {
+      "game": "FUIT",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        1,
+        2,
+        14,
+        28,
+        159
+      ],
+      "anchorDigest": "b5c5091194a76cb7aba55575284dd8800fd5cc40230a813fc5066283ff90c20e",
+      "scores": [
+        4,
+        3.5,
+        3.5,
+        4,
+        4.6
+      ],
+      "first": 1.4,
+      "second": 3.3,
+      "third": 3.9,
+      "gain": "Le trajet de poursuite précise la cible. La position après dépôt est distincte de la prise suivante.",
+      "limits": "Quatre attentes gardent une autre hypothèse de fuite. Le suivi reste fragile sous un obstacle."
+    },
+    {
+      "game": "KEYD",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        20,
+        43,
+        99,
+        144
+      ],
+      "anchorDigest": "8b3ff4dd422bfc33d265933945ffa0121ccc1ec176039d4daad54b39bcabc4f5",
+      "scores": [
+        4,
+        4,
+        3.5,
+        4,
+        5
+      ],
+      "first": 2.7,
+      "second": 3.3,
+      "third": 4.1,
+      "gain": "L’explication relie la première case à la prise, puis à la place nécessaire dans l’inventaire.",
+      "limits": "Les pièces masquées restent difficiles à identifier, y compris à A144."
+    },
+    {
+      "game": "GIGO",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        4,
+        27,
+        28,
+        69
+      ],
+      "anchorDigest": "2eb859713a873c9a15dbb6a22c3e067ffd9867acd70fbea9dc6cb59fb8d71917",
+      "scores": [
+        4,
+        3.5,
+        3,
+        4,
+        5
+      ],
+      "first": 3,
+      "second": 3.4,
+      "third": 3.9,
+      "gain": "Le lecteur suit la salle, ses pièces et son ouverture sur le même déplacement.",
+      "limits": "Les murs après mouvement et le lien entre deux essais reposent encore souvent sur le retour hérité."
+    },
+    {
+      "game": "EVAS",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        17,
+        48,
+        70,
+        85
+      ],
+      "anchorDigest": "599514f50f0b93b2999a3ce0e2c9ef96f513b871fa56eff7d0617d69e0037388",
+      "scores": [
+        4,
+        4,
+        2.5,
+        4,
+        5
+      ],
+      "first": 3.1,
+      "second": 3.5,
+      "third": 3.9,
+      "gain": "Le nombre d’observations et la durée d’attente expliquent la recherche d’un passage entre les patrouilles.",
+      "limits": "Le retour ne montre pas encore assez souvent à quel instant la prévision a été confirmée."
+    },
+    {
+      "game": "SB26",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        44,
+        58,
+        74,
+        123
+      ],
+      "anchorDigest": "03b5176a8bdfa34a8a4e35fbe7a5acad4b20332671d4beb65b0429932a026c3d",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "first": 3,
+      "second": 3.5,
+      "third": 4.2,
+      "gain": "Le jeton est relié à sa séquence et au premier emplacement compatible. Les doublons sont comparés.",
+      "limits": "La validation de la séquence complète et certaines équivalences restent à préciser."
+    },
+    {
+      "game": "TU93",
+      "source": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "anchorActions": [
+        175,
+        190,
+        191,
+        196,
+        197
+      ],
+      "anchorDigest": "ef6bdccecf087db231b1013557199d213718a41da76f7e204a3ff4d8b729762f",
+      "scores": [
+        4,
+        4,
+        3.5,
+        4,
+        5
+      ],
+      "first": 1.7,
+      "second": 3.5,
+      "third": 4.1,
+      "gain": "Le retour prévu du poursuivant motive le choix latéral. Une superposition prévue est distinguée du contact passé.",
+      "limits": "Il manque souvent l’observation de la séparation et la vérification de la phase suivante."
+    },
+    {
+      "game": "FITE",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        7,
+        34,
+        43,
+        61
+      ],
+      "anchorDigest": "94bd7f40b2d24310a392c2e4d2f1c17bc43036a5c63f9eede8ffef22a08c373c",
+      "scores": [
+        4,
+        4,
+        3.5,
+        4,
+        5
+      ],
+      "first": 3.2,
+      "second": 3.6,
+      "third": 4.1,
+      "gain": "Le détour devient lisible quand le lecteur voit quelles issues restent ouvertes après le premier pas.",
+      "limits": "Les temps d’exposition et les effets d’un essai sans mouvement restent à relier au choix suivant."
+    },
+    {
+      "game": "SWCH",
+      "source": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "anchorActions": [
+        1,
+        28,
+        165,
+        198
+      ],
+      "anchorDigest": "10a5fb3dd73c6a2df29d0c9313a9d3cd1eb2237f1e1c683bb6762470b01ead43",
+      "scores": [
+        4,
+        4,
+        3,
+        3.5,
+        5
+      ],
+      "first": 3,
+      "second": 3.7,
+      "third": 3.9,
+      "gain": "Le détour vers le contact est relié au passage visé. À A28, une place d’éclairage devrait être consommée.",
+      "limits": "La recharge, la couleur et certaines traversées dans l’obscurité restent mieux décrites par l’hérité."
+    },
+    {
+      "game": "GORI",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        1,
+        2,
+        30,
+        32
+      ],
+      "anchorDigest": "64c47faad4c695fbf6dd8607c2e7ce629dcf60cd4ff9b83e7f79bbae9a369d3d",
+      "scores": [
+        4,
+        4,
+        3.5,
+        4,
+        5
+      ],
+      "first": 3.4,
+      "second": 3.7,
+      "third": 4.1,
+      "gain": "La trajectoire animée donne le point de comparaison suivant. La surface des formes départage deux clics.",
+      "limits": "À A30, le changement de référence de la jauge manque encore d’explication."
+    },
+    {
+      "game": "CD82",
+      "source": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "anchorActions": [
+        1,
+        16,
+        95,
+        110
+      ],
+      "anchorDigest": "15beeaee1150b5b46e64ad9663faaa26acd4b6ff91f3e05d0e88163a0ec18305",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "first": 3.3,
+      "second": 3.8,
+      "third": 4.2,
+      "gain": "Le lecteur distingue l’orientation de l’outil, les pixels recopiés et ceux qui diffèrent encore.",
+      "limits": "Les observations qui demandent de recompter les modèles compatibles conservent l’ancienne formulation."
+    },
+    {
+      "game": "THER",
+      "source": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "anchorActions": [
+        1,
+        4,
+        10,
+        22
+      ],
+      "anchorDigest": "7601a500f646af4cd536470db0464dffa47fbc83961156f0ffd5352dd5796cae",
+      "scores": [
+        4,
+        4,
+        3,
+        4,
+        5
+      ],
+      "first": 2.8,
+      "second": 3.8,
+      "third": 4,
+      "gain": "Le dernier essai de direction, les égalités de surface et les quotas unitaires sont distingués.",
+      "limits": "Le lecteur doit encore relier certaines variations de couleur au décompte suivant."
+    },
+    {
+      "game": "HOLE",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        4,
+        5,
+        31,
+        51
+      ],
+      "anchorDigest": "64c345bcc7927c4bd0e5ec4dc90708b16b367d03249a653e399686171ef8543b",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "first": 3.6,
+      "second": 3.9,
+      "third": 4.2,
+      "gain": "Le nombre d’espaces fermés justifie le choix de couleur. Le bord du nuancier confirme la sélection, indépendamment du remplissage.",
+      "limits": "L’animation finale, les remplissages simultanés et le témoin de A31 restent à préciser."
+    },
+    {
+      "game": "ETAG",
+      "source": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "anchorActions": [
+        8,
+        9,
+        14,
+        196,
+        197
+      ],
+      "anchorDigest": "05c5fcd159a44062124cc6adaa95ccf6e8e78cca23775d1174d938167e204d3d",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "first": 3.1,
+      "second": 4,
+      "third": 4.2,
+      "gain": "L’ouverture accessible est située sur la carte. Le lecteur sait quand le modèle reprend une traversée déjà vérifiée.",
+      "limits": "Le premier repérage et certains raccords entre surfaces restent incomplets."
+    },
+    {
+      "game": "KLOT",
+      "source": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "anchorActions": [
+        8,
+        9,
+        51,
+        55,
+        68
+      ],
+      "anchorDigest": "980859934e1f5b84d44f3aa3564a6cb06023ce9145ea836b4d1c1734585842c2",
+      "scores": [
+        4.5,
+        4,
+        4,
+        4,
+        5
+      ],
+      "first": 3.7,
+      "second": 4.1,
+      "third": 4.3,
+      "gain": "La place libérée est reliée à la pièce qui en a besoin. La forme et la position distinguent les teintes proches.",
+      "limits": "Les six animations de sortie gardent leur texte hérité."
+    },
+    {
+      "game": "SP80",
+      "source": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "anchorActions": [
+        5,
+        35,
+        68,
+        69,
+        74
+      ],
+      "anchorDigest": "68e59a621660d0a54aef2e67bf33b7844af3739a34f2ae4c96f04be3bdbd2c71",
+      "scores": [
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "first": 3.5,
+      "second": 4.1,
+      "third": 4.2,
+      "gain": "La sélection, la position intermédiaire et la déviation au lancement ont des rôles distincts.",
+      "limits": "Certaines superpositions de barres de A35 à A53 empêchent encore le suivi individuel."
+    }
+  ]
+}

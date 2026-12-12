@@ -11,6 +11,7 @@ import { observedReception } from './reception-obligations.ts';
 import { displayPhysicalReturn } from './display-physical-return.ts';
 import { patternFinding } from './pattern-finding.ts';
 import { enhancedPhysicalResult as physicalResult } from './physical-results.ts';
+import { measureChoiceReturn, type ObservedBoards } from './measure-choice-return.ts';
 import { completionReading } from './completion-reading.ts';
 import { travelReading } from './travel-reading.ts';
 import { measuredFinding } from './measured-finding.ts';
@@ -49,6 +50,7 @@ export interface ResolutionReasoning {
   readonly expected?: Clause;
   readonly finding?: Clause;
   readonly observation?: Clause;
+  readonly physicalEvidence?: NonNullable<ReturnType<typeof measureChoiceReturn>>['facts'];
   /** A complete measured account already includes the relevant physical and official return. */
   readonly findingCoversObservation?: true;
   readonly decision?: 'continue' | 'end' | 'revise';
@@ -356,7 +358,7 @@ function observedFieldReturn(plan: NativeResolution | null, receipt: Directional
 }
 
 export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
-  boards?: { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[]; readonly entry?: NativeRows }): ResolutionReasoning | undefined {
+  boards?: ObservedBoards & { readonly entry?: NativeRows }): ResolutionReasoning | undefined {
   const legacy = projectLegacyResolutionReasoning(receipt, plan, won, boards);
   const choice = plan?.resolutionEvidence?.choice;
   if (!choice) return legacy;
@@ -364,7 +366,6 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const prepared = choice.criterion.startsWith('prepared.') && readPreparedReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
-  const preparedFinding = prepared ? composePreparedReturn(prepared) : preparedPhysicalReturn(receipt, choice, won, boards);
   const routeReturn = choice.criterion.startsWith('route_intervention.') && readObservedRouteReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef);
   const routeFinding = routeReturn ? observedRouteReturnClause(routeReturn) : undefined;
@@ -397,6 +398,18 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards) ?? fieldRepairReturn(receipt, choice, won, boards);
   const completion = won && receipt.nativeCheck?.family === plan?.family
     ? completionReading(choice, receipt, completedLevel(receipt.fromLevel), boards) : undefined;
+  const physical = plan?.family === receipt.nativeCheck?.family ? measureChoiceReturn(receipt, choice, won, boards) : undefined;
+  // A stationary preview is a statement about the settled board. Keep the
+  // intervening animation separate from the measured position of the piece.
+  const preview = prepared && prepared.schema === 'sic.preview-return.v1' && prepared.status === 'contradicted' &&
+    prepared.actual && prepared.actual.every((n,i)=>n===prepared.from[i]) && !won &&
+    receipt.publicResponse?.transient && boards?.frames?.length &&
+    JSON.stringify(boards.before)===JSON.stringify(boards.after)
+    ? receipt.publicResponse.transient : undefined;
+  const preparedFinding = prepared && preview ? sentences(
+    action('show',{subject:reference('frame',preview.frame),object:noun('change',{article:'a',modifier:'temporary'}),tense:'past'}),
+    action('match',{subject:noun('board',{modifier:'settled'}),object:noun('board',{modifier:'initial'}),tense:'past'}),
+    composePreparedReturn(prepared)) : prepared ? composePreparedReturn(prepared) : undefined;
   const observation = measuredObservation(receipt, plan, won, boards);
   const guard=receipt.nativeCheck ? {reason:receipt.nativeCheck.reason ?? null,matched:receipt.nativeCheck.matched ?? null} : undefined;
   const detail = (boards && plan?.family === receipt.nativeCheck?.family ? observedPair(choice,receipt,won,boards.frames?.length??0) : undefined) ?? observedDetailConfirmation(choice,guard,won) ?? observedRelayPose(choice,guard,won) ?? observedReception(choice,guard,won)
@@ -411,7 +424,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const pattern = (boards && plan?.family === receipt.nativeCheck?.family ? interactionFinding(receipt, choice, won, boards) : undefined)
     ?? (boundRepair ? undefined : patternFinding(receipt, plan, won, boards)) ?? indicatorFinding(receipt, plan, won, boards);
   const measured = pattern ?? (compartment ? composeCompartmentReturn(compartment)
-    : preparedFinding ?? travelReading(choice, receipt, won, boards) ?? inputFinding ?? routeFinding ?? markedFinding
+    : preparedFinding ?? physical?.clause ?? preparedPhysicalReturn(receipt, choice, won, boards)
+      ?? travelReading(choice, receipt, won, boards) ?? inputFinding ?? routeFinding ?? markedFinding
       ?? carryFinding ?? materialFinding ?? codeFinding ?? arrivalFinding ?? crossingFinding ?? poleFinding ?? fieldFinding
       ?? detail ?? completion ?? measuredFinding(receipt, plan, won, boards)
       ?? (boards && plan?.family === receipt.nativeCheck?.family ? physicalResult(receipt, choice, won, boards) : undefined));
@@ -420,6 +434,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
     why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,
     ...(observation ? {observation} : {}),
+    ...(physical && finding === physical.clause ? { physicalEvidence: physical.facts } : {}),
     finding, evidenceRef: receipt.nativeCheck?.observationRef ?? choice.capturedAt.observationRef,
     ...(measured ? { findingCoversObservation: true as const } : {}),
     ...(legacy?.decision ? { decision: legacy.decision } : {}),

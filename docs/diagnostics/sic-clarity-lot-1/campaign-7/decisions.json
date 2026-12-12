@@ -1,0 +1,180 @@
+{
+  "CD82": {
+    "result": [
+      [
+        "40,57,85,104",
+        "Séparer la surface modifiée de la réduction des écarts et identifier la prédiction qui reste compatible."
+      ]
+    ]
+  },
+  "DC22": {
+    "reason": [
+      [
+        "388,389,390",
+        "Situer les ouvertures par les coins mesurés. Distinguer le nombre d’essais du départage par ordre."
+      ]
+    ],
+    "result": [
+      [
+        "409",
+        "Localiser les différences réelles loin du bouton resté visuellement identique."
+      ]
+    ]
+  },
+  "FITE": {
+    "reason": [
+      [
+        "14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32",
+        "Lier la comparaison des essais à la position des ouvertures possibles, sans présumer du passage."
+      ]
+    ],
+    "expectation": [
+      [
+        "14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32",
+        "Lier la comparaison des essais à la position des ouvertures possibles, sans présumer du passage."
+      ]
+    ]
+  },
+  "G50T": {
+    "reason": [
+      [
+        "32,138,213",
+        "Comparer les trajets trouvés, isoler la condition future et situer la vérification après contact."
+      ]
+    ]
+  },
+  "GIGO": {
+    "reason": [
+      [
+        "27,28,38,39,46,52,54,55",
+        "Séparer le pas proposé, le déplacement des salles contenues et la position encore requise pour le passage."
+      ]
+    ],
+    "expectation": [
+      [
+        "27,28,38,39,46,52,54,55",
+        "Séparer le pas proposé, le déplacement des salles contenues et la position encore requise pour le passage."
+      ]
+    ]
+  },
+  "GORI": {
+    "reason": [
+      [
+        "32,34,35,36,37,38,39,40,42,43",
+        "Identifier l’alternative non essayée uniquement si sa position, sa forme et le retour précédent coïncident. Justifier la priorité par les deux tailles ou par l’ordre en cas d’égalité."
+      ]
+    ]
+  },
+  "HOLE": {
+    "reason": [
+      [
+        "31",
+        "Comparer les deux départs et placer le repère à mi-hauteur avec le retour antérieur comme hypothèse vérifiable."
+      ]
+    ],
+    "expectation": [
+      [
+        "31",
+        "Comparer les deux départs et placer le repère à mi-hauteur avec le retour antérieur comme hypothèse vérifiable."
+      ]
+    ],
+    "result": [
+      [
+        "78",
+        "Distinguer les cinq régions résiduelles des vingt-cinq vérifiées, sans inférer de causalité."
+      ]
+    ]
+  },
+  "ISOS": {
+    "reason": [
+      [
+        "5,9,15,19,27",
+        "Relier la face cliquée à la référence, à la hauteur et au nombre de parties qui manquent."
+      ]
+    ],
+    "expectation": [
+      [
+        "5,9,11,15,19,20,23,27,28,30",
+        "Relier la face cliquée à la référence, à la hauteur et au nombre de parties qui manquent."
+      ]
+    ],
+    "result": [
+      [
+        "5,9,11,15,19,20,23,27,28,30",
+        "Valider le décompte et la hauteur sur les couleurs de la silhouette entière."
+      ]
+    ]
+  },
+  "KEYD": {
+    "reason": [
+      [
+        "44",
+        "Relier le passage et le contenu réellement conservé au premier pas du détour imposé par la réserve insuffisante."
+      ]
+    ]
+  },
+  "KLOT": {
+    "reason": [
+      [
+        "9,52,54,57,67,69",
+        "Localiser la case libérée pour le déplacement prévu de l’autre pièce et conserver le décompte."
+      ]
+    ]
+  },
+  "REGN": {
+    "result": [
+      [
+        "30,35,46,49,50,55,73",
+        "Distinguer l’empreinte restée visible du suivi perdu et localiser ce qui change sur le repère."
+      ]
+    ]
+  },
+  "SB26": {
+    "reason": [
+      [
+        "44,57,61,65,72,74,78,80,84,86,91,93,95,97,99,114,122",
+        "Localiser le premier emplacement libre, puis distinguer correspondance unique et jetons concurrents."
+      ]
+    ]
+  },
+  "SS03": {
+    "reason": [
+      [
+        "161,162,163,164,165,166,168,170",
+        "Situer le prochain pas et les deux appuis nécessaires. Les ouvertures demeurent conditionnelles."
+      ]
+    ],
+    "result": [
+      [
+        "171,483",
+        "Comparer les commandes tenues et les motifs des barrières. Distinguer déplacement compatible et identité de la pièce."
+      ]
+    ]
+  },
+  "SWCH": {
+    "reason": [
+      [
+        "61,62,63,64,65,66,67,68,69,90,91,92,93,94,95,96,97,114,115,116,117,118,119,120,121,122,126,128,129,130,131,132,157",
+        "Séparer le pas actuel du trajet jusqu’au contact, situer son coût et conserver l’incertitude sur son effet."
+      ]
+    ]
+  },
+  "THER": {
+    "reason": [
+      [
+        "10,11,12,13,14,15,16,17,18,19,20,21,22,23",
+        "Identifier l’alternative non essayée uniquement si sa position, sa forme et le retour précédent coïncident. Justifier la priorité par les deux tailles ou par l’ordre en cas d’égalité."
+      ],
+      [
+        "24,25",
+        "Les deux nouvelles positions ne reprennent pas l’alternative immédiate. Seul le départage présent est attesté."
+      ]
+    ],
+    "result": [
+      [
+        "10,11,12,13,14,15,16,17,18,19,20,21,22,23,24",
+        "Comparer le pixel cliqué aux images stabilisées, compter les changements et leurs couleurs à l’intérieur du cadre puis les distinguer des changements extérieurs."
+      ]
+    ]
+  }
+}

@@ -22,6 +22,7 @@ import { carryCheck } from './check-carry-en.ts';
 import { carryReason } from './reason-carry-en.ts';
 import { transitionCheck, transitionReason } from './check-transition-en.ts';
 import { conciseChoice } from './concise-choice-en.ts';
+import reviewedRevalidations from './exact-field-revalidations.json' with { type: 'json' };
 import fieldSignatures from './exact-field-reviews.json' with { type: 'json' };
 import reviews from './choice-rationale-reviewed.json' with { type: 'json' };
 
@@ -179,13 +180,18 @@ export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSi
   if (!gameCode || !choice?.capturedAt || !Object.hasOwn(registry, gameCode)) return;
   const token = registry[gameCode]?.[field]?.[choice.capturedAt.sequence];
   if (!token) return;
-  if (token !== exactFieldDigest(input)) {
+  const digest = exactFieldDigest(input);
+  // An already admitted field can have a second independently reviewed
+  // certificate. Both full digests are bound. Removing or replacing the
+  // original registry entry also invalidates its revalidation.
+  if (!digest || (token !== digest && (reviewedRevalidations as Readonly<Record<string, string>>)[token] !== digest)) {
     const planned = planReading(input);
     if (!planned || planned.signature !== token) return;
     return { status: 'composed_qualified', text: planned.text, variant: 'exact-' + token };
   }
+
   return { status: 'composed_qualified', text: resolutionSentence(input.clause, input.palette, choice)!,
-    variant: 'exact-' + token };
+    variant: 'exact-' + digest };
 }
 
 /** Legacy prose remains visible until this exact source branch and field have an

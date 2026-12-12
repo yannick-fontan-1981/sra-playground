@@ -1,0 +1,150 @@
+{
+  "game": "SWCH",
+  "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "officialLevels": 6,
+  "actions": 198,
+  "trace": "f56ccebadc1cf91f371ed680b44e7075a52447e40c4cd38fee9c10405ada7b77",
+  "expectedTrace": "f56ccebadc1cf91f371ed680b44e7075a52447e40c4cd38fee9c10405ada7b77",
+  "sameTrace": true,
+  "sameLevelCounts": true,
+  "sameActionCounts": true,
+  "reason": "target_levels_completed",
+  "operationComparison": {
+    "actions": 198,
+    "operations": 198,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "eventTrace": "85a7a660e9543e5b103f18d0991cb8b1275f2e2c3fa012819f9e78838411dc8f",
+    "expectedEventTrace": "85a7a660e9543e5b103f18d0991cb8b1275f2e2c3fa012819f9e78838411dc8f",
+    "sameEventTrace": true,
+    "expectedRecoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "sameRecoveries": true,
+    "expectedOperations": 198,
+    "stops": [
+      {
+        "sequence": 198,
+        "level": 6,
+        "reason": "target_levels_completed",
+        "location": {
+          "member": "native.jsonl.audit-events.jsonl",
+          "offset": 57388151,
+          "bytes": 93889,
+          "sha256": "f7a6ec57fbbe40c17361902584b484c283923350da3ce013f6d63f473af62755"
+        }
+      }
+    ],
+    "sameOperations": true,
+    "verified": true
+  },
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 25,
+      "prefixHash": "c73007473fee951eb29663e83927e436f8c26b83c12e2fd88c90da2979355d07",
+      "expectedActions": 25,
+      "expectedPrefixHash": "c73007473fee951eb29663e83927e436f8c26b83c12e2fd88c90da2979355d07",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 6771,
+      "budget": {
+        "actions": 30,
+        "activeTimeMs": 17000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=1; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 20,
+      "prefixHash": "07f47a6df260de8a13d6cc8476fb3e427358bc61a90a3e7c974ed9d6930fe21a",
+      "expectedActions": 20,
+      "expectedPrefixHash": "07f47a6df260de8a13d6cc8476fb3e427358bc61a90a3e7c974ed9d6930fe21a",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 6018,
+      "budget": {
+        "actions": 25,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=2; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 30,
+      "prefixHash": "f9a2e8f773a32b383a5b3d25ce047aeb894607188ba13c05a8b3e4535647ad48",
+      "expectedActions": 30,
+      "expectedPrefixHash": "f9a2e8f773a32b383a5b3d25ce047aeb894607188ba13c05a8b3e4535647ad48",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 11314,
+      "budget": {
+        "actions": 36,
+        "activeTimeMs": 24000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=3; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 28,
+      "prefixHash": "b9e6c8a82b2978e03508b3998e7f5176cf9b89f9ca060ae75f6e38c6188b4cbe",
+      "expectedActions": 28,
+      "expectedPrefixHash": "b9e6c8a82b2978e03508b3998e7f5176cf9b89f9ca060ae75f6e38c6188b4cbe",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 11219,
+      "budget": {
+        "actions": 34,
+        "activeTimeMs": 23000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=4; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 48,
+      "prefixHash": "daf38b600ea4261a9b774f9f358af7068dcdb840dd8e5a99cf18ffd90935a3f0",
+      "expectedActions": 48,
+      "expectedPrefixHash": "daf38b600ea4261a9b774f9f358af7068dcdb840dd8e5a99cf18ffd90935a3f0",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 22027,
+      "budget": {
+        "actions": 58,
+        "activeTimeMs": 41000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=5; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 47,
+      "prefixHash": "f56ccebadc1cf91f371ed680b44e7075a52447e40c4cd38fee9c10405ada7b77",
+      "expectedActions": 47,
+      "expectedPrefixHash": "f56ccebadc1cf91f371ed680b44e7075a52447e40c4cd38fee9c10405ada7b77",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 19985,
+      "budget": {
+        "actions": 57,
+        "activeTimeMs": 37000,
+        "source": "docs/architecture/sic-v8-validation.md :: SWCH niveau 6, traverser une salle sans éclairage",
+        "timeBasis": "measured"
+      }
+    }
+  ],
+  "verified": true
+}

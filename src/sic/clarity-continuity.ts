@@ -47,6 +47,13 @@ function equalTrials(c: CapturedChoiceRationale): Clause | undefined {
   if (larger && (!shape || !rival || other?.repeated || other?.marker || !natural(shape.area)
     || !natural(rival.area) || shape.area <= rival.area)) return;
   if (retainedReason(c)) return;
+  // A captured key test can already name both its purpose and the tie-break.
+  // Preserve that decision even when the frontier also contains click sites.
+  const namesTest = (part: Clause): boolean => part.kind === 'sentences'
+    ? part.clauses.some(namesTest)
+    : part.kind === 'action' && part.verb === 'use' && part.object?.kind === 'input'
+      && part.object.command === probe.command && part.purpose?.kind === 'test';
+  if (!probe.point && c.clause && namesTest(c.clause)) return;
   const stages: Clause[] = [];
   // A directed probe with four movement alternatives may defer the reverse
   // of the last observed change. Its producer already explains that evidence.

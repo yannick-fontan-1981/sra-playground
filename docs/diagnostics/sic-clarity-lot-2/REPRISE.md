@@ -1,10 +1,18 @@
 # Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324)
 
+## Code combiné prêt à qualifier
+
+Le point `526de09ab552a59cf97e2a893e15dde7ff0db01b` précède la résolution des conflits avec `e11361ea`. Le registre de 24 827 signatures reconstitue les deux parents à l’octet. Les 28 tests d’import passent. [Comparaison des décisions et textes avant mise à jour](delivery/retained-proof.json). Les sources scope attendues ont les empreintes dbc9f6ff et 420bc2c7, les références obsolètes de l’index étaient 1bcec941 et e3507b6f. Le navigateur garde son index 838d5d8b. Les 942 champs G et 15 champs F sont identiques.
+
+[Contact](delivery/contact-preflight.json). L’ancien catalogue ne répertoriait pas les admissions S25. Avec les reçus alignés sur les décisions S25, neuf Why de SS01 restaient altérés par la reformulation d’un test directionnel déjà explicite. Le producteur conserve désormais ce test, même si la liste des directions est une sélection parmi des clics. Reconstruction indépendante des 241 décisions directes sur les deux corpus. Les 837 gestes et 2 511 champs S25 correspondent. Les quatre contacts physiques historiques restent vérifiés.
+
+Contrôles à suivre sur le commit de fusion de branche, puis sur la PR. Les workflows retained et Campaign 13 vérifient les témoins, les archives et le rendu. [La campagne ordinaire](../../../../.github/workflows/sic-lot2-ordinary.yml) compare dix groupes de durées équilibrées aux 22 reçus F, sans changer les budgets. Capturer le premier écart, son champ, sa décision et son texte avant toute correction. Contrôler les jobs de la PR avant intégration. Publication en attente.
+
 ## Synchronisation avec le site 386
 
 Branche `codex/sic-clarity-lot-2` à `49668af600cc272f12e136408b29dcf60ba7d480`. Main `e11361eafc109901e2beeaf1a0eb017d51dd500e` et source Sites `be78ed74f181f6800e68a27e92f0f312c7121a83` ont exactement l’arbre `fb4b3e7485ac0b1e86b19e0d202d0d38e363afae`. Ancêtre commun `a892ea9f`, avance 103, retard 152. Les runs 48825834019 et 48825834068 réussissent sur l’ancienne source uniquement.
 
-- 48825813211, job 150126578612. Les 28 tests passent, puis la reconstruction de l’index échoue au contrôle du diff. Première différence dans review-scope.json, empreinte dbc9f6ff au lieu de 1bcec941. Deux sources scope obsolètes ont produit 148 et 65 diagnostics en excès. Comparer les décisions, textes et empreintes F et G avant de reconstruire.
+- 48825813211, job 150126578612. Les 28 tests passent, puis la reconstruction de l’index échoue au contrôle du diff. Première différence dans review-scope.json, empreinte attendue dbc9f6ff, valeur obsolète 1bcec941. Deux sources scope obsolètes ont produit 148 et 65 diagnostics en excès. Comparer les décisions, textes et empreintes F et G avant de reconstruire.
 - 48825813068, job 150126577362. Premier écart SS01 A3 Check, absent dans la projection du journal S17 et signé 742f6bb7 dans les deux parents. Conserver les contrôles physiques S17 de CASC et SC25. Vérifier les 837 actions de SS01 et SS05 avec les décisions et le journal S25, puis les 11 témoins Chromium.
 - Les deux ensembles de changements de signatures sont disjoints. Reconstituer à l’octet les parents C13 et main. Le registre attendu est `c9a8c84628be0a713ecfc1f14858a392e160246ab8e360c5efc62b974070ad2f`, 24 827 signatures sur 90 jeux, dont 10 369 C13 et 14 458 hors lot. Aucune mise en blanc par défaut.
 - [SS07](delivery/ss07.json) et [contrôle reproductible](delivery/ss07-shared.py). Archives 16539490157 (48811220422) et 16537583499 (48811631160). Les 219 Check partagés ont les mêmes prédictions, commandes, captures et textes. Les producteurs conservent des faits distincts et 23 critères diffèrent dès A39. Conserver les certificats routeLeg du producteur C13. La PR #325 est indépendante.

@@ -1,0 +1,292 @@
+{
+  "attempt": 2,
+  "requests": [
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "fourth-1",
+      "campaign": 4,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "DC22": [
+          1,
+          42,
+          195,
+          281,
+          349,
+          515,
+          518,
+          536,
+          549,
+          550,
+          570
+        ],
+        "REGN": [
+          1,
+          2,
+          11,
+          16,
+          19,
+          26,
+          31,
+          33,
+          38,
+          42,
+          45,
+          59,
+          62,
+          65,
+          67,
+          68,
+          89,
+          90,
+          91,
+          92,
+          93
+        ]
+      },
+      "nativeSources": {
+        "DC22": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "REGN": "195f23c161021d9e74001a7eefbc99e63adbf5ea"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "fourth-2",
+      "campaign": 4,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "SS03": [
+          1,
+          9,
+          39,
+          48,
+          49,
+          50,
+          51,
+          64,
+          65,
+          71,
+          401,
+          483
+        ],
+        "SS04": [
+          95,
+          120,
+          123,
+          129,
+          130,
+          131,
+          132,
+          239,
+          240,
+          319,
+          364
+        ],
+        "G50T": [
+          6,
+          29,
+          37,
+          45,
+          143,
+          147,
+          153,
+          154,
+          280
+        ]
+      },
+      "nativeSources": {
+        "SS03": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+        "SS04": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "G50T": "195f23c161021d9e74001a7eefbc99e63adbf5ea"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "fourth-3",
+      "campaign": 4,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "ISOS": [
+          6,
+          12,
+          28,
+          33
+        ],
+        "FUIT": [
+          1,
+          2,
+          14,
+          28,
+          47,
+          159
+        ],
+        "KEYD": [
+          20,
+          43,
+          99,
+          126,
+          144
+        ]
+      },
+      "nativeSources": {
+        "ISOS": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "FUIT": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "KEYD": "195f23c161021d9e74001a7eefbc99e63adbf5ea"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "fourth-4",
+      "campaign": 4,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "GIGO": [
+          4,
+          27,
+          28,
+          69
+        ],
+        "EVAS": [
+          17,
+          48,
+          49,
+          70,
+          85
+        ],
+        "SB26": [
+          44,
+          58,
+          74,
+          123
+        ]
+      },
+      "nativeSources": {
+        "GIGO": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "EVAS": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "SB26": "195f23c161021d9e74001a7eefbc99e63adbf5ea"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "fourth-5",
+      "campaign": 4,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "TU93": [
+          175,
+          190,
+          191,
+          196,
+          197
+        ],
+        "FITE": [
+          7,
+          34,
+          43,
+          44,
+          45,
+          46,
+          61
+        ],
+        "SWCH": [
+          1,
+          28,
+          165,
+          198
+        ]
+      },
+      "nativeSources": {
+        "TU93": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "FITE": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "SWCH": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "fourth-6",
+      "campaign": 4,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "GORI": [
+          1,
+          2,
+          13,
+          30,
+          32
+        ],
+        "CD82": [
+          1,
+          2,
+          16,
+          81,
+          82,
+          85,
+          95,
+          110
+        ],
+        "THER": [
+          1,
+          4,
+          10,
+          12,
+          13,
+          22
+        ]
+      },
+      "nativeSources": {
+        "GORI": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "CD82": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "THER": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c"
+      }
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-request.v1",
+      "requestId": "fourth-7",
+      "campaign": 4,
+      "checkComparisonOrder": true,
+      "checkReadingOrder": true,
+      "actions": {
+        "HOLE": [
+          4,
+          5,
+          31,
+          51
+        ],
+        "ETAG": [
+          8,
+          9,
+          14,
+          196,
+          197
+        ],
+        "KLOT": [
+          8,
+          9,
+          14,
+          51,
+          55,
+          68
+        ],
+        "SP80": [
+          5,
+          35,
+          68,
+          69,
+          74
+        ]
+      },
+      "nativeSources": {
+        "HOLE": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "ETAG": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+        "KLOT": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "SP80": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c"
+      }
+    }
+  ]
+}

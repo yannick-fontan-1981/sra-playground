@@ -262,6 +262,32 @@ const combined = {
   'src/sic/reasoning-english.ts': '22118e660e841f0965faa42653fad77457165ccef9cdfd39483907e5f2385a6a',
   'src/sic/resolution-reasoning.ts': '81ab15756812e8dc8ac07a7771727b0d0ad6d729e0eef6752bf6b1aacb84a72f',
 };
+// The integrated lot 3 continued after the first join. Rebuild both heads
+// of PR 324 (49668af6 and e11361ea) as well as the two pre-join catalogues.
+// Only producer fingerprints can change. Texts, decisions and refusals are
+// protected by the complete catalogue digests and the native checks above.
+const releaseParents = {
+  'esct': ['9d3a2f6064dd8627c4e99ec717f549bb7d7e18c0822cb393f75c14311fc7193e', '809fbd1c058a4b11e99396e1c1a2d52b7f4b861872021f79df535eda1d497248'],
+  'ft09': ['599dd441f5b0af925ddab9788f3481d7cbb1f3a80bd369a1fa4cd23e173ca7bd', '1f838b72fa0b35590aac1db5ebc3ac9d34849e80a180d1970f7a15d16a3b1ad7'],
+  'recovery': ['b24d9fff3b1ec55a9790996cf5d3ecb7e79dd8e604697727bafa21a6e561d3d4', 'e061cf4094b999d441f5e02e7ec2917e33a60166ff129da66c68edc1bce02ab9'],
+  'spor': ['c34a3bd136518b14d6a5ae9a9fee46d9884773526746d2fdca484684d42f8207', 'ae11f434065866a6ad86cf4deee3532eb85085290dd21dd5b5147b3166eb2253'],
+};
+const mainSinceLotThree = {
+  'src/sic/choice-input-rationale.ts': 'b6494dfe32da095dd6c48ade11e10b46cd83602713b47beb24d770b95aad4450',
+  'src/sic/choice-prepared-rationale.ts': '78c0d16b1d07d6a33871b44fccdc55203878be7e2837784d45e99c354085c284',
+  'src/sic/reasoning-english.ts': '5136b5f24f56d0fcd083c9ee87b75c49f7777c836da610c572ee1848e5600c62',
+  'src/sic/resolution-reasoning.ts': 'dcd1a6894d12972c22b52f1df8d402a94944ba405fc93abecd64a7b3d4ffcf1c',
+  'src/sic/resolution-summary.ts': 'eac55b3ab3347d24d3277bf6cd31998fb4960ab6488ebe722ff4cac0f083ee49',
+};
+const releaseProducers = {
+  'src/sic/choice-input-rationale.ts': '5f2066329c23fd5bed158e2fa39b7af14f4b987a93ee8a38cb2e831997b83ac6',
+  'src/sic/choice-prepared-rationale.ts': '3b33ea59400179e8df7ff03cb1d61539a4781482a06097afee382aff313def21',
+  'src/sic/public-input-exploration.ts': 'bebd2491d3c3d317e660a3d5713b1467a6bfd08086cf9fbb44166650b08e8136',
+  'src/sic/reasoning-english.ts': '3a19cdc6ab6301ea954ec2cd62ec06c814c0a4dc1a6b05f12b0921adf2fe833c',
+  'src/sic/resolution-reasoning.ts': 'e019310a7e2f062964b36f03ed60450e1a0f8a33193220188bc8019295518389',
+  'src/sic/resolution-summary.ts': '33233577e48f5f01020d4309721b8612b8f1be33d6c98030e992119ffdcab1c9',
+};
+const checkedMain = new Set(), checkedRelease = new Set();
 const checkedLotThree = new Set(), checkedCombined = new Set();
 const checkedThirteenth = new Set();
 const checkedTwelfth = new Set();
@@ -274,6 +300,7 @@ const refresh = process.argv.includes('--refresh'), updates = new Map();
 for (const [key, original] of Object.entries(originals)) {
   const name = directory + 'review-' + key + '.json', raw = bytes(name).toString();
   let previous = raw, current = raw, parentTwo = raw, parentThree = raw;
+  let priorBranch = raw, priorMain = raw;
   for (const source of JSON.parse(raw).sourceFingerprints) {
     const pair = replacements[source.path], update = fourth[source.path];
     const actual = digest(bytes(source.path));
@@ -321,7 +348,14 @@ for (const [key, original] of Object.entries(originals)) {
         checkedCombined.add(source.path);
       }
     }
+    const onBranch = expected;
+    const onMain = mainSinceLotThree[source.path] ?? onThree;
+    if (onMain !== onThree) checkedMain.add(source.path);
+    expected = releaseProducers[source.path] ?? onBranch;
+    if (expected !== onBranch) checkedRelease.add(source.path);
     const recorded = refresh ? initial : expected;
+    priorBranch = priorBranch.replace(recorded, onBranch);
+    priorMain = priorMain.replace(recorded, onMain);
     parentTwo = parentTwo.replace(recorded, onTwo);
     parentThree = parentThree.replace(recorded, onThree);
     if (latest) checkedSeventh.add(source.path);
@@ -333,8 +367,11 @@ for (const [key, original] of Object.entries(originals)) {
   }
   assert.equal(digest(previous), original, name + ' historical catalogue');
   assert.deepEqual([digest(parentTwo), digest(parentThree)], parentCatalogues[key], name + ' both parent catalogues');
+  assert.deepEqual([digest(priorBranch), digest(priorMain)], releaseParents[key], name + ' PR 324 parents');
   updates.set(name, current);
 }
+assert.equal(checkedMain.size, Object.keys(mainSinceLotThree).length, 'All main replacements are accounted for');
+assert.equal(checkedRelease.size, Object.keys(releaseProducers).length, 'All release replacements are accounted for');
 assert.equal(checkedLotThree.size, Object.keys(lotThree).length, 'Every lot 3 source must be accounted for');
 assert.equal(checkedCombined.size, Object.keys(combined).length, 'Every combined source must be accounted for');
 assert.equal(checkedThirteenth.size, Object.keys(thirteenth).length, 'Every C13 source must be accounted for');

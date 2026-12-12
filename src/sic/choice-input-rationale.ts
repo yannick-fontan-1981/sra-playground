@@ -57,13 +57,14 @@ function hasOutline(rows: NativeRows): boolean {
  * is rerun and no return of the selected command is inspected here. */
 export function inputChoiceRationale(choice: ObservedCommandChoice, depth: number,
   change: { readonly action: string; readonly evidence: string; readonly destination?: string } | null | undefined,
-  candidates: ReadonlyMap<string, Target> | undefined, evidence: readonly string[], palette?: readonly string[], rows?: NativeRows) {
+  candidates: ReadonlyMap<string, Target> | undefined, evidence: readonly string[],
+  edition: 'current' | 'original' = 'current', palette?: readonly string[], rows?: NativeRows) {
   const probe = commandTerm(choice.probe), alternate = choice.alternative && commandTerm(choice.alternative);
   if (!probe || choice.alternative && !alternate) return;
   const target = depth === 0 ? candidates?.get(choice.probe) : undefined;
   const peer = depth === 0 && choice.alternative ? candidates?.get(choice.alternative) : undefined;
   const goal = action(depth ? 'prepare' : 'test', { object: noun('effect', { of: probe }) });
-  const tinted = !!target?.shape && (palette === undefined || resolvesAmbiguity(palette, rows));
+  const tinted = edition === 'current' && !!target?.shape && (palette === undefined || resolvesAmbiguity(palette, rows));
   // Repeated candidates are identified by their position in the pattern.
   // Keep the unqualified color term in both Why and Check. Measured,
   // independent shapes retain their opt-in tint distinction.
@@ -154,12 +155,14 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
         action('rank', { subject: noun('testOrder'), object: probe, state: 'first' }), 'comma');
     }
   }
-  // A frontier may mix movement commands and clicks. A directional
-  // trial still examines shape identity, appearance and command access.
+  // When a visible outline competes with clickable shapes, retain both
+  // position and appearance in the test. A click in the shortlist alone
+  // cannot displace a witnessed directional comparison on an open board.
   const mixed = !depth && probe.kind === 'input' && probe.command >= 1 && probe.command <= 4
     && choice.criterion === 'encounter_order' && choice.otherInputs > 3
     && choice.witnessedReturns === 0 && choice.alternativeReturns === 0 && !target?.shape
-    && choice.nearestAlternatives?.some(item=>item.action.startsWith('ACTION6:'));
+    && choice.nearestAlternatives?.some(item=>item.action.startsWith('ACTION6:'))
+    && (!rows || hasOutline(rows));
   // A fresh, direct key test may reveal a moving shape or a change in
   // appearance. Do not infer control from the key label, or describe an
   // earlier change unless the current observation is its destination.
@@ -169,9 +172,11 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   const changed = priorKey && change && frame && evidence[0] === change.evidence
     && change.destination?.startsWith(frame + ':') && /^ACTION[1-4]$/.test(change.action);
   const directions = new Set([choice.probe, ...(choice.nearestAlternatives ?? []).map(v => v.action)]);
-  const firstDirections = !change && choice.otherInputs === directions.size - 1 && ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'].every(key => directions.has(key));
+  // Only the nearest alternatives are retained. Other available commands
+  // can lie outside the shortlist even when all four directions appear.
+  const firstDirections = !change && ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'].every(key => directions.has(key));
   const visible = noun('shape', { article: 'a', modifier: 'visible' });
-  const freshKey = !mixed && depth === 0 && evidence.length && target?.command?.action_ref === choice.probe
+  const freshKey = edition === 'current' && !mixed && depth === 0 && evidence.length && target?.command?.action_ref === choice.probe
     && !target?.shape && /^ACTION[1-5]$/.test(choice.probe) && alternate && choice.probe !== choice.alternative
     && nextKey && nextKey.action === choice.alternative && nextKey.deferred === false && choice.witnessedReturns === 0
     && nextKey.returns === choice.alternativeReturns && (changed || firstDirections && (!rows || !hasOutline(rows)))
@@ -240,4 +245,31 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   return choiceRationale(criterion, sentences(location, rank, ...(remaining ? [remaining] : [])),
     { comparison: choice, depth, target: target ?? null, peer: peer ?? null, previousChange: change ?? null },
     [...evidence, ...(choice.evidence ?? []), ...(change ? [change.evidence] : [])], { goal, ...(expected ? { expected } : {}) });
+}
+
+// The active and historical forms must be derivable from exactly the same
+// recorded comparison. This never visits a later observation or changes the
+// frontier selector. The caller still needs a complete field certificate.
+export function priorInputForm(choice: import('./choice-rationale.ts').CapturedChoiceRationale) {
+  if (!choice.criterion.startsWith('input.') || choice.invalid || choice.continuation || choice.capturedAt.stepIndex) return;
+  const { comparison, depth, target, peer, previousChange } = choice.facts as unknown as {
+    comparison: ObservedCommandChoice; depth: number; target: Target | null; peer: Target | null;
+    previousChange: Parameters<typeof inputChoiceRationale>[2];
+  };
+  if (!comparison || depth !== 0 || !comparison.probe || !comparison.alternative) return;
+  const options = new Map<string,Target>();
+  if (target) options.set(comparison.probe,target);
+  if (peer) options.set(comparison.alternative,peer);
+  const build = (edition: 'current'|'original') => inputChoiceRationale(comparison,depth,previousChange,
+    options,[choice.capturedAt.observationRef],edition);
+  try {
+    const active = build('current'), old = build('original');
+    if (!active || !old) return;
+    for(const key of ['schema','criterion','facts','evidence','goal','clause','expected'] as const) {
+      if (JSON.stringify(choice[key])!==JSON.stringify(active[key])) return;
+      if (key!=='clause' && key!=='expected' && JSON.stringify(old[key])!==JSON.stringify(active[key])) return;
+    }
+    if (JSON.stringify(old)===JSON.stringify(active)) return;
+    return { ...choice, clause: old.clause, expected: old.expected };
+  } catch { return; }
 }

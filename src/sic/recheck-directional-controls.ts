@@ -3,6 +3,7 @@ import type { NativeFamily, NativeObservation, NativeProgramHandle, NativePropos
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { shapeTargets, type ShapeTargetOrder } from './interior-shape-targets.ts';
 import { sicNeedId } from './need-identity.ts';
+import { inputChoiceRationale } from './choice-input-rationale.ts';
 import { explainInputChoice } from './observed-command-explanation.ts';
 import { commandPanelState, visibleCommandPanel, type VisibleCommandPanel } from './visible-command-panel.ts';
 import { observedCommandFrontier, observedCommandKey, observedCommandState, oppositeDirection, rememberCommandReturn,
@@ -123,9 +124,14 @@ export function createSicRecheckDirectionalControls(): NativeFamily<Proposal> {
       const witness = target ? await ObservedInputDomain.makeLocusWitness(observation, rows,
         [command.data.x!, command.data.y!], { reason: situation, evidence }) : null;
       const explanation = choice && explainInputChoice(choice, frontier.depth, lastChange, undefined, observation.palette ?? []);
+      // Capture the comparison consumed by the selector, before any response.
+      // A named direction selected directly needs no ranking of shape targets.
+      const certificate = choice && stage === 'compare' && frontier.depth === 0 && !shapeSearch &&
+        directions.includes(choice.probe) && choice.probe === input
+        ? inputChoiceRationale(choice, frontier.depth, lastChange, undefined, evidence) : undefined;
       const premise = stage === 'activation' ? 'All directions tested in this arrangement left the interface unchanged.'
         : stage === 'recheck' ? 'An alternate key changed the interface. SIC checks the directional controls after that change.' : '';
-      const resolutionExplanation = explanation && { ...explanation,
+      const resolutionExplanation = explanation && { ...explanation, ...(certificate ? { choice: certificate } : {}),
         why: [premise, explanation.why].filter(Boolean).join(' '), evidence };
       return {
         status: 'proposed', kind: recheckDirectionalControlsId, stage, source, candidates: keys, directions,

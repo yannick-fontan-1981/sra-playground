@@ -106,6 +106,8 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
   const uncovered = shifts.filter(s => s.kind === 'piece' && marks[s.from] && !occupants(after).includes(s.from));
   const joint = affected.length > 0 && controls.length > 1 && !bridge.linked;
   let waypointProof: { at: string; offset: number; effect: 'align' | 'cover' | 'release' } | undefined;
+  let returnToMark: { mark: string; offset: number; aligned: string; piece: string } | undefined;
+  let previousRelease: Term | undefined;
   let goal: Clause;
   let crossing: { slot: number; at: string; offset: number } | undefined;
   // An access test can succeed with an unoccupied linked mark. When
@@ -207,14 +209,58 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
           object: noun('mark', { article: 'this' }) }));
       }
     } else if (localEffect && joint && released && !placed) {
-      const release = action('free', { subject: command, tense: 'should', object: group('mark', [released.from]) });
+      // Only call a release temporary if this selected prefix actually
+      // brings a piece back. One other mover must line up with one empty
+      // control now, and the prefix must take that mover onto the control.
+      const partners = carried.filter(s => s !== released);
+      const partner = partners.length === 1 ? partners[0] : undefined;
+      const alignedMarks = partner ? toTest.filter(k => aligned(k) && !occupants(after).includes(k)
+        && point(k)[axis] === point(partner.to)[axis]) : [];
+      if (partner && alignedMarks.length === 1 && controls.includes(released.from)) {
+        const slot = before.bodies.indexOf(partner.from);
+        const mark = alignedMarks[0]!;
+        for (let i = index + 1; i < plan.steps.length; i++) {
+          const step = plan.steps[i]!, future = step.after;
+          const motion = memory.controls[step.action.action_ref];
+          if (!bridgePose(future) || !coherent(future) || future.bodies.length !== after.bodies.length
+            || !motion || !evidence.includes(motion.ref)) break;
+          const prev = plan.steps[i-1]!.after;
+          const follows = (from: string, to: string) => point(from).every((v,axis) =>
+            v + pitch * motion.delta[axis]! === point(to)[axis]
+            && Math.abs(v - point(prev.actor)[axis]!) <= pitch * profile.radius);
+          if (motion.delta.length !== 2 || !motion.delta.every(Number.isSafeInteger)
+            || motion.delta.reduce((n,v) => n + Math.abs(v), 0) !== 1 || !follows(prev.actor, future.actor)
+            || prev.bodies.some((k,j) => k !== future.bodies[j] && !follows(k,future.bodies[j]!))) break;
+          if (future.bodies.includes(released.from)) {
+            if (future.bodies[slot] === mark)
+              returnToMark = { mark: released.from, offset: i-index, aligned: mark, piece: partner.from };
+            break;
+          }
+        }
+      }
+      const release = action('free', { subject: command, tense: 'should', object: group('mark', [released.from]),
+        ...(returnToMark ? { manner: 'temporarily' as const, purpose: action('align', {
+          object: group('piece', [returnToMark.piece]), destination: { preposition: 'with',
+            term: group('mark', [returnToMark.aligned]) } }) } : {}) });
       why.push(supportShift ? relate('while', release, action('move', { subject: group('support', [supportShift.from]),
         destination: { preposition: 'to', term: at(supportShift.to) } })) : release);
     } else if (localEffect && joint && !placed && !released && alignments.length === 1) {
       const other = alignments[0]!;
       const align = action('align', { subject: command, tense: 'should', object: group('piece', [carried[0]!.from]),
         destination: { preposition: 'with', term: group(marks[other] ? 'mark' : 'piece', [other]) } });
-      why.push(supportShift ? relate('while', align, action('move', { subject: group('support', [supportShift.from]),
+      const earlier = plan.steps[index-2]?.after ?? plan.start;
+      const slot = before.bodies.indexOf(carried[0]!.from);
+      const old = earlier.bodies[slot];
+      if (index && old && bridgePose(earlier) && coherent(earlier) && earlier.bodies.length === before.bodies.length
+        && controls.includes(old) && !occupants(before).includes(old) && !occupants(after).includes(old)
+        && direction && plan.steps[index-1]!.action.action_ref === input.action_ref && toTest.includes(other)
+        && point(old).every((v,i) => v + pitch * direction!.delta[i]! === point(carried[0]!.from)[i]))
+        previousRelease = at(old);
+      // Use the projected departure only to identify a currently empty
+      // mark. The preceding action is cited by the normal guarded link.
+      if (previousRelease) why.push(action('be', { subject: noun('mark', { location: previousRelease }), state: 'empty' }));
+      // The support's full translation is independently checked below.
+      why.push(supportShift && !toTest.includes(other) ? relate('while', align, action('move', { subject: group('support', [supportShift.from]),
         destination: { preposition: 'to', term: at(supportShift.to) } })) : align);
     } else if (waypointProof) {
       why.push(action('move', { subject: command, tense: 'should', object: count('piece', 2), state: 'together',
@@ -286,12 +332,17 @@ export function bridgeChoice(plan: FieldCarryPlan, index: number, details: Param
   // the stationary checks if they cover the entire initially occupied set.
   const allHeld = crowded && affected.length && held.length > 1
     && Object.keys(marks).every(k => !occupants(before).includes(k) || held.includes(k));
-  if (held.length > 1) compare.push(action(compact ? 'stay' : 'remain', { subject: allHeld
+  if (allHeld && compact && supportShift) {
+    // The held marks are the complete initial set, excluding any new
+    // placement. Check their occupancy apart from the moving objects.
+    compare[0] = action('verify', { object: pair(noun('outline', { location: at(after.actor) }),
+      count('mark', held.length, held.length, 'held')) });
+  } else if (held.length > 1) compare.push(action(compact ? 'stay' : 'remain', { subject: allHeld
     ? count('mark', held.length, held.length, 'held') : group('mark', held), state: 'occupied', tense: 'should' }));
   else if (held.length) compare.push(check(hold(held)));
   const reader = { profile, body, support, mobile, mirror, controls: {}, tried: [] };
   return choiceRationale(criterion, sentences(...why), { ...fallback.facts, grid, reader, direction, supportRef, witness,
-    remaining, held, affected, crossing, passage: passage?.marks, shifts, waypointProof,
+    remaining, held, affected, crossing, passage: passage?.marks, shifts, waypointProof, returnToMark, previousRelease,
     ...(access ? { access: { at: access.at, marks: access.marks, occupied: access.occupied, ref: supportRef,
       newSupport: memory.supportAt } } : {}) }, evidence, { goal, expected: sentences(...compare) });
 }

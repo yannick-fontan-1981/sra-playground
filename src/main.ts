@@ -24,7 +24,8 @@ import { captureDecisionSprites, readNativeResolution, readRecordedResolutionRet
 import { defaultRecoveryPack, isRecoveryStop } from './sic/active-recovery.ts';
 import { observeLs20Restart, recordPursuedObjective, type PursuedObjective } from './sic/recovery.ts';
 import ls20ReviewEvidence from './sic/ls20-review-evidence.json';
-import { GAME_CATALOG, getGameByCode, type GameCatalogEntry } from './games/catalog';
+import { GAME_CATALOG } from './games/catalog';
+import { PLAYGROUND_GAMES, getPlaygroundGame, type PlaygroundEntry } from './games/playground-catalog.ts';
 import { SINKING_STAR_CREDIT_HTML } from './games/sinking-star/credit.ts';
 import { LEVEL_INFO as SS02_LEVEL_INFO } from '../experiments/sinking-star-ss02/src/level-info.ts';
 import { lessonPrompt, observeLesson, type TutorialLesson } from '../experiments/sinking-star-ss02/src/tutorial.ts';
@@ -106,19 +107,21 @@ const icon = (name: string, cls = ''): string => {
   return `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] ?? paths.arrow}</svg>`;
 };
 
-const groupLabels: Record<GameCatalogEntry['group'], string> = {
+const groupLabels: Record<PlaygroundEntry['group'], string> = {
   custom: 'Custom · Wave 1',
   custom_2: 'Custom · Wave 2',
   custom_3: 'Custom · Wave 3',
   custom_4: 'Custom 4 · Sinking Star',
   official: 'Official ARC-AGI-3',
+  experimental: 'Experimental',
 };
 const customCount = GAME_CATALOG.filter(game => game.group !== 'official').length;
 const defaultGameCode = 'CASC';
-const defaultGame = getGameByCode(defaultGameCode);
+const defaultGame = getPlaygroundGame(defaultGameCode);
 if (!defaultGame) throw new Error(`The ${defaultGameCode} catalogue entry is missing.`);
-let selectedGame: GameCatalogEntry = getGameByCode(new URL(window.location.href).searchParams.get('game') ?? defaultGameCode) ?? defaultGame;
-function requestedLevel(url: URL, game: GameCatalogEntry, parameter = 'level'): number | undefined {
+let selectedGame: PlaygroundEntry = getPlaygroundGame(new URL(window.location.href).searchParams.get('game') ?? defaultGameCode) ?? defaultGame;
+function requestedLevel(url: URL, game: PlaygroundEntry, parameter = 'level'): number | undefined {
+  if (game.group === 'experimental' && parameter === 'level') return undefined;
   const value = url.searchParams.get(parameter);
   if (!value || !/^\d+$/.test(value)) return undefined;
   const level = Number(value);
@@ -128,7 +131,7 @@ const escapeHtml = (value: string): string => value.replace(/[&<>"']/g, characte
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]!);
 const gameOptions = Object.entries(groupLabels).map(([group, label]) =>
-  `<optgroup label="${escapeHtml(label)}">${GAME_CATALOG.filter(game => game.group === group).sort((a, b) => a.code.localeCompare(b.code, 'en')).map(game =>
+  `<optgroup label="${escapeHtml(label)}">${PLAYGROUND_GAMES.filter(game => game.group === group).sort((a, b) => a.code.localeCompare(b.code, 'en')).map(game =>
     `<option value="${game.code}"${game.code === selectedGame.code ? ' selected' : ''}>${game.code} — ${escapeHtml(game.name)}</option>`,
   ).join('')}</optgroup>`,
 ).join('');
@@ -2284,7 +2287,7 @@ const agent = new BrowserV6Agent({
       // Capture references during the run. Build display evidence only at a settled boundary.
       if (sicDisplayEnabled && sessionId && sessionId === agentState?.sessionId) {
         resolutionHistory.observe({ sessionId, sequence, level: before.level, command: action.id,
-          completed: next.levelsCompleted > before.levelsCompleted });
+          completed: next.levelsCompleted > before.levelsCompleted }, before.frame);
         pendingSicReturns.push({ sessionId, sequence, action, before, next, decision: nativeSnapshot });
         if (pendingSicReturns.length > 96) retainResolutionReturn(pendingSicReturns.shift()!);
       }
@@ -2680,7 +2683,7 @@ function updateInterface(): void {
   if (levelCount && observation) levelSelect.value = String(observation.level);
   const nextLevel = Boolean(observation && hasNextLevel(observation));
   const victory = complete && !nextLevel;
-  element('#win-overlay').hidden = !ready() || !complete || (mode === 'agent' && !victory);
+  element('#win-overlay').hidden = selectedGame.code === 'PRSM' || !ready() || !complete || (mode === 'agent' && !victory);
   const gameCode = selectedGame.code;
   const multiHero = isMultiHeroNativeGame(gameCode);
   const solo = selectedGame.code === 'SS06' && ss06Solo;
@@ -2689,7 +2692,7 @@ function updateInterface(): void {
     : victory ? 'VICTORY' : 'Level complete';
   element('#win-continue-label').textContent = nextLevel ? 'Next level' : 'Restart from level 1';
   element<HTMLButtonElement>('#win-continue').disabled = !ready() || Boolean(agentState?.busy);
-  element('#runtime-overlay').hidden = !loading && !failed;
+  element('#runtime-overlay').hidden = !failed && (!loading || gameCode === 'PRSM');
   element('#runtime-spinner').hidden = !loading;
   element<HTMLButtonElement>('#retry-button').hidden = !failed;
   element('#game-availability').textContent = loading ? 'Loading' : failed ? 'Unavailable' : 'Ready';
@@ -2947,7 +2950,7 @@ function setMode(next: 'manual' | 'agent', focusTab = false): void {
 async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none' = 'push', level?: number): Promise<void> {
   if (solveAllActive) { solveAllStopRequested = true; agent.pause(); }
   agent.invalidate('A new game observation is ready for native reasoning.');
-  const game = getGameByCode(code) ?? defaultGame!;
+  const game = getPlaygroundGame(code) ?? defaultGame!;
   const directional = isDirectionalNativeGame(game.code);
   const bard = game.code === 'SS05';
   const reflection = usesReflectionShortcut(game.code);
@@ -3030,6 +3033,9 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
   primaryAction.setAttribute('aria-label', reflection ? primaryAction.title : 'Primary action (Space)');
   element('#space-button span').textContent = reflection ? reflectLabel : 'Space';
   selectedGame = game;
+  const prismes = game.code === 'PRSM';
+  element('.player').classList.toggle('prismes', prismes);
+  canvas.classList.remove('native-scale');
   manualReturns = [];
   manualSequence = 0;
   observation = null;
@@ -3052,6 +3058,10 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
     : directional
     ? `Use the arrow keys to ${movement}. Z or Control Z to undo. R to reset the level.`
     : 'Arrow keys and Space for actions. Click the board to interact. Z or Control Z to undo. R to reset the level. In SS01, C or a click selects a Merchant.';
+  if (prismes) {
+    canvas.setAttribute('aria-label', 'Prismes. Click the controls on the board.');
+    element('#keyboard-help').textContent = 'The board contains all controls. The four corners toggle the viewing scale.';
+  }
   document.title = `SRA Playground · ${game.code} — Symbolic Reasoning Agent`;
   setMode(enteringNativeManualGame ? 'manual' : mode);
   if (historyMode !== 'none') {
@@ -3074,7 +3084,7 @@ element<HTMLSelectElement>('#game-select').addEventListener('change', event => {
 });
 window.addEventListener('popstate', () => {
   const url = new URL(window.location.href);
-  const game = getGameByCode(url.searchParams.get('game') ?? defaultGameCode) ?? defaultGame!;
+  const game = getPlaygroundGame(url.searchParams.get('game') ?? defaultGameCode) ?? defaultGame!;
   void selectGame(game.code, 'none', requestedLevel(url, game));
 });
 element('#retry-button').addEventListener('click', () => {
@@ -3162,6 +3172,18 @@ canvas.addEventListener('click', (event: MouseEvent) => {
   const rect = canvas.getBoundingClientRect();
   const x = Math.max(0, Math.min(canvas.width - 1, Math.floor(((event.clientX - rect.left) / rect.width) * canvas.width)));
   const y = Math.max(0, Math.min(canvas.height - 1, Math.floor(((event.clientY - rect.top) / rect.height) * canvas.height)));
+  if (selectedGame.code === 'PRSM') {
+    const won = observation?.state === 'WIN';
+    const [cx, cy] = won ? [5, 54] as const : [32, 14] as const;
+    if (Math.abs(x - cx) <= 5 && Math.abs(y - cy) <= 5) canvas.classList.toggle('native-scale');
+    // Manual controls on the trophy screen remain clickable. A terminal
+    // observation never offers the solver another command.
+    if (won) {
+      void run(() => runtime.action(6, { x, y }), { action: 6 });
+      focusCanvas();
+      return;
+    }
+  }
   perform(6, { x, y });
   focusCanvas();
 });

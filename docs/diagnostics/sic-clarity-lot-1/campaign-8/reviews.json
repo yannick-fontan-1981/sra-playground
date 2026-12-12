@@ -1,0 +1,212 @@
+{
+  "ETAG": {
+    "axes": [
+      4.6,
+      4.6,
+      4.7,
+      4.7
+    ],
+    "gain": "A129 distingue le recouvrement du repère et la perte de suivi du contour vert. A196–197 justifient toujours le même essai. Le premier geste remonte d’une ligne, puis la route revient sous l’ouverture pour entrer par le bas. Donner la case d’approche évite de faire croire à un détour sans but.",
+    "limits": "La seule ouverture accessible et non éprouvée n’implique aucune certitude sur la destination du passage."
+  },
+  "FUIT": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.7
+    ],
+    "gain": "A2 conserve la position de la pièce à (8, 12) et oppose la cible observée à (28, 17) à sa prévision (23, 22). Le geste suivant éprouve un déplacement vers (28, 12). A47–48 puis A159 séparent approche, contact et libération de l’obstacle.",
+    "limits": "Les douze ordres concurrents ne sont pas douze mesures indépendantes. Le lâcher d’A159 ne prouve pas un blocage ultérieur."
+  },
+  "SP80": {
+    "axes": [
+      4.6,
+      4.5,
+      4.7,
+      4.5
+    ],
+    "gain": "A69 distingue les trois ouvertures desservies maintenant des quatre visées. A96–98 opposent la descente du premier coude et le chemin encore nécessaire au dernier. A100 désigne la cellule effectivement occupée du second coude.",
+    "limits": "La position occupée peut être décalée par rapport au coin du rectangle. Le passage exact de la dernière pièce reste à retrouver."
+  },
+  "SS04": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.7
+    ],
+    "gain": "À A49–50, le point de départ corrigé survit à l’échec du geste prévu. A129 réessaie un recouvrement déjà observé sans coïncidence exacte des centres. Le repère reste visible. Le reset après A130 reste isolé. A131 repart de la marge mesurée au danger.",
+    "limits": "Un recouvrement ancien n’établit pas une règle sur toutes les marques. La série longue des hypothèses de silhouettes reste exigeante à suivre."
+  },
+  "TU93": {
+    "axes": [
+      4.5,
+      4.6,
+      4.7,
+      4.8
+    ],
+    "gain": "A74 vérifie séparément l’arrivée et le déplacement de la patrouille. A183 oblige à contrôler trois patrouilles et un garde. La troisième patrouille aboutit au point quitté par la deuxième, ce qui exige de conserver les positions de départ et d’arrivée.",
+    "limits": "La liste des quatre trajets demeure dense. L’absence d’occupation à la fin ne prouve pas l’absence de passage pendant l’animation."
+  },
+  "CD82": {
+    "axes": [
+      4.5,
+      4.7,
+      4.7,
+      4.7
+    ],
+    "gain": "A14 fait passer de seize à huit modèles avant l’essai de couleur. A84 prépare le geste sans changer la copie. A85 tranche entre les deux modèles en séparant les 55 pixels modifiés de la baisse de 80 à 55 écarts.",
+    "limits": "A84 répète le repère et le pigment. La position des erreurs résiduelles n’est pas donnée par le compteur."
+  },
+  "FITE": {
+    "axes": [
+      4.6,
+      4.6,
+      4.6,
+      4.7
+    ],
+    "gain": "A18 et A28 distinguent passage temporaire et occupation finale. Les colonnes 27 et 42 partagent les mêmes trois hauteurs, la colonne 22 en a deux autres. Les huit sites peuvent être retrouvés avant le premier mouvement.",
+    "limits": "À A32, remplissage et fin du niveau se suivent. Ce rapprochement ne suffit pas à identifier la condition de victoire."
+  },
+  "GORI": {
+    "axes": [
+      4.5,
+      4.6,
+      4.7,
+      4.7
+    ],
+    "gain": "A21 mesure le chevauchement temporaire à l’image 23 sans conclure au contact. A43 garde le classement des deux cibles de trente pixels à égalité, puis distingue les deux silhouettes des images 6 et 7.",
+    "limits": "La rupture de suivi interdit de relier les deux silhouettes par un trajet certain."
+  },
+  "KLOT": {
+    "axes": [
+      4.7,
+      4.6,
+      4.7,
+      4.6
+    ],
+    "gain": "A51 distingue la sélection de la pièce jaune, le prochain déplacement qui libérerait une case et l’ouverture finale. A52 vérifie le déplacement effectif. Le décompte de huit mouvements exclut les clics.",
+    "limits": "Le surlignage seul ne confirme pas le destinataire de la commande. Une dépendance locale ne démontre pas la faisabilité de chaque déplacement restant."
+  },
+  "SWCH": {
+    "axes": [
+      4.7,
+      4.5,
+      4.6,
+      4.6
+    ],
+    "gain": "À A96 et A157 la commande conduit vers la commande murale. A158 établit l’ouverture après l’essai. A165 la réserve gagne six unités nettes.",
+    "limits": "La hausse de la réserve ne démontre pas à elle seule que le retour empruntera le chemin envisagé."
+  },
+  "G50T": {
+    "axes": [
+      4.7,
+      4.8,
+      4.8,
+      4.8
+    ],
+    "gain": "À A32, Down gagne deux gestes sur Up et le contact du pas 2 prépare le sol du pas 6. À A138 et A213, la projection commune permet de prévoir pourquoi une seule silhouette peut rester visible. A280 dépend toujours du pas 11. À A298, la traversée et le signal attendu au pas 14 sont vérifiables séparément.",
+    "limits": "Le passage et le bref changement de bande ne prouvent pas que ce signal est l’unique cause."
+  },
+  "SS03": {
+    "axes": [
+      4.6,
+      4.7,
+      4.8,
+      4.8
+    ],
+    "gain": "A65–66 préparent la traction sans la réaliser. A161–169 maintiennent le premier appui. A170 permet de vérifier le dernier placement avant la seconde pression d’A171. A483 distingue le décalage des six pièces et le décalage supplémentaire.",
+    "limits": "Les deux ouvertures sont visibles. Le suivi de chaque pièce pendant la fermeture reste incomplet."
+  },
+  "DC22": {
+    "axes": [
+      4.6,
+      4.7,
+      4.8,
+      4.7
+    ],
+    "gain": "A373–384 restent témoins. À A388–390, un même axe de référence permet de distinguer déplacement vertical, éloignement puis retour vers les ouvertures. Le nombre de retours décide du dernier essai. A405–409 séparent la liaison des marqueurs, la réponse de la pièce après sélection et les 36 pixels changés loin du bouton.",
+    "limits": "Aucune preuve de commande directe dans les trois essais de direction. À A409, le rôle du bouton reste indéterminé."
+  },
+  "REGN": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.7
+    ],
+    "gain": "A30–55, les contours de départ, les marqueurs et les autres motifs doivent être testés séparément. À A50 les trois autres contours ont changé. À A55 le marqueur est entre les colonnes 46 et 47. A83 et A84 reposent sur des captures distinctes. Left restitue le tableau initial et Right laisse des correspondances durables.",
+    "limits": "A38 et A50 ne permettent pas d’identifier l’objet après le changement. Une perte du suivi ne prouve aucune disparition physique."
+  },
+  "THER": {
+    "axes": [
+      4.6,
+      4.6,
+      4.7,
+      4.7
+    ],
+    "gain": "A10–25, à taille égale l’ordre des essais départage les deux formes. On peut comparer les nombres de pixels modifiés par couleur dans les cadres successifs et les changements extérieurs. À A24, c’est une nouvelle paire.",
+    "limits": "Une égalité des nombres ne garantit ni la même répartition spatiale ni la règle de remplissage. A25 ne prouve pas la cause unique de la réussite."
+  },
+  "ISOS": {
+    "axes": [
+      4.6,
+      4.5,
+      4.8,
+      4.7
+    ],
+    "gain": "A27–28 vérifient deux montées en colonne 40, lignes 27, 21 et 15. A29 abandonne la montée parce que la cinquième partie du modèle est latérale. Le clic reste un essai sur la face exposée.",
+    "limits": "La couleur et le masque vérifient une projection locale. La suite du modèle ne se déduit pas de cette seule montée."
+  },
+  "SB26": {
+    "axes": [
+      4.6,
+      4.6,
+      4.7,
+      4.7
+    ],
+    "gain": "A44, A57 et A74 distinguent un jeton creux renvoyant à une séquence d’un jeton plein. À A57, le choix entre les colonnes 49 et 56 suit l’ordre d’inventaire. À A74, la colonne 4 précède la 25. Le premier clic doit laisser la case vide, le second effectue le placement.",
+    "limits": "Le lien n’explicite pas toute la séquence référencée. La sélection ne prouve pas le transfert."
+  },
+  "KEYD": {
+    "axes": [
+      4.5,
+      4.6,
+      4.8,
+      4.6
+    ],
+    "gain": "A8 montre la première entrée avec emplacement vidé. A43 sépare le stockage de la dépense. A44 expose la réserve de 11 pour 27 commandes. A51 recharge, A54 libère la place et A60 la dépense du jaune prépare la reprise du cyan. A99 ne préjuge pas de la conservation observée à A105 puis réutilisée à A118.",
+    "limits": "Le lien A54–66 reste réparti entre plusieurs triplets. Ni la couleur seule ni le premier franchissement ne prédisent une consommation universelle."
+  },
+  "GIGO": {
+    "axes": [
+      4.6,
+      4.6,
+      4.7,
+      4.7
+    ],
+    "gain": "A27–28 donnent la destination commune de l’ouverture puis la distance restante après le déplacement du groupe des cinq salles. A52 vérifie que les parois quittent toute la bande de la ligne 32, colonnes 17 à 42, pour la salle de 28 × 17.",
+    "limits": "La prochaine position de la grande salle est prévue. Son déplacement effectif et l’optimalité de l’itinéraire ne découlent pas du dégagement."
+  },
+  "HOLE": {
+    "axes": [
+      4.5,
+      4.6,
+      4.6,
+      4.7
+    ],
+    "gain": "A31 distingue la case cliquée du centre entre les lignes 60 et 61, avec le même repère pour l’arrivée. A78 relie la première image où les cinq zones concordent à la légende inchangée et limite la portée du constat collectif.",
+    "limits": "Le Why signé d’A78 répète les repères. Une seule observation collective ne tranche pas entre propagation, remplissage groupé ou autre effet."
+  },
+  "EVAS": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.6
+    ],
+    "gain": "A47–48 relient 61, 81 puis 101 observations sans annoncer de période. A49 interrompt la série. A50 garde l’historique des expositions et distingue une route de cinq pas d’une de six. A63 exploite enfin 160 images pour prévoir une traversée de 60 images.",
+    "limits": "Le Why signé d’A63 reste dense. La rupture ne détermine pas quelle patrouille ou quel événement a interrompu l’attente."
+  }
+}

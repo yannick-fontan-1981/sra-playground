@@ -3,6 +3,7 @@ on:
   push:
     branches: [codex/sic-clarity-lot-2]
     paths:
+      - docs/diagnostics/sic-clarity-lot-2/delivery/contact.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-13/*.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-13/*.json
       - docs/diagnostics/sic-clarity-lot-2/campaign-13/checks/*.mjs
@@ -152,7 +153,7 @@ jobs:
           # Keep the independently rebuilt C13 parent, then render against the full registry.
           mv "$OUT/field-reviews.json" "$OUT/lot2-c13-parent.json"
           cp src/sic/exact-field-reviews.json "$OUT/field-reviews.json"
-          echo 'f652190ec803e9a9ff0f0d4ee2449045fb0633aecf1ee6a21c2d6c642c7a6503  src/sic/exact-field-reviews.json' | sha256sum -c -
+          echo 'c9a8c84628be0a713ecfc1f14858a392e160246ab8e360c5efc62b974070ad2f  src/sic/exact-field-reviews.json' | sha256sum -c -
           cmp "$D/quality-c5.json" "$OUT/quality-c5.json"
           node "$D/check-releases.mjs" "$P/fresh"
           node "$D/check-recr.mjs" "$P/fresh/RECR/native.jsonl.audit.jsonl.gz"
@@ -213,35 +214,18 @@ jobs:
           echo "5ea024a20925d4d532ceed8b5fbb1a103e018be16a8c433f34929336eece0498  /tmp/contact.zip" | sha256sum -c -
           unzip -q /tmp/contact.zip -d /tmp/combined
           test -s /tmp/combined/report.json
-          gh api "repos/{owner}/{repo}/actions/artifacts/16530020918/zip" > /tmp/contact-c12.zip
-          echo "5894241acfb89d2dfae01c57f8f0a2c75517710943d823325504c1ba1ad21626  /tmp/contact-c12.zip" | sha256sum -c -
-          unzip -q /tmp/contact-c12.zip 'viewer/*' -d /tmp/contact-c12
+          gh api "repos/{owner}/{repo}/actions/artifacts/16564707406/zip" > /tmp/s25.zip
+          echo "b321f41b1bd7e684e713e342aef1d826f019bdd4bd4e8de1b0357caa4a838427  /tmp/s25.zip" | sha256sum -c -
+          unzip -q /tmp/s25.zip -d /tmp/s25
       - name: Recompute the lot 3 fields and verify the combined registry in Chromium
         run: |
           npm ci > "$OUT/npm.log" 2>&1
           node scripts/prepare-python.mjs > "$OUT/prepare.log" 2>&1
-          node docs/diagnostics/sic-clarity-lot-3/verify-17-integration.mjs /tmp/combined
+          node "$THIRTEEN/../delivery/contact.mjs" /tmp/combined /tmp/s25 "$OUT/contact"
           npm install --prefix /tmp/pw playwright@1.56.1 > "$OUT/playwright.log" 2>&1
           /tmp/pw/node_modules/.bin/playwright install chromium >> "$OUT/playwright.log" 2>&1
-          node scripts/verify-sic-joint-viewer.mjs /tmp/combined/projection "$OUT/viewer" --physical
-          node --input-type=module > "$OUT/contact-delta.json" <<'JS'
-          import assert from 'node:assert/strict';
-          import {readFileSync} from 'node:fs';
-          const read = p => JSON.parse(readFileSync(p));
-          const {git:from,registry:old,...before} = read('/tmp/contact-c12/viewer/viewer.json');
-          const {git:to,registry,...after} = read(process.env.OUT+'/viewer/viewer.json');
-          assert.equal(from,read(process.env.TWELVE+'/checks/qualification.json').code);
-          assert.equal(to,process.env.GITHUB_SHA);
-          assert.equal(old,read(process.env.TWELVE+'/account-c12.json').registry);
-          assert.equal(registry,'f652190ec803e9a9ff0f0d4ee2449045fb0633aecf1ee6a21c2d6c642c7a6503');
-          assert.deepEqual(after,before);
-          let identicalShots=0;
-          for(const {game,action} of after.cases){
-            const path='/viewer/'+game+'-'+action+'.png';
-            if(readFileSync('/tmp/contact-c12'+path).equals(readFileSync(process.env.OUT+path)))identicalShots++;
-          }
-          console.log(JSON.stringify({from,to,fields:after.fields,links:after.links,images:after.images,identicalShots}));
-          JS
+          node scripts/verify-sic-joint-viewer.mjs "$OUT/contact/projection" "$OUT/viewer" --physical
+          jq -e --arg sha "$GITHUB_SHA" '.git==$sha and .verified and .fields==33 and (.cases|length)==11 and (.errors|length)==0' "$OUT/viewer/viewer.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
