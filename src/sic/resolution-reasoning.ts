@@ -1,3 +1,16 @@
+import { measuredObservation } from './measured-observation.ts';
+import { framedTrial } from './clarity-continuity-return.ts';
+import { interactionFinding } from './clarity-interactions.ts';
+import { routeObservation } from './route-observation.ts';
+import { observedDetailConfirmation } from './observed-detail-confirmations.ts';
+import { probeFinding } from './probe-findings.ts';
+import { observedPair, observedRelayPose } from './observed-relay-pose.ts';
+import { transportPhysicalReturn } from './transport-physical-return.ts';
+import { indicatorFinding } from './indicator-finding.ts';
+import { observedReception } from './reception-obligations.ts';
+import { displayPhysicalReturn } from './display-physical-return.ts';
+import { patternFinding } from './pattern-finding.ts';
+import { enhancedPhysicalResult as physicalResult } from './physical-results.ts';
 import { measureChoiceReturn, type ObservedBoards } from './measure-choice-return.ts';
 import { completionReading } from './completion-reading.ts';
 import { travelReading } from './travel-reading.ts';
@@ -36,6 +49,7 @@ export interface ResolutionReasoning {
   readonly why?: Clause;
   readonly expected?: Clause;
   readonly finding?: Clause;
+  readonly observation?: Clause;
   readonly physicalEvidence?: NonNullable<ReturnType<typeof measureChoiceReturn>>['facts'];
   /** A complete measured account already includes the relevant physical and official return. */
   readonly findingCoversObservation?: true;
@@ -344,7 +358,7 @@ function observedFieldReturn(plan: NativeResolution | null, receipt: Directional
 }
 
 export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
-  boards?: ObservedBoards): ResolutionReasoning | undefined {
+  boards?: ObservedBoards & { readonly entry?: NativeRows }): ResolutionReasoning | undefined {
   const legacy = projectLegacyResolutionReasoning(receipt, plan, won, boards);
   const choice = plan?.resolutionEvidence?.choice;
   if (!choice) return legacy;
@@ -358,7 +372,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const inputReturn = choice.criterion.startsWith('input.') && readInputReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const inputFinding = inputReturn ? observedInputPatternReturn(inputReturn, choice, receipt, won, boards)
-    ?? composeInputReturn(inputReturn, distinguishesTint(choice.clause)) : undefined;
+    ?? composeInputReturn(inputReturn, distinguishesTint(choice.clause))
+    : framedTrial(choice, receipt.nativeCheck?.observationFacts, receipt.nativeCheck?.observationRef);
   const markedFinding = observedMarkedReturn(choice, receipt, won);
   const carryFinding = observedCarryContact(choice, receipt, won, boards);
   const arrivalFinding = receipt.nativeCheck?.family === plan?.family
@@ -395,15 +410,30 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     action('show',{subject:reference('frame',preview.frame),object:noun('change',{article:'a',modifier:'temporary'}),tense:'past'}),
     action('match',{subject:noun('board',{modifier:'settled'}),object:noun('board',{modifier:'initial'}),tense:'past'}),
     composePreparedReturn(prepared)) : prepared ? composePreparedReturn(prepared) : undefined;
-  const measured = compartment ? composeCompartmentReturn(compartment)
+  const observation = measuredObservation(receipt, plan, won, boards);
+  const guard=receipt.nativeCheck ? {reason:receipt.nativeCheck.reason ?? null,matched:receipt.nativeCheck.matched ?? null} : undefined;
+  const detail = (boards && plan?.family === receipt.nativeCheck?.family ? observedPair(choice,receipt,won,boards.frames?.length??0) : undefined) ?? observedDetailConfirmation(choice,guard,won) ?? observedRelayPose(choice,guard,won) ?? observedReception(choice,guard,won)
+    ?? (boards && plan?.family === receipt.nativeCheck?.family ? transportPhysicalReturn(receipt,choice,won,boards) : undefined)
+    ?? (boards && plan?.family === receipt.nativeCheck?.family ? displayPhysicalReturn(receipt,choice,won,boards) : undefined)
+    ?? (boards && !inputFinding && plan?.family === receipt.nativeCheck?.family ? probeFinding(receipt,choice,won,boards) : undefined)
+    ?? routeObservation(receipt,plan,won,boards);
+  // A repair with a captured click and footprint must use the bound reader.
+  // An invalid bound witness must not fall through to the older pattern proof.
+  const boundRepair = choice.criterion === 'field-repair.model-consensus-and-independent-rewrite.v1'
+    && ('click' in choice.facts || 'size' in choice.facts || 'stepEffectKnown' in choice.facts);
+  const pattern = (boards && plan?.family === receipt.nativeCheck?.family ? interactionFinding(receipt, choice, won, boards) : undefined)
+    ?? (boundRepair ? undefined : patternFinding(receipt, plan, won, boards)) ?? indicatorFinding(receipt, plan, won, boards);
+  const measured = pattern ?? (compartment ? composeCompartmentReturn(compartment)
     : preparedFinding ?? physical?.clause ?? preparedPhysicalReturn(receipt, choice, won, boards)
       ?? travelReading(choice, receipt, won, boards) ?? inputFinding ?? routeFinding ?? markedFinding
-      ?? carryFinding ?? materialFinding ?? codeFinding ?? arrivalFinding ?? crossingFinding
-      ?? poleFinding ?? fieldFinding ?? completion ?? measuredFinding(receipt, plan, won, boards);
+      ?? carryFinding ?? materialFinding ?? codeFinding ?? arrivalFinding ?? crossingFinding ?? poleFinding ?? fieldFinding
+      ?? detail ?? completion ?? measuredFinding(receipt, plan, won, boards)
+      ?? (boards && plan?.family === receipt.nativeCheck?.family ? physicalResult(receipt, choice, won, boards) : undefined));
   const finding = measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
     why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,
+    ...(observation ? {observation} : {}),
     ...(physical && finding === physical.clause ? { physicalEvidence: physical.facts } : {}),
     finding, evidenceRef: receipt.nativeCheck?.observationRef ?? choice.capturedAt.observationRef,
     ...(measured ? { findingCoversObservation: true as const } : {}),

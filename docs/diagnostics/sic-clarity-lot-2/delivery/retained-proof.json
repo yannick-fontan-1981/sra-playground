@@ -1,0 +1,373 @@
+{
+  "parents": [
+    "49668af600cc272f12e136408b29dcf60ba7d480",
+    "e11361eafc109901e2beeaf1a0eb017d51dd500e"
+  ],
+  "retained": {
+    "run": 48825813211,
+    "job": 150126578612,
+    "staleScopes": {
+      "review-scope.json": {
+        "expectedFileSha256": "dbc9f6ff0d4476f388e6c7c2bbe588fff940dc2b19caa20ad8fde34120c24f80",
+        "listedFileSha256": "1bcec941a11f080e28c78615098dfd96bf0732063165a96ac9c2432682387bca",
+        "delta": 148,
+        "first": [
+          "contacts.approach_extension_window",
+          "actual-4a81a1d1455a"
+        ]
+      },
+      "review-scope-b.json": {
+        "expectedFileSha256": "420bc2c75d30998e73aacaf9291e92748ef513f293ccb9399fc09f46cd901158",
+        "listedFileSha256": "e3507b6f9f40d05c1071f1669c998dae1c78dc0b0b1bad6910ae072aa88002f9",
+        "delta": 65,
+        "first": [
+          "contacts.approach_extension_window",
+          "b-474e2538ac78dfdf"
+        ]
+      }
+    },
+    "residual": "The first diff occurred before the native assertions. Two stale catalogue digests and 213 obsolete reviewed_source_changed diagnostics on pending variants. No active UI guard or human verdict changed."
+  },
+  "G": {
+    "FT09": {
+      "actions": 75,
+      "capturedChoices": "e9c7e7831e655972b5dd9371e39aaaddef73c96de8a3d7d8307afe6dadc4b35a",
+      "candidateLegacyAndVerdicts": "7fbfd957d0c5d2162029bcd2b3e31187f662f6f2c2267809b75cc6e7b3942400",
+      "shownStatusAndText": "1f69400c6e2152ac11f65de5cc98bef97c96f2d27730b6818f8b52a7cd0a0336",
+      "counts": {
+        "composed_qualified": 225
+      }
+    },
+    "ESCT": {
+      "actions": 118,
+      "capturedChoices": "8ab4105ffa21524da21e971fac664832ec224566587e7b0104c7ca96a73c16a8",
+      "candidateLegacyAndVerdicts": "21e110b160f2b67023246538c96daebb5d5d185b0807564fc77d8cddec1ff036",
+      "shownStatusAndText": "16ffa4ee1c96d702f313c892ff5f87717f9f284cf4978561466d3be89932eb2d",
+      "counts": {
+        "prewritten": 125,
+        "composed_qualified": 229
+      }
+    },
+    "SPOR": {
+      "actions": 121,
+      "capturedChoices": "e720e38180c5c75a7965127a5217bfa13ae55a71cf31899945e0b5d7e7446fb3",
+      "candidateLegacyAndVerdicts": "56296d5a2cd6bb0451bf831825f07be95c9b59659f58fa16ca9d9aa994ee3751",
+      "shownStatusAndText": "6363a8fa63c823584d0ed3b98cd46d901031c179769b0c3a07bbd3875d8379ea",
+      "counts": {
+        "composed_qualified": 304,
+        "prewritten": 59
+      }
+    }
+  },
+  "catalogues": {
+    "ft09": {
+      "criteria": 6,
+      "variants": 75,
+      "fieldsOtherThanSourceFingerprints": "10ae0fa3d790636bcada9bceb0418da4ee77d559eac1bdf3490e8b8cba6141b7",
+      "sha256": [
+        "599dd441f5b0af925ddab9788f3481d7cbb1f3a80bd369a1fa4cd23e173ca7bd",
+        "1f838b72fa0b35590aac1db5ebc3ac9d34849e80a180d1970f7a15d16a3b1ad7",
+        "fda0b2395767d80611ca05319a22de1dd2c51c6dda0062b0efb0e7d24df727f6"
+      ]
+    },
+    "spor": {
+      "criteria": 10,
+      "variants": 121,
+      "fieldsOtherThanSourceFingerprints": "60d2e8c0930b0a97f1de8f3078f5f862260eedcdc59147efd37b36a1de46d863",
+      "sha256": [
+        "c34a3bd136518b14d6a5ae9a9fee46d9884773526746d2fdca484684d42f8207",
+        "ae11f434065866a6ad86cf4deee3532eb85085290dd21dd5b5147b3166eb2253",
+        "c96c96614ccdfad1bb88dfae36c243fe813ad95e165d5e2696f7c103d59614fa"
+      ]
+    },
+    "esct": {
+      "criteria": 28,
+      "variants": 118,
+      "fieldsOtherThanSourceFingerprints": "be350966de5d9d934448d44927c76e388a881bfcc6ccd8a1eac3b911c292d55f",
+      "sha256": [
+        "9d3a2f6064dd8627c4e99ec717f549bb7d7e18c0822cb393f75c14311fc7193e",
+        "809fbd1c058a4b11e99396e1c1a2d52b7f4b861872021f79df535eda1d497248",
+        "9b947e44397ce47c9ce578b3396a0ed3f3b4bc211b3bf2840f1bf536b0f38e28"
+      ]
+    },
+    "recovery": {
+      "criteria": 4,
+      "variants": 5,
+      "fieldsOtherThanSourceFingerprints": "f69634796395d63523580ed1fd23b96a96b5d3730c1256b02d3862ad9a65313c",
+      "sha256": [
+        "b24d9fff3b1ec55a9790996cf5d3ecb7e79dd8e604697727bafa21a6e561d3d4",
+        "e061cf4094b999d441f5e02e7ec2917e33a60166ff129da66c68edc1bce02ab9",
+        "094514b1acc5f2225d16a52ecf92538ffa3f305aecdf29a64ae260e0de83d990"
+      ]
+    }
+  },
+  "sources": {
+    "src/sic/choice-rationale.ts": [
+      "6bbf178e26669b0b0b636a1de4a3adf465713948f4e5c0c341cc210787d01846",
+      "b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293",
+      "6bbf178e26669b0b0b636a1de4a3adf465713948f4e5c0c341cc210787d01846"
+    ],
+    "src/sic/reasoning-english.ts": [
+      "22118e660e841f0965faa42653fad77457165ccef9cdfd39483907e5f2385a6a",
+      "5136b5f24f56d0fcd083c9ee87b75c49f7777c836da610c572ee1848e5600c62",
+      "3a19cdc6ab6301ea954ec2cd62ec06c814c0a4dc1a6b05f12b0921adf2fe833c"
+    ],
+    "src/sic/resolution-reasoning.ts": [
+      "81ab15756812e8dc8ac07a7771727b0d0ad6d729e0eef6752bf6b1aacb84a72f",
+      "dcd1a6894d12972c22b52f1df8d402a94944ba405fc93abecd64a7b3d4ffcf1c",
+      "e019310a7e2f062964b36f03ed60450e1a0f8a33193220188bc8019295518389"
+    ],
+    "src/sic/resolution-language-en.ts": [
+      "e5c75a27b7ea6cc0a583c07987e83130f9f2312f66b423de47bf22c00baf3b78",
+      "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715",
+      "e5c75a27b7ea6cc0a583c07987e83130f9f2312f66b423de47bf22c00baf3b78"
+    ],
+    "src/sic/resolution-summary.ts": [
+      "ccc94b29080a804c6cdcc537b54f1bf9baf9a10008e6986f0afc464fc1889fc5",
+      "eac55b3ab3347d24d3277bf6cd31998fb4960ab6488ebe722ff4cac0f083ee49",
+      "33233577e48f5f01020d4309721b8612b8f1be33d6c98030e992119ffdcab1c9"
+    ],
+    "src/sic/completion-evidence.ts": [
+      "edc61ad5f3a95e8485516f592f2dfb880f1f827cd85d6ff37284fd237f1c2e78",
+      "864d749fecc086762c832e9170806cbf259096a0c36f493e61fe77a53ccc6558",
+      "edc61ad5f3a95e8485516f592f2dfb880f1f827cd85d6ff37284fd237f1c2e78"
+    ],
+    "src/sic/choice-input-rationale.ts": [
+      "6eacbacf98de19a11a256fd223ca7983d6a19cd676d15de7e48bd15a791f0aa0",
+      "b6494dfe32da095dd6c48ade11e10b46cd83602713b47beb24d770b95aad4450",
+      "5f2066329c23fd5bed158e2fa39b7af14f4b987a93ee8a38cb2e831997b83ac6"
+    ],
+    "src/sic/choice-prepared-rationale.ts": [
+      "4a3675af611a670853c8ac9dd7bb7a23d0672f433de0a14d5587a148b8d4b303",
+      "78c0d16b1d07d6a33871b44fccdc55203878be7e2837784d45e99c354085c284",
+      "3b33ea59400179e8df7ff03cb1d61539a4781482a06097afee382aff313def21"
+    ],
+    "src/sic/public-input-exploration.ts": [
+      "a0619bf93bcfccb944f9212967ed5aafb1db69dd2da1956f227735b23fc7c26e",
+      "202e85aa095ba15024ec94d9bf4f70c21a2ef0fa5dc34a0a0eee7db7967ae1bb",
+      "bebd2491d3c3d317e660a3d5713b1467a6bfd08086cf9fbb44166650b08e8136"
+    ],
+    "src/sic/choice-actor-rationales.ts": [
+      "75af8968bd54c3b9592516ff28fb6f535a208c0f03f34d9495982de8563274a2",
+      "06c8dc3a3fd32cb9e9c66a82a3c68896ddc80f775e7be3079a45b9ff63cf1266",
+      "75af8968bd54c3b9592516ff28fb6f535a208c0f03f34d9495982de8563274a2"
+    ],
+    "src/sic/observed-actor-composition.ts": [
+      "74d41a30eb717809cedc0a5bc5dfafdcc504f50d9f164e81d0a397d1aec6497f",
+      "37544abce8c616c5f1b6d3b03ba0d94b8fdeab235c1cedff62d5bc537cf59838",
+      "74d41a30eb717809cedc0a5bc5dfafdcc504f50d9f164e81d0a397d1aec6497f"
+    ]
+  },
+  "reviewUiSha256": "838d5d8bca2ebcea5aa12d94fdd7987cafe096933efe8c5993d1f4c6d6a26bcc",
+  "guardedReviewsSha256": "60fccec3d3f746a39aaaf14c0b04efef4b62810f6e3320488b5d86ae3e90d299",
+  "counts": {
+    "reviewedCriteria": 21,
+    "reviewedVariants": 204,
+    "channelOnlyVariants": 94,
+    "independentlyReviewedChannels": {
+      "expectation": 283,
+      "result": 282
+    },
+    "pendingCriteria": 566,
+    "pendingVariants": 1361
+  },
+  "F": {
+    "decisionsAndTexts": "57ef95fdd9b37acd948f692790d43cb503e57d388a6003688f17d6faaa8c3ae7",
+    "evidenceSha256": "e5c2fd8ce5bf14cf85f2a0464ebf2c3bb766b68e7d4c49fc03d8ac153fc1f434",
+    "counts": {
+      "rejected": 4,
+      "approved": 11
+    }
+  },
+  "inputReconstruction": {
+    "procedure": "Recreate every direct input comparison from its observed target and peer, alternative, depth, prior change, public palette, decision frame and references available at decision time. Compare the ordered SHA-256 digests of game, action, schema, criterion, facts, goal, Why and Check clauses, evidence and both rendered sentences.",
+    "S25": {
+      "artifact": 16564707406,
+      "source": "6e3dd6d361a2ec8b8777997a60adaec6c9e80d42",
+      "games": [
+        "SS01",
+        "SS05"
+      ]
+    },
+    "C13": {
+      "input": "field-review-viewer/*.json.gz",
+      "games": 22
+    },
+    "before": {
+      "S25": {
+        "seen": 10,
+        "direct": 10,
+        "skipped": [],
+        "changed": [
+          {
+            "game": "SS01",
+            "n": 3,
+            "ch": [
+              "clause",
+              "expected"
+            ],
+            "active": [
+              "reason",
+              "expectation"
+            ],
+            "criterion": "input.encounter_order.input_order",
+            "probe": "ACTION1",
+            "other": 19,
+            "old": "cf05f1fc19aab0f02e548ff57bc40583ca6f90cc94075ba894f53ea983d46054",
+            "fresh": "b5a9971a39822a8cde35876533035aacb3f95fedf62a4581a76ec478f45bb66a"
+          },
+          {
+            "game": "SS01",
+            "n": 4,
+            "ch": [
+              "clause",
+              "expected"
+            ],
+            "active": [
+              "reason",
+              "expectation",
+              "result"
+            ],
+            "criterion": "input.encounter_order.input_order",
+            "probe": "ACTION3",
+            "other": 18,
+            "old": "fed87e610ac9310bf0eccb80a8a96611eccbcafee3deef1507f0bda35fb6ca32",
+            "fresh": "600f3390ec1a1a6b4029698c69cd23a9e755a5216030630842276027ec2b66df"
+          },
+          {
+            "game": "SS01",
+            "n": 5,
+            "ch": [
+              "clause",
+              "expected"
+            ],
+            "active": [
+              "reason",
+              "expectation",
+              "result"
+            ],
+            "criterion": "input.encounter_order.input_order",
+            "probe": "ACTION2",
+            "other": 19,
+            "old": "a760b81b15857e5ec757cf819f002013dd5ecb2f5ffb3b0cce5797cfffbc1cd9",
+            "fresh": "530af8a9af9f2e852cd2bd558f7958cd8330a6c1cbd64b58f96811d9ac3fbfdf"
+          },
+          {
+            "game": "SS01",
+            "n": 6,
+            "ch": [
+              "clause",
+              "expected"
+            ],
+            "active": [
+              "reason",
+              "expectation",
+              "result"
+            ],
+            "criterion": "input.encounter_order.input_order",
+            "probe": "ACTION4",
+            "other": 19,
+            "old": "96d107a23957212ddc4496202f34d42fa19f143f19c8a0e2ccd9215e9c3f7beb",
+            "fresh": "7839b0d7cc5865f5bdcb81233e35bc797cba860942dc4ae907a1559d495283be"
+          },
+          {
+            "game": "SS01",
+            "n": 193,
+            "ch": [
+              "clause",
+              "expected"
+            ],
+            "active": [
+              "reason",
+              "expectation",
+              "result"
+            ],
+            "criterion": "input.encounter_order.input_order",
+            "probe": "ACTION1",
+            "other": 4,
+            "old": "12f0d2c7b118a9a7b9ae701f86c274c3d10bffcaa33cc3398756179dfd648617",
+            "fresh": "0ddd2da66ef9b41af318acd4515444e8bf6d8639d2391c889f0d9dbb435c3525"
+          }
+        ],
+        "nChanged": 5,
+        "oldHash": "41321d5a788e6f4816de6272b07a8b223c9bdda66c916c0d05e637b967747354",
+        "newHash": "4d5e1d297918d518524ee74af7a184e31c1260243eaceb69e59032fc14952300",
+        "skippedCount": 0,
+        "positions": {
+          "SS01": 10
+        }
+      },
+      "C13": {
+        "seen": 231,
+        "direct": 231,
+        "skipped": [],
+        "changed": [],
+        "nChanged": 0,
+        "oldHash": "82222d98a302963173f9c785af7ad1190118c60f6272b439258fd81bc1fcb920",
+        "newHash": "82222d98a302963173f9c785af7ad1190118c60f6272b439258fd81bc1fcb920",
+        "skippedCount": 0,
+        "positions": {
+          "CATR": 64,
+          "COMB": 8,
+          "CONN": 29,
+          "RECR": 86,
+          "SELE": 22,
+          "SEQN": 4,
+          "UPST": 18
+        }
+      }
+    },
+    "after": {
+      "S25": {
+        "seen": 10,
+        "direct": 10,
+        "skipped": [],
+        "changed": [],
+        "nChanged": 0,
+        "oldHash": "41321d5a788e6f4816de6272b07a8b223c9bdda66c916c0d05e637b967747354",
+        "newHash": "41321d5a788e6f4816de6272b07a8b223c9bdda66c916c0d05e637b967747354",
+        "skippedCount": 0,
+        "positions": {
+          "SS01": 10
+        }
+      },
+      "C13": {
+        "seen": 231,
+        "direct": 231,
+        "skipped": [],
+        "changed": [],
+        "nChanged": 0,
+        "oldHash": "82222d98a302963173f9c785af7ad1190118c60f6272b439258fd81bc1fcb920",
+        "newHash": "82222d98a302963173f9c785af7ad1190118c60f6272b439258fd81bc1fcb920",
+        "skippedCount": 0,
+        "positions": {
+          "CATR": 64,
+          "COMB": 8,
+          "CONN": 29,
+          "RECR": 86,
+          "SELE": 22,
+          "SEQN": 4,
+          "UPST": 18
+        }
+      }
+    }
+  },
+  "schema": "sic-lot2-retained-reconciliation-v1",
+  "hashMethod": "SHA-256. Objects use sorted keys and compact UTF-8 JSON. File hashes use raw bytes. Each source and catalogue array lists 49668af6, e11361ea, then the combined producer or catalogue.",
+  "comparison": "The two parents share the frozen choices, candidates, inherited text, verdicts and displayed fields. Before pinning new sources, the unchanged native assertions of verify-sic-integration-retained.mjs were run against the combined producers for all 942 G fields and 15 F recovery fields.",
+  "regenerated": [
+    [
+      {
+        "catalogue": "review-scope.json",
+        "removed": [
+          "reviewed_source_changed"
+        ],
+        "added": [],
+        "count": 11,
+        "first": "metric.expose_following_supplier"
+      }
+    ],
+    []
+  ],
+  "generatedRegistrySha256": "bfc3b156408e3a284ef223f7e1e96580b2a1de5b2013bc055c882267f28fe290"
+}

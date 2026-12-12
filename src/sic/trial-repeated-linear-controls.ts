@@ -1,3 +1,4 @@
+import { measureLineReturn } from './repeated-line-return.ts';
 import { repeatedLinearChoiceRationale } from './choice-repeated-linear-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -139,7 +140,10 @@ export function createSicTrialRepeatedLinearControls(): NativeFamily<Proposal> {
       const focus = [{ label: 'Selected repeated line', box: proposal.target.box },
         { label: 'Other repeated lines and the rest of the board', box: [0, 0, first[0]!.length - 1, first.length - 1] as NativeBox }];
       const animation = observedTrackedRegions(frames ?? [], second, focus) ?? observedSettledRegions(first, second, focus);
-      return { events: [], ...(animation ? { resolutionAnimation: animation } : {}) };
+      const resolutionObservation = !proposal.expected && measureLineReturn(first, second,
+        { ...proposal.target, comparableSites: proposal.comparableSites }, before.observation_ref, after.observation_ref);
+      return { events: [], ...(animation ? { resolutionAnimation: animation } : {}),
+        ...(resolutionObservation ? { resolutionObservation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

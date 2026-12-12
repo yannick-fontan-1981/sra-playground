@@ -2,12 +2,14 @@ import { colorName as baseColorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
 
 const nouns = {
+  framedPosition: 'framed position', average: 'average', landingCell: 'available landing cell', testedRoute: 'tested route',
+  fallingDiagonal: 'downward-right diagonal', risingDiagonal: 'downward-left diagonal',
   coordinate: 'coordinate', marker: 'marker', midpoint: 'midpoint', averagePosition: 'average position', quarter: 'quarter',
   cursor: 'cursor', hold: 'hold', threat: 'threat', revision: 'revision', check: 'check',
   relationship: 'relationship', colorReference: 'color reference', rest: 'rest', type: 'type', reuse: 'reuse', batch: 'batch',
   answerCell: 'possible answer cell', groupTest: 'group test', testOrder: 'test order', pixelDensity: 'number of filled pixels per column',
   preference: 'preference', continuation: 'continuation', patch: 'patch', condition: 'condition', result: 'result', range: 'range', space: 'space', gauge: 'gauge', footing: 'footing', pull: 'pull', confirmation: 'confirmation', interaction: 'interaction', animation: 'animation', following: 'following',
-  actor: 'actor', sprite: 'sprite', object: 'object', reflector: 'reflector', mark: 'mark', square: 'square',
+  back: 'back', relayLeg: 'relay leg', actor: 'actor', sprite: 'sprite', object: 'object', reflector: 'reflector', mark: 'mark', square: 'square',
   passage: 'passage', foothold: 'foothold', region: 'region', destination: 'destination', preview: 'preview',
   landing: 'landing', board: 'board', game: 'game', trial: 'trial', level: 'level', position: 'position',
   pattern: 'pattern', highlight: 'highlight', command: 'command', plate: 'plate', route: 'route',
@@ -96,6 +98,7 @@ const verbs = {
   appear: ['appear', 'appears', 'appeared'], approach: ['approach', 'approaches', 'approached'],
   carry: ['carry', 'carries', 'carried'], change: ['change', 'changes', 'changed'], close: ['close', 'closes', 'closed'],
   border: ['border', 'borders', 'bordered'], affect: ['affect', 'affects', 'affected'],
+  defer: ['defer','defers','deferred'],
   compare: ['compare', 'compares', 'compared'], complete: ['complete', 'completes', 'completed'],
   confirm: ['confirm', 'confirms', 'confirmed'], disappear: ['disappear', 'disappears', 'disappeared'],
   continue: ['continue', 'continues', 'continued'], cross: ['cross', 'crosses', 'crossed'],
@@ -199,21 +202,21 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'affected' | 'searched' | 'possible' | 'inferred' | 'receiving' | 'declared' | 'viable' | 'immediate' | 'higher' | 'scaled'
   | 'larger' | 'confirmed' | 'observation' | 'used' | 'official' | 'largest' | 'exact' | 'reverse' | 'refuted' | 'gated' | 'unheld'
   | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied'
-  | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
+  | 'winning' | 'dotted' | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; distinguishTint?: true; of?: Term; with?: Term; containing?: Term; location?: Term;
     relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number; distinguishTint?: true }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
-  | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step' | 'row' | 'column' | 'slot' | 'layout' | 'switch'; index: number }
+  | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step' | 'indicator' | 'column' | 'control' | 'swatch' | 'row' | 'slot' | 'layout' | 'switch'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
-  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; distinguishTint?: true; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
+  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; distinguishTint?: true; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' | 'at least' | 'exactly' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
   | { kind: 'list'; items: readonly Term[] }
   | { kind: 'pair'; left: Term; right: Term };
 
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
-  manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'clockwise' | 'counterclockwise';
+  manner?: 'each' | 'up and right' | 'up and left' | 'down and right' | 'down and left' | 'up' | 'down' | 'left' | 'right' | 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'clockwise' | 'counterclockwise';
   state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'inactive' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed';
   before?: Term;
   origin?: Term;
@@ -224,7 +227,7 @@ type Action = {
   purpose?: Clause;
   content?: Clause;
   destination?: { preposition: 'at' | 'onto' | 'to' | 'from' | 'through' | 'beyond' | 'on' | 'with' | 'after' | 'before' | 'among'
-    | 'by' | 'for' | 'without' | 'every' | 'within' | 'against' | 'under' | 'between' | 'around' | 'into' | 'toward' | 'in' | 'behind' | 'beside' | 'until' | 'during' | 'outside' | 'as'; term: Term };
+    | 'by' | 'for' | 'without' | 'every' | 'within' | 'against' | 'under' | 'between' | 'around' | 'across' | 'into' | 'toward' | 'in' | 'behind' | 'beside' | 'until' | 'during' | 'outside' | 'as'; term: Term };
   tense?: 'past' | 'present' | 'can' | 'may' | 'must' | 'would' | 'should'; negative?: true;
 };
 
@@ -239,7 +242,7 @@ export const noun = (head: Noun, fields: Omit<Extract<Term, { kind: 'noun' }>, '
 export const input = (command: number, point?: readonly [number, number]): Term => ({ kind: 'input', command, point });
 export const color = (ink: number): Term => ({ kind: 'color', ink });
 export const tint = (ink: number): Term => ({ kind: 'color', ink, distinguishTint: true });
-export const reference = (unit: 'level' | 'frame' | 'action' | 'step' | 'row' | 'column' | 'slot' | 'layout' | 'switch', index: number): Term => ({ kind: 'reference', unit, index });
+export const reference = (unit: 'level' | 'frame' | 'action' | 'step' | 'indicator' | 'column' | 'control' | 'swatch' | 'row' | 'slot' | 'layout' | 'switch', index: number): Term => ({ kind: 'reference', unit, index });
 export const site = (column: number, row: number, unit: 'cell' | 'pixel' = 'cell'): Term => ({ kind: 'site', column, row, unit });
 export const count = (head: Noun, count: number, total?: number, modifier?: Modifier, state?: 'active'): Extract<Term, { kind: 'count' }> =>
   ({ kind: 'count', head, count, total, modifier, state });
@@ -278,7 +281,7 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
       const name = publicActionLabels['ACTION' + value.command] ?? 'command ' + value.command;
       return value.point ? name + ' at ' + renderTerm(site(value.point[0] + 1, value.point[1] + 1, 'pixel'), palette) : name;
     }
-    case 'reference': return value.unit + ' ' + value.index;
+    case 'reference': return value.unit + ' ' + value.index + (value.unit === 'indicator' ? ' from the left' : '');
     case 'pair': return renderTerm(value.left, palette) + ' and ' + renderTerm(value.right, palette);
     case 'list': return new Intl.ListFormat('en', { type: 'conjunction' }).format(value.items.map(item => renderTerm(item, palette)));
     case 'site': return value.unit === 'cell' ? `row ${value.row}, column ${value.column}` : `pixel (${value.column}, ${value.row})`;
@@ -407,12 +410,13 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
             && ['cell', 'square'].includes(String(r.unit));
         })());
       case 'input': return finite(t.command) && (t.point === undefined || Array.isArray(t.point) && t.point.length === 2 && t.point.every(finite));
-      case 'reference': return ['level', 'frame', 'action', 'step', 'row', 'column', 'slot', 'layout', 'switch'].includes(String(t.unit)) && finite(t.index);
+      case 'reference': return ['level', 'frame', 'action', 'step', 'indicator', 'column', 'control', 'swatch', 'row', 'slot', 'layout', 'switch'].includes(String(t.unit)) && finite(t.index);
       case 'site': return ['cell', 'pixel'].includes(String(t.unit)) && finite(t.column) && finite(t.row);
       case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
         && (t.ink === undefined || finite(t.ink))
         && (t.total === undefined || finite(t.total))
-        && (t.quantity === undefined || t.quantity === 'at most' || t.quantity === 'no' && t.count === 0);
+        && (t.quantity === undefined || t.quantity === 'at most' || t.quantity === 'no' && t.count === 0
+          || (t.quantity === 'exactly' || t.quantity === 'at least') && typeof t.count === 'number' && Number.isSafeInteger(t.count) && t.count >= 0 && t.total === undefined);
       case 'such': return ['SIC', 'it', 'them', 'its place', 'the same color', 'level completion'].includes(String(t.value));
       case 'pair': return term(t.left, n + 1) && term(t.right, n + 1);
       case 'list': return Array.isArray(t.items) && t.items.length > 0 && t.items.every(item => term(item, n + 1));

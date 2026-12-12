@@ -1,0 +1,1458 @@
+{
+  "schema": "sic.lot2.campaign3.v1",
+  "run": 48642399265,
+  "job": 149495231327,
+  "source": "7576efdb6a6cf08755e43a14c8e11c0f26736b0a",
+  "artifact": 16453634552,
+  "sha256": "845f314c6fcc03c4522be6f41dec7f410a6620429bbaebf50ab8beb550884a71",
+  "registryCommit": "8e8e62bfe27d3a11ce58c4e096d0c4fb77dd167c",
+  "registrySha256": "3bd1fd257be39b36d3f3747bd685093f85433e5656d517d6498b2be3313c4d6d",
+  "registryBlob": "f121c5e33660f5cb3b9427db6660bdf9bbef53b1",
+  "fields": [
+    "reason",
+    "expectation",
+    "result"
+  ],
+  "prior": "b185feeaf07d492c7539d72925ad7ee4cadd7402",
+  "editorialScope": "Targeted assessments on the passages in lecture.md. No change to published site scores.",
+  "totals": {
+    "games": 22,
+    "actions": 3888,
+    "levels": 143,
+    "gain": 2362,
+    "reworded": 19,
+    "rebound": 168,
+    "existing": 212,
+    "wallMs": 1248948,
+    "white": [
+      2661,
+      3489,
+      2271
+    ],
+    "orange": [
+      1227,
+      399,
+      1617
+    ],
+    "whiteBefore": [
+      2485,
+      3218,
+      356
+    ],
+    "orangeBefore": [
+      1403,
+      670,
+      3532
+    ]
+  },
+  "rows": [
+    {
+      "game": "R11L",
+      "levels": 6,
+      "actions": 97,
+      "scoreBefore": 4.2,
+      "scoreAfter": 4.5,
+      "priorReceipt": {
+        "source": "ad9a5958bf6dc98899502ce4f1ed937a64724335",
+        "run": 48605177814,
+        "artifact": 16434320397
+      },
+      "receipt": {
+        "source": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+        "run": 48634502982,
+        "job": 149467599772,
+        "artifact": 16451073699,
+        "trace": "9d722ffd662f7dafcbf0182fcc14344246915ade70812874646a1385c02a9092",
+        "comparisonJob": 149467599772
+      },
+      "whiteBefore": [
+        96,
+        97,
+        91
+      ],
+      "orangeBefore": [
+        1,
+        0,
+        6
+      ],
+      "whiteAfter": [
+        97,
+        97,
+        97
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        0
+      ],
+      "gain": 7,
+      "loss": 0,
+      "rewrittenWhite": 5,
+      "unchangedTextNewCertificate": 11,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        91,
+        97
+      ],
+      "reference": "reviews/R11L.json",
+      "notes": "measurements.md",
+      "example": {
+        "action": 52,
+        "field": "result"
+      },
+      "progress": "A3 explique le milieu des marqueurs et la cible pointillée. A42–44 passent ensemble de 1 751 à 1 470 caractères en conservant l’arrondi, la position refusée et le nouveau calcul. À A52, neuf marques changent et le recouvrement projeté n’en touche que quatre. Le contact et la position finale restent incertains.",
+      "limitations": "Même raccourci, le Why de A43 enchaîne encore beaucoup de coordonnées. Commencer par la contrainte décisive et rendre le calcul détaillé plus facile à consulter.",
+      "displayChecked": {
+        "actions": 97,
+        "white": 291,
+        "orange": 0,
+        "images": 291,
+        "links": 22
+      }
+    },
+    {
+      "game": "UPST",
+      "levels": 6,
+      "actions": 72,
+      "scoreBefore": 3.5,
+      "scoreAfter": 3.8,
+      "priorReceipt": {
+        "source": "b0f70823c1a9acb6fb0445d5ba6ffc191491e9f5",
+        "run": 48601497854,
+        "artifact": 16430039607
+      },
+      "receipt": {
+        "source": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+        "run": 48637482168,
+        "job": 149479305699,
+        "artifact": 16453775272,
+        "trace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
+        "comparisonJob": 149479305699
+      },
+      "whiteBefore": [
+        53,
+        62,
+        47
+      ],
+      "orangeBefore": [
+        19,
+        10,
+        25
+      ],
+      "whiteAfter": [
+        53,
+        62,
+        57
+      ],
+      "orangeAfter": [
+        19,
+        10,
+        15
+      ],
+      "gain": 10,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        41,
+        51
+      ],
+      "reference": "reviews/UPST.json",
+      "notes": "probes.md",
+      "example": {
+        "action": 41,
+        "field": "result"
+      },
+      "progress": "A25 et A28 séparent accès et alimentation. Après les mesures de A38–40, l’image 5 à A41 montre le passage ouvert et une pièce rouge plus grande. A72 conserve l’incertitude sur le contact final.",
+      "limitations": "Justifier pourquoi l’attente ou le passage préparatoire est préférable maintenant. Les essais A20, A22 et A23 gardent leur formulation héritée.",
+      "displayChecked": {
+        "actions": 72,
+        "white": 172,
+        "orange": 44,
+        "images": 216,
+        "links": 24
+      }
+    },
+    {
+      "game": "CATR",
+      "levels": 6,
+      "actions": 121,
+      "scoreBefore": 3.6,
+      "scoreAfter": 3.7,
+      "priorReceipt": {
+        "source": "b0f70823c1a9acb6fb0445d5ba6ffc191491e9f5",
+        "run": 48601497854,
+        "artifact": 16430039607
+      },
+      "receipt": {
+        "source": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+        "run": 48634502982,
+        "job": 149467599698,
+        "artifact": 16451980242,
+        "trace": "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93",
+        "comparisonJob": 149467599698
+      },
+      "whiteBefore": [
+        47,
+        107,
+        38
+      ],
+      "orangeBefore": [
+        74,
+        14,
+        83
+      ],
+      "whiteAfter": [
+        47,
+        116,
+        46
+      ],
+      "orangeAfter": [
+        74,
+        5,
+        75
+      ],
+      "gain": 17,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 4,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        38,
+        41
+      ],
+      "reference": "reviews/CATR.json",
+      "notes": "motifs.md",
+      "example": {
+        "action": 54,
+        "field": "result"
+      },
+      "progress": "A52 montre que cinq cadres occupés ne suffisent pas. A54 précise la bascule et les quatre témoins stables. A55 situe le cadre redevenu vide. Un sixième apparaît à A71 et la partie continue même après le remplissage à A74.",
+      "limitations": "La recherche donne une route minimale parmi les routes évaluées. Le Why proposé à A54 perd cette restriction. Ne pas inférer une condition cachée à partir de la seule absence de progression.",
+      "displayChecked": {
+        "actions": 121,
+        "white": 209,
+        "orange": 154,
+        "images": 363,
+        "links": 24
+      }
+    },
+    {
+      "game": "AR25",
+      "levels": 8,
+      "actions": 255,
+      "scoreBefore": 4.3,
+      "scoreAfter": 4.5,
+      "priorReceipt": {
+        "source": "b0598931d974533f90cbb2d4e8cd3d3b5aecb833",
+        "run": 48603492783,
+        "artifact": 16431154637
+      },
+      "receipt": {
+        "source": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+        "run": 48634502982,
+        "job": 149467599811,
+        "artifact": 16451580747,
+        "trace": "943997fc739b7cbe9c9361daacf563489df89aebd5ac2ed638de23a1d57a7a90",
+        "comparisonJob": 149477672808
+      },
+      "whiteBefore": [
+        255,
+        255,
+        2
+      ],
+      "orangeBefore": [
+        0,
+        0,
+        253
+      ],
+      "whiteAfter": [
+        255,
+        255,
+        131
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        124
+      ],
+      "gain": 129,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 33,
+      "fullyWhiteActions": [
+        2,
+        131
+      ],
+      "reference": "reviews/AR25.json",
+      "notes": "physical.md",
+      "example": {
+        "action": 149,
+        "field": "result"
+      },
+      "progress": "La baisse de 8 à 4 cellules couvertes sur 52 à A149 est visible, tout comme le gain de 24 à 28 à A170. A209 distingue les deux cellules révélées des cellules couvertes. A225–226 restent acquises.",
+      "limitations": "Relier les pertes provisoires à la prochaine réflexion utile. Les motifs non identifiés et les fins de niveau sans image de couverture restent orange.",
+      "displayChecked": {
+        "actions": 255,
+        "white": 641,
+        "orange": 124,
+        "images": 765,
+        "links": 14
+      }
+    },
+    {
+      "game": "BP35",
+      "levels": 9,
+      "actions": 397,
+      "scoreBefore": 3.3,
+      "scoreAfter": 3.8,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16418232746
+      },
+      "receipt": {
+        "source": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+        "run": 48634502982,
+        "job": 149467599748,
+        "artifact": 16450184376,
+        "trace": "2bb8a8821410f494a366540b02717f15aa4324f6038e8440742ed5a748419735",
+        "comparisonJob": 149467599748
+      },
+      "whiteBefore": [
+        162,
+        262,
+        0
+      ],
+      "orangeBefore": [
+        235,
+        135,
+        397
+      ],
+      "whiteAfter": [
+        162,
+        336,
+        274
+      ],
+      "orangeAfter": [
+        235,
+        61,
+        123
+      ],
+      "gain": 348,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        0,
+        41
+      ],
+      "reference": "reviews/BP35.json",
+      "notes": "gravity.md",
+      "example": {
+        "action": 237,
+        "field": "result"
+      },
+      "progress": "À A237, les quatre supports apparus et la case d’arrivée permettent de contester l’inversion prévue. A242 et A274 distinguent le mouvement de la pièce du déplacement de la vue.",
+      "limitations": "Relier chaque choix de support au blocage évité et au prochain arrêt. À A184, récupérer les cellules déjà cartographiées. À A397, aligner le terrain et la sortie avant la transition.",
+      "displayChecked": {
+        "actions": 397,
+        "white": 772,
+        "orange": 419,
+        "images": 1191,
+        "links": 20
+      }
+    },
+    {
+      "game": "CATL",
+      "levels": 6,
+      "actions": 48,
+      "scoreBefore": 3.9,
+      "scoreAfter": 4.1,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16419573776
+      },
+      "receipt": {
+        "source": "07a6009915ff8f7a688b086f021c05d56c74b24b",
+        "run": 48630514247,
+        "job": 149452853824,
+        "artifact": 16448086377,
+        "trace": "af1f95da9d4c8f1b78b2fd1124321b7dddf89c7e5296a10ccb11a94e49f17bd4",
+        "comparisonJob": 149460698722
+      },
+      "whiteBefore": [
+        32,
+        48,
+        0
+      ],
+      "orangeBefore": [
+        16,
+        0,
+        48
+      ],
+      "whiteAfter": [
+        48,
+        48,
+        0
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        48
+      ],
+      "gain": 16,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 16,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        0,
+        0
+      ],
+      "reference": "reviews/CATL.json",
+      "notes": "measurements.md",
+      "example": {
+        "action": 41,
+        "field": "reason"
+      },
+      "progress": "À A17, la règle vérifie exactement deux symboles cyan. À A41, les extrémités différentes invalident la conjonction malgré l’unique jaune. Les deux règles compatibles choisissent l’orange. Les seize Why attendus sont admis.",
+      "limitations": "Les 48 Observed manquent encore. Lire l’index du témoin qui se remplit, sa couleur et la séquence suivante, puis capturer le dernier témoin avant changement de niveau.",
+      "displayChecked": {
+        "actions": 48,
+        "white": 96,
+        "orange": 48,
+        "images": 144,
+        "links": 6
+      }
+    },
+    {
+      "game": "CGWL",
+      "levels": 6,
+      "actions": 167,
+      "scoreBefore": 3.6,
+      "scoreAfter": 3.8,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16419626606
+      },
+      "receipt": {
+        "source": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+        "run": 48637482168,
+        "job": 149479305719,
+        "artifact": 16453675695,
+        "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+        "comparisonJob": 149479305719
+      },
+      "whiteBefore": [
+        107,
+        149,
+        0
+      ],
+      "orangeBefore": [
+        60,
+        18,
+        167
+      ],
+      "whiteAfter": [
+        107,
+        149,
+        38
+      ],
+      "orangeAfter": [
+        60,
+        18,
+        129
+      ],
+      "gain": 38,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        0,
+        36
+      ],
+      "reference": "reviews/CGWL.json",
+      "notes": "probes.md",
+      "example": {
+        "action": 83,
+        "field": "result"
+      },
+      "progress": "A83, A114 et A156 situent les objets avant et après la prise. Les dépôts retenus distinguent le côté de réception, la case d’arrivée et l’état du transporteur.",
+      "limitations": "Préciser ce qui est transporté, ce qui attend et ce qui est simplement proche. À A105, A113, A128, A147 et A155, cette distinction reste ambiguë. Les essais à A76, A93, A106, A125, A129 et A167 demandent encore une mesure.",
+      "displayChecked": {
+        "actions": 167,
+        "white": 294,
+        "orange": 207,
+        "images": 501,
+        "links": 13
+      }
+    },
+    {
+      "game": "COLM",
+      "levels": 6,
+      "actions": 103,
+      "scoreBefore": 3.6,
+      "scoreAfter": 3.8,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16420750406
+      },
+      "receipt": {
+        "source": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+        "run": 48637482168,
+        "job": 149479305699,
+        "artifact": 16453775272,
+        "trace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+        "comparisonJob": 149479305699
+      },
+      "whiteBefore": [
+        67,
+        94,
+        0
+      ],
+      "orangeBefore": [
+        36,
+        9,
+        103
+      ],
+      "whiteAfter": [
+        67,
+        96,
+        35
+      ],
+      "orangeAfter": [
+        36,
+        7,
+        68
+      ],
+      "gain": 37,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        0,
+        20
+      ],
+      "reference": "reviews/COLM.json",
+      "notes": "colm-comb.md",
+      "example": {
+        "action": 68,
+        "field": "result"
+      },
+      "progress": "À A68, le groupe passe de la colonne 4 à 3 sans changer son ordre. La colonne 2 reste l’objectif. À A38 et A55, la mesure sépare les deux éléments et leurs positions.",
+      "limitations": "Comparer les moyennes lorsque les minima sont à égalité. Le Why de A68 perd cette nuance. À A39–42, la correspondance visuelle entre les deux éléments reste incertaine.",
+      "displayChecked": {
+        "actions": 103,
+        "white": 198,
+        "orange": 111,
+        "images": 309,
+        "links": 14
+      }
+    },
+    {
+      "game": "COMB",
+      "levels": 6,
+      "actions": 90,
+      "scoreBefore": 3.7,
+      "scoreAfter": 4.1,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16418957702
+      },
+      "receipt": {
+        "source": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+        "run": 48637482168,
+        "job": 149479305699,
+        "artifact": 16453775272,
+        "trace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+        "comparisonJob": 149479305699
+      },
+      "whiteBefore": [
+        86,
+        86,
+        5
+      ],
+      "orangeBefore": [
+        4,
+        4,
+        85
+      ],
+      "whiteAfter": [
+        86,
+        86,
+        82
+      ],
+      "orangeAfter": [
+        4,
+        4,
+        8
+      ],
+      "gain": 77,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        3,
+        80
+      ],
+      "reference": "reviews/COMB.json",
+      "notes": "colm-comb.md",
+      "example": {
+        "action": 9,
+        "field": "result"
+      },
+      "progress": "A9 explique le passage du premier au deuxième échantillon, la stabilité des autres contrôles et la visite supplémentaire. À A89, 26 cartes sur 27 ont été visitées.",
+      "limitations": "A1 et A3 demandent de conserver les déplacements de 10 et 20 pixels de la forme blanche. La dernière visite et les changements de scène restent à justifier séparément.",
+      "displayChecked": {
+        "actions": 90,
+        "white": 254,
+        "orange": 16,
+        "images": 266,
+        "links": 8
+      }
+    },
+    {
+      "game": "CONN",
+      "levels": 6,
+      "actions": 66,
+      "scoreBefore": 3.3,
+      "scoreAfter": 3.7,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16419751962
+      },
+      "receipt": {
+        "source": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+        "run": 48634502982,
+        "job": 149467599807,
+        "artifact": 16451770647,
+        "trace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+        "comparisonJob": 149467599807
+      },
+      "whiteBefore": [
+        7,
+        66,
+        12
+      ],
+      "orangeBefore": [
+        59,
+        0,
+        54
+      ],
+      "whiteAfter": [
+        7,
+        66,
+        44
+      ],
+      "orangeAfter": [
+        59,
+        0,
+        22
+      ],
+      "gain": 32,
+      "loss": 0,
+      "rewrittenWhite": 5,
+      "unchangedTextNewCertificate": 5,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        2,
+        7
+      ],
+      "reference": "reviews/CONN.json",
+      "notes": "measurements.md",
+      "example": {
+        "action": 44,
+        "field": "result"
+      },
+      "progress": "A35 distingue le point de chute et la réponse adverse. À A44, l’image 8 montre les quatre pièces jaunes en diagonale. À A66, elle confirme une verticale. Les cinq Check révisés dénombrent les autres témoins inchangés.",
+      "limitations": "La majeure partie des Why ne compare pas encore le gain du coup avec le risque de la réponse adverse. Le lecteur doit comprendre la colonne choisie avant la chute.",
+      "displayChecked": {
+        "actions": 66,
+        "white": 117,
+        "orange": 81,
+        "images": 198,
+        "links": 12
+      }
+    },
+    {
+      "game": "CWSE",
+      "levels": 6,
+      "actions": 195,
+      "scoreBefore": 3.9,
+      "scoreAfter": 4.3,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16418198733
+      },
+      "receipt": {
+        "source": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+        "run": 48637482168,
+        "job": 149479305550,
+        "artifact": 16451794644,
+        "trace": "6c91655b9494547ad9303fcb7e0199842229e8d173816885f4ad25bef53f4682",
+        "comparisonJob": 149479305550
+      },
+      "whiteBefore": [
+        177,
+        141,
+        0
+      ],
+      "orangeBefore": [
+        18,
+        54,
+        195
+      ],
+      "whiteAfter": [
+        180,
+        193,
+        176
+      ],
+      "orangeAfter": [
+        15,
+        2,
+        19
+      ],
+      "gain": 231,
+      "loss": 0,
+      "rewrittenWhite": 2,
+      "unchangedTextNewCertificate": 48,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        0,
+        169
+      ],
+      "reference": "reviews/CWSE.json",
+      "notes": "ss07-cwse-final.md",
+      "example": {
+        "action": 40,
+        "field": "result"
+      },
+      "progress": "A8 sépare le changement de couleur du contact attendu. De A39 à A42, le nombre de récepteurs assortis passe par 3, 2, 2 puis 3. Le lecteur peut suivre la perte temporaire et le rétablissement de l’accord.",
+      "limitations": "A58, A73 et A132 admettent aussi une suite sans ce geste. Il faut retrouver la préférence réelle. À A195, prouver les huit accords simultanés dans l’animation. A120 et A174 restent longs.",
+      "displayChecked": {
+        "actions": 195,
+        "white": 549,
+        "orange": 36,
+        "images": 585,
+        "links": 25
+      }
+    },
+    {
+      "game": "DNOI",
+      "levels": 6,
+      "actions": 59,
+      "scoreBefore": 2.8,
+      "scoreAfter": 4.1,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16419626606
+      },
+      "receipt": {
+        "source": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+        "run": 48634502982,
+        "job": 149467599698,
+        "artifact": 16451980242,
+        "trace": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393",
+        "comparisonJob": 149467599698
+      },
+      "whiteBefore": [
+        5,
+        59,
+        0
+      ],
+      "orangeBefore": [
+        54,
+        0,
+        59
+      ],
+      "whiteAfter": [
+        57,
+        59,
+        59
+      ],
+      "orangeAfter": [
+        2,
+        0,
+        0
+      ],
+      "gain": 111,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 52,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        0,
+        57
+      ],
+      "reference": "reviews/DNOI.json",
+      "notes": "motifs.md",
+      "example": {
+        "action": 42,
+        "field": "reason"
+      },
+      "progress": "A42 situe la cellule verte parmi six réparations à égalité, indique l’ordre de départage et sépare le retour de A41 des exemples disponibles à l’engagement. A59 confirme le changement bleu vers cyan avant la transition.",
+      "limitations": "Deux Why, A2 et A3, attendent encore une justification. Pour neuf continuations, préciser que le nombre d’essais correspond aux preuves retenues lors de l’engagement du plan.",
+      "displayChecked": {
+        "actions": 59,
+        "white": 175,
+        "orange": 2,
+        "images": 177,
+        "links": 17
+      }
+    },
+    {
+      "game": "LOGI",
+      "levels": 6,
+      "actions": 30,
+      "scoreBefore": 4,
+      "scoreAfter": 4.3,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16420591458
+      },
+      "receipt": {
+        "source": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+        "run": 48634502982,
+        "job": 149467599772,
+        "artifact": 16451073699,
+        "trace": "b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d",
+        "comparisonJob": 149467599772
+      },
+      "whiteBefore": [
+        30,
+        30,
+        0
+      ],
+      "orangeBefore": [
+        0,
+        0,
+        30
+      ],
+      "whiteAfter": [
+        30,
+        30,
+        30
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        0
+      ],
+      "gain": 30,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        0,
+        30
+      ],
+      "reference": "reviews/LOGI.json",
+      "notes": "physical.md",
+      "example": {
+        "action": 14,
+        "field": "result"
+      },
+      "progress": "À A14, les trois entrées modifiées sont repérables et le centre du témoin final reste gris. À A19 et A20 les bascules se font en sens opposés. Les images de fin restent celles du niveau quitté.",
+      "limitations": "Raccourcir les listes de coordonnées en mettant d’abord en valeur l’entrée discriminante. Le centre du témoin et son coin ne doivent pas être confondus.",
+      "displayChecked": {
+        "actions": 30,
+        "white": 90,
+        "orange": 0,
+        "images": 90,
+        "links": 12
+      }
+    },
+    {
+      "game": "M0R0",
+      "levels": 6,
+      "actions": 210,
+      "scoreBefore": 2.6,
+      "scoreAfter": 3.3,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16418957702
+      },
+      "receipt": {
+        "source": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+        "run": 48634502982,
+        "job": 149467599698,
+        "artifact": 16451980242,
+        "trace": "d52f4f1d457c15cef26f2e207f68d5aa33b6df93ca2d756f9a095580200dfa53",
+        "comparisonJob": 149467599698
+      },
+      "whiteBefore": [
+        6,
+        44,
+        0
+      ],
+      "orangeBefore": [
+        204,
+        166,
+        210
+      ],
+      "whiteAfter": [
+        16,
+        52,
+        103
+      ],
+      "orangeAfter": [
+        194,
+        158,
+        107
+      ],
+      "gain": 121,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 2,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        0,
+        13
+      ],
+      "reference": "reviews/M0R0.json",
+      "notes": "motifs.md",
+      "example": {
+        "action": 198,
+        "field": "reason"
+      },
+      "progress": "A3 s’appuie sur Down pour mesurer le mouvement relatif avec Left. A181 relie le départ de la plaque à la fermeture. A198 explique pourquoi la seconde pièce atteint la plaque alors que la première reste bloquée. Le passage projeté dix gestes plus tard reste une prévision.",
+      "limitations": "Le lecteur perd encore le fil du trajet entre deux changements de mécanisme. Expliciter le chemin concurrent, les autres commandes et la révision à A190.",
+      "displayChecked": {
+        "actions": 210,
+        "white": 171,
+        "orange": 459,
+        "images": 630,
+        "links": 14
+      }
+    },
+    {
+      "game": "MEMO",
+      "levels": 6,
+      "actions": 60,
+      "scoreBefore": 4,
+      "scoreAfter": 4.3,
+      "priorReceipt": {
+        "source": "11e9a7be13ab3a55491920873054c519ef4bf556",
+        "run": 48603060246,
+        "artifact": 16432706171
+      },
+      "receipt": {
+        "source": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+        "run": 48634502982,
+        "job": 149467599772,
+        "artifact": 16451073699,
+        "trace": "07bdf38a8695e76c7c529246c227239f9bd089dfe53b732945fe94f8823d4968",
+        "comparisonJob": 149467599772
+      },
+      "whiteBefore": [
+        60,
+        60,
+        0
+      ],
+      "orangeBefore": [
+        0,
+        0,
+        60
+      ],
+      "whiteAfter": [
+        60,
+        60,
+        60
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        0
+      ],
+      "gain": 60,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        0,
+        60
+      ],
+      "reference": "reviews/MEMO.json",
+      "notes": "memo.md",
+      "example": {
+        "action": 32,
+        "field": "result"
+      },
+      "progress": "A2 distingue la règle candidate et son premier succès. À A32, aucune pièce ne reprend à la fois la forme et la couleur attendues. Le témoin avance pourtant. Chaque dixième témoin devient blanc dans l’image 2.",
+      "limitations": "Raccourcir les références aux pièces des écrans précédents. L’explication de la règle écartée reste parfois moins facile à retenir que la description du témoin.",
+      "displayChecked": {
+        "actions": 60,
+        "white": 180,
+        "orange": 0,
+        "images": 180,
+        "links": 12
+      }
+    },
+    {
+      "game": "RE86",
+      "levels": 8,
+      "actions": 561,
+      "scoreBefore": 4.4,
+      "scoreAfter": 4.5,
+      "priorReceipt": {
+        "source": "b0598931d974533f90cbb2d4e8cd3d3b5aecb833",
+        "run": 48603492783,
+        "artifact": 16431154637
+      },
+      "receipt": {
+        "source": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+        "run": 48634502982,
+        "job": 149467599811,
+        "artifact": 16451580747,
+        "trace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+        "comparisonJob": 149477672808
+      },
+      "whiteBefore": [
+        561,
+        561,
+        22
+      ],
+      "orangeBefore": [
+        0,
+        0,
+        539
+      ],
+      "whiteAfter": [
+        561,
+        561,
+        147
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        414
+      ],
+      "gain": 125,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 111,
+      "fullyWhiteActions": [
+        22,
+        147
+      ],
+      "reference": "reviews/RE86.json",
+      "notes": "physical.md",
+      "example": {
+        "action": 419,
+        "field": "result"
+      },
+      "progress": "À A419, le contour se déplace de (42,36) à (42,33) et reste de 22 × 4 pixels. SIC attendait du cyan. Le vert observé interrompt la route. Les avis d’A411–412, A420, A430, A448–452, A458–466, A494–496 et A533 restent en place.",
+      "limitations": "Sur les premières séquences, identifier l’objet et l’origine de la couleur avant d’attribuer une transformation. Les retours génériques de A407–408, A482 et de la fin ne passent pas.",
+      "displayChecked": {
+        "actions": 561,
+        "white": 1269,
+        "orange": 414,
+        "images": 1683,
+        "links": 22
+      }
+    },
+    {
+      "game": "RECR",
+      "levels": 6,
+      "actions": 134,
+      "scoreBefore": 3.7,
+      "scoreAfter": 4,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16419626606
+      },
+      "receipt": {
+        "source": "5ac1cee023f3e37233d81058eed1a10614a33e5f",
+        "run": 48639498092,
+        "job": 149486093061,
+        "artifact": 16451449081,
+        "trace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+        "comparisonJob": 149486093061
+      },
+      "whiteBefore": [
+        107,
+        121,
+        61
+      ],
+      "orangeBefore": [
+        27,
+        13,
+        73
+      ],
+      "whiteAfter": [
+        107,
+        121,
+        99
+      ],
+      "orangeAfter": [
+        27,
+        13,
+        35
+      ],
+      "gain": 38,
+      "loss": 0,
+      "rewrittenWhite": 7,
+      "unchangedTextNewCertificate": 1,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        56,
+        94
+      ],
+      "reference": "reviews/RECR.json",
+      "notes": "routes.md",
+      "example": {
+        "action": 3,
+        "field": "result"
+      },
+      "progress": "A1 puis A2 montrent les réserves et le renfort ajouté en fin de file. À A3, l’image 12 montre que la file adverse est vide et que le violet subsiste. Les avis de A73, A83, A86 et A88 précisent les sites témoins.",
+      "limitations": "À A12, le contrôle des six formes comparables et le choix entre deux clics se perdent encore. Distinguer une file réellement observée de la file attendue au prochain affrontement.",
+      "displayChecked": {
+        "actions": 134,
+        "white": 327,
+        "orange": 75,
+        "images": 402,
+        "links": 8
+      }
+    },
+    {
+      "game": "SELE",
+      "levels": 6,
+      "actions": 117,
+      "scoreBefore": 3.8,
+      "scoreAfter": 4.1,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16420245596
+      },
+      "receipt": {
+        "source": "5ac1cee023f3e37233d81058eed1a10614a33e5f",
+        "run": 48639498092,
+        "job": 149486093061,
+        "artifact": 16451449081,
+        "trace": "6aff4e85b7cebed8180d46dd14bdb1ce481d4afc3887f83b37e8435787f69022",
+        "comparisonJob": 149486093061
+      },
+      "whiteBefore": [
+        88,
+        93,
+        27
+      ],
+      "orangeBefore": [
+        29,
+        24,
+        90
+      ],
+      "whiteAfter": [
+        88,
+        93,
+        111
+      ],
+      "orangeAfter": [
+        29,
+        24,
+        6
+      ],
+      "gain": 84,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        4,
+        85
+      ],
+      "reference": "reviews/SELE.json",
+      "notes": "routes.md",
+      "example": {
+        "action": 82,
+        "field": "result"
+      },
+      "progress": "De A44 à A46, la sélection change, l’orientation reste inconnue puis l’apparence devient reconnaissable. À A82, deux segments sur quatre ont été vus. Le récepteur change à l’image 18 et le jeu valide le niveau.",
+      "limitations": "Distinguer plus tôt le choix du contrôle de l’hypothèse sur sa fonction. L’ordre technique des essais ne suffit pas pour A1.",
+      "displayChecked": {
+        "actions": 117,
+        "white": 292,
+        "orange": 59,
+        "images": 351,
+        "links": 22
+      }
+    },
+    {
+      "game": "SEQN",
+      "levels": 6,
+      "actions": 46,
+      "scoreBefore": 4.4,
+      "scoreAfter": 4.6,
+      "priorReceipt": {
+        "source": "11e9a7be13ab3a55491920873054c519ef4bf556",
+        "run": 48603060246,
+        "artifact": 16432706171
+      },
+      "receipt": {
+        "source": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+        "run": 48637482168,
+        "job": 149479305699,
+        "artifact": 16453775272,
+        "trace": "01c45fc26789501146653109c428564964299ce525dbf0e0e36c9f68eedf838e",
+        "comparisonJob": 149479305699
+      },
+      "whiteBefore": [
+        42,
+        42,
+        42
+      ],
+      "orangeBefore": [
+        4,
+        4,
+        4
+      ],
+      "whiteAfter": [
+        46,
+        46,
+        46
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        0
+      ],
+      "gain": 12,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        42,
+        46
+      ],
+      "reference": "reviews/SEQN.json",
+      "notes": "probes.md",
+      "example": {
+        "action": 3,
+        "field": "reason"
+      },
+      "progress": "A2 diffère Down après le changement produit par Up. À A3, l’effet de Left fait reporter Right et l’absence d’essai de Down départage les options. À A4, les deux images vertes et la réussite laissent la condition exacte ouverte.",
+      "limitations": "Plusieurs Check voisins répètent la même comparaison. Rendre plus immédiate la distinction entre une région de pixels qui change et une forme dont on maîtrise le déplacement.",
+      "displayChecked": {
+        "actions": 46,
+        "white": 138,
+        "orange": 0,
+        "images": 138,
+        "links": 14
+      }
+    },
+    {
+      "game": "SK48",
+      "levels": 8,
+      "actions": 348,
+      "scoreBefore": 4,
+      "scoreAfter": 4.2,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16420600536
+      },
+      "receipt": {
+        "source": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+        "run": 48637482168,
+        "job": 149479305719,
+        "artifact": 16453675695,
+        "trace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+        "comparisonJob": 149479305719
+      },
+      "whiteBefore": [
+        332,
+        338,
+        1
+      ],
+      "orangeBefore": [
+        16,
+        10,
+        347
+      ],
+      "whiteAfter": [
+        332,
+        338,
+        162
+      ],
+      "orangeAfter": [
+        16,
+        10,
+        186
+      ],
+      "gain": 161,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        0,
+        148
+      ],
+      "reference": "reviews/SK48.json",
+      "notes": "physical.md",
+      "example": {
+        "action": 12,
+        "field": "result"
+      },
+      "progress": "Après A12, le support est localisé et les trois pièces ont parcouru six pixels ensemble. A13 cite cette contradiction et utilise le déplacement couplé pour réviser le geste. A161 et A170 distinguent changement de marque et déplacement.",
+      "limitations": "Expliquer quel décalage rend la prévision précédente impossible. Les positions intermédiaires et l’ordre de contact des chaînes complexes, dont A261, restent incomplets.",
+      "displayChecked": {
+        "actions": 348,
+        "white": 832,
+        "orange": 212,
+        "images": 1040,
+        "links": 17
+      }
+    },
+    {
+      "game": "SNAR",
+      "levels": 6,
+      "actions": 163,
+      "scoreBefore": 4.2,
+      "scoreAfter": 4.5,
+      "priorReceipt": {
+        "source": "bee68c12a1b41bd2bdc857ad60f4a1d3255efd46",
+        "run": 48607372979,
+        "artifact": 16434771257
+      },
+      "receipt": {
+        "source": "6766a5021fa09b652169850165291b1f30e0127a",
+        "run": 48638017193,
+        "job": 149484616777,
+        "artifact": 16453532025,
+        "trace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+        "comparisonJob": 149484616777
+      },
+      "whiteBefore": [
+        163,
+        163,
+        8
+      ],
+      "orangeBefore": [
+        0,
+        0,
+        155
+      ],
+      "whiteAfter": [
+        163,
+        163,
+        147
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        16
+      ],
+      "gain": 139,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 0,
+      "priorCompositionNewlyAdmitted": 68,
+      "fullyWhiteActions": [
+        8,
+        147
+      ],
+      "reference": "reviews/SNAR.json",
+      "notes": "physical.md",
+      "example": {
+        "action": 121,
+        "field": "result"
+      },
+      "progress": "A1 révèle 25 cellules et dépense une impulsion. A59 distingue l’entrée refusée de la position effective. À A121–122 et A124–125, une patrouille occupe encore la traversée. À A126, elle la quitte. A139 distingue l’ouverture du passage du mouvement de la pièce.",
+      "limitations": "Seize Observed restent orange, dont six sorties. Il faut identifier la pièce dans la dernière image pertinente et préserver les mécanismes de glissement et de changement de vue.",
+      "displayChecked": {
+        "actions": 163,
+        "white": 473,
+        "orange": 16,
+        "images": 489,
+        "links": 36
+      }
+    },
+    {
+      "game": "SS07",
+      "levels": 8,
+      "actions": 549,
+      "scoreBefore": 2.5,
+      "scoreAfter": 3.3,
+      "priorReceipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16420196465
+      },
+      "receipt": {
+        "source": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+        "run": 48637482168,
+        "job": 149479305683,
+        "artifact": 16452492956,
+        "trace": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+        "comparisonJob": 149479305683
+      },
+      "whiteBefore": [
+        2,
+        340,
+        0
+      ],
+      "orangeBefore": [
+        547,
+        209,
+        549
+      ],
+      "whiteAfter": [
+        92,
+        462,
+        327
+      ],
+      "orangeAfter": [
+        457,
+        87,
+        222
+      ],
+      "gain": 539,
+      "loss": 0,
+      "rewrittenWhite": 0,
+      "unchangedTextNewCertificate": 29,
+      "priorCompositionNewlyAdmitted": 0,
+      "fullyWhiteActions": [
+        0,
+        20
+      ],
+      "reference": "reviews/SS07.json",
+      "notes": "ss07-cwse-final.md",
+      "example": {
+        "action": 446,
+        "field": "reason"
+      },
+      "progress": "A7 distingue le retrait de la pièce et le mouvement incertain de l’objet. A320 et A390 précisent quel pas libère le but. A446 explique pourquoi la pièce verte tient le contrôle pendant que l’orange rejoint sa position de poussée. A498 teste la transformation des trois charges en appuis.",
+      "limitations": "Il reste 457 Why orange. À A43 et A221, la priorité de sélection ne suffit pas. À A445, le choix et son contrôle ont encore besoin de deux preuves différentes. Décrire l’effet d’une réflexion avant le transfert qui en dépend.",
+      "displayChecked": {
+        "actions": 549,
+        "white": 881,
+        "orange": 766,
+        "images": 1647,
+        "links": 79
+      }
+    }
+  ]
+}

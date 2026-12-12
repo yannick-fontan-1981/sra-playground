@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));
+const old=read('../campaign-3/sources.json').archives.map(a=>({...a,kind:'old'}));
+const fresh=read('sources.json').archives;
+const roster=a=>a.flatMap(r=>r.games).sort();
+assert.equal(new Set(roster(fresh)).size,22);
+assert.deepEqual(roster(old),roster(fresh));
+assert.ok(fresh.every(a=>a.kind==='fresh' && a.source && a.artifact && a.sha256));
+console.log(JSON.stringify({archives:[...old,...fresh],continuity:read('../campaign-2/validated.json').continuity}));

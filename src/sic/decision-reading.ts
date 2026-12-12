@@ -1,3 +1,4 @@
+import { priorTerminalForm } from './transfer-contact.ts';
 import { priorInputForm } from './choice-input-rationale.ts';
 import recoveryReviews from './recovery-budget-reviews.json' with { type: 'json' };
 import { circuitReading } from './circuit-reading.ts';
@@ -115,7 +116,7 @@ export function ordinaryPresentation(input: FieldInput, reading?: DecisionReadin
   const first = presentCaptured(input,reading), choice = input.choice;
   if (first.status === 'composed_qualified' || !choice || input.criteria || !choice.capturedAt ||
     !captureChoiceRationale(choice,choice.capturedAt,choice.continuation)) return first;
-  const prior = priorInputForm(choice);
+  const prior = priorInputForm(choice) ?? priorTerminalForm(choice);
   if (!prior) return first;
   const key = input.field==='reason' ? 'clause' : input.field==='expectation' ? 'expected' : undefined;
   if (key && !same(input.clause,choice[key])) return first;

@@ -1,0 +1,363 @@
+{
+  "SS07/21": [],
+  "SS07/22": [
+    "reason",
+    "result"
+  ],
+  "SS07/23": [
+    "reason",
+    "result"
+  ],
+  "SS07/25": [
+    "reason",
+    "expectation"
+  ],
+  "SS07/26": [
+    "reason",
+    "result"
+  ],
+  "SS07/27": [],
+  "SS07/55": [
+    "reason",
+    "expectation"
+  ],
+  "SS07/56": [
+    "reason",
+    "result"
+  ],
+  "SS07/57": [],
+  "SS07/174": [
+    "reason",
+    "expectation",
+    "result"
+  ],
+  "SS07/175": [
+    "reason",
+    "result"
+  ],
+  "SS07/176": [],
+  "SS07/180": [
+    "reason",
+    "expectation",
+    "result"
+  ],
+  "SS07/181": [
+    "reason",
+    "result"
+  ],
+  "SS07/182": [
+    "reason",
+    "expectation",
+    "result"
+  ],
+  "SS07/192": [],
+  "SS07/193": [
+    "reason",
+    "result"
+  ],
+  "SS07/194": [],
+  "SS07/204": [
+    "reason",
+    "expectation",
+    "result"
+  ],
+  "SS07/205": [
+    "reason",
+    "result"
+  ],
+  "SS07/206": [],
+  "SS07/314": [
+    "reason",
+    "expectation"
+  ],
+  "SS07/315": [
+    "reason",
+    "result"
+  ],
+  "SS07/316": [],
+  "SS07/328": [],
+  "SS07/329": [
+    "reason",
+    "result"
+  ],
+  "SS07/330": [
+    "reason",
+    "result"
+  ],
+  "M0R0/43": [],
+  "M0R0/44": [
+    "reason",
+    "result"
+  ],
+  "M0R0/45": [],
+  "M0R0/46": [],
+  "M0R0/72": [
+    "reason",
+    "result"
+  ],
+  "M0R0/73": [],
+  "M0R0/95": [
+    "reason",
+    "result"
+  ],
+  "M0R0/96": [
+    "reason",
+    "result"
+  ],
+  "M0R0/109": [
+    "reason",
+    "result"
+  ],
+  "M0R0/110": [],
+  "M0R0/111": [
+    "reason",
+    "result"
+  ],
+  "M0R0/112": [],
+  "M0R0/170": [
+    "reason",
+    "result"
+  ],
+  "M0R0/171": [
+    "reason",
+    "result"
+  ],
+  "M0R0/172": [
+    "reason",
+    "result"
+  ],
+  "M0R0/180": [
+    "reason",
+    "result"
+  ],
+  "M0R0/181": [],
+  "M0R0/185": [
+    "reason",
+    "result"
+  ],
+  "M0R0/186": [
+    "reason",
+    "result"
+  ],
+  "M0R0/189": [
+    "reason",
+    "result"
+  ],
+  "M0R0/190": [],
+  "M0R0/199": [
+    "reason",
+    "result"
+  ],
+  "M0R0/200": [],
+  "BP35/67": [],
+  "BP35/68": [
+    "expectation",
+    "result"
+  ],
+  "BP35/69": [],
+  "BP35/84": [],
+  "BP35/85": [
+    "reason",
+    "result"
+  ],
+  "BP35/86": [
+    "reason",
+    "result"
+  ],
+  "BP35/87": [
+    "reason",
+    "result"
+  ],
+  "BP35/91": [
+    "reason",
+    "result"
+  ],
+  "BP35/92": [
+    "reason",
+    "result"
+  ],
+  "BP35/93": [],
+  "BP35/109": [],
+  "BP35/110": [
+    "reason",
+    "expectation"
+  ],
+  "BP35/111": [],
+  "BP35/153": [],
+  "BP35/154": [
+    "reason",
+    "expectation"
+  ],
+  "BP35/155": [],
+  "BP35/194": [],
+  "BP35/195": [
+    "reason",
+    "expectation"
+  ],
+  "BP35/196": [],
+  "BP35/197": [
+    "reason",
+    "expectation"
+  ],
+  "BP35/198": [],
+  "BP35/202": [],
+  "BP35/203": [
+    "reason",
+    "result"
+  ],
+  "BP35/204": [],
+  "BP35/206": [],
+  "BP35/207": [
+    "reason",
+    "result"
+  ],
+  "BP35/208": [],
+  "BP35/211": [
+    "reason",
+    "expectation"
+  ],
+  "BP35/212": [
+    "reason",
+    "expectation"
+  ],
+  "BP35/213": [],
+  "BP35/223": [
+    "reason",
+    "expectation"
+  ],
+  "BP35/224": [
+    "reason",
+    "expectation"
+  ],
+  "BP35/225": [],
+  "BP35/310": [],
+  "BP35/311": [
+    "reason",
+    "expectation"
+  ],
+  "BP35/312": [],
+  "BP35/350": [
+    "reason",
+    "result"
+  ],
+  "BP35/351": [
+    "reason",
+    "result"
+  ],
+  "BP35/352": [
+    "reason",
+    "result"
+  ],
+  "BP35/353": [
+    "reason",
+    "result"
+  ],
+  "CGWL/16": [
+    "reason",
+    "result"
+  ],
+  "CGWL/17": [],
+  "CGWL/18": [],
+  "CGWL/19": [
+    "reason",
+    "result"
+  ],
+  "CGWL/20": [
+    "reason",
+    "result"
+  ],
+  "CGWL/22": [],
+  "CGWL/23": [
+    "reason",
+    "result"
+  ],
+  "CGWL/24": [
+    "reason",
+    "result"
+  ],
+  "CGWL/25": [],
+  "CGWL/33": [
+    "reason",
+    "result"
+  ],
+  "CGWL/34": [],
+  "CGWL/47": [
+    "reason",
+    "result"
+  ],
+  "CGWL/48": [],
+  "COMB/1": [
+    "expectation",
+    "result"
+  ],
+  "COMB/2": [],
+  "CWSE/1": [
+    "reason",
+    "result"
+  ],
+  "CWSE/2": [
+    "reason",
+    "result"
+  ],
+  "CWSE/3": [
+    "reason",
+    "result"
+  ],
+  "CWSE/4": [],
+  "CWSE/49": [],
+  "CWSE/50": [
+    "reason",
+    "result"
+  ],
+  "CWSE/51": [
+    "reason",
+    "expectation",
+    "result"
+  ],
+  "UPST/19": [],
+  "UPST/20": [
+    "expectation",
+    "result"
+  ],
+  "UPST/21": [
+    "expectation",
+    "result"
+  ],
+  "UPST/22": [],
+  "UPST/23": [],
+  "UPST/24": [
+    "expectation",
+    "result"
+  ],
+  "UPST/25": [],
+  "UPST/26": [
+    "expectation"
+  ],
+  "UPST/27": [
+    "expectation",
+    "result"
+  ],
+  "UPST/28": [],
+  "UPST/41": [],
+  "UPST/42": [
+    "expectation",
+    "result"
+  ],
+  "UPST/43": [
+    "expectation"
+  ],
+  "COLM/55": [],
+  "COLM/56": [
+    "reason",
+    "expectation"
+  ],
+  "COLM/57": [
+    "reason",
+    "expectation"
+  ],
+  "COLM/58": [
+    "reason",
+    "expectation"
+  ],
+  "COLM/59": []
+}

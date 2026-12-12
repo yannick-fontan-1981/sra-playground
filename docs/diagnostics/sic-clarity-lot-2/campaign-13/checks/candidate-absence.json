@@ -1,0 +1,492 @@
+{
+  "corpusSha256": "a3864a3fed2fde85d2119a9c88d22933029ad82023239bfcb97e833ba8b5444b",
+  "sourceSha": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+  "comparisons": 130,
+  "absent": {
+    "SS07/21": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "SS07/22": [
+      "expectation"
+    ],
+    "SS07/23": [
+      "expectation"
+    ],
+    "SS07/25": [
+      "result"
+    ],
+    "SS07/26": [
+      "expectation"
+    ],
+    "SS07/27": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "SS07/55": [
+      "result"
+    ],
+    "SS07/56": [
+      "expectation"
+    ],
+    "SS07/57": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "SS07/175": [
+      "expectation"
+    ],
+    "SS07/176": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "SS07/181": [
+      "expectation"
+    ],
+    "SS07/192": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "SS07/193": [
+      "expectation"
+    ],
+    "SS07/194": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "SS07/205": [
+      "expectation"
+    ],
+    "SS07/206": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "SS07/314": [
+      "result"
+    ],
+    "SS07/315": [
+      "expectation"
+    ],
+    "SS07/316": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "SS07/328": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "SS07/329": [
+      "expectation"
+    ],
+    "SS07/330": [
+      "expectation"
+    ],
+    "M0R0/43": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "M0R0/44": [
+      "expectation"
+    ],
+    "M0R0/45": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "M0R0/46": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "M0R0/72": [
+      "expectation"
+    ],
+    "M0R0/73": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "M0R0/95": [
+      "expectation"
+    ],
+    "M0R0/96": [
+      "expectation"
+    ],
+    "M0R0/109": [
+      "expectation"
+    ],
+    "M0R0/110": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "M0R0/111": [
+      "expectation"
+    ],
+    "M0R0/112": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "M0R0/170": [
+      "expectation"
+    ],
+    "M0R0/171": [
+      "expectation"
+    ],
+    "M0R0/172": [
+      "expectation"
+    ],
+    "M0R0/180": [
+      "expectation"
+    ],
+    "M0R0/181": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "M0R0/185": [
+      "expectation"
+    ],
+    "M0R0/186": [
+      "expectation"
+    ],
+    "M0R0/189": [
+      "expectation"
+    ],
+    "M0R0/190": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "M0R0/199": [
+      "expectation"
+    ],
+    "M0R0/200": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/67": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/68": [
+      "reason"
+    ],
+    "BP35/69": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/84": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/85": [
+      "expectation"
+    ],
+    "BP35/86": [
+      "expectation"
+    ],
+    "BP35/87": [
+      "expectation"
+    ],
+    "BP35/91": [
+      "expectation"
+    ],
+    "BP35/92": [
+      "expectation"
+    ],
+    "BP35/93": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/109": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/110": [
+      "result"
+    ],
+    "BP35/111": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/153": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/154": [
+      "result"
+    ],
+    "BP35/155": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/194": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/195": [
+      "result"
+    ],
+    "BP35/196": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/197": [
+      "result"
+    ],
+    "BP35/198": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/202": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/203": [
+      "expectation"
+    ],
+    "BP35/204": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/206": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/207": [
+      "expectation"
+    ],
+    "BP35/208": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/211": [
+      "result"
+    ],
+    "BP35/212": [
+      "result"
+    ],
+    "BP35/213": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/223": [
+      "result"
+    ],
+    "BP35/224": [
+      "result"
+    ],
+    "BP35/225": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/310": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/311": [
+      "result"
+    ],
+    "BP35/312": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "BP35/350": [
+      "expectation"
+    ],
+    "BP35/351": [
+      "expectation"
+    ],
+    "BP35/352": [
+      "expectation"
+    ],
+    "BP35/353": [
+      "expectation"
+    ],
+    "CGWL/16": [
+      "expectation"
+    ],
+    "CGWL/17": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "CGWL/18": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "CGWL/19": [
+      "expectation"
+    ],
+    "CGWL/20": [
+      "expectation"
+    ],
+    "CGWL/22": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "CGWL/23": [
+      "expectation"
+    ],
+    "CGWL/24": [
+      "expectation"
+    ],
+    "CGWL/25": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "CGWL/33": [
+      "expectation"
+    ],
+    "CGWL/34": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "CGWL/47": [
+      "expectation"
+    ],
+    "CGWL/48": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "COMB/1": [
+      "reason"
+    ],
+    "COMB/2": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "CWSE/1": [
+      "expectation"
+    ],
+    "CWSE/2": [
+      "expectation"
+    ],
+    "CWSE/3": [
+      "expectation"
+    ],
+    "CWSE/4": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "CWSE/49": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "CWSE/50": [
+      "expectation"
+    ],
+    "UPST/19": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "UPST/20": [
+      "reason"
+    ],
+    "UPST/21": [
+      "reason"
+    ],
+    "UPST/22": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "UPST/23": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "UPST/24": [
+      "reason"
+    ],
+    "UPST/25": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "UPST/26": [
+      "reason",
+      "result"
+    ],
+    "UPST/27": [
+      "reason"
+    ],
+    "UPST/28": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "UPST/41": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "UPST/42": [
+      "reason"
+    ],
+    "UPST/43": [
+      "reason",
+      "result"
+    ],
+    "COLM/55": [
+      "reason",
+      "expectation",
+      "result"
+    ],
+    "COLM/56": [
+      "result"
+    ],
+    "COLM/57": [
+      "result"
+    ],
+    "COLM/58": [
+      "result"
+    ],
+    "COLM/59": [
+      "reason",
+      "expectation",
+      "result"
+    ]
+  }
+}

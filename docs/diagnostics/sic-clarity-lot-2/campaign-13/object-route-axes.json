@@ -1,0 +1,20 @@
+{
+  "M0R0": {
+    "axes": [4.2, 4.6, 4.5, 4.7],
+    "comments": [
+      "Le déplacement en sens inverse et le rôle de butée du bloc sont localisés. Les Check restent longs et le passage des pixels aux cases demande de reprendre ses repères.",
+      "Une sélection se voit aux couleurs. Son effet sur le contrôle est soumis à la direction suivante. Le plan garde un statut de prédiction.",
+      "La séparation prépare le rapprochement. Chaque changement de sélection annonce le premier essai utile. Le détour complet de la butée reste difficile à anticiper.",
+      "Les carrés contigus sont vérifiés séparément et le centre du bloc est contrôlé avec les deux pièces. Une seule image de retour ne permet pas de suivre leur trajet intermédiaire."
+    ]
+  },
+  "CGWL": {
+    "axes": [4.4, 4.7, 4.6, 4.8],
+    "comments": [
+      "Le choix de la hauteur et la distinction entre départ et traversée rendent les deux Right lisibles. Le point de prise reste un repère de la boîte du porteur.",
+      "Deux rangées à même distance restent à égalité. Le choix de la première est donné sans lui attribuer un avantage. Le contact avec le cadre ne prouve aucune livraison.",
+      "Le premier déplacement teste la prise. La hauteur anticipe le prochain objet et la traversée appelle encore un essai de remise. La stratégie complète des deux retours dépasse cet échantillon.",
+      "Le motif est retrouvé même lorsqu’il se confond avec le bord du cadre. Les pixels masqués au moment de la prise ne sont vérifiables qu’après le déplacement."
+    ]
+  }
+}

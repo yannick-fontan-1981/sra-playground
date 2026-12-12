@@ -1,0 +1,40 @@
+name: SIC lot 2 · C13 review against signed C12
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - .github/workflows/sic-lot2-c13-projection.yml
+      - docs/diagnostics/sic-clarity-lot-2/campaign-13/checks/preview.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-13/checks/series.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  projection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify the retained renderer and the original native archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/{owner}/{repo}/actions/artifacts/16529724470/zip" > /tmp/base.zip
+          echo "64d16f06c871fef0dfb2bd5696d4f641bc1cff939aadf5aa524ed5d703dee169  /tmp/base.zip" | sha256sum -c -
+          unzip -q /tmp/base.zip -d /tmp/base
+          node docs/diagnostics/sic-clarity-lot-2/campaign-13/checks/c12-candidates.mjs /tmp/base/reviews-c12.json.gz --extract
+          python - <<'PY'
+          import json,subprocess,hashlib,zipfile,io
+          for r in json.load(open('docs/diagnostics/sic-clarity-lot-2/campaign-4/sources.json'))['archives']:
+              data=subprocess.check_output(['gh','api','repos/{owner}/{repo}/actions/artifacts/'+str(r['artifact'])+'/zip'])
+              assert hashlib.sha256(data).hexdigest()==r['sha256']
+              zipfile.ZipFile(io.BytesIO(data)).extractall('/tmp/fresh')
+          PY
+      - name: Inspect the selected returns and alternatives
+        run: node docs/diagnostics/sic-clarity-lot-2/campaign-13/checks/preview.mjs /tmp/fresh /tmp/base
