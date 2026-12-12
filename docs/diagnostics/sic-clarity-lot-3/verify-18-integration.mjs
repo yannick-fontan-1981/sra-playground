@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { readFieldReviews } from '../../../scripts/sic-exact-field-catalogue.mjs';
 import { createProjection } from '../../../scripts/build-sic-exact-field-reviews.mjs';
 import { readAuditJournal } from '../../../scripts/sic-choice-rationale-audit.mjs';
 
@@ -101,6 +102,46 @@ if (series >= 21) {
     for (const n of required) assert.ok(targets[game].includes(n),address(game,n)+' missing browser witness');
   }
 }
+// S25 remains the authority for every vote, board, cited frame and legacy
+// sentence. Check the joined wording separately, even for reserved candidates.
+// An approved successor requires both the old registry token and the signed
+// replacement. Run this on the replay AND on the browser verification pass.
+const installedTokens = read(registry);
+const projectedTokens = structuredClone(installedTokens);
+const joined = [];
+if (series === 25) {
+  const replacements = read('src/sic/exact-field-lot5-revalidations.json');
+  const changes = local('series-25-lot5-bindings.json');
+  const seen = new Set();
+  assert.equal(changes.fields.length,52);
+  for (const item of changes.fields) {
+    const {game,action,label,prior,successor,text,approved} = item;
+    const key = address(game,action), field = fields[label], id = key+'/'+field;
+    assert.ok(!seen.has(id) && field && reviewed.has(key),id);
+    seen.add(id);
+    const row = structuredClone(reviewed.get(key));
+    assert.equal(row.approved.includes(label),approved,id+' vote');
+    assert.equal(row.signatures[label],prior,id+' original signature');
+    assert.equal(hash(row.text[label]),item.priorTextHash,id+' original text');
+    assert.equal(row.sha256[label],item.priorTextHash,id+' editorial hash');
+    assert.match(successor,/^[a-f0-9]{64}$/);
+    assert.notEqual(text,row.legacy[label],id+' fallback');
+    const token = installedTokens[game][field][action-1];
+    if (approved) {
+      assert.equal(token,prior,id+' original registry');
+      assert.equal(replacements[prior],successor,id+' revalidation');
+      projectedTokens[game][field][action-1]=successor;
+      joined.push(item);
+    } else {
+      assert.ok(!token && !replacements[prior],id+' reserve');
+    }
+    row.text[label]=text;
+    row.sha256[label]=hash(text);
+    row.signatures[label]=successor;
+    reviewed.set(key,row);
+  }
+  assert.equal(joined.length,27);
+}
 if (series >= 20) {
   for (const [game, minimum, missing] of [['SS01',710,26],['SS05',626,32]]) {
     // Reserved candidates never enter the exact registry. Check them too so
@@ -137,9 +178,20 @@ function project() {
   mkdirSync(projection, { recursive: true });
   // Keep a negative colour control even if every selected field has passed review.
   const controls = [38,39,40,42,375,377,378];
+  const catalogue = readFieldReviews();
+  for (const item of joined) {
+    const {game,action,label,successor,text,priorTextHash} = item;
+    const id = [game,action,fields[label]].join('/');
+    const records = catalogue.records.get(id);
+    assert.equal(records?.length,1,id);
+    const [review] = records;
+    assert.equal(review.lot,3,id);
+    assert.equal(review.composedHash,priorTextHash,id+' S25');
+    catalogue.records.set(id,[{...review,composedHash:hash(text),reviewedSignature:successor}]);
+  }
   const data = createProjection(source.sourceSha, projection, {
     ...targets, SS01: [...new Set([...targets.SS01, ...controls])],
-  });
+  }, catalogue);
   const transitions = new Set(), unchanged = new Set();
   for (const game of source.games) {
     const code = game.code;
@@ -191,7 +243,7 @@ function project() {
   const result = data.finish();
   assert.equal(result.totals.actions, 837);
   assert.deepEqual(result.totals.unavailable, { reason: 0, expectation: 0, result: 0 });
-  const generated = read(file('field-reviews.json')), installed = read(registry);
+  const generated = read(file('field-reviews.json')), installed = projectedTokens;
   for (const code of games) assert.deepEqual(generated[code], installed[code], code + ' registry');
   // Check every approval against the live signature, including decisions outside the browser sample.
   const proofs = new Map(result.proof.map(p => [sampleId(p) + '/' + p.field, p]));

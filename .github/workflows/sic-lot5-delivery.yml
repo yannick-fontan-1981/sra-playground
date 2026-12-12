@@ -40,7 +40,12 @@ jobs:
           entries=json.load(open('docs/diagnostics/sic-clarity-lot-5/reader-admissions.json'))['entries']
           registry=json.load(open('src/sic/exact-field-reviews.json'))
           bound=json.load(open('src/sic/exact-field-lot5-revalidations.json'))
-          assert set(bound.values())<=all_keys
+          isolation=json.load(open('src/sic/isolation-key-revalidations.json'))
+          installed={s for fields in registry.values() for tokens in fields.values() for s in tokens if s}
+          assert len(bound)==449 and len(isolation)==27
+          assert not set(bound).intersection(isolation)
+          for mapping in (bound,isolation):
+              assert set(mapping)<=installed and set(mapping.values())<=all_keys
           assert len(entries)==2803 and all(registry[x['game']][x['field']][x['action']-1] in all_keys for x in entries)
           assert all(s in all_keys for t in registry.values() for a in t.values() for s in a if s)
           PY
