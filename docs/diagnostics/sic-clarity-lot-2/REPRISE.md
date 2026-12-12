@@ -1,5 +1,9 @@
 # Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324)
 
+## Reprise BP35 · Chargement du navigateur
+
+Une tentative de réouverture a perdu la connexion lors de la lecture du paquet typing_extensions avant la première commande. Aucun verdict de jeu sur cette tentative. Réessayer les lectures HTTP GET transitoires du même domaine avant la partie, sans modifier les paramètres du joueur. La publication 387 et le reçu COLM sont intacts.
+
 ## v387 · COLM vérifié, BP35 à reprendre sur le site
 
 COLM confirmé sous Chromium, mêmes 309 champs, A55 et six images vérifiés sur le second parcours. BP35 a atteint WIN, VICTORY et 9 niveaux en 397 gestes. Le panneau donne Why 352/45, Check 345/52 et Observed 308/89, sans champ vide. Le processus de rendu du navigateur a quitté au changement de niveau après les 190 premières lignes du contrôle détaillé. Le contrôle doit donc être repris depuis L1 avec davantage de mémoire disponible, en ouvrant les liens de A311 avant de feuilleter les 397 lignes. Aucune nouvelle publication à effectuer. Les deux workflows de main après fusion sont au vert.
