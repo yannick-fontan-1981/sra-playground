@@ -1,3 +1,7 @@
+# BCA-02d · Série 2 · Candidats de navigation
+
+Après `2bad834f`, [lecture des quatre archives](BCA-02d/lecture.md). Les 220 propositions, gestes et conséquences sont rapprochés. À A2 le retour est proposé, à A9 le changement d’un rectangle isolé fait passer de l’attente à l’essai d’ouverture. Le contour strict laisse A21, A52 et A55 sans attribution. Reçu reproduit par `node archives.mjs | cmp - archives.json` dans BCA-02d. Prochaine série, tester les bords et les interventions locales sur copies.
+
 # BCA-02d · Série 1 · Reprise et prévisions · 12 décembre 2026
 
 Branche `experiment/sic-bca-02d-reversibilite-20261212` depuis `c9db72b10abd18c2640c11734213450bd06efbea`. [Prévisions avant code et reprise](BCA-02d/PROTOCOLE.md). Contrôles de 02 et 02b réussis, six reçus de 02c reproduits à l’octet. A51 et A52 utilisent le même point dans deux rôles différents. Étape suivante, isoler les candidats résiduels et comparer les prévisions avant les 220 envois. Aucun changement de SIC ni des archives.
