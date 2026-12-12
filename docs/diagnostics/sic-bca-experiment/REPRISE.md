@@ -1,3 +1,9 @@
+# BCA-02b · Série 4 · Portée du rappel d’A17
+
+[Analyse de Prismes](BCA-02b/prismes.md) et [preuve](BCA-02b/prismes.json). Depuis BCA-02b, `node prismes.mjs | cmp - prismes.json`. Les 29 tickets sont réconciliés. A20 réfute la prédiction de séparation inconditionnelle. À A21 la séparation n’est pas lisible, la mesure du second losange est confirmée.
+
+Premier départage sensible à la conservation durable du rappel, A24. Le lecteur droit sépare en un geste au lieu de deux sans nouvelle valeur. Le rappel d’A13 suffirait aussi. Aucune modification du moteur ni nouveau parcours autonome. Prochaine opération, vérifier les limites de la révision de réponse et fermer le bilan de développement.
+
 # BCA-02b · Série 3 · Réfutations sur scènes de développement
 
 [Observateur e6444804](https://github.com/yannick-fontan-1981/sra-playground/commit/e64448045f5d717060ad2bc41a96845ae6851300) inchangé. [Permutations](BCA-02b/permutations.json), [révisions](BCA-02b/revisions.json), [couverture des points](BCA-02b/surface.json). Dans BCA-02b, comparer la sortie de chaque .mjs avec le .json du même nom, sous Node 24.
