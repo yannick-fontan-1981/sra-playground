@@ -212,6 +212,27 @@ function directionProbe(f: CoupledClarityFacts, evidence:readonly string[]) {
   return choiceRationale('coupled_clarity.measure_direction',sentences(...why),{...f},evidence,{expected});
 }
 
+// Ranking a set of probes for a meeting requires the measured separation
+// of the two tracked footprints. A short list on its own cannot establish
+// that an earlier direction has been tried. A single remaining direction
+// can still be explained from the preceding displacement of both pieces.
+function measuredProbeOrder(f: CoupledClarityFacts, evidence: readonly string[]) {
+  const order = f.untested;
+  if (!order?.length || !evidence.length || !Array.isArray(f.samples)
+      || !order.every(k => /^ACTION[1-4]$/.test(k)) || new Set(order).size !== order.length) return false;
+  if (order.length <= 2) {
+    const prior = f.samples.at(-1);
+    if (!/^ACTION[1-4]$/.test(prior?.input) || order.includes(prior.input)
+        || ![prior.first, prior.second].every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isSafeInteger))) return false;
+    if (order.length === 1) return true;
+  }
+  const [a,b] = f.sites.pieces;
+  return Array.isArray(f.previous) && f.previous.length === 2
+    && f.previous.every((box,i) => Array.isArray(box) && box.length === 4 && box.every(Number.isSafeInteger)
+      && box[0] <= box[2] && box[1] <= box[3] && box[0] === f.sites.pieces[i]![1] && box[1] === f.sites.pieces[i]![0])
+    && f.gapBefore === Math.abs(a[0]-b[0]) + Math.abs(a[1]-b[1]);
+}
+
 /** The cause of holding and the passage it affects are deliberately separate facts. */
 export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readonly string[]) {
   const measured = directionProbe(f,evidence);
@@ -239,7 +260,7 @@ export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readon
   const obstacle = s.obstacle && noun('obstacle', { modifier: 'movable', location: at(s.obstacle.before) });
   if (f.kind === 'probe') {
     criterion = 'measure_direction';
-    if (s.unit === 'pixel' && !f.field && s.matchingAppearance && f.untested?.[0] === f.input
+    if (s.unit === 'pixel' && !f.field && s.matchingAppearance && f.untested?.[0] === f.input && measuredProbeOrder(f,evidence)
         && (f.untested.length <= 2 || s.pieces[0][0] !== s.pieces[1][0] && s.pieces[0][1] !== s.pieces[1][1])) {
       if (s.matchingAppearance) clauses.push(action('share', { subject: both, object: noun('appearance', { modifier: 'same' }) }));
       const selected = input(Number(f.input.slice(6)));

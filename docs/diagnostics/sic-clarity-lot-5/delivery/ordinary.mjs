@@ -1,6 +1,7 @@
 // The browser receives only the production bundle. Compare its ordinary summary
 // to archived C9 fields in a separate step, never by injecting a trace.
 // node ordinary.mjs plan 10 | run OUT [all|CODE,CODE] | collect OUT [all|CODE,CODE]
+import { createInterface } from 'node:readline';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -29,13 +30,13 @@ const statuses = ['composed_qualified','prewritten','absent'];
 const command = ['', 'Up','Down','Left','Right','Space','Click','Action 7'];
 const historical = '4f9d2632957dfafcb9752a870435ca91d6ac4bc4';
 const focus={
-  SS01:[37,41,56,376,434,438,439,440], SS05:[90,139,140],
+  SS01:[37,41,56,69,376,434,438,439,440], SS05:[90,139,140],
   SS07:file('docs/diagnostics/sic-clarity-lot-2/delivery/ss07.json').changedCriteria,
-  LS20:[102,145]
+  KATA:[104], VALV:[2,10], LS20:[15,102,145]
 };
 for (const {game,action} of changes) (focus[game]??=[]).push(action);
 for (const game of games) focus[game]=[...new Set(focus[game]||[1])].sort((a,b)=>a-b);
-const screenshots={SS09:[94,110,529,540],LS20:[102,108,145,154],SS07:[39,289,547],SS01:[37,376],SS05:[139,140]};
+const screenshots={KATA:[104],VALV:[2],SS09:[94,110,529,540],LS20:[102,108,145,154],SS07:[39,289,547],SS01:[37,376],SS05:[139,140]};
 function reference(game) {
   const f=file('docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/'+game+'.json');
   assert.deepEqual([f.code,f.sourceSha,f.startLevel,f.parallelWorkers,f.mode,f.sourceDirty],
@@ -74,9 +75,10 @@ async function visit(page,report) {
   const pane=page.locator('#sic-summary-pane'), levels=pane.locator('select.sic-resolution-level');
   const row=n=>pane.locator('[data-sic-resolution-action="'+n+'"]');
   async function open(n) {
-    await levels.selectOption(String(report.rows[n-1].level));
+    if (Number(await levels.inputValue())!==report.rows[n-1].level)
+      await levels.selectOption(String(report.rows[n-1].level));
     await pane.locator('.sic-resolution-jump input').fill(String(n));
-    await pane.locator('.sic-resolution-jump button').click();
+    await pane.locator('.sic-resolution-jump button').evaluate(el=>el.click());
     await row(n).waitFor({state:'visible'});
     assert.ok(await row(n).evaluate(el=>document.activeElement===el));
     return row(n);
@@ -119,8 +121,8 @@ async function visit(page,report) {
       return [{...link,i,from:n,target,targetLevel}];
     });
     report.targets.push({sequence:n,level:entry.level,linked:links.map(l=>l.target)});
-    for(const link of links){
-      const origin=await open(n);
+    for(const [index,link] of links.entries()){
+      const origin=index===0?source:await open(n);
       const button=origin.locator('button.sic-resolution-evidence-link').nth(link.i);
       assert.equal(await button.textContent(),link.label);
       assert.equal(await button.getAttribute('title'),link.title);
@@ -153,6 +155,7 @@ async function inspect(page,base,report) {
     || ['error','stopped'].includes(document.querySelector('#agent-message')?.dataset.status)
     || document.querySelector('#game-availability')?.textContent==='Unavailable',f.target,{timeout:2400000,polling:500});
   report.replayEnd=Date.now();
+  if (task==='live') console.log('Replayed',game,(report.replayEnd-report.start)/1000);
   const q=selector=>page.locator(selector);
   report.plan=await q('#agent-planning').inputValue();
   report.solved=Number(await q('#agent-level-count').textContent());
@@ -241,17 +244,38 @@ async function inspect(page,base,report) {
 async function run() {
   mkdirSync(out,{recursive:true});
   const require=createRequire(resolve('package.json'));
-  const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE||require.resolve('playwright')).href);
-  const {preview}=await import(pathToFileURL(require.resolve('vite')).href);
-  const server=await preview({configFile:false,logLevel:'error',build:{outDir:'dist'},
+  const {chromium}=process.env.PLAYWRIGHT_MODULE ? await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href) : require('playwright');
+  const live=task==='live';
+  // A single credential supplied over stdin is sent to the existing private
+  // origin only. Never save it in the report, logs, URL or browser storage.
+  let token;
+  if (live) {
+    const lines=createInterface({input:process.stdin});
+    for await (const line of lines) {token=line.trim();break;}
+    lines.close();
+    process.stdin.pause();
+    assert.ok(token && !/\s/.test(token),'Expected one access token on stdin');
+  }
+  const {preview}=live?{}:await import(pathToFileURL(require.resolve('vite')).href);
+  const server=live?null:await preview({configFile:false,logLevel:'error',build:{outDir:'dist'},
     preview:{host:'127.0.0.1',port:5198,strictPort:true}});
-  const base='http://127.0.0.1:5198';
+  const base=live?'https://sra-playground.yannick-fontan.chatgpt.site':'http://127.0.0.1:5198';
   let browser;
   try {
     browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||undefined});
     for (const game of scope) {
       const context=await browser.newContext({viewport:{width:1440,height:1100},serviceWorkers:'block'});
       const r={game,sha,chromium:browser.version(),errors:[],rows:[],links:[],targets:[],proofs:[],verified:false};
+      if(live) await context.route('**/*',async route=>{
+        const req=route.request();
+        if (new URL(req.url()).origin!==base || req.method()!=='GET') return route.abort();
+        try {
+          const response=await route.fetch({headers:{...req.headers(),'OAI-Sites-Authorization':'Bearer '+token},
+            maxRedirects:0,timeout:120000});
+          await route.fulfill({response});
+          await response.dispose();
+        } catch { await route.abort().catch(()=>{}); }
+      });
       const page=await context.newPage();
       page.setDefaultTimeout(60000);
       page.on('pageerror',e=>r.errors.push(e.message));
@@ -277,7 +301,7 @@ async function run() {
     }
   } finally {
     await browser?.close();
-    await server.close();
+    await server?.close();
   }
 }
 
@@ -314,7 +338,7 @@ function collect() {
 }
 
 if (task==='plan') console.log(JSON.stringify(plan(Number(out??10))));
-else if (task==='run') await run();
+else if (task==='live'||task==='run') await run();
 else if (task==='collect') collect();
-else throw Error('Expected plan, run or collect');
+else throw Error('Expected plan, run, live or collect');
 

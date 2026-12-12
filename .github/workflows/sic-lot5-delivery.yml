@@ -1,7 +1,7 @@
 name: SIC lot 5 qualified private build
 on:
   push:
-    branches: [codex/sic-clarity-lot-5]
+    branches: [codex/sic-clarity-lot-5, main]
     paths: ['.github/workflows/sic-lot5-delivery.yml']
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
           git rev-parse HEAD > delivery/source.sha
           git rev-parse 'HEAD^{tree}' > delivery/tree.sha
           git ls-files -s -- src scripts public content reference experiments .openai package.json package-lock.json vite.config.ts tsconfig.json > delivery/inputs.txt
-          sha256sum src/sic/exact-field-reviews.json src/sic/choice-rationale-reviewed.json > delivery/registry.sha256
+          sha256sum src/sic/exact-field-lot5-revalidations.json src/sic/exact-field-reviews.json src/sic/choice-rationale-reviewed.json > delivery/registry.sha256
           npm ci
           git fetch --depth=1 --no-tags origin 0831c47de2efed3467355569a24bf52a3ac141e9
           git diff --quiet 0831c47de2efed3467355569a24bf52a3ac141e9 HEAD -- public content package.json package-lock.json
@@ -39,6 +39,8 @@ jobs:
           all_keys=set(re.findall('[a-f0-9]{64}',''.join(x.read_text() for x in dist.glob('assets/*.js'))))
           entries=json.load(open('docs/diagnostics/sic-clarity-lot-5/reader-admissions.json'))['entries']
           registry=json.load(open('src/sic/exact-field-reviews.json'))
+          bound=json.load(open('src/sic/exact-field-lot5-revalidations.json'))
+          assert set(bound.values())<=all_keys
           assert len(entries)==2803 and all(registry[x['game']][x['field']][x['action']-1] in all_keys for x in entries)
           assert all(s in all_keys for t in registry.values() for a in t.values() for s in a if s)
           PY

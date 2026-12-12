@@ -4694,7 +4694,12 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
     // The command recipient can stay still while a different piece is reflected.
     // Bind both poses by the model's actor order, never by screen order.
     const inks = h.shape?.inks;
-    if (inks && (step.relay || offer.kind === 'select_actor_for_relay_plan') &&
+    // With observed traction, the object left behind the mover can occupy
+    // its previous square. Follow that mover up to the next handoff, even
+    // when the partner has the controls now. Otherwise track both poses.
+    const tractionLeg = linkedIndex >= 0 && field && inks?.[linked.actor] === ink && relayLine[0] === linked
+      && scene.actors.some(actor => h.roles[actor.ink]?.pull);
+    if (!tractionLeg && inks && (step.relay || offer.kind === 'select_actor_for_relay_plan') &&
       inks[linked.actor] === ink && linked.before.actors.length === inks.length && linked.after.actors.length === inks.length) {
       const motions = (part: RelayStep) => inks.map((color, i) => ({ ink: color,
         from: point(decodeCell(part.before.actors[i]!)), to: point(decodeCell(part.after.actors[i]!)) }));
@@ -4733,7 +4738,7 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
     const goal = endpoints.find(cell => goals.includes(decodeCell(cell)));
     // Bind the next effect to its actual mover. The shared suffix may
     // contain a different piece's transfer after this piece stops.
-    if (linkedIndex >= 0 && field && h.shape?.inks[linked.actor] === ink && relayLine[0] === linked) {
+    if (tractionLeg) {
       const turn = relayLine.findIndex(s=>s.actor!==linked.actor);
       const leg = turn < 0 ? relayLine : relayLine.slice(0,turn);
       const end = leg.at(-1)!.after.actors[linked.actor]!;
@@ -4950,7 +4955,8 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       ...(facts.hydraulic?.responseEvidence ? [facts.hydraulic.responseEvidence] : []),
       ...(facts.reflection?.evidence ? [facts.reflection.evidence] : [])])];
     const baseChoice = withActorRouteExpectation(actorChoiceRationale(facts,references),actorRouteForecast(step,h));
-    let choice = withImmediateActorObligations(baseChoice);
+    // A joint pose already carries the checks for its own command.
+    let choice = facts.relay && !facts.routeLeg ? baseChoice : withImmediateActorObligations(baseChoice);
     if (baseChoice && (baseChoice.criterion === 'actors.prepare_transfer_alignment' ||
         baseChoice.criterion === 'actors.test_reachable_object_response')) {
       const future = [];
@@ -7281,8 +7287,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         && scene.actors.length===2 && prior.actors.every(p=>scene.actors.some(q=>p.ink===q.ink && p.cell===q.cell))
         ? {kind:'stationary_selection',beforeRef:b.observation_ref,afterRef:a.observation_ref,
           source:prior.active.ink,target:scene.active.ink,pieces:scene.actors.map(p=>({ink:p.ink,cell:point(p.cell)}))} : undefined;
+      // Keep the same frame witness here and in record. If there is none,
+      // a stationary selection or a leg can still have a measured return.
+      const resolutionObservation = immediate ?? handover ?? pairReading;
       return {matched,seal_prefix:sealed,...(observed?{observed}:{}), ...(actorMotion ? { actorMotion } : {}),
-        ...(handover || pairReading || immediate ? {resolutionObservation:handover ?? pairReading ?? immediate}:{}),
+        ...(resolutionObservation ? {resolutionObservation}:{}),
         reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};

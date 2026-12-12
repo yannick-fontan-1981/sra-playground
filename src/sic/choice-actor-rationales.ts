@@ -65,7 +65,8 @@ export interface ActorChoiceFacts {
     alternatives:readonly {kind:string;score:number;control:ActorCell;routeCost:number}[];evidence:readonly string[] };
 }
 const at = (cell: ActorCell) => site(cell[0] + 1, cell[1] + 1);
-const piece = (facts: ActorChoiceFacts) => noun('piece', { ink: facts.select ?? facts.actor, ...(facts.select === undefined ? { modifier: 'selected' as const } : {}) });
+const piece = (facts: ActorChoiceFacts) => noun('piece', { ink: facts.select ?? facts.actor,
+  ...(facts.select === undefined || facts.routeLeg ? { modifier: 'selected' as const } : {}) });
 const control = (cell: ActorCell) => noun('control', { modifier: 'marked', location: at(cell) });
 const destination = (cell?: ActorCell) => noun('destination', { modifier: 'marked', ...(cell ? { location: at(cell) } : {}) });
 const command = (ref: string) => input(Number(ref.replace('ACTION', '')));

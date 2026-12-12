@@ -475,6 +475,10 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const inputFinding = (inputReturn ? observedInputPatternReturn(inputReturn, choice, receipt, won, boards)
     ?? composeInputReturn(inputReturn, distinguishesTint(choice.clause))
     : framedTrial(choice, receipt.nativeCheck?.observationFacts, receipt.nativeCheck?.observationRef))
+    // Prefer all three independently measured regions over naming only
+    // the largest and leaving the other two unlocated.
+    ?? (!won && boards && inputReturn && inputReturn.changedRegions === 3 && !receipt.translation
+      ? probeRegionFinding(choice, receipt, boards) : undefined)
     ?? (!won && boards ? directProbeFinding(choice, receipt, boards) : undefined);
   const serviceOrView = observedServiceOrView(choice, receipt.nativeCheck?.observationFacts, receipt.nativeCheck?.observationRef ?? '', won, receipt.command, receipt.clickPosition);
   const fogFinding = observedFogGlyphReturn(choice, boards, won ? receipt.fromLevel : undefined);

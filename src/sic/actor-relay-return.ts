@@ -73,6 +73,9 @@ export function measureRelayReturn(choice: ChoiceRationale | undefined, grid: Gr
   if (!natural(pitch) || !pitch || pitch > boards.before.length || !cell(phase) || !natural(floor)
     || !Array.isArray(mask) || mask.length < 3 || new Set(mask).size !== mask.length || !mask.every(i => natural(i) && i < pitch * pitch)) return;
   const f = choice.facts as unknown as ActorChoiceFacts, selecting = f.select !== undefined;
+  // A leg is checked by the paired scene reader, including shifts and gates.
+  // Two matching silhouettes alone cannot replace that observation.
+  if (f.routeLeg) return;
   if (selecting !== (choice.criterion === 'actors.relay_selection')) return;
   // These are candidates only. The image test below independently checks
   // every body, the selection mark, the vacated square and the final board.

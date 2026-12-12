@@ -100,6 +100,16 @@ def compare(root, out):
     changed = {(x["game"], x["action"], x["field"]): x for x in changes}
     assert len(changed) == 247 and len(protected) == 2803
     assert sum(k[0] == "SS07" for k in protected) == 219
+    # Bound to the original certificate, the complete successor digest and
+    # the reviewed English sentence, including the witnesses outside C9.
+    registry = json.loads(Path('src/sic/exact-field-reviews.json').read_bytes())
+    successors = json.loads(Path('src/sic/exact-field-lot5-revalidations.json').read_bytes())
+    reviewed = {}
+    for g, n, name, prior, active, english, start, finish, edit in json.loads((D/'delivery/reader-bindings.json').read_bytes()):
+        assert registry[g][name][n-1] == prior and successors[prior] == active
+        assert len(start) == len(finish) == 16
+        reviewed[g, n, name] = ('exact-' + active, english)
+    assert len(reviewed) == len(successors) == 427
     deltas, variants, exceptions, failures = [], [], [], []
     rows = []
     for summary in current["rows"]:
@@ -128,9 +138,13 @@ def compare(root, out):
                     deltas.append(dict(key=key, old=ref, current=field))
                 if variant != field.get("variant"):
                     variants.append(dict(key=key, old=variant, current=field.get("variant")))
+                if key in reviewed:
+                    signed = (field.get('variant'), sha(field['text'].encode()))
+                    if not is_white or signed != reviewed[key]:
+                        failures.append([key, "unexpected successor or English text"])
                 if key in protected:
                     checks += 1
-                    if not is_white or field["text"] != text:
+                    if not is_white or (field["text"] != text and key not in reviewed):
                         failures.append([key, "admitted C9 text or status changed"])
                 if key in changed:
                     tested += 1

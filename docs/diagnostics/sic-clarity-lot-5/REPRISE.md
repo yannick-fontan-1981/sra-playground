@@ -1,3 +1,25 @@
+# SIC · Lot 5 · Deuxième qualification avant livraison · 12 décembre 2026
+
+Branche `codex/sic-clarity-lot-5` poussée à `345bfa20bdeeebed3e577ebd0576f29e75b527e7`, arbre `755cc9bdbcdf0e1e9c4d8d9a655c753cb9824a2b`. Les deux parents sont conservés. PR 325 ouverte et fusionnable, main `0831c47de2efed3467355569a24bf52a3ac141e9`, site v389. La tête de ce deuxième gel sera le SHA de chaque exécution déclenchée par ce commit.
+
+### Premier assemblage
+
+- Comparaison des parents 48928392743, paquet privé 48928392736 (16597105689) et 11 contrôles stricts 48928398293 réussis. Continuité 48928398319 à recontrôler. Référence C9 extraite et vérifiée 16597401177.
+- 48928392751 retrouve sur les 15 groupes les 32 parcours, 213 niveaux et 7 517 commandes dans les plafonds natifs, 2 537,511 s cumulées. Le contrôle complet est refusé. Les assertions sur deux ports et le couple du lot 3 (48928398316) nécessitaient une réconciliation. SS01 A37 perdait deux validations. Sur REGN et DC22, le comparateur omettait la lecture signée du panneau ordinaire. Les 2 286 champs sont identiques après correction du comparateur.
+- Chromium ordinaire 48928392875 a mis en évidence d'autres différences, dont les 730 replis de SS07 contre le lot 2 livré (48909518865, 16587298838), 27 sur VALV et 123 sur KATA. Ce premier build est exclu de la livraison.
+
+### Corrections vérifiables
+
+Le choix de description du relais repose sur la traction attestée. Reconstruction de 538 choix de SS07 du lot 2 et de 949 de SS06/08/09 de C9, 1 487 concordances. Vérifier le retour et les couleurs sur une nouvelle partie. Les ordres de sondes exigent la séparation mesurée. CASC A68 ne peut décrire la case de destination vide que si les masques et la trame la confirment. GMAP A17 et TRIA conservent les trois régions mesurées, coordonnées comprises.
+
+[Registre des secondes signatures](delivery/reader-bindings.json) dans l'ordre jeu, action, champ, signature conservée, seconde signature, SHA-256 du texte UTF-8, image de décision, image de retour, texte changé. Le registre de base ne change pas. Il faut la première clé au bon emplacement, les preuves locales et la seconde empreinte complète. Les 304 premiers cas examinés portent sur le classement des entrées, les formes suivies et les deux images de SS01 A37/A69. Un décompte identique de pièces ne prouve pas que la cible a été atteinte. Les formulations de secours restent orange.
+
+Sur KATA A104–144, 123 signatures supplémentaires distinguent les plafonds de 50 actions du rejeu et de 600 du parcours ordinaire. La recherche compare cinq coûts (45, 41, 49, 50, 50) ou huit (45, 51, 41, 49, 50, 50, 58, 58), retient les mêmes 41 gestes, et seul Why A104 change. Sur VALV A2–10, [le test d'isolation](delivery/verify-isolation.mjs) sur 16596489337 et 16596714640 retrouve 171 champs par session et refuse 756 altérations. L'identifiant local est vérifié avec les deux références avant toute normalisation du nom de session. Sept catalogues comparés, 14 producteurs réassociés et 204 variantes historiques conservées.
+
+### Étape suivante
+
+Vérifier la tête distante, les nouveaux runs stricts, la continuité, les contrôles des lots 3 et 5, les 15 groupes natifs et le parcours Chromium de 24 jeux depuis L1. Contrôler les 427 secondes signatures, les 2 803 admissions et les 247 positions de C9 dans le panneau, avec les 219 Check partagés. Après validation, fusionner et comparer le build issu du commit de main. Conserver l'accès actuel et l'URL. Rejouer sur le site les parcours prioritaires et compléter la reprise à partir de la fusion. Aucune nouvelle campagne ni réévaluation des notes.
+
 # SIC · Lot 5 · Intégration de la PR 325 · 12 décembre 2026
 
 ## Gel des deux parents avant qualification

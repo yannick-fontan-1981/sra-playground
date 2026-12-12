@@ -7,8 +7,8 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import { controlHoldingClause } from '../src/sic/control-language-en.ts';
 import { resultClauses, resolutionSentence } from '../src/sic/resolution-language-en.ts';
-import { exactFieldDigest, exactFieldPresentation, explanationClauseShapeSha256,
-  explanationPresentation } from '../src/sic/resolution-explanation-migration.ts';
+import { exactFieldDigest, exactFieldPresentation } from '../src/sic/resolution-explanation-migration.ts';
+import { ordinaryPresentation } from '../src/sic/decision-reading.ts';
 
 const fieldNames=['reason','expectation','result'];
 
@@ -37,7 +37,8 @@ function variants(step,gameCode,palette,knownEvidence,field) {
     : [field==='reason'?step.reasoning?.why:step.reasoning?.expected];
   const legacy=field==='reason'?step.rationale:field==='expectation'?step.expected:step.result;
   return clauses.map(clause=>({gameCode,field,clause,choice:step.choice,legacy,palette,knownEvidence,
-    returnedRef:step.reasoning?.evidenceRef}));
+    projectedPaths:field==='expectation'?step.projectedPaths:undefined,
+    returnedRef:field==='result'?step.reasoning?.evidenceRef:undefined}));
 }
 
 
@@ -84,6 +85,8 @@ const reviewed=existsSync(decisions) ? JSON.parse(readFileSync(decisions,'utf8')
 const native=readFileSync(folder+'/source.sha','utf8').trim();
 const review=reviewed?.entries.filter(e=>process.env.SIC_FRESH_SHA===native||(e.source??reviewed.source)===native)??[];
 const installed=JSON.parse(readFileSync('src/sic/exact-field-reviews.json','utf8'));
+const revalidated={...JSON.parse(readFileSync('src/sic/exact-field-revalidations.json','utf8')),
+  ...JSON.parse(readFileSync('src/sic/exact-field-lot5-revalidations.json','utf8'))};
 const previous=process.argv[3]?JSON.parse(readFileSync(process.argv[3],'utf8')):null;
 const priorProofs=new Map();
 if(previous && review.some(e=>e.retained&&previous.some(x=>x.game===e.game))){
@@ -120,7 +123,8 @@ for await(const line of createInterface({input:createReadStream(folder+'/run.jso
   evidenceOf(step,m.known,m.actions);
   const fields=fieldNames.map(field=>{
     const candidates=variants(step,game,palette,m.known,field);
-    const shown=candidates.map(c=>explanationPresentation(c));
+    // The ordinary panel can also use a signed reading captured with the choice.
+    const shown=candidates.map(c=>ordinaryPresentation(c,step.choice && step.reading));
     const i=shown.findIndex(c=>c.status==='composed_qualified');
     const options=candidates.map(c=>({text:resolutionSentence(c.clause,palette,c.choice),key:exactFieldDigest(c)}));
     const display=shown[Math.max(0,i)];
@@ -252,8 +256,13 @@ for(const r of runs){
       const previousMatch=value.earlierPreview===ref.signatures[key];
       const liveMatch=value.display.variant==='exact-'+value.options[0]?.key;
       const token=installed[r.code]?.[fieldNames[i]]?.[ref.action-1];
+      // A successor is admissible only for this registered field and only if
+      // the current choice, evidence and rendered sentence produce its digest.
+      const successor=token && revalidated[token];
+      const rebound=!!successor && value.display.variant==='exact-'+successor
+        && value.options.some(option=>option.key===successor && option.text===value.display.text);
       const ok=combined ? (token ? value.display.status==='composed_qualified'
-        && value.display.variant==='exact-'+token : value.display.status==='prewritten')
+        && (value.display.variant==='exact-'+token || rebound) : value.display.status==='prewritten')
         : value.display.status===ref.status[key] && (value.display.status!=='composed_qualified'
         ||value.display.variant==='exact-'+ref.signatures[key]||(previousMatch&&liveMatch));
       if(value.earlierPreview)console.log('PREVIEW_CHECK '+JSON.stringify([r.code,row.n,key,previousMatch,liveMatch,value.earlierPreview]));

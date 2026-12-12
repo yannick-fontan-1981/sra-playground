@@ -25,11 +25,11 @@
     },
     {
       "path": "src/sic/choice-actor-rationales.ts",
-      "sha256": "0e6f6e20158f0196344dc06bc7b77346a2b0add4404f05dfa0d02f286f4dddcb"
+      "sha256": "4dd5191635c8788052e3360b793fdc458922ae6d46e63c5bd0e844e305752cbe"
     },
     {
       "path": "src/sic/observed-actor-composition.ts",
-      "sha256": "f51ff903ac7cb9eb7aea96ab1cadbedfc92b6b9c9fabbad4f951df896d6730ff"
+      "sha256": "e4b50bec176f0418004ea0c65cec192fe54a5e38da8d1a32e88ed7776ac5a2d2"
     },
     {
       "path": "src/sic/test-prepared-effects.ts",

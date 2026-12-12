@@ -358,7 +358,7 @@ const lot5Join = {
     "84c0cdfaf69fd8a4ef5825d9c2ce7d01536637ecc1417747d99c7446232ac078"
   ],
   "src/sic/resolution-reasoning.ts": [
-    "d59990918db033ed5388741246827c9524609a56f3e1b2e98fe11be5f7d16902",
+    "ecc126356e41ffee70c63139454138e5c6a18555b9244fd501e8c226a3ad6711",
     "d6a79384e5d63c8c7539aa6fc618b1789981942f75d18f3e5a922095d575c062"
   ],
   "src/sic/resolution-language-en.ts": [
@@ -394,11 +394,11 @@ const lot5Join = {
     "4084a2512f1b8ff16523fcfe3ae4e901fa0aa314bbcd5ca82b722ce9d6393406"
   ],
   "src/sic/choice-actor-rationales.ts": [
-    "0e6f6e20158f0196344dc06bc7b77346a2b0add4404f05dfa0d02f286f4dddcb",
+    "4dd5191635c8788052e3360b793fdc458922ae6d46e63c5bd0e844e305752cbe",
     "75af8968bd54c3b9592516ff28fb6f535a208c0f03f34d9495982de8563274a2"
   ],
   "src/sic/observed-actor-composition.ts": [
-    "f51ff903ac7cb9eb7aea96ab1cadbedfc92b6b9c9fabbad4f951df896d6730ff",
+    "e4b50bec176f0418004ea0c65cec192fe54a5e38da8d1a32e88ed7776ac5a2d2",
     "74d41a30eb717809cedc0a5bc5dfafdcc504f50d9f164e81d0a397d1aec6497f"
   ],
   "src/sic/choice-route-rationales.ts": [
